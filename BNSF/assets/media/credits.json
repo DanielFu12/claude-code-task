@@ -159,5 +159,13 @@
   "license": "CC BY 4.0",
   "use": "冬天的列车（蒙大拿州利文斯顿）",
   "date": "5 January 2025, 10:57:38"
+ },
+ "c_tankcars": {
+  "file": "Tank cars, New Orleans.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tank_cars%2C_New_Orleans.jpg",
+  "artist": "Aaron Volkening",
+  "license": "CC BY 4.0",
+  "use": "铁路罐车",
+  "date": "20 May 2025, 19:02:14"
  }
 }
