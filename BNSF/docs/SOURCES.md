@@ -199,6 +199,19 @@
 - `c_bnsf_coal`：BNSF train at Sheep Mountain - Montana - 2013-07-07.jpg，Tim Evanson，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:BNSF_train_at_Sheep_Mountain_-_Montana_-_2013-07-07.jpg
 - `c_bnsf_grain`：BNSF 7256 Leads Grain In GainesvilleTX.jpg，CreeperBoy844，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:BNSF_7256_Leads_Grain_In_GainesvilleTX.jpg
 - `c_bnsf_im`：BNSF intermodal train in Greenland, CO.jpg，Quintin Soloviev，CC BY 4.0，https://commons.wikimedia.org/wiki/File:BNSF_intermodal_train_in_Greenland%2C_CO.jpg
+- `c_bnsf_bridge`：BNSF Railway train passing over the Canyon Diablo Railroad Bridge - August 2016.jpg，Bill Morrow，CC BY 2.0，https://commons.wikimedia.org/wiki/File:BNSF_Railway_train_passing_over_the_Canyon_Diablo_Railroad_Bridge_-_August_2016.jpg
+- `c_fortworth`：Fort Worth Skyline 2025.jpg，Bob 123ehhdee，CC BY 4.0，https://commons.wikimedia.org/wiki/File:Fort_Worth_Skyline_2025.jpg
+- `c_up_train`：Union Pacific freight train in the Feather River Canyon-3872.jpg，Frank Schulenburg，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Union_Pacific_freight_train_in_the_Feather_River_Canyon-3872.jpg
+- `c_ns_train`：Norfolk Southern manifest train at Bound Brook July 2026 1.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:Norfolk_Southern_manifest_train_at_Bound_Brook_July_2026_1.jpg
+- `c_trucks`：Colorful Semi-Trucks.jpg，Thank You (21 Millions+) views，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Colorful_Semi-Trucks.jpg
+- `c_abel`：Greg Abel.jpg，Tankforwin，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Greg_Abel.jpg
+- `c_bnsf_1997`：19970427 05 BNSF Galesburg, Illinois (5800008026).jpg，David Wilson from Oak Park, Illinois, USA，CC BY 2.0，https://commons.wikimedia.org/wiki/File:19970427_05_BNSF_Galesburg%2C_Illinois_%285800008026%29.jpg
+- `c_bnsf_coal2`：BNSF Coal at TW55 Fort Worth TX.jpg，CreeperBoy844，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:BNSF_Coal_at_TW55_Fort_Worth_TX.jpg
+- `c_bnsf_im2`：BNSF Intermodal Train passing by the Izaak Walton Inn (May 2018).jpg，Ryancasey93，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:BNSF_Intermodal_Train_passing_by_the_Izaak_Walton_Inn_%28May_2018%29.jpg
+- `c_bnsf_bridge2`：BNSF train crosses bridge west of Luverne, North Dakota.jpg，Jerry Huddleston from Hampton, Minnesota, US，CC BY 2.0，https://commons.wikimedia.org/wiki/File:BNSF_train_crosses_bridge_west_of_Luverne%2C_North_Dakota.jpg
+- `c_bnsf_locos`：BNSF Locomotives in Wolf Point MT.jpg，Thayne Tuason, user name: Biscuitroot，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:BNSF_Locomotives_in_Wolf_Point_MT.jpg
+- `c_bnsf_winter`：Winter train passing through Livingston.jpg，PinchyCC，CC BY 4.0，https://commons.wikimedia.org/wiki/File:Winter_train_passing_through_Livingston.jpg
+- `c_tankcars`：Tank cars, New Orleans.jpg，Aaron Volkening，CC BY 4.0，https://commons.wikimedia.org/wiki/File:Tank_cars%2C_New_Orleans.jpg
 
 照片来自维基共享资源（逐张核对授权，作者与协议见上表；`src/fetch_commons.py` 逐张间隔下载原图）。
 

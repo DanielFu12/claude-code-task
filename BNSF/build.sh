@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 一键重建《全押美国——巴菲特与 BNSF》
-# 依赖：ffmpeg、fluidsynth + musescore-general-soundfont（缺省时退回 fluid-soundfont-gm）、Mesa EGL（libegl1 libgl1-mesa-dri）；
+# 依赖：ffmpeg、Mesa EGL（libegl1 libgl1-mesa-dri）；
 #       python3：numpy opencv-python-headless pillow soundfile librosa pyloudnorm moderngl fonttools pretty_midi praat-parselmouth scipy pypdfium2
 #       （逐句核对另需 sherpa-onnx 与 Paraformer 中文模型，见 src/check_vo.py）
 # 旁白录音已入库（assets/generated：整篇一次合成的录音 FLAC + 逐句参考音频），缺失或改稿才重新合成（豆包 TTS，需代理注入 API Key）。
@@ -21,7 +21,7 @@ python3 src/pitch_level.py $WORK           # 逐章音高找平（章与章之�
 python3 src/cut_sot.py $WORK               # 巴菲特原声 1 段（CNBC 2026 专访，含出点尾段核查）
 python3 src/timeline.py $WORK
 python3 src/score_cues.py $WORK && python3 src/audio_mix.py $WORK   # 配乐：Kevin MacLeod 授权曲目（CC BY 4.0）按叙事剪辑卡点，曲源下载见 score_cues.py
-python3 src/fetch_ia.py                    # archive.org 影像（1897–1903 年铁路影片、1941 年交易所影片、纽交所资料片）→ work_clips/；第一季回顾片段见 docs/SOURCES.md
+python3 src/fetch_ia.py                    # archive.org 影像（1942 年《A Great Railroad at Work》、1897/1898 年铁路影片、交易所影片）与回顾片段 → work_clips/
 python3 src/fetch_commons.py || true       # 维基共享资源照片（已入库的跳过；限流时稍后重跑）
 WORK=$WORK bash render.sh
 python3 src/make_docs.py $WORK
