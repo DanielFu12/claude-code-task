@@ -360,7 +360,7 @@ def sc_bigger(cv, t):
         o = ease(lin(t, T('b4') - 0.2, T('b4') + 0.4))
         pic(cv, 'wmt_dc', LX0, 280, LX1, 820, o, 1.05, edge=GOLD, sat=0.7, gain=0.7)
         label(cv, '围着配送中心，一圈一圈往外铺', RX, 300, 34, WHITE, o, 'sans_bold')
-        dc_map(cv, t, WT('b4', '小镇') - 0.3, WT('b4', '一圈一圈', end=True) + 1.5, RX, 520, o, 0.9)
+        dc_map(cv, t, WT('b4', '小镇') - 0.3, WT('b4', '一圈一圈', end=True) + 1.5, RX, 520, o * (1 - ease(lin(t, T('b6') - 0.4, T('b6') + 0.1))), 0.9)
         od = ease(lin(t, HIT['dense2'] - 0.4, HIT['dense2'] + 0.2)) * (1 - ease(lin(t, T('b6') - 0.3, T('b6'))))
         label(cv, '卡车一趟、一条广告：钱是固定的', RX, 760, 32, WHITE, od, 'sans_bold')
         label(cv, '店越密，摊到每家店上越少', RX, 830, 38, GOLD_HI, od, 'sans_black')
@@ -368,8 +368,8 @@ def sc_bigger(cv, t):
         if t > T('b6') - 0.3:
             o6 = ease(lin(t, T('b6') - 0.2, T('b6') + 0.3)); kx = ease(lin(t, HIT['overtake'] - 0.8, HIT['overtake'] + 0.2))
             for j, (n, c) in enumerate((('西尔斯 · 全国规模更大', GREY), ('沃尔玛 · 区域里更密', GOLD))):
-                label(cv, n, RX, 760 + 60 * (j if kx < 0.5 else 1 - j), 34, c, o6, 'sans_black')
-            label(cv, '1990 年前后，沃尔玛成为全美第一', RX, 890, 30, GOLD_HI, kx, 'sans_bold')
+                label(cv, n, RX, 520 + 90 * (j if kx < 0.5 else 1 - j), 44, c, o6, 'sans_black')
+            label(cv, '1990 年前后，沃尔玛成为全美第一', RX, 760, 36, GOLD_HI, kx, 'sans_bold')
         source(cv, 'Holmes (2011) Econometrica；大英百科（1990 年沃尔玛超过西尔斯）', o)
         cred(cv, ['wmt_dc'], o)
         return
