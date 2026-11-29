@@ -143,7 +143,7 @@ def sc_contrast(cv, t):
     q = ease(lin(t, WT('o7', '差别在哪') - 0.35, WT('o7', '差别在哪') + 0.2)); qs = ease(lin(t, WT('o7', '差别在哪') - 0.8, WT('o7', '差别在哪') - 0.4))
     pic(cv, 'csa_park', 0, 0, W // 2 - 4, H, a * (1 - 0.75 * q), 1.05, sat=0.5, gain=0.42)
     pic(cv, 'tsmc_12b', W // 2 + 4, 0, W, H, a * (1 - 0.75 * q), 1.05, sat=0.6, warm=0.1, gain=0.42)
-    L = layer(); line(L, (W / 2, 140), (W / 2, 880), 3); stroke_layer(cv, L, GOLD, 0.8 * a * (1 - q), glow=1.2)
+    L = layer(); line(L, (W / 2, 140), (W / 2, 880), 3); stroke_layer(cv, L, GOLD, 0.8 * a * (1 - qs), glow=1.2)
     o1 = ease(lin(t, WT('o7', '在航空业') - 0.2, WT('o7', '在航空业') + 0.3)) * (1 - qs)
     label(cv, '航空', W / 4, 330, 72, WHITE, o1, 'serif_black')
     label(cv, '做大规模', W / 4, 460, 38, GREY, o1, 'sans_bold')
@@ -164,7 +164,7 @@ def sc_title(cv, t):
     if 0 <= u < 1.2:
         L = layer(); circle(L, (W / 2, CY), 760 + 700 * eout(u / 1.2), 6 * (1 - u / 1.2) + 1)
         stroke_layer(cv, L, GOLD_HI, (1 - u / 1.2) * 0.8, glow=2.0, add=True)
-    k = ease(lin(u, 0.0, 0.8)); L = layer(); rect(L, W / 2 - 560, CY - 330, W / 2 + 560, CY + 330, fill=False, w=5, r=8)
+    k = ease(lin(u, 0.0, 0.8)); L = layer(); rect(L, W / 2 - 700, CY - 330, W / 2 + 700, CY + 330, fill=False, w=5, r=8)
     stroke_layer(cv, L, GOLD, 0.55 * k, glow=1.2, add=True)
     s, o = pop(t, t0, 0.5); sc_ = 1.10 - 0.10 * s
     big(cv, '规模大，为什么还不赚钱？', W / 2, CY - 120, 100, a=o, scale=sc_, grad=GOLDG, glow=0.6)

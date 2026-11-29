@@ -359,7 +359,7 @@ def sc_contrast(cv, t):
     q = ease(lin(t, WT('o7', '差别在哪') - 0.35, WT('o7', '差别在哪') + 0.2)); qs = ease(lin(t, WT('o7', '差别在哪') - 0.8, WT('o7', '差别在哪') - 0.4))
     pic(cv, 'csa_park', 0, 160, W // 2 - 4, 1260, a * (1 - 0.7 * q), 1.25, sat=0.5, warm=0.0, gain=0.42)
     pic(cv, 'tsmc_12b', W // 2 + 4, 160, W, 1260, a * (1 - 0.7 * q), 1.25, sat=0.6, warm=0.1, gain=0.42)
-    L = layer(); line(L, (W / 2, 160), (W / 2, 1260), 3); stroke_layer(cv, L, GOLD, 0.8 * a * (1 - q), glow=1.2)
+    L = layer(); line(L, (W / 2, 160), (W / 2, 1260), 3); stroke_layer(cv, L, GOLD, 0.8 * a * (1 - qs), glow=1.2)
     o1 = ease(lin(t, WT('o7', '在航空业') - 0.2, WT('o7', '在航空业') + 0.3)) * (1 - qs)
     label(cv, '航空', W / 4, 520, 60, WHITE, o1, 'serif_black')
     label(cv, '做大规模', W / 4, 640, 36, GREY, o1, 'sans_bold')
