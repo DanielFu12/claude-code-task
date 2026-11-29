@@ -1,0 +1,14 @@
+rider=Meituan food delivery worker waiting for green light 20240426204533.jpg
+rider2=A JD.com food delivery worker in Daqing 20250601141557.jpg
+servers=Wikimedia racks ULSFO 2013 06 20 06 servers.jpg
+servers2=Datacenter Server Racks (22370909788).jpg
+vmware_hq=VMware HQ campus 3401 Hillview entrance.JPG
+sap_hq=SAP AG headquarter Walldorf building 1.jpg
+lidl=Lidl-Filiale Walldürn 2022.jpg
+lidl_inside=Bad Ems, Germany - Lidl inside.jpg
+cleanroom=Semiconductor clean room.jpg
+spin=Photoresist spin coating.jpg
+wafer=Silicon wafer close view.jpg
+chemplant=Xianglu PTA.JPG
+ctrlroom=Power plant control room.jpg
+phone=SZ 深圳 Shenzhen Metro passenger hand with smartphone February 2024 R12S 01.jpg

@@ -253,7 +253,7 @@ def sc_delivery(cv, t):
         cred(cv, ['v_riders' if 'riders' in CLIPS else 'rider'], a)
         return
     # o3：份额从约七成到 43 / 42；o4：一个季度亏 141 亿
-    o3 = ease(lin(t, T('o3') - 0.1, T('o3') + 0.4)); dim(cv, 1 - 0.5 * o3)
+    o3 = ease(lin(t, T('o3') - 0.1, T('o3') + 0.4)); dim(cv, 1 - 0.75 * o3)
     k = ease(lin(t, WT('o3', '一年后') - 0.2, WT('o3', '四十二', end=True)))
     label(cv, '外卖份额', W / 2, 560, 40, WHITE, o3, 'serif_black')
     rows = (('美团', 0.70, 0.43, GOLD), ('淘宝闪购', 0.20, 0.42, (1.0, 0.55, 0.35)), ('京东', 0.10, 0.15, (0.85, 0.30, 0.30)))
@@ -422,7 +422,7 @@ def sc_phone(cv, t):
     label(cv, '1700 万 ÷ 16.43 亿部手机 ≈ 1%', W / 2, 1230, 30, WHITE, ease(lin(t, WT('p4', '百分之一') - 0.3, WT('p4', '百分之一') + 0.2)), 'sans_bold')
     source(cv, '工信部 2021-12 讲话；工信部《2021 年通信业统计公报》', o4, y=1330)
     if t > T('p5') - 0.2:
-        o5 = ease(lin(t, T('p5') - 0.2, T('p5') + 0.3)); dim(cv, 1 - 0.7 * o5)
+        o5 = ease(lin(t, T('p5') - 0.2, T('p5') + 0.3)); dim(cv, 1 - 0.93 * o5)
         label(cv, '号码能带走了，可……', W / 2, 520, 44, WHITE, o5, 'serif_black')
         for i, (n, key) in enumerate((('合约期没到', '合约期'), ('套餐还绑着', '套餐'), ('好处不够大', '好处'))):
             oo = ease(lin(t, WT('p5', key) - 0.2, WT('p5', key) + 0.2))
@@ -469,8 +469,8 @@ def sc_bill(cv, t):
     pts = [(x0 + (x1 - x0) * u, y1 - (y1 - y0) * (0.25 if u < 0.42 else 0.25 + 0.6 * ease((u - 0.42) / 0.3))) for u in np.linspace(0, k, 40)]
     if len(pts) > 1:
         L = layer(); poly(L, pts, 5); stroke_layer(cv, L, GOLD, a, glow=1.0)
-    label(cv, '先用低价抢新客户', x0 + 200, y1 - 160, 32, TEAL, ease(lin(t, WT('p9', '先用') - 0.2, WT('p9', '先用') + 0.3)), 'sans_bold')
-    label(cv, '锁住后，从老客户身上赚回来', x0 + 560, y0 + 30, 32, GOLD_HI, ease(lin(t, WT('p9', '锁住') - 0.2, WT('p9', '锁住') + 0.3)), 'sans_bold')
+    label(cv, '先用低价抢新客户', x0 + 200, y1 - 200, 32, TEAL, ease(lin(t, WT('p9', '先用') - 0.2, WT('p9', '先用') + 0.3)), 'sans_bold')
+    label(cv, '锁住后，从老客户身上赚回来', x0 + 520, y0 - 10, 32, GOLD_HI, ease(lin(t, WT('p9', '锁住') - 0.2, WT('p9', '锁住') + 0.3)), 'sans_bold')
     label(cv, '价格', x0 - 10, y0 - 30, 26, GREY, a, 'sans_med', anchor='l'); label(cv, '时间 →', x1, y1 + 40, 26, GREY, a, 'sans_med', anchor='r')
     source(cv, 'Farrell & Klemperer (2007)：有转换成本的市场里常见的“先让利、后赚回”定价', a, y=1330)
     if t > T('p10') - 0.2:
@@ -499,10 +499,10 @@ def sc_waimai(cv, t):
             card(cv, 400, y - 60, 680, y + 60, mix(col, INK, 0.55 if on else 0.8), 0.95 * o, col if on else (0.35, 0.37, 0.42), r=24, glow=0.8 if on else 0)
             label(cv, n, W / 2, y, 40, WHITE if on else GREY, o, 'sans_black')
         label(cv, '换一个 App：几秒钟', W / 2, 1170, 44, GOLD_HI, ease(lin(t, WT('m2', '几秒钟') - 0.3, WT('m2', '几秒钟') + 0.2)), 'sans_black')
-        chips = ('数据', '流程', '关系')
+        chips = ('数据不用搬', '流程不用学', '关系不用放')
         for i, (n, key) in enumerate(zip(chips, ('地址', '流程', '关系'))):
             oo = ease(lin(t, WT('m2', key) - 0.2, WT('m2', key) + 0.2))
-            chip(cv, n + ' ✗', (250, 540, 830)[i], 1270, oo * o, TEAL, 32, (0.06, 0.12, 0.10))
+            chip(cv, n, (220, 540, 860)[i], 1270, oo * o, TEAL, 30, (0.06, 0.12, 0.10))
         cred(cv, ['rider2'], a); return
     if t < T('m5') - 0.1:
         a = ease(lin(t, T('m3') - 0.2, T('m3') + 0.3))
@@ -519,7 +519,7 @@ def sc_waimai(cv, t):
         label(cv, '同时用三个 App 的用户 · 一年 +32.4%', W / 2, 1220, 32, GOLD_HI, o, 'sans_bold')
         source(cv, 'QuestMobile《2025 即时零售行业流量竞争分析报告》', a, y=1330)
         if t > T('m4') - 0.2:
-            o4 = ease(lin(t, T('m4') - 0.2, T('m4') + 0.3)); dim(cv, 1 - 0.8 * o4)
+            o4 = ease(lin(t, T('m4') - 0.2, T('m4') + 0.3)); dim(cv, 1 - 0.92 * o4)
             c = (W / 2, 760); R = 260; L = layer()
             for i in range(2):
                 a0 = i * 180 + 20; a1 = a0 + 140
@@ -599,11 +599,11 @@ def sc_sap(cv, t):
             L = layer(); circle(L, (x, y), 12, fill=True); stroke_layer(cv, L, col, oo, glow=1.2)
             label(cv, yr, x, y - 45, 36, col, oo, 'oswald'); label(cv, d, x, y + 45, 26, WHITE, oo, 'sans_med')
     if t > T('s10') - 0.2:
-        o10 = ease(lin(t, T('s10') - 0.2, T('s10') + 0.3)); dim(cv, 1 - 0.6 * o10)
+        o10 = ease(lin(t, T('s10') - 0.2, T('s10') + 0.3)); dim(cv, 1 - 0.93 * o10)
         big(cv, '宁可多付钱，也要晚点搬', W / 2, 680, 60, a=o10, color=WHITE, glow=0.2)
         s, oo = pop(t, HIT['pricing'] - 0.3, 0.5)
         big(cv, '多付的钱 = 定价权', W / 2, 820, 76, a=oo, scale=0.9 + 0.1 * s, grad=GOLDG, glow=0.6)
-    source(cv, 'Gartner（The Register 转述）；SAP 维护政策：主流维护至 2027 年，延长维护加收 2% 至 2030 年', o, y=1330)
+    source(cv, 'Gartner（The Register 转述）；SAP 维护政策（延长维护加收 2%）', o, y=1330)
 
 
 def sc_dcs(cv, t):
@@ -703,7 +703,7 @@ def sc_deeper(cv, t):
             label(cv, ('数据', '定制', '流程', '会用它的人')[i % 4] + ' · 第 %d 年' % (i + 1), W / 2, y, 26, WHITE, oo, 'sans_bold')
         label(cv, '离开的代价，跟着时间往上涨', W / 2, 1260, 36, GOLD_HI, ease(lin(t, WT('d2', '离开的代价') - 0.3, WT('d2', '离开的代价') + 0.2)), 'sans_black')
         if t > T('d3') - 0.2:
-            o3 = ease(lin(t, T('d3') - 0.2, T('d3') + 0.3)); dim(cv, 1 - 0.7 * o3)
+            o3 = ease(lin(t, T('d3') - 0.2, T('d3') + 0.3)); dim(cv, 1 - 0.93 * o3)
             card(cv, 110, 600, 970, 900, (0.12, 0.10, 0.07), 0.94 * o3, GOLD, r=16, glow=0.6)
             label(cv, 'Lidl 的难处', W / 2, 670, 40, GOLD, o3, 'serif_black')
             label(cv, '老系统里攒了多年的流程和规则', W / 2, 760, 36, WHITE, o3, 'sans_bold')
@@ -721,6 +721,7 @@ def sc_deeper(cv, t):
     label(cv, '门槛越来越高：护城河在加深', x1, y0 - 10, 30, TEAL, o * ease(k * 2 - 1), 'sans_bold', anchor='r')
     label(cv, '迁移越来越容易：在慢慢失效', x1, y1 - 40, 30, (1.0, 0.65, 0.58), o * ease(k * 2 - 1), 'sans_bold', anchor='r')
     label(cv, '理论示意', x0, y1 + 40, 24, GREY, o, 'sans_light', anchor='l')
+    label(cv, '离开的门槛', x0 + 10, y0 - 40, 26, GREY, o, 'sans_med', anchor='l'); label(cv, '时间 →', x1, y1 + 40, 24, GREY, o, 'sans_med', anchor='r')
     big(cv, '这道门槛，在变高还是变低？', W / 2, 1160, 56, a=ease(lin(t, WT('d4', '投资者') - 0.3, WT('d4', '投资者') + 0.2)), grad=GOLDG, glow=0.4)
 
 
@@ -869,7 +870,7 @@ def sc_answer(cv, t):
     big(cv, '离不开，也不等于可以随便涨价', W / 2, 630, 56, a=o2, color=(0.85, 0.85, 0.88), glow=0.1)
     o3 = ease(lin(t, T('z2') - 0.2, T('z2') + 0.3))
     big(cv, '转换成本让客户走不起', W / 2, FINAL_Y[0], 76, a=o3, color=WHITE, glow=0.3)
-    big(cv, FINAL_LINE, W / 2, FINAL_Y[1], 84, a=ease(lin(t, WT('z2', '不滥用') - 0.3, WT('z2', '不滥用') + 0.2)), grad=GOLDG, glow=0.7)
+    big(cv, FINAL_LINE, W / 2, FINAL_Y[1], 74, a=ease(lin(t, WT('z2', '不滥用') - 0.3, WT('z2', '不滥用') + 0.2)), grad=GOLDG, glow=0.7)
 
 
 FINAL_LINE = '不滥用，才能让客户不想走'
