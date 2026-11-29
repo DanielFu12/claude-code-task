@@ -9,7 +9,7 @@
 - 文字：金色宋体「巴芒价值」，正下方是小字「BUFFETT · MUNGER」（与主标题等宽）。
 - 流光：约每 7.5 秒扫过一次，每次约 1.4 秒，平时是静止的金色。
 - Python 渲染用 `from brand import Hud`，调用 `Hud().draw(frame, t)`；不能逐帧合成时，用 `brand/hud_lockup.png` 做静态叠加（如 ffmpeg overlay）。
-- 片尾推荐用大号 logo + 金色「巴芒价值」+「BUFFETT · MUNGER」，下方细金线引出关注语「关注「巴芒价值」，传承大师智慧，领悟投资真谛」；做成动画时参照 `经验沉淀/护城河系列视频制作规则.md` 第九节（粒子汇聚成 logo → 重拍落字 + 流光 → 金线引出关注语 → 淡出）。片尾不做评论区互动。
+- **片尾（所有视频统一）**：用 `brand/outro.py` 做电影级品牌片尾——画面元素汇聚成官方 logo → 清晰 logo 居中浮现 → 金色「巴芒价值」与「BUFFETT · MUNGER」随音乐重拍出现、扫过流光 → 细金线引出关注语「关注「巴芒价值」，传承大师智慧，领悟投资真谛」→ 整体淡出；配乐用 `brand/outro_sting.wav`。用法：`python3 brand/outro.py apply MASTER.mp4 T0 OUT.mp4 --audio MIX.wav --kbps K`，T0 选在最后一句金句完整显示、旁白说完的时刻。细节见 `经验沉淀/护城河系列视频制作规则.md` 第九节。片尾不做评论区互动。
 
 ## 护城河系列视频（做之前必读）
 

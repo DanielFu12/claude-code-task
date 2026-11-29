@@ -13,15 +13,12 @@ get Noto+Sans+SC 300 sans_light; get Noto+Sans+SC 500 sans_med; get Noto+Sans+SC
 get Cormorant+Garamond 500 corm; get Orbitron 700 orb; get JetBrains+Mono 400 mono; get Bebas+Neue 400 bebas
 # 2) 原创配乐（程序化合成，120 BPM，与画面逐小节对齐）
 (cd src && python3 music.py "$WORK/bgm.wav")
-# 3) 逐帧渲染（4 进程并行，共 376 秒 × 30fps = 11280 帧）
-N=11280; K=4; S=$(( (N + K - 1) / K ))
+# 3) 逐帧渲染（4 进程并行）：正片到 362.5 秒（五句话全部显示）为止，之后交给共用片尾
+N=10875; K=4; S=$(( (N + K - 1) / K ))
 for k in $(seq 0 $((K-1))); do (cd src && python3 video.py chunk $((k*S)) $(( (k+1)*S < N ? (k+1)*S : N )) "$WORK/seg$k.mp4") & done; wait
 for k in $(seq 0 $((K-1))); do echo "file '$WORK/seg$k.mp4'"; done > "$WORK/list.txt"
-ffmpeg -loglevel error -y -f concat -safe 0 -i "$WORK/list.txt" -i "$WORK/bgm.wav" \
-  -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 48000 -shortest \
-  -movflags +faststart "$WORK/master.mp4"
-# 仓库 LFS 额度已满，成片按普通文件入库，须小于 100MB：两遍编码到约 93MB（视频约 1.77 Mbps，音频直接复制）
-(cd "$WORK" && ffmpeg -loglevel error -y -i master.mp4 -c:v libx264 -preset slow -b:v 1770k -pass 1 -passlogfile p2 -an -f null /dev/null && \
-  ffmpeg -loglevel error -y -i master.mp4 -c:v libx264 -preset slow -b:v 1770k -maxrate 4000k -bufsize 5000k -pass 2 -passlogfile p2 \
-  -c:a copy -movflags +faststart "$OUT")
+ffmpeg -loglevel error -y -f concat -safe 0 -i "$WORK/list.txt" -c copy "$WORK/master.mp4"
+# 4) 片尾换成 brand/outro.py 的电影级品牌片尾（画面元素汇聚成 logo → 金字重拍 + 流光 → 金线引出关注语 → 淡出，12 秒，配乐 brand/outro_sting.wav），
+#    同一步两遍编码出成片（仓库 LFS 额度已满，按普通文件入库，须小于 100MB：约 1.77 Mbps）
+python3 ../brand/outro.py apply "$WORK/master.mp4" 362.5 "$OUT" --audio "$WORK/bgm.wav" --kbps 1770 --abitrate 192k
 echo "done -> $OUT"

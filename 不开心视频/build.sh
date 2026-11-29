@@ -19,9 +19,10 @@ _, b = librosa.beat.beat_track(y=y, sr=sr, hop_length=512)
 np.save(sys.argv[1] + '/beats.npy', librosa.frames_to_time(b, sr=sr, hop_length=512))
 PY
 python3 src/audio.py "$WORK"
-# 3) 逐帧渲染（4 进程并行）
-for k in 0 1 2 3; do python3 src/video.py chunk $((k*1350)) $(((k+1)*1350)) "$WORK/seg$k.mp4" & done; wait
+# 3) 逐帧渲染（4 进程并行）：正片到 175 秒（结语四句全部显示）为止，之后交给共用片尾
+for k in 0 1 2 3; do python3 src/video.py chunk $((k*1313)) $(( (k+1)*1313 < 5250 ? (k+1)*1313 : 5250 )) "$WORK/seg$k.mp4" & done; wait
 printf "file '%s'\n" "$WORK"/seg{0,1,2,3}.mp4 > "$WORK/list.txt"
-ffmpeg -loglevel error -y -f concat -safe 0 -i "$WORK/list.txt" -i "$WORK/bgm180.wav" \
-  -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$ROOT/人为什么会感到不开心.mp4"
+ffmpeg -loglevel error -y -f concat -safe 0 -i "$WORK/list.txt" -c copy "$WORK/master.mp4"
+# 4) 片尾换成 brand/outro.py 的电影级品牌片尾（画面元素汇聚成 logo → 金字重拍 + 流光 → 金线引出关注语 → 淡出，12 秒，配乐 brand/outro_sting.wav）
+python3 ../brand/outro.py apply "$WORK/master.mp4" 175.0 "$ROOT/人为什么会感到不开心.mp4" --audio "$WORK/bgm180.wav" --crf 18 --abitrate 192k
 echo "done -> $ROOT/人为什么会感到不开心.mp4"

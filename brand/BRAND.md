@@ -33,7 +33,12 @@
 - 整个角标下面垫一层很淡的暗色阴影，保证在亮画面上也看得清。
 - 4K 画面用 `Hud(scale=2)`。
 
-**片尾**（推荐）：logo 约 220px 居中，下方是大号金色「巴芒价值」和「BUFFETT · MUNGER」。
+**片尾**（所有视频统一）：用 `brand/outro.py`（画面元素汇聚成 logo → 清晰 logo 居中浮现 → 金色「巴芒价值」与「BUFFETT · MUNGER」随配乐重拍出现、扫过流光 → 细金线引出关注语“关注「巴芒价值」，传承大师智慧，领悟投资真谛” → 整体淡出，12 秒），配乐 `brand/outro_sting.wav`（`brand/outro_music.py` 生成）。时间点与做法见 `经验沉淀/护城河系列视频制作规则.md` 第九节。
+
+```bash
+python3 brand/outro.py apply MASTER.mp4 T0 OUT.mp4 --audio MIX.wav --kbps 990   # 把 T0 之后换成片尾并编码出成片
+python3 brand/outro.py preview MASTER.mp4 T0 DIR 0.5 1.5 2.3 4 7                 # 抽帧看效果
+```
 
 ## 用法
 
