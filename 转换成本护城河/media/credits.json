@@ -1,0 +1,93 @@
+{
+ "sap_hq": {
+  "file": "File:SAP AG headquarter Walldorf building 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SAP_AG_headquarter_Walldorf_building_1.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Vladislav Bezrukov from Walldorf, Germany",
+  "date": ""
+ },
+ "rider": {
+  "file": "File:Meituan food delivery worker waiting for green light 20240426204533.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meituan_food_delivery_worker_waiting_for_green_light_20240426204533.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "TurnOnTheNight",
+  "date": ""
+ },
+ "rider2": {
+  "file": "File:A JD.com food delivery worker in Daqing 20250601141557.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_JD.com_food_delivery_worker_in_Daqing_20250601141557.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "TurnOnTheNight",
+  "date": ""
+ },
+ "servers": {
+  "file": "File:Wikimedia racks ULSFO 2013 06 20 06 servers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_racks_ULSFO_2013_06_20_06_servers.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Mutante",
+  "date": ""
+ },
+ "servers2": {
+  "file": "File:Datacenter Server Racks (22370909788).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_%2822370909788%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Carl Lender from Sunrise, USA",
+  "date": ""
+ },
+ "vmware_hq": {
+  "file": "File:VMware HQ campus 3401 Hillview entrance.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:VMware_HQ_campus_3401_Hillview_entrance.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "BrokenSphere",
+  "date": ""
+ },
+ "lidl": {
+  "file": "File:Lidl-Filiale Walldürn 2022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lidl-Filiale_Walld%C3%BCrn_2022.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Granpar",
+  "date": ""
+ },
+ "lidl_inside": {
+  "file": "File:Bad Ems, Germany - Lidl inside.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bad_Ems%2C_Germany_-_Lidl_inside.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Alexis Jazz",
+  "date": ""
+ },
+ "cleanroom": {
+  "file": "File:Semiconductor clean room.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg",
+  "license": "Public domain",
+  "artist": "Aileen Devlin/ Jefferson Lab from Newport News, USA",
+  "date": ""
+ },
+ "spin": {
+  "file": "File:Photoresist spin coating.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Photoresist_spin_coating.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sei",
+  "date": ""
+ },
+ "wafer": {
+  "file": "File:Silicon wafer close view.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Silicon_wafer_close_view.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Le hollandais volant",
+  "date": ""
+ },
+ "ctrlroom": {
+  "file": "File:Power plant control room.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Power_plant_control_room.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Magnetic Rahim",
+  "date": ""
+ },
+ "phone": {
+  "file": "File:SZ 深圳 Shenzhen Metro passenger hand with smartphone February 2024 R12S 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_Metro_passenger_hand_with_smartphone_February_2024_R12S_01.jpg",
+  "license": "CC0",
+  "artist": "HOWMKAM Tsez Taosp",
+  "date": ""
+ }
+}
