@@ -198,8 +198,16 @@ def full(cv, k, t, t0, t1, a=1.0, z0=1.04, z1=1.14, cy=0.5, **g):
 def cred(cv, keys, a, y=1380):
     ks = [k for k in keys if k in CREDIT and (has(k) or k.startswith('v_'))]
     if not ks: return
-    parts = ['%s · %s' % (CREDIT[k].get('artist', '')[:18], CREDIT[k].get('license', '')) for k in ks]
-    text(cv, ('图' if not ks[0].startswith('v_') else '视频') + '：' + ' ／ '.join(parts) + ' · Wikimedia Commons', 56, y, 'sans_light', 22, GREY, anchor='l', alpha=0.75 * a)
+    pre = '图' if not ks[0].startswith('v_') else '视频'
+    for i, k in enumerate(ks):   # 多张图各占一行，避免出界
+        s_ = '%s：%s · %s · Wikimedia Commons' % (pre, CREDIT[k].get('artist', '')[:28], CREDIT[k].get('license', ''))
+        text(cv, s_, 56, y - 30 * (len(ks) - 1 - i), 'sans_light', 22, GREY, anchor='l', alpha=0.75 * a)
+
+
+def spoke(L, c, p, gap=70, w=3):
+    """从中心连到节点，两端都留出空隙（线不钻到文字底下）"""
+    dx, dy = p[0] - c[0], p[1] - c[1]; d = math.hypot(dx, dy) or 1
+    line(L, (c[0] + dx * gap / d, c[1] + dy * gap / d), (p[0] - dx * gap / d, p[1] - dy * gap / d), w)
 
 
 def dots(cv, x0, y0, cols, rows, gap, n_on, a, on=GOLD, off=(0.30, 0.32, 0.36), r=None):
@@ -254,7 +262,7 @@ def sc_delivery(cv, t):
         return
     # o3：份额从约七成到 43 / 42；o4：一个季度亏 141 亿
     o3 = ease(lin(t, T('o3') - 0.1, T('o3') + 0.4)); dim(cv, 1 - 0.75 * o3)
-    k = ease(lin(t, WT('o3', '一年后') - 0.2, WT('o3', '四十二', end=True)))
+    k = ease(lin(t, WT('o3', '一年后') - 0.2, WT('o3', '四十三')))
     label(cv, '外卖份额', W / 2, 560, 40, WHITE, o3, 'serif_black')
     rows = (('美团', 0.70, 0.43, GOLD), ('淘宝闪购', 0.20, 0.42, (1.0, 0.55, 0.35)), ('京东', 0.10, 0.15, (0.85, 0.30, 0.30)))
     for i, (n, v0, v1, col) in enumerate(rows):
@@ -373,7 +381,7 @@ def sc_title(cv, t):
         L = layer(); circle(L, (W / 2, CY), 60 + 900 * eout(u / 1.2), 6 * (1 - u / 1.2) + 1)
         stroke_layer(cv, L, GOLD_HI, (1 - u / 1.2) * 0.8, glow=2.0, add=True)
     # 一道门框：门里是金光，门外的人要不要走出去
-    L = layer(); k = ease(lin(u, 0.0, 0.8)); rect(L, W / 2 - 230, CY - 470, W / 2 + 230, CY + 330, fill=False, w=5, r=8)
+    L = layer(); k = ease(lin(u, 0.0, 0.8)); rect(L, W / 2 - 380, CY - 470, W / 2 + 380, CY + 330, fill=False, w=5, r=8)
     stroke_layer(cv, L, GOLD, 0.55 * k, glow=1.2, add=True)
     s, o = pop(t, t0, 0.5); sc_ = 1.10 - 0.10 * s
     big(cv, '为什么明知', W / 2, CY - 260, 100, a=o, scale=sc_, grad=GOLDG, glow=0.6)
@@ -381,7 +389,8 @@ def sc_title(cv, t):
     big(cv, '却不愿意换？', W / 2, CY, 100, a=o, scale=sc_, grad=GOLDG, glow=0.6)
     s2, o2 = pop(t, t0 + 0.6, 0.5)
     big(cv, '转换成本', W / 2, CY + 170, 72, a=o2, scale=0.9 + 0.1 * s2, color=WHITE, fname='serif_black', glow=0.2, track=0.2)
-    label(cv, 'SWITCHING COSTS · 企业的护城河 03', W / 2, CY + 260, 26, GOLD, o2 * 0.85, 'corm_med', track=0.2)
+    label(cv, 'SWITCHING COSTS', W / 2, CY + 245, 28, GOLD, o2 * 0.85, 'corm_med', track=0.25)
+    label(cv, '《企业的护城河》第 03 期', W / 2, CY + 295, 26, GREY, o2 * 0.85, 'sans_med')
     if 0 <= u < 0.35: cv += np.asarray((1.0, 0.85, 0.6), np.float32) * (1 - u / 0.35) ** 2 * 0.55
 
 
@@ -412,17 +421,18 @@ def sc_phone(cv, t):
             label(cv, '换运营商，不用再换号码', W / 2, 1125, 32, WHITE, o3, 'sans_bold')
         cred(cv, ['phone'], a); return
     # p4：1700 万 / 16.43 亿；p5：合约、套餐还绑着
-    o4 = ease(lin(t, T('p4') - 0.2, T('p4') + 0.3))
+    o5 = ease(lin(t, T('p5') - 0.2, T('p5') + 0.3)) * float(t > T('p5') - 0.2)
+    o4 = ease(lin(t, T('p4') - 0.2, T('p4') + 0.3)) * (1 - o5)
     label(cv, '到 2021 年底，累计携号转网', W / 2, 300, 40, WHITE, o4, 'serif_black')
     k = ease(lin(t, WT('p4', '一千七百万') - 0.3, WT('p4', '百分之一', end=True)))
     dots(cv, 135, 420, 10, 10, 90, 1 if k > 0.5 else 0, o4, on=GOLD_HI)
     if k > 0.5:
         L = layer(); circle(L, (135, 420), 40, 4); stroke_layer(cv, L, GOLD_HI, o4, glow=2.0)
-    stat(cv, W / 2, 1360 - 230, '1%', '', ease(lin(t, WT('p4', '百分之一') - 0.3, WT('p4', '百分之一') + 0.2)), size=120, grad=GOLDG)
-    label(cv, '1700 万 ÷ 16.43 亿部手机 ≈ 1%', W / 2, 1230, 30, WHITE, ease(lin(t, WT('p4', '百分之一') - 0.3, WT('p4', '百分之一') + 0.2)), 'sans_bold')
-    source(cv, '工信部 2021-12 讲话；工信部《2021 年通信业统计公报》', o4, y=1330)
-    if t > T('p5') - 0.2:
-        o5 = ease(lin(t, T('p5') - 0.2, T('p5') + 0.3)); dim(cv, 1 - 0.93 * o5)
+    op = ease(lin(t, WT('p4', '百分之一') - 0.3, WT('p4', '百分之一') + 0.2)) * (1 - o5)
+    stat(cv, W / 2, 1360 - 230, '1%', '', op, size=120, grad=GOLDG)
+    label(cv, '1700 万 ÷ 16.43 亿部手机 ≈ 1%', W / 2, 1230, 30, WHITE, op, 'sans_bold')
+    source(cv, '工信部 2021-12 讲话；工信部《2021 年通信业统计公报》', o4 + o5, y=1330)
+    if o5 > 0:
         label(cv, '号码能带走了，可……', W / 2, 520, 44, WHITE, o5, 'serif_black')
         for i, (n, key) in enumerate((('合约期没到', '合约期'), ('套餐还绑着', '套餐'), ('好处不够大', '好处'))):
             oo = ease(lin(t, WT('p5', key) - 0.2, WT('p5', key) + 0.2))
@@ -508,15 +518,15 @@ def sc_waimai(cv, t):
         a = ease(lin(t, T('m3') - 0.2, T('m3') + 0.3))
         label(cv, '几个 App 都装着，哪家便宜点哪家', W / 2, 300, 40, WHITE, a, 'serif_black')
         k = ease(lin(t, T('m3') + 0.3, WT('m3', '七千七百六十一万')))
-        cs = ((W / 2 - 150, 690), (W / 2 + 150, 690), (W / 2, 930))
+        cs = ((W / 2 - 140, 600), (W / 2 + 140, 600), (W / 2, 830))
         for (n, col), (x, y) in zip(APPS, cs):
-            L = layer(); circle(L, (x, y), 230 * k + 1, fill=True); fill(cv, L, col, 0.22 * a)
-            L = layer(); circle(L, (x, y), 230 * k + 1, 4); stroke_layer(cv, L, col, 0.9 * a, glow=0.6)
-        for (n, col), (x, y), (dx, dy) in zip(APPS, cs, ((-130, -110), (130, -110), (0, 150))):
-            label(cv, n, x + dx, y + dy, 36, col, a * k, 'sans_black')
+            L = layer(); circle(L, (x, y), 210 * k + 1, fill=True); fill(cv, L, col, 0.22 * a)
+            L = layer(); circle(L, (x, y), 210 * k + 1, 4); stroke_layer(cv, L, col, 0.9 * a, glow=0.6)
+        for (n, col), (x, y), (dx, dy) in zip(APPS, cs, ((-110, -90), (110, -90), (0, 120))):
+            label(cv, n, x + dx, y + dy, 36, col, a * ease((k - 0.9) / 0.1), 'sans_black')
         o = ease(lin(t, WT('m3', '七千七百六十一万') - 0.3, WT('m3', '七千七百六十一万') + 0.2))
-        stat(cv, W / 2, 790, '7761', '万', o, size=78, usize=36, grad=GOLDG)
-        label(cv, '同时用三个 App 的用户 · 一年 +32.4%', W / 2, 1220, 32, GOLD_HI, o, 'sans_bold')
+        stat(cv, W / 2, 1140, '7761', '万', o, size=100, usize=44, grad=GOLDG)
+        label(cv, '同时用三个 App 的用户 · 一年 +32.4%', W / 2, 1250, 32, GOLD_HI, o, 'sans_bold')
         source(cv, 'QuestMobile《2025 即时零售行业流量竞争分析报告》', a, y=1330)
         if t > T('m4') - 0.2:
             o4 = ease(lin(t, T('m4') - 0.2, T('m4') + 0.3)); dim(cv, 1 - 0.92 * o4)
@@ -555,7 +565,7 @@ def sc_sap(cv, t):
         L = layer()
         for i, m in enumerate(mods):
             ang = -math.pi / 2 + i * 2 * math.pi / 5; x, y = c[0] + 300 * math.cos(ang), c[1] + 150 * math.sin(ang)
-            if ease(lin(t, WT('s2', m) - 0.2, WT('s2', m) + 0.2)) > 0.5: line(L, c, (x, y), 3)
+            if ease(lin(t, WT('s2', m) - 0.2, WT('s2', m) + 0.2)) > 0.5: spoke(L, c, (x, y), 60)
         stroke_layer(cv, L, COLD, o * 0.8, glow=0.6)
         chip(cv, 'SAP', c[0], c[1], o, COLD, 40, (0.08, 0.10, 0.14))
         for i, m in enumerate(mods):
@@ -585,25 +595,25 @@ def sc_sap(cv, t):
             label(cv, '最后退回了旧系统', W / 2, 1220, 36, WHITE, ease(lin(t, WT('s7', '退回') - 0.3, WT('s7', '退回') + 0.2)), 'sans_black')
             source(cv, '据报道（Lebensmittelzeitung，业内估计；Lidl 与 SAP 未确认金额）', o7, y=1290)
         cred(cv, ['lidl'], o); return
-    o = ease(lin(t, T('s8') - 0.2, T('s8') + 0.3))
+    o10 = ease(lin(t, T('s10') - 0.2, T('s10') + 0.3)) * float(t > T('s10') - 0.2)
+    os_ = ease(lin(t, T('s8') - 0.2, T('s8') + 0.3)); o = os_ * (1 - o10)
     label(cv, 'SAP 自己的老客户，升级新版本', W / 2, 520, 40, WHITE, o, 'serif_black')
     f = 0.39 * eout(lin(t, WT('s8', '百分之三十九') - 0.6, WT('s8', '百分之三十九') + 0.2))
     ring(cv, (W / 2, 760), 170, f, COLD, o)
     stat(cv, W / 2, 750, '%d%%' % round(f * 100), '', o, size=90, col=COLD)
     label(cv, '约 3.5 万家老版本（ECC）客户中签约迁移的比例 · 2024 年底', W / 2, 980, 26, GREY, o, 'sans_med')
     if t > T('s9') - 0.2:
-        o9 = ease(lin(t, T('s9') - 0.2, T('s9') + 0.3)); x0, x1, y = 160, 920, 1100
+        o9 = ease(lin(t, T('s9') - 0.2, T('s9') + 0.3)) * (1 - o10); x0, x1, y = 160, 920, 1100
         L = layer(); line(L, (x0, y), (x1, y), 4); stroke_layer(cv, L, GREY, o9 * 0.7)
         for x, yr, d, col, key in ((x0 + 260, '2027', '主流维护结束', COLD, '二零二七'), (x1 - 40, '2030', '多付维护费可用到', GOLD, '二零三零')):
             oo = ease(lin(t, WT('s9', key) - 0.2, WT('s9', key) + 0.2)) * o9
             L = layer(); circle(L, (x, y), 12, fill=True); stroke_layer(cv, L, col, oo, glow=1.2)
             label(cv, yr, x, y - 45, 36, col, oo, 'oswald'); label(cv, d, x, y + 45, 26, WHITE, oo, 'sans_med')
-    if t > T('s10') - 0.2:
-        o10 = ease(lin(t, T('s10') - 0.2, T('s10') + 0.3)); dim(cv, 1 - 0.93 * o10)
+    if o10 > 0:
         big(cv, '宁可多付钱，也要晚点搬', W / 2, 680, 60, a=o10, color=WHITE, glow=0.2)
         s, oo = pop(t, HIT['pricing'] - 0.3, 0.5)
         big(cv, '多付的钱 = 定价权', W / 2, 820, 76, a=oo, scale=0.9 + 0.1 * s, grad=GOLDG, glow=0.6)
-    source(cv, 'Gartner（The Register 转述）；SAP 维护政策（延长维护加收 2%）', o, y=1330)
+    source(cv, 'Gartner（The Register 转述）；SAP 维护政策（延长维护加收 2%）', os_, y=1330)
 
 
 def sc_dcs(cv, t):
@@ -742,7 +752,7 @@ def sc_abuse(cv, t):
         o3 = ease(lin(t, T('v3') - 0.2, T('v3') + 0.3)); L = layer()
         for i, (n, key) in enumerate(nodes):
             ang = -math.pi / 2 + i * 2 * math.pi / 5; x, y = c[0] + 330 * math.cos(ang), c[1] + 260 * math.sin(ang)
-            if ease(lin(t, WT('v3', key) - 0.2, WT('v3', key) + 0.2)) > 0.5: line(L, c, (x, y), 3)
+            if ease(lin(t, WT('v3', key) - 0.2, WT('v3', key) + 0.2)) > 0.5: spoke(L, c, (x, y), 75)
         stroke_layer(cv, L, COLD, o3 * 0.8, glow=0.6)
         chip(cv, 'VMware', c[0], c[1], o3, COLD, 40, (0.08, 0.10, 0.14))
         for i, (n, key) in enumerate(nodes):
