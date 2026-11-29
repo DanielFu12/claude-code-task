@@ -52,7 +52,8 @@ def line_pitch(seg, sr):
 
 
 def analyse(wav, words):
-    y, sr = sf.read(wav); parts = split_lines(y, sr, words, IDS)
+    # 分析（逐句音高、响度 → 修正量）沿用原切点，fix_tail 只改输出切点：修好一处切句，不牵动整篇的修正量
+    y, sr = sf.read(wav); parts = split_lines(y, sr, words, IDS, fix=False)
     t = 0.0; rows = []
     for lid in IDS:
         seg, meta = parts[lid]; rows.append((t + meta['dur'] / 2, line_pitch(seg, sr), float(np.sqrt(np.mean(seg ** 2)) + 1e-9))); t += meta['dur']

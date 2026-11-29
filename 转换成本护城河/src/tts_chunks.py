@@ -100,7 +100,28 @@ def pitch_shift(y, sr, semis):
 def voiced(ch): return ch not in '，。、：；？！“”·,.:;?! '
 
 
-def split_lines(y, sr, words, lids):
+def fix_tail(y, sr, end, na):
+    """句尾字的时间戳偏短时（第 03 期“觉得值”只标了 0.04 秒），最低点可能落在这个字中间：
+    前半个字留在本句，后半截跑到下一句开头，中间隔着句间留白，听起来像被切断又冒出一截。
+    检查切点到下一句首字之间：如果先有一段声音、再有 ≥0.1 秒静音，这段声音属于本句，切点挪到那段静音中间。"""
+    h = int(0.01 * sr); p0, p1 = int(end * sr), int((na - 0.03) * sr)
+    if p1 - p0 < 15 * h: return end
+    d = np.array([20 * np.log10(np.sqrt(np.mean(y[p:p + h] ** 2)) + 1e-9) for p in range(p0, p1 - h + 1, h)])
+    loud = np.where(d > -40)[0]
+    if not len(loud) or loud[0] > 3: return end              # 切点后面一开始就是静音：原切点没问题
+    quiet = d < -44; runs = []; j = 0
+    while j < len(d):
+        if quiet[j]:
+            k = j
+            while k < len(d) and quiet[k]: k += 1
+            runs.append((j, k)); j = k
+        else: j += 1
+    runs = [(a, b) for a, b in runs if b - a >= 10 and a > loud[0]]
+    if not runs: return end
+    a, b = runs[0]; return (p0 + (a + b) / 2 * h) / sr
+
+
+def split_lines(y, sr, words, lids, fix=True):
     """按逐字时间戳把一段录音切成句（与 tts_take.py 相同的方法）"""
     text = ''.join(TXT[i] for i in lids)
     seq = []; off = 0.0; last = 0.0
@@ -131,6 +152,7 @@ def split_lines(y, sr, words, lids):
         if i + 1 < len(lids):
             na = spans[lids[i + 1]][0]; lo, hi = int(b * sr), int(max(b + 0.02, na - 0.03) * sr)
             end = (lo + int(np.argmin(env[lo:hi]))) / sr if hi > lo else (b + na) / 2
+            if fix: end = fix_tail(y, sr, end, na)
         else: end = min(len(y) / sr, b + 0.45)
         cuts[lid] = (start, end)
     out = {}; fade = int(0.012 * sr)
