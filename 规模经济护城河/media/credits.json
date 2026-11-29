@@ -1,0 +1,118 @@
+{
+ "solar_wall": {
+  "file": "File:Building a Great Solar Wall in China (153759 - 2 20241208 lrg).jpg",
+  "page": "https://earthobservatory.nasa.gov/images/153759",
+  "license": "Public domain",
+  "artist": "NASA Earth Observatory"
+ },
+ "byd_seal": {
+  "file": "File:BYD Seal IAA 2023 1X7A0026.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BYD_Seal_IAA_2023_1X7A0026.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Alexander-93",
+  "date": "2023-09-04"
+ },
+ "costco_int2": {
+  "file": "File:Costco Neihu Warehouse 1st Floor Food Area 20160320b.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Costco_Neihu_Warehouse_1st_Floor_Food_Area_20160320b.jpg",
+  "artist": "玄史生",
+  "license": "CC0"
+ },
+ "cleanroom": {
+  "file": "File:Semiconductor clean room.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg",
+  "license": "Public domain",
+  "artist": "Aileen Devlin/ Jefferson Lab from Newport News, USA",
+  "date": ""
+ },
+ "wafer": {
+  "file": "File:Silicon wafer close view.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Silicon_wafer_close_view.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Le hollandais volant",
+  "date": ""
+ },
+ "spin": {
+  "file": "File:Photoresist spin coating.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Photoresist_spin_coating.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sei",
+  "date": ""
+ },
+ "rider": {
+  "file": "File:Meituan food delivery worker waiting for green light 20240426204533.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meituan_food_delivery_worker_waiting_for_green_light_20240426204533.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "TurnOnTheNight",
+  "date": ""
+ },
+ "rider2": {
+  "file": "File:A JD.com food delivery worker in Daqing 20250601141557.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_JD.com_food_delivery_worker_in_Daqing_20250601141557.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "TurnOnTheNight",
+  "date": ""
+ },
+ "munger": {
+  "file": "File:Charlie Munger (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Charlie_Munger_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Nick",
+  "date": "2010-05-05 20:57"
+ },
+ "buffett_2015": {
+  "file": "File:Warren Buffett at the 2015 SelectUSA Investment Summit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg",
+  "artist": "USA International Trade Administration",
+  "license": "Public domain"
+ },
+ "csa_park": {
+  "file": "File:View of parked China Southern Airlines airplanes, seen from within Guangzhou Baiyun Airport Terminal 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_of_parked_China_Southern_Airlines_airplanes%2C_seen_from_within_Guangzhou_Baiyun_Airport_Terminal_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Mouryan",
+  "date": ""
+ },
+ "tsmc_fab": {
+  "file": "File:TSMC fabs in Hsinchu 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_fabs_in_Hsinchu_01.jpg",
+  "license": "CC BY 2.0",
+  "artist": "曾 成訓",
+  "date": ""
+ },
+ "spring": {
+  "file": "File:Spring Airlines Airbus A320 B-6708 at Shanghai Pudong June 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spring_Airlines_Airbus_A320_B-6708_at_Shanghai_Pudong_June_2025.jpg",
+  "license": "CC BY 4.0",
+  "artist": "4300streetcar",
+  "date": ""
+ },
+ "tsmc_12b": {
+  "file": "File:Building of Taiwan Semiconductor Manufacturing Fab 12B at dusk1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Building_of_Taiwan_Semiconductor_Manufacturing_Fab_12B_at_dusk1.jpg",
+  "license": "CC BY 2.0",
+  "artist": "曾 成訓",
+  "date": ""
+ },
+ "noodle": {
+  "file": "File:SZ Shenzhen Futian Hongling Middle Road shop Chinese Lanzhou Beef Noodle Restaurant March 2025 R12S 13.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Futian_Hongling_Middle_Road_shop_Chinese_Lanzhou_Beef_Noodle_Restaurant_March_2025_R12S_13.jpg",
+  "license": "CC0",
+  "artist": "AIOLIAN 2025",
+  "date": ""
+ },
+ "wmt_dc": {
+  "file": "File:Walmart Distribution Center 7035 trucks, Alachua.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Walmart_Distribution_Center_7035_trucks%2C_Alachua.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "Michael Rivera",
+  "date": ""
+ },
+ "wmt_dc2": {
+  "file": "File:Walmart distribution center in Tomah, Wisconsin.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Walmart_distribution_center_in_Tomah%2C_Wisconsin.jpg",
+  "license": "CC0",
+  "artist": "Wikideas1",
+  "date": ""
+ }
+}
