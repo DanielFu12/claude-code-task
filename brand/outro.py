@@ -68,16 +68,19 @@ def gold_ramp(h):
     return np.stack([np.interp(y, [s[0] for s in GOLD_STOPS], [s[1][c] for s in GOLD_STOPS]) for c in range(3)], 1).astype(np.float32) / 255
 
 
-def text_mask(s, font, size, track=0.0):
-    """单行文字的 alpha（float32，紧贴墨迹裁切）；track 为字距（字号的倍数）"""
+def text_mask(s, font, size, track=0.0, split=None):
+    """单行文字的 alpha（float32，紧贴墨迹裁切）；track 为字距（字号的倍数）。
+    split=i 时另外返回第 i 个字左缘在裁切后图里的横坐标（用于一行两种颜色）"""
     f = _font(font, size); pad = size
     w = int(sum(f.getlength(c) for c in s) + track * size * len(s) + 2 * pad); h = int(size * 2.2)
-    im = Image.new('L', (w, h), 0); d = ImageDraw.Draw(im); x = pad
-    for c in s:
+    im = Image.new('L', (w, h), 0); d = ImageDraw.Draw(im); x = pad; xsplit = None
+    for i, c in enumerate(s):
+        if i == split: xsplit = x
         d.text((x, h * 0.62), c, font=f, fill=255, anchor='ls'); x += f.getlength(c) + track * size
     a = np.asarray(im, np.float32) / 255
     ys, xs = np.nonzero(a > 0.01)
-    return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    m = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    return (m, xsplit - xs.min()) if split is not None else m
 
 
 def blit(cv, rgb, a, cx, cy, alpha=1.0, scale=1.0, add=False):
@@ -136,7 +139,7 @@ class Outro:
         self.logo_px = int(round((360 if vert else 290) * S))
         self.logo = load_logo(self.logo_px)
         self.f_brand = int(round((124 if vert else 112) * S)); self.f_en = int(round((40 if vert else 36) * S))
-        self.f_s1 = int(round((50 if vert else 42) * S)); self.f_s2 = int(round((42 if vert else 36) * S))
+        self.f_s = int(round((38 if vert else 44) * S))
         self.m_brand = text_mask('巴芒价值', 'serif_black', self.f_brand, 0.12)
         bw = self.m_brand.shape[1]
         # BUFFETT · MUNGER：逐字排版，最终两端对齐到主标题宽度
@@ -144,21 +147,27 @@ class Outro:
         self.en_masks = [text_mask(c, 'corm_med', self.f_en) if c.strip() else None for c in self.en_chars]
         self.en_adv = np.array([fe.getlength(c) for c in self.en_chars], np.float32)
         nat = self.en_adv.sum(); self.en_track = max(0.0, (bw - nat) / (len(self.en_chars) - 1))
-        self.m_s1 = text_mask('关注「巴芒价值」', 'serif_semi', self.f_s1, 0.10)
-        self.m_s2 = text_mask('传承大师智慧，领悟投资真谛', 'serif_semi', self.f_s2, 0.12)
+        # 关注语一行写完：“关注「巴芒价值」，”暖白，“传承大师智慧，领悟投资真谛”金色
+        SL = '关注「巴芒价值」，传承大师智慧，领悟投资真谛'
+        self.m_s, xs_ = text_mask(SL, 'serif_semi', self.f_s, 0.06, split=SL.index('传'))
+        h_, w_ = self.m_s.shape
+        warm = np.array([0.97, 0.95, 0.91], np.float32)[None, None] * np.ones((h_, w_, 1), np.float32)
+        gold = (gold_ramp(h_)[:, None, :] * 0.95 + 0.05) * np.ones((1, w_, 1), np.float32)
+        kx = np.clip((np.arange(w_, dtype=np.float32) - (xs_ - 0.3 * self.f_s)) / (0.3 * self.f_s), 0, 1)[None, :, None]
+        self.c_s = warm * (1 - kx) + gold * kx
+        if w_ > 0.92 * W: raise SystemExit('关注语超出画面宽度')
         self.g_brand = gold_ramp(self.m_brand.shape[0])[:, None, :] * np.ones((1, bw, 1), np.float32)
-        g1, g2, g3, g4, g5 = (int(round(v * S)) for v in ((54, 30, 64, 52, 26) if vert else (40, 22, 46, 40, 20)))
+        g1, g2, g3, g4 = (int(round(v * S)) for v in ((54, 30, 64, 46) if vert else (40, 22, 46, 38)))
         hl, hb, he = self.logo_px, self.m_brand.shape[0], self.f_en
-        h1, h2 = self.m_s1.shape[0], self.m_s2.shape[0]
-        tot = hl + g1 + hb + g2 + he + g3 + g4 + h1 + g5 + h2
+        h1 = self.m_s.shape[0]
+        tot = hl + g1 + hb + g2 + he + g3 + g4 + h1
         top = H / 2 - tot / 2 - (0.02 * H if vert else 0.0)
         self.y_logo = top + hl / 2
         self.y_brand = self.y_logo + hl / 2 + g1 + hb / 2
         self.y_en = self.y_brand + hb / 2 + g2 + he / 2
         self.y_line = self.y_en + he / 2 + g3
-        self.y_s1 = self.y_line + g4 + h1 / 2
-        self.y_s2 = self.y_s1 + h1 / 2 + g5 + h2 / 2
-        self.line_w = max(bw * 1.15, self.m_s2.shape[1] * 0.72)
+        self.y_s = self.y_line + g4 + h1 / 2
+        self.line_w = max(bw * 1.2, self.m_s.shape[1] * 0.62)
         # ── 背景：中心略亮的深蓝黑 + 暗角
         r = np.hypot((self.XX - self.cx) / W, (self.YY - self.cy) / H)
         base = mix((0.075, 0.085, 0.115), (0.022, 0.025, 0.035), np.clip(r / 0.75, 0, 1)[..., None])
@@ -353,18 +362,14 @@ class Outro:
             for sx_ in (-1, 1):                  # 两端的光点
                 g = np.exp(-(((self.XX - (self.cx + sx_ * hw)) ** 2 + (self.YY - self.y_line) ** 2) / (2 * (5 * S) ** 2)))
                 cv += g[..., None] * GOLD_HI * 1.6 * kl * (1 - 0.6 * lin(z, 0.6, 1.4))
-            for m_, yy, t0, col in ((self.m_s1, self.y_s1, 0.25, np.array([0.97, 0.95, 0.91], np.float32)),
-                                    (self.m_s2, self.y_s2, 0.60, None)):
-                k = eout(lin(z, t0, t0 + 0.75))
-                if k <= 0: continue
-                off = (1 - k) * (yy - self.y_line)        # 从金线下方浮出：初始位置贴着金线，超出金线以上的部分被遮住
-                y_now = yy - off; h = m_.shape[0]
+            k = eout(lin(z, 0.25, 1.05))
+            if k > 0:                                # 关注语一整行从金线下方浮出：起始位置贴着金线，超出金线的部分被遮住
+                m_ = self.m_s; yy = self.y_s
+                y_now = yy - (1 - k) * (yy - self.y_line); h = m_.shape[0]
                 top_cut = int(max(0, (self.y_line + 2 * S) - (y_now - h / 2)))
                 mm = m_.copy(); mm[:top_cut] = 0
-                rgb = col if col is not None else (gold_ramp(h)[:, None, :] * 0.95 + 0.05)
-                if rgb.ndim == 3: rgb = rgb * np.ones((1, m_.shape[1], 1), np.float32)
                 sh = soft_glow(mm, 5 * S); blit(cv, np.zeros(3, np.float32), np.clip(sh * 1.2, 0, 1), self.cx, y_now + 3 * S, k * 0.6)
-                blit(cv, rgb, mm, self.cx, y_now, k)
+                blit(cv, self.c_s, mm, self.cx, y_now, k)
         # 整体：缓慢推近 + 落定震动；暗角；淡出
         push = 1.0 + 0.035 * ease(lin(u, LAND, DUR))
         v = u - LAND; shk = (3.0 * S * math.exp(-v * 7) * math.sin(v * 95), 2.4 * S * math.exp(-v * 7) * math.cos(v * 81)) if v >= 0 else (0, 0)
