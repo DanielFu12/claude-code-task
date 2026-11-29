@@ -147,14 +147,11 @@ class Outro:
         self.en_masks = [text_mask(c, 'corm_med', self.f_en) if c.strip() else None for c in self.en_chars]
         self.en_adv = np.array([fe.getlength(c) for c in self.en_chars], np.float32)
         nat = self.en_adv.sum(); self.en_track = max(0.0, (bw - nat) / (len(self.en_chars) - 1))
-        # 关注语一行写完：“关注「巴芒价值」，”暖白，“传承大师智慧，领悟投资真谛”金色
+        # 关注语一整行（不换行），整行金色
         SL = '关注「巴芒价值」，传承大师智慧，领悟投资真谛'
-        self.m_s, xs_ = text_mask(SL, 'serif_semi', self.f_s, 0.06, split=SL.index('传'))
+        self.m_s = text_mask(SL, 'serif_semi', self.f_s, 0.06)
         h_, w_ = self.m_s.shape
-        warm = np.array([0.97, 0.95, 0.91], np.float32)[None, None] * np.ones((h_, w_, 1), np.float32)
-        gold = (gold_ramp(h_)[:, None, :] * 0.95 + 0.05) * np.ones((1, w_, 1), np.float32)
-        kx = np.clip((np.arange(w_, dtype=np.float32) - (xs_ - 0.3 * self.f_s)) / (0.3 * self.f_s), 0, 1)[None, :, None]
-        self.c_s = warm * (1 - kx) + gold * kx
+        self.c_s = (gold_ramp(h_)[:, None, :] * 0.95 + 0.05) * np.ones((1, w_, 1), np.float32)
         if w_ > 0.92 * W: raise SystemExit('关注语超出画面宽度')
         self.g_brand = gold_ramp(self.m_brand.shape[0])[:, None, :] * np.ones((1, bw, 1), np.float32)
         g1, g2, g3, g4 = (int(round(v * S)) for v in ((54, 30, 64, 46) if vert else (40, 22, 46, 38)))
