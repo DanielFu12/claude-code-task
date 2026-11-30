@@ -115,7 +115,7 @@ def sc_intro(cv, t):
 def sc_bikes(cv, t):
     bg(cv, t, (0.07, 0.06, 0.05))
     a = ease(lin(t, T('o2') - 0.3, T('o2') + 0.4))
-    pic(cv, 'bikes3', LX0, PY0, LX1, PY1, a, 1.0 + 0.06 * ease(lin(t, T('o2'), T('o4'))), edge=BIKE, sat=0.85, gain=0.85)
+    pic(cv, 'bikes2', LX0, PY0, LX1, PY1, a, 1.0 + 0.06 * ease(lin(t, T('o2'), T('o4'))), cy=0.45, edge=BIKE, sat=0.85, gain=0.85)
     x3 = ease(lin(t, T('o3') - 0.8, T('o3') - 0.3))
     o2 = a * (1 - x3)
     if o2 > 0.003:
@@ -135,7 +135,7 @@ def sc_bikes(cv, t):
         label(cv, counter(v), RX, 660, 90, GOLD_HI, oo * o3, 'oswald')
         label(cv, '同年年底 · 排队等着退 ofo 押金的人', RX, 760, 30, WHITE, oo * o3, 'sans_bold')
         source(cv, '美团 2018 年年报（自 2018-04-04 并表）；澎湃、浙江在线（2018-12）', o3)
-    cred(cv, ['bikes3'], a)
+    cred(cv, ['bikes2'], a)
 
 
 # ═══════════════════════ 引子 · 微信 ═══════════════════════

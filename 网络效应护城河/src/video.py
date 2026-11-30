@@ -371,7 +371,7 @@ def sc_intro(cv, t):
 def sc_bikes(cv, t):
     bg(cv, t, (0.07, 0.06, 0.05))
     a = ease(lin(t, T('o2') - 0.3, T('o2') + 0.4))
-    full(cv, 'bikes3', t, T('o2') - 0.3, T('o4'), a, sat=0.8, warm=0.15, gain=0.40)
+    full(cv, 'bikes2', t, T('o2') - 0.3, T('o4'), a, sat=0.8, warm=0.1, gain=0.38)
     shade(cv, 0.5, 0.85, 0.25)
     big(cv, '多一个骑车的人，', W / 2, 330, 62, a=a, color=WHITE, glow=0.2)
     big(cv, '别人并不会骑得更方便', W / 2, 420, 62, a=a, color=BIKE, glow=0.3)
@@ -388,7 +388,7 @@ def sc_bikes(cv, t):
     label(cv, counter(v), W / 2, 1070, 90, GOLD_HI, oo, 'oswald')
     label(cv, '同年年底 · 排队等着退 ofo 押金的人', W / 2, 1160, 30, WHITE, oo, 'sans_bold')
     source(cv, '美团 2018 年年报（自 2018-04-04 并表）；澎湃、浙江在线（2018-12）', o3, y=1300)
-    cred(cv, ['bikes3'], a, y=1345)
+    cred(cv, ['bikes2'], a, y=1345)
 
 
 # ── 引子 · 微信 ──
