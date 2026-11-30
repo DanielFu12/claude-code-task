@@ -2,13 +2,14 @@
 python3 src/fetch_embedded.py key=文件名 ...   → media/<key>.jpg，登记到 media/credits.json"""
 import os, re, sys, json, time, html, urllib.request, urllib.parse
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = os.path.join(ROOT, 'media')
-UA = {'User-Agent': 'BamanValueResearch/1.1 (educational video credits)'}
+UA = {'User-Agent': 'BamanValueShortFilm/1.0 (https://claude.ai/code; educational, low-volume) python-urllib'}
 def get(u):
     try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read()
     except Exception as e: print('  ', str(e)[:60], u[:110]); return None
 def strip(x): return re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', x))).strip()
 cp = os.path.join(OUT, 'credits.json'); cred = json.load(open(cp))
 for arg in sys.argv[1:]:
+    time.sleep(float(os.environ.get("GAP", "0")))
     key, name = arg.split('=', 1)
     if os.path.exists(os.path.join(OUT, key + '.jpg')): continue
     if key in cred and os.path.exists(os.path.join(OUT, key + '.jpg')): continue

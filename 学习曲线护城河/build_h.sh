@@ -13,5 +13,5 @@ ffmpeg -v error -y -f concat -safe 0 -i $WORK/hlist.txt -i $WORK/mix.wav -map 0:
 # 片尾同竖版：最后一句金句完整显示时（hits.json 的 logo 前 0.55 秒）接 brand/outro.py；两遍编码，控制在 95MB 内
 T0=$(python3 -c "import json;print(json.load(open('$WORK/hits.json'))['logo'] - 0.55)")
 KBPS=$(python3 -c "print(int(93 * 8192 / ($T0 + 12)) - 200)")
-python3 ../brand/outro.py apply $WORK/hmaster_crf20.mp4 $T0 "为什么人越多产品反而越有价值_横版.mp4" --audio $WORK/mix.wav --kbps $KBPS
-echo "done -> 为什么人越多产品反而越有价值_横版.mp4"
+python3 ../brand/outro.py apply $WORK/hmaster_crf20.mp4 $T0 "有些东西花钱也买不来_横版.mp4" --audio $WORK/mix.wav --kbps $KBPS
+echo "done -> 有些东西花钱也买不来_横版.mp4"

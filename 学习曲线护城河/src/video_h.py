@@ -1,4 +1,4 @@
-"""《为什么人越多，产品反而越有价值？｜网络效应》横版分镜（1920×1080 · 30fps）。
+"""《有些东西，花钱也买不来｜学习曲线与时间压缩不经济》横版分镜（1920×1080 · 30fps）。
 与竖版共用旁白、配乐、时间线、字幕切分和片尾粒子；每个场景按 16:9 重新构图。
 python3 src/video_h.py work still t1 t2 ... / chunk f0 f1 out.mp4 / nf / audit t0 t1 step out.json
 直接读竖版 work/ 里的时间线和 hits.json；抽帧输出为 work/hstill_*.png。
@@ -57,25 +57,16 @@ def cred(cv, keys, a):
 
 RX = 1400       # 右栏中心
 LX0, LX1, PY0, PY1 = 90, 860, 200, 760   # 左栏照片框
+SUPH = ring_pts(36, 1400, 530, 255, rot=-80)
 
 
-def prem_nav_h(cv, active, a, y=190, done=()):
-    for i, (n, _) in enumerate(PREMS):
-        x = W / 2 - 400 + i * 400; on = i == active; ok = i in done; c = PCOL[i]
+def gate_nav_h(cv, active, a, y=180, done=()):
+    for i, (n, _) in enumerate(GATES):
+        x = W / 2 - 420 + i * 420; on = i == active; ok = i in done; c = GCOL[i]
         col = c if (on or ok) else (0.40, 0.42, 0.48)
-        card(cv, x - 170, y - 32, x + 170, y + 32, mix(c, INK, 0.82) if on else (0.09, 0.09, 0.11), (0.95 if on else 0.7) * a,
+        card(cv, x - 180, y - 32, x + 180, y + 32, mix(c, INK, 0.82) if on else (0.09, 0.09, 0.11), (0.95 if on else 0.7) * a,
              col, r=32, glow=0.8 if on else 0.0)
         label(cv, '%s %s' % ('①②③'[i], n), x, y, 32 if on else 28, col, a * (1.0 if on or ok else 0.75), 'sans_black' if on else 'sans_bold')
-
-
-def pct_bar_h(cv, y, name, v, col, a, k=1.0, x0=1080, x1=1640, lo=-6, hi=6, lx=960, rx=1830):
-    xm = x0 + (x1 - x0) * (-lo) / (hi - lo)
-    label(cv, name, lx, y, 36, WHITE, a, 'sans_black', anchor='l')
-    L = layer(); line(L, (xm, y - 34), (xm, y + 34), 2); stroke_layer(cv, L, GREY, 0.6 * a)
-    vv = v * k; xe = xm + (x1 - x0) * vv / (hi - lo)
-    if abs(xe - xm) > 2:
-        L = layer(); rect(L, min(xm, xe), y - 22, max(xm, xe), y + 22, r=8); fill(cv, L, col, 0.95 * a)
-    label(cv, '%+.1f%%' % v if abs(v) > 0.05 else '持平', rx, y, 38, col, a * ease(k), 'oswald' if abs(v) > 0.05 else 'sans_black', anchor='r')
 
 
 def scorecard_h(cv, t, x0, y0, rows, a, w=1100, mx=330):
@@ -88,524 +79,634 @@ def scorecard_h(cv, t, x0, y0, rows, a, w=1100, mx=330):
             label(cv, note_, x0 + mx + 52, y, 28, GREY, o, 'sans_med', anchor='l')
 
 
-# ═══════════════════════ 引子 · 两样上亿人在用的东西 ═══════════════════════
-def sc_intro(cv, t):
+def quote_card_h(cv, who, lines, x0, y0, x1, a, size=40, col=GOLD, reveal=1.0):
+    h = 90 + len(lines) * size * 1.5
+    card(cv, x0, y0, x1, y0 + h, (0.08, 0.08, 0.10), 0.9 * a, col, glow=0.3)
+    label(cv, who, x0 + 36, y0 + 44, 26, col, a, 'sans_bold', anchor='l')
+    quote_block(cv, lines, x0 + 36, y0 + 92 + size * 0.5, size, a, 'serif_semi', WHITE, 1.5, reveal=reveal)
+
+
+# ═══════════════════════ 引子 · 第一场：液晶屏 ═══════════════════════
+LCDH_X = (960, 1820); LCDH_Y = (300, 620)
+
+
+def _lcdh(P): return [(yr_x(y, *LCD_YR, *LCDH_X), LCDH_Y[1] - (LCDH_Y[1] - LCDH_Y[0]) * v) for y, v in P]
+
+
+def sc_race_lcd(cv, t):
     bg(cv, t, (0.06, 0.06, 0.08))
     a = ease(lin(t, 0.0, 0.8))
-    label(cv, '2017 年', W / 2, 200, 38, GREY, a, 'sans_bold')
-    big(cv, '两样东西，都有上亿人在用', W / 2, 280, 56, a=a, color=WHITE, glow=0.2)
-    for i, (n, key, num, unit, note_, col, hk) in enumerate((
-            ('共享单车', '共享单车', '2.21', '亿', '用户（行业）', BIKE, 'bike_users'),
-            ('微信', '微信', '≈10', '亿', '每月在用', WXG, 'wx_users'))):
-        x0 = 140 + i * 860; o = ease(lin(t, WT('o1', key) - 0.3, WT('o1', key) + 0.3)) * a
-        if i == 0: pic(cv, 'bikes3', x0, 380, x0 + 420, 760, o, 1.0, edge=BIKE, sat=0.85, gain=0.85)
-        else:
-            card(cv, x0, 380, x0 + 420, 760, (0.07, 0.09, 0.08), 0.9 * o, WXG, glow=0.3)
-            web(cv, x0 + 210, 570, 180, 160, int(10 + 70 * ease(lin(t, WT('o1', '微信'), HIT['wx_users'] + 0.5))), o)
-        xs = x0 + 610
-        label(cv, n, xs, 440, 46, col, o, 'sans_black')
-        s, on = pop(t, HIT[hk] - 0.4, 0.5)
-        stat(cv, xs, 580, num, unit, on * o, col=col, size=100, usize=46)
-        label(cv, note_, xs, 680, 28, GREY, on * o, 'sans_med')
-    source(cv, 'CNNIC 第 41 次报告（2017 年 12 月，共享单车用户规模）；腾讯 2017 年四季度业绩（微信月活 9.886 亿）', a)
-    cred(cv, ['bikes3'], a)
+    x2 = ease(lin(t, T('o2') - 0.8, T('o2') - 0.3))
+    o1 = a * fo(x2)
+    if o1 > 0.003:
+        label(cv, '过去二十年', W / 2, 220, 40, GREY, o1, 'sans_bold')
+        big(cv, '两场用钱追的比赛', W / 2, 320, 76, a=o1, grad=GOLDG, glow=0.4)
+        for i, (n, d, ts) in enumerate((('第一场', '液晶屏', WT('o1', '两场') + 0.2), ('第二场', '芯片代工', WT('o1', '两场') + 0.6))):
+            o = ease(lin(t, ts, ts + 0.4)) * o1; x = W / 2 + (-380 if i == 0 else 380)
+            card(cv, x - 330, 430, x + 330, 590, (0.08, 0.08, 0.10), 0.9 * o, (KR, TS)[i], glow=0.3)
+            label(cv, n, x, 470, 30, GREY, o, 'sans_bold')
+            label(cv, d, x, 540, 48, WHITE, o, 'sans_black')
+        ok_ = ease(lin(t, WT('o1', '追的一方') - 0.3, WT('o1', '追的一方') + 0.3)) * o1
+        label(cv, '追的一方：都不缺钱，也都买得到最好的机器', W / 2, 720, 36, GOLD_HI, ok_, 'sans_bold')
+    o2 = a * fi(x2)
+    if o2 <= 0.003: return
+    if has('boe'): pic(cv, 'boe', LX0, PY0, LX1, PY1, o2, 1.0, edge=CN, sat=0.8, gain=0.8)
+    label(cv, '第一场 · 液晶屏', RX, 190, 44, WHITE, o2, 'sans_black')
+    L = layer(); line(L, (LCDH_X[0], LCDH_Y[1]), (LCDH_X[1], LCDH_Y[1]), 3); stroke_layer(cv, L, GREY, 0.7 * o2)
+    for yy in (1995, 2005, 2015, 2025): label(cv, str(yy), yr_x(yy, *LCD_YR, *LCDH_X), LCDH_Y[1] + 30, 24, GREY, o2, 'oswald')
+    kk = ease(lin(t, WT('o2', '韩国') - 0.3, WT('o2', '三十年') + 0.6))
+    kc = ease(lin(t, WT('o2', '中国大陆') - 0.2, HIT['caught'] + 0.6))
+    series(cv, _lcdh(KR_PTS), kk if kc < 0.01 else 0.62 + 0.38 * kc, KR, o2)
+    series(cv, _lcdh(CN_PTS), kc, CN, o2)
+    label(cv, '韩国：三星、LG', 960, 250, 28, KR, o2 * kk, 'sans_black', anchor='l')
+    label(cv, '中国大陆面板厂', 1830, 250, 28, CN, o2 * kc, 'sans_black', anchor='r')
+    for i, (yr, s, hk) in enumerate(((2022, '三星显示停掉最后一条液晶产线', 'sdc_exit'), (2025, 'LG 显示最后一座大尺寸液晶厂卖给 TCL 华星', 'lgd_sell'))):
+        s_, o = pop(t, HIT[hk] - 0.4, 0.5); y = 700 + i * 60
+        label(cv, str(yr), 960, y, 34, KR, o * o2, 'oswald', anchor='l')
+        label(cv, s, 1060, y, 28, WHITE, o * o2, 'sans_bold', anchor='l')
+    s_, o8 = pop(t, HIT['eighty'] - 0.4, 0.5)
+    card(cv, LX0, 640, LX1, 760, (0.06, 0.06, 0.08), 0.88 * o8 * o2, CN, glow=0.3)
+    stat(cv, 260, 700, '≈80%', '', o8 * o2, col=CN, size=80, usize=30)
+    label(cv, '全球液晶面板产能在中国大陆', 620, 700, 30, WHITE, o8 * o2, 'sans_bold')
+    source(cv, '曲线为产能示意；Omdia（产能口径，2026）；三星显示（2022-06）、LG 显示与 TCL 华星公告（2025）', o2)
+    if has('boe'): cred(cv, ['boe'], o2)
 
 
-# ═══════════════════════ 引子 · 共享单车 ═══════════════════════
-def sc_bikes(cv, t):
-    bg(cv, t, (0.07, 0.06, 0.05))
-    a = ease(lin(t, T('o2') - 0.3, T('o2') + 0.4))
-    pic(cv, 'bikes2', LX0, PY0, LX1, PY1, a, 1.0 + 0.06 * ease(lin(t, T('o2'), T('o4'))), cy=0.45, edge=BIKE, sat=0.85, gain=0.85)
-    x3 = ease(lin(t, T('o3') - 0.8, T('o3') - 0.3))
-    o2 = a * fo(x3)
-    if o2 > 0.003:
-        big(cv, '多一个骑车的人，', RX, 300, 58, a=o2, color=WHITE, glow=0.2)
-        big(cv, '别人并不会骑得更方便', RX, 390, 58, a=o2, color=BIKE, glow=0.3)
-        for i, (n, key) in enumerate((('一辆一辆地买车', '买车'), ('一趟一趟地搬车', '搬车'))):
-            chip(cv, n, RX, 540 + i * 110, ease(lin(t, WT('o2', key) - 0.3, WT('o2', key) + 0.2)) * o2, BIKE, 34)
-    o3 = a * fi(x3)
-    if o3 > 0.003:
-        s, om = pop(t, HIT['mobike'] - 0.4, 0.5)
-        chip(cv, '2018 · 美团 27 亿美元买下摩拜', RX, 240, om * o3, GOLD, 34)
-        s, ol = pop(t, HIT['loss'] - 0.4, 0.5)
-        stat(cv, RX, 400, '−45.5', '亿元', ol * o3, col=RED, size=120, usize=50, grad=REDG)
-        label(cv, '并表后九个月，摩拜贡献的亏损', RX, 500, 30, WHITE, ol * o3, 'sans_bold')
-        s, oo = pop(t, HIT['ofo'] - 0.6, 0.5)
-        v = 11190000 * ease(lin(t, HIT['ofo'] - 0.6, HIT['ofo'] + 1.6))
-        label(cv, counter(v), RX, 660, 90, GOLD_HI, oo * o3, 'oswald')
-        label(cv, '同年年底 · 排队等着退 ofo 押金的人', RX, 760, 30, WHITE, oo * o3, 'sans_bold')
-        source(cv, '美团 2018 年年报（自 2018-04-04 并表）；澎湃、浙江在线（2018-12）', o3)
-    cred(cv, ['bikes2'], a)
-
-
-# ═══════════════════════ 引子 · 微信 ═══════════════════════
-def sc_wechat(cv, t):
-    bg(cv, t, (0.05, 0.07, 0.06))
+# ═══════════════════════ 引子 · 第二场：3 纳米 ═══════════════════════
+def sc_race_chip(cv, t):
+    bg(cv, t, (0.06, 0.06, 0.08))
     a = ease(lin(t, T('o4') - 0.3, T('o4') + 0.4))
-    k = ease(lin(t, T('o4'), WT('o4', '大多数人')))
-    web(cv, 520, 480, 400, 300, int(8 + 82 * k), a)
-    chip(cv, '你', 520, 480 + 52, a, GOLD_HI, 26)
-    big(cv, '微信', RX, 230, 84, a=a, color=WXG, glow=0.4)
-    label(cv, '你认识的人每多一个在用，', RX, 330, 32, WHITE, a, 'sans_bold')
-    label(cv, '你能找到的人就多一个', RX, 380, 32, WHITE, a, 'sans_bold')
-    for i, n in enumerate(('家人', '同事', '客户')):
-        chip(cv, n, RX - 260 + i * 260, 480, ease(lin(t, WT('o4', n) - 0.2, WT('o4', n) + 0.3)) * a, WXG, 32)
-    for i, (yr, v, ts) in enumerate((('2017 年底', 9.886, T('o4')), ('2026 年 9 月', 14.49, HIT['wx_now'] - 0.2))):
-        yy = 620 + i * 90; kk = ease(lin(t, ts - 0.2, ts + 0.6))
-        label(cv, yr, 1010, yy, 28, GREY, a, 'sans_bold', anchor='l')
-        bar(cv, 1210, yy, 1640, v / 15 * kk, WXG if i else mix(WXG, GREY, 0.5), a, 34)
-        label(cv, '%.2f 亿' % v if i else '9.89 亿', 1840, yy, 34, WXG, a * kk, 'sans_black', anchor='r')
-    source(cv, '腾讯 2017 年四季度、2026 年三季度业绩：微信及 WeChat 合并月活', a)
+    xq = ease(lin(t, WT('o5', '二零二四年') - 0.8, WT('o5', '二零二四年') - 0.3))
+    kch = media(cv, t, T('o4') - 0.3, 'euv_anim', ('cleanroom',), LX0, PY0, LX1, PY1, a * fo(xq), off=12, sat=0.95, gain=1.0)
+    s_, oe = pop(t, HIT['euv'] - 0.5, 0.5)
+    chip(cv, '同一种机器：ASML 极紫外光刻机 · 一台一亿多欧元', (LX0 + LX1) / 2, PY1 - 50, oe * a * fo(xq), GOLD, 26)
+    oq = a * fi(xq)
+    if oq > 0.003:
+        if has('samsung_pt'): pic(cv, 'samsung_pt', LX0, PY0, LX1, 440, oq, 1.0, edge=SS, sat=0.7, gain=0.75)
+        quote_card_h(cv, '三星芯片业务负责人 全永铉 · 2024-10 · 公开致歉', ['“我们引起了外界', '对我们技术竞争力的担忧。”'], LX0, 470, LX1, oq, 40, SS)
+    label(cv, '第二场 · 芯片代工 · 3 纳米', RX, 190, 44, WHITE, a, 'sans_black')
+    ot = ease(lin(t, WT('o4', '六月三十日') - 0.4, WT('o4', '六月三十日') + 0.2)) * a
+    X0, X1, Y = 1000, 1800, 400
+    L = layer(); line(L, (X0, Y), (X1, Y), 3); stroke_layer(cv, L, GREY, 0.7 * ot)
+    label(cv, '2022.01', X0, Y + 34, 24, GREY, ot, 'oswald'); label(cv, '2022.12', X1, Y + 34, 24, GREY, ot, 'oswald')
+    for i, (n, frac, col, ts, yy) in enumerate((('三星 · 6 月 30 日宣布量产', 0.49, SS, WT('o4', '六月三十日'), Y - 60),
+                                                  ('台积电 · 12 月 29 日', 0.99, TS, HIT['first3'] - 0.2, Y + 90))):
+        o = ease(lin(t, ts - 0.2, ts + 0.3)) * ot; x = X0 + (X1 - X0) * frac
+        L = layer(); circle(L, (x, Y), 12, fill=True); fill(cv, L, col, o)
+        label(cv, n, min(max(x, 1130), 1680), yy, 30, col, o, 'sans_black')
+    s_, of = pop(t, HIT['first3'] - 0.4, 0.5)
+    label(cv, '早了半年', 1590, Y + 40, 26, SS, of * ot, 'sans_black')
+    label(cv, '全球芯片代工收入份额 · 2026 年第二季度', RX, 580, 26, GREY, a * ease(lin(t, HIT['share'] - 0.4, HIT['share'])), 'sans_bold')
+    for i, (n, v, txt, col, hk) in enumerate((('台积电', 72.5, '72.5%', TS, 'share'), ('三星', 5.9, '5.9%', SS, 'samsung6'))):
+        o = ease(lin(t, HIT[hk] - 0.4, HIT[hk] + 0.2)) * a; kb = ease(lin(t, HIT[hk] - 0.3, HIT[hk] + 0.9)); y = 650 + i * 80
+        label(cv, n, 960, y, 34, col, o, 'sans_black', anchor='l')
+        bar(cv, 1110, y, 1660, v / 80 * kb, col, o, 40)
+        label(cv, txt, 1830, y, 36, col, o * kb, 'oswald', anchor='r')
+    source(cv, '三星（2022-06-30）、台积电（2022-12-29）公告；集邦咨询；彭博、韩国中央日报（2024-10-08）', a)
+    if oq > 0.003 and has('samsung_pt'): cred(cv, ['samsung_pt'], oq)
+    else: cred(cv, [kch], a * fo(xq))
 
 
 # ═══════════════════════ 引子 · 对照 ═══════════════════════
 def sc_contrast(cv, t):
     bg(cv, t, (0.06, 0.06, 0.07))
-    a = ease(lin(t, T('o5') - 0.3, T('o5') + 0.3))
-    for i, (n, d, col, ts) in enumerate((('共享单车', '人越多，越要往里砸钱', BIKE, WT('o5', '越要往里')),
-                                           ('微信', '人越多，越离不开', WXG, HIT['contrast']))):
-        x0 = 120 + i * 860; o = ease(lin(t, ts - 0.5, ts + 0.1)) * a
-        card(cv, x0, 200, x0 + 820, 740, mix(col, INK, 0.88), 0.92 * o, col, glow=0.4)
-        label(cv, n, x0 + 410, 270, 48, col, o, 'sans_black')
-        label(cv, d, x0 + 410, 350, 38, WHITE, o, 'sans_bold')
-        axes(cv, x0 + 90, 430, x0 + 730, 680, o, '人数', '成本' if i == 0 else '价值')
-        curve(cv, x0 + 90, 440, x0 + 710, 672, (lambda u: u) if i == 0 else (lambda u: u ** 1.8), ease(lin(t, ts - 0.2, ts + 1.2)), col, o)
-    o6 = ease(lin(t, T('o6') - 0.2, T('o6') + 0.3))
-    big(cv, '差别在哪？', W / 2, 850, 60, a=o6, grad=GOLDG, glow=0.5)
+    a = ease(lin(t, T('o6') - 0.3, T('o6') + 0.3))
+    label(cv, '同样是砸钱、买机器去追', W / 2, 200, 36, GREY, a, 'sans_bold')
+    for i, (n, d, mk, col, ts) in enumerate((('液晶屏', '追上了', '✓', TEAL, WT('o6', '一场追上了')),
+                                             ('3 纳米芯片代工', '怎么也追不上', '✗', RED, HIT['contrast']))):
+        x0 = 140 + i * 860; o = ease(lin(t, ts - 0.4, ts + 0.2)) * a
+        card(cv, x0, 280, x0 + 780, 560, mix(col, INK, 0.88), 0.92 * o, col, glow=0.4)
+        label(cv, n, x0 + 60, 360, 42, WHITE, o, 'sans_black', anchor='l')
+        label(cv, d, x0 + 60, 470, 50, col, o, 'sans_black', anchor='l')
+        check(cv, x0 + 680, 420, mk, o, 64)
+    o6 = ease(lin(t, WT('o6', '差在哪') - 0.3, WT('o6', '差在哪') + 0.2))
+    big(cv, '差在哪？', W / 2, 720, 84, a=o6, grad=GOLDG, glow=0.5)
 
 
 # ═══════════════════════ 片名 ═══════════════════════
 def sc_title(cv, t):
     bg(cv, t, (0.10, 0.08, 0.06)); t0 = HIT['title']; u = t - t0
-    DUST.draw(cv, t, GOLD, 0.34)
-    if 0 <= u < 1.2:
-        L = layer(); circle(L, (W / 2, CY), 700 + 700 * eout(u / 1.2), 6 * (1 - u / 1.2) + 1)
-        stroke_layer(cv, L, GOLD_HI, (1 - u / 1.2) * 0.8, glow=2.0, add=True)
-    k = ease(lin(u, 0.0, 1.0))
-    L = layer(); rect(L, W / 2 - 720, CY - 300, W / 2 + 720, CY + 330, fill=False, w=5, r=8)
-    stroke_layer(cv, L, GOLD, 0.55 * k, glow=1.2, add=True)
+    dust(cv, t, GOLD, 0.34)
+    k = ease(lin(u, 0.0, 1.2)); yl = 560
+    L = layer(); line(L, (W / 2 - 640 * k, yl), (W / 2 + 640 * k, yl), 3); stroke_layer(cv, L, GOLD, 0.7 * k, glow=1.2, add=True)
+    L = layer()
+    for i in range(33):
+        x = W / 2 - 640 + i * 40
+        if abs(x - W / 2) <= 640 * k: line(L, (x, yl), (x, yl - (16 if i % 5 == 0 else 8)), 2)
+    stroke_layer(cv, L, GOLD, 0.6 * k)
     s, o = pop(t, t0, 0.5); sc_ = 1.10 - 0.10 * s
-    big(cv, '为什么人越多，产品反而越有价值？', W / 2, CY - 120, 76, a=o, scale=sc_, grad=GOLDG, glow=0.6)
+    big(cv, '有些东西，花钱也买不来', W / 2, 420, 104, a=o, scale=sc_, grad=GOLDG, glow=0.6)
     s2, o2 = pop(t, t0 + 0.6, 0.5)
-    big(cv, '网络效应', W / 2, CY + 60, 78, a=o2, scale=0.9 + 0.1 * s2, color=WHITE, fname='serif_black', glow=0.2, track=0.25)
-    label(cv, 'NETWORK EFFECTS', W / 2, CY + 160, 28, GOLD, o2 * 0.85, 'corm_med', track=0.25)
-    label(cv, '《企业的护城河》第 06 期', W / 2, CY + 220, 26, GREY, o2 * 0.85, 'sans_med')
+    big(cv, '学习曲线与时间压缩不经济', W / 2, 660, 64, a=o2, scale=0.9 + 0.1 * s2, color=WHITE, fname='serif_black', glow=0.2, track=0.12)
+    label(cv, 'LEARNING CURVES & TIME COMPRESSION', W / 2, 745, 26, GOLD, o2 * 0.85, 'corm_med', track=0.2)
+    label(cv, '《企业的护城河》第 07 期', W / 2, 805, 28, GREY, o2 * 0.85, 'sans_med')
     if 0 <= u < 0.35: cv += np.asarray((1.0, 0.85, 0.6), np.float32) * (1 - u / 0.35) ** 2 * 0.55
 
 
-# ═══════════════════════ 01 · 一部电话 ═══════════════════════
-def sc_phone(cv, t):
+# ═══════════════════════ 01 · 学习曲线：赖特 → 自由轮 ═══════════════════════
+def sc_curve(cv, t):
     bg(cv, t, (0.06, 0.06, 0.08))
     a = ease(lin(t, T('p1') - 0.25, T('p1') + 0.4))
-    xB = ease(lin(t, T('p4') - 0.8, T('p4') - 0.3))
-    if xB < 0.999:
-        oA = a * fo(xB)
-        n = 1; kk = 1.0
-        for key, m in (('two', 2), ('ten', 10), ('hundred', 100)):
-            if t >= HIT[key] - 0.15: n = m; kk = ease(lin(t, HIT[key] - 0.15, HIT[key] + (0.4 if m < 50 else 1.4)))
-        phone_net(cv, n, 560, 500, 320, oA, kk)
-        lines = n * (n - 1) // 2
-        big(cv, '%d 部电话' % n, RX, 280, 64, a=oA, color=WHITE, glow=0.2)
-        stat(cv, RX, 440, '{:,}'.format(int(round(lines * kk))), '条线', oA, col=GOLD, size=110, usize=48)
-        if n == 1: label(cv, '一点用都没有：找不到人可以打', RX, 600, 36, GREY, oA * ease(lin(t, HIT['one'] - 0.4, HIT['one'] + 0.2)), 'sans_bold')
-        o3 = ease(lin(t, T('p3') - 0.2, T('p3') + 0.3)) * oA
-        label(cv, '电话的价值，不在听筒里，', RX, 640, 40, GOLD_HI, o3, 'sans_black')
-        label(cv, '在另一头的人', RX, 710, 40, GOLD_HI, o3, 'sans_black')
-        source(cv, '两两相连的线数 = n(n−1)/2', oA * ease(lin(t, HIT['two'], HIT['two'] + 0.5)))
-        if xB <= 0.001: return
-    oB = a * fi(xB) * (1 - ease(lin(t, T('p7') - 0.8, T('p7') - 0.3)))
-    if oB > 0.003:
-        label(cv, '网络效应的第一性原理', W / 2, 190, 32, GREY, oB, 'sans_bold')
-        big(cv, '你得到的价值', W / 2 - 560, 300, 56, a=oB, color=WHITE, glow=0.2)
-        label(cv, '=', W / 2 - 330, 300, 56, WHITE, oB, 'sans_black')
-        card(cv, 720, 240, 1150, 360, mix(BLUE, INK, 0.85), 0.92 * oB, BLUE, glow=0.3)
-        label(cv, '产品本身', 935, 300, 42, BLUE, oB, 'sans_black')
-        label(cv, '+', 1200, 300, 56, WHITE, oB, 'sans_black')
-        card(cv, 1250, 240, 1680, 360, mix(GOLD, INK, 0.85), 0.92 * oB, GOLD, glow=0.5)
-        label(cv, '另一头的人', 1465, 300, 42, GOLD, oB, 'sans_black')
-        o5 = ease(lin(t, T('p5') - 0.2, T('p5') + 0.3)) * oB
-        for i, (n, f1, ts) in enumerate((('单车 · 手电筒', 0.92, T('p5')), ('电话 · 微信', 0.08, WT('p5', '电话')))):
-            yy = 450 + i * 100; oo = ease(lin(t, ts - 0.2, ts + 0.4)) * o5
-            label(cv, n, 420, yy, 34, WHITE, oo, 'sans_black', anchor='l')
-            L = layer(); rect(L, 720, yy - 26, 720 + 960 * f1, yy + 26, r=8); fill(cv, L, BLUE, 0.95 * oo)
-            L = layer(); rect(L, 720 + 960 * f1 + 4, yy - 26, 1680, yy + 26, r=8); fill(cv, L, GOLD, 0.95 * oo)
-        ok_ = ease(lin(t, WT('p5', '网络效应') - 0.3, WT('p5', '网络效应') + 0.3)) * oB
-        label(cv, '网络效应：多来一个人，里面的人得到的就多一点', W / 2, 660, 34, GOLD_HI, ok_, 'sans_bold')
-        s, o6 = pop(t, HIT['not_users'] - 0.4, 0.5)
-        big(cv, '用户多 ≠ 网络效应', W / 2 - 300, 790, 62, a=o6 * oB, grad=GOLDG, glow=0.5)
-        label(cv, '新来的人对老用户有用，这才是网络效应', W / 2 + 420, 790, 34, WHITE, o6 * oB * ease(lin(t, WT('p6', '新来的人') - 0.3, WT('p6', '新来的人') + 0.2)), 'sans_bold')
-        source(cv, '对应经济学里的“独立价值 + 网络价值”（Katz & Shapiro, 1985）；公式与三个前提为本片的归纳', oB)
-    oC = a * ease(lin(t, T('p7') - 0.25, T('p7') + 0.1))
-    if oC <= 0.003: return
-    label(cv, '网络效应成为护城河的三个前提', W / 2, 200, 40, WHITE, oC, 'sans_black')
-    for i, (n, d) in enumerate(PREMS):
-        s, o = pop(t, HIT['prem%d' % i] - 0.3, 0.5); x = W / 2 - 600 + i * 600; c = PCOL[i]
-        card(cv, x - 270, 290, x + 270, 640, mix(c, INK, 0.85), 0.92 * o * oC, c, glow=0.5)
-        label(cv, '①②③'[i], x, 380, 60, c, o * oC, 'sans_black')
-        label(cv, n, x, 480, 46, c, o * oC, 'sans_black')
-        label(cv, d, x, 560, 28, WHITE, o * oC, 'sans_med')
-    o8 = ease(lin(t, T('p8') - 0.2, T('p8') + 0.3)) * oC
-    label(cv, '只是用户多：一个都保证不了', W / 2, 770, 42, GOLD_HI, o8, 'sans_black')
-
-
-# ═══════════════════════ 02 · 平方，还是没那么多？ ═══════════════════════
-CHH = (1060, 300, 1800, 800)
-
-
-def sc_metcalfe(cv, t):
-    bg(cv, t, (0.06, 0.06, 0.08))
-    a = ease(lin(t, T('q1') - 0.3, T('q1') + 0.4))
-    x2 = ease(lin(t, T('q2') - 0.8, T('q2') - 0.3)); x3 = ease(lin(t, T('q3') - 0.8, T('q3') - 0.3))
+    x2 = ease(lin(t, T('p2') - 0.8, T('p2') - 0.3)); x3 = ease(lin(t, T('p3') - 0.8, T('p3') - 0.3))
     o1 = a * fo(x2)
     if o1 > 0.003:
-        pic(cv, 'metcalfe', 90, 200, 400, 560, o1, 1.0, cy=0.35, edge=GOLD, sat=0.8, gain=0.9)
-        xt = 440 if has('metcalfe') else 120
-        label(cv, '梅特卡夫定律', xt, 240, 50, GOLD, o1, 'serif_black', anchor='l')
-        label(cv, '罗伯特·梅特卡夫', xt, 330, 34, WHITE, o1, 'sans_bold', anchor='l')
-        label(cv, '以太网的发明人之一', xt, 385, 28, GREY, o1, 'sans_med', anchor='l')
-        s, o = pop(t, HIT['metcalfe'] - 0.4, 0.5)
-        label(cv, '网络的价值 ∝ 用户数²', xt, 480, 40, GOLD_HI, o * o1, 'sans_black', anchor='l')
-        s, o4 = pop(t, HIT['four'] - 0.4, 0.5)
-        chip(cv, '用户 ×2 → 价值 ×4', xt + 170, 580, o4 * o1, GOLD, 32)
-        source(cv, '约 1980 年为推销以太网所作；“定律”一名来自 George Gilder（Forbes ASAP, 1993）', o1)
-        cred(cv, ['metcalfe'], o1)
+        label(cv, '1936 · 飞机工程师 T. P. 赖特', 470, 230, 34, GREY, o1, 'sans_bold')
+        big(cv, '累计产量每翻一番', 470, 340, 62, a=o1, color=WHITE, glow=0.2)
+        big(cv, '每架工时降掉一截', 470, 440, 62, a=o1 * ease(lin(t, HIT['wright'] - 0.4, HIT['wright'])), grad=GOLDG, glow=0.4)
+        s_, o = pop(t, HIT['twenty'] - 0.4, 0.5)
+        label(cv, '后来常用的数字：', 470, 590, 32, GREY, o * o1, 'sans_bold')
+        label(cv, '每翻一番，降两成左右', 470, 650, 40, GOLD_HI, o * o1, 'sans_black')
+        X0, YB, HB = 1000, 800, 520
+        L = layer(); line(L, (X0 - 30, YB), (1840, YB), 3); stroke_layer(cv, L, GREY, 0.7 * o1)
+        for i, n in enumerate((1, 2, 4, 8, 16, 32, 64)):
+            x = X0 + 30 + i * 125; v = 0.8 ** i; ki = ease(lin(t, HIT['wright'] - 0.6 + i * 0.22, HIT['wright'] - 0.2 + i * 0.22))
+            L = layer(); rect(L, x - 42, YB - HB * v * ki, x + 42, YB, r=6); fill(cv, L, mix(GOLD, WATER, i / 7), 0.9 * o1 * ki)
+            label(cv, str(n), x, YB + 32, 26, GREY, o1 * ki, 'oswald')
+            label(cv, '%d%%' % round(100 * v), x, YB - HB * v - 28, 24, WHITE, o1 * ki * ease(lin(t, HIT['twenty'] - 0.4, HIT['twenty'])), 'oswald')
+        label(cv, '累计产量（架）', 1840, YB + 70, 26, GREY, o1, 'sans_med', anchor='r')
+        label(cv, '每架工时', X0 - 30, YB - HB - 60, 26, GREY, o1, 'sans_med', anchor='l')
+        source(cv, 'Wright, “Factors Affecting the Cost of Airplanes”, 1936；“约 20%”为后来的通行经验数；柱高为示意', o1)
     o2 = a * fi(x2) * fo(x3)
     if o2 > 0.003:
-        card(cv, 90, 200, 960, 420, (0.08, 0.08, 0.10), 0.92 * o2, TEAL, glow=0.3)
-        label(cv, '2006 · IEEE Spectrum', 130, 250, 26, TEAL, o2, 'sans_bold', anchor='l')
-        label(cv, '《梅特卡夫定律是错的》', 130, 320, 48, WHITE, o2, 'serif_black', anchor='l')
-        label(cv, 'Briscoe · Odlyzko（数学家）· Tilly', 130, 380, 26, GREY, o2, 'sans_med', anchor='l')
-        of = ease(lin(t, HIT['family'] - 0.3, HIT['family'] + 0.3)) * o2
-        ox = ease(lin(t, WT('q2', '陌生人') - 0.3, WT('q2', '陌生人') + 0.3)) * o2
-        for i, (n, w_, oo) in enumerate((('你 — 家人', 12, of), ('你 — 陌生人', 2, ox))):
-            yy = 520 + i * 100
-            label(cv, n, 120, yy, 34, WHITE, oo, 'sans_black', anchor='l')
-            L = layer(); line(L, (440, yy), (940, yy), w_); stroke_layer(cv, L, GOLD, oo, glow=0.6)
-        source(cv, 'Briscoe, Odlyzko, Tilly,《Metcalfe’s Law is Wrong》, IEEE Spectrum, 2006-07：价值约按 n·log n 增长；举例为本片的说明', o2)
-    oc = a * fo(x3)
-    if oc > 0.003:
-        axes(cv, *CHH, oc)
-        curve(cv, CHH[0], CHH[1], CHH[2] - 20, CHH[3] - 10, lambda u: u * u, ease(lin(t, HIT['metcalfe'] - 0.2, HIT['metcalfe'] + 1.4)), GOLD, oc)
-        label(cv, 'n²', CHH[2] + 4, CHH[1] + 10, 34, GOLD, oc * ease(lin(t, HIT['metcalfe'] + 0.8, HIT['metcalfe'] + 1.4)), 'oswald')
-        ks = ease(lin(t, HIT['slower'] - 1.2, HIT['slower'] + 0.4))
-        curve(cv, CHH[0], CHH[1], CHH[2] - 20, CHH[3] - 10, lambda u: u * (1 + math.log(1 + 9 * u)) / (1 + math.log(10)) * 0.55, ks, TEAL, oc * fi(x2))
-        label(cv, 'n·log n', CHH[2] + 4, CHH[3] - 330, 28, TEAL, oc * fi(x2) * ease(lin(t, HIT['slower'], HIT['slower'] + 0.4)), 'oswald')
+        kl = pick('liberty_ways', 'liberty_loc', 'liberty_launch')
+        pic(cv, kl, LX0, PY0, LX1, PY1, o2, 1.0, edge=GOLD, sat=0.6, gain=0.9)
+        s_, ol = pop(t, HIT['liberty'] - 0.4, 0.5)
+        label(cv, '二战“自由轮”', RX, 250, 52, GOLD, ol * o2, 'serif_black')
+        label(cv, '同一套图纸 · 2,700 多艘', RX, 330, 34, WHITE, ol * o2, 'sans_bold')
+        label(cv, '造一艘船要多少天', RX, 450, 28, GREY, o2 * ease(lin(t, HIT['l200'] - 0.5, HIT['l200'])), 'sans_med')
+        for i, (n, d, v, col, hk) in enumerate((('最早的几艘', '200 多天', 230, RED, 'l200'), ('1943 年', '40 天左右', 40, TEAL, 'l40'))):
+            o = ease(lin(t, HIT[hk] - 0.4, HIT[hk] + 0.2)) * o2; kb = ease(lin(t, HIT[hk] - 0.3, HIT[hk] + 0.8)); y = 540 + i * 110
+            label(cv, n, 960, y, 32, WHITE, o, 'sans_black', anchor='l')
+            bar(cv, 1170, y, 1640, v / 240 * kb, col, o, 44)
+            label(cv, d, 1830, y, 32, col, o, 'sans_black', anchor='r')
+        source(cv, '1941–1945 年共 2,710 艘；首批约 230 天，1943 年中位数 39 天（维基百科、史密森学会）', o2)
+        cred(cv, [kl], o2)
     o3 = a * fi(x3)
     if o3 > 0.003:
-        big(cv, '两边并不矛盾', W / 2, 230, 60, a=o3, color=WHITE, glow=0.2)
-        label(cv, '人多，确实能让网络更值钱', 560, 400, 38, WHITE, o3, 'sans_bold')
-        s, o = pop(t, HIT['reconcile'] - 0.4, 0.5)
-        big(cv, '值钱的，是你在乎的那些线', 560, 520, 56, a=o * o3, grad=GOLDG, glow=0.5)
-        web(cv, 1440, 480, 320, 200, 40, o3 * 0.9, GOLD)
-        o4 = ease(lin(t, WT('q3', '所以') - 0.3, WT('q3', '所以') + 0.3)) * o3
-        label(cv, '看一张网：不只看有多少人，要看人和人之间有没有往来', W / 2, 800, 34, GOLD_HI, o4, 'sans_bold')
+        kk_ = media(cv, t, T('p3') - 0.6, 'liberty_rivet', ('liberty_keel', 'liberty_launch', 'liberty_loc'), LX0, PY0, LX1, PY1, o3, sat=0.6, gain=0.85)
+        s_, o = pop(t, HIT['curve'] - 0.4, 0.5)
+        big(cv, '学习曲线', RX, 260, 96, a=o * o3, grad=GOLDG, glow=0.6)
+        for i, n in enumerate(('工人更熟练', '工装更顺手', '返工更少')):
+            chip(cv, n, RX - 300 + i * 300, 420, ease(lin(t, WT('p3', n) - 0.3, WT('p3', n) + 0.2)) * o3, WATER, 30)
+        oo = ease(lin(t, WT('p3', '经验不是') - 0.3, WT('p3', '经验不是') + 0.3)) * o3
+        label(cv, '经验不是想出来的，', RX, 580, 44, WHITE, oo, 'sans_black')
+        label(cv, '是一件一件做出来的', RX, 660, 44, GOLD_HI, oo * ease(lin(t, WT('p3', '做出来的') - 0.5, WT('p3', '做出来的'))), 'sans_black')
+        cred(cv, [kk_], o3)
 
 
-# ═══════════════════════ 03 · 前提一：互相有用 ═══════════════════════
-def sc_mutual(cv, t):
+# ═══════════════════════ 01 · 浴缸；巴菲特 ═══════════════════════
+def sc_tub(cv, t):
+    bg(cv, t, (0.06, 0.06, 0.08))
+    a = ease(lin(t, T('p4') - 0.3, T('p4') + 0.4))
+    x5 = ease(lin(t, T('p5') - 0.8, T('p5') - 0.3))
+    o1 = a * fo(x5)
+    if o1 > 0.003:
+        label(cv, '1989 · 战略学者 迪里克斯 & 库尔', 520, 200, 32, GREY, o1, 'sans_bold')
+        ot = ease(lin(t, HIT['tub'] - 0.6, HIT['tub'])) * o1
+        ts_ = HIT['splash'] - 1.5; hard = ease(lin(t, ts_, ts_ + 0.8))
+        lvl = 0.12 + 0.34 * ease(lin(t, HIT['tub'] - 0.5, ts_)) + 0.16 * ease(lin(t, ts_, T('p5')))
+        tub(cv, 520, 560, 640, 280, lvl, ot, t, tap=0.25 + 0.75 * hard, splash=hard)
+        big(cv, '优势像浴缸里的水', RX, 260, 60, a=ot, color=WHITE, glow=0.2)
+        for i, (n, ts, col) in enumerate((('钱 = 水龙头', HIT['tub'] + 0.6, GREY), ('拧得越猛，溅出去的越多', HIT['splash'] - 0.3, RED))):
+            label(cv, n, RX, 380 + i * 70, 34, col, ease(lin(t, ts - 0.3, ts + 0.2)) * o1, 'sans_bold')
+        oi = ease(lin(t, WT('p4', '投入翻一倍') - 0.3, WT('p4', '投入翻一倍') + 0.2)) * o1
+        label(cv, '投入 ×2  →  攒下的经验 远不到 ×2', RX, 540, 34, WHITE, oi, 'sans_black')
+        s_, oc = pop(t, HIT['tcd'] - 0.5, 0.5)
+        big(cv, '时间压缩不经济', RX, 680, 70, a=oc * o1, grad=GOLDG, glow=0.5)
+        label(cv, 'TIME COMPRESSION DISECONOMIES', RX, 760, 24, GOLD, oc * o1 * 0.85, 'corm_med', track=0.15)
+        source(cv, 'Dierickx & Cool, Management Science, 1989；“溅出去”是本片的形象说法', o1)
+    o2 = a * fi(x5)
+    if o2 > 0.003:
+        pic(cv, 'buffett_2015', 0, 0, 860, H, o2, 1.0, cy=0.3, sat=0.8, gain=0.85); side_fade(cv, 860)
+        rv = ease(lin(t, T('p5') + 0.8, WT('p5', '一个孩子', end=True)))
+        quote_card_h(cv, '巴菲特 · 1985 年致股东信', ['不管多有才华、多努力，', '有些事就是需要时间：', '你没法让九个女人同时怀孕，', '一个月就生出一个孩子。'],
+                     920, 220, 1830, o2, 44, GOLD, reveal=rv)
+        source(cv, '伯克希尔 1985 年致股东信（原语境：对大都会收购 ABC 要有耐心）', o2)
+        cred(cv, ['buffett_2015'], o2)
+
+
+# ═══════════════════════ 01 · 公式 → 三星 → 三关 ═══════════════════════
+def sc_formula(cv, t):
+    bg(cv, t, (0.06, 0.06, 0.08))
+    a = ease(lin(t, T('p6') - 0.3, T('p6') + 0.4))
+    x8 = ease(lin(t, T('p8') - 0.8, T('p8') - 0.3))
+    o1 = a * fo(x8)
+    if o1 > 0.003:
+        label(cv, '这一期的第一性原理', W / 2, 190, 32, GREY, o1, 'sans_bold')
+        big(cv, '对手要追上你，要补两样', W / 2, 270, 56, a=o1, color=WHITE, glow=0.2)
+        only = ease(lin(t, HIT['only'] - 0.4, HIT['only'] + 0.2))
+        for i, (n, d, col, hk) in enumerate((('钱买得到的', '机器 · 厂房 · 技术授权', TEAL, 'buy'), ('只能一年一年攒的', '经验', GOLD, 'earn'))):
+            s_, o = pop(t, HIT[hk] - 0.4, 0.5); x0 = 120 + i * 880; dimk = 1 - 0.55 * only if i == 0 else 1.0
+            card(cv, x0, 340, x0 + 800, 540, mix(col, INK, 0.86), 0.92 * o * o1 * dimk, col, glow=0.3 + 0.6 * only * i)
+            label(cv, n, x0 + 50, 405, 44, col, o * o1 * dimk, 'sans_black', anchor='l')
+            label(cv, d, x0 + 50, 480, 34, WHITE, o * o1 * dimk, 'sans_bold', anchor='l')
+            if i == 1: tub(cv, x0 + 640, 445, 170, 90, 0.55, o * o1, t, edge=GOLD)
+        label(cv, '+', W / 2, 440, 56, WHITE, o1 * ease(lin(t, HIT['earn'] - 0.4, HIT['earn'])), 'sans_black')
+        label(cv, '时间能不能成为护城河，只看这一项', 1400, 600, 32, GOLD_HI, only * o1, 'sans_black')
+        o7 = ease(lin(t, T('p7') - 0.3, T('p7') + 0.2)) * o1
+        if o7 > 0.003:
+            label(cv, '三星', 140, 720, 38, SS, o7, 'sans_black', anchor='l')
+            bar(cv, 300, 720, 900, 1.0, TEAL, o7, 40); label(cv, '买得到的：补齐了', 600, 780, 26, TEAL, o7, 'sans_bold')
+            kg = ease(lin(t, HIT['samsung_gap'] - 0.4, HIT['samsung_gap'] + 0.3))
+            bar(cv, 1000, 720, 1780, 0.35, GOLD, o7, 40)
+            L = layer(); rect(L, 1000 + 780 * 0.35 + 6, 700, 1780, 740, fill=False, w=3, r=20); stroke_layer(cv, L, RED, o7 * kg, glow=0.6)
+            label(cv, '只能攒的：差距全在这里', 1390, 780, 26, RED, o7 * kg, 'sans_bold')
+        source(cv, '“买得到的 + 只能攒的”与三关为本片的归纳；依据 Dierickx & Cool（1989）、Helmer《7 Powers》', o1)
+    o2 = a * fi(x8)
+    if o2 <= 0.003: return
+    s_, oh = pop(t, HIT['not_history'] - 0.5, 0.5)
+    big(cv, '历史悠久 ≠ 时间壁垒', W / 2, 220, 72, a=oh * o2, grad=GOLDG, glow=0.5)
+    label(cv, '你做了很久，不代表对手也要熬很久', W / 2, 315, 34, WHITE, oh * o2, 'sans_bold')
+    label(cv, '时间成为护城河，要过三关', W / 2, 410, 36, WHITE, o2 * ease(lin(t, WT('p8', '三关') - 0.3, WT('p8', '三关') + 0.2)), 'sans_black')
+    for i, (n, d) in enumerate(GATES):
+        s_, o = pop(t, HIT['gate%d' % i] - 0.3, 0.5); x = W / 2 - 600 + i * 600; c = GCOL[i]
+        card(cv, x - 270, 490, x + 270, 760, mix(c, INK, 0.85), 0.92 * o * o2, c, glow=0.5)
+        label(cv, '①②③'[i], x, 560, 56, c, o * o2, 'sans_black')
+        label(cv, n, x, 640, 46, c, o * o2, 'sans_black')
+        label(cv, d, x, 710, 26, WHITE, o * o2, 'sans_med')
+
+
+# ═══════════════════════ 02 · 第一关 ═══════════════════════
+def sc_gate1(cv, t):
     bg(cv, t, (0.06, 0.06, 0.08))
     a = ease(lin(t, T('a1') - 0.3, T('a1') + 0.4))
-    prem_nav_h(cv, 0, a)
-    x3 = ease(lin(t, T('a3') - 0.8, T('a3') - 0.3)); x5 = ease(lin(t, T('a5') - 0.8, T('a5') - 0.3))
+    gate_nav_h(cv, 0, a)
+    x3 = ease(lin(t, T('a3') - 0.8, T('a3') - 0.3)); x4 = ease(lin(t, T('a4') - 0.8, T('a4') - 0.3)); x5 = ease(lin(t, T('a5') - 0.8, T('a5') - 0.3))
     o1 = a * fo(x3)
     if o1 > 0.003:
-        big(cv, 'Visa 和万事达：刷卡这张网，有两头', W / 2, 300, 52, a=o1, grad=GOLDG, glow=0.4)
-        ol = ease(lin(t, WT('a2', '拿卡的人') - 0.3, WT('a2', '拿卡的人') + 0.3)) * o1
-        orr = ease(lin(t, WT('a2', '收卡的商户') - 0.3, WT('a2', '收卡的商户') + 0.3)) * o1
-        label(cv, '拿卡的人', 460, 400, 40, GOLD, ol, 'sans_black')
-        dots(cv, 290, 470, 8, 5, 48, 40, ol, on=GOLD)
-        label(cv, '收卡的商户', 1460, 400, 40, TEAL, orr, 'sans_black')
-        dots(cv, 1290, 470, 8, 5, 48, 40, orr, on=TEAL)
-        oa = ease(lin(t, WT('a2', '商户越要') - 0.3, WT('a2', '商户越要') + 0.3)) * o1
-        ob = ease(lin(t, WT('a2', '这张卡越好用') - 0.6, WT('a2', '这张卡越好用'))) * o1
-        L = layer(); arrow(L, (760, 520), (1160, 520), 5, 20); stroke_layer(cv, L, GOLD, oa, glow=0.8)
-        L = layer(); arrow(L, (1160, 620), (760, 620), 5, 20); stroke_layer(cv, L, TEAL, ob, glow=0.8)
-        s, o2 = pop(t, HIT['two_sided'] - 0.4, 0.5)
-        label(cv, '两头的人互不认识，却在互相拉动', W / 2, 800, 40, GOLD_HI, o2 * o1, 'sans_black')
-    o3 = a * fi(x3) * fo(x5)
+        s_, oy = pop(t, HIT['yield'] - 0.4, 0.5)
+        big(cv, '良率', 360, 330, 80, a=oy * o1, grad=GOLDG, glow=0.4)
+        label(cv, '一片晶圆上做出来的芯片，', 360, 430, 30, WHITE, oy * o1, 'sans_bold')
+        label(cv, '能用的占多少', 360, 480, 30, WHITE, oy * o1, 'sans_bold')
+        o2 = ease(lin(t, T('a2') - 0.3, T('a2') + 0.3)) * o1
+        label(cv, '几百上千道工序、前后几个月', 360, 580, 28, GREY, o2, 'sans_med')
+        label(cv, '哪一道差一点，整颗都可能报废', 360, 630, 28, GREY, o2, 'sans_med')
+        two = ease(lin(t, WT('a2', '同样一片晶圆') - 0.4, WT('a2', '同样一片晶圆') + 0.3))
+        for i, (yl, n, col) in enumerate(((0.9, '良率 90%', TEAL), (0.45, '良率 45%', RED))):
+            if i == 1 and two < 0.01: continue
+            cx = 1300 + (-240 if i == 0 else 240) * two; oo = o1 if i == 0 else o1 * two
+            wafer(cv, cx, 450, 200, yl, oo, ease(lin(t, T('a1') + 0.5 + i * 0.6, T('a2') + 1.5 + i * 0.6)), seed=3 + i, good=GOLD)
+            label(cv, n, cx, 690, 32, col, oo * two if i == 0 else oo, 'sans_black')
+        s_, od = pop(t, HIT['double'] - 0.5, 0.5)
+        label(cv, '每颗好芯片的成本', 360, 740, 28, GREY, od * o1, 'sans_bold')
+        for i, (n, v, col) in enumerate((('×1', 0.45, TEAL), ('×2', 0.9, RED))):
+            x = 1060 + i * 480
+            bar(cv, x - 170, 780, x + 170, v, col, od * o1, 34)
+            label(cv, n, x + 220, 780, 34, col, od * o1, 'oswald')
+        source(cv, '示意：每颗好芯片成本 = 晶圆成本 ÷ 好芯片数（晶圆成本相同）；工序数为行业通行量级', o1)
+    o3 = a * fi(x3) * fo(x4)
     if o3 > 0.003:
-        label(cv, 'Visa · 2026 财年', 520, 290, 40, WHITE, o3, 'serif_black')
-        s, ov = pop(t, HIT['visa'] - 0.4, 0.5)
-        kv(cv, '支付凭证', ('52', '亿张卡'), 430, ov * o3, col=GOLD, vsize=72, x=300)
-        s, om = pop(t, WT('a3', '两亿多个') - 0.4, 0.5)
-        kv(cv, '可以刷的商户网点', ('2', '亿多个'), 430, om * o3, col=TEAL, vsize=72, x=740)
-        s, oi = pop(t, WT('a3', '净收入') - 0.3, 0.5)
-        kv(cv, '净收入', ('459', '亿美元'), 620, oi * o3, col=WHITE, vsize=66, x=300)
-        s, on = pop(t, WT('a3', '净利润') - 0.3, 0.5)
-        kv(cv, '净利润（GAAP）', ('235', '亿美元'), 620, on * o3, col=WHITE, vsize=66, x=740)
-        s, og = pop(t, HIT['margin'] - 0.5, 0.5)
-        label(cv, '每收 100 美元，净赚 51 美元', 520, 790, 42, GOLD_HI, og * o3, 'sans_black')
-        o4 = ease(lin(t, T('a4') - 0.2, T('a4') + 0.3)) * o3
-        card(cv, 1060, 330, 1830, 760, (0.08, 0.08, 0.10), 0.92 * o4, RED, glow=0.3)
-        label(cv, '新对手：两头都要从零开始', 1445, 420, 38, WHITE, o4, 'sans_black')
-        oc = ease(lin(t, HIT['chicken'] - 0.6, HIT['chicken'] + 0.2)) * o4
-        label(cv, '没有商户收 → 没人愿意办卡', 1445, 540, 34, GREY, o4, 'sans_bold')
-        label(cv, '没人办卡 → 商户也不会收', 1445, 640, 34, GREY, oc, 'sans_bold')
-        source(cv, 'Visa 2026 财年业绩（SEC 8-K，2026-10-27）及业绩会；235 ÷ 459 ≈ 51%（自算）', o3)
-    o5 = a * fi(x5)
-    if o5 > 0.003:
-        pic(cv, 'bikes3', LX0, 270, LX1, 780, o5, 1.0, edge=BIKE, sat=0.8, gain=0.8)
-        s, on = pop(t, HIT['nobody'] - 0.4, 0.5)
-        label(cv, '另一头没有人，只有公司的车', RX, 320, 42, BIKE, on * o5, 'sans_black')
-        o6 = ease(lin(t, T('a6') - 0.2, T('a6') + 0.3)) * o5
-        axes(cv, 1000, 420, 1480, 680, o6, '用户数', '成本')
-        curve(cv, 1000, 440, 1460, 670, lambda u: u, ease(lin(t, T('a6'), HIT['cost'] + 0.3)), RED, o6)
-        for i, n in enumerate(('买车', '修车', '搬车')):
-            chip(cv, n, 1680, 450 + i * 90, ease(lin(t, WT('a6', n) - 0.2, WT('a6', n) + 0.2)) * o6, BIKE, 30)
-        s, oo = pop(t, HIT['is_net'] - 0.5, 0.5)
-        label(cv, '人多，只是各用各的；互相有用，才是一张网', RX, 790, 36, GOLD_HI, oo * o5, 'sans_black')
-        cred(cv, ['bikes3'], o5)
-
-
-# ═══════════════════════ 04 · 前提二：圈子够密 ═══════════════════════
-def sc_dense(cv, t):
-    bg(cv, t, (0.06, 0.06, 0.08))
-    a = ease(lin(t, T('b1') - 0.3, T('b1') + 0.4))
-    prem_nav_h(cv, 1, a, done=(0,))
-    x2 = ease(lin(t, T('b2') - 0.8, T('b2') - 0.3)); x4 = ease(lin(t, T('b4') - 0.8, T('b4') - 0.3)); x6 = ease(lin(t, T('b6') - 0.8, T('b6') - 0.3))
-    o1 = a * fo(x2)
-    if o1 > 0.003:
-        L = layer(); rr = np.random.default_rng(3)
-        for x, y in zip(rr.uniform(120, 1000, 140), rr.uniform(300, 820, 140)): circle(L, (x, y), 6, fill=True)
-        fill(cv, L, (0.36, 0.38, 0.42), 0.8 * o1)
-        oc = o1 * ease(lin(t, WT('b1', '你在乎的人') - 0.3, WT('b1', '你在乎的人') + 0.3))
-        L = layer(); circle(L, (560, 560), 150, 4); stroke_layer(cv, L, GOLD, oc, glow=1.0)
-        for p in ring_pts(8, 560, 560, 95):
-            L = layer(); circle(L, p, 12, fill=True); fill(cv, L, GOLD_HI, oc)
-        label(cv, '你', 560, 560, 34, GOLD_HI, o1, 'sans_black')
-        big(cv, '有用的，是你在乎的人', RX, 480, 56, a=o1, grad=GOLDG, glow=0.4)
-        label(cv, '不是网里一共有多少人', RX, 580, 36, WHITE, o1, 'sans_bold')
-    o2 = a * fi(x2) * fo(x4)
-    if o2 > 0.003:
-        pic(cv, 'harvard', LX0, 270, LX1, 780, o2, 1.0, edge=GOLD, sat=0.85, gain=0.85)
-        big(cv, 'Facebook · 2004', RX, 300, 54, a=o2, color=WHITE, glow=0.2)
-        for i, (d, n, ts) in enumerate((('2004.2', '哈佛', HIT['harvard']), ('2004.3', '斯坦福 · 哥伦比亚 · 耶鲁', WT('b2', '斯坦福')),
-                                         ('2004.5', '已到 32 所大学', HIT['schools']))):
-            yy = 400 + i * 75; oo = ease(lin(t, ts - 0.3, ts + 0.3)) * o2
-            label(cv, d, 1000, yy, 32, GOLD, oo, 'oswald', anchor='l')
-            label(cv, n, 1180, yy, 32, WHITE, oo, 'sans_bold', anchor='l')
-        s, oh = pop(t, HIT['half'] - 0.4, 0.5)
-        chip(cv, '上线一个月：哈佛一半以上的本科生注册', RX, 670, oh * o2, GOLD, 30)
-        ok_ = ease(lin(t, WT('b3', '先在') - 0.3, WT('b3', '先在') + 0.3)) * o2
-        label(cv, '先在小圈子里做密，再一圈一圈往外扩', RX, 780, 32, GOLD_HI, ok_, 'sans_black')
-        source(cv, '《哈佛深红报》2004；Harvard Magazine；2004 年 5 月已覆盖 32 所大学', o2)
-        cred(cv, ['harvard'], o2)
-    o4 = a * fi(x4) * fo(x6)
-    if o4 > 0.003:
-        s, od = pop(t, HIT['date'] - 0.4, 0.5)
-        label(cv, '2019.1.15', 500, 300, 80, GOLD, od * o4, 'oswald')
-        label(cv, '三款聊天软件同一天发布', 500, 390, 34, WHITE, od * o4, 'sans_bold')
-        for i, (n, who) in enumerate(APPS):
-            x = 230 + i * 270
-            chip(cv, n, x, 490, o4 * od, GOLD if i == 0 else GREY, 30)
-            label(cv, who, x, 555, 24, GREY, o4 * od, 'sans_med')
-        s, oy = pop(t, HIT['douyin'] - 0.4, 0.5)
-        label(cv, '多闪背后：抖音日活 2.5 亿', 500, 650, 36, GOLD_HI, oy * o4, 'sans_black')
-        o5 = ease(lin(t, T('b5') - 0.2, T('b5') + 0.3)) * o4
-        card(cv, 1000, 250, 1380, 700, (0.08, 0.08, 0.10), 0.92 * o5, GOLD, glow=0.2)
-        label(cv, '多闪', 1190, 300, 30, GOLD, o5, 'sans_black')
-        oe = ease(lin(t, HIT['empty'] - 0.6, HIT['empty'])) * o5
-        label(cv, '另一头', 1190, 450, 30, GREY, oe, 'sans_med'); label(cv, '没有你要找的人', 1190, 500, 30, GREY, oe, 'sans_bold')
-        card(cv, 1440, 250, 1820, 700, (0.07, 0.09, 0.08), 0.92 * o5, WXG, glow=0.4)
-        label(cv, '微信', 1630, 300, 30, WXG, o5, 'sans_black')
-        for i, n in enumerate(('家人', '同事', '客户')):
-            chip(cv, n, 1630, 410 + i * 85, ease(lin(t, WT('b5', n) - 0.2, WT('b5', n) + 0.2)) * o5, WXG, 26)
-        o11 = ease(lin(t, WT('b5', '同一年') - 0.3, WT('b5', '同一年') + 0.3)) * o4
-        label(cv, '2019.11：多闪改成专给抖音好友聊天的应用', 1410, 790, 30, WHITE, o11, 'sans_bold')
-        source(cv, '每日经济新闻、新京报（2019-01-15）；36 氪', o4)
-    o6 = a * fi(x6)
-    if o6 > 0.003:
-        big(cv, '人多 ≠ 密', 560, 450, 96, a=o6, grad=GOLDG, glow=0.6)
-        s, o = pop(t, HIT['dense'] - 0.4, 0.5)
-        label(cv, '网络的价值，是一个圈子一个圈子算的', 560, 620, 38, WHITE, o * o6, 'sans_black')
-        for i, (cx, cy) in enumerate(((1200, 420), (1560, 470), (1380, 700))):
-            L = layer(); circle(L, (cx, cy), 120, 3); stroke_layer(cv, L, PCOL[1], 0.8 * o * o6, glow=0.6)
-            for p in ring_pts(7, cx, cy, 75, 20 * i):
-                L = layer(); circle(L, p, 10, fill=True); fill(cv, L, mix(PCOL[1], WHITE, 0.3), o * o6)
-
-
-# ═══════════════════════ 05 · 前提三：很难两头用 ═══════════════════════
-def sc_multi(cv, t):
-    bg(cv, t, (0.06, 0.06, 0.08))
-    a = ease(lin(t, T('c1') - 0.3, T('c1') + 0.4))
-    prem_nav_h(cv, 2, a, done=(0, 1))
-    x4 = ease(lin(t, T('c4') - 0.8, T('c4') - 0.3)); x7 = ease(lin(t, T('c7') - 0.8, T('c7') - 0.3))
-    o1 = a * fo(x4)
-    if o1 > 0.003:
-        out = ease(lin(t, WT('c2', '一个人走不了') - 0.4, WT('c2', '一个人走不了') + 0.6)) * (1 - ease(lin(t, WT('c2', '一群人') - 0.2, WT('c2', '一群人') + 0.4)))
-        pts = ring_pts(12, 470, 530, 190)
-        L = layer(); circle(L, (470, 530), 190, 2); stroke_layer(cv, L, WXG, 0.5 * o1)
-        L = layer(); L2 = layer()
-        for i, p in enumerate(pts):
-            if i == 3: circle(L2, (p[0] + 200 * out, p[1] - 40 * out), 16, fill=True)
-            else: circle(L, p, 16, fill=True)
-        fill(cv, L, WXG, 0.95 * o1); fill(cv, L2, mix(WXG, GREY, out), 0.95 * o1)
-        label(cv, '你', 470, 530, 34, GOLD_HI, o1, 'sans_black')
-        big(cv, '想换掉微信？', RX, 290, 58, a=o1, color=WHITE, glow=0.2)
-        for i, n in enumerate(('工作群', '家长群', '亲戚群')):
-            chip(cv, n, RX - 280 + i * 280, 390, ease(lin(t, WT('c2', n) - 0.2, WT('c2', n) + 0.2)) * o1, WXG, 30)
-        s, oc = pop(t, HIT['circle'] - 0.5, 0.5)
-        label(cv, '对手撬走一个人没有用，要撬走一整圈', RX, 490, 34, GOLD_HI, oc * o1, 'sans_black')
-        o3 = ease(lin(t, T('c3') - 0.2, T('c3') + 0.3)) * o1
-        card(cv, 1000, 570, 1820, 800, (0.08, 0.08, 0.10), 0.92 * o3, GOLD, glow=0.2)
-        label(cv, '2013 · 阿里巴巴“来往”', 1040, 625, 32, GOLD, o3, 'sans_black', anchor='l')
-        label(cv, '据报道：每位员工拉 100 个外部用户', 1040, 690, 28, WHITE, o3 * ease(lin(t, HIT['laiwang'] - 0.6, HIT['laiwang'])), 'sans_bold', anchor='l')
-        label(cv, '没能撬动微信 · 两年后改名', 1040, 748, 26, GREY, o3 * ease(lin(t, HIT['renamed'] - 0.6, HIT['renamed'])), 'sans_med', anchor='l')
-        source(cv, '《中国企业家》、前瞻网转述（2013）；科技日报（2015-11，更名点点虫）', o3)
-    o4 = a * fi(x4) * fo(x7)
-    if o4 > 0.003:
-        ov = ease(lin(t, HIT['delivery'] - 0.4, HIT['delivery'] + 0.4)) * o4
-        venn(cv, 520, 560, 170, ('美团', '饿了么', '京东'), (GOLD, BLUE, RED), ov)
-        s, on = pop(t, HIT['overlap'] - 0.5, 0.5)
-        card(cv, 340, 530, 700, 630, (0.06, 0.06, 0.08), 0.97 * min(1, 2 * on) * o4, GOLD_HI, r=20, glow=0.3)
-        stat(cv, 520, 580, '7761', '万', on * o4, col=GOLD_HI, size=64, usize=30)
-        big(cv, '外卖：每一头都能用好几家', RX, 300, 50, a=o4, color=WHITE, glow=0.2)
-        label(cv, '2025 年 · 三个 App 同时在用的人', RX, 420, 32, WHITE, on * o4, 'sans_bold')
-        label(cv, '7761 万 · 一年 +32.4%', RX, 480, 34, GOLD_HI, on * o4, 'sans_black')
-        label(cv, '商家也一样：很多店同时开在几个平台上', RX, 580, 30, GREY, ease(lin(t, WT('c5', '商家也一样') - 0.3, WT('c5', '商家也一样') + 0.2)) * o4, 'sans_med')
-        s, os_ = pop(t, HIT['subsidy'] - 0.5, 0.5)
-        label(cv, '对手拿着补贴，一个一个地拉', RX, 720, 38, GOLD_HI, os_ * o4, 'sans_black')
-        source(cv, 'QuestMobile《2025 即时零售行业流量竞争分析报告》（2025-07）', o4)
-    o7 = a * fi(x7)
-    if o7 > 0.003:
-        for i, (h, d, col) in enumerate((('用户走不开', '对手就要撬一整圈', TEAL), ('大家都能两头用', '护城河就有了缺口', RED))):
-            x0 = 160 + i * 820; s, o = pop(t, (T('c7') if i == 0 else HIT['gap']) - 0.4, 0.5)
-            card(cv, x0, 330, x0 + 780, 700, mix(col, INK, 0.86), 0.92 * o * o7, col, glow=0.4)
-            label(cv, h, x0 + 390, 450, 50, col, o * o7, 'sans_black')
-            label(cv, '→ ' + d, x0 + 390, 570, 40, WHITE, o * o7, 'sans_bold')
-
-
-# ═══════════════════════ 06 · 中国考题 ═══════════════════════
-def sc_china(cv, t):
-    bg(cv, t, (0.07, 0.07, 0.08))
-    if t < T('g5') - 0.3:
-        o1 = ease(lin(t, T('g1') - 0.3, T('g1') + 0.3)) * (1 - ease(lin(t, T('g2') - 0.3, T('g2'))))
-        big(cv, '带着三个前提，看两家中国公司', W / 2, CY - 60, 58, a=o1, color=WHITE, glow=0.2)
-        for i, (n, _) in enumerate(PREMS): chip(cv, '%s %s' % ('①②③'[i], n), W / 2 - 400 + i * 400, CY + 80, o1, PCOL[i], 30)
-        o2 = ease(lin(t, T('g2') - 0.2, T('g2') + 0.3))
-        if t < T('g4') - 0.2:
-            pic(cv, 'yiwu_gate', LX0, PY0, LX1, PY1, o2, 1.0, edge=GOLD, sat=0.85, gain=0.85)
-            big(cv, '小商品城', RX, 220, 76, a=o2, grad=GOLDG, glow=0.4)
-            for i, (num, unit, n, key) in enumerate((('8', '万多', '商位', '八万多个商位'), ('210', '多万', '种商品', '二百一十多万'), ('233', '个', '国家和地区', '二百三十三'))):
-                x = RX - 300 + i * 300; s, o = pop(t, WT('g2', key) - 0.3, 0.5)
-                stat(cv, x, 340, num, unit, o * o2, col=GOLD, size=66, usize=30)
-                label(cv, n, x, 410, 26, GREY, o * o2, 'sans_med')
-            o3 = ease(lin(t, T('g3') - 0.2, T('g3') + 0.3))
-            label(cv, '采购商', RX - 280, 510, 34, GOLD, o3, 'sans_black'); label(cv, '商户', RX + 280, 510, 34, TEAL, o3, 'sans_black')
-            L = layer(); arrow(L, (RX - 160, 495), (RX + 180, 495), 4, 16); arrow(L, (RX + 180, 530), (RX - 160, 530), 4, 16); stroke_layer(cv, L, GOLD_HI, o3, glow=0.6)
-            s, ost = pop(t, HIT['stall'] - 0.4, 0.5)
-            label(cv, '商户付摊位钱，买的就是这张网', RX, 620, 32, WHITE, ost * o3, 'sans_bold')
-            s, om = pop(t, HIT['yiwu_margin'] - 0.6, 0.5)
-            label(cv, '2025 年 · 市场经营收入 52.55 亿元', RX, 710, 32, GOLD_HI, om, 'sans_black')
-            label(cv, '毛利率 82.93%', RX, 770, 32, GOLD_HI, om, 'sans_black')
-            source(cv, '中国新闻网（2026-06）；小商品城 2025 年年报；233 个国家和地区为义乌市口径', o2)
-            cred(cv, ['yiwu_gate'], o2)
-            return
-        o4 = ease(lin(t, T('g4') - 0.2, T('g4') + 0.3))
-        big(cv, '小商品城', W / 2, 200, 70, a=o4, grad=GOLDG, glow=0.4)
-        rows = (('互相有用', '✓', '采购商和商户互相拉动', WT('g4', '互相有用')),
-                ('圈子够密', '✓', '几万家商户挤在同一个地方', WT('g4', '圈子够密')),
-                ('很难两头用', '?', '也可以同时在网上成交', HIT['yiwu_q']))
-        scorecard_h(cv, t, 90, 290, rows, o4, w=1020, mx=320)
-        s, ob = pop(t, WT('g4', '十五点二八亿元') - 0.4, 0.5)
-        label(cv, '把这张网搬到线上', 1500, 350, 34, WHITE, ob, 'sans_bold')
-        stat(cv, 1500, 470, '15.28', '亿元', ob, col=TEAL, size=96, usize=44)
-        label(cv, '2025 年 · 以 Chinagoods 为主的贸易服务', 1500, 570, 26, GREY, ob, 'sans_med')
-        label(cv, '收入 +107%', 1500, 620, 26, GREY, ob, 'sans_med')
-        source(cv, '小商品城 2025 年年报（同比 +106.83%）', o4)
-        return
-    a = ease(lin(t, T('g5') - 0.3, T('g5') + 0.4))
-    big(cv, '携程', W / 2, 200, 80, a=a, grad=GOLDG, glow=0.4)
-    if t < T('g7') - 0.2:
-        label(cv, '住客 ⇄ 酒店：也是一张两头的网', 520, 330, 34, WHITE, a, 'sans_bold')
-        s, oc = pop(t, HIT['ctrip'] - 0.4, 0.5)
-        stat(cv, 520, 470, '261', '亿元', oc, col=GOLD, size=110, usize=48)
-        label(cv, '2025 年 · 住宿预订收入', 520, 570, 28, GREY, oc, 'sans_med')
-        label(cv, '最大的一块生意', 520, 620, 28, GREY, oc, 'sans_med')
-        o6 = ease(lin(t, T('g6') - 0.2, T('g6') + 0.3))
-        card(cv, 980, 280, 1830, 830, (0.09, 0.07, 0.07), 0.92 * o6, RED, glow=0.3)
-        label(cv, '2026.7 · 市场监管总局认定', 1405, 340, 30, RED, o6, 'sans_black')
-        for i, (n, key) in enumerate((('要求部分酒店和它独家合作', '独家合作'), ('强制一些酒店给它“全网最低价”', '全网最低价'))):
-            label(cv, n, 1405, 420 + i * 62, 32, WHITE, ease(lin(t, WT('g6', key) - 0.3, WT('g6', key) + 0.2)) * o6, 'sans_bold')
-        s, of = pop(t, HIT['fine'] - 0.4, 0.5)
-        stat(cv, 1405, 610, '51.79', '亿元', of * o6, col=RED, size=90, usize=40, grad=REDG)
-        label(cv, '罚没', 1405, 680, 26, GREY, of * o6, 'sans_med')
-        s, orp = pop(t, HIT['reply'] - 0.6, 0.5)
-        label(cv, '携程：诚恳接受、坚决服从', 1405, 740, 28, GOLD_HI, orp * o6, 'sans_bold')
-        label(cv, '整改首项：下线独家合作模式', 1405, 790, 28, GOLD_HI, orp * o6, 'sans_bold')
-        source(cv, '携程 2025 年全年业绩；市场监管总局通报、携程回应（2026-07-25）', a)
-        return
-    o7 = ease(lin(t, T('g7') - 0.2, T('g7') + 0.3))
-    rows = (('互相有用', '✓', '住客多，酒店越要上', T('g7')),
-            ('圈子够密', '✓', '酒店多，住客越能挑', T('g7') + 0.4),
-            ('很难两头用', '?', '酒店能同时上好几个平台', T('g7') + 0.8))
-    scorecard_h(cv, t, 90, 290, rows, o7, w=1020, mx=320)
-    s, orr = pop(t, HIT['risk'] - 0.5, 0.5)
-    card(cv, 1170, 300, 1830, 640, mix(RED, INK, 0.86), 0.92 * orr, RED, glow=0.4)
-    label(cv, '要靠规定拦着', 1500, 380, 40, WHITE, orr, 'sans_black')
-    label(cv, '就不是护城河，而是风险', 1500, 470, 44, RED, orr, 'serif_black')
-    label(cv, '不拦了以后守不守得住？', 1500, 555, 28, GREY, orr * ease(lin(t, WT('g7', '不拦了') - 0.3, WT('g7', '不拦了') + 0.2)), 'sans_med')
-    label(cv, '还要再看几年', 1500, 600, 28, GREY, orr * ease(lin(t, WT('g7', '不拦了') - 0.3, WT('g7', '不拦了') + 0.2)), 'sans_med')
-
-
-# ═══════════════════════ 07 · 网络效应也会失效 ═══════════════════════
-def sc_fade(cv, t):
-    bg(cv, t, (0.06, 0.06, 0.07))
-    a = ease(lin(t, T('f1') - 0.3, T('f1') + 0.4))
-    act = -1
-    for i, (_, hk) in enumerate(FAILS):
-        if t >= HIT[hk] - 0.4: act = i
-    for i, (n, hk) in enumerate(FAILS):
-        on = i == act; c = (1.0, 0.62, 0.55); x = W / 2 - 520 + i * 520
-        o = ease(lin(t, HIT[hk] - 0.4, HIT[hk] + 0.1)) * a
-        card(cv, x - 220, 165, x + 220, 235, mix(c, INK, 0.84) if on else (0.09, 0.09, 0.11), 0.92 * max(o, 0.35 * a), c if on else GREY, r=35, glow=0.6 if on else 0)
-        label(cv, '%d %s' % (i + 1, n), x, 200, 30, c if on else GREY, max(o, 0.5 * a), 'sans_black' if on else 'sans_bold')
-    x4 = ease(lin(t, T('f4') - 0.8, T('f4') - 0.3)); x5 = ease(lin(t, T('f5') - 0.8, T('f5') - 0.3))
-    o2 = a * fo(x4)
-    if o2 > 0.003:
-        label(cv, '报纸：读者 ⇄ 广告', 480, 320, 40, WHITE, o2 * ease(lin(t, T('f2') - 0.2, T('f2') + 0.3)), 'sans_black')
-        for i, n in enumerate(('招聘', '租房', '打折')):
-            chip(cv, n, 260 + i * 220, 420, ease(lin(t, WT('f2', n) - 0.2, WT('f2', n) + 0.2)) * o2, GOLD, 30)
-        o3 = ease(lin(t, T('f3') - 0.2, T('f3') + 0.3)) * o2
-        pic(cv, 'buffett_2015', 140, 500, 420, 820, o3, 1.0, cy=0.3, edge=GOLD, sat=0.8, gain=0.9)
-        quote_card(cv, '巴菲特 · 2019 年雅虎财经访谈', wrap('对读者来说，广告曾经是报纸里最重要的内容。', 13), 1000, 290, 1830, o3, 38,
-                   reveal=ease(lin(t, T('f3'), WT('f3', '后来') - 0.1)))
-        s, ot = pop(t, HIT['toast'] - 0.4, 0.5)
-        label(cv, '广告搬到了网上 → 大多数报纸“完了”（toast）', 1415, 620, 32, RED, ot * o2, 'sans_black')
-        s, os_ = pop(t, HIT['sold'] - 0.4, 0.5)
-        chip(cv, '2020 · 伯克希尔以 1.4 亿美元卖掉旗下报纸', 1415, 730, os_ * o2, GOLD, 30)
-        source(cv, '雅虎财经访谈（2019-04-23）；路透（2020-01-29，出售给 Lee Enterprises）', o3)
-        cred(cv, ['buffett_2015'], o3)
+        ktf = media(cv, t, T('a3') - 0.3, 'euv_anim', ('tsmc_fab',), LX0, 260, LX1, 800, o3, off=79, sat=0.9, gain=0.95)
+        s_, oq = pop(t, HIT['qualcomm'] - 0.5, 0.5)
+        chip(cv, '2022 · 高通一款旗舰芯片：三星 → 台积电', RX, 300, oq * o3, GOLD, 30)
+        label(cv, '据当时多家媒体报道：主要原因是良率', RX, 370, 28, GREY, oq * o3, 'sans_med')
+        s_, og = pop(t, HIT['gm'] - 0.5, 0.5)
+        stat(cv, RX, 510, '59.9%', '', og * o3, col=GOLD, size=130, usize=40, grad=GOLDG)
+        label(cv, '台积电 2025 年毛利率：每卖 100 元，毛利将近 60 元', RX, 620, 30, WHITE, og * o3, 'sans_bold')
+        oc = ease(lin(t, WT('a3', '客户肯为') - 0.3, WT('a3', '客户肯为') + 0.2)) * o3
+        label(cv, '客户肯为这份经验付钱', RX, 730, 44, GOLD_HI, oc, 'sans_black')
+        source(cv, 'GSMArena、PhoneArena（2022，据报道）；台积电 2025 年全年业绩（2026-01-15）', o3)
+        cred(cv, [ktf], o3)
     o4 = a * fi(x4) * fo(x5)
     if o4 > 0.003:
-        big(cv, 'Skype', W / 2, 330, 96, a=o4, color=(0.45, 0.72, 0.98), fname='oswald', glow=0.3)
-        L = layer(); line(L, (460, 540), (1460, 540), 4); stroke_layer(cv, L, GREY, 0.7 * o4)
-        for i, (d, n, ts) in enumerate((('2011', '微软 85 亿美元买下', WT('f4', '二零一一年')), ('2025.5', '关停', HIT['skype']))):
-            x = 520 + i * 880; oo = ease(lin(t, ts - 0.3, ts + 0.3)) * o4
-            L = layer(); circle(L, (x, 540), 14, fill=True); fill(cv, L, GOLD if i == 0 else RED, oo)
-            label(cv, d, x, 470, 40, GOLD if i == 0 else RED, oo, 'oswald')
-            label(cv, n, x, 610, 30, WHITE, oo, 'sans_bold')
-        om = ease(lin(t, WT('f4', '手机时代') - 0.3, WT('f4', '手机时代') + 0.3)) * o4
-        label(cv, '到了手机时代，人们的联系，越来越多地搬到了别的应用里', W / 2, 760, 36, WHITE, om, 'sans_bold')
-        source(cv, '微软 2011 年收购；2025-05-05 停止服务，用户转到 Teams', o4)
+        kc_ = pick('chang')
+        if kc_: pic(cv, kc_, LX0, 260, 500, 800, o4, 1.0, cy=0.3, edge=GOLD, sat=0.8, gain=0.9)
+        else:
+            card(cv, LX0, 260, 500, 800, (0.10, 0.09, 0.08), 0.92 * o4, GOLD, glow=0.3)
+            big(cv, '张', 295, 500, 170, a=o4, grad=GOLDG, glow=0.4, fname='serif_black')
+            label(cv, 'Morris Chang', 295, 680, 28, GOLD, o4, 'corm_med')
+        label(cv, '张忠谋', 560, 300, 50, GOLD, o4, 'serif_black', anchor='l')
+        label(cv, '台积电创始人 · 1958 年进德州仪器', 560, 370, 30, WHITE, o4, 'sans_bold', anchor='l')
+        label(cv, '晶体管生产线的良率', 560, 450, 28, WHITE, o4 * ease(lin(t, WT('a4', '良率几乎为零') - 0.3, WT('a4', '良率几乎为零'))), 'sans_med', anchor='l')
+        ky = ease(lin(t, WT('a4', '良率几乎为零'), HIT['yield30'] + 0.3))
+        bar(cv, 560, 510, 1000, 0.28 * ky / 0.3 * 0.9, GOLD, o4, 36)
+        label(cv, '%d%%' % round(27.5 * ky) if ky < 0.99 else '25–30%', 1010, 510, 34, GOLD, o4 * ky, 'oswald', anchor='l')
+        op = ease(lin(t, HIT['pricing'] - 0.4, HIT['pricing'] + 0.3)) * o4
+        if op > 0.003:
+            label(cv, '把学习曲线用到了定价上', 1450, 300, 36, WHITE, op, 'sans_black')
+            CX0, CX1, CY0, CY1 = 1180, 1800, 380, 720
+            L = layer(); arrow(L, (CX0, CY1), (CX1 + 20, CY1), 3, 14); arrow(L, (CX0, CY1), (CX0, CY0 - 10), 3, 14); stroke_layer(cv, L, GREY, 0.8 * op)
+            label(cv, '累计产量', CX1, CY1 + 34, 24, GREY, op, 'sans_med', anchor='r')
+            curve(cv, CX0 + 10, CY0 + 10, CX1, CY1 - 10, lambda u: 0.95 * (1 - u) ** 2.2 + 0.08, ease(lin(t, HIT['pricing'], HIT['pricing'] + 1.6)), RED, op)
+            ol = ease(lin(t, WT('a4', '低价') - 0.3, WT('a4', '低价') + 0.2))
+            L = layer(); line(L, (CX0 + 10, CY1 - 150), (CX1, CY1 - 150), 4); stroke_layer(cv, L, GOLD, op * ol, glow=0.6)
+            label(cv, '成本', CX0 + 40, CY0 + 20, 26, RED, op, 'sans_bold', anchor='l')
+            label(cv, '报价：按量产以后的成本', CX1, CY1 - 190, 26, GOLD, op * ol, 'sans_bold', anchor='r')
+        source(cv, '张忠谋口述史（计算机历史博物馆，2007）；“按未来成本曲线定价”（斯坦福工程学院人物介绍）', o4)
+        if kc_: cred(cv, [kc_], o4)
     o5 = a * fi(x5)
     if o5 > 0.003:
-        label(cv, '网里的一头被收得太多 → 想办法两头用，或者请监管出面', W / 2, 320, 36, WHITE, o5, 'sans_bold')
-        s, oe = pop(t, HIT['eu'] - 0.5, 0.5)
-        label(cv, '2015 · 欧盟给刷卡交换费封顶', W / 2, 430, 40, GOLD, oe * o5, 'sans_black')
-        for i, (n, v, key) in enumerate((('借记卡', '0.2', '借记卡'), ('信用卡', '0.3', '信用卡'))):
-            x = W / 2 - 360 + i * 720; s, o = pop(t, WT('f5', key) - 0.3, 0.5)
-            stat(cv, x, 610, v, '%', o * o5, col=GOLD_HI, size=140, usize=64)
-            label(cv, n + ' · 上限', x, 730, 32, WHITE, o * o5, 'sans_bold')
-        source(cv, '欧盟 2015/751 号条例（上限自 2015-12-09 起适用）；交换费由发卡行收取', o5)
+        label(cv, '反面：开头的液晶屏', 520, 270, 40, CN, o5, 'sans_black')
+        ob = ease(lin(t, WT('a5', '写进了设备') - 0.4, WT('a5', '写进了设备') + 0.3)) * o5
+        card(cv, 380, 330, 660, 450, (0.12, 0.13, 0.16), 0.95 * ob, GREY, r=10)
+        label(cv, '设备 + 材料', 520, 390, 32, WHITE, ob, 'sans_black')
+        kf = ease(lin(t, HIT['equip'] - 0.6, T('a6') + 1.2))
+        for i in range(3):
+            cx = 230 + i * 290
+            L = layer(); line(L, (520, 450), (cx, 520), 4); stroke_layer(cv, L, WATER, 0.6 * ob * kf, glow=0.5)
+            tub(cv, cx, 610, 220, 120, 0.12 + 0.68 * kf, ob, t, edge=WHITE)
+        label(cv, '新面板厂', 520, 730, 28, GREY, ob, 'sans_bold')
+        oq = ease(lin(t, WT('a5', '研究液晶产业') - 0.3, WT('a5', '研究液晶产业') + 0.3)) * o5
+        quote_block(cv, ['开新厂所需的关键经验，', '相当一部分装在设备和材料里'], RX, 300, 36, oq, 'serif_semi', WHITE, 1.4, anchor='c')
+        s_, os_ = pop(t, HIT['sdc_share'] - 1.2, 0.5)
+        label(cv, '三星的液晶电视面板份额', RX, 470, 28, GREY, os_ * o5, 'sans_bold')
+        kd = ease(lin(t, HIT['sdc_share'] - 1.0, HIT['sdc_share'] + 0.2))
+        for i, (yr, v) in enumerate(((2014, 22.0), (2022, 2.0))):
+            y = 530 + i * 64; oo = os_ * o5 * (1 if i == 0 else kd)
+            label(cv, str(yr), 960, y, 30, GREY, oo, 'oswald', anchor='l')
+            bar(cv, 1080, y, 1700, v / 25, KR, oo, 30)
+            label(cv, '%d%%' % v, 1830, y, 30, KR, oo, 'oswald', anchor='r')
+        on = ease(lin(t, HIT['no_money'] - 0.6, HIT['no_money'])) * o5
+        label(cv, '做了三十年，经验拉不开差距，', RX, 720, 34, GOLD_HI, on, 'sans_black')
+        label(cv, '就换不来钱', RX, 775, 34, GOLD_HI, on, 'sans_black')
+        source(cv, 'RIETI 讨论稿 07-E-029（2007）；韩国中央日报（2022-06）', o5)
 
 
-# ═══════════════════════ 08 · 验证清单 ═══════════════════════
+# ═══════════════════════ 03 · 第二关 ═══════════════════════
+def sc_gate2(cv, t):
+    bg(cv, t, (0.06, 0.06, 0.08))
+    a = ease(lin(t, T('b1') - 0.3, T('b1') + 0.4))
+    gate_nav_h(cv, 1, a, done=(0,))
+    x4 = ease(lin(t, T('b4') - 0.8, T('b4') - 0.3)); x6 = ease(lin(t, T('b6') - 0.8, T('b6') - 0.3))
+    o1 = a * fo(x4)
+    if o1 > 0.003:
+        ob = ease(lin(t, T('b2') - 0.3, T('b2') + 0.4)) * o1
+        s_, o20 = pop(t, HIT['twenty_y'] - 0.5, 0.5)
+        label(cv, 'ASML 极紫外光刻机', 480, 290, 48, GOLD, ob, 'sans_black')
+        label(cv, '1997 欧洲开始产业化研究', 480, 380, 30, WHITE, o20 * ob, 'sans_bold')
+        label(cv, '2019 进入芯片厂大规模量产', 480, 430, 30, WHITE, o20 * ob, 'sans_bold')
+        stat(cv, 480, 540, '20', '年', o20 * ob, col=GOLD, size=110, usize=50, grad=GOLDG)
+        card(cv, 1250, 460, 1550, 600, (0.10, 0.10, 0.12), 0.95 * ob, GOLD, glow=0.5)
+        label(cv, 'ASML', 1400, 505, 44, GOLD, ob, 'oswald'); label(cv, '极紫外光刻机', 1400, 560, 28, WHITE, ob, 'sans_black')
+        kn = ease(lin(t, WT('b2', '几百家') - 0.4, WT('b2', '几百家') + 1.4))
+        L = layer(); Ld = layer()
+        for i, p in enumerate(SUPH):
+            if i / len(SUPH) > kn: break
+            dx, dy = p[0] - 1400, p[1] - 530; d = math.hypot(dx, dy)
+            line(L, (1400 + dx * 0.62, 530 + dy * 0.62), (p[0] - dx * 18 / d, p[1] - dy * 18 / d), 2)
+            circle(Ld, p, 9, fill=True)
+        stroke_layer(cv, L, WATER, 0.45 * ob, glow=0.3); fill(cv, Ld, WATER, 0.9 * ob)
+        oz = ease(lin(t, HIT['zeiss'] - 0.4, HIT['zeiss'] + 0.2)) * ob
+        chip(cv, '蔡司：反射镜', 1700, 820, oz, GOLD, 26)
+        label(cv, '约 790 家产品供应商', 480, 650, 30, WATER, ob * kn, 'sans_bold')
+        s_, oc = pop(t, HIT['cant_strip'] - 0.6, 0.5)
+        big(cv, '拆开机器，也拆不出那 20 年', W / 2, 850, 52, a=oc * o1, grad=GOLDG, glow=0.4)
+        source(cv, 'ASML 2019 年年报（“20 年的研发历程”，约 790 家产品相关供应商）', o1)
+    o2 = a * fi(x4) * fo(x6)
+    if o2 > 0.003:
+        k_az = pick('tsmc_az', 'tsmc_12b')
+        pic(cv, k_az, LX0, 260, LX1, 800, o2, 1.0, edge=GOLD, sat=0.8, gain=0.85)
+        label(cv, '台积电 · 美国亚利桑那', RX, 280, 36, WHITE, o2, 'sans_black')
+        for i, (n, key) in enumerate((('缺有经验的技术工人', '缺有经验'), ('投产推迟', '投产推迟了'), ('从中国台湾派人去带', '派人过去带'))):
+            chip(cv, n, RX - 330 + i * 330, 370, ease(lin(t, WT('b4', key) - 0.3, WT('b4', key) + 0.2)) * o2, (0.98, 0.78, 0.35), 26)
+        s_, ol = pop(t, HIT['local'] - 0.6, 0.5)
+        label(cv, '张忠谋 · 2023 · 麻省理工学院', RX, 520, 30, GREY, ol * o2, 'sans_bold')
+        big(cv, '“学习是本地的。”', RX, 630, 76, a=ol * o2, grad=GOLDG, glow=0.5)
+        label(cv, 'Learning is local.', RX, 720, 28, GOLD, ol * o2 * 0.85, 'corm_med')
+        source(cv, '台积电 2023-07 法说会；MIT News（2023-10）；2024 年底投产，公司称良率与台湾地区工厂相当', o2)
+        cred(cv, [k_az], o2)
+    o3 = a * fi(x6)
+    if o3 > 0.003:
+        label(cv, '反过来：经验要是只在几个人身上', W / 2, 252, 38, CN, o3, 'sans_black')
+        osk = ease(lin(t, WT('b6', '肖克利') - 0.3, WT('b6', '肖克利') + 0.3)) * o3
+        sold = ease(lin(t, HIT['sold60'] - 0.4, HIT['sold60'] + 0.3))
+        ksh = pick('shockley', 'shockley_bldg')
+        if ksh: pic(cv, ksh, 140, 340, 620, 640, osk * (1 - 0.6 * sold), 1.0, edge=GREY, sat=0.5, gain=0.8)
+        else: card(cv, 140, 340, 620, 640, (0.10, 0.10, 0.12), 0.92 * osk * (1 - 0.6 * sold), GREY, r=12)
+        label(cv, '肖克利半导体 · 1956', 380, 690, 32, WHITE, osk * (1 - 0.5 * sold), 'sans_black')
+        oe = ease(lin(t, HIT['eight'] - 0.5, HIT['eight'] + 0.2)) * o3
+        kmove = ease(lin(t, HIT['eight'] - 0.3, HIT['fairchild'] + 0.3))
+        L = layer()
+        for i in range(8):
+            x = 380 + (1080 - 380) * kmove + (i % 4 - 1.5) * 46; y = 490 + (i // 4 - 0.5) * 52
+            circle(L, (x, y), 16, fill=True)
+        fill(cv, L, GOLD_HI, oe)
+        label(cv, '八位年轻科学家 · 1957', 730, 315, 28, GOLD, oe, 'sans_bold')
+        of = ease(lin(t, HIT['fairchild'] - 0.4, HIT['fairchild'] + 0.3)) * o3
+        if has('fairchild'): pic(cv, 'fairchild', 840, 340, 1320, 640, of, 1.0, edge=GOLD, sat=0.6, gain=0.85)
+        else: card(cv, 840, 340, 1320, 640, mix(GOLD, INK, 0.85), 0.92 * of, GOLD, r=12, glow=0.5)
+        label(cv, '仙童半导体 · 1957', 1080, 690, 32, GOLD, of, 'sans_black')
+        os6 = ease(lin(t, HIT['sold60'] - 0.4, HIT['sold60'] + 0.3)) * o3
+        chip(cv, '1960 · 亏本卖掉', 380, 760, os6, RED, 28)
+        for i, (n, yr) in enumerate((('英特尔', '1968'), ('AMD', '1969'))):
+            oo = ease(lin(t, HIT['intel_amd'] - 0.8 + i * 0.3, HIT['intel_amd'] - 0.3 + i * 0.3)) * o3; y = 420 + i * 150
+            L = layer(); line(L, (1330, 490), (1450, y), 3); stroke_layer(cv, L, GOLD, 0.7 * oo)
+            chip(cv, '%s %s' % (n, yr), 1600, y, oo, GOLD, 30)
+        s_, okb = pop(t, HIT['bucket'] - 0.5, 0.5)
+        label(cv, '人一走，水就被拎走了一大桶', 1600, 760, 32, GOLD_HI, okb * o3, 'sans_black')
+        ot = ease(lin(t, WT('b7', '真正带不走') - 0.3, WT('b7', '真正带不走') + 0.2)) * o3
+        label(cv, '真正带不走的：散在整个组织、整条供应链里的经验', W / 2, 850, 34, WHITE, ot, 'sans_bold')
+        source(cv, '计算机历史博物馆、PBS、大英百科：1957 年“八人”离职创立仙童；肖克利公司从未盈利，1960 年出售', o3)
+        cred(cv, [k for k in (ksh, 'fairchild') if k and has(k)], o3)
+
+
+# ═══════════════════════ 04 · 第三关 ═══════════════════════
+def sc_gate3(cv, t):
+    bg(cv, t, (0.06, 0.06, 0.08))
+    a = ease(lin(t, T('c1') - 0.3, T('c1') + 0.4))
+    gate_nav_h(cv, 2, a, done=(0, 1))
+    x4 = ease(lin(t, T('c4') - 0.8, T('c4') - 0.3)); x5 = ease(lin(t, T('c5') - 0.8, T('c5') - 0.3))
+    o1 = a * fo(x4)
+    if o1 > 0.003:
+        oc = ease(lin(t, T('c2') - 0.3, T('c2') + 0.4)) * o1
+        kcf = pick('cfm56', 'cfm56_museum')
+        xs = ease(lin(t, HIT['forty'] - 1.2, HIT['forty'] - 0.4)) if vid('engine_test') else 1.0
+        if xs < 0.999:
+            vpanel(cv, CLIPS['engine_test'], t, T('c2') - 20, LX0, 260, LX1, 680, oc * (1 - xs), 1.0, 1.05, 25, edge=GOLD, sat=0.8, gain=0.95)
+            label(cv, '示意：喷气发动机试车', LX0 + 30, 300, 24, WHITE, oc * (1 - xs), 'sans_bold', anchor='l')
+        if xs > 0.001: pic(cv, kcf, LX0, 260, LX1, 680, oc * xs, 1.0, edge=GOLD, sat=0.8, gain=0.85)
+        if xs < 0.5: kcf = 'v_engine_test'
+        label(cv, 'CFM56 · 航空史上卖得最多的客机发动机', (LX0 + LX1) / 2, 730, 28, WHITE, oc, 'sans_black')
+        label(cv, '通用电气 × 赛峰（当年的斯奈克玛）', (LX0 + LX1) / 2, 775, 24, GREY, oc, 'sans_med')
+        X0, X1, Y = 960, 1830, 480; YR = (1974, 2026)
+        L = layer(); line(L, (X0, Y), (X1, Y), 3); stroke_layer(cv, L, GREY, 0.6 * oc)
+        for yy, hk in ((1974, 'cfm74'), (1979, 'twoweeks'), (1982, 'cfm82'), (2026, 'forty')):
+            oo = ease(lin(t, HIT[hk] - 0.4, HIT[hk] + 0.2)) * oc; x = yr_x(yy, *YR, X0, X1)
+            L = layer(); circle(L, (x, Y), 10, fill=True); fill(cv, L, WHITE, oo)
+            if yy in (1974, 2026): label(cv, str(yy), x, Y + 40, 24, GREY, oo, 'oswald')
+        kr = ease(lin(t, HIT['noorder'] - 0.6, HIT['noorder'] + 0.6))
+        x74 = yr_x(1974, *YR, X0, X1)
+        L = layer(); rect(L, x74, Y - 14, x74 + (yr_x(1979.2, *YR, X0, X1) - x74) * kr, Y + 14, r=6); fill(cv, L, RED, 0.9 * oc)
+        label(cv, '五年多 · 一张订单都没有', 960, 400, 30, RED, oc * kr, 'sans_bold', anchor='l')
+        ow = ease(lin(t, HIT['twoweeks'] - 0.4, HIT['twoweeks'] + 0.2)) * oc
+        label(cv, '1979 · 离散伙只差两个星期', 960, 590, 28, (0.98, 0.78, 0.35), ow, 'sans_bold', anchor='l')
+        o82 = ease(lin(t, HIT['cfm82'] - 0.4, HIT['cfm82'] + 0.2)) * oc
+        label(cv, '1982 · 第一次载客飞行', 960, 640, 28, TEAL, o82, 'sans_bold', anchor='l')
+        x82 = yr_x(1982, *YR, X0, X1); kg = ease(lin(t, HIT['cfm82'], HIT['forty'] + 0.8))
+        L = layer(); rect(L, x82, Y - 14, x82 + (X1 - x82) * kg, Y + 14, r=6); fill(cv, L, GOLD, 0.9 * oc)
+        s_, of = pop(t, HIT['forty'] - 0.4, 0.5)
+        label(cv, '+ 接班的 LEAP：四十多年的飞行经验', 1830, 400, 28, GOLD, of * oc, 'sans_bold', anchor='r')
+        ok_ = ease(lin(t, WT('c3', '后来者') - 0.3, WT('c3', '后来者') + 0.2)) * oc
+        label(cv, '后来者再有钱，也很难把这些年头压缩掉', RX, 760, 32, GOLD_HI, ok_, 'sans_black')
+        source(cv, '通用电气 2012 年新闻稿；CFM 官网；赛峰', oc)
+        cred(cv, [kcf], oc)
+    o2 = a * fi(x4) * fo(x5)
+    if o2 > 0.003:
+        kmr = pick('mrj', 'mrj_hangar')
+        pic(cv, kmr, LX0, 260, LX1, 680, o2, 1.0, edge=GOLD, sat=0.8, gain=0.85)
+        label(cv, '三菱重工 · 支线客机 · 2008 年开始研制', (LX0 + LX1) / 2, 730, 28, WHITE, o2, 'sans_black')
+        ks = ease(lin(t, HIT['six'] - 1.6, HIT['six'] + 0.2))
+        label(cv, '首架交付', 960, 300, 28, GREY, o2 * ks, 'sans_bold', anchor='l')
+        for i in range(6):
+            oo = ease(lin(t, HIT['six'] - 1.6 + i * 0.25, HIT['six'] - 1.4 + i * 0.25)) * o2
+            x = 1135 + i * 95
+            L = layer(); rect(L, x - 36, 270, x + 36, 330, fill=False, w=3, r=8); stroke_layer(cv, L, GREY, oo)
+            L = layer(); line(L, (x - 22, 278), (x + 22, 322), 4); line(L, (x + 22, 278), (x - 22, 322), 4); stroke_layer(cv, L, RED, oo, glow=0.4)
+        label(cv, '推迟 ×6', 1830, 300, 30, RED, o2 * ease(lin(t, HIT['six'] - 0.3, HIT['six'])), 'sans_black', anchor='r')
+        s_, otr = pop(t, HIT['trillion'] - 0.5, 0.5)
+        stat(cv, RX, 450, '≈1', '万亿日元', otr * o2, col=RED, size=110, usize=50, grad=REDG)
+        label(cv, '2023 年宣布放弃 · 日本媒体估计的累计投入', RX, 540, 28, WHITE, otr * o2, 'sans_bold')
+        ol = ease(lin(t, HIT['lesson'] - 1.0, HIT['lesson'] - 0.3)) * o2
+        card(cv, 960, 620, 1830, 760, (0.08, 0.08, 0.10), 0.92 * ol, GOLD, glow=0.3)
+        label(cv, '三菱总结的第一条教训', 1000, 660, 24, GOLD, ol, 'sans_bold', anchor='l')
+        label(cv, '对复杂的适航取证流程理解不足', 1000, 715, 36, WHITE, ol, 'sans_black', anchor='l')
+        source(cv, '三菱重工 2023-02-07 说明会；Aviation Week；ニュースイッチ、J-CAST（“约 1 万亿日元”为媒体估计）', o2)
+        cred(cv, [kmr], o2)
+    o3 = a * fi(x5)
+    if o3 > 0.003:
+        label(cv, '反面：领先者停下了脚步', 480, 290, 42, CN, o3, 'sans_black')
+        oc6 = ease(lin(t, T('c6') - 0.3, T('c6') + 0.3)) * o3
+        label(cv, '台积电自己，当年也是追赶者', 480, 400, 32, WHITE, oc6, 'sans_bold')
+        s_, ocu = pop(t, HIT['catchup'] - 0.5, 0.5)
+        big(cv, '领先者一停，', 480, 520, 56, a=ocu * o3, grad=GOLDG, glow=0.5)
+        big(cv, '追赶者就追上来', 480, 600, 56, a=ocu * o3, grad=GOLDG, glow=0.5)
+        ow = ease(lin(t, WT('c6', '时间壁垒') - 0.3, WT('c6', '时间壁垒') + 0.2)) * o3
+        label(cv, '时间壁垒要守住，领先的人要一直往前走', 480, 720, 28, GOLD_HI, ow, 'sans_bold')
+        X0, X1, Y0, Y1 = 980, 1800, 280, 740; YR = (2014, 2020.5)
+        L = layer(); arrow(L, (X0, Y1), (X1 + 20, Y1), 3, 14); stroke_layer(cv, L, GREY, 0.8 * o3)
+        for yy in range(2014, 2021): label(cv, str(yy), yr_x(yy, *YR, X0, X1), Y1 + 32, 24, GREY, o3, 'oswald')
+        label(cv, '工艺越先进 ↑', X0, Y0 - 30, 26, GREY, o3, 'sans_med', anchor='l')
+        lev = lambda g: Y1 - 60 - (Y1 - Y0 - 80) * g
+        intel = [(2014, 0.25), (2019, 0.25), (2019, 0.62), (2020.5, 0.62)]
+        tsmc = [(2015, 0.12), (2017, 0.42), (2018.3, 0.62), (2020.3, 0.88)]
+        ki = ease(lin(t, T('c5') - 0.2, HIT['intel10'] + 1.6)); kt = ease(lin(t, WT('c5', '台积电') - 0.4, HIT['tsmc7'] + 0.8))
+        series(cv, [(yr_x(y, *YR, X0, X1), lev(g)) for y, g in intel], ki, KR, o3, w=7)
+        series(cv, [(yr_x(y, *YR, X0, X1), lev(g)) for y, g in tsmc], kt, TS, o3, w=7)
+        label(cv, '英特尔', X0 + 20, lev(0.25) - 40, 30, KR, o3 * ki, 'sans_black', anchor='l')
+        label(cv, '10 纳米：计划 2016 → 实际 2019', yr_x(2017.8, *YR, X0, X1), lev(0.25) + 44, 26, KR, o3 * ease(lin(t, HIT['intel10'] - 0.4, HIT['intel10'] + 0.2)), 'sans_bold')
+        label(cv, '台积电 7 纳米 · 2018', yr_x(2018.3, *YR, X0, X1) - 20, lev(0.62) - 50, 28, TS, o3 * ease(lin(t, HIT['tsmc7'] - 0.4, HIT['tsmc7'] + 0.2)), 'sans_black', anchor='r')
+        source(cv, '英特尔 2018-04 财报会；台积电年报；英特尔 10 纳米与台积电 7 纳米晶体管密度相近，通常视为同一代；图为示意', o3)
+
+
+# ═══════════════════════ 05 · 中国考题 ═══════════════════════
+def sc_china(cv, t):
+    bg(cv, t, (0.06, 0.06, 0.08))
+    a = ease(lin(t, T('g1') - 0.3, T('g1') + 0.4))
+    x5 = ease(lin(t, T('g5') - 0.8, T('g5') - 0.3))
+    label(cv, '带着三关，看两家中国公司', W / 2, 170, 30, GREY, a, 'sans_bold')
+    o1 = a * fo(x5)
+    if o1 > 0.003:
+        oc = ease(lin(t, HIT['catl'] - 0.4, HIT['catl'] + 0.3)) * o1
+        kct = media(cv, t, T('g2') - 0.6, 'battery', ('catl',), LX0, 220, LX1, 520, oc, sat=0.8, gain=0.85)
+        big(cv, '宁德时代', (LX0 + LX1) / 2, 590 if has('catl') else 300, 60, a=oc, grad=GOLDG, glow=0.4)
+        for i, (k_, v, hk) in enumerate((('毛利率', ('26', '%'), 'catl_gm'), ('净利润', ('722', '亿元'), 'catl_gm'), ('全球装车份额', ('39.2', '%'), 'forty_pct'))):
+            s_, o = pop(t, HIT[hk] - 0.4 + (0.6 if i == 1 else 0), 0.5)
+            kv(cv, k_, v, 730, o * o1, col=GOLD, vsize=50, x=200 + i * 270)
+        X0, X1, Y0, Y1 = 1000, 1820, 260, 480
+        ob = ease(lin(t, WT('g2', '锂电池') - 0.3, WT('g2', '锂电池') + 0.3)) * o1
+        L = layer(); arrow(L, (X0, Y1), (X1 + 20, Y1), 3, 14); stroke_layer(cv, L, GREY, 0.8 * ob)
+        label(cv, '2010', X0, Y1 + 30, 22, GREY, ob, 'oswald'); label(cv, '2025', X1, Y1 + 30, 22, GREY, ob, 'oswald')
+        label(cv, '全球锂电池包均价（美元/千瓦时，不变价）', X0, Y0 - 30, 22, GREY, ob, 'sans_med', anchor='l')
+        P = [(2010, 1474), (2012, 940), (2014, 690), (2016, 420), (2018, 240), (2020, 180), (2022, 175), (2024, 117), (2025, 108)]
+        series(cv, [(yr_x(y, 2010, 2025, X0, X1), Y1 - (Y1 - Y0) * v / 1500) for y, v in P], ease(lin(t, WT('g2', '据彭博') - 0.2, HIT['b93'] + 0.3)), WATER, ob)
+        label(cv, '1,474', X0 - 12, Y0 + 14, 24, WATER, ob, 'oswald', anchor='r')
+        s_, o93 = pop(t, HIT['b93'] - 0.4, 0.5)
+        label(cv, '108', X1, Y1 - 46, 26, WATER, o93 * o1, 'oswald', anchor='r')
+        chip(cv, '−93%', 1600, 330, o93 * o1, WATER, 38)
+        rows = (('经验真值钱', '✓', '从利润看，做到了', WT('g3', '第一关')),
+                ('经验带不走', '?', '产线设备大多买得到', HIT['catl_q']),
+                ('对手追不上', '?', '固态等新路线可能重新起跑', WT('g4', '第三关')))
+        scorecard_h(cv, t, 960, 560, rows, o1 * ease(lin(t, WT('g3', '第一关') - 0.4, WT('g3', '第一关'))), w=870, mx=300)
+        source(cv, '彭博新能源财经（2025-12）；宁德时代 2025 年年报；SNE Research（2026-02）', o1)
+        if kct: cred(cv, [kct], oc)
+    o2 = a * fi(x5)
+    if o2 > 0.003:
+        kj = pick('jiao', 'jiao2', 'jiao3')
+        if kj: pic(cv, kj, LX0, 220, LX1, 560, o2, 1.0, edge=GOLD, sat=0.8, gain=0.85)
+        big(cv, '泸州老窖', (LX0 + LX1) / 2, 620 if kj else 300, 60, a=o2, grad=GOLDG, glow=0.4)
+        oy = ease(lin(t, HIT['y450'] - 0.6, HIT['y450'] + 0.3)) * o2
+        X0, X1, yy0 = 140, 810, 720
+        L = layer(); line(L, (X0, yy0), (X0 + (X1 - X0) * oy, yy0), 6); stroke_layer(cv, L, GOLD, o2, glow=0.6)
+        label(cv, '1573', X0, yy0 + 36, 26, GOLD, o2, 'oswald'); label(cv, '今天 · 450 多年', X1, yy0 + 36, 26, GOLD, oy, 'sans_bold', anchor='r')
+        o96 = ease(lin(t, WT('g5', '一九九六年') - 0.3, WT('g5', '一九九六年') + 0.2)) * o2
+        chip(cv, '1996 · 全国重点文物保护单位', RX, 230, o96, GOLD, 28)
+        label(cv, '一口窖池连续用了 450 多年（据公司介绍）', RX, 300, 28, WHITE, oy, 'sans_bold')
+        rows = (('经验真值钱', '✓', '毛利率 86.6%（也有品牌的功劳）', HIT['jgm']),
+                ('经验带不走', '✓', '窖池搬不走', WT('g6', '窖池也搬不走')),
+                ('对手追不上', '✓', '造不出四百多年的老窖', HIT['cant_buy']))
+        so = ease(lin(t, HIT['cant_buy'] - 0.5, HIT['cant_buy'])) * o2 * (1 - ease(lin(t, T('g7') - 0.6, T('g7') - 0.1)))
+        scorecard_h(cv, t, 960, 360, rows, so, w=870, mx=290)
+        og = ease(lin(t, T('g7') - 0.3, T('g7') + 0.2)) * o2
+        if og > 0.003:
+            label(cv, '可同一年，白酒行业调整', RX, 400, 32, WHITE, og, 'sans_bold')
+            kd = ease(lin(t, HIT['jdown'] - 1.0, HIT['jdown'] + 0.2))
+            for i, (yr, v, col) in enumerate(((2024, 311.96, GREY), (2025, 257.31, RED))):
+                y = 480 + i * 66; oo = og * (1 if i == 0 else kd)
+                label(cv, str(yr), 960, y, 30, GREY, oo, 'oswald', anchor='l')
+                bar(cv, 1070, y, 1650, v / 330, col, oo, 32)
+                label(cv, '%.0f 亿' % v, 1830, y, 30, col, oo, 'sans_black', anchor='r')
+            label(cv, '收入 −17.5%', RX, 620, 32, RED, og * kd, 'sans_black')
+            s_, od = pop(t, HIT['demand'] - 0.6, 0.5)
+            big(cv, '挡得住对手，挡不住需求的变化', RX, 740, 46, a=od * o2, grad=GOLDG, glow=0.4)
+        source(cv, '泸州老窖 2025 年年报（2026-04-28）；国务院第四批全国重点文物保护单位（1996）', o2)
+        if kj: cred(cv, [kj], o2)
+
+
+# ═══════════════════════ 06 · 时间壁垒也会失效 ═══════════════════════
+def sc_fade(cv, t):
+    bg(cv, t, (0.06, 0.06, 0.08))
+    a = ease(lin(t, T('f1') - 0.3, T('f1') + 0.4))
+    x4 = ease(lin(t, T('f4') - 0.8, T('f4') - 0.3))
+    o1 = a * fo(x4)
+    if o1 > 0.003:
+        big(cv, '时间壁垒也会失效', W / 2, 190, 56, a=o1, color=WHITE, glow=0.2)
+        s_, of = pop(t, HIT['fail1'] - 0.4, 0.5)
+        chip(cv, '① 路换了', 480, 280, of * o1, RED, 34)
+        ok = ease(lin(t, WT('f2', '到了电动车') - 0.4, WT('f2', '到了电动车') + 1.2))
+        tub(cv, 260, 520, 320, 160, 0.85, of * o1, t, name='燃油车的经验', edge=GREY, col=mix(WATER, GREY, 0.5))
+        tub(cv, 700, 520, 320, 160, 0.05 + 0.10 * ok, of * o1 * ok, t, name='电动车：很多要重新攒', edge=WHITE)
+        for i, n in enumerate(('电池', '电机', '软件')):
+            chip(cv, n, 590 + i * 110, 380, ease(lin(t, WT('f2', n) - 0.3, WT('f2', n) + 0.2)) * o1, WATER, 24)
+        o3 = ease(lin(t, T('f3') - 0.3, T('f3') + 0.3)) * o1
+        s_, on = pop(t, HIT['nev'] - 0.5, 0.5)
+        label(cv, '2025 年中国乘用车零售', RX, 300, 30, GREY, on * o3, 'sans_bold')
+        label(cv, '新能源车占 53.9%', RX, 360, 44, WHITE, on * o3, 'sans_black')
+        label(cv, '12 月 · 卖的车里新能源车的占比', RX, 470, 26, GREY, o3 * ease(lin(t, WT('f3', '到十二月') - 0.3, WT('f3', '到十二月'))), 'sans_bold')
+        for i, (n, v, col, ts) in enumerate((('自主品牌', 80.9, TEAL, WT('f3', '自主品牌')), ('主流合资品牌', 8.2, RED, HIT['jv']))):
+            oo = ease(lin(t, ts - 0.4, ts + 0.2)) * o3; kb = ease(lin(t, ts - 0.3, ts + 0.8)); y = 550 + i * 90
+            label(cv, n, 960, y, 30, col, oo, 'sans_black', anchor='l')
+            bar(cv, 1170, y, 1680, v / 100 * kb, col, oo, 38)
+            label(cv, '%.1f%%' % v, 1830, y, 30, col, oo * kb, 'oswald', anchor='r')
+        source(cv, '乘联分会（2026-01-09）：零售渗透率', o3)
+    o2 = a * fi(x4)
+    if o2 > 0.003:
+        kv_ = media(cv, t, T('f4') - 0.6, 'vogtle_tl', ('vogtle', 'vogtle2'), LX0, 220, LX1, 760, o2, sat=0.8, gain=0.85)
+        s_, of = pop(t, HIT['fail2'] - 0.4, 0.5)
+        chip(cv, '② 经验断了', RX, 210, of * o2, RED, 34)
+        label(cv, '美国佐治亚州 · 沃格特勒核电站 3、4 号机组', RX, 290, 30, WHITE, o2, 'sans_black')
+        label(cv, '美国三十多年来第一次从头建成新核电机组', RX, 340, 26, GREY, o2, 'sans_med')
+        kc = ease(lin(t, HIT['vog'] - 1.6, HIT['vog'] + 0.2))
+        for i, (n, v, col, oo) in enumerate((('原计划造价', 140, GREY, o2), ('实际', 350, RED, o2 * ease(lin(t, HIT['vog'] - 1.6, HIT['vog'] - 1.2))))):
+            y = 430 + i * 76
+            label(cv, n, 960, y, 30, col, oo, 'sans_black', anchor='l')
+            bar(cv, 1150, y, 1620, v / 360 * (1 if i == 0 else kc), col, oo, 34)
+            label(cv, '%d 亿美元' % v if i == 0 else '≈%d 亿美元' % round(140 + 210 * kc), 1830, y, 28, col, oo, 'sans_black', anchor='r')
+        o7 = ease(lin(t, WT('f4', '大约七年') - 0.3, WT('f4', '大约七年') + 0.2)) * o2
+        chip(cv, '比原计划晚了大约七年', RX, 600, o7, (0.98, 0.78, 0.35), 28)
+        ol = ease(lin(t, T('f5') - 0.3, T('f5') + 0.3)) * o2
+        label(cv, '原因之一：很多环节的人，都是第一次做', RX, 680, 30, WHITE, ol, 'sans_bold')
+        s_, olk = pop(t, HIT['leak'] - 0.6, 0.5)
+        label(cv, '浴缸不注水，水会一点一点漏光', RX, 760, 36, GOLD_HI, olk * o2, 'sans_black')
+        source(cv, '美联社、AJC、标普；哥伦比亚大学能源政策中心（2026-11）；造价含融资成本，各来源 340 亿–360 亿美元', o2)
+        if kv_: cred(cv, [kv_], o2)
+
+
+# ═══════════════════════ 07 · 验证清单 ═══════════════════════
 def sc_checklist(cv, t):
     bg(cv, t, (0.07, 0.07, 0.08))
     a = ease(lin(t, T('k1') - 0.2, T('k1') + 0.4))
-    big(cv, '网络效应验证清单', W / 2, 190, 64, a=a, grad=GOLDG, glow=0.4)
-    label(cv, '三个前提 + 一个风险', W / 2, 270, 30, GREY, a, 'sans_bold')
+    big(cv, '时间壁垒验证清单', W / 2, 190, 64, a=a, grad=GOLDG, glow=0.4)
+    label(cv, '三关 + 一个风险', W / 2, 270, 30, GREY, a, 'sans_bold')
     for i, (n, d, c) in enumerate(CHECKS):
         s, o = pop(t, HIT['check%d' % i] - 0.15, 0.45); x = 120 + (i % 2) * 860; y = 340 + (i // 2) * 250
         card(cv, x, y, x + 820, y + 210, mix(c, INK, 0.86), 0.92 * o, c, r=14, glow=0.4)
@@ -614,36 +715,32 @@ def sc_checklist(cv, t):
         quote_block(cv, wrap(d, 24), x + 60, y + 130, 28, o, 'sans_med', WHITE, 1.35)
 
 
-# ═══════════════════════ 09 · 答案 ═══════════════════════
+# ═══════════════════════ 08 · 答案 ═══════════════════════
 def sc_answer(cv, t):
-    bg(cv, t, (0.07, 0.065, 0.06)); DUST.draw(cv, t, GOLD, 0.35)
-    label(cv, '为什么人越多，产品反而越有价值？', W / 2, 210, 40, GREY, ease(lin(t, T('z1') - 0.2, T('z1') + 0.3)), 'serif_semi')
+    bg(cv, t, (0.07, 0.065, 0.06)); dust(cv, t, GOLD, 0.35)
+    label(cv, '有些东西，为什么花钱也买不来？', W / 2, 210, 40, GREY, ease(lin(t, T('z1') - 0.2, T('z1') + 0.3)), 'serif_semi')
     o1 = ease(lin(t, WT('z1', '因为') - 0.3, WT('z1', '因为') + 0.2))
-    big(cv, '因为新来的人，对已经在里面的人有用', W / 2, 330, 58, a=o1 * ease(lin(t, WT('z1', '因为') - 0.3, HIT['answer'])), color=WHITE, glow=0.2)
-    label(cv, '用户多，只是人多', W / 2, 440, 38, (0.75, 0.76, 0.80), ease(lin(t, T('z2') - 0.3, T('z2') + 0.2)), 'sans_bold')
-    for i, (n, _) in enumerate(PREMS):
-        chip(cv, n, W / 2 - 400 + i * 400, 550, ease(lin(t, WT('z2', n) - 0.3, WT('z2', n) + 0.2)), PCOL[i], 38)
-    big(cv, FINAL_LINE, W / 2, 720, 80, a=ease(lin(t, WT('z2', '三样都有') - 0.3, WT('z2', '三样都有') + 0.2)), grad=GOLDG, glow=0.7)
-
+    big(cv, '经验只能一件一件做出来，钱买不来时间', W / 2, 330, 58, a=o1 * ease(lin(t, WT('z1', '因为') - 0.3, HIT['answer'])), color=WHITE, glow=0.2)
+    label(cv, '历史悠久，只是做得久', W / 2, 440, 38, (0.75, 0.76, 0.80), ease(lin(t, T('z2') - 0.3, T('z2') + 0.2)), 'sans_bold')
+    for i, (n, _) in enumerate(GATES):
+        key = ('经验真值钱', '带不走', '对手追不上')[i]
+        chip(cv, n, W / 2 - 400 + i * 400, 550, ease(lin(t, WT('z2', key) - 0.3, WT('z2', key) + 0.2)), GCOL[i], 38)
+    big(cv, FINAL_LINE, W / 2, 720, 80, a=ease(lin(t, WT('z2', '三关都过') - 0.3, WT('z2', '三关都过') + 0.2)), grad=GOLDG, glow=0.7)
 
 
 def sc_end(cv, t):
     bg(cv, t, (0.07, 0.065, 0.06))
 
 CLIPS = V.CLIPS
-
-
-def load_clips():
-    pass
+load_clips = V.load_clips
 
 
 SC = [
-    (0.0, T('o2') - 0.3, sc_intro), (T('o2') - 0.3, T('o4') - 0.3, sc_bikes), (T('o4') - 0.3, T('o5') - 0.3, sc_wechat),
-    (T('o5') - 0.3, HIT['title'], sc_contrast),
-    (HIT['title'], T('p1') - 0.25, sc_title), (T('p1') - 0.25, T('q1') - 0.3, sc_phone), (T('q1') - 0.3, T('a1') - 0.3, sc_metcalfe),
-    (T('a1') - 0.3, T('b1') - 0.3, sc_mutual), (T('b1') - 0.3, T('c1') - 0.3, sc_dense), (T('c1') - 0.3, T('g1') - 0.3, sc_multi),
-    (T('g1') - 0.3, T('f1') - 0.3, sc_china), (T('f1') - 0.3, T('k1') - 0.3, sc_fade), (T('k1') - 0.3, T('z1') - 0.3, sc_checklist),
-    (T('z1') - 0.3, HIT['logo'], sc_answer), (HIT['logo'], TOTAL + 1, sc_end)]
+    (0.0, T('o4') - 0.3, sc_race_lcd), (T('o4') - 0.3, T('o6') - 0.3, sc_race_chip), (T('o6') - 0.3, HIT['title'], sc_contrast),
+    (HIT['title'], T('p1') - 0.25, sc_title), (T('p1') - 0.25, T('p4') - 0.3, sc_curve), (T('p4') - 0.3, T('p6') - 0.3, sc_tub),
+    (T('p6') - 0.3, T('a1') - 0.3, sc_formula), (T('a1') - 0.3, T('b1') - 0.3, sc_gate1), (T('b1') - 0.3, T('c1') - 0.3, sc_gate2),
+    (T('c1') - 0.3, T('g1') - 0.3, sc_gate3), (T('g1') - 0.3, T('f1') - 0.3, sc_china), (T('f1') - 0.3, T('k1') - 0.3, sc_fade),
+    (T('k1') - 0.3, T('z1') - 0.3, sc_checklist), (T('z1') - 0.3, HIT['logo'], sc_answer), (HIT['logo'], TOTAL + 1, sc_end)]
 
 
 def subtitle(cv, t):
