@@ -1,4 +1,4 @@
-"""《规模大，为什么还不赚钱？｜规模经济》横版分镜（1920×1080 · 30fps）。
+"""《人人都知道，为什么没人愿意多付钱？｜品牌护城河》横版分镜（1920×1080 · 30fps）。
 与竖版共用旁白、配乐、时间线、字幕切分和片尾粒子；每个场景按 16:9 重新构图。
 python3 src/video_h.py work still t1 t2 ... / chunk f0 f1 out.mp4 / nf / audit t0 t1 step out.json
 直接读竖版 work/ 里的时间线和 hits.json；抽帧输出为 work/hstill_*.png。
@@ -68,500 +68,477 @@ def prem_nav_h(cv, active, a, y=190, done=()):
         label(cv, '%s %s' % ('①②③'[i], n), x, y, 32 if on else 28, col, a * (1.0 if on or ok else 0.75), 'sans_black' if on else 'sans_bold')
 
 
-# ═══════════════════════ 引子 · 航空 ═══════════════════════
-def sc_air(cv, t):
-    bg(cv, t, (0.06, 0.07, 0.09))
+def pct_bar_h(cv, y, name, v, col, a, k=1.0, x0=1080, x1=1640, lo=-6, hi=6, lx=960, rx=1830):
+    xm = x0 + (x1 - x0) * (-lo) / (hi - lo)
+    label(cv, name, lx, y, 36, WHITE, a, 'sans_black', anchor='l')
+    L = layer(); line(L, (xm, y - 34), (xm, y + 34), 2); stroke_layer(cv, L, GREY, 0.6 * a)
+    vv = v * k; xe = xm + (x1 - x0) * vv / (hi - lo)
+    if abs(xe - xm) > 2:
+        L = layer(); rect(L, min(xm, xe), y - 22, max(xm, xe), y + 22, r=8); fill(cv, L, col, 0.95 * a)
+    label(cv, '%+.1f%%' % v if abs(v) > 0.05 else '持平', rx, y, 38, col, a * ease(k), 'oswald' if abs(v) > 0.05 else 'sans_black', anchor='r')
+
+
+def scorecard_h(cv, t, x0, y0, rows, a, w=1100, mx=330):
+    card(cv, x0, y0, x0 + w, y0 + 50 + 96 * len(rows), (0.08, 0.09, 0.11), 0.92 * a, GOLD, glow=0.4)
+    for i, (n, mk, note_, ts) in enumerate(rows):
+        y = y0 + 74 + i * 96; o = ease(lin(t, ts - 0.2, ts + 0.3)) * a
+        label(cv, n, x0 + 40, y, 34, WHITE, a, 'sans_black', anchor='l')
+        if o > 0:
+            check(cv, x0 + mx, y, mk, o, 44)
+            label(cv, note_, x0 + mx + 52, y, 28, GREY, o, 'sans_med', anchor='l')
+
+
+# ═══════════════════════ 引子 · 可口可乐 ═══════════════════════
+def sc_coke(cv, t):
+    bg(cv, t, (0.07, 0.05, 0.05))
     a = ease(lin(t, 0.0, 0.8))
-    k3 = ease(lin(t, T('o3') - 0.4, T('o3') + 0.4))
-    full(cv, 'csa_park', t, 0.0, T('o3'), a * (1 - k3), sat=0.7, warm=0.05, gain=0.55)
-    full(cv, 'spring', t, T('o3') - 0.4, T('o5'), a * k3, sat=0.75, warm=0.1, gain=0.55)
-    shade(cv, 0.35, 0.8, 0.15)
-    if t < T('o2') - 0.1:
-        s, o = pop(t, HIT['record'] - 0.6, 0.6)
-        stat(cv, W / 2, CY + 40, '7.7', '亿人次', o, size=200, usize=64, grad=GOLDG)
-        label(cv, '2025 年 · 中国民航旅客运输量 · 创新高', W / 2, CY + 190, 36, WHITE, o, 'sans_bold')
-        source(cv, '民航局 2026 年 1 月发布', o); cred(cv, ['csa_park'], a)
-        return
-    o2 = ease(lin(t, T('o2') - 0.2, T('o2') + 0.4)); dim(cv, 1 - 0.8 * o2)
-    label(cv, '机队规模', 120, 220, 42, WHITE, o2, 'serif_black', anchor='l')
-    label(cv, '营收均创新高 · 两家亏损', 1100, 220, 30, (1.0, 0.70, 0.62), ease(lin(t, WT('o2', '营收') - 0.2, WT('o2', '营收') + 0.3)) * o2, 'sans_bold', anchor='r')
-    for i, (n, v) in enumerate(FLEET):
-        y = 330 + i * 110; k = ease(lin(t, WT('o2', n) - 0.2, WT('o2', n) + 0.5))
-        label(cv, n, 120, y, 40, WHITE, o2, 'sans_black', anchor='l')
-        bar(cv, 260, y, 1100, v * k, (0.78, 0.42, 0.38), o2, 46)
-    ol = ease(lin(t, HIT['loss3'] - 0.4, HIT['loss3'] + 0.2))
-    stat(cv, 1520, 360, '−25', '亿元', ol, col=RED, size=130, usize=50, grad=REDG)
-    label(cv, '三大航合计', 1520, 470, 32, WHITE, ol, 'sans_bold')
-    if t > T('o3') - 0.2:
-        o3 = ease(lin(t, T('o3') - 0.1, T('o3') + 0.4)); y = 330 + 3 * 110 + 30
-        kk = ease(lin(t, WT('o3', '一百三十四架') - 0.3, WT('o3', '一百三十四架') + 0.4))
-        label(cv, '春秋', 120, y, 40, TEAL, o3, 'sans_black', anchor='l')
-        bar(cv, 260, y, 1100, 0.134 * kk, TEAL, o3, 46)
-        label(cv, '134 架', 260 + 840 * 0.134 + 26, y, 32, TEAL, o3 * kk, 'sans_bold', anchor='l')
-        os_ = ease(lin(t, HIT['spring'] - 0.4, HIT['spring'] + 0.2))
-        stat(cv, 1520, 620, '+23', '亿元', os_, col=TEAL, size=130, usize=50, grad=TEALG)
-        label(cv, '春秋航空', 1520, 730, 32, WHITE, os_, 'sans_bold')
-    if t > T('o4') - 0.2:
-        big(cv, '大得多的，反而赚不过小的', W / 2, 850, 60, a=ease(lin(t, T('o4') - 0.1, T('o4') + 0.4)), grad=GOLDG, glow=0.4)
-    source(cv, '民航局；三大航、春秋航空 2025 年年报', o2)
-    cred(cv, ['spring' if t > T('o3') else 'csa_park'], a)
+    o2 = ease(lin(t, T('o2') - 0.3, T('o2') + 0.3)); x1 = 1 - ease(lin(t, T('o2') - 0.8, T('o2') - 0.35))
+    pic(cv, 'coke_ad', LX0, PY0, LX1, PY1, a * (1 - o2), 1.0, cy=0.4, edge=GOLD, sat=0.85, warm=0.1, gain=0.85)
+    pic(cv, 'coolers', LX0, PY0, LX1, PY1, a * o2, 1.0, edge=GOLD, sat=0.85, warm=0.1, gain=0.8)
+    o1 = a * x1
+    big(cv, '可口可乐', RX, 250, 80, a=o1, grad=((1.0, 0.55, 0.5), (0.85, 0.15, 0.15)), glow=0.4)
+    label(cv, '伯克希尔 · 1988–1994 年买入', RX, 340, 32, WHITE, o1, 'sans_bold')
+    s, o = pop(t, WT('o1', '十三亿美元') - 0.3, 0.5)
+    kv(cv, '总成本', ('13', '亿美元'), 490, o * o1, x=RX - 220)
+    s, ob = pop(t, WT('o1', '四亿股') - 0.3, 0.5)
+    kv(cv, '如今的股数', ('4', '亿股'), 490, ob * o1, col=WHITE, x=RX + 220)
+    s, od = pop(t, HIT['dividend'] - 0.4, 0.5)
+    kv(cv, '2025 年分到的股息', ('8.16', '亿美元'), 680, od * o1, col=GOLD_HI, vsize=76, x=RX)
+    label(cv, '≈ 当初买入成本的 63%', RX, 790, 34, GOLD, ease(lin(t, WT('o1', '六成多') - 0.3, WT('o1', '六成多') + 0.2)) * o1, 'sans_bold')
+    source(cv, '伯克希尔 2022 年股东信；2025 年每股股息 2.04 美元 × 4 亿股（自算）', o1)
+    if o2 > 0.01:
+        label(cv, '2025 年 · 可口可乐', RX, 280, 42, WHITE, o2, 'serif_black')
+        pct_bar_h(cv, 440, '价格', 4.0, GOLD, o2, ease(lin(t, HIT['coke_up'] - 0.4, HIT['coke_up'] + 0.4)))
+        pct_bar_h(cv, 580, '销量', 0.0, TEAL, o2, ease(lin(t, WT('o2', '全球销量') - 0.2, WT('o2', '全球销量') + 0.5)))
+        label(cv, '涨了价，销量基本没掉', RX, 740, 46, GOLD_HI, ease(lin(t, WT('o2', '基本没掉') - 0.3, WT('o2', '基本没掉') + 0.2)), 'sans_black')
+        source(cv, '可口可乐 2025 年全年业绩：价格与产品结构（price/mix）+4%，全球单位箱销量持平', o2)
+    cred(cv, ['coolers' if o2 > 0.5 else 'coke_ad'], a)
 
 
-# ═══════════════════════ 引子 · 芯片代工 ═══════════════════════
-def sc_fab(cv, t):
-    bg(cv, t, (0.05, 0.06, 0.08))
-    a = ease(lin(t, T('o5') - 0.3, T('o5') + 0.5))
-    full(cv, 'tsmc_fab', t, T('o5') - 0.3, T('o7'), a, sat=0.55, warm=-0.15, contrast=1.1, gain=0.42)
-    shade(cv, 0.35, 0.8, 0.2)
-    o = ease(lin(t, WT('o5', '台积电') - 0.3, WT('o5', '台积电') + 0.2))
-    label(cv, '换一个行业', W / 2, 190, 34, GREY, a, 'sans_bold')
-    big(cv, '台积电', W / 2, 290, 110, a=o, grad=GOLDG, glow=0.5)
-    ok = ease(lin(t, HIT['tsmc'] - 0.6, HIT['tsmc'] + 0.4))
-    ring(cv, (420, 560), 160, 0.725 * ok, GOLD, o, 22)
-    label(cv, '72.5%', 420, 560, 62, GOLD_HI, o * ok, 'oswald')
-    label(cv, '全球晶圆代工收入份额', 420, 770, 28, WHITE, o * ok, 'sans_bold')
-    label(cv, '2026 年二季度 · 集邦咨询', 420, 815, 24, GREY, o * ok, 'sans_med')
-    op = ease(lin(t, WT('o5', '净赚') - 0.3, WT('o5', '净赚') + 0.2))
-    label(cv, '2025 全年 · 每收入 100 元', 960, 430, 28, WHITE, op, 'sans_bold')
-    oh = ease(lin(t, HIT['profit'] - 0.4, HIT['profit'] + 0.2))
-    stat(cv, 960, 560, '45', '元', oh, size=160, usize=56, grad=GOLDG)
-    label(cv, '是净利润', 960, 680, 34, GOLD_HI, oh, 'sans_black')
-    label(cv, '净赚 552 亿美元', 960, 735, 26, GREY, op, 'sans_med')
-    if t > T('o6') - 0.2:
-        oi = ease(lin(t, HIT['intel'] - 0.5, HIT['intel'] + 0.2))
-        card(cv, 1290, 420, 1830, 760, (0.10, 0.06, 0.06), 0.88 * oi, RED, glow=0.3)
-        label(cv, '同一年', 1560, 480, 30, WHITE, oi, 'sans_bold')
-        label(cv, '想追上来的英特尔', 1560, 530, 30, WHITE, oi, 'sans_bold')
-        stat(cv, 1560, 640, '−103', '亿美元', oi, col=RED, size=100, usize=40, grad=REDG)
-    source(cv, '台积电：2025 全年净利润；英特尔：2025 财年 10-K 代工部门经营亏损', a)
-    cred(cv, ['tsmc_fab'], a)
+# ═══════════════════════ 引子 · 卡夫亨氏 ═══════════════════════
+def sc_khc(cv, t):
+    bg(cv, t, (0.06, 0.06, 0.07))
+    a = ease(lin(t, T('o3') - 0.3, T('o3') + 0.4))
+    o4 = ease(lin(t, T('o4') - 0.3, T('o4') + 0.3))
+    pic(cv, 'heinz_shelf', LX0, PY0, LX1, PY1, a, 1.0, edge=GOLD, sat=0.85, gain=0.85)
+    o3 = a * (1 - ease(lin(t, T('o4') - 0.8, T('o4') - 0.35)))
+    label(cv, '卡夫亨氏旗下', RX, 260, 34, GREY, o3, 'sans_bold')
+    for i, (n, w_) in enumerate((('卡夫芝士通心粉', '卡夫芝士'), ('亨氏番茄酱', '亨氏番茄酱'), ('奥斯卡·梅尔热狗', '奥斯卡'))):
+        chip(cv, n, RX, 370 + i * 100, ease(lin(t, WT('o3', w_) - 0.2, WT('o3', w_) + 0.3)) * o3, GOLD, 36)
+    label(cv, '在美国几乎人人都知道', RX, 720, 42, WHITE, ease(lin(t, WT('o3', '人人都知道') - 0.3, WT('o3', '人人都知道') + 0.2)) * o3, 'sans_black')
+    if o4 > 0.01:
+        label(cv, '2025 年 · 卡夫亨氏', RX, 250, 42, WHITE, o4, 'serif_black')
+        pct_bar_h(cv, 370, '价格', 0.7, GOLD, o4, ease(lin(t, WT('o4', '百分之零点七') - 0.3, WT('o4', '百分之零点七') + 0.4)))
+        pct_bar_h(cv, 480, '量', -4.1, RED, o4, ease(lin(t, HIT['khc_down'] - 0.4, HIT['khc_down'] + 0.4)))
+        s, o = pop(t, WT('o4', '九十三亿美元') - 0.3, 0.5)
+        stat(cv, RX, 630, '−93', '亿美元', o, col=RED, size=110, usize=46, grad=REDG)
+        label(cv, '全年计提的减值', RX, 720, 30, WHITE, o, 'sans_bold')
+        s, ow = pop(t, HIT['writedown'] - 0.4, 0.5)
+        chip(cv, '伯克希尔为这笔投资减记约 38 亿美元', RX, 820, ow, GOLD, 30)
+        source(cv, '卡夫亨氏 2025 年全年业绩：价格 +0.7%，量 / 结构 −4.1%；伯克希尔 2025 年二季报（税后 37.6 亿美元）', o4)
+    cred(cv, ['heinz_shelf'], a)
 
 
 def sc_contrast(cv, t):
     bg(cv, t, (0.07, 0.06, 0.08))
-    a = ease(lin(t, T('o7') - 0.3, T('o7') + 0.4))
-    q = ease(lin(t, WT('o7', '差别在哪') - 0.35, WT('o7', '差别在哪') + 0.2)); qs = ease(lin(t, WT('o7', '差别在哪') - 0.8, WT('o7', '差别在哪') - 0.4))
-    pic(cv, 'csa_park', 0, 0, W // 2 - 4, H, a * (1 - 0.75 * q), 1.05, sat=0.5, gain=0.42)
-    pic(cv, 'tsmc_12b', W // 2 + 4, 0, W, H, a * (1 - 0.75 * q), 1.05, sat=0.6, warm=0.1, gain=0.42)
+    a = ease(lin(t, T('o5') - 0.3, T('o5') + 0.4))
+    q = ease(lin(t, WT('o6', '差别在哪') - 0.35, WT('o6', '差别在哪') + 0.2)); qs = ease(lin(t, WT('o6', '差别在哪') - 0.8, WT('o6', '差别在哪') - 0.4))
+    pic(cv, 'coolers', 0, 0, W // 2 - 4, H, a * (1 - 0.7 * q), 1.05, sat=0.6, warm=0.05, gain=0.42)
+    pic(cv, 'heinz_shelf', W // 2 + 4, 0, W, H, a * (1 - 0.7 * q), 1.05, sat=0.6, gain=0.42)
     L = layer(); line(L, (W / 2, 140), (W / 2, 880), 3); stroke_layer(cv, L, GOLD, 0.8 * a * (1 - qs), glow=1.2)
-    o1 = ease(lin(t, WT('o7', '在航空业') - 0.2, WT('o7', '在航空业') + 0.3)) * (1 - qs)
-    label(cv, '航空', W / 4, 330, 72, WHITE, o1, 'serif_black')
-    label(cv, '做大规模', W / 4, 460, 38, GREY, o1, 'sans_bold')
-    label(cv, '没换来利润', W / 4, 540, 52, (1.0, 0.62, 0.55), o1, 'sans_black')
-    o2 = ease(lin(t, WT('o7', '在芯片代工') - 0.2, WT('o7', '在芯片代工') + 0.3)) * (1 - qs)
-    label(cv, '芯片代工', W * 3 / 4, 330, 72, WHITE, o2, 'serif_black')
-    label(cv, '做大规模', W * 3 / 4, 460, 38, GREY, o2, 'sans_bold')
-    label(cv, '成了护城河', W * 3 / 4, 540, 52, GOLD, o2, 'sans_black')
+    o1 = ease(lin(t, WT('o5', '一个涨了价') - 0.2, WT('o5', '一个涨了价') + 0.3)) * (1 - qs)
+    label(cv, '可口可乐', W / 4, 380, 64, WHITE, o1, 'serif_black')
+    label(cv, '涨了价', W / 4, 490, 40, GREY, o1, 'sans_bold')
+    label(cv, '顾客照买', W / 4, 570, 52, GOLD, o1, 'sans_black')
+    o2 = ease(lin(t, WT('o5', '一个几乎') - 0.2, WT('o5', '一个几乎') + 0.3)) * (1 - qs)
+    label(cv, '卡夫亨氏', W * 3 / 4, 380, 64, WHITE, o2, 'serif_black')
+    label(cv, '几乎没涨价', W * 3 / 4, 490, 40, GREY, o2, 'sans_bold')
+    label(cv, '顾客还在流失', W * 3 / 4, 570, 52, (1.0, 0.62, 0.55), o2, 'sans_black')
     big(cv, '差别在哪？', W / 2, CY - 30, 120, a=q, grad=GOLDG, glow=0.5)
-    oq = ease(lin(t, WT('o7', '规模大') - 0.3, WT('o7', '规模大') + 0.2))
-    label(cv, '这一期，我们就来回答', W / 2, CY + 110, 40, GREY, oq, 'serif_semi', track=0.1)
-    cred(cv, ['csa_park', 'tsmc_12b'], a * (1 - q))
+    oq = ease(lin(t, WT('o6', '这一期') - 0.3, WT('o6', '这一期') + 0.2))
+    label(cv, '这一期，我们就来回答', W / 2, CY + 110, 42, GREY, oq, 'serif_semi', track=0.1)
+    cred(cv, ['coolers', 'heinz_shelf'], a * (1 - q))
 
 
 def sc_title(cv, t):
     bg(cv, t, (0.10, 0.08, 0.06)); t0 = HIT['title']; u = t - t0
     DUST.draw(cv, t, GOLD, 0.35)
     if 0 <= u < 1.2:
-        L = layer(); circle(L, (W / 2, CY), 760 + 700 * eout(u / 1.2), 6 * (1 - u / 1.2) + 1)
+        L = layer(); circle(L, (W / 2, CY), 700 + 700 * eout(u / 1.2), 6 * (1 - u / 1.2) + 1)
         stroke_layer(cv, L, GOLD_HI, (1 - u / 1.2) * 0.8, glow=2.0, add=True)
-    k = ease(lin(u, 0.0, 0.8)); L = layer(); rect(L, W / 2 - 700, CY - 330, W / 2 + 700, CY + 330, fill=False, w=5, r=8)
+    k = ease(lin(u, 0.0, 1.0))
+    L = layer(); rect(L, W / 2 - 700, CY - 300, W / 2 + 700, CY + 300, fill=False, w=5, r=8)
     stroke_layer(cv, L, GOLD, 0.55 * k, glow=1.2, add=True)
     s, o = pop(t, t0, 0.5); sc_ = 1.10 - 0.10 * s
-    big(cv, '规模大，为什么还不赚钱？', W / 2, CY - 120, 100, a=o, scale=sc_, grad=GOLDG, glow=0.6)
+    big(cv, '人人都知道，为什么没人愿意多付钱？', W / 2, CY - 130, 80, a=o, scale=sc_, grad=GOLDG, glow=0.6)
     s2, o2 = pop(t, t0 + 0.6, 0.5)
-    big(cv, '规模经济', W / 2, CY + 60, 76, a=o2, scale=0.9 + 0.1 * s2, color=WHITE, fname='serif_black', glow=0.2, track=0.2)
-    label(cv, 'ECONOMIES OF SCALE', W / 2, CY + 150, 28, GOLD, o2 * 0.85, 'corm_med', track=0.25)
-    label(cv, '《企业的护城河》第 04 期', W / 2, CY + 210, 26, GREY, o2 * 0.85, 'sans_med')
+    big(cv, '品牌护城河', W / 2, CY + 40, 76, a=o2, scale=0.9 + 0.1 * s2, color=WHITE, fname='serif_black', glow=0.2, track=0.2)
+    label(cv, 'BRAND AS A MOAT', W / 2, CY + 130, 28, GOLD, o2 * 0.85, 'corm_med', track=0.25)
+    label(cv, '《企业的护城河》第 05 期', W / 2, CY + 200, 28, GREY, o2 * 0.85, 'sans_med')
     if 0 <= u < 0.35: cv += np.asarray((1.0, 0.85, 0.6), np.float32) * (1 - u / 0.35) ** 2 * 0.55
 
 
-# ═══════════════════════ 01 · 一碗面的账 ═══════════════════════
-def sc_noodle(cv, t):
-    bg(cv, t, (0.08, 0.07, 0.06))
+# ═══════════════════════ 01 · 一杯可乐的实验 ═══════════════════════
+def sc_cola(cv, t):
+    bg(cv, t, (0.07, 0.07, 0.08))
     a = ease(lin(t, T('p1') - 0.3, T('p1') + 0.5))
-    if t < T('p4') - 0.1:
-        x3 = 1 - ease(lin(t, T('p3') - 0.3, T('p3') + 0.1))
-        pic(cv, 'noodle', LX0, PY0, LX1, PY1, a, 1.05, cy=0.45, edge=GOLD, sat=0.9, warm=0.2, gain=0.8)
-        of = ease(lin(t, WT('p2', '房租') - 0.3, WT('p2', '房租') + 0.2)) * x3
-        label(cv, '固定的', 1180, 260, 36, GOLD, of, 'sans_black')
-        for i, n in enumerate(('房租', '装修', '厨房设备')): chip(cv, n, 1180, 360 + i * 100, ease(lin(t, WT('p2', n) - 0.2, WT('p2', n) + 0.2)) * x3, GOLD, 34)
-        ov = ease(lin(t, WT('p2', '面条') - 0.3, WT('p2', '面条') + 0.2)) * x3
-        label(cv, '卖一碗，花一碗', 1600, 260, 36, BLUE, ov, 'sans_black')
-        for i, n in enumerate(('面条', '肉', '汤料')): chip(cv, n, 1600, 360 + i * 100, ease(lin(t, WT('p2', n) - 0.2, WT('p2', n) + 0.2)) * x3, BLUE, 34)
-        cred(cv, ['noodle'], a)
-        if t < T('p3') - 0.1: return
-        o3 = ease(lin(t, T('p3') - 0.1, T('p3') + 0.3))
-        label(cv, '一个月的房租', RX, 250, 36, WHITE, o3, 'sans_bold')
-        n = 100 if t < HIT['bowl1000'] - 0.2 else 1000
-        kk = ease(lin(t, HIT['bowl100'] - 0.3, HIT['bowl100'] + 0.6)) if n == 100 else 1.0
-        L = layer(); rect(L, 1000, 310, 1800, 500, r=12); fill(cv, L, mix(GOLD, INK, 0.25), 0.95 * o3)
-        L = layer()
-        for i in range(1, int(n * (kk if n == 100 else 1))):
-            x = 1000 + 800 * i / n; line(L, (x, 314), (x, 496), 1 if n == 1000 else 2)
-        stroke_layer(cv, L, INK, (0.9 if n == 100 else 0.32) * o3)
-        for j, (s_, ts) in enumerate((('卖 100 碗：每碗摊 1 份', HIT['bowl100']), ('卖 1000 碗：每碗只剩 1/10', HIT['bowl1000']))):
-            label(cv, s_, RX, 600 + j * 100, 44 if j else 40, GOLD_HI if j else WHITE, ease(lin(t, ts - 0.3, ts + 0.2)) * o3, 'sans_black' if j else 'sans_bold')
-        return
-    of = ease(lin(t, T('p4') - 0.2, T('p4') + 0.4))
-    up = ease(lin(t, T('p5') - 0.4, T('p5') + 0.4)); y = 380 - 160 * up; sz = 64 - 14 * up
-    label(cv, '规模经济的第一性原理', W / 2, y - 110, 36, GREY, of * (1 - up), 'serif_semi', track=0.1)
-    hf = ease(lin(t, WT('p4', '固定成本摊得越薄') - 0.3, WT('p4', '固定成本摊得越薄') + 0.3))
-    hv = ease(lin(t, WT('p4', '采购价') - 0.3, WT('p4', '采购价') + 0.3))
-    w1 = text_w('单位成本 = ', 'serif_black', sz); w2 = text_w('固定成本 ÷ 产量', 'serif_black', sz); w3 = text_w(' + 变动成本', 'serif_black', sz)
-    x0 = W / 2 - (w1 + w2 + w3) / 2
-    text(cv, '单位成本 = ', x0, y, 'serif_black', sz, WHITE, anchor='l', alpha=of, shadow=0.6)
-    text(cv, '固定成本 ÷ 产量', x0 + w1, y, 'serif_black', sz, mix(WHITE, GOLD, hf), anchor='l', alpha=of, shadow=0.6, glow=0.4 * hf)
-    text(cv, ' + 变动成本', x0 + w1 + w2, y, 'serif_black', sz, mix(WHITE, BLUE, hv), anchor='l', alpha=of, shadow=0.6)
     if t < T('p5') - 0.1:
-        label(cv, '卖得越多，固定成本摊得越薄', W / 2, y + 150, 42, GOLD_HI, hf, 'sans_black')
-        label(cv, '进货量大，采购价压低，变动成本也降', W / 2, y + 240, 36, BLUE, hv, 'sans_bold')
+        x4 = 1 - ease(lin(t, T('p5') - 0.5, T('p5') - 0.1))
+        if t < T('p2') - 0.1:
+            pic(cv, 'coke_pepsi', 560, 180, 1360, 760, a, 1.0, cy=0.45, edge=GOLD, sat=0.9, gain=0.85)
+            label(cv, '2004 年 · 美国贝勒医学院 · 67 人做可乐口味测试 · 一部分人做脑部扫描', W / 2, 830, 32, WHITE, a, 'sans_bold')
+            source(cv, 'McClure 等（2004），Neuron 44(2)', a); cred(cv, ['coke_pepsi'], a)
+            return
+        o2 = ease(lin(t, T('p2') - 0.2, T('p2') + 0.3)) * x4
+        r1 = ease(lin(t, HIT['blind'] - 0.3, HIT['blind'] + 0.2)); r2 = ease(lin(t, WT('p2', '第二轮') - 0.3, WT('p2', '第二轮') + 0.2))
+        o_r1 = o2 * r1 * (1 - 0.5 * r2)
+        label(cv, '第一轮：不标牌子', 330, 200, 34, WHITE, o_r1, 'sans_bold')
+        cup(cv, 230, 420, o_r1); cup(cv, 430, 420, o_r1)
+        label(cv, '?', 330, 600, 44, GREY, o_r1, 'sans_black')
+        label(cv, '第二轮：同一种可乐', 870, 200, 34, WHITE, o2 * r2, 'sans_bold')
+        lab = ease(lin(t, HIT['label'] - 0.3, HIT['label'] + 0.2))
+        p3 = ease(lin(t, T('p3') - 0.2, T('p3') + 0.2)); pep = ease(lin(t, WT('p3', '换成') - 0.3, WT('p3', '换成') + 0.2))
+        tg = '可口可乐' if pep < 0.5 else '百事'; tc = COKE if pep < 0.5 else PEPSI; sw = abs(pep - 0.5) * 2
+        lit = ease(lin(t, HIT['coke_lab'] - 0.5, HIT['coke_lab'] + 0.1)) * (1 - pep)
+        cup(cv, 770, 420, o2 * r2 * sw, tg if lab > 0.5 else None, tc, lit)
+        cup(cv, 970, 420, o2 * r2 * sw)
+        if p3 > 0.01:
+            brain(cv, 1530, 400, p3 * x4, lit, COKE)
+            o_c = p3 * (1 - pep) * x4
+            label(cv, '更喜欢标了“可口可乐”的那一杯', 1530, 650, 34, COKE, o_c * ease(lin(t, WT('p3', '大家明显') - 0.2, WT('p3', '大家明显') + 0.3)), 'sans_black')
+            label(cv, '和记忆有关的区域（海马体）亮了起来', 1530, 715, 28, WHITE, o_c * lit, 'sans_bold')
+            label(cv, '标“百事”：选择几乎没有变化', 1530, 650, 34, PEPSI, pep * x4 * ease(lin(t, HIT['pepsi'] - 0.4, HIT['pepsi'] + 0.2)), 'sans_black')
+            o4 = ease(lin(t, T('p4') - 0.2, T('p4') + 0.3)) * x4
+            label(cv, '两个牌子都人人都知道，只有一个改变了选择', W / 2, 830, 36, GOLD_HI, o4 * ease(lin(t, WT('p4', '只有一个') - 0.3, WT('p4', '只有一个') + 0.2)), 'sans_black')
+        source(cv, 'McClure 等（2004），Neuron 44(2)：可口可乐标签显著改变偏好，百事标签无影响', o2)
         return
-    o5 = ease(lin(t, T('p5') - 0.1, T('p5') + 0.4))
-    label(cv, '要变成护城河，还藏着三个前提', W / 2, 320, 38, WHITE, o5, 'sans_bold')
+    of = ease(lin(t, T('p5') - 0.2, T('p5') + 0.4))
+    up = ease(lin(t, T('p7') - 0.4, T('p7') + 0.2))
+    om = ease(lin(t, HIT['memory'] - 0.4, HIT['memory'] + 0.2)) * (1 - up)
+    big(cv, '品牌不在瓶子里，在顾客的记忆里', W / 2, 230, 56, a=om, grad=GOLDG, glow=0.4)
+    ofm = ease(lin(t, HIT['formula'] - 0.3, HIT['formula'] + 0.3)) * (1 - up)
+    label(cv, '品牌多赚的钱', W / 2, 360, 44, WHITE, ofm, 'serif_black')
+    parts = (('每次多付的一点', GOLD, '每次多付'), ('× 回头买的次数', PCOL[1], '回头买的次数'), ('− 让顾客记住你的钱', TEAL, '再减去'))
+    xs = (W / 2 - 520, W / 2, W / 2 + 520)
+    for i, (s_, c, key) in enumerate(parts):
+        oo = ease(lin(t, WT('p5', key) - 0.3, WT('p5', key) + 0.2)) * ofm
+        label(cv, ('= ' if i == 0 else '') + s_, xs[i], 470, 44, c, oo, 'sans_black')
+    o6 = ease(lin(t, T('p6') - 0.2, T('p6') + 0.3)) * (1 - up)
+    label(cv, '（多付，也可以是同样的价钱，顾客先选你）', W / 2, 570, 30, GREY, o6, 'sans_med')
+    if t < T('p7') - 0.4: return
+    label(cv, '品牌多赚的钱 = 每次多付 × 回头次数 − 维护记忆的钱', W / 2, 220, 34, GREY, up, 'sans_bold')
     for i, (n, d) in enumerate(PREMS):
-        s, o = pop(t, HIT['prem%d' % i] - 0.15, 0.45); x = W / 2 - 590 + i * 590; c = PCOL[i]
-        card(cv, x - 270, 400, x + 270, 640, mix(c, INK, 0.86), 0.92 * o, c, r=16, glow=0.5)
-        label(cv, '①②③'[i], x, 450, 52, c, o, 'sans_black')
-        label(cv, n, x, 530, 50, c, o, 'serif_black')
-        label(cv, d, x, 600, 28, WHITE, o, 'sans_med')
-    o7 = ease(lin(t, T('p7') - 0.2, T('p7') + 0.3))
-    big(cv, '少一个，规模就只是“大”', W / 2, 750, 56, a=o7, color=WHITE, glow=0.2)
-    label(cv, '变不成便宜，更变不成护城河', W / 2, 840, 36, GOLD, o7, 'sans_bold')
-    source(cv, '三个前提为本片归纳（综合 Greenwald、Helmer 的规模经济研究）', o5)
+        s, o = pop(t, HIT['prem%d' % i] - 0.15, 0.45); x = W / 2 - 600 + i * 600; c = PCOL[i]
+        card(cv, x - 270, 330, x + 270, 600, mix(c, INK, 0.86), 0.92 * o, c, r=16, glow=0.5)
+        label(cv, '①②③'[i], x, 400, 52, c, o, 'sans_black')
+        label(cv, n, x, 480, 46, c, o, 'serif_black')
+        label(cv, d, x, 550, 26, WHITE, o, 'sans_med')
+    o8 = ease(lin(t, T('p8') - 0.2, T('p8') + 0.3))
+    big(cv, '只是人人都知道，一个都保证不了', W / 2, 760, 54, a=o8, color=WHITE, glow=0.2)
+    source(cv, '公式与三个前提为本片归纳（综合 Helmer《7 Powers》品牌力）', of)
 
 
 # ═══════════════════════ 02 · 芒格与巴菲特 ═══════════════════════
 def sc_masters(cv, t):
     bg(cv, t, (0.07, 0.07, 0.08))
     a = ease(lin(t, T('q1') - 0.3, T('q1') + 0.4))
-    om = ease(lin(t, WT('q1', '芒格') - 0.3, WT('q1', '芒格') + 0.2))
-    ob = ease(lin(t, WT('q2', '巴菲特') - 0.3, WT('q2', '巴菲特') + 0.2))
-    q3 = ease(lin(t, T('q3') - 0.2, T('q3') + 0.4))
-    pic(cv, 'munger', 90, 190, 430, 560, om * (1 - q3), 1.0, cy=0.35, edge=GOLD, sat=0.7, gain=0.85)
-    pic(cv, 'buffett_2015', 990, 190, 1330, 560, ob * (1 - q3), 1.15, cy=0.3, edge=GOLD, sat=0.7, gain=0.85)
-    if t < T('q3') - 0.1:
-        label(cv, '芒格 · 1994 · 南加州大学', 260, 600, 26, GOLD, om, 'sans_bold')
-        label(cv, '巴菲特 · 2007 · 股东信', 1160, 600, 26, GOLD, ob, 'sans_bold')
-        oq = ease(lin(t, HIT['munger'] - 0.6, HIT['munger'] + 0.2))
-        quote_card(cv, '芒格谈规模优势', ['“我觉得连锁店', '　特别有意思。”'], 460, 230, 930, oq, 38)
-        quote_card(cv, '巴菲特', ['“最糟糕的生意：增长很快、', '　需要大量资本，', '　却几乎不赚钱。”'], 1360, 230, 1840, ob, 34,
-                   reveal=lin(t, WT('q2', '最糟糕') - 0.2, WT('q2', '几乎不赚钱', end=True)))
-        oa = ease(lin(t, HIT['airlines'] - 0.4, HIT['airlines'] + 0.2))
-        big(cv, '“想想航空业。”', 1600, 640, 54, a=oa, grad=REDG, glow=0.3)
-        cred(cv, ['munger', 'buffett_2015'], a)
+    q5 = ease(lin(t, T('q5') - 0.2, T('q5') + 0.4))
+    if t < T('q3') - 0.2:
+        pic(cv, 'munger', 120, 190, 620, 760, a, 1.0, cy=0.35, edge=GOLD, sat=0.7, gain=0.85)
+        label(cv, '芒格 · 1996 · 思想实验', 370, 810, 28, GOLD, a, 'sans_bold')
+        label(cv, '1884 年的亚特兰大：200 万美元 → 2 万亿美元的饮料生意', 1260, 260, 30, WHITE, a * ease(lin(t, WT('q1', '一八八四年') - 0.3, WT('q1', '一八八四年') + 0.2)), 'sans_med')
+        oq = ease(lin(t, T('q2') - 0.3, T('q2') + 0.3))
+        quote_card(cv, '芒格：条件反射', ['“‘可口可乐’这个名字和包装，是刺激；', '　买下它、喝下去，是我们想要的反应。”'], 700, 360, 1820, oq, 38,
+                   reveal=lin(t, WT('q2', '可口可乐') - 0.2, WT('q2', '反应', end=True)))
+        source(cv, '芒格《Practical Thought About Practical Thought?》（1996，收入《穷查理宝典》）', a)
+        cred(cv, ['munger'], a)
         return
-    big(cv, '两人并不矛盾', W / 2, 360, 80, a=q3, color=WHITE, glow=0.2)
-    oh = ease(lin(t, HIT['reconcile'] - 0.4, HIT['reconcile'] + 0.2))
-    label(cv, '规模是不是优势，要看三个前提', W / 2, 500, 42, GOLD, oh, 'sans_black')
-    for i, (n, _) in enumerate(PREMS): chip(cv, '%s %s' % ('①②③'[i], n), W / 2 - 400 + i * 400, 650, oh, PCOL[i], 34)
+    ob = ease(lin(t, T('q3') - 0.3, T('q3') + 0.3)) * (1 - q5)
+    kq = ease(lin(t, T('q4') - 0.3, T('q4') + 0.2))
+    pic(cv, 'buffett_2015', 90, 190, 500, 600, ob, 1.15, cy=0.3, edge=GOLD, sat=0.7, gain=0.85)
+    pic(cv, 'sees', 530, 190, 940, 600, ob * (1 - kq) * ease(lin(t, WT('q3', '喜诗糖果') - 0.3, WT('q3', '喜诗糖果') + 0.2)), 1.1, edge=GOLD, sat=0.8, gain=0.85)
+    pic(cv, 'kirkland', 530, 190, 940, 600, ob * kq, 1.1, edge=TEAL, sat=0.8, gain=0.85)
+    label(cv, '巴菲特', 295, 640, 28, GOLD, ob, 'sans_bold')
+    label(cv, '最得意的投资之一：喜诗糖果', 735, 640, 26, GOLD, ob * (1 - ease(lin(t, T('q4') - 0.7, T('q4') - 0.4))), 'sans_bold')
+    label(cv, 'Costco 自有品牌：科克兰', 735, 640, 26, TEAL, ob * ease(lin(t, T('q4') - 0.35, T('q4') + 0.1)), 'sans_bold')
+    s, oo = pop(t, HIT['overpaid'] - 0.4, 0.5)
+    big(cv, '“买卡夫，付多了。”', RX, 280, 64, a=oo * (1 - q5), grad=REDG, glow=0.3)
+    label(cv, '2019 年', RX, 360, 28, GREY, oo * (1 - q5), 'sans_med')
+    o4 = ease(lin(t, T('q4') - 0.2, T('q4') + 0.3)) * (1 - q5)
+    label(cv, '零售商自己的品牌，在跟生产商的品牌抢生意', RX, 460, 32, WHITE, o4, 'sans_bold')
+    k = ease(lin(t, WT('q4', '一年卖') - 0.3, HIT['kirkland']))
+    for i, (n, v, c, s_) in enumerate((('科克兰', 390, TEAL, '390 亿美元'), ('卡夫亨氏全部品牌', 263, (0.70, 0.74, 0.82), '约 263 亿美元'))):
+        yy = 570 + i * 100
+        label(cv, n, 1000, yy - 40, 28, c, o4, 'sans_black', anchor='l')
+        bar(cv, 1000, yy + 6, 1600, v / 400 * k, c, o4, 34)
+        label(cv, s_, 1830, yy + 6, 26, c, o4 * k, 'sans_bold', anchor='r')
+    source(cv, '巴菲特 2019 年 CNBC 访谈、股东大会（据报道）；科克兰 2018 年销售额；卡夫亨氏 2018 年净销售额', a * (1 - q5))
+    cred(cv, ['buffett_2015', 'kirkland' if kq > 0.5 else 'sees'], ob)
+    if q5 > 0.01:
+        big(cv, '两件事并不矛盾', W / 2, 330, 80, a=q5, color=WHITE, glow=0.2)
+        oh = ease(lin(t, HIT['reconcile'] - 0.4, HIT['reconcile'] + 0.2))
+        label(cv, '品牌能不能成为护城河，要看三个前提', W / 2, 460, 42, GOLD, oh, 'sans_black')
+        for i, (n, _) in enumerate(PREMS): chip(cv, '%s %s' % ('①②③'[i], n), W / 2 - 420 + i * 420, 620, oh, PCOL[i], 34)
 
 
-# ═══════════════════════ 03 · 前提一：摊得薄 ═══════════════════════
-def sc_spread(cv, t):
-    bg(cv, t, (0.06, 0.07, 0.09))
+# ═══════════════════════ 03 · 前提一：愿意多付 ═══════════════════════
+def sc_pay(cv, t):
+    bg(cv, t, (0.07, 0.07, 0.08))
     a = ease(lin(t, T('a1') - 0.3, T('a1') + 0.4))
     prem_nav_h(cv, 0, a)
-    if t < T('a3') - 0.1:
-        pa = ease(lin(t, T('a1') - 0.2, T('a1') + 0.4))
-        pic(cv, 'csa_park', LX0, 280, LX1, 820, pa, 1.05, edge=GOLD, sat=0.6, gain=0.6)
-        o2 = ease(lin(t, T('a2') - 0.2, T('a2') + 0.3))
-        label(cv, '一班飞机：飞机、机组、航油基本定了', RX, 310, 32, WHITE, o2, 'sans_bold')
-        k = lin(t, WT('a2', '坐一百人') - 0.2, WT('a2', '坐得越满', end=True))
-        n = int(round(40 + 140 * ease(k)))
-        seats(cv, RX, 460, n, o2, gap=24)
-        label(cv, '坐了 %d 人' % (100 if n < 130 and k < 0.55 else n), 1000, 590, 30, TEAL, o2, 'sans_bold', anchor='l')
-        label(cv, '每座分摊的成本', 1000, 670, 30, WHITE, o2, 'sans_bold', anchor='l')
-        bar(cv, 1240, 670, 1800, 40 / max(40, n), GOLD, o2, 40)
-        label(cv, '坐得越满，每个座位摊得越薄', RX, 790, 40, GOLD_HI, ease(lin(t, WT('a2', '坐得越满') - 0.3, WT('a2', '坐得越满') + 0.2)), 'sans_black')
-        cred(cv, ['csa_park'], pa)
+    if t < T('a5') - 0.2:
+        x5 = 1 - ease(lin(t, T('a5') - 0.6, T('a5') - 0.2))
+        o4 = ease(lin(t, T('a4') - 0.2, T('a4') + 0.3)) * x5
+        pic(cv, 'sees_in', 90, 280, 760, 760, a * x5 * (1 - o4), 1.05, edge=GOLD, sat=0.85, warm=0.15, gain=0.8)
+        pic(cv, 'buffett_2015', 90, 280, 760, 760, o4, 1.1, cy=0.3, edge=GOLD, sat=0.7, gain=0.85)
+        label(cv, '喜诗糖果', 130, 720, 40, WHITE, a * x5 * (1 - o4), 'serif_black', anchor='l')
+        o2 = ease(lin(t, T('a2') - 0.2, T('a2') + 0.3)) * x5
+        label(cv, '1972', 1300, 300, 40, GREY, o2, 'oswald'); label(cv, '2007', 1650, 300, 40, GOLD, o2 * ease(lin(t, WT('a2', '到二零零七年') - 0.3, WT('a2', '到二零零七年') + 0.2)), 'oswald')
+        rows = (('销量', '1600 万磅', '3100 万磅', WT('a2', '三千一百万磅')), ('销售额', '3000 万美元', '3.83 亿美元', HIT['sees_rev']),
+                ('每磅价格', '约 1.9 美元', '约 12.4 美元', HIT['price66']), ('税前利润', '不到 500 万', '8200 万美元', WT('a3', '八千二百万')))
+        for i, (n, v0, v1, ts) in enumerate(rows):
+            yy = 390 + i * 88; o0 = ease(lin(t, (T('a2') if i < 2 else T('a3')) - 0.1, (T('a2') if i < 2 else T('a3')) + 0.3)) * x5
+            label(cv, n, 860, yy, 32, WHITE, o0, 'sans_black', anchor='l')
+            label(cv, v0, 1300, yy, 30, GREY, o0, 'sans_bold')
+            label(cv, v1, 1650, yy, 34, GOLD_HI if i == 2 else GOLD, ease(lin(t, ts - 0.3, ts + 0.2)) * x5, 'sans_black')
+        s, o6 = pop(t, HIT['price66'] - 0.3, 0.5)
+        chip(cv, '每磅价格 ×6.6　·　同期物价 ×5　·　销量照样涨', 1330, 760, o6 * x5 * (1 - ease(lin(t, T('a4') - 0.8, T('a4') - 0.35))), GOLD, 30)
+        quote_card(cv, '巴菲特 · 2010', ['“评估一门生意，最重要的就是定价权。”'], 840, 700, 1830, o4, 32)
+        source(cv, '伯克希尔 2007 年股东信；每磅价格按销售额 ÷ 销量估算；美国 CPI 1972→2007 约 5 倍' if o4 < 0.5 else '2010 年接受美国金融危机调查委员会访谈', o2)
+        cred(cv, ['buffett_2015' if o4 > 0.5 else 'sees_in'], a * x5)
         return
-    if t < T('a3b') - 0.1:
-        o3 = ease(lin(t, T('a3') - 0.2, T('a3') + 0.3))
-        label(cv, '可公司要变大', 480, 300, 46, WHITE, o3, 'serif_black')
-        k2 = ease(lin(t, WT('a3', '多买飞机') - 0.2, WT('a3', '多烧航油', end=True)))
-        L = layer()
-        for i in range(8):
-            if i < 4 or k2 > (i - 3) / 5: plane_icon(L, 180 + (i % 4) * 200, 440 + (i // 4) * 140, 1.0)
-        stroke_layer(cv, L, (0.75, 0.80, 0.90), o3, glow=0.3)
-        kd = ease(lin(t, WT('a3', '机队翻一倍') - 0.2, WT('a3', '机队翻一倍') + 0.8))
-        for i, (n, v) in enumerate((('飞机', 0.45), ('机组', 0.30), ('航油', 0.55))):
-            y = 320 + i * 100
-            label(cv, n, 1000, y, 34, WHITE, o3, 'sans_bold', anchor='l')
-            bar(cv, 1100, y, 1820, v * (1 + kd), (0.80, 0.48, 0.42), o3, 40)
-        of = ease(lin(t, HIT['fuel'] - 0.4, HIT['fuel'] + 0.2))
-        label(cv, '航油 ≈ 国航 2025 年收入的 29%', 1000, 640, 32, (1.0, 0.70, 0.62), of, 'sans_bold', anchor='l')
-        big(cv, '机队 ×2，成本也差不多 ×2', W / 2, 820, 54, a=kd, color=WHITE, glow=0.2)
-        source(cv, '国航 2025 年年报：航油成本 500.41 亿元 ÷ 营业收入 1714.85 亿元', of)
-        return
-    if t < T('a4b') - 0.1:
-        ob = ease(lin(t, T('a3b') - 0.2, T('a3b') + 0.4)); o4 = ease(lin(t, T('a4') - 0.2, T('a4') + 0.4))
-        card(cv, 90, 280, 930, 720, (0.08, 0.09, 0.11), 0.9 * ob, BLUE, glow=0.3)
-        label(cv, '美国航空公司成本研究 · 1984', 510, 340, 30, BLUE, ob, 'sans_bold')
-        k1 = ease(lin(t, WT('a3b', '跟公司大小') - 0.3, WT('a3b', '跟公司大小') + 0.2))
-        label(cv, '成本高低  ≠  公司大小', 510, 450, 48, WHITE, ob * k1, 'serif_black')
-        strike(cv, 510 + 140, 450, 220, ease(lin(t, WT('a3b', '几乎没有关系') - 0.1, WT('a3b', '几乎没有关系') + 0.4)), ob * k1)
-        kd = ease(lin(t, HIT['dense1'] - 0.4, HIT['dense1'] + 0.2))
-        label(cv, '=  航线上的客流密度', 510, 570, 48, GOLD, ob * kd, 'serif_black')
-        s, o = pop(t, WT('a3b', '这个') - 0.2, 0.6)
-        big(cv, '密', 830, 660, 100, a=o * ob, scale=0.8 + 0.2 * s, grad=GOLDG, glow=1.0)
-        source(cv, 'Caves, Christensen & Tretheway (1984), RAND Journal of Economics', ob)
-        if t > T('a4') - 0.2:
-            quote_card(cv, '巴菲特 · 2007 年股东信', ['“从莱特兄弟那天起，', '　持久的竞争优势，在这个', '　行业里就一直可望而不可及。”'], 1000, 300, 1830, o4, 40,
-                       reveal=lin(t, T('a4') + 0.2, WT('a4', '可望而不可及', end=True)))
-        return
-    if t < T('a5') - 0.1:
-        o = ease(lin(t, T('a4b') - 0.2, T('a4b') + 0.4))
-        pic(cv, 'spring', LX0, 280, LX1, 820, o, 1.05, edge=TEAL, sat=0.8, warm=0.1, gain=0.8)
-        label(cv, '那春秋航空凭什么赚钱？', RX, 330, 46, WHITE, o, 'serif_black')
-        chip(cv, '一 · 只飞一种机型（A320）', RX, 450, ease(lin(t, WT('a4b', '一是') - 0.2, WT('a4b', '一是') + 0.3)), BLUE, 34)
-        chip(cv, '二 · 密：客座率 91.5%', RX, 560, ease(lin(t, WT('a4b', '二靠') - 0.2, WT('a4b', '二靠') + 0.3)), GOLD, 34)
-        big(cv, '靠每一班坐得满', RX, 700, 56, a=ease(lin(t, WT('a4b', '它赚钱') - 0.3, WT('a4b', '它赚钱') + 0.2)), grad=GOLDG, glow=0.4)
-        label(cv, '不靠公司大', RX, 790, 40, WHITE, ease(lin(t, WT('a4b', '它赚钱') - 0.3, WT('a4b', '它赚钱') + 0.2)), 'sans_black')
-        source(cv, '春秋航空 2025 年年报：A320 系列 134 架，客座率 91.53%', o)
-        cred(cv, ['spring'], o)
-        return
-    o = ease(lin(t, T('a5') - 0.2, T('a5') + 0.4))
-    pic(cv, 'tsmc_12b', LX0, 280, LX1, 820, o, 1.05, edge=GOLD, sat=0.7, warm=0.1, gain=0.75)
-    label(cv, '台积电正好相反', RX, 320, 46, WHITE, o, 'serif_black')
-    chip(cv, '一座先进晶圆厂：动辄上百亿美元', RX, 420, ease(lin(t, HIT['fab'] - 0.5, HIT['fab'] + 0.2)), GOLD, 32)
-    oc = ease(lin(t, HIT['capex'] - 0.5, HIT['capex'] + 0.2))
-    stat(cv, 1150, 580, '409', '亿美元', oc, size=96, usize=38, grad=GOLDG)
-    label(cv, '2025 年资本开支', 1150, 660, 28, WHITE, oc, 'sans_bold')
-    kw = ease(lin(t, WT('a6', '摊在') - 0.3, WT('a6', '分到的就最少', end=True)))
-    dots(cv, 1420, 520, 12, 5, 30, int(60 * kw), o, on=GOLD, r=10)
-    label(cv, '摊在全球最多的代工晶圆上', RX, 790, 40, GOLD_HI, kw, 'sans_black')
-    source(cv, '台积电 2025 年第四季度法说会', oc)
-    cred(cv, ['tsmc_12b'], o)
+    o5 = ease(lin(t, T('a5') - 0.2, T('a5') + 0.3)); x6 = 1 - ease(lin(t, T('a6') - 0.4, T('a6')))
+    pic(cv, 'heinz_shelf', LX0, 280, LX1, 760, o5 * x6, 1.0, edge=GOLD, sat=0.9, gain=0.9)
+    label(cv, '和超市自有品牌摆在同一排货架上', RX, 320, 34, WHITE, o5 * x6, 'sans_bold')
+    s, op = pop(t, WT('a5', '百分之八十五') - 0.3, 0.5)
+    stat(cv, RX, 500, '85', '%', op * x6, col=GOLD, size=130, usize=60)
+    label(cv, '的美国消费者觉得自有品牌不比大牌差', RX, 620, 32, WHITE, op * x6, 'sans_bold')
+    source(cv, '麦肯锡消费者调查（NBC 报道引用）；卡夫亨氏 2025 年全年业绩', o5 * x6)
+    cred(cv, ['heinz_shelf'], o5 * x6)
+    o6 = ease(lin(t, T('a6') - 0.2, T('a6') + 0.3))
+    big(cv, '知道你 ≠ 愿意为你多付', W / 2, 340, 70, a=o6, color=WHITE, glow=0.2)
+    label(cv, '顾客肯多付，是因为觉得“值”', W / 2, 460, 42, GOLD, ease(lin(t, HIT['worth'] - 0.4, HIT['worth'] + 0.2)), 'sans_black')
+    for i, (n, key) in enumerate((('送礼要体面', '送礼'), ('入口要放心', '入口'), ('从小吃到大的熟悉', '从小'))):
+        chip(cv, n, W / 2 - 520 + i * 520, 620, ease(lin(t, WT('a6', key) - 0.2, WT('a6', key) + 0.3)), GOLD, 38)
+    source(cv, '对应 Helmer《7 Powers》品牌力的两个来源：情感联想、降低不确定性', o6 * (1 - o5 * x6))
 
 
-# ═══════════════════════ 04 · 前提二：比对手大 ═══════════════════════
-def sc_bigger(cv, t):
-    bg(cv, t, (0.06, 0.07, 0.08))
+# ═══════════════════════ 04 · 前提二：反复回来 ═══════════════════════
+def sc_back(cv, t):
+    bg(cv, t, (0.07, 0.07, 0.08))
     a = ease(lin(t, T('b1') - 0.3, T('b1') + 0.4))
     prem_nav_h(cv, 1, a, done=(0,))
-    if t < T('b4') - 0.1:
-        o = ease(lin(t, T('b2') - 0.2, T('b2') + 0.4))
-        pic(cv, 'solar_wall', LX0, 280, LX1, 820, o, 1.05, edge=GOLD, sat=0.8, gain=0.8)
-        for i, n in enumerate(('隆基', '通威', '晶科', '天合')):
-            x = 1080 + i * 200; k = ease(lin(t, WT('b2', n) - 0.2, WT('b2', n) + 0.5))
-            L = layer(); rect(L, x - 60, 640 - 260 * k, x + 60, 640, r=8); fill(cv, L, (0.60, 0.66, 0.78), 0.9 * o)
-            label(cv, n, x, 680, 32, WHITE, o, 'sans_bold')
-        label(cv, '谁也没比谁大出一截', 1380, 310, 40, WHITE, ease(lin(t, WT('b2', '谁也没比谁') - 0.3, WT('b2', '谁也没比谁') + 0.2)), 'sans_black')
-        x3 = 1 - ease(lin(t, T('b3') - 0.2, T('b3') + 0.2))
-        chip(cv, '产品同质 · 一起扩产 · 产能 > 需求', 1380, 770, ease(lin(t, WT('b2', '产能远远超过需求') - 0.3, WT('b2', '产能远远超过需求') + 0.2)) * x3, (1.0, 0.65, 0.58), 30)
-        label(cv, '2025.7 工信部座谈：治理低价无序竞争', 1380, 850, 30, GOLD_HI, ease(lin(t, WT('b2', '工信部') - 0.3, WT('b2', '工信部') + 0.2)) * x3, 'sans_bold')
-        if t > T('b3') - 0.2:
-            label(cv, '都很大，就等于都不大', 1380, 770, 42, WHITE, ease(lin(t, T('b3') - 0.1, T('b3') + 0.3)), 'serif_black')
-            stat(cv, 1380, 860, '≈ −298', '亿元', ease(lin(t, HIT['solarloss'] - 0.5, HIT['solarloss'] + 0.2)), col=RED, size=76, usize=34, grad=REDG)
-        source(cv, '通威、隆基、天合 2025 年年报，晶科业绩快报；工信部 2025-07 座谈会', o)
-        cred(cv, ['solar_wall'], o)
+    if t < T('b3') - 0.2:
+        pic(cv, 'coolers', LX0, 280, LX1, 760, a, 1.0, edge=PCOL[1], sat=0.85, warm=0.1, gain=0.8)
+        label(cv, '每次多付的一点 × 买的次数', RX, 330, 36, WHITE, a, 'sans_bold')
+        s, o = pop(t, HIT['servings'] - 0.4, 0.5)
+        stat(cv, RX, 480, '22', '亿多份 / 天', o, col=PCOL[1], size=120, usize=48)
+        label(cv, '可口可乐公司的饮料（公司口径）', RX, 580, 28, GREY, o, 'sans_med')
+        label(cv, '伸手就拿，几乎不比较', RX, 700, 44, GOLD_HI, ease(lin(t, WT('b2', '伸手就拿') - 0.3, WT('b2', '伸手就拿') + 0.2)), 'sans_black')
+        cred(cv, ['coolers'], a)
         return
-    if t < T('b7') - 0.1:
-        o = ease(lin(t, T('b4') - 0.2, T('b4') + 0.4))
-        pic(cv, 'wmt_dc', LX0, 280, LX1, 820, o, 1.05, edge=GOLD, sat=0.7, gain=0.7)
-        label(cv, '围着配送中心，一圈一圈往外铺', RX, 300, 34, WHITE, o, 'sans_bold')
-        dc_map(cv, t, WT('b4', '小镇') - 0.3, WT('b4', '一圈一圈', end=True) + 1.5, RX, 520, o * (1 - ease(lin(t, T('b6') - 0.4, T('b6') + 0.1))), 0.9)
-        od = ease(lin(t, HIT['dense2'] - 0.4, HIT['dense2'] + 0.2)) * (1 - ease(lin(t, T('b6') - 0.3, T('b6'))))
-        label(cv, '卡车一趟、一条广告：钱是固定的', RX, 760, 32, WHITE, od, 'sans_bold')
-        label(cv, '店越密，摊到每家店上越少', RX, 830, 38, GOLD_HI, od, 'sans_black')
-        big(cv, '密', 1800, 430, 100, a=od, grad=GOLDG, glow=1.0)
-        if t > T('b6') - 0.3:
-            o6 = ease(lin(t, T('b6') - 0.2, T('b6') + 0.3)); kx = ease(lin(t, HIT['overtake'] - 0.8, HIT['overtake'] + 0.2))
-            for j, (n, c) in enumerate((('西尔斯 · 全国规模更大', GREY), ('沃尔玛 · 区域里更密', GOLD))):
-                label(cv, n, RX, 520 + 90 * (j if kx < 0.5 else 1 - j), 44, c, o6, 'sans_black')
-            label(cv, '1990 年前后，沃尔玛成为全美第一', RX, 760, 36, GOLD_HI, kx, 'sans_bold')
-        source(cv, 'Holmes (2011) Econometrica；大英百科（1990 年沃尔玛超过西尔斯）', o)
-        cred(cv, ['wmt_dc'], o)
+    if t < T('b5') - 0.2:
+        o3 = ease(lin(t, T('b3') - 0.3, T('b3') + 0.3)); x4 = 1 - ease(lin(t, T('b4') - 0.4, T('b4')))
+        pic(cv, 'newcoke', 200, 280, 460, 780, o3 * x4, 1.0, edge=COKE, sat=0.95, gain=0.95)
+        label(cv, '1985 · “新可乐”', 560, 310, 42, WHITE, o3 * x4, 'serif_black', anchor='l')
+        for i, (d, s_, ts) in enumerate((('4 月 23 日', '换配方，推出新可乐', HIT['newcoke']), ('6 月', '热线一天约 1500 个电话', HIT['calls']), ('7 月 11 日', '老配方回来了', HIT['back']))):
+            x = 680 + i * 420; oo = ease(lin(t, ts - 0.4, ts + 0.2)) * o3 * x4
+            label(cv, d, x, 420, 32, COKE if i < 2 else GOLD, oo, 'sans_black')
+            label(cv, s_, x, 470, 28, WHITE, oo, 'sans_med')
+        k = ease(lin(t, HIT['calls'] - 0.6, HIT['calls'] + 0.3))
+        for i, (n, v) in enumerate((('此前', 400), ('6 月', 1500))):
+            yy = 580 + i * 70
+            label(cv, n, 560, yy, 28, GREY if i == 0 else COKE, o3 * x4, 'sans_bold', anchor='l')
+            bar(cv, 680, yy, 1500, v / 1600 * (k if i else 1), GREY if i == 0 else COKE, o3 * x4, 32)
+            label(cv, '%d 个 / 天' % v, 1700, yy, 26, GREY if i == 0 else COKE, o3 * x4 * (k if i else 1), 'sans_bold', anchor='r')
+        s, ob = pop(t, WT('b3', '七十九天') - 0.3, 0.5)
+        stat(cv, 1200, 790, '79', '天', ob * x4, col=GOLD, size=80, usize=40)
+        source(cv, '可口可乐公司官网历史页；History.com', o3 * x4)
+        cred(cv, ['newcoke'], o3 * x4)
+        o4 = ease(lin(t, T('b4') - 0.2, T('b4') + 0.3))
+        big(cv, '公司改的是配方，', W / 2, 360, 70, a=o4, color=WHITE, glow=0.2)
+        big(cv, '顾客守的是记忆', W / 2, 490, 80, a=ease(lin(t, HIT['memory2'] - 0.4, HIT['memory2'] + 0.2)), grad=GOLDG, glow=0.5)
+        label(cv, '品牌活在顾客的脑子里，连公司自己都不能随便改', W / 2, 640, 34, GREY, ease(lin(t, WT('b4', '品牌活在') - 0.3, WT('b4', '品牌活在') + 0.2)), 'sans_bold')
         return
-    o = ease(lin(t, T('b7') - 0.2, T('b7') + 0.4))
-    label(cv, '规模要比的', W / 2, 320, 40, GREY, o, 'sans_bold')
-    big(cv, '不是谁的总量最大', W / 2, 430, 64, a=o, color=WHITE, glow=0.1)
-    strike(cv, W / 2, 430, 560, ease(lin(t, WT('b7', '而是') - 0.2, WT('b7', '而是') + 0.3)), o)
-    label(cv, '而是在客户所在的那个市场里', W / 2, 570, 42, WHITE, ease(lin(t, WT('b7', '客户所在') - 0.3, WT('b7', '客户所在') + 0.2)), 'sans_bold')
-    big(cv, '比对手大、比对手密', W / 2, 700, 84, a=ease(lin(t, HIT['relative'] - 0.5, HIT['relative'] + 0.2)), grad=GOLDG, glow=0.6)
+    o5 = ease(lin(t, T('b5') - 0.2, T('b5') + 0.3))
+    label(cv, '也有买得少、品牌照样很强的东西', W / 2, 330, 40, WHITE, o5, 'sans_bold')
+    label(cv, '比如第 01 期讲的身份象征：每一次多付得多', W / 2, 400, 34, GREY, o5, 'sans_med')
+    om = ease(lin(t, HIT['multiply'] - 0.4, HIT['multiply'] + 0.2))
+    for i, (n, c) in enumerate((('多付的一点', GOLD), ('×', WHITE), ('次数', PCOL[1]))):
+        label(cv, n, W / 2 + (i - 1) * 340, 560, 64 if i != 1 else 72, c, om, 'serif_black')
+    label(cv, '两项相乘，才是品牌的账', W / 2, 700, 44, GOLD_HI, om, 'sans_black')
 
 
-# ═══════════════════════ 05 · 前提三：对手追不上 ═══════════════════════
-def sc_catch(cv, t):
-    bg(cv, t, (0.06, 0.07, 0.08))
+# ═══════════════════════ 05 · 前提三：对手抢不走 ═══════════════════════
+def sc_take(cv, t):
+    bg(cv, t, (0.07, 0.07, 0.08))
     a = ease(lin(t, T('c1') - 0.3, T('c1') + 0.4))
     prem_nav_h(cv, 2, a, done=(0, 1))
-    if t < T('c3') - 0.1:
-        o = ease(lin(t, T('c2') - 0.2, T('c2') + 0.4))
-        pic(cv, 'csa_park', LX0, 280, LX1, 820, o, 1.1, cx=0.6, edge=GOLD, sat=0.6, gain=0.65)
-        ol = ease(lin(t, HIT['lease'] - 0.5, HIT['lease'] + 0.2))
-        stat(cv, RX, 380, '≈ 50%', '', ol, size=120, grad=GOLDG)
-        label(cv, '全世界的客机，大约一半是租来的', RX, 480, 34, WHITE, ol, 'sans_bold')
-        chip(cv, '飞机可以租', RX - 200, 600, ease(lin(t, WT('c2', '飞机可以租') - 0.2, WT('c2', '飞机可以租') + 0.3)), BLUE, 34)
-        chip(cv, '机组可以招', RX + 200, 600, ease(lin(t, WT('c2', '机组可以招') - 0.2, WT('c2', '机组可以招') + 0.3)), BLUE, 34)
-        big(cv, '规模来得快，也就挡不住谁', RX, 760, 50, a=ease(lin(t, WT('c2', '规模来得快') - 0.3, WT('c2', '规模来得快') + 0.2)), color=WHITE, glow=0.2)
-        source(cv, 'CAPA：全球商用飞机约 53% 为租赁（2024 年 2 月）', ol)
-        cred(cv, ['csa_park'], o)
+    if t < T('c6') - 0.2:
+        x5 = 1 - ease(lin(t, T('c5') - 0.5, T('c5') - 0.1))
+        oq = ease(lin(t, WT('c1', '能不能用钱买到') - 0.3, WT('c1', '能不能用钱买到') + 0.2)) * (1 - ease(lin(t, T('c2') - 0.3, T('c2'))))
+        big(cv, '品牌，能不能用钱买到？', W / 2, CY, 72, a=oq, color=WHITE, glow=0.2)
+        o2 = ease(lin(t, T('c2') - 0.2, T('c2') + 0.3)) * x5
+        big(cv, '恒大冰泉', 470, 330, 84, a=o2, color=(0.55, 0.78, 0.98), glow=0.3)
+        label(cv, '2013 年 11 月：恒大足球拿下亚冠，第二天上市', 470, 440, 30, WHITE, o2, 'sans_bold')
+        label(cv, '几乎一夜之间，人人都知道', 470, 510, 36, GOLD, o2 * ease(lin(t, HIT['eg_famous'] - 0.4, HIT['eg_famous'] + 0.2)), 'sans_black')
+        o3 = ease(lin(t, T('c3') - 0.2, T('c3') + 0.3)) * x5
+        for i, (n, v, c, ts) in enumerate((('累计投入（到 2014 年底）', ('55.4', '亿元'), WHITE, WT('c3', '五十五点四亿')),
+                                          ('2014 年实际销售（原定目标 100 亿元）', ('10.9', '亿元'), GOLD, WT('c3', '十点九亿')),
+                                          ('2014 年亏损', ('−23.7', '亿元'), RED, HIT['eg_loss']))):
+            yy = 330 + i * 160; oo = ease(lin(t, ts - 0.4, ts + 0.2)) * o3
+            label(cv, n, 1400, yy - 50, 28, GREY, oo, 'sans_bold')
+            stat(cv, 1400, yy + 12, v[0], v[1], oo, col=c, size=72, usize=32)
+        o4 = ease(lin(t, T('c4') - 0.2, T('c4') + 0.3)) * x5
+        chip(cv, '上市时一瓶四五元　·　常见瓶装水两元', 470, 640, o4, GOLD, 30)
+        label(cv, '2016 年，连同粮油、乳业一起卖掉', 470, 730, 30, WHITE, o4 * ease(lin(t, HIT['eg_sold'] - 0.5, HIT['eg_sold'] + 0.2)), 'sans_bold')
+        source(cv, '恒大 2014 年全年业绩发布会（界面新闻）；2016-09-28 公告；售价据报道', o2)
+        o5 = ease(lin(t, T('c5') - 0.2, T('c5') + 0.3))
+        big(cv, '钱能买来知名度，', W / 2, 400, 70, a=o5, color=WHITE, glow=0.2)
+        big(cv, '买不来习惯', W / 2, 540, 96, a=ease(lin(t, HIT['habit'] - 0.4, HIT['habit'] + 0.2)), grad=GOLDG, glow=0.6)
+        label(cv, '顾客一次又一次伸手去拿的习惯', W / 2, 670, 34, GREY, o5, 'sans_bold')
         return
-    if t < T('c5') - 0.1:
-        o = ease(lin(t, T('c3') - 0.2, T('c3') + 0.4)); o4 = ease(lin(t, T('c4') - 0.2, T('c4') + 0.4))
-        label(cv, '全球晶圆代工收入份额 · 2026 年二季度', 520, 300, 30, WHITE, o, 'sans_bold')
-        for i, (n, v, c) in enumerate((('台积电', 0.725, GOLD), ('三星', 0.059, (0.70, 0.74, 0.82)), ('中芯国际', 0.054, (0.70, 0.74, 0.82)))):
-            y = 400 + i * 90; k = ease(lin(t, T('c3') + 0.1 * i, T('c3') + 0.8 + 0.1 * i))
-            label(cv, n, 100, y, 34, c, o, 'sans_black', anchor='l')
-            bar(cv, 270, y, 820, v / 0.8 * k, c, o, 40)
-            label(cv, '%.1f%%' % (v * 100), 940, y, 30, c, o * k, 'oswald', anchor='r')
-        label(cv, '英特尔：一年亏掉 103 亿美元，还没追上', 520, 700, 32, (1.0, 0.65, 0.58), ease(lin(t, HIT['notyet'] - 0.6, HIT['notyet'] + 0.2)), 'sans_black')
-        chip(cv, '还有工艺经验 → 第 07 期', 520, 800, ease(lin(t, WT('c3', '工艺经验') - 0.3, WT('c3', '工艺经验') + 0.2)), TEAL, 30)
-        if t > T('c4') - 0.2:
-            L = layer(); rect(L, 1060, 260, 1820, 470, fill=False, w=6, r=10); stroke_layer(cv, L, GOLD, o4, glow=1.0)
-            label(cv, '技术 + 资本的门槛', 1440, 330, 46, GOLD, o4, 'serif_black')
-            label(cv, '对手拿着钱，也一时追不上', 1440, 410, 32, WHITE, o4, 'sans_bold')
-            on = ease(lin(t, WT('c4', '没有这道门槛') - 0.3, WT('c4', '没有这道门槛') + 0.2))
-            label(cv, '没有这道门槛的生意：', 1440, 540, 34, (1.0, 0.65, 0.58), on, 'sans_black')
-            steps = (('高利润', '全变成'), ('引来对手', '有钱赚'), ('砸钱扩产', '扩产'), ('规模被追平', '追平'))
-            shown = [s_ for s_, key in steps if t > WT('c4', key) - 0.3]
-            if shown and on > 0: label(cv, '  →  '.join(shown), 1440, 650, 34, (1.0, 0.65, 0.58), on, 'sans_black')
-        source(cv, '集邦咨询 TrendForce 2026 年二季度；英特尔 2025 财年 10-K', o)
+    if t < T('c8') - 0.2:
+        o6 = ease(lin(t, T('c6') - 0.2, T('c6') + 0.3)); x7 = 1 - ease(lin(t, T('c7') - 0.4, T('c7')))
+        big(cv, '真正的品牌，是时间攒出来的', W / 2, 310, 60, a=o6 * x7, grad=GOLDG, glow=0.3)
+        for i, (n, y0, y1, c, s_, key) in enumerate((('可口可乐', 1886, 2025, COKE, '一百多年', '可口可乐卖了'), ('喜诗糖果', 1921, 1972, GOLD, '家族攒了五十年', '喜诗的口碑'))):
+            yy = 480 + i * 180; k = ease(lin(t, WT('c6', key) - 0.2, WT('c6', key) + 1.2)) * o6 * x7
+            label(cv, n, 200, yy - 50, 34, c, o6 * x7, 'sans_black', anchor='l')
+            L = layer(); line(L, (200, yy + 10), (1720, yy + 10), 2); stroke_layer(cv, L, GREY, 0.5 * o6 * x7)
+            xa = 200 + 1520 * (y0 - 1880) / 150; xb = 200 + 1520 * (y0 - 1880 + (y1 - y0) * k) / 150
+            L = layer(); rect(L, xa, yy - 4, max(xa + 2, xb), yy + 24, r=8); fill(cv, L, c, 0.95 * o6 * x7)
+            label(cv, '%d' % y0, xa, yy + 60, 26, GREY, o6 * x7, 'oswald')
+            label(cv, s_, 1720, yy - 50, 30, c, k, 'sans_bold', anchor='r')
+        o7 = ease(lin(t, T('c7') - 0.2, T('c7') + 0.3))
+        pic(cv, 'sees', LX0, 280, LX1, 760, o7, 1.0, edge=GOLD, sat=0.85, gain=0.85)
+        label(cv, '想把喜诗开到美国东部，试了很多办法，都没成功', RX, 320, 30, WHITE, o7, 'sans_bold')
+        quote_card(cv, '巴菲特 · 2023 年股东大会（据报道）', ['“我们有一个了不起的品牌，', '　可它走不出去；', '　人们对它的那份感情，', '　只属于某些地方。”'], 960, 390, 1830, o7, 36,
+                   reveal=lin(t, WT('c7', '我们有') - 0.2, WT('c7', '某些地方', end=True)))
+        cred(cv, ['sees'], o7)
         return
-    if t < T('c8') - 0.1:
-        o = ease(lin(t, T('c5') - 0.2, T('c5') + 0.4))
-        pic(cv, 'costco_int2', LX0, 280, LX1, 820, o, 1.05, edge=TEAL, sat=0.8, warm=0.1, gain=0.75)
-        label(cv, '省下的钱，大部分让给会员', RX, 300, 34, WHITE, o, 'sans_bold')
-        x6 = 1 - ease(lin(t, T('c6') - 0.3, T('c6')))
-        o5 = ease(lin(t, WT('c5', '不到四千种') - 0.3, WT('c5', '不到四千种') + 0.2)) * x6
-        stat(cv, 1180, 470, '< 4000', '种', o5, size=80, usize=34, grad=TEALG, col=TEAL)
-        label(cv, '每家店的商品', 1180, 545, 26, GREY, o5, 'sans_med')
-        oc = ease(lin(t, HIT['costco'] - 0.5, HIT['costco'] + 0.2)) * x6
-        stat(cv, 1620, 470, '≈ 11%', '', oc, size=80, grad=TEALG, col=TEAL)
-        label(cv, '毛利率 · 2025 财年', 1620, 545, 26, GREY, oc, 'sans_med')
-        if t > T('c6') - 0.3:
-            o6 = ease(lin(t, T('c6') - 0.3, T('c6') + 0.3)); c = (RX, 560)
-            L = layer(); circle(L, c, 130, 3); stroke_layer(cv, L, TEAL, 0.6 * o6)
-            rot = (t - T('c6')) * 0.6
-            for i, n in enumerate(('会员更多', '进货量更大', '采购价更低', '价格更低')):
-                ang = -math.pi / 2 + i * math.pi / 2
-                chip(cv, n, c[0] + 300 * math.cos(ang), c[1] + 185 * math.sin(ang), ease(lin(t, T('c6') + 0.6 * i, T('c6') + 0.6 * i + 0.4)) * o6, TEAL, 28)
-            L = layer(); arc(L, c, 130, math.degrees(rot), math.degrees(rot) + 60, 6); stroke_layer(cv, L, GOLD_HI, o6, glow=1.2)
-            label(cv, '规模经济分享', RX, 560, 30, GOLD, ease(lin(t, HIT['shared'] - 0.5, HIT['shared'] + 0.2)), 'sans_black')
-            if t > T('c7') - 0.2:
-                big(cv, '追的代价太高 → 城墙', W / 2, 880, 54, a=ease(lin(t, HIT['wall'] - 0.5, HIT['wall'] + 0.2)), grad=GOLDG, glow=0.7)
-        source(cv, 'Costco 2025 财年 10-K；“规模经济分享”出自 Nick Sleep', o)
-        cred(cv, ['costco_int2'], o)
-        return
-    o = ease(lin(t, T('c8') - 0.2, T('c8') + 0.4))
-    big(cv, '规模要守得住，通常有两条路', W / 2, 320, 60, a=o, color=WHITE, glow=0.2)
-    for i, (n, d, c, key) in enumerate((('台积电', '门槛高到有钱也追不上', GOLD, '要么像台积电'), ('Costco', '省下的钱让给客户，对手追起来不划算', TEAL, '要么像Costco'))):
-        x = W / 2 - 430 + i * 860; oo = ease(lin(t, WT('c8', key) - 0.3, WT('c8', key) + 0.2))
-        card(cv, x - 400, 440, x + 400, 700, mix(c, INK, 0.85), 0.92 * oo, c, glow=0.5)
-        label(cv, n, x, 530, 54, c, oo, 'serif_black')
-        label(cv, d, x, 620, 32, WHITE, oo, 'sans_bold')
+    o8 = ease(lin(t, T('c8') - 0.2, T('c8') + 0.3)); x9 = 1 - ease(lin(t, T('c9') - 0.4, T('c9')))
+    label(cv, '手握现成的好品牌，花钱都没法复制到新地方', W / 2, 300, 34, WHITE, o8 * x9, 'sans_bold')
+    label(cv, '对手想从零造一个，只会更难', W / 2, 370, 40, GOLD, o8 * x9 * ease(lin(t, WT('c8', '对手想') - 0.3, WT('c8', '对手想') + 0.2)), 'sans_black')
+    s, ot = pop(t, HIT['tcd'] - 0.4, 0.5)
+    card(cv, 460, 460, 1460, 760, mix(TEAL, INK, 0.85), 0.92 * ot * x9, TEAL, glow=0.5)
+    big(cv, '时间压缩不经济', W / 2, 570, 70, a=ot * x9, grad=TEALG, glow=0.4)
+    label(cv, '有些资产只能靠时间攒，花再多钱也压缩不了时间', W / 2, 680, 30, WHITE, ot * x9, 'sans_med')
+    source(cv, 'Dierickx & Cool（1989），Management Science 35(12)', ot * x9)
+    o9 = ease(lin(t, T('c9') - 0.2, T('c9') + 0.3))
+    big(cv, '品牌要守得住：', W / 2, 420, 66, a=o9, color=WHITE, glow=0.2)
+    label(cv, '维护它的钱，远远少于对手从零造一个的钱', W / 2, 560, 42, TEAL, o9, 'sans_black')
 
 
-# ═══════════════════════ 06 · 规模也会反过来伤人 ═══════════════════════
-def sc_hurt(cv, t):
+# ═══════════════════════ 06 · 品牌也会失效 ═══════════════════════
+def sc_fade(cv, t):
     bg(cv, t, (0.07, 0.06, 0.07))
     a = ease(lin(t, T('f1') - 0.3, T('f1') + 0.4))
-    big(cv, '规模也会失效', W / 2, 230, 72, a=a, grad=REDG, glow=0.3)
-    items = (('组织变慢', '芒格：规模最大的缺陷，是一变大，就有了官僚主义', 'f2', HIT['fail1']),
-             ('需求一缩', '晶圆厂折旧照提，开工率一掉，每片成本往上走', 'f3', HIT['fail2']),
-             ('技术换代', '新工艺、新渠道，绕开你的规模（电商绕开门店）', 'f4', HIT['fail3']))
+    big(cv, '品牌也会失效', W / 2, 220, 72, a=a, grad=REDG, glow=0.3)
+    items = (('渠道换了主人', '货架、搜索结果由别人安排，自有品牌就在旁边，比价只要一眼', 'f2', HIT['fail1']),
+             ('透支信任', '一次质量事故，毁掉几十年攒下的“放心”（2008 年三鹿，不到半年被宣告破产）', 'f3', HIT['fail2']),
+             ('顾客变了', '口味、健康观念一变，熟悉变过时；新一代没有那份记忆', 'f4', HIT['fail3']))
     for i, (n, d, lid, th) in enumerate(items):
         s, o = pop(t, th - 0.4, 0.5); x = W / 2 - 600 + i * 600
         on = T(lid) - 0.2 <= t < (T(items[i + 1][2]) - 0.2 if i < 2 else 1e9)
-        card(cv, x - 280, 340, x + 280, 740, (0.12, 0.07, 0.07) if on else (0.09, 0.09, 0.10), 0.92 * o, RED if on else GREY, glow=0.5 if on else 0.0)
+        card(cv, x - 280, 330, x + 280, 800, (0.12, 0.07, 0.07) if on else (0.09, 0.09, 0.10), 0.92 * o, RED if on else GREY, glow=0.5 if on else 0.0)
         label(cv, '①②③'[i], x, 410, 56, RED if on else GREY, o, 'sans_black')
-        label(cv, n, x, 500, 48, WHITE, o, 'serif_black')
-        for j, l in enumerate(wrap(d, 14)): label(cv, l, x, 590 + j * 44, 28, (0.88, 0.88, 0.90), o * (1.0 if on else 0.7), 'sans_med')
-    of = ease(lin(t, WT('f3', '固定成本越重') - 0.3, WT('f3', '固定成本越重') + 0.2)) * (1 - ease(lin(t, T('f4') - 0.3, T('f4'))))
-    label(cv, '固定成本越重：好处越大，下滑时伤得也越重', W / 2, 830, 34, GOLD_HI, of, 'sans_bold')
+        label(cv, n, x, 500, 46, WHITE, o, 'serif_black')
+        quote_block(cv, wrap(d, 13), x - 230, 580, 29, o * (1.0 if on else 0.7), 'sans_med', (0.88, 0.88, 0.90), 1.4)
 
 
 # ═══════════════════════ 07 · 中国考题 ═══════════════════════
 def sc_china(cv, t):
     bg(cv, t, (0.07, 0.07, 0.08))
-    if t < T('g7') - 0.3:
-        a = ease(lin(t, T('g1') - 0.3, T('g1') + 0.4))
-        if t < T('g4') - 0.1:
-            o = ease(lin(t, T('g2') - 0.2, T('g2') + 0.4))
-            pic(cv, 'rider', LX0, 200, LX1, 820, o, 1.05, cy=0.45, edge=GOLD, sat=0.8, warm=0.15, gain=0.75)
-            big(cv, '美团', RX, 240, 90, a=a, grad=GOLDG, glow=0.4)
-            label(cv, '上一期的问题：留住美团的，会不会是规模？', RX, 370, 32, WHITE, o, 'sans_bold')
+    if t < T('g6') - 0.3:
+        o1 = ease(lin(t, T('g1') - 0.3, T('g1') + 0.3)) * (1 - ease(lin(t, T('g2') - 0.3, T('g2'))))
+        big(cv, '带着三个前提，看两家中国公司', W / 2, CY - 60, 64, a=o1, color=WHITE, glow=0.2)
+        for i, (n, _) in enumerate(PREMS): chip(cv, '%s %s' % ('①②③'[i], n), W / 2 - 420 + i * 420, CY + 90, o1, PCOL[i], 32)
+        o2 = ease(lin(t, T('g2') - 0.2, T('g2') + 0.3))
+        if t < T('g4') - 0.2:
+            pic(cv, 'dongpeng', LX0, PY0, LX1, PY1, o2, 1.0, edge=GOLD, sat=0.85, gain=0.85)
+            big(cv, '东鹏饮料', RX, 230, 76, a=o2, grad=GOLDG, glow=0.4)
+            label(cv, '2025 年 · 国内能量饮料 · 东鹏特饮的份额（尼尔森 IQ）', RX, 320, 26, WHITE, o2, 'sans_bold')
+            for i, (n, v, c, ts) in enumerate((('销售额份额', 38.3, GOLD, HIT['dp_share']), ('销量份额', 51.6, TEAL, WT('g2', '按销量算')))):
+                yy = 410 + i * 90; k = ease(lin(t, ts - 0.4, ts + 0.5))
+                label(cv, n, 960, yy, 30, c, o2, 'sans_black', anchor='l')
+                bar(cv, 1160, yy, 1700, v / 100 * k, c, o2, 38)
+                label(cv, '%.1f%%' % v, 1830, yy, 32, c, o2 * k, 'oswald', anchor='r')
+            label(cv, '营收 208.75 亿元 · 净利润 44.15 亿元', RX, 600, 30, GREY, o2 * ease(lin(t, WT('g2', '公司全年') - 0.3, WT('g2', '公司全年') + 0.2)), 'sans_bold')
             o3 = ease(lin(t, T('g3') - 0.2, T('g3') + 0.3))
-            chip(cv, '固定投入：调度系统 · 配送站点', RX, 510, ease(lin(t, WT('g3', '一笔是') - 0.2, WT('g3', '一笔是') + 0.3)), BLUE, 32)
-            chip(cv, '密：订单越密，一趟顺路多送几单', RX, 630, ease(lin(t, WT('g3', '另一笔') - 0.2, WT('g3', '另一笔') + 0.3)), GOLD, 32)
-            big(cv, '密', RX, 780, 100, a=ease(lin(t, HIT['dense3'] - 0.4, HIT['dense3'] + 0.2)) * o3, grad=GOLDG, glow=1.0)
-            cred(cv, ['rider'], o)
+            label(cv, '销量份额 > 销售额份额：卖得比同行便宜', RX, 700, 34, GOLD_HI, o3, 'sans_black')
+            label(cv, '更大的瓶、更低的价 · 司机、工人', RX, 770, 28, WHITE, o3, 'sans_med')
+            source(cv, '尼尔森 IQ（东鹏 2025 年年报披露）；东鹏饮料 2025 年年报', o2)
+            cred(cv, ['dongpeng'], o2)
             return
-        big(cv, '美团', W / 2, 220, 80, a=a, grad=GOLDG, glow=0.4)
-        if t < T('g5') - 0.1:
-            o = ease(lin(t, T('g4') - 0.2, T('g4') + 0.4))
-            label(cv, '外卖份额', W / 2, 330, 40, WHITE, o, 'serif_black')
-            k = ease(lin(t, WT('g4', '可补贴一来') - 0.2, WT('g4', '四十三')))
-            for i, (n, v0, v1, c) in enumerate((('美团', 0.70, 0.43, GOLD), ('淘宝闪购', 0.20, 0.42, (1.0, 0.55, 0.35)))):
-                y = 450 + i * 120; v = v0 + (v1 - v0) * k
-                label(cv, n, 420, y, 38, c, o, 'sans_black', anchor='l')
-                bar(cv, 640, y, 1400, v, c, o, 46)
-                label(cv, ('约 %d 成' % round(v * 10)) if k < 0.5 else '%d%%' % round(v * 100), 1500, y, 32, c, o * (1.0 if (k > 0.5 or i == 0) else 0), 'sans_bold' if k < 0.5 else 'oswald', anchor='r')
-            label(cv, '大战前：第三方按 GMV 估算' if k < 0.5 else '2026 年二季度：艾瑞咨询口径', W / 2, 690, 28, GREY, o, 'sans_med')
-            chip(cv, '其他机构：美团领先 8–11 个百分点（高盛 49/41 · 国信 52/41）', W / 2, 800, ease(lin(t, WT('g4', '其他机构') - 0.3, WT('g4', '其他机构') + 0.2)), GREY, 28)
-            source(cv, '艾瑞咨询《2026 上半年外卖市场情况扫描报告》；雷峰网；高盛、国信证券估算', o)
-            return
-        o = ease(lin(t, T('g5') - 0.2, T('g5') + 0.4))
-        rows = (('摊得薄', '✓', '固定投入 + 订单密度在降成本', HIT['mt_q']),
-                ('比对手大', '?', '差距被大大缩小', WT('g5', '比对手大')),
-                ('对手追不上', '?', '只要肯花钱，规模短期能买到', HIT['buyable']))
-        scorecard(cv, t, 100, 300, rows, o, w=900, mx=290)
-        og = ease(lin(t, HIT['mt_profit'] - 0.5, HIT['mt_profit'] + 0.2))
-        stat(cv, 1450, 420, '+56.7', '亿元', og, size=100, usize=40, grad=TEALG, col=TEAL)
-        label(cv, '2026 年二季度核心本地商业经营利润', 1450, 510, 28, WHITE, og, 'sans_bold')
-        label(cv, '公司表述：行业竞争趋于理性', 1450, 560, 26, GREY, og, 'sans_med')
-        big(cv, '守不守得住：局部的密度能否重新拉开', W / 2, 800, 46, a=ease(lin(t, WT('g6', '要看美团') - 0.3, WT('g6', '要看美团') + 0.2)), grad=GOLDG, glow=0.3)
-        source(cv, '美团 2026 年中期业绩（2026-08-28）', og)
+        big(cv, '东鹏饮料', W / 2, 200, 70, a=o2, grad=GOLDG, glow=0.4)
+        o4 = ease(lin(t, T('g4') - 0.2, T('g4') + 0.3))
+        rows = (('反复回来', '✓', '从销量看，基本做到了', WT('g4', '反复回来')),
+                ('愿意多付', '?', '还没被检验：赢在便宜，不在溢价', HIT['dp_q']),
+                ('对手抢不走', '?', '靠品牌，还是靠渠道？', T('g5')))
+        scorecard_h(cv, t, 90, 280, rows, o4, w=1000, mx=300)
+        o5 = ease(lin(t, T('g5') - 0.2, T('g5') + 0.3))
+        for i, (n, key) in enumerate((('420 多万个终端', '四百二十多万'), ('50 多万台冰柜', '五十多万'), ('渠道返利', '渠道返利'))):
+            chip(cv, n, 280 + i * 320, 680, ease(lin(t, WT('g5', key) - 0.2, WT('g5', key) + 0.3)), BLUE, 28)
+        s, orb = pop(t, HIT['rebate'] - 0.4, 0.5)
+        stat(cv, 1500, 430, '+70', '%', orb, col=ORANGE, size=120, usize=56, grad=ORANGEG)
+        label(cv, '2026 年一季度末', 1500, 540, 28, WHITE, orb, 'sans_bold')
+        label(cv, '应付渠道返利和折扣余额（同比）', 1500, 590, 28, WHITE, orb, 'sans_bold')
+        label(cv, '公司解释：市场竞争加剧、新品促销加码', 1500, 680, 26, GREY, ease(lin(t, WT('g5', '公司的解释') - 0.3, WT('g5', '公司的解释') + 0.2)), 'sans_med')
+        source(cv, '东鹏 2025 年半年报、年度业绩交流会；2026 年一季报（虎嗅、36 氪）', o5)
         return
-    a = ease(lin(t, T('g7') - 0.3, T('g7') + 0.4))
-    if t < T('g9') - 0.1:
-        pic(cv, 'byd_seal', LX0, 200, LX1, 820, a, 1.05, edge=GOLD, sat=0.8, gain=0.8)
-        big(cv, '比亚迪', RX, 240, 90, a=a, grad=GOLDG, glow=0.4)
-        label(cv, '2025 年国内乘用车零售量', RX, 350, 30, WHITE, a, 'sans_bold')
-        for i, (n, v, c) in enumerate((('比亚迪', 348.5, GOLD), ('吉利（第二）', 260.6, (0.70, 0.74, 0.82)))):
-            y = 440 + i * 90; k = ease(lin(t, WT('g7', '三百四十八点五') - 0.3 + 0.4 * i, WT('g7', '三百四十八点五') + 0.5 + 0.4 * i))
-            label(cv, n, 960, y, 32, c, a, 'sans_black', anchor='l')
-            bar(cv, 1170, y, 1680, v / 360 * k, c, a, 40)
-            label(cv, '%.1f 万' % v, 1840, y, 28, c, a * k, 'sans_bold', anchor='r')
-        chip(cv, '电池、芯片自己造：量撑得起，自建工厂才摊得薄', RX, 640, ease(lin(t, T('g8') - 0.2, T('g8') + 0.3)), BLUE, 28)
-        og = ease(lin(t, WT('g8', '放到全球') - 0.3, WT('g8', '放到全球') + 0.2))
-        label(cv, '中国市场：前两个前提基本占着', RX, 750, 28, GREY, og, 'sans_med')
-        label(cv, '全球：排在丰田、大众之后', RX, 800, 28, GREY, og, 'sans_med')
-        source(cv, '乘联会 2025 年厂商零售排名；2025 年全球车企销量（丰田 1132.5 万、大众约 898 万）', a)
-        cred(cv, ['byd_seal'], a)
+    a = ease(lin(t, T('g6') - 0.3, T('g6') + 0.4))
+    big(cv, '飞科', W / 2, 210, 84, a=a, grad=GOLDG, glow=0.4)
+    if t < T('g8') - 0.2:
+        label(cv, '电动剃须刀，几乎人人都知道', W / 2, 300, 32, WHITE, a, 'sans_bold')
+        o6 = ease(lin(t, WT('g6', '主动收缩') - 0.3, WT('g6', '主动收缩') + 0.3))
+        chip(cv, '2024 年：主品牌收缩低价产品 → 往中高端走', 500, 420, o6, GOLD, 30)
+        chip(cv, '性价比市场交给子品牌博锐', 500, 530, ease(lin(t, WT('g6', '博锐') - 0.3, WT('g6', '博锐') + 0.3)), BLUE, 30)
+        chip(cv, '电商平台上，难找 150 元以下的飞科剃须刀', 500, 640, ease(lin(t, HIT['flyco'] - 0.5, HIT['flyco'] + 0.2)), GOLD, 30)
+        o7 = ease(lin(t, T('g7') - 0.2, T('g7') + 0.3))
+        label(cv, '2024 年', 1080, 380, 28, GREY, o7, 'sans_med', anchor='l')
+        for i, (n, v, c, ts) in enumerate((('营收', '−18%', RED, HIT['fk_down']), ('净利润', '少了一半多', RED, WT('g7', '净利润')), ('销售费用 / 营收', '三成多', ORANGE, WT('g7', '销售费用')))):
+            yy = 450 + i * 95; oo = ease(lin(t, ts - 0.3, ts + 0.2)) * o7
+            label(cv, n, 1080, yy, 32, WHITE, oo, 'sans_black', anchor='l')
+            label(cv, v, 1820, yy, 40, c, oo, 'sans_black', anchor='r')
+        label(cv, '公司：双品牌调整的过渡期 + 消费环境变化', W / 2, 800, 30, GREY, ease(lin(t, WT('g7', '公司把') - 0.3, WT('g7', '公司把') + 0.2)), 'sans_med')
+        source(cv, '飞科电器 2024 年年报；新京报（2025-05）；销售费用 14.86 亿 ÷ 营收 41.47 亿（自算）', a)
         return
-    o = ease(lin(t, T('g9') - 0.2, T('g9') + 0.4))
-    big(cv, '比亚迪', W / 2, 220, 80, a=a, grad=GOLDG, glow=0.4)
-    rows = (('摊得薄', '✓', '销量撑起自建工厂的固定成本', T('g9')),
-            ('比对手大', '✓', '中国市场：比第二名多近 90 万辆', T('g9') + 0.3),
-            ('对手追不上', '?', '对手还在扩产，价格战还没停', HIT['byd_q']))
-    scorecard(cv, t, W / 2 - 470, 300, rows, o, w=940, mx=290)
-    big(cv, '这份成本优势，守得住吗？', W / 2, 760, 56, a=ease(lin(t, HIT['byd_q'] - 0.5, HIT['byd_q'] + 0.2)), color=WHITE, glow=0.2)
+    o8 = ease(lin(t, T('g8') - 0.2, T('g8') + 0.3))
+    label(cv, '2025 年', 480, 310, 34, GREY, o8, 'sans_bold')
+    for i, (n, v, c, ts) in enumerate((('营收', '−6.9%', RED, WT('g8', '百分之六点九')), ('净利润', '+11.8%', TEAL, HIT['fk_up']))):
+        x = 300 + i * 360; s, oo = pop(t, ts - 0.4, 0.5)
+        label(cv, n, x, 410, 34, WHITE, oo, 'sans_black')
+        label(cv, v, x, 520, 80, c, oo, 'oswald')
+    label(cv, '收入少了，利润反而多了', 480, 660, 40, WHITE, ease(lin(t, WT('g8', '收入少了') - 0.3, WT('g8', '收入少了') + 0.2)), 'sans_black')
+    s, oe = pop(t, HIT['exam'] - 0.4, 0.5)
+    card(cv, 960, 300, 1830, 720, mix(GOLD, INK, 0.86), 0.92 * oe, GOLD, glow=0.5)
+    label(cv, '一场“愿意多付”的考试', 1395, 380, 46, GOLD, oe, 'serif_black')
+    label(cv, '价格往上走，愿意跟上来的顾客有多少？', 1395, 480, 30, WHITE, oe, 'sans_bold')
+    label(cv, '花在维护品牌上的钱，能不能降下来？', 1395, 560, 30, WHITE, oe, 'sans_bold')
+    label(cv, '还要再看几年', 1395, 650, 28, GREY, oe, 'sans_med')
+    source(cv, '飞科电器 2025 年年报', o8)
 
 
 # ═══════════════════════ 08 · 验证清单 ═══════════════════════
 def sc_checklist(cv, t):
     bg(cv, t, (0.07, 0.07, 0.08))
     a = ease(lin(t, T('k1') - 0.2, T('k1') + 0.4))
-    big(cv, '规模经济验证清单', W / 2, 200, 70, a=a, grad=GOLDG, glow=0.4)
-    label(cv, '三个前提 + 一个风险', W / 2, 280, 30, GREY, a, 'sans_bold')
+    big(cv, '品牌护城河验证清单', W / 2, 190, 64, a=a, grad=GOLDG, glow=0.4)
+    label(cv, '三个前提 + 一个风险', W / 2, 270, 30, GREY, a, 'sans_bold')
     for i, (n, d, c) in enumerate(CHECKS):
-        s, o = pop(t, HIT['check%d' % i] - 0.15, 0.45); x = 120 + (i % 2) * 860; y = 420 + (i // 2) * 200
-        card(cv, x, y - 75, x + 820, y + 75, mix(c, INK, 0.86), 0.92 * o, c, r=14, glow=0.4)
-        label(cv, '%d' % (i + 1) if i < 3 else '!', x + 60, y, 46, c, o, 'oswald')
-        label(cv, n, x + 120, y - 26, 40, c, o, 'sans_black', anchor='l')
-        label(cv, d, x + 120, y + 30, 26, WHITE, o, 'sans_med', anchor='l')
-    ok = ease(lin(t, WT('k3', '最低有效规模') - 0.3, WT('k3', '最低有效规模') + 0.2)) * (1 - ease(lin(t, T('k4') - 0.3, T('k4'))))
-    label(cv, '最低有效规模：单位成本降到最低，至少要做到的规模', W / 2, 850, 28, GOLD_HI, ok, 'sans_bold')
+        s, o = pop(t, HIT['check%d' % i] - 0.15, 0.45); x = 120 + (i % 2) * 860; y = 340 + (i // 2) * 250
+        card(cv, x, y, x + 820, y + 210, mix(c, INK, 0.86), 0.92 * o, c, r=14, glow=0.4)
+        label(cv, '%d' % (i + 1) if i < 3 else '!', x + 60, y + 60, 46, c, o, 'oswald')
+        label(cv, n, x + 120, y + 60, 42, c, o, 'sans_black', anchor='l')
+        quote_block(cv, wrap(d, 24), x + 60, y + 130, 28, o, 'sans_med', WHITE, 1.35)
 
 
 # ═══════════════════════ 09 · 答案 ═══════════════════════
 def sc_answer(cv, t):
     bg(cv, t, (0.07, 0.065, 0.06)); DUST.draw(cv, t, GOLD, 0.35)
-    label(cv, '规模大，为什么还不赚钱？', W / 2, 220, 40, GREY, ease(lin(t, T('z1') - 0.2, T('z1') + 0.3)), 'serif_semi')
-    big(cv, '规模大 ≠ 单位成本低', W / 2 - 440, 340, 60, a=ease(lin(t, WT('z1', '因为') - 0.3, WT('z1', '因为') + 0.2)), color=WHITE, glow=0.2)
-    big(cv, '单位成本低 ≠ 护城河', W / 2 + 440, 340, 60, a=ease(lin(t, WT('z1', '单位成本低，也') - 0.3, WT('z1', '单位成本低，也') + 0.2)), color=(0.85, 0.85, 0.88), glow=0.1)
+    label(cv, '人人都知道，为什么没人愿意多付钱？', W / 2, 210, 40, GREY, ease(lin(t, T('z1') - 0.2, T('z1') + 0.3)), 'serif_semi')
+    big(cv, '知名度：让人知道你', W / 2 - 440, 340, 56, a=ease(lin(t, WT('z1', '因为') - 0.3, WT('z1', '因为') + 0.2)), color=(0.85, 0.85, 0.88), glow=0.1)
+    big(cv, '品牌：让人愿意为你多付钱', W / 2 + 400, 340, 56, a=ease(lin(t, WT('z1', '品牌，是') - 0.3, WT('z1', '品牌，是') + 0.2)), color=WHITE, glow=0.2)
     for i, (n, _) in enumerate(PREMS):
         chip(cv, n, W / 2 - 400 + i * 400, 500, ease(lin(t, WT('z2', n) - 0.3, WT('z2', n) + 0.2)), PCOL[i], 38)
     big(cv, FINAL_LINE, W / 2, 680, 86, a=ease(lin(t, WT('z2', '三样都有') - 0.3, WT('z2', '三样都有') + 0.2)), grad=GOLDG, glow=0.7)
@@ -578,10 +555,10 @@ def load_clips():
 
 
 SC = [
-    (0.0, T('o5') - 0.3, sc_air), (T('o5') - 0.3, T('o7') - 0.3, sc_fab), (T('o7') - 0.3, HIT['title'], sc_contrast),
-    (HIT['title'], T('p1') - 0.25, sc_title), (T('p1') - 0.25, T('q1') - 0.3, sc_noodle), (T('q1') - 0.3, T('a1') - 0.3, sc_masters),
-    (T('a1') - 0.3, T('b1') - 0.3, sc_spread), (T('b1') - 0.3, T('c1') - 0.3, sc_bigger), (T('c1') - 0.3, T('f1') - 0.3, sc_catch),
-    (T('f1') - 0.3, T('g1') - 0.3, sc_hurt), (T('g1') - 0.3, T('k1') - 0.3, sc_china), (T('k1') - 0.3, T('z1') - 0.3, sc_checklist),
+    (0.0, T('o3') - 0.3, sc_coke), (T('o3') - 0.3, T('o5') - 0.3, sc_khc), (T('o5') - 0.3, HIT['title'], sc_contrast),
+    (HIT['title'], T('p1') - 0.25, sc_title), (T('p1') - 0.25, T('q1') - 0.3, sc_cola), (T('q1') - 0.3, T('a1') - 0.3, sc_masters),
+    (T('a1') - 0.3, T('b1') - 0.3, sc_pay), (T('b1') - 0.3, T('c1') - 0.3, sc_back), (T('c1') - 0.3, T('f1') - 0.3, sc_take),
+    (T('f1') - 0.3, T('g1') - 0.3, sc_fade), (T('g1') - 0.3, T('k1') - 0.3, sc_china), (T('k1') - 0.3, T('z1') - 0.3, sc_checklist),
     (T('z1') - 0.3, HIT['logo'], sc_answer), (HIT['logo'], TOTAL + 1, sc_end)]
 
 

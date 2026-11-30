@@ -1,7 +1,9 @@
-spring=Spring Airlines Airbus A320 B-6708 at Shanghai Pudong June 2025.jpg
-csa_park=View of parked China Southern Airlines airplanes, seen from within Guangzhou Baiyun Airport Terminal 2.jpg
-tsmc_fab=TSMC fabs in Hsinchu 01.jpg
-tsmc_12b=Building of Taiwan Semiconductor Manufacturing Fab 12B at dusk1.jpg
-noodle=SZ Shenzhen Futian Hongling Middle Road shop Chinese Lanzhou Beef Noodle Restaurant March 2025 R12S 13.jpg
-wmt_dc=Walmart Distribution Center 7035 trucks, Alachua.JPG
-wmt_dc2=Walmart distribution center in Tomah, Wisconsin.jpg
+coke_ad=Coca-Cola ad 1923-09.png
+coke_pepsi=COCA-COLA CAN & PEPSI-COLA CAN CHINESE VERSION.jpg
+sees=Sunnyvale Sees Candies.jpg
+sees_in=Sees interior 1.jpg
+newcoke=New Coke can.jpg
+heinz_shelf=SPAR varehandel hyller (Supermarket GROCERY store aisle shelves) Heinz ketchup NORWAY 2023-08-31 (cropped).jpg
+kirkland=Kirkland Signature water bottles (11093157244).jpg
+dongpeng=SZ 深圳 Shenzhen 寶安 BaoAn 橋和路 Qiaohe Road 寶安東海百貨 Donghai Department Store 商場 mall 生活超市 SuperLife Supermarket 東鵬食品 Dongpeng Drink bottles August 2023 Px3 01.jpg
+coolers=Beverage coolers, Oghuz (P1090360).jpg
