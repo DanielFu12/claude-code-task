@@ -1046,9 +1046,9 @@ if __name__ == '__main__':
         f0, f1, out = int(sys.argv[3]), min(int(sys.argv[4]), NF), sys.argv[5]
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS),
                               '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
-        for fi in range(f0, f1):
-            p.stdin.write(to8(render(fi)).tobytes())
-            if (fi - f0) % 150 == 0: print('chunk', f0, fi, flush=True)
+        for fr in range(f0, f1):
+            p.stdin.write(to8(render(fr)).tobytes())
+            if (fr - f0) % 150 == 0: print("chunk", f0, fr, flush=True)
         p.stdin.close(); p.wait()
     elif mode == 'nf': print(NF)
     elif mode == 'audit':   # python3 src/video.py WORK audit t0 t1 step out.json：记录版面，找重叠
