@@ -491,7 +491,7 @@ def sc_phone(cv, t):
         label(cv, '网络效应：多来一个人，里面的人得到的就多一点', W / 2, 1000, 31, GOLD_HI, ok_, 'sans_bold')
         s, o6 = pop(t, HIT['not_users'] - 0.4, 0.5)
         big(cv, '用户多 ≠ 网络效应', W / 2, 1130, 66, a=o6 * oB, grad=GOLDG, glow=0.5)
-        label(cv, '新来的人对老用户有用，才是', W / 2, 1220, 32, WHITE, o6 * oB * ease(lin(t, WT('p6', '新来的人') - 0.3, WT('p6', '新来的人') + 0.2)), 'sans_bold')
+        label(cv, '新来的人对老用户有用，这才是网络效应', W / 2, 1220, 32, WHITE, o6 * oB * ease(lin(t, WT('p6', '新来的人') - 0.3, WT('p6', '新来的人') + 0.2)), 'sans_bold')
         source(cv, '独立价值 + 网络价值：Katz & Shapiro（1985）；公式与三个前提为本片的归纳', oB, y=1300)
     oC = a * ease(lin(t, T('p7') - 0.25, T('p7') + 0.1))
     if oC <= 0.003: return
@@ -612,7 +612,7 @@ def sc_mutual(cv, t):
         for i, n in enumerate(('买车', '修车', '搬车')):
             chip(cv, n, 860, 960 + i * 90, ease(lin(t, WT('a6', n) - 0.2, WT('a6', n) + 0.2)) * o6, BIKE, 30)
         s, oo = pop(t, HIT['is_net'] - 0.5, 0.5)
-        label(cv, '人多，只是各用各的；互相有用，才是网', W / 2, 1240, 34, GOLD_HI, oo * o5, 'sans_black')
+        label(cv, '人多，只是各用各的；互相有用，才是一张网', W / 2, 1240, 34, GOLD_HI, oo * o5, 'sans_black')
         cred(cv, ['bikes3'], o5, y=1345)
 
 
