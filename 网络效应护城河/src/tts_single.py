@@ -113,7 +113,7 @@ if __name__ == '__main__':
     print('残余漂移修正：最大 %.2f 半音' % float(np.max(np.abs(corr))))
     # 响度慢速拉平：逐句 RMS 的 ±40 秒趋势，修正限制在 ±2 dB
     db = 20 * np.log10(a['rms']); trd = np.array([np.median(db[(a['T'] >= x - 40) & (a['T'] <= x + 40)]) for x in a['T']])
-    g = np.clip(np.median(db) - trd, -2, 2)
+    LC = float(os.environ.get('LCAP', '2')); g = np.clip(np.median(db) - trd, -LC, LC)   # 开头整体偏轻时用 LCAP 放宽（纯增益，不动音色）
     tt = np.arange(len(y)) / sr; y = y * 10 ** (np.interp(tt, a['T'], g) / 20)
     parts = split_lines(y, sr, words, IDS); vo = {}
     for i, lid in enumerate(IDS):
