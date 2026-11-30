@@ -1,0 +1,7 @@
+bikes=2017-Beijing Mobike Nuisance.jpg
+bikes2=Bike share clutter Beijing.jpg
+bikes3=Ofo, Youon, and Bluegogo rental bicycles in Beijing (1).jpg
+switchboard=Photograph of Women Working at a Bell System Telephone Switchboard - NARA - 1633445.jpg
+metcalfe=Robert Metcalfe National Medal of Technology.jpg
+harvard=Harvard Yard in autumn, Boston, Massachusetts, 2015.jpg
+yiwu_gate=Yiwu International Trade Market - District 3, Gate 67.jpg
