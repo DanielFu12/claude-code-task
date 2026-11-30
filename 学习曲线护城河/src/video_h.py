@@ -357,7 +357,7 @@ def sc_gate1(cv, t):
         source(cv, '示意：每颗好芯片成本 = 晶圆成本 ÷ 好芯片数（晶圆成本相同）；工序数为行业通行量级', o1)
     o3 = a * fi(x3) * fo(x4)
     if o3 > 0.003:
-        ktf = media(cv, t, T('a3') - 0.3, 'euv_anim', ('tsmc_fab',), LX0, 260, LX1, 800, o3, off=79, sat=0.9, gain=0.95)
+        ktf = media(cv, t, T('a3') - 0.3, 'euv_anim', ('tsmc_fab',), LX0, 260, LX1, 800, o3, off=75, sat=0.9, gain=0.95)
         s_, oq = pop(t, HIT['qualcomm'] - 0.5, 0.5)
         chip(cv, '2022 · 高通一款旗舰芯片：三星 → 台积电', RX, 300, oq * o3, GOLD, 30)
         label(cv, '据当时多家媒体报道：主要原因是良率', RX, 370, 28, GREY, oq * o3, 'sans_med')
