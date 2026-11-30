@@ -244,6 +244,7 @@ def sc_curve(cv, t):
     o3 = a * fi(x3)
     if o3 > 0.003:
         kk_ = media(cv, t, T('p3') - 0.6, 'liberty_rivet', ('liberty_keel', 'liberty_launch', 'liberty_loc'), LX0, PY0, LX1, PY1, o3, sat=0.6, gain=0.85)
+        if kk_ == 'v_liberty_rivet': label(cv, '示意：今天修复中的自由轮“约翰·W·布朗号”', LX0 + 30, PY0 + 35, 24, WHITE, o3, 'sans_bold', anchor='l')
         s_, o = pop(t, HIT['curve'] - 0.4, 0.5)
         big(cv, '学习曲线', RX, 260, 96, a=o * o3, grad=GOLDG, glow=0.6)
         for i, n in enumerate(('工人更熟练', '工装更顺手', '返工更少')):

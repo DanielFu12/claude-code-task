@@ -558,7 +558,8 @@ def sc_curve(cv, t):
         cred(cv, [kl], o2, y=1345)
     o3 = a * fi(x3)
     if o3 > 0.003:
-        kk_ = media(cv, t, T('p3') - 0.6, 'liberty_rivet', ('liberty_keel', 'liberty_launch', 'liberty_loc'), 90, 320, 990, 700, o3 * 0.85, edge=None, sat=0.5, gain=0.6)
+        kk_ = media(cv, t, T('p3') - 0.6, 'liberty_rivet', ('liberty_keel', 'liberty_launch', 'liberty_loc'), 90, 320, 990, 700, o3 * 0.85, edge=None, sat=0.6, gain=0.7)
+        if kk_ == 'v_liberty_rivet': label(cv, '示意：今天修复中的自由轮“约翰·W·布朗号”', 120, 355, 24, WHITE, o3, 'sans_bold', anchor='l')
         for i, n in enumerate(('工人更熟练', '工装更顺手', '返工更少')):
             chip(cv, n, 200 + i * 340, 790, ease(lin(t, WT('p3', n) - 0.3, WT('p3', n) + 0.2)) * o3, WATER, 32)
         s_, o = pop(t, HIT['curve'] - 0.4, 0.5)
@@ -1084,7 +1085,7 @@ def load_clips():
 def vid(k): return k in CLIPS
 
 
-CLIP_OFF = {'battery': 0.0, 'liberty_rivet': 0.0}   # 每段视频从第几秒开始用（看过素材后定）
+CLIP_OFF = {'battery': 0.0, 'liberty_rivet': 26.0, 'vogtle_tl': 20.0}   # 每段视频从第几秒开始用（看过素材后定）
 
 
 def media(cv, t, t0, vkey, pkeys, x0, y0, x1, y1, a, edge=GOLD, dur=8.0, off=None, **g):
