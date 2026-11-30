@@ -344,6 +344,12 @@ def venn(cv, cx, cy, r, names, cols, a):
         label(cv, n, q[0], q[1], 32, c, a, 'sans_black')
 
 
+def fo(x): return 1 - ease(lin(x, 0.0, 0.5))
+
+
+def fi(x): return ease(lin(x, 0.55, 1.0))
+
+
 # ── 引子 · 两样上亿人在用的东西 ──
 def sc_intro(cv, t):
     bg(cv, t, (0.06, 0.06, 0.08))
@@ -399,7 +405,7 @@ def sc_wechat(cv, t):
     label(cv, '你认识的人每多一个在用，你能找到的人就多一个', W / 2, 395, 31, WHITE, a, 'sans_bold')
     k = ease(lin(t, T('o4'), WT('o4', '大多数人')))
     web(cv, W / 2, 700, 400, 240, int(8 + 82 * k), a)
-    label(cv, '你', W / 2, 700 + 44, 28, GOLD_HI, a, 'sans_black')
+    chip(cv, '你', W / 2, 700 + 52, a, GOLD_HI, 26)
     for i, (n, key) in enumerate((('家人', '家人'), ('同事', '同事'), ('客户', '客户'))):
         chip(cv, n, 250 + i * 290, 1000, ease(lin(t, WT('o4', key) - 0.2, WT('o4', key) + 0.3)) * a, WXG, 32)
     s, on = pop(t, HIT['wx_now'] - 0.4, 0.5)
@@ -421,8 +427,8 @@ def sc_contrast(cv, t):
         card(cv, 80, y0, 1000, y0 + 360, mix(col, INK, 0.88), 0.92 * o, col, glow=0.4)
         label(cv, n, 140, y0 + 60, 44, col, o, 'sans_black', anchor='l')
         label(cv, d, 140, y0 + 130, 36, WHITE, o, 'sans_bold', anchor='l')
-        axes(cv, 160, y0 + 215, 900, y0 + 330, o, '人数', '成本' if i == 0 else '价值')
-        curve(cv, 160, y0 + 225, 880, y0 + 320, (lambda u: u) if i == 0 else (lambda u: u ** 1.8), ease(lin(t, ts - 0.2, ts + 1.2)), col, o)
+        axes(cv, 160, y0 + 215, 900, y0 + 300, o, '人数', '成本' if i == 0 else '价值')
+        curve(cv, 160, y0 + 225, 880, y0 + 292, (lambda u: u) if i == 0 else (lambda u: u ** 1.8), ease(lin(t, ts - 0.2, ts + 1.2)), col, o)
     o6 = ease(lin(t, T('o6') - 0.2, T('o6') + 0.3))
     big(cv, '差别在哪？', W / 2, 1230, 64, a=o6, grad=GOLDG, glow=0.5)
 
@@ -430,7 +436,7 @@ def sc_contrast(cv, t):
 # ── 片名 ──
 def sc_title(cv, t):
     bg(cv, t, (0.10, 0.08, 0.06)); t0 = HIT['title']; u = t - t0
-    DUST.draw(cv, t, GOLD, 0.35)
+    DUST.draw(cv, t, GOLD, 0.34)
     if 0 <= u < 1.2:
         L = layer(); circle(L, (W / 2, CY), 720 + 700 * eout(u / 1.2), 6 * (1 - u / 1.2) + 1)
         stroke_layer(cv, L, GOLD_HI, (1 - u / 1.2) * 0.8, glow=2.0, add=True)
@@ -453,7 +459,7 @@ def sc_phone(cv, t):
     a = ease(lin(t, T('p1') - 0.25, T('p1') + 0.4))
     xB = ease(lin(t, T('p4') - 0.8, T('p4') - 0.3))
     if xB < 0.999:
-        oA = a * (1 - xB)
+        oA = a * fo(xB)
         n = 1; kk = 1.0
         for key, m in (('two', 2), ('ten', 10), ('hundred', 100)):
             if t >= HIT[key] - 0.15: n = m; kk = ease(lin(t, HIT[key] - 0.15, HIT[key] + (0.4 if m < 50 else 1.4)))
@@ -466,7 +472,7 @@ def sc_phone(cv, t):
         label(cv, '电话的价值，不在听筒里，在另一头的人', W / 2, 1210, 36, GOLD_HI, o3, 'sans_black')
         source(cv, '两两相连的线数 = n(n−1)/2', oA * ease(lin(t, HIT['two'], HIT['two'] + 0.5)), y=1300)
         if xB <= 0.001: return
-    oB = a * xB * (1 - ease(lin(t, T('p7') - 0.8, T('p7') - 0.3)))
+    oB = a * fi(xB) * (1 - ease(lin(t, T('p7') - 0.8, T('p7') - 0.3)))
     if oB > 0.003:
         label(cv, '网络效应的第一性原理', W / 2, 300, 34, GREY, oB, 'sans_bold')
         big(cv, '你得到的价值', W / 2, 390, 60, a=oB, color=WHITE, glow=0.2)
@@ -487,7 +493,7 @@ def sc_phone(cv, t):
         big(cv, '用户多 ≠ 网络效应', W / 2, 1130, 66, a=o6 * oB, grad=GOLDG, glow=0.5)
         label(cv, '新来的人对老用户有用，才是', W / 2, 1220, 32, WHITE, o6 * oB * ease(lin(t, WT('p6', '新来的人') - 0.3, WT('p6', '新来的人') + 0.2)), 'sans_bold')
         source(cv, '独立价值 + 网络价值：Katz & Shapiro（1985）；公式与三个前提为本片的归纳', oB, y=1300)
-    oC = a * ease(lin(t, T('p7') - 0.5, T('p7')))
+    oC = a * ease(lin(t, T('p7') - 0.25, T('p7') + 0.1))
     if oC <= 0.003: return
     label(cv, '网络效应成为护城河的三个前提', W / 2, 330, 40, WHITE, oC, 'sans_black')
     for i, (n, d) in enumerate(PREMS):
@@ -508,7 +514,7 @@ def sc_metcalfe(cv, t):
     bg(cv, t, (0.06, 0.06, 0.08))
     a = ease(lin(t, T('q1') - 0.3, T('q1') + 0.4))
     x2 = ease(lin(t, T('q2') - 0.8, T('q2') - 0.3)); x3 = ease(lin(t, T('q3') - 0.8, T('q3') - 0.3))
-    o1 = a * (1 - x2)
+    o1 = a * fo(x2)
     if o1 > 0.003:
         pic(cv, 'metcalfe', 90, 300, 400, 680, o1, 1.0, cy=0.35, edge=GOLD, sat=0.8, gain=0.9)
         xt = 440 if has('metcalfe') else 140
@@ -521,7 +527,7 @@ def sc_metcalfe(cv, t):
         chip(cv, '用户 ×2 → 价值 ×4', xt + 170, 650, o4 * o1, GOLD, 32)
         source(cv, '约 1980 年为推销以太网所作；“定律”一名来自 George Gilder（Forbes ASAP, 1993）', o1, y=1300)
         cred(cv, ['metcalfe'], o1, y=1345)
-    o2 = a * x2 * (1 - x3)
+    o2 = a * fi(x2) * fo(x3)
     if o2 > 0.003:
         card(cv, 90, 300, 990, 500, (0.08, 0.08, 0.10), 0.92 * o2, TEAL, glow=0.3)
         label(cv, '2006 · IEEE Spectrum', 130, 345, 26, TEAL, o2, 'sans_bold', anchor='l')
@@ -533,16 +539,16 @@ def sc_metcalfe(cv, t):
             yy = 590 + i * 90
             label(cv, n, 120, yy, 32, WHITE, oo, 'sans_black', anchor='l')
             L = layer(); line(L, (430, yy), (960, yy), w_); stroke_layer(cv, L, GOLD, oo, glow=0.6)
-        source(cv, 'Briscoe, Odlyzko, Tilly（IEEE Spectrum, 2006）：价值约按 n·log n 增长；举例为本片说明', o2, y=1300)
-    oc = a * (1 - x3)
+        source(cv, 'Briscoe, Odlyzko, Tilly（IEEE Spectrum, 2006）：价值约按 n·log n 增长', o2, y=1300)
+    oc = a * fo(x3)
     if oc > 0.003:
         axes(cv, *CH, oc)
         curve(cv, CH[0], CH[1], CH[2] - 20, CH[3] - 10, lambda u: u * u, ease(lin(t, HIT['metcalfe'] - 0.2, HIT['metcalfe'] + 1.4)), GOLD, oc)
-        label(cv, 'n²', CH[2] - 40, CH[1] + 10, 34, GOLD, oc * ease(lin(t, HIT['metcalfe'] + 0.8, HIT['metcalfe'] + 1.4)), 'oswald')
+        label(cv, 'n²', CH[2] + 4, CH[1] + 10, 34, GOLD, oc * ease(lin(t, HIT['metcalfe'] + 0.8, HIT['metcalfe'] + 1.4)), 'oswald')
         ks = ease(lin(t, HIT['slower'] - 1.2, HIT['slower'] + 0.4))
-        curve(cv, CH[0], CH[1], CH[2] - 20, CH[3] - 10, lambda u: u * (1 + math.log(1 + 9 * u)) / (1 + math.log(10)) * 0.55, ks, TEAL, oc * x2)
-        label(cv, 'n·log n', CH[2] - 60, CH[3] - 190, 30, TEAL, oc * x2 * ease(lin(t, HIT['slower'], HIT['slower'] + 0.4)), 'oswald')
-    o3 = a * x3
+        curve(cv, CH[0], CH[1], CH[2] - 20, CH[3] - 10, lambda u: u * (1 + math.log(1 + 9 * u)) / (1 + math.log(10)) * 0.55, ks, TEAL, oc * fi(x2))
+        label(cv, 'n·log n', CH[2] + 4, CH[3] - 240, 28, TEAL, oc * fi(x2) * ease(lin(t, HIT['slower'], HIT['slower'] + 0.4)), 'oswald')
+    o3 = a * fi(x3)
     if o3 > 0.003:
         big(cv, '两边并不矛盾', W / 2, 360, 64, a=o3, color=WHITE, glow=0.2)
         label(cv, '人多，确实能让网络更值钱', W / 2, 520, 38, WHITE, o3, 'sans_bold')
@@ -559,7 +565,7 @@ def sc_mutual(cv, t):
     a = ease(lin(t, T('a1') - 0.3, T('a1') + 0.4))
     prem_nav(cv, 0, a)
     x3 = ease(lin(t, T('a3') - 0.8, T('a3') - 0.3)); x5 = ease(lin(t, T('a5') - 0.8, T('a5') - 0.3))
-    o1 = a * (1 - x3)
+    o1 = a * fo(x3)
     if o1 > 0.003:
         big(cv, 'Visa 和万事达', W / 2, 380, 64, a=o1, grad=GOLDG, glow=0.4)
         label(cv, '刷卡这张网，有两头', W / 2, 470, 34, WHITE, o1 * ease(lin(t, T('a2') - 0.3, T('a2') + 0.2)), 'sans_bold')
@@ -575,7 +581,7 @@ def sc_mutual(cv, t):
         L = layer(); arrow(L, (650, 900), (430, 900), 5, 20); stroke_layer(cv, L, TEAL, ob, glow=0.8)
         s, o2 = pop(t, HIT['two_sided'] - 0.4, 0.5)
         label(cv, '两头的人互不认识，却在互相拉动', W / 2, 1110, 38, GOLD_HI, o2 * o1, 'sans_black')
-    o3 = a * x3 * (1 - x5)
+    o3 = a * fi(x3) * fo(x5)
     if o3 > 0.003:
         label(cv, 'Visa · 2026 财年', W / 2, 370, 40, WHITE, o3, 'serif_black')
         s, ov = pop(t, HIT['visa'] - 0.4, 0.5)
@@ -595,7 +601,7 @@ def sc_mutual(cv, t):
         label(cv, '没有商户收 → 没人愿意办卡', W / 2, 1090, 32, GREY, o4, 'sans_bold')
         label(cv, '没人办卡 → 商户也不会收', W / 2, 1170, 32, GREY, oc, 'sans_bold')
         source(cv, 'Visa 2026 财年业绩（SEC 8-K，2026-10-27）及业绩会；235 ÷ 459 ≈ 51%（自算）', o3, y=1300)
-    o5 = a * x5
+    o5 = a * fi(x5)
     if o5 > 0.003:
         pic(cv, 'bikes3', 90, 340, 990, 760, o5, 1.0, edge=BIKE, sat=0.8, gain=0.75)
         s, on = pop(t, HIT['nobody'] - 0.4, 0.5)
@@ -619,7 +625,7 @@ def sc_dense(cv, t):
     a = ease(lin(t, T('b1') - 0.3, T('b1') + 0.4))
     prem_nav(cv, 1, a, done=(0,))
     x2 = ease(lin(t, T('b2') - 0.8, T('b2') - 0.3)); x4 = ease(lin(t, T('b4') - 0.8, T('b4') - 0.3)); x6 = ease(lin(t, T('b6') - 0.8, T('b6') - 0.3))
-    o1 = a * (1 - x2)
+    o1 = a * fo(x2)
     if o1 > 0.003:
         big(cv, '有用的，是你在乎的人', W / 2, 380, 58, a=o1, grad=GOLDG, glow=0.4)
         label(cv, '不是网里一共有多少人', W / 2, 470, 34, WHITE, o1, 'sans_bold')
@@ -630,7 +636,7 @@ def sc_dense(cv, t):
         for p in ring_pts(8, W / 2, 880, 95):
             L = layer(); circle(L, p, 12, fill=True); fill(cv, L, GOLD_HI, o1 * ease(lin(t, WT('b1', '你在乎的人') - 0.3, WT('b1', '你在乎的人') + 0.3)))
         label(cv, '你', W / 2, 880, 34, GOLD_HI, o1, 'sans_black')
-    o2 = a * x2 * (1 - x4)
+    o2 = a * fi(x2) * fo(x4)
     if o2 > 0.003:
         pic(cv, 'harvard', 90, 340, 990, 720, o2, 1.0, edge=GOLD, sat=0.85, gain=0.85)
         big(cv, 'Facebook · 2004', W / 2, 790, 54, a=o2, color=WHITE, glow=0.2)
@@ -645,7 +651,7 @@ def sc_dense(cv, t):
         label(cv, '先在一个小圈子里做密，再一圈一圈往外扩', W / 2, 1240, 32, GOLD_HI, ok_, 'sans_black')
         source(cv, '《哈佛深红报》2004；Harvard Magazine；2004 年 5 月已覆盖 32 所大学', o2, y=1300)
         cred(cv, ['harvard'], o2, y=1345)
-    o4 = a * x4 * (1 - x6)
+    o4 = a * fi(x4) * fo(x6)
     if o4 > 0.003:
         s, od = pop(t, HIT['date'] - 0.4, 0.5)
         label(cv, '2019.1.15', W / 2, 380, 84, GOLD, od * o4, 'oswald')
@@ -668,7 +674,7 @@ def sc_dense(cv, t):
         o11 = ease(lin(t, WT('b5', '同一年') - 0.3, WT('b5', '同一年') + 0.3)) * o4
         label(cv, '2019.11：多闪改成专给抖音好友聊天的应用', W / 2, 1240, 30, WHITE, o11, 'sans_bold')
         source(cv, '每日经济新闻、新京报（2019-01-15）；36 氪', o4, y=1300)
-    o6 = a * x6
+    o6 = a * fi(x6)
     if o6 > 0.003:
         big(cv, '人多 ≠ 密', W / 2, 520, 96, a=o6, grad=GOLDG, glow=0.6)
         s, o = pop(t, HIT['dense'] - 0.4, 0.5)
@@ -685,7 +691,7 @@ def sc_multi(cv, t):
     a = ease(lin(t, T('c1') - 0.3, T('c1') + 0.4))
     prem_nav(cv, 2, a, done=(0, 1))
     x4 = ease(lin(t, T('c4') - 0.8, T('c4') - 0.3)); x7 = ease(lin(t, T('c7') - 0.8, T('c7') - 0.3))
-    o1 = a * (1 - x4)
+    o1 = a * fo(x4)
     if o1 > 0.003:
         big(cv, '想换掉微信？', W / 2, 380, 62, a=o1, color=WHITE, glow=0.2)
         for i, n in enumerate(('工作群', '家长群', '亲戚群')):
@@ -707,20 +713,20 @@ def sc_multi(cv, t):
         label(cv, '据报道：每位员工拉 100 个外部用户', 130, 1170, 28, WHITE, o3 * ease(lin(t, HIT['laiwang'] - 0.6, HIT['laiwang'])), 'sans_bold', anchor='l')
         label(cv, '没能撬动微信 · 两年后改名', 130, 1220, 26, GREY, o3 * ease(lin(t, HIT['renamed'] - 0.6, HIT['renamed'])), 'sans_med', anchor='l')
         source(cv, '《中国企业家》、前瞻网转述（2013）；科技日报（2015-11，更名点点虫）', o3, y=1300)
-    o4 = a * x4 * (1 - x7)
+    o4 = a * fi(x4) * fo(x7)
     if o4 > 0.003:
         big(cv, '外卖：每一头都能用好几家', W / 2, 380, 52, a=o4, color=WHITE, glow=0.2)
         ov = ease(lin(t, HIT['delivery'] - 0.4, HIT['delivery'] + 0.4)) * o4
         venn(cv, W / 2, 770, 200, ('美团', '饿了么', '京东'), (GOLD, BLUE, RED), ov)
         s, on = pop(t, HIT['overlap'] - 0.5, 0.5)
-        card(cv, W / 2 - 150, 740, W / 2 + 150, 840, (0.06, 0.06, 0.08), 0.92 * on * o4, GOLD_HI, r=20, glow=0.3)
+        card(cv, W / 2 - 190, 735, W / 2 + 190, 845, (0.06, 0.06, 0.08), 0.97 * min(1, 2 * on) * o4, GOLD_HI, r=20, glow=0.3)
         stat(cv, W / 2, 790, '7761', '万', on * o4, col=GOLD_HI, size=72, usize=34)
         label(cv, '2025 年 · 三个 App 同时在用的人 · 一年 +32.4%', W / 2, 1070, 30, WHITE, on * o4, 'sans_bold')
         label(cv, '商家也一样：很多店同时开在几个平台上', W / 2, 1130, 30, GREY, ease(lin(t, WT('c5', '商家也一样') - 0.3, WT('c5', '商家也一样') + 0.2)) * o4, 'sans_med')
         s, os_ = pop(t, HIT['subsidy'] - 0.5, 0.5)
         label(cv, '对手拿着补贴，一个一个地拉', W / 2, 1220, 36, GOLD_HI, os_ * o4, 'sans_black')
         source(cv, 'QuestMobile《2025 即时零售行业流量竞争分析报告》（2025-07）', o4, y=1300)
-    o7 = a * x7
+    o7 = a * fi(x7)
     if o7 > 0.003:
         for i, (h, d, col) in enumerate((('用户走不开', '对手就要撬一整圈', TEAL), ('大家都能两头用', '护城河就有了缺口', RED))):
             y0 = 400 + i * 380; s, o = pop(t, (T('c7') if i == 0 else HIT['gap']) - 0.4, 0.5)
@@ -813,7 +819,7 @@ def sc_fade(cv, t):
         card(cv, 40 + i * 340, 220, 360 + i * 340, 290, mix(c, INK, 0.84) if on else (0.09, 0.09, 0.11), 0.92 * max(o, 0.35 * a), c if on else GREY, r=35, glow=0.6 if on else 0)
         label(cv, '%d %s' % (i + 1, n), 200 + i * 340, 255, 28, c if on else GREY, max(o, 0.5 * a), 'sans_black' if on else 'sans_bold')
     x4 = ease(lin(t, T('f4') - 0.8, T('f4') - 0.3)); x5 = ease(lin(t, T('f5') - 0.8, T('f5') - 0.3))
-    o2 = a * (1 - x4)
+    o2 = a * fo(x4)
     if o2 > 0.003:
         label(cv, '报纸：读者 ⇄ 广告', W / 2, 360, 40, WHITE, o2 * ease(lin(t, T('f2') - 0.2, T('f2') + 0.3)), 'sans_black')
         for i, n in enumerate(('招聘', '租房', '打折')):
@@ -828,7 +834,7 @@ def sc_fade(cv, t):
         chip(cv, '2020 · 伯克希尔以 1.4 亿美元卖掉旗下报纸', W / 2, 1100, os_ * o2, GOLD, 30)
         source(cv, '雅虎财经访谈（2019-04-23）；路透（2020-01-29，出售给 Lee Enterprises）', o3, y=1300)
         cred(cv, ['buffett_2015'], o3, y=1345)
-    o4 = a * x4 * (1 - x5)
+    o4 = a * fi(x4) * fo(x5)
     if o4 > 0.003:
         big(cv, 'Skype', W / 2, 400, 90, a=o4, color=(0.45, 0.72, 0.98), fname='oswald', glow=0.3)
         L = layer(); line(L, (170, 640), (910, 640), 4); stroke_layer(cv, L, GREY, 0.7 * o4)
@@ -841,7 +847,7 @@ def sc_fade(cv, t):
         label(cv, '到了手机时代，人们的联系', W / 2, 880, 36, WHITE, om, 'sans_bold')
         label(cv, '越来越多地搬到了别的应用里', W / 2, 950, 36, WHITE, om, 'sans_bold')
         source(cv, '微软 2011 年收购；2025-05-05 停止服务，用户转到 Teams', o4, y=1300)
-    o5 = a * x5
+    o5 = a * fi(x5)
     if o5 > 0.003:
         label(cv, '网里的一头被收得太多 →', W / 2, 400, 36, WHITE, o5, 'sans_bold')
         label(cv, '想办法两头用，或者请监管出面', W / 2, 470, 36, WHITE, o5, 'sans_bold')
