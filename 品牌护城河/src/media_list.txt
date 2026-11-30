@@ -1,0 +1,7 @@
+spring=Spring Airlines Airbus A320 B-6708 at Shanghai Pudong June 2025.jpg
+csa_park=View of parked China Southern Airlines airplanes, seen from within Guangzhou Baiyun Airport Terminal 2.jpg
+tsmc_fab=TSMC fabs in Hsinchu 01.jpg
+tsmc_12b=Building of Taiwan Semiconductor Manufacturing Fab 12B at dusk1.jpg
+noodle=SZ Shenzhen Futian Hongling Middle Road shop Chinese Lanzhou Beef Noodle Restaurant March 2025 R12S 13.jpg
+wmt_dc=Walmart Distribution Center 7035 trucks, Alachua.JPG
+wmt_dc2=Walmart distribution center in Tomah, Wisconsin.jpg
