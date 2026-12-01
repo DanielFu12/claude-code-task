@@ -1,6 +1,6 @@
 """原创配乐：按旁白时间线写 MIDI → FluidSynth(FluidR3 GM) 渲染 → 叠加合成低频冲击/气声 → 卷积混响。
 80 BPM（每拍 0.75 秒），D 小调为主；飞轮段和结尾转 D 大调。
-重拍（片名、"失血"、"效率"、"先拥有它的规模"、"值不值"、片尾 logo）直接取旁白里某个字的发声时刻。
+重拍（片名、"合成了一家"、"停刊"、三关、片尾 logo）直接取旁白里某个字的发声时刻。
 没有镲片、没有高频扫频：转场只用低频轰鸣、弦乐渐强和低通过的气声。
 python3 src/music.py WORK → WORK/music.wav（48k 立体声）、WORK/hits.json（给画面用的重拍时刻）
 """
@@ -114,7 +114,7 @@ HITS = {}   # name -> time（画面用）
 SUBS = []   # (t, gain, kind)
 
 # ─────────────────────────── 时刻表 ───────────────────────────
-TITLE = tl.SE('o6') + 0.55; HITS['title'] = TITLE
+TITLE = tl.SE('o7') + 0.55; HITS['title'] = TITLE
 G = lambda lid: grid(tl.S(lid) - BEAT)
 END = tl.SE('z2') + 0.8; HITS['logo'] = END                   # 片尾起点（成片里由 brand/outro.py 接管）
 LAND = grid(END + 2.25); HITS['logo_land'] = LAND
@@ -130,141 +130,126 @@ def hit(name, lid, word, v=80, boom=0.0, end=False):
     return t
 
 
-# 引子 · 两场追赶：赛跑的固定音型（低音弦乐八分音符）→ 液晶追上（上扬）→ 3 纳米：三星先冲线 → 份额一沉 → 对照
+# 引子 · 两场价格战：低音弦乐八分音符（砸钱）→ 电梯广告：两家都疼、合成一家（一沉一合）→ 快递：价格一路往下（拨弦下行）→ 对照
 prO = ['Dm', 'Bb', 'F', 'C']
-note('pad', 38, 0.0, tl.T('o6'), 30); ramp('pad', 0.0, 2.0, 30, 100)
-ostinato(tl.T('o1'), tl.T('o6'), prO, 40, step=BEAT / 2)
+note('pad', 38, 0.0, tl.T('o7'), 30); ramp('pad', 0.0, 2.0, 30, 100)
+ostinato(tl.T('o1'), tl.T('o7'), prO, 40, step=BEAT / 2)
 pulse(tl.T('o2'), tl.T('o4'), 30, BEAT)
-hit('lcd30', 'o2', '三十年', 56)
-hit('caught', 'o2', '追了上来', 70, 0.3)
-hit('sdc_exit', 'o3', '最后一条液晶产线', 0, 0.35)
-hit('lgd_sell', 'o3', 'TCL华星', 56)
-hit('eighty', 'o3', '大约八成', 74)
-arp(tl.T('o4'), tl.T('o5'), ['Dm', 'Bb', 'Gm', 'A'], 36, lo=62, name='pizz', step=BEAT / 2)
-hit('euv', 'o4', '一亿多欧元', 56)
-hit('first3', 'o4', '早了半年', 66)
-hit('share', 'o5', '七成多', 76)
-hit('samsung6', 'o5', '不到百分之六', 0, 0.4)
-hit('apology', 'o5', '公开道歉', 0, 0.3)
-for p in voicing('Bb', 50): note('slow', p, tl.T('o6'), tl.WT('o6', '这一期'), 40)
-hit('contrast', 'o6', '怎么也追不上', 84, 0.5)
-for p in voicing('Dm', 50): note('strings', p, tl.WT('o6', '这一期'), TITLE, 44)
+hit('xc21', 'o2', '二十一亿元', 56)
+hit('fm_drop', 'o3', '十八亿七千万元', 0, 0.4)
+hit('merge', 'o4', '合成了一家', 74, 0.3)
+hit('jt', 'o5', '极兔速递', 56)
+tp = hit('p751', 'o6', '七块五毛一', 0, 0.35)
+for i in range(6): note('pizz', (74, 72, 70, 69, 67, 65)[i], tp - 1.6 + i * BEAT / 3, tp - 1.6 + i * BEAT / 3 + 0.5, 40)
+hit('floor', 'o6', '价格下限', 60)
+hit('contrast', 'o7', '还有七八张', 84, 0.5)
+for p in voicing('Dm', 50): note('strings', p, tl.WT('o7', '这一期'), TITLE, 44)
 timp(TITLE, 38, 108, roll=0.6); SUBS.append((TITLE, 1.0, 'boom')); SUBS.append((TITLE - 1.6, 0.5, 'swell'))
 for p in voicing('Dm', 38, 3) + voicing('Dm', 62, 4): note('brass', p, TITLE, TITLE + 2.6, 74)
 for p in voicing('Dm', 50, 4): note('slow', p, TITLE, G('p1'), 46)
 
-# 01 一只浴缸：曲线一级一级往下（钢片琴下行）→ 自由轮（拨弦越来越快）→ 浴缸（竖琴注水）→ 公式两项 → 三关三声
+# 01 一座城，一份报纸：旧报馆（钢琴单音动机）→ 硬碰硬（大提琴固定音型）→ 停刊（一记）→ 利润起来（上行）→ 除法（钢片琴三声）
 P1 = G('p1'); prP = ['F', 'C', 'Dm', 'Bb']
 pad(P1, G('a1'), prP, 34, name='strings', bassname='bass', bv=36)
-tw = hit('wright', 'p1', '降掉一截', 62)
-for i in range(6): note('celesta', (81, 79, 77, 76, 74, 72)[i], tw + i * BEAT / 2, tw + i * BEAT / 2 + 0.9, 46)
-hit('twenty', 'p1', '两成左右', 0)
-hit('liberty', 'p2', '两千七百多艘', 56)
-t200 = hit('l200', 'p2', '两百多天', 0); t40 = hit('l40', 'p2', '四十天左右', 72)
-for (s_, e_, st) in ((t200, t40, BEAT / 2), (t40, tl.T('p3'), BEAT / 4)):
-    arp(s_, e_, prP, 30, lo=62, name='pizz', step=st)
-hit('curve', 'p3', '学习曲线', 66)
-ttub = hit('tub', 'p4', '浴缸里的水', 70)
-for i in range(8): note('harp', 55 + (0, 2, 5, 7, 9, 12, 14, 17)[i], ttub + i * BEAT / 3, ttub + i * BEAT / 3 + 1.2, 38 + 2 * i)
-hit('splash', 'p4', '溅出去的越多', 0, 0.3)
-hit('tcd', 'p4', '时间压缩不经济', 82, 0.45)
-hit('baby', 'p5', '一个孩子', 66)
-hit('formula', 'p6', '两种', 0)
-hit('buy', 'p6', '钱买得到的', 52); hit('earn', 'p6', '一年一年攒的', 60)
-hit('only', 'p6', '后面这一种', 74)
-hit('samsung_gap', 'p7', '全在后一种', 72)
-hit('not_history', 'p8', '不等于时间壁垒', 78, 0.4)
-for k_, key in enumerate(('经验真值钱', '经验带不走', '对手追不上')):
+piano_motif(tl.T('p1'), 62, 52)
+hit('bn1977', 'p1', '布法罗晚报', 56)
+hit('sunday', 'p2', '周日版', 62)
+hit('court', 'p2', '告上了法庭', 0, 0.3)
+ostinato(tl.WT('p2', '硬碰硬'), tl.T('p3'), ['Dm', 'Bb', 'Gm', 'A'], 36, step=BEAT / 2)
+hit('loss', 'p2', '年年亏损', 0, 0.4)
+hit('close', 'p3', '停刊', 74, 0.4)
+t19 = hit('p19', 'p3', '一千九百多万美元', 62)
+hit('p34', 'p3', '三千四百多万美元', 72)
+for i in range(6): note('harp', 55 + (0, 2, 5, 7, 9, 12)[i], t19 + i * BEAT / 3, t19 + i * BEAT / 3 + 1.2, 38 + 2 * i)
+hit('fixed', 'p4', '固定的地方', 56)
+hit('es', 'p5', '有效规模', 80, 0.4)
+td = hit('divide', 'p5', '一道除法', 62)
+for i in range(3): note('celesta', (81, 77, 74)[i], td + i * BEAT / 2, td + i * BEAT / 2 + 0.9, 48)
+hit('mes', 'p5', '最低有效规模', 70)
+hit('below', 'p6', '成本线以下', 0, 0.3)
+hit('morningstar', 'p6', '五种来源之一', 60)
+hit('third', 'p7', '三流报纸', 66)
+for k_, key in enumerate(('只装得下一两家', '进来的钱拿不回', '市场不再长大')):
     t = tl.WT('p8', key); HITS['gate%d' % k_] = t; note('celesta', (74, 77, 81)[k_], t, t + 1.4, 56)
 
-# 02 第一关：经验真值钱：良率（拨弦一颗颗点亮）→ 毛利率 → 张忠谋 → 液晶一沉 → “换不来钱”
+# 02 第一关：只装得下一两家：方块放进长条（拨弦一格一格）→ 快递：长条很长（低音长音）→ 价格一沉
 A1 = G('a1'); prA = ['F', 'Dm', 'Bb', 'C']
 pad(A1, G('b1'), prA, 36, name='strings', bassname='bass', bv=40)
-hit('gate_a', 'a1', '经验真值钱', 82, 0.4)
-hit('yield', 'a1', '良率', 60)
-arp(tl.T('a2'), tl.T('a3'), ['F', 'C', 'Dm', 'Bb'], 34, lo=62, name='pizz', step=BEAT / 2)
-hit('double', 'a2', '两倍', 70)
-hit('qualcomm', 'a3', '台积电生产', 56)
-hit('gm', 'a3', '百分之五十九点九', 74)
-hit('chang', 'a4', '张忠谋', 56)
-hit('yield30', 'a4', '两三成', 70)
-hit('pricing', 'a4', '用到了定价上', 0)
-hit('lcd_back', 'a5', '液晶屏', 0, 0.3)
-hit('equip', 'a5', '跟着设备一起买来的', 66)
-hit('sdc_share', 'a6', '百分之二左右', 0, 0.45)
-hit('no_money', 'a6', '就换不来钱', 74)
+hit('gate_a', 'a1', '只装得下一两家', 82, 0.4)
+hit('only1', 'a1', '只装得下一家', 70)
+hit('kd2000', 'a2', '两千亿件', 56)
+hit('cr8', 'a2', '八成以上', 66)
+arp(tl.T('a3'), tl.T('a4'), ['F', 'C', 'Dm', 'Bb'], 32, lo=62, name='pizz', step=BEAT / 2)
+hit('down', 'a3', '一路往下走', 0, 0.35)
+hit('rank', 'a4', '不是排名', 74)
 
-# 03 第二关：经验带不走：供应链（竖琴汇聚）→ 拆不出 → 学习是本地的 → 八个人走了（一沉）→ 一大桶
-B1 = G('b1'); prB = ['Dm', 'Gm', 'Bb', 'A']
-pad(B1, G('c1'), prB, 36, name='slow', bassname='bass', bv=38)
-hit('gate_b', 'b1', '经验带不走', 82, 0.4)
-hit('twenty_y', 'b2', '走了二十年', 66)
-tz = hit('zeiss', 'b2', '德国蔡司', 56)
-for i in range(6): note('harp', 62 + (0, 3, 5, 7, 10, 12)[i], tz + i * BEAT / 2, tz + i * BEAT / 2 + 1.2, 42 + 2 * i)
-hit('cant_strip', 'b3', '拆不出那二十年', 74)
-hit('arizona', 'b4', '投产推迟了', 0, 0.3)
-hit('local', 'b5', '学习是本地的', 80, 0.4)
-hit('eight', 'b6', '一起辞职', 0, 0.35)
-hit('fairchild', 'b6', '仙童半导体', 66)
-hit('sold60', 'b7', '被卖掉了', 0, 0.3)
-hit('intel_amd', 'b7', '仙童走出来的', 64)
-hit('bucket', 'b7', '一大桶', 70)
+# 03 第二关：进来的钱拿不回：理论（钢片琴）→ 铁路（低音弦乐行进，像车轮）→ 电梯屏（轻拨弦）→ 流血应战
+B1 = G('b1'); prB = ['Dm', 'C', 'Bb', 'A']
+pad(B1, G('c1'), prB, 36, name='strings', bassname='bass', bv=40)
+hit('gate_b', 'b1', '进来的钱拿不回', 82, 0.4)
+hit('baumol', 'b2', '可竞争市场', 66)
+ostinato(tl.T('b3'), tl.T('b6'), ['Dm', 'Bb', 'F', 'C'], 38, step=BEAT / 2)
+pulse(tl.T('b3'), tl.T('b5'), 28, BEAT)
+hit('allin', 'b3', '一次全押', 62)
+hit('two', 'b3', '联合太平洋', 56)
+hit('rail', 'b4', '几千公里的铁路', 60)
+hit('miles', 'b5', '十四万英里', 0, 0.35)
+hit('bnsf235', 'b5', '二十三块五', 72)
+arp(tl.T('b6'), tl.T('b7'), ['Dm', 'Bb', 'Gm', 'A'], 32, lo=62, name='pizz', step=BEAT / 2)
+hit('xcsold', 'b6', '七十八亿元', 64)
+hit('bleed', 'b7', '流血应战', 0, 0.4)
 
-# 04 第三关：对手追不上：发动机（低音持续）→ 一张订单都没有 → 载客 → 三菱一沉 → 英特尔停下 → 追上来
-C1 = G('c1'); prC = ['Dm', 'Bb', 'Gm', 'A']
-pad(C1, G('g1'), prC, 36, name='strings', bassname='cello', bv=40)
-hit('gate_c', 'c1', '对手追不上', 82, 0.4)
-hit('cfm74', 'c2', '第一次试车', 56)
-hit('noorder', 'c2', '一张订单都没有', 0, 0.3)
-hit('twoweeks', 'c2', '两个星期', 0)
-hit('cfm82', 'c2', '第一次载客飞行', 72)
-hit('forty', 'c3', '四十多年', 66)
-ostinato(tl.T('c4'), tl.T('c5'), prC, 34, step=BEAT / 2)
-hit('msj', 'c4', '支线客机', 56)
-hit('six', 'c4', '推迟了六次', 0, 0.3)
-hit('trillion', 'c4', '一万亿日元', 0, 0.5)
-hit('lesson', 'c4', '理解不足', 66)
-hit('intel10', 'c5', '一拖再拖', 0, 0.3)
-hit('tsmc7', 'c5', '就已经量产', 72)
-hit('catchup', 'c6', '追赶者就追上来了', 80, 0.4)
+# 04 第三关：市场不再长大：人口一级一级往下（钢片琴下行）→ 机场一亿人次（圆号）→ 大兴（第二个音）→ 回答开头（弦乐上扬）
+C1 = G('c1'); prC = ['Gm', 'Dm', 'Bb', 'A']
+pad(C1, G('g1'), prC, 36, name='strings', bassname='bass', bv=38)
+hit('gate_c', 'c1', '市场不再长大', 82, 0.4)
+te = hit('erie', 'c2', '九十七万', 0, 0.3)
+for i in range(5): note('celesta', (79, 77, 76, 74, 72)[i], te - 2.0 + i * BEAT / 2, te - 2.0 + i * BEAT / 2 + 0.9, 44)
+hit('pek1', 'c3', '一亿人次', 66)
+th = hit('daxing', 'c3', '大兴机场', 72)
+note('horn', 50, th, th + 2.2, 48); note('horn', 57, th + BEAT, th + 2.6, 44)
+hit('pek_loss', 'c4', '六亿三千万元', 0, 0.4)
+hit('kd31', 'c5', '三成多', 66)
+for p in voicing('F', 62, 4): note('slow', p, tl.T('c6'), tl.SE('c6') + 0.5, 40)
+hit('answer0', 'c6', '七八张网都站得住', 80, 0.4)
 
-# 05 中国考题：稳重（圆号根音）；电池曲线下行；老窖四百五十年（低音长音）；需求一沉
+# 05 中国考题：稳重（圆号根音）；体检三声；铁塔（低音长音）；“由谁说了算”一沉
 G1 = G('g1'); prG = ['Dm', 'Gm', 'Bb', 'A']
 pad(G1, G('f1'), prG, 36, name='strings', bassname='bass', bv=38)
-for c, s_, e_ in bars(tl.T('g2'), tl.T('g4'), prG): note('horn', root(c, 50), s_, e_, 40)
-hit('catl', 'g2', '宁德时代', 56)
-hit('b93', 'g2', '百分之九十三', 70)
-hit('catl_gm', 'g3', '百分之二十六', 64)
-hit('forty_pct', 'g3', '将近四成', 66)
-hit('catl_q', 'g4', '打个问号', 0, 0.3)
-hit('jiao', 'g5', '泸州老窖', 56)
-hit('y450', 'g5', '四百五十多年', 70)
-hit('cant_buy', 'g6', '钱压不缩的时间', 66)
-hit('jgm', 'g6', '百分之八十六点六', 64)
-hit('jdown', 'g7', '百分之十七点五', 0, 0.45)
-hit('demand', 'g7', '挡不住需求的变化', 76)
+for c, s_, e_ in bars(tl.T('g2'), tl.T('g5'), prG): note('horn', root(c, 50), s_, e_, 40)
+hit('fm', 'g1', '分众传媒', 56)
+hit('half', 'g2', '一半左右', 66)
+hit('q', 'g3', '打个问号', 0, 0.3)
+hit('four', 'g4', '百分之四', 60)
+hit('cap', 'g5', '不得高于', 0, 0.35)
+hit('tower', 'g6', '中国铁塔', 56)
+hit('t179', 'g6', '将近两家', 62)
+hit('pass3', 'g7', '三关都过了', 74)
+hit('t116', 'g8', '十一块六', 64)
+hit('who', 'g8', '由谁说了算', 70, 0.3)
 
-# 06 时间壁垒也会失效：两记，一记比一记低
+# 06 有效规模也会失效：两记，一记比一记低
 F1 = G('f1')
 pad(F1, G('k1'), ['Dm', 'C', 'Bb', 'A'], 34, name='slow', bassname='bass', bv=36)
-for k_, (name, lid, w) in enumerate((('fail1', 'f2', '路换了'), ('fail2', 'f4', '经验断了'))):
+for k_, (name, lid, w) in enumerate((('fail1', 'f2', '边界被打开'), ('fail2', 'f3', '门槛被拆低'))):
     t = hit(name, lid, w, 0); timp(t, (38, 34)[k_], 80); SUBS.append((t, 0.35, 'boom'))
-hit('nev', 'f3', '百分之五十三点九', 60)
-hit('jv', 'f3', '百分之八点二', 0, 0.3)
-hit('vog', 'f4', '三百五十亿美元', 0, 0.45)
-hit('leak', 'f5', '漏光', 0, 0.3)
+hit('web', 'f2', '新闻网站', 60)
+hit('free', 'f3', '几乎不要钱', 0, 0.3)
+hit('toast', 'f4', '再到完蛋', 0, 0.45)
+hit('sold', 'f4', '一亿四千万美元', 66)
+hit('nodiv', 'f5', '不成立了', 74)
 
 # 07 验证清单：三关三声钢片琴，风险一声低音
 K1 = G('k1')
 pad(K1, G('z1'), ['F', 'C', 'Bb', 'C'], 36, name='strings', bassname='bass', bv=36)
-for k_, (lid, key) in enumerate((('k2', '经验真值钱'), ('k3', '经验带不走'), ('k4', '对手追不上'), ('k5', '最后看风险'))):
+for k_, (lid, key) in enumerate((('k2', '只装得下一两家'), ('k3', '进来的钱拿不回'), ('k4', '市场不再长大'), ('k5', '风险'))):
     t = tl.WT(lid, key); HITS['check%d' % k_] = t; note('celesta', (74, 76, 77, 65)[k_], t, t + 1.2, 52)
 
 # 08 答案：转 D 大调；最后一句最大重拍
 Z1 = G('z1'); prZ = ['D', 'Bm', 'G', 'A']
 pad(Z1, END, prZ, 50, name='strings'); arp(Z1, END, prZ, 44, lo=62)
-hit('answer', 'z1', '买不来时间', 84, 0.5)
-t_last = hit('last', 'z2', '时间才是护城河', 108, 1.0)
+hit('answer', 'z1', '市场就这么大', 84, 0.5)
+t_last = hit('last', 'z2', '才是护城河', 108, 1.0)
 for p in voicing('D', 62, 4): note('choir', p, t_last, END + 0.3, 56)
 for p in voicing('D', 38, 3) + voicing('D', 62, 4): note('brass', p, t_last, t_last + 2.6, 72)
 for p in voicing('D', 50, 4): note('slow', p, END, TOTAL, 40)
