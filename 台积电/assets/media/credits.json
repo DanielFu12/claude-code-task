@@ -87,5 +87,13 @@
   "license": "CC BY-SA 4.0",
   "use": "台积电亚利桑那 21 厂（建设中，2023）",
   "date": "5 November 2023"
+ },
+ "c_jasm": {
+  "file": "JASM Kumamoto 2024 03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:JASM_Kumamoto_2024_03.jpg",
+  "artist": "Keeteria",
+  "license": "CC BY-SA 4.0",
+  "use": "台积电日本熊本工厂（JASM，2024）",
+  "date": "14 March 2024, 11:02:15"
  }
 }
