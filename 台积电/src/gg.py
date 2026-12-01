@@ -397,7 +397,7 @@ def shot_ch1(cv, t):
     if a > 0:
         vis(cv, t, t0, t1, ['ny_ticker', 'cx_floor'], a)
         k = appear(t, 'c1a', '每个季度')
-        if k > 0: chip(cv, '13F：每个季度向美国证监会报告持股', W / 2, 900, 28, a * k, col=GOLD)
+        if k > 0: chip(cv, '13F：每个季度向美国证监会报告持股', W / 2, 910, 28, a * k, col=GOLD)
         doc_page(cv, t, WT('c1a', '二零二二年九月底') - 0.3, t1, 'FORM 13F · BERKSHIRE HATHAWAY · PERIOD 09-30-2022',
                  ['TAIWAN SEMICONDUCTOR MFG LTD   SPONSORED ADS', 'CUSIP 874039100     SHARES 60,060,880'],
                  cy=1080, w=940, size=27, hl='60,060,880', hl_t=WT('c1a', '六千零六万份') - 0.2, a=a)
@@ -577,7 +577,7 @@ def shot_ch3(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         vis(cv, t, t0, t1, ['c_cleanroom', 'c_cleanroom2', 'fc_furnace'], a)
-        chip(cv, '2025 年', W / 2, 900, 30, a * appear(t, 'c3d', '二零二五年'), col=GOLD)
+        chip(cv, '2025 年', W / 2, 910, 30, a * appear(t, 'c3d', '二零二五年'), col=GOLD)
         items = [('305', '种工艺', '三百零五'), ('534', '家客户', '五百三十四'), ('12,682', '种产品', '一万二千六百八十二'), ('≈1500 万片', '12 英寸晶圆', '一千五百万片')]
         for j, (v, u, w_) in enumerate(items):
             kk = appear(t, 'c3d', w_, lead=0.15)
@@ -800,7 +800,7 @@ def shot_ch5(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         vis(cv, t, t0, t1, ['c_buffett_2010', 'c_obama_buffett'], a, focus=(0.5, 0.35))
-        chip(cv, '2023 年股东会', W / 2, 890, 28, a * appear(t, 'c5c', '二零二三年'), col=GOLD)
+        chip(cv, '2023 年股东会', W / 2, 910, 28, a * appear(t, 'c5c', '二零二三年'), col=GOLD)
         qcard(cv, 'qusa', t, WT('c5c', '人才出色') - 0.3, t1, cy=1160, en=30, cn=40, a=a, typing=1.0, w=940)
     # c5d：对投在日本的资本更踏实
     t0, t1 = win2('c5d')
