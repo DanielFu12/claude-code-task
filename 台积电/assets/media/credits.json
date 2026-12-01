@@ -167,5 +167,13 @@
   "license": "CC BY-SA 2.0",
   "use": "英特尔在亚利桑那州的晶圆厂",
   "date": "19 August 2007, 11:05:00"
+ },
+ "c_taiwan_modis": {
+  "file": "Taiwan NASA Terra MODIS 23791.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taiwan_NASA_Terra_MODIS_23791.jpg",
+  "artist": "Jeff Schmaltz, MODIS Rapid Response Team, NASA/GSFC",
+  "license": "Public domain",
+  "use": "台湾卫星图（NASA）",
+  "date": "15 December 2002"
  }
 }
