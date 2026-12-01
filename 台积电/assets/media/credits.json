@@ -95,5 +95,13 @@
   "license": "CC BY-SA 4.0",
   "use": "台积电日本熊本工厂（JASM，2024）",
   "date": "14 March 2024, 11:02:15"
+ },
+ "c_fab12a": {
+  "file": "TSMC Fab 12A 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab_12A_01.jpg",
+  "artist": "曾 成訓",
+  "license": "CC BY 2.0",
+  "use": "台积电新竹 12A 厂",
+  "date": "3 September 2015, 18:43:38"
  }
 }
