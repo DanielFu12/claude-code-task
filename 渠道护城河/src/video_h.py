@@ -150,6 +150,7 @@ def sc_app(cv, t):
     a = ease(lin(t, T('o4') - 0.3, T('o4') + 0.4))
     label(cv, '另一个中间商，就在你的手机里', MX0, 150, 40, WHITE, a, 'sans_black', anchor='l')
     xi = ease(lin(t, WT('o4', '基本只能经过') - 0.9, WT('o4', '基本只能经过') - 0.3))
+    if not (vid('phone_v') or has('phone') or has('phone2')): xi = 1.0   # 没有手机实景就直接进图解
     oi = a * fo(xi)
     if oi > 0.003:
         kk = lmedia(cv, t, T('o4') - 0.3, vpick('phone_v'), ('phone', 'phone2'), oi, edge=SKY, sat=0.85, gain=0.95)
@@ -456,7 +457,7 @@ def sc_dealer2(cv, t):
     o1 = a * fo(x6)
     if o1 > 0.003:
         label(cv, '汽车经销商：正好站在反面', MX0, 260, 36, DEAL, o1, 'sans_black', anchor='l')
-        kk = lmedia(cv, t, T('b4') - 0.3, vpick('lot_v', 'dealer_v'), ('lot', 'lot2', 'dealer'), o1, 300, 750, edge=DEAL, sat=0.85, gain=0.95)
+        kk = lmedia(cv, t, T('b4') - 0.3, vpick('lot_v', 'dealer_v'), ('lot', 'lot2', 'dealer2', 'dealer'), o1, 300, 750, edge=DEAL, sat=0.85, gain=0.95)
         cred(cv, [kk] if kk else [], o1)
         ot = reveal(t, 'b4', '上游的车企') * o1
         for j in range(4):
@@ -573,7 +574,7 @@ def sc_wenxuan(cv, t):
     bg(cv, t, (0.06, 0.06, 0.08))
     a = ease(lin(t, T('g1') - 0.3, T('g1') + 0.4))
     label(cv, '带着三个问题，做个体检', MX0, 150, 34, GREY, a, 'sans_bold', anchor='l')
-    kk = lmedia(cv, t, T('g1') - 0.3, None, ('xhbook', 'xhbook2'), a, edge=GOLD, sat=0.85, gain=0.95)
+    kk = lmedia(cv, t, T('g1') - 0.3, None, ('xhbook', 'xhbook2', 'books_x'), a, edge=GOLD, sat=0.85, gain=0.95)
     big(cv, '新华文轩', RX, 210, 60, a=a * reveal(t, 'g1', '新华文轩'), grad=GOLDG, glow=0.4)
     label(cv, '四川义务教育免费教科书 · 多年来由它供应', RX, 290, 28, WHITE, a * reveal(t, 'g1', '免费教科书'), 'sans_bold')
     s_, o13 = pop(t, HIT['wx13'] - 0.4, 0.5)
@@ -634,8 +635,8 @@ def sc_redsea(cv, t):
     o2 = a * fi(x2)
     if o2 <= 0.003: return
     kr = ease(lin(t, HIT['attack'] - 0.3, HIT['attack'] + 0.6)); kc = ease(lin(t, HIT['reroute'] - 0.8, HIT['reroute'] + 0.6))
-    kx = ease(lin(t, HIT['reroute'] - 1.2, HIT['reroute'] - 0.4))
-    kk = lmedia(cv, t, T('f2') - 0.3, vpick('redsea_v'), ('redsea', 'suez1', 'suez3'), o2 * (1 - kx), edge=RED, sat=0.8, gain=0.9)
+    kx = ease(lin(t, HIT['reroute'] - 1.2, HIT['reroute'] - 0.4)) if (has('cape') or has('cape2')) else 0.0
+    kk = lmedia(cv, t, T('f2') - 0.3, vpick('redsea_v'), ('redsea', 'suez1', 'suez3', 'suez2'), o2 * (1 - kx), edge=RED, sat=0.8, gain=0.9)
     if kx > 0.003:
         k2 = lmedia(cv, t, HIT['reroute'] - 1.2, None, ('cape', 'cape2'), o2 * kx, edge=GREY, sat=0.85, gain=0.95)
         if kx > 0.5: kk = k2

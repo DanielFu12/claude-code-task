@@ -547,6 +547,7 @@ def sc_app(cv, t):
     a = ease(lin(t, T('o4') - 0.3, T('o4') + 0.4))
     label(cv, '另一个中间商，就在你的手机里', W / 2, 300, 40, WHITE, a, 'sans_black')
     xi = ease(lin(t, WT('o4', '基本只能经过') - 0.9, WT('o4', '基本只能经过') - 0.3))
+    if not (vid('phone_v') or has('phone') or has('phone2')): xi = 1.0   # 没有手机实景就直接进图解
     oi = a * fo(xi)
     if oi > 0.003:
         kk = media(cv, t, T('o4') - 0.3, vpick('phone_v'), ('phone', 'phone2'), 90, 350, 990, 1180, oi, edge=SKY, sat=0.85, gain=0.95)
@@ -930,7 +931,7 @@ def sc_dealer2(cv, t):
     o1 = a * fo(x6)
     if o1 > 0.003:
         label(cv, '汽车经销商：正好站在反面', W / 2, 320, 38, DEAL, o1, 'sans_black')
-        kk = media(cv, t, T('b4') - 0.3, vpick('lot_v', 'dealer_v'), ('lot', 'lot2', 'dealer'), 90, 355, 990, 575, o1, edge=DEAL, sat=0.85, gain=0.95)
+        kk = media(cv, t, T('b4') - 0.3, vpick('lot_v', 'dealer_v'), ('lot', 'lot2', 'dealer2', 'dealer'), 90, 355, 990, 575, o1, edge=DEAL, sat=0.85, gain=0.95)
         cred(cv, [kk] if kk else [], o1, y=1362)
         ot = reveal(t, 'b4', '上游的车企') * o1
         for j in range(4):   # 上头：少数几个大块
@@ -1050,7 +1051,7 @@ def sc_wenxuan(cv, t):
     bg(cv, t, (0.06, 0.06, 0.08))
     a = ease(lin(t, T('g1') - 0.3, T('g1') + 0.4))
     label(cv, '带着三个问题，做个体检', W / 2, 300, 34, GREY, a, 'sans_bold')
-    kk = media(cv, t, T('g1') - 0.3, None, ('xhbook', 'xhbook2'), 90, 340, 990, 640, a, edge=GOLD, sat=0.85, gain=0.95)
+    kk = media(cv, t, T('g1') - 0.3, None, ('xhbook', 'xhbook2', 'books_x'), 90, 340, 990, 640, a, edge=GOLD, sat=0.85, gain=0.95)
     big(cv, '新华文轩', W / 2, 705, 56, a=a * reveal(t, 'g1', '新华文轩'), grad=GOLDG, glow=0.4)
     s_, o13 = pop(t, HIT['wx13'] - 0.4, 0.5)
     label(cv, '四川义务教育免费教科书 · 多年来由它供应', W / 2, 775, 28, WHITE, a * reveal(t, 'g1', '免费教科书'), 'sans_bold')
@@ -1114,8 +1115,8 @@ def sc_redsea(cv, t):
     o2 = a * fi(x2)
     if o2 <= 0.003: return
     kr = ease(lin(t, HIT['attack'] - 0.3, HIT['attack'] + 0.6)); kc = ease(lin(t, HIT['reroute'] - 0.8, HIT['reroute'] + 0.6))
-    kx = ease(lin(t, HIT['reroute'] - 1.2, HIT['reroute'] - 0.4))
-    kk = media(cv, t, T('f2') - 0.3, vpick('redsea_v'), ('redsea', 'suez1', 'suez3'), 90, 300, 990, 640, o2 * (1 - kx), edge=RED, sat=0.8, gain=0.9)
+    kx = ease(lin(t, HIT['reroute'] - 1.2, HIT['reroute'] - 0.4)) if (has('cape') or has('cape2')) else 0.0
+    kk = media(cv, t, T('f2') - 0.3, vpick('redsea_v'), ('redsea', 'suez1', 'suez3', 'suez2'), 90, 300, 990, 640, o2 * (1 - kx), edge=RED, sat=0.8, gain=0.9)
     if kx > 0.003:
         k2 = media(cv, t, HIT['reroute'] - 1.2, None, ('cape', 'cape2'), 90, 300, 990, 640, o2 * kx, edge=GREY, sat=0.85, gain=0.95)
         if kx > 0.5: kk = k2
@@ -1251,7 +1252,7 @@ CAPS = {   # 素材说明（画面左下角小字）：不是本案例本身的�
     'dealer': '一汽大众 4S 店（示意）', 'dealer2': '汽车 4S 店（示意）', 'lot': '天津港的汽车滚装船（示意）', 'v_dealer_v': '汽车经销商（示意）',
     'suez1': '苏伊士运河南口外等待通行的船', 'suez2': '苏伊士运河', 'suez3': '苏伊士运河南段', 'v_suez_v': '集装箱船经过苏伊士运河',
     'ship': '驶向苏伊士运河的集装箱船（地中海）', 'ship2': '集装箱船经过塞得港（苏伊士运河北口）', 'v_ship_v': '集装箱船出港（示意）',
-    'airport': '机场值机柜台（示意）', 'xhbook': '新华文轩展区（2024）', 'xhbook2': '长沙的新华书店（示意）',
+    'airport': '机场值机柜台（示意）', 'xhbook': '新华文轩展区（2024）', 'xhbook2': '长沙的新华书店（示意）', 'books_x': '无锡新华书店（示意）',
     'grid': '电网调度控制室（美国得州 ERCOT，示意）', 'grid2': '变电站（示意）', 'v_grid_v': '电网（示意）',
     'phone': '用手机的人（示意）', 'phone2': '用手机的人（示意）', 'v_phone_v': '用手机的人（示意）',
     'airport2': '机场值机柜台（示意）', 'v_airport_v': '上海浦东机场（2019，示意）', 'lot2': '汽车品牌展厅（示意）', 'v_lot_v': '汽车滚装船（示意）',
