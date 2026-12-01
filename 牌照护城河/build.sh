@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键重建《一个市场，为什么只容得下几家公司？｜有效规模》竖屏短视频（《企业的护城河》第 08 期 · 1080×1920 · 30fps）
+# 一键重建《谁拥有合法的收费站？｜牌照与特许经营》竖屏短视频（《企业的护城河》第 09 期 · 1080×1920 · 30fps）
 # 依赖：ffmpeg、fluidsynth + FluidR3_GM、python3（numpy opencv-python-headless pillow soundfile scipy pretty_midi pyloudnorm fonttools parselmouth）
 # 旁白：豆包 Seed-TTS 3.0（voice.cn-beijing.volces.com，X-Api-Key 由环境代理注入）；品牌角标取自仓库根目录 brand/
 set -euo pipefail
@@ -10,7 +10,7 @@ tr '\n' '\0' < src/media_list.txt | xargs -0 python3 src/fetch_embedded.py
 LCAP=4 WIN=25 python3 src/tts_single.py $WORK 12   # 整篇一次合成（无接缝）12 条候选（不完整的跳过），按“修正后残余”选最平的一条，残余漂移逐句 ≤2 半音修正（有缓存）
 python3 src/voice_qc_single.py $WORK   # 旁白一致性验收：60 秒窗音高、斜率、响度、谐噪比
 python3 src/timeline.py $WORK
-python3 ../视频脚本/export_script.py . 08 "一个市场，为什么只容得下几家公司？｜有效规模"   # 定稿脚本单独存档：视频脚本/08_*.md
+python3 ../视频脚本/export_script.py . 09 "谁拥有合法的收费站？｜牌照与特许经营"   # 定稿脚本单独存档：视频脚本/09_*.md
 python3 src/music.py $WORK
 python3 src/mix.py $WORK
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -23,5 +23,5 @@ ffmpeg -v error -y -f concat -safe 0 -i $WORK/list.txt -i $WORK/mix.wav -map 0:v
 # 并在同一步两遍编码出成片（仓库 LFS 额度已满，按普通文件入库，控制在 95MB 内）；只出成片，不出预览版
 T0=$(python3 -c "import json;print(json.load(open('$WORK/hits.json'))['logo'] - 0.55)")
 KBPS=$(python3 -c "print(int(93 * 8192 / ($T0 + 12)) - 200)")
-python3 ../brand/outro.py apply $WORK/master_crf20.mp4 $T0 "一个市场为什么只容得下几家公司.mp4" --audio $WORK/mix.wav --kbps $KBPS
-echo "done -> 一个市场为什么只容得下几家公司.mp4"
+python3 ../brand/outro.py apply $WORK/master_crf20.mp4 $T0 "谁拥有合法的收费站.mp4" --audio $WORK/mix.wav --kbps $KBPS
+echo "done -> 谁拥有合法的收费站.mp4"

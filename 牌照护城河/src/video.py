@@ -141,6 +141,16 @@ def vframe(cv, clip, t, t0, y0, a=1.0, z0=1.0, z1=1.06, dur=6.0, **g):
 
 
 def source(cv, s, a=1.0, y=1330):
+    """出处行：放不下就在分号处折成两行（按实际渲染参数 sans_med 24 量宽度）"""
+    if text_w(s, 'sans_med', 24) > W - 112:
+        parts = s.split('；'); best = None
+        for i in range(1, len(parts)):
+            l1, l2 = '；'.join(parts[:i]) + '；', '；'.join(parts[i:])
+            m = max(text_w(l1, 'sans_med', 24), text_w(l2, 'sans_med', 24))
+            if best is None or m < best[0]: best = (m, l1, l2)
+        if best and best[0] <= W - 112:
+            text(cv, best[1], 56, y - 16, 'sans_light', 24, GREY, anchor='l', alpha=0.8 * a)
+            text(cv, best[2], 56, y + 16, 'sans_light', 24, GREY, anchor='l', alpha=0.8 * a); return
     text(cv, s, 56, y, 'sans_light', 24, GREY, anchor='l', alpha=0.8 * a)
 
 
@@ -398,7 +408,7 @@ def sc_road(cv, t):
     o2 = a * fi(x2)
     if o2 <= 0.003: return
     label(cv, '第一门 · 高速公路', W / 2, 300, 46, WHITE, o2, 'sans_black')
-    kk = media(cv, t, T('o2') - 0.3, vpick('hw_v', 'hw_v2'), ('toll', 'hw'), 90, 350, 990, 856, o2, sat=0.85, gain=0.95)
+    kk = media(cv, t, T('o2') - 0.3, None, ('toll', 'hw2'), 90, 350, 990, 856, o2, sat=0.85, gain=0.95)
     s_, oh = pop(t, WT('o2', '沪宁高速') - 0.3, 0.5)
     chip(cv, '沪宁高速 · 上海 — 南京 · 1996 年通车', W / 2, 920, oh * o2, ROAD, 30)
     # 收费闸口：车一辆辆过，栏杆一抬一落，计数器往上跳
@@ -413,7 +423,7 @@ def sc_road(cv, t):
     label(cv, '2025 年 · 日均通行费收入', 820, 1010, 26, GREY, oc, 'sans_bold')
     stat(cv, 820, 1100, counter(1508 * kc), '万元', oc, col=GOLD, size=96, usize=40, grad=GOLDG)
     source(cv, '宁沪高速 2025 年年度业绩公告（沪宁高速江苏段，248 公里）', o2, y=1300)
-    cred(cv, [kk] if kk else [], o2, y=1345)
+    cred(cv, [kk] if kk else [], o2, y=1362)
 
 
 # ── 引子 · 第二座收费站：城市燃气 ──
@@ -424,7 +434,7 @@ def sc_gas(cv, t):
     x4 = ease(lin(t, T('o4') - 0.6, T('o4') - 0.1))
     o1 = a * fo(x4)
     if o1 > 0.003:
-        kk = media(cv, t, T('o3') - 0.3, vpick('gas_v'), ('gas_pipe', 'gas_meter'), 90, 350, 990, 760, o1, sat=0.9, gain=0.95)
+        kk = media(cv, t, T('o3') - 0.3, None, ('gas_meter',), 90, 350, 990, 760, o1, sat=0.9, gain=0.95)
         # 一根管道通进一排房子：每户的气都从它的管子里过
         kp = ease(lin(t, WT('o3', '铺管道') - 0.3, WT('o3', '铺管道') + 1.0))
         L = layer(); line(L, (110, 1080), (110 + 860 * kp, 1080), 10); stroke_layer(cv, L, GAS, o1, glow=0.5)
@@ -435,7 +445,7 @@ def sc_gas(cv, t):
         s_, oe = pop(t, HIT['gas'] - 0.4, 0.5)
         chip(cv, '一家公司独家经营 · 一签往往 30 年', W / 2, 840, oe * o1, GAS, 32)
         label(cv, '管道燃气（示意）', 970, 1130, 22, GREY, o1 * kp, 'sans_med', anchor='r')
-        cred(cv, [kk] if kk else [], o1, y=1345)
+        cred(cv, [kk] if kk else [], o1, y=1362)
         source(cv, '《基础设施和公用事业特许经营管理办法》（2015，上限 30 年；2024 起 40 年）；地方特许经营协议', o1, y=1300)
     o2 = a * fi(x4)
     if o2 <= 0.003: return
@@ -547,7 +557,7 @@ def sc_franchise(cv, t):
     s_, on_ = pop(t, HIT['nobody'] - 0.4, 0.5)
     label(cv, '防着你乱涨价的，就只剩发牌照的人', W / 2, 1240, 34, AMBER, on_ * a, 'sans_black')
     source(cv, '伯克希尔 1991 年致股东信', a, y=1300)
-    cred(cv, ['buffett_2015'], a, y=1345)
+    cred(cv, ['buffett_2015'], a, y=1362)
 
 
 # ── 01 · 一块面积；三关 ──
@@ -628,7 +638,7 @@ def sc_hkex(cv, t):
         label(cv, '公司可以去上海、纽约上市；它挡住的，是想在香港再开一家交易所的人', W / 2, 1180, 24, GREY,
               ease(lin(t, WT('a3', '挡住的') - 0.4, WT('a3', '挡住的'))) * oc, 'sans_med')
     source(cv, '证监会：《证券及期货条例》认可交易所；港交所 2024、2025 年全年业绩（股东应占溢利 ÷ 收入及其他收益）', o2, y=1300)
-    cred(cv, [kk] if kk else [], o2, y=1345)
+    cred(cv, [kk] if kk else [], o2, y=1362)
 
 
 def sc_pay(cv, t):
@@ -685,7 +695,7 @@ def sc_road2(cv, t):
     o2 = a * fi(x2)
     if o2 <= 0.003: return
     label(cv, '回到沪宁高速', W / 2, 340, 42, WHITE, o2, 'sans_black')
-    kk = media(cv, t, T('b2') - 0.3, vpick('hw_v2', 'hw_v'), ('hw', 'toll'), 90, 390, 990, 700, o2, sat=0.85, gain=0.95)
+    kk = media(cv, t, T('b2') - 0.3, vpick('hw_v2'), ('hw2', 'hw'), 90, 390, 990, 700, o2, sat=0.85, gain=0.95)
     s_, of = pop(t, WT('b2', '免费通行') - 0.4, 0.5)
     chip(cv, '收费标准政府批 · 长假小客车免费', W / 2, 755, of * o2, GREY, 28)
     # 成本：修路时一大块，之后每辆车只加一条细线；收入随车流一路往上
@@ -705,7 +715,7 @@ def sc_road2(cv, t):
     label(cv, '2024 年 · 宁沪高速收费公路业务毛利率', 420, 850, 26, GREY, o59 * o2, 'sans_bold')
     stat(cv, 860, 850, '59', '%', o59 * o2, col=GOLD, size=84, usize=40, grad=GOLDG)
     source(cv, '宁沪高速 2024 年年报（收费业务：收入 95.28 亿元，成本 39.20 亿元）；国务院 2012 年节假日免费方案', o2, y=1300)
-    cred(cv, [kk] if kk else [], o2, y=1345)
+    cred(cv, [kk] if kk else [], o2, y=1362)
 
 
 def sc_gas2(cv, t):
@@ -713,7 +723,7 @@ def sc_gas2(cv, t):
     a = ease(lin(t, T('b3') - 0.3, T('b3') + 0.4))
     gate_nav(cv, 1, a, done=(0,))
     label(cv, '燃气正好相反', W / 2, 340, 42, WHITE, a, 'sans_black')
-    kk = media(cv, t, T('b3') - 0.3, vpick('gas_v'), ('gas_pipe', 'gas_meter'), 90, 390, 990, 640, a, sat=0.9, gain=0.9)
+    kk = media(cv, t, T('b3') - 0.3, None, ('gas_meter',), 90, 390, 990, 640, a, sat=0.9, gain=0.9)
     s_, ob = pop(t, HIT['buyin'] - 0.4, 0.5)
     kx = ease(lin(t, HIT['lossst'] - 0.8, HIT['lossst'] - 0.3))
     label(cv, '每卖一方气，都要先买进一方气', W / 2, 700, 32, GAS, ob * a * (1 - kx), 'sans_black')
@@ -744,7 +754,7 @@ def sc_gas2(cv, t):
     s_, olk = pop(t, HIT['link'] - 0.4, 0.5)
     chip(cv, '2023 · 发改委：上下游价格联动 → 到 2024 年 130 多个市县发文', W / 2, 1235, olk * a, TEAL, 24)
     source(cv, '界面新闻（2024）；人民网《中国能源报》；国家发改委指导意见（2023）；价格线为示意', a, y=1300)
-    cred(cv, [kk] if kk else [], a, y=1345)
+    cred(cv, [kk] if kk else [], a, y=1362)
 
 
 def sc_gap(cv, t):
@@ -754,7 +764,7 @@ def sc_gap(cv, t):
     label(cv, '还有一笔账：修路的钱', W / 2, 360, 42, WHITE, a, 'sans_black')
     label(cv, '2021 年 · 全国收费公路（交通运输部最近一次公布）', W / 2, 440, 28, GREY, a, 'sans_bold')
     x6 = ease(lin(t, T('b6') - 0.5, T('b6') - 0.1))
-    o1 = a * (1 - 0.75 * x6)
+    o1 = a * fo(x6); k6 = fi(x6)
     X0, Y0 = 200, 1000
     kb = ease(lin(t, WT('b5', '收来的通行费') - 0.4, WT('b5', '收来的通行费') + 0.5))
     ke = ease(lin(t, WT('b5', '要偿还的本息') - 0.4, WT('b5', '运营等支出') + 0.4))
@@ -771,13 +781,13 @@ def sc_gap(cv, t):
     stat(cv, W / 2, 1180, '6278.8', '亿元', og * o1, col=RED, size=84, usize=36)
     oe = ease(lin(t, WT('b5', '车少的路') - 0.4, WT('b5', '车少的路'))) * o1
     label(cv, '缺口不等于亏损（支出含偿还本金）；车少的路，未必收得回修路的钱', W / 2, 1250, 24, GREY, oe, 'sans_med')
-    if x6 > 0.003:
-        card(cv, 90, 520, 990, 1100, (0.06, 0.06, 0.08), 0.95 * x6, (0.55, 0.78, 0.98), glow=0.4)
-        big(cv, '价钱算不算得过来', W / 2, 620, 52, a=x6 * a, grad=BLUEG, glow=0.4)
+    if k6 > 0.003:
+        card(cv, 90, 520, 990, 1100, (0.06, 0.06, 0.08), 0.95 * k6, (0.55, 0.78, 0.98), glow=0.4)
+        big(cv, '价钱算不算得过来', W / 2, 620, 52, a=k6 * a, grad=BLUEG, glow=0.4)
         for i, (n, key) in enumerate((('成本涨了，价格能不能跟着走', '成本涨了'), ('扣掉投进去的钱，还剩多少回报', '扣掉投进去的钱'))):
             s_, o = pop(t, WT('b6', key) - 0.3, 0.5); y = 800 + i * 150
-            label(cv, '①②'[i], 170, y, 44, (0.55, 0.78, 0.98), o * x6 * a, 'sans_black')
-            label(cv, n, 230, y, 36, WHITE, o * x6 * a, 'sans_black', anchor='l')
+            label(cv, '①②'[i], 170, y, 44, (0.55, 0.78, 0.98), o * k6 * a, 'sans_black')
+            label(cv, n, 230, y, 36, WHITE, o * k6 * a, 'sans_black', anchor='l')
     source(cv, '交通运输部《2021 年全国收费公路统计公报》（经联合资信行业报告转述）', a, y=1300)
 
 
@@ -805,7 +815,7 @@ def sc_term(cv, t):
     o2 = a * fi(x2)
     if o2 <= 0.003: return
     label(cv, '2025 年 9 月 · 四川 · 成绵高速', W / 2, 340, 40, WHITE, o2, 'sans_black')
-    kk = media(cv, t, T('c2') - 0.3, vpick('hw_v3', 'hw_v'), ('hw2', 'hw'), 90, 390, 990, 690, o2, sat=0.8, gain=0.9)
+    kk = media(cv, t, T('c2') - 0.3, None, ('toll2',), 90, 390, 990, 690, o2, sat=0.8, gain=0.9)
     # 时间轴：1998 年底开始收费 → 原定 2024-06 → 延到 2025-09
     X0, X1, Y = 120, 960, 830
     def xy(y): return X0 + (X1 - X0) * (y - 1998.9) / (2025.7 - 1998.9)
@@ -826,7 +836,7 @@ def sc_term(cv, t):
     label(cv, '通行费', 380, 1165, 30, TEAL, os_, 'sans_bold')
     label(cv, '¥ 0.00' if ks > 0.5 else '¥ 45.00', 640, 1165, 52, TEAL if ks > 0.5 else AMBER, os_, 'oswald')
     source(cv, '四川省交通运输厅通告（2025-09）；《收费公路管理条例》第十四条；金额为示意', o2, y=1300)
-    cred(cv, [kk] if kk else [], o2, y=1345)
+    cred(cv, [kk] if kk else [], o2, y=1362)
 
 
 def sc_macau(cv, t):
@@ -847,13 +857,13 @@ def sc_macau(cv, t):
         on_ = ease(lin(t, WT('c3', '非博彩项目') - 0.4, WT('c3', '非博彩项目'))) * o1
         label(cv, '其中 1087 亿投向非博彩项目和外国客源市场', W / 2, 1180, 28, AMBER, on_, 'sans_bold')
         source(cv, '澳门特区政府（2022-11、2022-12）；第 205/2022 号行政长官批示', o1, y=1300)
-        cred(cv, [kk] if kk else [], o1, y=1345)
+        cred(cv, [kk] if kk else [], o1, y=1362)
     o2 = a * fi(x4)
     if o2 <= 0.003: return
     big(cv, '年限，决定了面积有多宽', W / 2, 400, 54, a=o2, grad=TEALG, glow=0.4)
     kc = ease(lin(t, WT('c4', '到期就停止收费') - 0.3, WT('c4', '到期就停止收费') + 0.8))
     area_box(cv, 260, 1000, 700, 360, o2, TEAL, '每年能赚多少', '能收多少年', None, cut=300 * kc)
-    if kc > 0.05: label(cv, '到期', 260 + 700 - 150, 820, 32, RED, o2 * kc, 'sans_black')
+    if kc > 0.05: label(cv, '到期', 260 + 700 - 150, 600, 32, RED, o2 * kc, 'sans_black')
     oc = ease(lin(t, WT('c4', '还剩几年') - 0.4, WT('c4', '还剩几年'))) * o2
     label(cv, '到期就停止收费的：算清还剩几年', W / 2, 1150, 32, WHITE, oc, 'sans_black')
     ox = ease(lin(t, WT('c4', '能续期的') - 0.4, WT('c4', '能续期的'))) * o2
@@ -869,7 +879,7 @@ def sc_cjdl(cv, t):
     a = ease(lin(t, T('g1') - 0.3, T('g1') + 0.4))
     label(cv, '带着三关，做个体检', W / 2, 300, 32, GREY, a, 'sans_bold')
     big(cv, '长江电力', W / 2, 380, 64, a=a, grad=GOLDG, glow=0.4)
-    kk = media(cv, t, T('g1') - 0.3, vpick('tg_v'), ('tgd', 'wdd', 'bht', 'gzb'), 90, 440, 990, 720, a, sat=0.85, gain=0.95)
+    kk = media(cv, t, T('g1') - 0.3, vpick('tg_v'), ('wdd', 'tgd'), 90, 440, 990, 720, a, sat=0.85, gain=0.95)
     # 六座电站沿江排开（示意）
     X0, X1, Y = 110, 970, 810
     kr = ease(lin(t, WT('g1', '三峡') - 0.4, WT('g1', '六座大型水电站') + 0.3))
@@ -880,13 +890,12 @@ def sc_cjdl(cv, t):
         x = X0 + (X1 - X0) * u; y = Y + 26 * math.sin(u * 7.0)
         L = layer(); rect(L, x - 9, y - 22, x + 9, y + 22, r=3); fill(cv, L, GOLD, o)
         label(cv, n, x, y + (52 if i % 2 == 0 else -50), 22, WHITE, o, 'sans_bold')
-    label(cv, '金沙江 → 长江（示意）', X1 - 300, Y - 50, 20, GREY, a * kr, 'sans_med', anchor='r')
     rows = (('① 门只为你开', '✓', '一处坝址只能建一座大坝', HIT['pass0']),
             ('② 价钱算得过来', '✓', '电价政府定；成本大头一次性 · 净利率约 40%', HIT['pass1']),
             ('③ 收得够久', '✓', '发电许可可申请延续；葛洲坝 1981 年发电至今', HIT['pass2']))
     scorecard(cv, t, 70, 900, rows, a * ease(lin(t, T('g2') - 0.4, T('g2'))), w=940, mx=330)
     source(cv, '长江电力 2025 年年报（收入 862.42 亿元，归母净利润 345.03 亿元）；东吴证券研报；电站位置为示意', a, y=1300)
-    cred(cv, [kk] if kk else [], a, y=1345)
+    cred(cv, [kk] if kk else [], a, y=1362)
 
 
 def sc_fh(cv, t):
@@ -897,7 +906,7 @@ def sc_fh(cv, t):
     if o1 > 0.003:
         label(cv, '再看出版传媒', W / 2, 300, 32, GREY, o1, 'sans_bold')
         big(cv, '凤凰传媒', W / 2, 380, 64, a=o1, grad=GOLDG, glow=0.4)
-        kk = media(cv, t, T('g5') - 0.3, vpick('books_v'), ('books', 'books2'), 90, 440, 990, 760, o1, sat=0.85, gain=0.95)
+        kk = media(cv, t, T('g5') - 0.3, None, ('books2', 'books'), 90, 440, 990, 760, o1, sat=0.85, gain=0.95)
         s_, o18 = pop(t, WT('g5', '十八套') - 0.4, 0.5)
         chip(cv, '18 套中小学课标教材 · 市场占有率全国第二', W / 2, 810, o18 * o1, GOLD, 30)
         rows = (('① 门只为你开', '✓', '教材要审定，出版发行要资质', HIT['pass3']),
@@ -905,7 +914,7 @@ def sc_fh(cv, t):
                 ('③ 收得够久', '?', '所得税优惠一次次延续，现行至 2027 年底', HIT['q1']))
         scorecard(cv, t, 70, 880, rows, o1, w=940, mx=330)
         source(cv, '券商研报引凤凰传媒年报；国家发改委 2015 年教材价格通知；财政部 税务总局 中央宣传部公告 2023 年第 71 号', o1, y=1300)
-        cred(cv, [kk] if kk else [], o1, y=1345)
+        cred(cv, [kk] if kk else [], o1, y=1362)
     o2 = a * fi(x8)
     if o2 <= 0.003: return
     big(cv, '体检结果', W / 2, 360, 64, a=o2, grad=GOLDG, glow=0.4)
@@ -940,7 +949,11 @@ def sc_taxi(cv, t):
     if o2 <= 0.003: return
     label(cv, '① 绕过去 · 纽约的出租车', W / 2, 330, 40, WHITE, o2, 'sans_black')
     x3 = ease(lin(t, T('f3') - 0.4, T('f3') + 0.2))
-    kk = media(cv, t, T('f2') - 0.3, vpick('taxi_v'), ('taxi', 'taxi2'), 90, 380, 990, 700, o2, sat=0.95, gain=0.95)
+    ku = ease(lin(t, HIT['uber'] - 0.5, HIT['uber'] + 0.1))
+    kk = media(cv, t, T('f2') - 0.3, None, ('medallion', 'taxi2'), 90, 380, 990, 700, o2 * (1 - ku), sat=0.95, gain=0.95)
+    if ku > 0.003:
+        k2_ = media(cv, t, T('f3') - 0.3, None, ('uber',), 90, 380, 990, 700, o2 * ku, sat=0.95, gain=0.95)
+        if ku > 0.5: kk = k2_
     # 牌照价格曲线（示意）：1937 起限量 → 2014 年 100 多万美元 → 网约车来了，塌下来
     X0, X1, Y0, Y1 = 150, 960, 1070, 780
     yrs = [1937, 1960, 1980, 1990, 2000, 2004, 2008, 2011, 2013, 2014, 2015, 2017, 2019]
@@ -967,7 +980,7 @@ def sc_taxi(cv, t):
             fill(cv, L, TAXI if sold else (0.26, 0.27, 0.30), 0.95 * o2 * ease(lin(kn * 16 - i, 0, 1)))
         label(cv, '2019 年拍卖：3 张成交，每张 13 万多美元；13 张没人出价', W / 2, 1252, 24, GREY, o2 * kn, 'sans_med')
     source(cv, '维基百科 Taxis of New York City / Taxi medallion（引《纽约时报》、NPR）；纽约市审计长办公室；曲线为示意', o2, y=1300)
-    cred(cv, [kk] if kk else [], o2, y=1345)
+    cred(cv, [kk] if kk else [], o2, y=1362)
 
 
 def sc_bhe(cv, t):
@@ -975,7 +988,8 @@ def sc_bhe(cv, t):
     a = ease(lin(t, T('f4') - 0.3, T('f4') + 0.4))
     label(cv, '② 改规则 · 巴菲特自己也碰上了', W / 2, 330, 38, WHITE, a, 'sans_black')
     x5 = ease(lin(t, WT('f5', '三十多年前') - 0.6, WT('f5', '三十多年前') - 0.1))
-    o1 = a * fo(x5)
+    xq = ease(lin(t, T('f5') - 0.5, T('f5') - 0.1))
+    o1 = a * fo(xq)
     if o1 > 0.003:
         kk = media(cv, t, T('f4') - 0.3, vpick('fire_v'), ('plines', 'fire'), 90, 380, 990, 640, o1, sat=0.9, gain=0.9)
         ob = ease(lin(t, WT('f4', '受监管的电力公司') - 0.4, WT('f4', '受监管的电力公司'))) * o1
@@ -985,23 +999,23 @@ def sc_bhe(cv, t):
                                                   '这份“固定但令人满意的回报”的约定，', '在几个州被打破了。'],
                    90, 740, 990, oq, 34, GOLD, reveal=ease(lin(t, WT('f4', '一百多年来'), HIT['broken'] + 0.3)))
         source(cv, '伯克希尔 2023 年致股东信（官网原文）', o1, y=1300)
-        cred(cv, [kk] if kk else [], o1, y=1345)
-    o2 = a * fi(x5)
-    oq2 = ease(lin(t, T('f5') - 0.3, T('f5') + 0.3)) * a * (1 - x5)
+        cred(cv, [kk] if kk else [], o1, y=1362)
+    oq2 = a * fi(xq) * fo(x5)
     if oq2 > 0.003:
-        card(cv, 90, 380, 990, 1150, (0.06, 0.06, 0.08), 0.95 * oq2, None)
         quote_card(cv, '巴菲特 · 2023 年致股东信', ['我没有预料到，甚至没有考虑过，', '监管回报会出现不利的变化；', '没有考虑到这一点，',
                                                   '是一个代价高昂的错误。'], 90, 520, 990, oq2, 40, RED, reveal=ease(lin(t, T('f5'), HIT['mistake'] + 0.4)))
+        source(cv, '伯克希尔 2023 年致股东信（官网原文）', oq2, y=1300)
+    o2 = a * fi(x5)
     if o2 <= 0.003: return
     label(cv, '三十多年前，正是他写下了', W / 2, 460, 34, GREY, o2, 'sans_bold')
     card(cv, 140, 520, 940, 640, mix(RED, INK, 0.86), 0.92 * o2, RED, glow=0.3)
     label(cv, '1991 · 经济特许权：价格不受管制', W / 2, 580, 38, WHITE, o2, 'sans_black')
     ko = ease(lin(t, WT('f5', '规则开的') - 0.5, WT('f5', '规则开的') + 0.3))
-    L = layer(); line(L, (90, 1020), (990, 1020), 3); stroke_layer(cv, L, GREY, 0.6 * o2)
-    tollgate(cv, 560, 1020, 170, o2 * ko, 0.9 * ease(lin(t, HIT['canchange'] - 0.4, HIT['canchange'] + 0.6)) if ko > 0 else 0, GOLD)
+    L = layer(); line(L, (90, 990), (990, 990), 3); stroke_layer(cv, L, GREY, 0.6 * o2)
+    tollgate(cv, 560, 990, 150, o2 * ko, 0.9 * ease(lin(t, HIT['canchange'] - 0.4, HIT['canchange'] + 0.6)), GOLD)
+    label(cv, '牌照的门，是规则开的', W / 2, 1090, 40, WHITE, ko * o2, 'sans_black')
     s_, oc = pop(t, HIT['canchange'] - 0.4, 0.5)
-    big(cv, '规则能开门，也能改', W / 2, 1180, 56, a=oc * o2, grad=GOLDG, glow=0.5)
-    label(cv, '牌照的门，是规则开的', W / 2, 760, 40, WHITE, ko * o2, 'sans_black')
+    big(cv, '规则能开门，也能改', W / 2, 1200, 56, a=oc * o2, grad=GOLDG, glow=0.5)
 
 
 # ── 07 · 验证清单 ──
@@ -1090,12 +1104,40 @@ def vpick(*ks): return next((k for k in ks if vid(k)), None)
 CLIP_OFF = {}   # 每段视频从第几秒开始用（看过素材后定）
 
 
+CAPS = {   # 素材说明（画面左下角小字）：不是本案例本身的画面一律标“示意”
+    'toll': '沪宁高速 · 原安亭收费站（江苏—上海交界）', 'hw': '沪宁高速与沪宁高铁并行', 'hw2': '无锡枢纽（G2 / G42，含沪宁段）',
+    'toll2': '高速公路收费站（示意）', 'v_hw_v': '连霍高速 · 西安段（示意）', 'v_hw_v2': '连霍高速 · 西安段（示意）',
+    'hkex': '港交所交易大厅（旧照）', 'hk_sq': '香港交易广场', 'macau': '澳门路氹', 'macau2': '澳门新葡京', 'v_macau_v': '澳门路氹金光大道',
+    'wdd': '乌东德水电站', 'tgd': '三峡大坝', 'tgd2': '三峡大坝', 'xld': '溪洛渡水电站（2011 年施工中）', 'v_tg_v': '三峡水库开闸泄洪（2020）',
+    'books2': '江苏凤凰出版传媒股份有限公司展台', 'books': '无锡新华书店（示意）', 'gas_meter': '燃气灶（示意）', 'v_gas_v': '燃气灶（示意）',
+    'taxi': '纽约黄色出租车', 'taxi2': '纽约黄色出租车', 'medallion': '纽约出租车牌照（车身金属牌）', 'uber': '同时接 Uber、Lyft 订单的私家车',
+    'v_taxi_v': '纽约时报广场', 'v_taxi_v2': '纽约时报广场', 'plines': 'PacifiCorp 输电线（美国怀俄明州）', 'v_fire_v': '美国加州山火（2023，示意）'}
+
+
+def caption(cv, k, x0, y1, a):
+    s = CAPS.get(k); a = clamp((a - 0.5) * 2)   # 只在画面占主导时显示（两段素材交叉淡化时不叠字）
+    if not s or a <= 0.003: return
+    w = text_w(s, 'sans_med', 24) + 28
+    L = layer(); rect(L, x0 + 12, y1 - 52, x0 + 12 + w, y1 - 12, r=8); fill(cv, L, (0, 0, 0), 0.55 * a)
+    text(cv, s, x0 + 26, y1 - 32, 'sans_med', 24, WHITE, anchor='l', alpha=0.92 * a)
+
+
+CLIP_Z = {'tg_v': 1.18}   # 放大裁掉角落台标（中新视频）
+
+
 def media(cv, t, t0, vkey, pkeys, x0, y0, x1, y1, a, edge=GOLD, dur=8.0, off=None, **g):
-    """有视频片段就放视频，否则放照片；返回实际用到的署名键"""
-    if vkey and vid(vkey):
-        vpanel(cv, CLIPS[vkey], t, t0 - (CLIP_OFF.get(vkey, 0.0) if off is None else off), x0, y0, x1, y1, a, 1.0, 1.06, dur, edge=edge, **g); return 'v_' + vkey
+    """有视频片段就放视频，否则放照片；视频播完前 0.8 秒交叉淡化到照片（不停在最后一帧）。返回署名键，左下角加素材说明"""
     k = pick(*pkeys)
-    if k: pic(cv, k, x0, y0, x1, y1, a, 1.0, edge=edge, **g)
+    if vkey and vid(vkey):
+        c = CLIPS[vkey]; t0e = t0 - (CLIP_OFF.get(vkey, 0.0) if off is None else off); end = (c.n - 1) / c.fps
+        kh = ease(lin(t - t0e, end - 0.8, end - 0.2)) if k else 0.0
+        if kh < 0.999:
+            z = CLIP_Z.get(vkey, 1.0)
+            vpanel(cv, c, t, t0e, x0, y0, x1, y1, a, z, z * 1.06, dur, edge=edge, **g)
+        if kh > 0.001: pic(cv, k, x0, y0, x1, y1, a * kh, 1.0, edge=edge, **g)
+        kk = 'v_' + vkey if kh < 0.5 else k
+        caption(cv, kk, x0, y1, a); return kk
+    if k: pic(cv, k, x0, y0, x1, y1, a, 1.0, edge=edge, **g); caption(cv, k, x0, y1, a)
     return k
 
 
