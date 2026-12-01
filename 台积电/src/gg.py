@@ -455,7 +455,7 @@ def shot_ch2(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         tz = WT('c2a', '张忠谋')
-        if t < tz + 0.5: vis(cv, t, t0, tz + 0.5, ['c_hsinchu_park', 'c_hsinchu_admin', 'fc_lab'], a)
+        if t < tz + 0.5: vis(cv, t, t0, tz + 0.5, ['fc_lab'], a)
         if t >= tz: vis(cv, t, tz, t1, ['c_morris_mit', 'c_morris', 'fc_lab'], a, focus=(0.5, 0.35))
         k = appear(t, 'c2a', '一九八七年', lead=0.2)
         if k > 0: cv.text('1987', W / 2, 950, 90, 'oswald', col=GOLD_L, a=a * k, glow=0.12)
@@ -502,7 +502,7 @@ def shot_ch2(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         tw = WT('c2d', '二零一八年')
-        if t < tw + 0.5: vis(cv, t, t0, tw + 0.5, ['c_hsinchu_admin', 'c_hsinchu_park', 'ny_floor'], a)
+        if t < tw + 0.5: vis(cv, t, t0, tw + 0.5, ['ny_floor'], a)
         if t >= tw: vis(cv, t, tw, t1, ['c_morris', 'c_fab12a'], a, focus=(0.5, 0.35))
         y = 1080
         cv.line((140, y), (140 + 800 * eo((t - t0) / 1.2), y), GOLD_D, a * 0.7, 3)
@@ -759,7 +759,7 @@ def shot_ch4(cv, t):
     t0, t1 = S('c4j') - 0.45, CHE('ch4')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab18_fields', 'c_tainan_sp', 'c_fab14b'], a)
+        vis(cv, t, t0, t1, ['c_fab6', 'c_fab18_fields', 'c_fab14b'], a)
         tq = WT('c4j', '问题是')
         kq = eo((t - tq + 0.2) / 0.4)
         dn = appear(t, 'c4j', '两关都过了', d=0.35)
@@ -773,7 +773,7 @@ def shot_ch5(cv, t):
     t0, t1 = win2('c5a')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_taiwan_modis', 'c_fab18'], a)
+        vis(cv, t, t0, t1, ['c_fab14b', 'c_fab18'], a)
         k = appear(t, 'c5a', '在位置')
         if k > 0: cv.text('问题不在生意，在位置', W / 2, 920, 46, 'serif_black', gold=True, a=a * k, glow=0.12)
         tw = WT('c5a', '六座')
@@ -826,9 +826,9 @@ def shot_ch5(cv, t):
     if a > 0:
         ta = WT('c5f', '我们讲苹果时')
         tb = WT('c5f', '台积电也一样')
-        if t < ta + 0.5: vis(cv, t, t0, ta + 0.5, ['c_fab18_fields', 'c_fab18'], a)
+        if t < ta + 0.5: vis(cv, t, t0, ta + 0.5, ['c_fab_trucks', 'c_fab18'], a)
         if ta - 0.45 <= t < tb + 0.5: recap(cv, t, ta - 0.45, tb + 0.5, 's1_apple', '苹果', a=a)
-        if t >= tb: vis(cv, t, tb, t1, ['c_taiwan_modis', 'c_fab14b'], a)
+        if t >= tb: vis(cv, t, tb, t1, ['c_fab18', 'c_fab14b'], a)
         k = appear(t, 'c5f', '护城河挡得住')
         kb = eo((t - ta + 0.2) / 0.4)
         if k > 0 and kb < 1:
@@ -846,8 +846,10 @@ def shot_ch5(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         tb = WT('c5g', '不过')
-        if t < tb + 0.5: vis(cv, t, t0, tb + 0.5, ['c_fab21', 'c_jasm', 'c_jasm2', 'fc_handle'], a)
-        if t >= tb: vis(cv, t, tb, t1, ['c_fab12a', 'c_hsinchu_park', 'c_fab18', 'fc_furnace2'], a)
+        tk = WT('c5g', '熊本')
+        if t < tk + 0.5: vis(cv, t, t0, tk + 0.5, ['c_fab21', 'fc_handle'], a)
+        if tk <= t < tb + 0.5: vis(cv, t, tk, tb + 0.5, ['c_jasm', 'fc_handle'], a)
+        if t >= tb: vis(cv, t, tb, t1, ['c_fab12a', 'c_fab18', 'fc_furnace2'], a)
         k = appear(t, 'c5g', '也在分散')
         if k > 0: cv.text('台积电自己也在分散', W / 2, 905, 36, 'serif_black', col=CREAM, a=a * k)
         sites = [('hsinchu', 1.0, GOLD_L), ('taichung', 1.0, GOLD_L), ('tainan', 1.0, GOLD_L), ('kaohsiung', 1.0, GOLD_L),
@@ -935,7 +937,7 @@ def shot_ch7(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         cur = 2 if t >= S('c7d') - 0.2 else 1 if t >= S('c7c') - 0.2 else 0 if t >= S('c7b') - 0.2 else -1
-        nm = {-1: ['c_fab18_fields', 'c_fab18'], 0: ['c_taiwan_modis', 'c_fab14b'], 1: ['c_buffett_2010', 'c_obama_buffett'], 2: ['fc_furnace2', 'ny_floor']}[cur]
+        nm = {-1: ['c_wafer_b', 'c_fab18_fields'], 0: ['c_taiwan_modis', 'c_fab14b'], 1: ['c_buffett_2010', 'c_obama_buffett'], 2: ['fc_furnace2', 'ny_floor']}[cur]
         ta = {-1: t0, 0: S('c7b') - 0.45, 1: S('c7c') - 0.45, 2: S('c7d') - 0.45}[cur]
         tb = {-1: S('c7b') + 0.1, 0: S('c7c') + 0.1, 1: S('c7d') + 0.1, 2: t1}[cur]
         vis(cv, t, ta, tb, nm, a, focus=(0.5, 0.35) if cur == 1 else None)
