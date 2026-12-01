@@ -119,5 +119,13 @@
   "license": "CC BY 4.0",
   "use": "台积电台南 18 厂与农田（2025）",
   "date": "27 May 2025, 14:05:36"
+ },
+ "c_fab_trucks": {
+  "file": "Trucks entering and leaving TSMC Fab 18 May 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Trucks_entering_and_leaving_TSMC_Fab_18_May_2025.jpg",
+  "artist": "4300streetcar",
+  "license": "CC BY 4.0",
+  "use": "进出台积电 18 厂的卡车（2025）",
+  "date": "27 May 2025, 13:50:03"
  }
 }
