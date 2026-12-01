@@ -157,5 +157,95 @@
   "license": "Attribution",
   "artist": "European Union , Copernicus Sentinel-1 imagery",
   "date": ""
+ },
+ "suez3": {
+  "file": "File:Suez Canal south.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Suez_Canal_south.jpg",
+  "license": "Public domain",
+  "artist": "Florian Prischl",
+  "date": ""
+ },
+ "airport": {
+  "file": "File:China Southern Airlines check-in counters F at ZBAA (20180703152913).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:China_Southern_Airlines_check-in_counters_F_at_ZBAA_%2820180703152913%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "N509FZ",
+  "date": ""
+ },
+ "cape": {
+  "file": "File:Cape Town (ZA), Cape Peninsula National Park, Cape of Good Hope -- 2024 -- 3305.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_%28ZA%29%2C_Cape_Peninsula_National_Park%2C_Cape_of_Good_Hope_--_2024_--_3305.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+  "date": ""
+ },
+ "gamefair2": {
+  "file": "File:2013 ChinaJoy Entrance queue.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:2013_ChinaJoy_Entrance_queue.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "JuneAugust",
+  "date": ""
+ },
+ "eu": {
+  "file": "File:Berlaymont building 2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berlaymont_building_2024.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Cbliu",
+  "date": ""
+ },
+ "xhbook": {
+  "file": "File:新华文轩展区 20240418.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%8D%8E%E6%96%87%E8%BD%A9%E5%B1%95%E5%8C%BA_20240418.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Uuongkinghe",
+  "date": ""
+ },
+ "factory": {
+  "file": "File:Geely assembly line in Beilun, Ningbo.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Geely_assembly_line_in_Beilun%2C_Ningbo.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Siyuwj",
+  "date": ""
+ },
+ "shelf": {
+  "file": "File:Cooking oils on a shelf 03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cooking_oils_on_a_shelf_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "維基小霸王",
+  "date": ""
+ },
+ "v_ship_v": {
+  "file": "11-10 中遠和諧 COSCO HARMONY (長榮碼頭115→S2出港) 船籍香港HKG.webm",
+  "artist": "火車柏",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:11-10_%E4%B8%AD%E9%81%A0%E5%92%8C%E8%AB%A7_COSCO_HARMONY_%28%E9%95%B7%E6%A6%AE%E7%A2%BC%E9%A0%AD115%E2%86%92S2%E5%87%BA%E6%B8%AF%29_%E8%88%B9%E7%B1%8D%E9%A6%99%E6%B8%AFHKG.webm"
+ },
+ "ship2": {
+  "file": "File:Mærsk Mc-Kinney Møller passing Port Said in the Suez Canal on its maiden voyage.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%A6rsk_Mc-Kinney_M%C3%B8ller_passing_Port_Said_in_the_Suez_Canal_on_its_maiden_voyage.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Maersk Line",
+  "date": ""
+ },
+ "cape2": {
+  "file": "File:A view from Cape of Good Hope.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_view_from_Cape_of_Good_Hope.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Satdeep Gill",
+  "date": ""
+ },
+ "lot2": {
+  "file": "File:20240929 Zeekr Showroom at Grand Plaza.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20240929_Zeekr_Showroom_at_Grand_Plaza.jpg",
+  "license": "CC0",
+  "artist": "Windmemories",
+  "date": ""
+ },
+ "grid": {
+  "file": "File:ERCOTOperator 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ERCOTOperator_2.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Dpysh w",
+  "date": ""
  }
 }

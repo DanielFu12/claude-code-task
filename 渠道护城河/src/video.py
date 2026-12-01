@@ -673,8 +673,8 @@ def sc_twoways(cv, t):
     # 上半：车企 → 一排 4S 店 → 买车的人；车企另修一条直营的路，买车的人在几家店之间比价
     label(cv, '一辆车', 140, 330, 34, DEAL, a, 'sans_black', anchor='l')
     maker = (170, 560); buyer = (910, 560)
-    node(cv, *maker, 36, COLD, a); label(cv, '车企', maker[0], 630, 28, COLD, a, 'sans_bold')
-    node(cv, *buyer, 36, WHITE, a); label(cv, '买车的人', buyer[0], 630, 28, WHITE, a, 'sans_bold')
+    node(cv, *maker, 36, COLD, a); label(cv, '车企', maker[0], 495, 28, COLD, a, 'sans_bold')
+    node(cv, *buyer, 36, WHITE, a); label(cv, '买车的人', buyer[0], 495, 28, WHITE, a, 'sans_bold')
     for j in range(4):
         p = (540, 430 + j * 85); o = a * ease(lin(t, T('p3') + 0.2 * j, T('p3') + 0.4 + 0.2 * j))
         node(cv, p[0], p[1], 20, DEAL, o, glow=0.3)
@@ -689,7 +689,7 @@ def sc_twoways(cv, t):
         for j in range(4):
             ph = (t * 0.8 + j * 0.25) % 1.0
             L = layer(); line(L, (buyer[0] - 40, buyer[1] - 6 + j * 4), (buyer[0] - 40 - 60 * ph, buyer[1] - 40 + j * 26), 2); stroke_layer(cv, L, WHITE, kq * (1 - ph))
-        label(cv, '哪家便宜去哪家', buyer[0], 480, 24, WHITE, kq, 'sans_bold')
+        label(cv, '哪家便宜去哪家', buyer[0], 445, 24, WHITE, kq, 'sans_bold')
     s_, oe = pop(t, HIT['easy'] - 0.4, 0.5)
     chip(cv, '绕开任何一家店，都不难', W / 2, 870, oe * a, DEAL, 32)
     # 下半：手机里只有一个口子
@@ -697,8 +697,8 @@ def sc_twoways(cv, t):
     if ob <= 0.003: return
     box = phone(cv, 250, 1100, 220, 340, ob, SKY)
     apps(cv, box, ob, 9, 3)
-    L = layer(); rect(L, 190, 905, 310, 945, r=10); fill(cv, L, mix(SKY, INK, 0.5), 0.95 * ob)
-    label(cv, 'App Store', 250, 925, 22, WHITE, ob, 'sans_black')
+    L = layer(); rect(L, 190, 878, 310, 918, r=10); fill(cv, L, mix(SKY, INK, 0.5), 0.95 * ob)
+    label(cv, 'App Store', 250, 898, 22, WHITE, ob, 'sans_black')
     s_, oo = pop(t, HIT['only'] - 0.4, 0.5)
     label(cv, '在中国大陆', 690, 990, 28, GREY, oo * ob, 'sans_bold')
     label(cv, '只有这一条路', 690, 1050, 44, SKY, oo * ob, 'sans_black')
@@ -795,7 +795,8 @@ def sc_suez(cv, t):
     ks = ease(lin(t, HIT['suez'] - 0.3, HIT['suez'] + 1.2)); kc = ease(lin(t, HIT['cape'] - 0.3, HIT['cape'] + 1.6))
     world(cv, MAPBOX, o2, ks, kc, 0.0, t, ks, 0.0)
     oc = o2 * kc
-    label(cv, '苏伊士运河', *mp(MAPBOX, (0.52, 0.20)), 26, SEA, o2 * ks, 'sans_black')
+    label(cv, '苏伊士运河', *mp(MAPBOX, (0.535, -0.075)), 26, SEA, o2 * ks, 'sans_black')
+    path(cv, [mp(MAPBOX, (0.535, -0.025)), mp(MAPBOX, (0.535, 0.235))], SEA, o2 * ks, 1.0, 2, 0.2)
     label(cv, '好望角', *mp(MAPBOX, (0.27, 1.06)), 26, GREY, oc, 'sans_bold')
     s_, ow = pop(t, HIT['week'] - 0.4, 0.5)
     label(cv, '绕路：多几千海里，多一到两个星期', W / 2, 1225, 30, WHITE, ow * o2, 'sans_black')
@@ -839,7 +840,7 @@ def sc_agent(cv, t):
     label(cv, '代理 · 按票价拿佣金', 540, 1065, 26, GOLD, oc, 'sans_bold')
     kr = ease(lin(t, HIT['ownroad'] - 0.3, HIT['ownroad'] + 1.0))
     path(cv, bez((air[0], air[1] - 44), (520, 600), (pax[0][0] - 24, pax[0][1] - 12), 30), TEAL, a, kr, 5, 0.6)
-    label(cv, '官网 · App 直接卖', 230, 690, 26, TEAL, a * kr, 'sans_black', anchor='l')
+    label(cv, '官网 · App 直接卖', 230, 650, 26, TEAL, a * kr, 'sans_black', anchor='l')
     s_, oz = pop(t, HIT['zero'] - 0.3, 0.5)
     ox = reveal(t, 'a5', '有没有本事') * a
     chip(cv, '2015 年起 · 国内机票代理佣金：0%', W / 2, 1140, oz * a * (1 - ox), RED, 30)
@@ -1122,7 +1123,7 @@ def sc_redsea(cv, t):
         if kx > 0.5: kk = k2
     RB = (100, 700, 650, 400)
     world(cv, RB, o2, 1.0, kc, kr, t, 1 - kc, kc)
-    label(cv, '红海', *mp(RB, (0.73, 0.42)), 24, RED, o2 * kr, 'sans_bold')
+    label(cv, '红海', *mp(RB, (0.68, 0.46)), 22, RED, o2 * kr, 'sans_bold')
     label(cv, '绕好望角', *mp(RB, (0.27, 1.06)), 24, GREY, o2 * kc, 'sans_bold')
     # 收入柱：2023 vs 2024（日历年）
     kh = ease(lin(t, HIT['half'] - 0.5, HIT['half'] + 0.2))

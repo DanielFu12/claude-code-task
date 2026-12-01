@@ -353,7 +353,8 @@ def sc_suez(cv, t):
     kk = lmedia(cv, t, T('a2') - 0.3, vpick('suez_v'), ('suez1', 'suez2', 'suez3'), o2, 250, 700, edge=SEA, sat=0.85, gain=0.95)
     ks = ease(lin(t, HIT['suez'] - 0.3, HIT['suez'] + 1.2)); kc = ease(lin(t, HIT['cape'] - 0.3, HIT['cape'] + 1.6))
     world(cv, MAPBOX_H, o2, ks, kc, 0.0, t, ks, 0.0)
-    label(cv, '苏伊士运河', *mp(MAPBOX_H, (0.52, 0.20)), 26, SEA, o2 * ks, 'sans_black')
+    label(cv, '苏伊士运河', *mp(MAPBOX_H, (0.535, -0.075)), 26, SEA, o2 * ks, 'sans_black')
+    path(cv, [mp(MAPBOX_H, (0.535, -0.025)), mp(MAPBOX_H, (0.535, 0.235))], SEA, o2 * ks, 1.0, 2, 0.2)
     label(cv, '好望角', *mp(MAPBOX_H, (0.27, 1.06)), 26, GREY, o2 * kc, 'sans_bold')
     s_, ow = pop(t, HIT['week'] - 0.4, 0.5)
     label(cv, '绕路：多几千海里，多一到两个星期', 1290, 770, 32, WHITE, ow * o2, 'sans_black')
@@ -642,7 +643,7 @@ def sc_redsea(cv, t):
         if kx > 0.5: kk = k2
     RB = (980, 190, 600, 400)
     world(cv, RB, o2, 1.0, kc, kr, t, 1 - kc, kc)
-    label(cv, '红海', *mp(RB, (0.73, 0.42)), 24, RED, o2 * kr, 'sans_bold')
+    label(cv, '红海', *mp(RB, (0.68, 0.46)), 22, RED, o2 * kr, 'sans_bold')
     label(cv, '绕好望角', *mp(RB, (0.27, 1.06)), 24, GREY, o2 * kc, 'sans_bold')
     kh = ease(lin(t, HIT['half'] - 0.5, HIT['half'] + 0.2))
     if kh > 0.003:
