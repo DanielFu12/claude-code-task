@@ -204,9 +204,14 @@ def cred(cv, keys, a, y=1380):
         au = _re.sub(r' at English Wiki.*$', '', _re.sub(r'^en:User:', '', CREDIT[k].get('artist', '')))[:24]
         by.setdefault(au, []).append(CREDIT[k].get('license', ''))
     parts = ['%s · %s' % (au, ' / '.join(dict.fromkeys(ls))) for au, ls in by.items()]
-    s_ = '%s：%s · Wikimedia Commons' % (pre, ' ／ '.join(parts)); sz = 22
-    while text_w(s_, 'sans_light', sz) > W - 112 and sz > 14: sz -= 1
-    text(cv, s_, 56, y, 'sans_light', sz, GREY, anchor='l', alpha=0.75 * a)
+    s_ = '%s：%s · Wikimedia Commons' % (pre, ' ／ '.join(parts))
+    # text() 有清晰度底线：24px 以下的细体一律按 24px 中等字重渲染，所以按 sans_med 24 量宽度；放不下就分两行
+    if text_w(s_, 'sans_med', 24) > W - 112 and len(parts) > 1:
+        h_ = (len(parts) + 1) // 2
+        text(cv, '%s：%s ／' % (pre, ' ／ '.join(parts[:h_])), 56, y, 'sans_light', 22, GREY, anchor='l', alpha=0.75 * a)
+        text(cv, '%s · Wikimedia Commons' % ' ／ '.join(parts[h_:]), 56, y + 30, 'sans_light', 22, GREY, anchor='l', alpha=0.75 * a)
+        return
+    text(cv, s_, 56, y, 'sans_light', 22, GREY, anchor='l', alpha=0.75 * a)
 
 
 def spoke(L, c, p, gap=70, w=3):
@@ -977,8 +982,9 @@ def sc_fail(cv, t):
             s_, o = pop(t, ts - 0.3, 0.5)
             chip(cv, n, 300 + i * 480, 420, o * o1, RED, 34)
         kp = media(cv, t, T('f1') - 0.3, vpick('press_v', 'press_v2'), ('bn_press', 'bn_1908'), 90, 480, 990, 720, o1, edge=BN, sat=0.6, gain=0.85)
+        if kp: label(cv, '示意：报纸印刷', 110, 505, 22, WHITE, o1 * (1 - ease(lin(t, T('f3') - 0.6, T('f3') - 0.3))), 'sans_bold', anchor='l')
         # 一座城的边界：圆圈里只有一份报纸；边界溶开，外面的网站涌进来
-        C = (W / 2, 960); kb = ease(lin(t, HIT['fail1'] - 0.2, HIT['web'] + 0.6))
+        C = (W / 2, 990); kb = ease(lin(t, HIT['fail1'] - 0.2, HIT['web'] + 0.6))
         L = layer()
         if kb < 0.02: circle(L, C, 170, 4)
         else:
@@ -989,8 +995,8 @@ def sc_fail(cv, t):
         stroke_layer(cv, L, BN, ob_)
         label(cv, '本地报纸', C[0], C[1], 34, BN, ob_, 'sans_black')
         for i in range(8):
-            ang = math.radians(i * 45 + 20); r = 380 - 120 * kb
-            chip(cv, '网站', C[0] + r * math.cos(ang), C[1] + r * 0.55 * math.sin(ang) + (0 if i % 2 else 0), ob_ * kb, GREY, 22)
+            ang = math.radians(i * 45 + 20); r = 330
+            chip(cv, '网站', C[0] + r * math.cos(ang), C[1] + r * 0.72 * math.sin(ang), ob_ * kb, GREY, 22)
         if o3 > 0.003:
             card(cv, 70, 460, 1010, 1240, (0.06, 0.06, 0.08), 0.97 * o3, None, glow=0.0)
             label(cv, '报纸的一大块收入：分类广告', W / 2, 820, 34, WHITE, o3, 'sans_black')
@@ -1090,7 +1096,7 @@ def vid(k): return k in CLIPS
 def vpick(*ks): return next((k for k in ks if vid(k)), None)
 
 
-CLIP_OFF = {'bnsf_v': 0.0, 'press_v': 0.0, 'kuaidi_v': 0.0}   # 每段视频从第几秒开始用（看过素材后定）
+CLIP_OFF = {'bnsf_v': 0.0, 'press_v': 12.0, 'press_v2': 0.0}   # 每段视频从第几秒开始用（看过素材后定）
 
 
 def media(cv, t, t0, vkey, pkeys, x0, y0, x1, y1, a, edge=GOLD, dur=8.0, off=None, **g):

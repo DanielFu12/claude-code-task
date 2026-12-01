@@ -634,6 +634,7 @@ def sc_fail(cv, t):
             s_, o = pop(t, ts - 0.3, 0.5)
             chip(cv, n, W / 2 - 260 + i * 520, 290, o * o1, RED, 34)
         kp = media(cv, t, T('f1') - 0.3, V.vpick('press_v', 'press_v2'), ('bn_press', 'bn_1908'), LX0, 350, LX1, 783, o1, edge=BN, sat=0.6, gain=0.85)
+        if kp: label(cv, '示意：报纸印刷', LX0 + 20, 375, 22, WHITE, o1 * (1 - ease(lin(t, T('f3') - 0.6, T('f3') - 0.3))), 'sans_bold', anchor='l')
         C = (1400, 590); kb = ease(lin(t, HIT['fail1'] - 0.2, HIT['web'] + 0.6))
         L = layer()
         if kb < 0.02: circle(L, C, 160, 4)
@@ -645,8 +646,8 @@ def sc_fail(cv, t):
         stroke_layer(cv, L, BN, ob_)
         label(cv, '本地报纸', C[0], C[1], 34, BN, ob_, 'sans_black')
         for i in range(8):
-            ang = math.radians(i * 45 + 20); r = 380 - 110 * kb
-            chip(cv, '网站', C[0] + r * math.cos(ang), C[1] + r * 0.6 * math.sin(ang), ob_ * kb, GREY, 22)
+            ang = math.radians(i * 45 + 20); r = 330
+            chip(cv, '网站', C[0] + r * math.cos(ang), C[1] + r * 0.78 * math.sin(ang), ob_ * kb, GREY, 22)
         if o3 > 0.003:
             card(cv, 70, 340, 1850, 880, (0.06, 0.06, 0.08), 0.97 * o3, None, glow=0.0)
             label(cv, '报纸的一大块收入：分类广告', W / 2, 400, 36, WHITE, o3, 'sans_black')
