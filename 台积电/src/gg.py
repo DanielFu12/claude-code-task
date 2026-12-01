@@ -263,7 +263,7 @@ def taiwan_inset(cv, t, a, ks, cx=760, cy=1130, h=380):
     if a <= 0.004: return
     n = first_have(['c_taiwan_modis'])
     if n:
-        M.frame(cv, n, t, t - 1, t + 99, cy=cy, w=int(h * 0.75), h=h, z0=1.0, z1=1.0, a=a, fi=0.0, fo=0.0, credit=False, border=True)
+        M.frame(cv, n, t, t - 1, t + 99, cy=cy, cx=cx, w=int(h * 0.75), h=h, z0=1.0, z1=1.0, a=a, fi=0.0, fo=0.0, credit=False, border=True)
         x0, y0 = cx - h * 0.375, cy - h / 2
     else:
         x0, y0 = cx - h * 0.375, cy - h / 2

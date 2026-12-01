@@ -200,7 +200,7 @@ def backdrop_register(src, al, focus=(0.5, 0.5)):
 
 def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0,
           fi=0.6, fo=0.6, warm=0.25, sat=0.85, src_t0=0.0, speed=1.0, bg=False, credit=True, cap=None, border=True, bw=False,
-          fit='cover', hold=False):
+          fit='cover', hold=False, cx=None):
     """窗口构图：清晰的画面放在中部，背后同一画面虚化放大并压暗。
     hold=True：画面本身不淡出（由压在上面的下一段素材淡入完成叠化，中间不掉黑），只有署名文字淡出"""
     al = env(t, t0, t1, fi, fo) * a
@@ -234,7 +234,7 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
         fr = _crop(src, w, h, z, focus[0], focus[1], lerp(pan[0], pan[2], p), lerp(pan[1], pan[3], p))
     if bw: g = fr @ np.array([0.3, 0.59, 0.11], np.float32); fr = np.repeat(g[..., None], 3, 2)
     fr = grade(fr, warm, sat)
-    x0, y0 = W / 2 - w / 2, cy - h / 2
+    x0, y0 = (W / 2 if cx is None else cx) - w / 2, cy - h / 2
     # 柔和投影
     sh = np.zeros((int(h) + 80, int(w) + 80), np.float32); sh[40:-40, 40:-40] = 1
     sh = cv2.GaussianBlur(sh, (0, 0), 18) * 0.6 * al
@@ -243,7 +243,7 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
     if border: cv.rrect(x0 - 1, y0 - 1, x0 + w + 1, y0 + h + 1, 2, GOLD_D, al * 0.5, fill=False, th=2)
     if credit:
         txt = (cap + ' · ' if cap else '') + credit_text(name)
-        cv.text(txt, W / 2, y0 + h + 30, 19, 'sans_light', col=(0.62, 0.60, 0.58), a=al_c * 0.9)
+        cv.text(txt, x0 + w / 2, y0 + h + 30, 19, 'sans_light', col=(0.62, 0.60, 0.58), a=al_c * 0.9)
     return al_c
 
 
