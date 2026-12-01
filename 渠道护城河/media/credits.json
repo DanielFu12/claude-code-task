@@ -176,7 +176,7 @@
   "file": "File:Cape Town (ZA), Cape Peninsula National Park, Cape of Good Hope -- 2024 -- 3305.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_%28ZA%29%2C_Cape_Peninsula_National_Park%2C_Cape_of_Good_Hope_--_2024_--_3305.jpg",
   "license": "CC BY-SA 4.0",
-  "artist": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+  "artist": "Dietmar Rabich (XRay)",
   "date": ""
  },
  "gamefair2": {
@@ -246,6 +246,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:ERCOTOperator_2.jpg",
   "license": "CC BY 3.0",
   "artist": "Dpysh w",
+  "date": ""
+ },
+ "us2": {
+  "file": "File:Building of the United States Supreme Court.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Building_of_the_United_States_Supreme_Court.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "颐园居",
   "date": ""
  }
 }

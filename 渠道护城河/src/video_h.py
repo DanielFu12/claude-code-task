@@ -260,8 +260,8 @@ def sc_twoways(cv, t):
     a = ease(lin(t, T('p3') - 0.3, T('p3') + 0.4))
     label(cv, '一辆车', 120, 170, 36, DEAL, a, 'sans_black', anchor='l')
     maker = (180, 460); buyer = (820, 460)
-    node(cv, *maker, 36, COLD, a); label(cv, '车企', maker[0], 530, 28, COLD, a, 'sans_bold')
-    node(cv, *buyer, 36, WHITE, a); label(cv, '买车的人', buyer[0], 530, 28, WHITE, a, 'sans_bold')
+    node(cv, *maker, 36, COLD, a); label(cv, '车企', maker[0], 395, 28, COLD, a, 'sans_bold')
+    node(cv, *buyer, 36, WHITE, a); label(cv, '买车的人', buyer[0], 395, 28, WHITE, a, 'sans_bold')
     for j in range(4):
         p = (500, 300 + j * 100); o = a * ease(lin(t, T('p3') + 0.2 * j, T('p3') + 0.4 + 0.2 * j))
         node(cv, p[0], p[1], 20, DEAL, o, glow=0.3)
@@ -272,7 +272,7 @@ def sc_twoways(cv, t):
     path(cv, bez((maker[0], maker[1] + 40), (500, 780), (buyer[0], buyer[1] + 40), 30), TEAL, a, kd, 4, 0.5)
     label(cv, '直营店 · 网上卖', 500, 700, 26, TEAL, a * kd, 'sans_bold')
     kq = reveal(t, 'p3', '比完附近每一家店') * a
-    if kq > 0.003: label(cv, '哪家便宜去哪家', buyer[0], 380, 26, WHITE, kq, 'sans_bold')
+    if kq > 0.003: label(cv, '哪家便宜去哪家', buyer[0], 345, 26, WHITE, kq, 'sans_bold')
     s_, oe = pop(t, HIT['easy'] - 0.4, 0.5)
     chip(cv, '绕开任何一家店，都不难', 500, 830, oe * a, DEAL, 32)
     ob = ease(lin(t, T('p4') - 0.3, T('p4') + 0.3)) * a
@@ -280,8 +280,8 @@ def sc_twoways(cv, t):
     L = layer(); line(L, (980, 220), (980, 860), 2); stroke_layer(cv, L, GREY, 0.3 * ob)
     box = phone(cv, 1200, 520, 260, 480, ob, SKY)
     apps(cv, box, ob, 12, 3)
-    L = layer(); rect(L, 1125, 255, 1275, 295, r=10); fill(cv, L, mix(SKY, INK, 0.5), 0.95 * ob)
-    label(cv, 'App Store', 1200, 275, 22, WHITE, ob, 'sans_black')
+    L = layer(); rect(L, 1125, 228, 1275, 268, r=10); fill(cv, L, mix(SKY, INK, 0.5), 0.95 * ob)
+    label(cv, 'App Store', 1200, 248, 22, WHITE, ob, 'sans_black')
     s_, oo = pop(t, HIT['only'] - 0.4, 0.5)
     label(cv, '在中国大陆', 1600, 360, 30, GREY, oo * ob, 'sans_bold')
     label(cv, '只有这一条路', 1600, 430, 48, SKY, oo * ob, 'sans_black')
@@ -335,7 +335,7 @@ def sc_wide(cv, t):
 
 
 # ── 02 · 第一问：苏伊士运河 ──
-MAPBOX_H = (980, 250, 620, 420)
+MAPBOX_H = (980, 300, 620, 400)
 
 
 def sc_suez(cv, t):
@@ -694,7 +694,7 @@ def sc_checklist(cv, t):
         card(cv, x0, y - 100, x0 + 855, y + 100, mix(c, INK, 0.86), 0.92 * o, c, r=14, glow=0.4)
         label(cv, '%d' % (i + 1) if i < 3 else '!', x0 + 60, y - 40, 44, c, o, 'oswald')
         label(cv, n, x0 + 120, y - 40, 40, c, o, 'sans_black', anchor='l')
-        quote_block(cv, wrap(d, 28), x0 + 60, y + 25, 26, o, 'sans_med', WHITE, 1.3)
+        quote_block(cv, wrap(d, 26), x0 + 60, y + 25, 26, o, 'sans_med', WHITE, 1.3)
 
 
 def sc_answer(cv, t):

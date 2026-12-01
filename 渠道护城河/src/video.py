@@ -1246,12 +1246,12 @@ def vid(k): return k in CLIPS
 def vpick(*ks): return next((k for k in ks if vid(k)), None)
 
 
-CLIP_OFF = {}   # 每段视频从第几秒开始用（看过素材后定）
+CLIP_OFF = {'airport_v': 24.0}   # 每段视频从第几秒开始用（机场视频：只用航拍与停机坪，避开片头卡和采访）
 
 
 CAPS = {   # 素材说明（画面左下角小字）：不是本案例本身的画面一律标“示意”
     'dealer': '一汽大众 4S 店（示意）', 'dealer2': '汽车 4S 店（示意）', 'lot': '天津港的汽车滚装船（示意）', 'v_dealer_v': '汽车经销商（示意）',
-    'suez1': '苏伊士运河南口外等待通行的船', 'suez2': '苏伊士运河', 'suez3': '苏伊士运河南段', 'v_suez_v': '集装箱船经过苏伊士运河',
+    'suez1': '苏伊士运河南口外等待通行的船（卫星雷达图）', 'suez2': '苏伊士运河', 'suez3': '苏伊士运河南段', 'v_suez_v': '集装箱船经过苏伊士运河',
     'ship': '驶向苏伊士运河的集装箱船（地中海）', 'ship2': '集装箱船经过塞得港（苏伊士运河北口）', 'v_ship_v': '集装箱船出港（示意）',
     'airport': '机场值机柜台（示意）', 'xhbook': '新华文轩展区（2024）', 'xhbook2': '长沙的新华书店（示意）', 'books_x': '无锡新华书店（示意）',
     'grid': '电网调度控制室（美国得州 ERCOT，示意）', 'grid2': '变电站（示意）', 'v_grid_v': '电网（示意）',
@@ -1269,7 +1269,7 @@ def caption(cv, k, x0, y1, a):
     text(cv, s, x0 + 26, y1 - 32, 'sans_med', 24, WHITE, anchor='l', alpha=0.92 * a)
 
 
-CLIP_Z = {}   # 放大裁掉角落台标（看过素材后定）
+CLIP_Z = {'airport_v': 1.35}   # 放大裁掉角落台标（中新社视频左上台标、右下水印）
 
 
 def media(cv, t, t0, vkey, pkeys, x0, y0, x1, y1, a, edge=GOLD, dur=8.0, off=None, **g):
