@@ -79,5 +79,13 @@
   "license": "Public domain",
   "use": "半导体无尘室",
   "date": "14 December 2022, 10:01"
+ },
+ "c_fab21": {
+  "file": "231105-1 TSMC Fab 21 construction.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:231105-1_TSMC_Fab_21_construction.jpg",
+  "artist": "Hunter Trick (TrickHunter)",
+  "license": "CC BY-SA 4.0",
+  "use": "台积电亚利桑那 21 厂（建设中，2023）",
+  "date": "5 November 2023"
  }
 }
