@@ -1,4 +1,4 @@
-"""第二季第二期（BNSF）维基共享资源照片（不走 API：API 对本环境限流）→ assets/media/<名称>.jpg，作者与授权写进 credits.json。
+"""第二季第三期（台积电）维基共享资源照片（不走 API：API 对本环境限流）→ assets/media/<名称>.jpg，作者与授权写进 credits.json。
   · 文件页 HTML 解析授权简称（licensetpl_short）与作者（fileinfotpl_aut 一行）；只收 CC0 / 公有领域 / CC BY / CC BY-SA；
   · 图片先取 upload.wikimedia.org 原图（缩略图对本环境限流更严），本地缩到 ≤2400 像素；逐张间隔 ~50 秒，遇 429 退避。
 python3 src/fetch_commons.py            # 已入库的跳过；ONLY=a,b 只补指定几张
@@ -9,28 +9,29 @@ MDIR = os.path.join(ROOT, 'assets', 'media')
 UA = {'User-Agent': 'ClaudeCode-video-research/1.0 (https://code.claude.com/docs; documentary image credits)'}
 OK = ('cc0', 'public domain', 'pd', 'cc by', 'cc-by', 'no restrictions')
 PHOTOS = {   # 名称: (Commons 文件名, 用途)
-    'c_obama_buffett': ('President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg', '巴菲特在白宫（2010-07-14，白宫官方照片）'),
-    'c_buffett_2010': ('Warren Buffett in 2010.jpg', '巴菲特（2010）'),
-    'c_buffett_ku': ('Warren Buffett KU Visit.jpg', '巴菲特（2005）'),
-    'c_lehman': ('Lehman Brothers-NYC-20080915.jpg', '雷曼兄弟总部（2008-09-15）'),
-    'c_munger': ('Charlie Munger.jpg', '查理·芒格（2010）'),
-    'c_bnsf_coal': ('BNSF train at Sheep Mountain - Montana - 2013-07-07.jpg', 'BNSF 列车经过蒙大拿州（2013）'),
-    'c_bnsf_grain': ('BNSF 7256 Leads Grain In GainesvilleTX.jpg', 'BNSF 运粮列车（得州盖恩斯维尔）'),
-    'c_bnsf_im': ('BNSF intermodal train in Greenland, CO.jpg', 'BNSF 集装箱列车（科罗拉多州）'),
-    'c_bnsf_bridge': ('BNSF Railway train passing over the Canyon Diablo Railroad Bridge - August 2016.jpg', 'BNSF 列车通过亚利桑那州暗黑峡谷铁路桥（2016）'),
-    'c_fortworth': ('Fort Worth Skyline 2025.jpg', '得州沃斯堡（BNSF 总部所在城市，2025）'),
-    'c_up_train': ('Union Pacific freight train in the Feather River Canyon-3872.jpg', '联合太平洋货运列车（加州羽毛河峡谷）'),
-    'c_ns_train': ('Norfolk Southern manifest train at Bound Brook July 2026 1.jpg', '诺福克南方货运列车（新泽西州，2026）'),
-    'c_trucks': ('Colorful Semi-Trucks.jpg', '公路上的半挂卡车'),
-    'c_abel': ('Greg Abel.jpg', '格雷格·阿贝尔'),
-    'c_bnsf_1997': ('19970427 05 BNSF Galesburg, Illinois (5800008026).jpg', '合并两年后的 BNSF 列车（伊利诺伊州盖尔斯堡，1997）'),
-    'c_bnsf_coal2': ('BNSF Coal at TW55 Fort Worth TX.jpg', 'BNSF 运煤列车（得州沃斯堡）'),
-    'c_bnsf_im2': ('BNSF Intermodal Train passing by the Izaak Walton Inn (May 2018).jpg', 'BNSF 集装箱列车（蒙大拿州，2018）'),
-    'c_bnsf_bridge2': ('BNSF train crosses bridge west of Luverne, North Dakota.jpg', 'BNSF 列车过桥（北达科他州）'),
-    'c_bnsf_locos': ('BNSF Locomotives in Wolf Point MT.jpg', 'BNSF 机车（蒙大拿州沃尔夫波因特）'),
-    'c_bnsf_winter': ('Winter train passing through Livingston.jpg', '冬天的列车（蒙大拿州利文斯顿）'),
-    'c_up_train2': ('Union Pacific freight train in Elmhurst, Illinois May 2025.jpg', '联合太平洋货运列车（伊利诺伊州，2025）'),
-    'c_tankcars': ('Tank cars, New Orleans.jpg', '铁路罐车'),
+    'c_fab18': ('TSMC Fab 18 May 2025.jpg', '台积电台南 18 厂（2025）'),
+    'c_fab14b': ('TSMC Fab 14B May 2025 1.jpg', '台积电台南 14B 厂（2025）'),
+    'c_morris_mit': ('Morris Chang 1951 MIT yearbook portrait.jpg', '张忠谋（1951 年麻省理工学院年鉴照片）'),
+    'c_morris': ('Morris Chang 2018-11-12.jpg', '张忠谋（2018）'),
+    'c_wafer12': ('12-inch silicon wafer.jpg', '12 英寸硅晶圆'),
+    'c_wafer_ff': ('5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg', '硅晶圆特写'),
+    'c_cleanroom': ('Semiconductor clean room.jpg', '半导体无尘室'),
+    'c_fab21': ('231105-1 TSMC Fab 21 construction.jpg', '台积电亚利桑那 21 厂（建设中，2023）'),
+    'c_jasm': ('JASM Kumamoto 2024 03.jpg', '台积电日本熊本工厂（JASM，2024）'),
+    'c_hsinchu_park': ('Hsinchu Science-Park.jpg', '新竹科学园区'),
+    'c_fab12a': ('TSMC Fab 12A 01.jpg', '台积电新竹 12A 厂'),
+    'c_ap2': ('TSMC AP2 building May 2025.jpg', '台积电先进封装厂（台南，2025）'),
+    'c_fab18_fields': ('TSMC Fab 18 and fields May 2025.jpg', '台积电台南 18 厂与农田（2025）'),
+    'c_fab_trucks': ('Trucks entering and leaving TSMC Fab 18 May 2025.jpg', '进出台积电 18 厂的卡车（2025）'),
+    'c_fab6': ('TSMC Fab 6 front May 2025.jpg', '台积电 6 厂（2025）'),
+    'c_tainan_sp': ('TSMC in Tainan Science Park.JPG', '台南科学园区里的台积电'),
+    'c_wafer_b': ('Wafer 20110212.jpg', '晶圆'),
+    'c_wafer_c': ('Silicon Wafer 20190210.jpg', '硅晶圆'),
+    'c_cleanroom2': ('Clean room.jpg', '无尘室'),
+    'c_intel_fab': ('Intel Fab 12, Fab 22, Fab 32.jpg', '英特尔在亚利桑那州的晶圆厂'),
+    'c_taiwan_modis': ('Taiwan NASA Terra MODIS 23791.jpg', '台湾卫星图（NASA）'),
+    'c_jasm2': ('Ozu Town Center and JASM from Nishihara 2024.jpg', '熊本县大津町与 JASM 工厂（2024）'),
+    'c_hsinchu_admin': ('Hsinchu Science and Industrial Park Administration 20101017.jpg', '新竹科学园区管理局'),
 }
 
 

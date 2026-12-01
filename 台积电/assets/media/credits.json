@@ -1,1 +1,59 @@
-{}
+{
+ "c_buffett_2010": {
+  "file": "Warren Buffett in 2010.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg",
+  "artist": "USA White House",
+  "license": "Public domain",
+  "use": "巴菲特（2010）",
+  "date": "2010",
+  "note": "裁掉右上角的白宫视频台标"
+ },
+ "c_obama_buffett": {
+  "file": "President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg",
+  "artist": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;c",
+  "license": "Public domain",
+  "use": "巴菲特在白宫（2010-07-14，白宫官方照片）",
+  "date": "Taken on 14 July 2010, 11:21"
+ },
+ "c_buffett_ku": {
+  "file": "Warren Buffett KU Visit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg",
+  "artist": "Mark Hirschey",
+  "license": "CC BY-SA 2.0",
+  "use": "巴菲特",
+  "date": "6 May 2005"
+ },
+ "c_fab18": {
+  "file": "TSMC Fab 18 May 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab_18_May_2025.jpg",
+  "artist": "4300streetcar",
+  "license": "CC BY 4.0",
+  "use": "台积电台南 18 厂（2025）",
+  "date": "27 May 2025, 13:50:06"
+ },
+ "c_fab14b": {
+  "file": "TSMC Fab 14B May 2025 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab_14B_May_2025_1.jpg",
+  "artist": "4300streetcar",
+  "license": "CC BY 4.0",
+  "use": "台积电台南 14B 厂（2025）",
+  "date": "27 May 2025, 13:23:31"
+ },
+ "c_morris_mit": {
+  "file": "Morris Chang 1951 MIT yearbook portrait.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Morris_Chang_1951_MIT_yearbook_portrait.jpg",
+  "artist": "Unknown author Unknown author",
+  "license": "Public domain",
+  "use": "张忠谋（1951 年麻省理工学院年鉴照片）",
+  "date": "1951"
+ },
+ "c_morris": {
+  "file": "Morris Chang 2018-11-12.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Morris_Chang_2018-11-12.jpg",
+  "artist": "Mori / Office of the President (中華民國總統府)",
+  "license": "CC BY 2.0",
+  "use": "张忠谋（2018）",
+  "date": "12 November 2018, 10:04:34"
+ }
+}

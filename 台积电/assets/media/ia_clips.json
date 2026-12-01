@@ -1,1 +1,121 @@
-{}
+{
+ "fc_lab": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 52.0,
+  "dur": 34.0,
+  "note": "1960 年代的芯片实验室（仙童半导体资料片）"
+ },
+ "fc_line": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 121.0,
+  "dur": 26.0,
+  "note": "1960 年代的芯片生产线（仙童半导体资料片）"
+ },
+ "fc_poly": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 151.5,
+  "dur": 8.0,
+  "note": "多晶硅原料（1960 年代资料片）"
+ },
+ "fc_grow": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 171.0,
+  "dur": 28.0,
+  "note": "拉制单晶硅（1960 年代资料片）"
+ },
+ "fc_polish": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 241.0,
+  "dur": 11.0,
+  "note": "研磨晶圆（1960 年代资料片）"
+ },
+ "fc_handle": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 262.0,
+  "dur": 37.0,
+  "note": "处理晶圆（1960 年代资料片）"
+ },
+ "fc_furnace": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 342.0,
+  "dur": 57.0,
+  "note": "扩散炉（1960 年代资料片）"
+ },
+ "fc_furnace2": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 412.0,
+  "dur": 53.0,
+  "note": "扩散炉里的晶圆（1960 年代资料片）"
+ },
+ "fc_die": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 491.0,
+  "dur": 27.0,
+  "note": "做好芯片的晶圆（1960 年代资料片）"
+ },
+ "fc_probe": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 542.0,
+  "dur": 26.0,
+  "note": "探针测试芯片（1960 年代资料片）"
+ },
+ "fc_assembly": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 731.0,
+  "dur": 64.0,
+  "note": "芯片封装生产线（1960 年代资料片）"
+ },
+ "fc_micro": {
+  "source": "《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）",
+  "ia": "https://archive.org/details/Vista_Color_Fairchild_Reel_65",
+  "start": 822.0,
+  "dur": 58.0,
+  "note": "显微镜下检查芯片（1960 年代资料片）"
+ },
+ "cx_floor": {
+  "source": "《Work of the Stock Exchange》（1941，芝加哥证券交易所，Prelinger Archives）",
+  "ia": "https://archive.org/details/0552_Work_of_the_Stock_Exchange_10_39_27_00",
+  "start": 704.0,
+  "dur": 18.5,
+  "note": "交易所交易大厅（1941 年影片）"
+ },
+ "ny_floor": {
+  "source": "《Vista Stock Shots: New York Stock Exchange》（纽约证券交易所资料片，Prelinger Archives）",
+  "ia": "https://archive.org/details/0803_Vista_Stock_Shots_New_York_Stock_Exchange_13_00_55_00",
+  "start": 420.0,
+  "dur": 80.0,
+  "note": "纽约证券交易所交易大厅（资料片）"
+ },
+ "ny_ticker": {
+  "source": "《Vista Stock Shots: New York Stock Exchange》（纽约证券交易所资料片，Prelinger Archives）",
+  "ia": "https://archive.org/details/0803_Vista_Stock_Shots_New_York_Stock_Exchange_13_00_55_00",
+  "start": 1205.0,
+  "dur": 30.0,
+  "note": "纽约证券交易所报价带（资料片）"
+ },
+ "s1_apple": {
+  "source": "本系列《十年苹果——巴菲特为什么卖掉了大半》成片（需 git lfs pull）",
+  "ia": "",
+  "start": 507.0,
+  "dur": 6.6,
+  "note": "本系列成片片段（十年苹果：卖掉的是判断）"
+ },
+ "s1_japan": {
+  "source": "本系列《东京下注——巴菲特与日本五大商社》成片（需 git lfs pull）",
+  "ia": "",
+  "start": 28.0,
+  "dur": 9.5,
+  "note": "本系列成片片段（日本五大商社：投入 154 亿，市值 354 亿）"
+ }
+}

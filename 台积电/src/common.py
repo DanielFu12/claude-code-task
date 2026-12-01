@@ -313,21 +313,25 @@ _chunks = {}
 
 
 def _split(s):
-    """按标点切成短语（保留语义完整的最小单位），过短的并入下一段"""
+    """按标点切成短语（保留语义完整的最小单位），过短的并入相邻一段；句号处不跨句合并（短句并到前一段）"""
     parts = [x for x in _re.split('([' + _PUNCT + '])', s)]
     out, cur = [], ''
     for x in parts:
         if not x: continue
         if x in _PUNCT:
             cur += x if x in '？！' else ''
-            out.append(cur); cur = ''
+            out.append((cur, x)); cur = ''
         else: cur += x
-    if cur: out.append(cur)
-    merged = []
-    for x in out:
-        if merged and len(merged[-1].strip('“”')) < 5: merged[-1] += x
-        else: merged.append(x)
-    return [m for m in merged if m.strip()]
+    if cur: out.append((cur, ''))
+    merged = []          # [文字, 结尾标点]
+    for x, p in out:
+        sep = ' ' if merged and merged[-1][1] in '，、；：' else ''
+        if merged and len(merged[-1][0].strip('“”')) < 5 and merged[-1][1] not in '。？！':
+            merged[-1] = [merged[-1][0] + sep + x, p]
+        elif merged and len(x.strip('“”')) < 5 and p in '。？！' and merged[-1][1] not in '。？！':
+            merged[-1] = [merged[-1][0] + sep + x, p]
+        else: merged.append([x, p])
+    return [m for m, _ in merged if m.strip()]
 
 
 def sub_chunks(seg):
@@ -390,7 +394,7 @@ def chapter_label(cv, t):
             cv.text(title, 110, 64, 26, 'sans_med', col=CREAM, a=a * 0.85, anchor='l')
 
 
-NAV = ['报价', '生意', '护城河', '吃资本', '算账', '变局', '收获']
+NAV = ['快进快出', '从哪来', '怎么赚钱', '护城河', '位置', '卖飞了吗', '收获']
 TAKE = {}
 
 
@@ -488,7 +492,7 @@ def chapter_card(cv, t):
 
 
 # ------------------------------------------------------------------ 背景
-CH_TINT = {  # (c1, c2, amt, rays)  第二季第二期：深海军蓝 + 品牌金；危机、吃资本、掉队三章偏暗红
+CH_TINT = {  # (c1, c2, amt, rays)  第二季第三期：深海军蓝 + 品牌金；位置一章偏暗红
     'hook': ((0.14, 0.18, 0.34), (0.42, 0.30, 0.12), 0.30, 0.25),
     'title': ((0.20, 0.26, 0.48), (0.60, 0.44, 0.14), 0.50, 0.7),
     'ch1': ((0.40, 0.28, 0.14), (0.18, 0.22, 0.38), 0.34, 0.45),
@@ -537,7 +541,7 @@ def cube(cv, x, y, s, a, col=GOLD, depth=0.45):
 
 # ------------------------------------------------------------------ 片尾：粒子汇聚成官方 logo
 _end = {}
-END_L, END_Y, END_SZ = '下期 · 台积电', 1380, 54     # 下期预告的落版字（gg.py p2 同一位置），片尾化作粒子
+END_L, END_Y, END_SZ = '下期 · 精密铸件', 1380, 54     # 下期预告的落版字（gg.py p2 同一位置），片尾化作粒子
 
 
 def text_points(s, fnt, size, x, y):
