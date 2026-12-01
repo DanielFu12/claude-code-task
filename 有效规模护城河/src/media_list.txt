@@ -1,0 +1,13 @@
+bn_bldg=Buffalo News building Buffalo NY 2025-09-08 18-24-45.jpg
+bn_1908=Buffalo News Building front, c. 1908.png
+bn_press=Buffalo News printing department, c. 1908.png
+ce_bldg=Courier Express Building, Buffalo, New York - 20190822.jpg
+buffalo=Downtown skyline from Ohio Street, Buffalo, New York - 20200404.jpg
+bnsf1=BNSF GE Dash-9 C44-9W Kennewick - Wishram WA.jpg
+bnsf2=BNSF train marsh.jpg
+up1=Union Pacific freight train in the Feather River Canyon-3872.jpg
+pek_t3=Beijing Capital International Airport Terminal 3 20240604.jpg
+pek_t3b=20251026 Terminal 3 of Beijing Capital International Airport - Departure Hall.jpg
+daxing=Beijing Daxing International Airport 20260825.jpg
+daxing2=Beijing Daxing International Airport Terminal 20191005.jpg
+tower=Ice and Snow World (Ice and Snow Sculpture Festival) 3 Cell Tower by China Tower.jpg
