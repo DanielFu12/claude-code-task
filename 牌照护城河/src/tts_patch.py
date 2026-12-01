@@ -1,5 +1,5 @@
 """成片后的局部修补：只重合成改动的几句，不整篇重来（第 10 期起）。
-python3 src/tts_patch.py WORK 首句 末句 [N=2]        例：python3 src/tts_patch.py work k2 k3
+python3 src/tts_patch.py WORK 首句 末句 [N=3]        例：python3 src/tts_patch.py work k2 k3
 
 前提：script.py 里这几句已经改好；WORK/vo/、vo.json、timeline.json 是成片时的版本。
 怎么保证听不出接缝：
