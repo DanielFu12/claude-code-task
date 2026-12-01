@@ -186,13 +186,27 @@
 
 影像只取画面、不用原声，画面上逐镜署名；回顾片段 `s1_apple`、`s1_japan` 取自本系列《十年苹果》《东京下注》成片（只取画面，画面标「回顾 · 某期」）。1960 年代仙童半导体资料片不取带公司招牌的镜头。照片：
 - `c_buffett_2010`：Warren Buffett in 2010.jpg，USA White House，Public domain，https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg
-- `c_obama_buffett`：President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg，.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;c，Public domain，https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg
+- `c_obama_buffett`：President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg，The White House，Public domain，https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg
 - `c_buffett_ku`：Warren Buffett KU Visit.jpg，Mark Hirschey，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg
 - `c_fab18`：TSMC Fab 18 May 2025.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab_18_May_2025.jpg
 - `c_fab14b`：TSMC Fab 14B May 2025 1.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab_14B_May_2025_1.jpg
-- `c_morris_mit`：Morris Chang 1951 MIT yearbook portrait.jpg，Unknown author Unknown author，Public domain，https://commons.wikimedia.org/wiki/File:Morris_Chang_1951_MIT_yearbook_portrait.jpg
-- `c_morris`：Morris Chang 2018-11-12.jpg，Mori / Office of the President (中華民國總統府)，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Morris_Chang_2018-11-12.jpg
+- `c_morris_mit`：Morris Chang 1951 MIT yearbook portrait.jpg，作者不详，Public domain，https://commons.wikimedia.org/wiki/File:Morris_Chang_1951_MIT_yearbook_portrait.jpg
+- `c_morris`：Morris Chang 2018-11-12.jpg，Mori / Office of the President，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Morris_Chang_2018-11-12.jpg
 - `c_wafer12`：12-inch silicon wafer.jpg，Peellden，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg
+- `c_wafer_ff`：5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg，Rob Bulmahn，CC BY 2.0，https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg
+- `c_cleanroom`：Semiconductor clean room.jpg，Aileen Devlin / Jefferson Lab，Public domain，https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg
+- `c_fab21`：231105-1 TSMC Fab 21 construction.jpg，Hunter Trick (TrickHunter)，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:231105-1_TSMC_Fab_21_construction.jpg
+- `c_jasm`：JASM Kumamoto 2024 03.jpg，Keeteria，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:JASM_Kumamoto_2024_03.jpg
+- `c_fab12a`：TSMC Fab 12A 01.jpg，曾 成訓，CC BY 2.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab_12A_01.jpg
+- `c_ap2`：TSMC AP2 building May 2025.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:TSMC_AP2_building_May_2025.jpg
+- `c_fab18_fields`：TSMC Fab 18 and fields May 2025.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab_18_and_fields_May_2025.jpg
+- `c_fab_trucks`：Trucks entering and leaving TSMC Fab 18 May 2025.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:Trucks_entering_and_leaving_TSMC_Fab_18_May_2025.jpg
+- `c_fab6`：TSMC Fab 6 front May 2025.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab_6_front_May_2025.jpg
+- `c_wafer_b`：Wafer 20110212.jpg，Sangitiana Fararano，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Wafer_20110212.jpg
+- `c_wafer_c`：Silicon Wafer 20190210.jpg，Enrique Jiménez，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg
+- `c_cleanroom2`：Clean room.jpg，，Public domain，https://commons.wikimedia.org/wiki/File:Clean_room.jpg
+- `c_intel_fab`：Intel Fab 12, Fab 22, Fab 32.jpg，neepster，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Intel_Fab_12%2C_Fab_22%2C_Fab_32.jpg
+- `c_taiwan_modis`：Taiwan NASA Terra MODIS 23791.jpg，Jeff Schmaltz / NASA GSFC，Public domain，https://commons.wikimedia.org/wiki/File:Taiwan_NASA_Terra_MODIS_23791.jpg
 
 照片来自维基共享资源（逐张核对授权，作者与协议见上表；`src/fetch_commons.py` 逐张间隔下载原图）。
 
