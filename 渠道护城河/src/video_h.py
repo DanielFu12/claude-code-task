@@ -222,7 +222,7 @@ def sc_chain(cv, t):
     if o1 > 0.003:
         big(cv, '先看钱是怎么分的', W / 2, 190, 60, a=o1, grad=GOLDG, glow=0.4)
         names = ('做出来', '一道手', '又一道手', '交到你手里')
-        TH = (('factory', 'factory2'), ('truck', 'truck2'), ('shelf', 'shelf2'), ('buyer', 'shelf2'))
+        TH = (('factory', 'factory2'), ('truck', 'truck2'), ('shelf', 'dealer2', 'dealer'), ('buyer',))
         for i, (p, n) in enumerate(zip(CHAIN_H, names)):
             o = o1 * ease(lin(t, HIT['chain'] - 0.8 + 0.2 * i, HIT['chain'] - 0.4 + 0.2 * i))
             thumb(cv, TH[i], p[0] - 150, 280, p[0] + 150, 470, o, edge=GREY)
