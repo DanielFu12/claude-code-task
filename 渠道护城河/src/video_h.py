@@ -350,7 +350,7 @@ def sc_suez(cv, t):
             label(cv, s_, W / 2, 560 + i * 80, 38, WHITE, o1 * reveal(t, 'a1', ('能不能直接见面', '要多花多少钱')[i]), 'sans_black')
     o2 = a * fi(x2)
     if o2 <= 0.003: return
-    kk = lmedia(cv, t, T('a2') - 0.3, vpick('suez_v'), ('suez1', 'suez2', 'suez3'), o2, 250, 700, edge=SEA, sat=0.85, gain=0.95)
+    kk = lmedia(cv, t, T('a2') - 0.3, vpick('suez_v'), ('suez2', 'suez3', 'suez1'), o2, 250, 700, edge=SEA, sat=0.85, gain=0.95)
     ks = ease(lin(t, HIT['suez'] - 0.3, HIT['suez'] + 1.2)); kc = ease(lin(t, HIT['cape'] - 0.3, HIT['cape'] + 1.6))
     world(cv, MAPBOX_H, o2, ks, kc, 0.0, t, ks, 0.0)
     label(cv, '苏伊士运河', *mp(MAPBOX_H, (0.535, -0.075)), 26, SEA, o2 * ks, 'sans_black')
@@ -428,7 +428,7 @@ def sc_hour(cv, t):
     label(cv, '苹果一家', cx, 560, 24, WHITE, oo, 'sans_black')
     x3 = ease(lin(t, HIT['giant'] - 0.8, HIT['giant'] - 0.3))
     kd_ = thumb(cv, ('devs', 'devs2'), 1000, 250, 1840, 520, od * (1 - x3), edge=SKY)
-    kg_ = thumb(cv, ('gamefair', 'phone2'), 1000, 250, 1840, 520, x3 * o2, edge=(0.40, 0.80, 0.50))
+    kg_ = thumb(cv, ('gamefair2', 'gamefair'), 1000, 250, 1840, 520, x3 * o2, edge=(0.40, 0.80, 0.50))
     cred(cv, [kd_] if (kd_ and x3 < 0.5) else ([kg_] if kg_ else []), o2)
     oa = reveal(t, 'b2', '离开它') * o2 * (1 - x3)
     label(cv, '普通开发者：离开它，就碰不到这些用户', RX, 620, 32, WHITE, oa, 'sans_black')
@@ -535,7 +535,7 @@ def sc_android(cv, t):
         label(cv, '国内安卓手机上的游戏', MX0, 260, 36, WHITE, o1, 'sans_black', anchor='l')
         xg = ease(lin(t, HIT['ownway'] - 0.9, HIT['ownway'] - 0.3))
         if xg > 0.003:
-            kk = lmedia(cv, t, HIT['ownway'] - 0.6, vpick('game_v'), ('gamefair', 'gamefair2'), o1 * xg, 300, 750, edge=AMBER, sat=0.85, gain=0.95)
+            kk = lmedia(cv, t, HIT['ownway'] - 0.6, vpick('game_v'), ('gamefair2', 'gamefair'), o1 * xg, 300, 750, edge=AMBER, sat=0.85, gain=0.95)
             cred(cv, [kk] if kk else [], o1 * xg)
         for i, (n, v, col, ts) in enumerate((('手机厂商的应用商店', 0.5, RED, HIT['fifty']), ('苹果（同一时期）', 0.3, SKY, HIT['thirty']))):
             y = 420 + i * 170; o = ease(lin(t, ts - 0.5, ts + 0.1)) * o1 * (1 - xg)

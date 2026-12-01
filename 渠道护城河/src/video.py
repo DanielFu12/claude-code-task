@@ -791,7 +791,7 @@ def sc_suez(cv, t):
         path(cv, bez((260, 960), (540, 1240), (820, 960), 30), GREY, o1, reveal(t, 'a1', '绕路，要'), 3, 0.2, dash=14)
     o2 = a * fi(x2)
     if o2 <= 0.003: return
-    kk = media(cv, t, T('a2') - 0.3, vpick('suez_v'), ('suez1', 'suez2', 'suez3'), 90, 320, 990, 700, o2, edge=SEA, sat=0.85, gain=0.95)
+    kk = media(cv, t, T('a2') - 0.3, vpick('suez_v'), ('suez2', 'suez3', 'suez1'), 90, 320, 990, 700, o2, edge=SEA, sat=0.85, gain=0.95)
     ks = ease(lin(t, HIT['suez'] - 0.3, HIT['suez'] + 1.2)); kc = ease(lin(t, HIT['cape'] - 0.3, HIT['cape'] + 1.6))
     world(cv, MAPBOX, o2, ks, kc, 0.0, t, ks, 0.0)
     oc = o2 * kc
@@ -896,7 +896,7 @@ def sc_hour(cv, t):
     # 右栏：谁离不开谁
     x3 = ease(lin(t, HIT['giant'] - 0.8, HIT['giant'] - 0.3))
     kd_ = thumb(cv, ('devs', 'devs2'), 660, 320, 990, 470, od * (1 - x3), edge=SKY)
-    kg_ = thumb(cv, ('gamefair', 'phone2'), 660, 320, 990, 470, x3 * o2, edge=(0.40, 0.80, 0.50))
+    kg_ = thumb(cv, ('gamefair2', 'gamefair'), 660, 320, 990, 470, x3 * o2, edge=(0.40, 0.80, 0.50))
     if x3 < 0.5: cred(cv, [kd_] if kd_ else [], o2 * (1 - x3), y=1362)
     else: cred(cv, [kg_] if kg_ else [], o2 * x3, y=1362)
     oa = reveal(t, 'b2', '离开它') * o2 * (1 - x3)
@@ -1012,7 +1012,7 @@ def sc_android(cv, t):
         label(cv, '国内安卓手机上的游戏', W / 2, 340, 40, WHITE, o1, 'sans_black')
         xg = ease(lin(t, HIT['ownway'] - 0.9, HIT['ownway'] - 0.3))
         if xg > 0.003:
-            kk = media(cv, t, HIT['ownway'] - 0.6, vpick('game_v'), ('gamefair', 'gamefair2'), 90, 390, 990, 660, o1 * xg, edge=AMBER, sat=0.85, gain=0.95)
+            kk = media(cv, t, HIT['ownway'] - 0.6, vpick('game_v'), ('gamefair2', 'gamefair'), 90, 390, 990, 660, o1 * xg, edge=AMBER, sat=0.85, gain=0.95)
             cred(cv, [kk] if kk else [], o1 * xg, y=1362)
         for i, (n, v, col, ts) in enumerate((('手机厂商的应用商店', 0.5, RED, HIT['fifty']), ('苹果（同一时期）', 0.3, SKY, HIT['thirty']))):
             y = 480 + i * 130; o = ease(lin(t, ts - 0.5, ts + 0.1)) * o1 * (1 - xg)
@@ -1246,18 +1246,18 @@ def vid(k): return k in CLIPS
 def vpick(*ks): return next((k for k in ks if vid(k)), None)
 
 
-CLIP_OFF = {'airport_v': 24.0}   # 每段视频从第几秒开始用（机场视频：只用航拍与停机坪，避开片头卡和采访）
+CLIP_OFF = {}   # 每段视频从第几秒开始用（看过素材后定；浦东机场中新社视频真实空镜只有约 2 秒，其余是效果图和采访，已弃用）
 
 
 CAPS = {   # 素材说明（画面左下角小字）：不是本案例本身的画面一律标“示意”
     'dealer': '一汽大众 4S 店（示意）', 'dealer2': '汽车 4S 店（示意）', 'lot': '天津港的汽车滚装船（示意）', 'v_dealer_v': '汽车经销商（示意）',
-    'suez1': '苏伊士运河南口外等待通行的船（卫星雷达图）', 'suez2': '苏伊士运河', 'suez3': '苏伊士运河南段', 'v_suez_v': '集装箱船经过苏伊士运河',
+    'suez1': '苏伊士运河南口外等待通行的船（卫星雷达图）', 'suez2': '苏伊士运河', 'suez3': '从飞机上看苏伊士运河', 'v_suez_v': '集装箱船经过苏伊士运河',
     'ship': '驶向苏伊士运河的集装箱船（地中海）', 'ship2': '集装箱船经过塞得港（苏伊士运河北口）', 'v_ship_v': '集装箱船出港（示意）',
     'airport': '机场值机柜台（示意）', 'xhbook': '新华文轩展区（2024）', 'xhbook2': '长沙的新华书店（示意）', 'books_x': '无锡新华书店（示意）',
     'grid': '电网调度控制室（美国得州 ERCOT，示意）', 'grid2': '变电站（示意）', 'v_grid_v': '电网（示意）',
     'phone': '用手机的人（示意）', 'phone2': '用手机的人（示意）', 'v_phone_v': '用手机的人（示意）',
     'airport2': '机场值机柜台（示意）', 'v_airport_v': '上海浦东机场（2019，示意）', 'lot2': '汽车品牌展厅（示意）', 'v_lot_v': '汽车滚装船（示意）',
-    'gamefair': 'ChinaJoy 游戏展会（2025，示意）', 'gamefair2': 'ChinaJoy 游戏展会（示意）', 'v_game_v': '游戏展会（示意）',
+    'gamefair': 'ChinaJoy 游戏展会（2025，示意）', 'gamefair2': 'ChinaJoy 游戏展会入口（2013，示意）', 'v_game_v': '游戏展会（示意）',
     'redsea': '红海上的商船（示意）', 'v_redsea_v': '海上的商船（示意）', 'cape': '好望角', 'cape2': '好望角'}
 
 
@@ -1269,7 +1269,7 @@ def caption(cv, k, x0, y1, a):
     text(cv, s, x0 + 26, y1 - 32, 'sans_med', 24, WHITE, anchor='l', alpha=0.92 * a)
 
 
-CLIP_Z = {'airport_v': 1.35}   # 放大裁掉角落台标（中新社视频左上台标、右下水印）
+CLIP_Z = {}   # 放大裁掉角落台标（看过素材后定）
 
 
 def media(cv, t, t0, vkey, pkeys, x0, y0, x1, y1, a, edge=GOLD, dur=8.0, off=None, **g):
