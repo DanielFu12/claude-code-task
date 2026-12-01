@@ -127,5 +127,29 @@
   "license": "CC BY 4.0",
   "use": "进出台积电 18 厂的卡车（2025）",
   "date": "27 May 2025, 13:50:03"
+ },
+ "c_fab6": {
+  "file": "TSMC Fab 6 front May 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab_6_front_May_2025.jpg",
+  "artist": "4300streetcar",
+  "license": "CC BY 4.0",
+  "use": "台积电 6 厂（2025）",
+  "date": "27 May 2025, 13:13:09"
+ },
+ "c_wafer_b": {
+  "file": "Wafer 20110212.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wafer_20110212.jpg",
+  "artist": "Sangitiana Fararano",
+  "license": "CC BY-SA 2.0",
+  "use": "晶圆",
+  "date": "12 February 2011, 16:25:07"
+ },
+ "c_wafer_c": {
+  "file": "Silicon Wafer 20190210.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg",
+  "artist": "Enrique Jiménez",
+  "license": "CC BY-SA 2.0",
+  "use": "硅晶圆",
+  "date": "10 February 2019, 16:10:17"
  }
 }
