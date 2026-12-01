@@ -748,7 +748,10 @@ def sc_rail(cv, t):
     a = ease(lin(t, T('b3') - 0.3, T('b3') + 0.4))
     gate_nav(cv, 1, a, done=(0,))
     label(cv, '美国的铁路：正好相反', W / 2, 360, 38, WHITE, a, 'sans_black')
-    kr = media(cv, t, T('b3') - 0.3, 'bnsf_v', ('bnsf1', 'bnsf2', 'up1'), 90, 410, 990, 700, a, sat=0.85, gain=0.95)
+    kr = media(cv, t, T('b3') - 0.3, 'bnsf_v', ('up1',), 90, 410, 990, 700, a, sat=0.85, gain=0.95)
+    k5 = ease(lin(t, T('b5') - 0.8, T('b5') - 0.2))   # 视频 40 秒：b5 起换成照片，不放定格
+    if kr.startswith('v_') and k5 > 0.003 and has('up1'): pic(cv, 'up1', 90, 410, 990, 700, a * k5, 1.0, edge=GOLD, sat=0.85, gain=0.95)
+    if kr.startswith('v_') and k5 > 0.5 and has('up1'): kr = 'up1'
     s_, oa = pop(t, HIT['allin'] - 0.5, 0.5)
     chip(cv, '2009 · 巴菲特宣布买下 BNSF：“对美国经济未来的一次全押”', W / 2, 760, oa * a, GOLD, 26)
     ow = ease(lin(t, WT('b3', '美国西部') - 0.3, WT('b3', '美国西部') + 0.3)) * a
@@ -1096,7 +1099,7 @@ def vid(k): return k in CLIPS
 def vpick(*ks): return next((k for k in ks if vid(k)), None)
 
 
-CLIP_OFF = {'bnsf_v': 0.0, 'press_v': 12.0, 'press_v2': 0.0}   # 每段视频从第几秒开始用（看过素材后定）
+CLIP_OFF = {'bnsf_v': 9.0, 'press_v': 12.0, 'press_v2': 0.0}   # 每段视频从第几秒开始用（看过素材后定）
 
 
 def media(cv, t, t0, vkey, pkeys, x0, y0, x1, y1, a, edge=GOLD, dur=8.0, off=None, **g):

@@ -414,7 +414,10 @@ def sc_rail(cv, t):
     bg(cv, t, (0.06, 0.06, 0.08))
     a = ease(lin(t, T('b3') - 0.3, T('b3') + 0.4))
     gate_nav_h(cv, 1, a, done=(0,))
-    kr = media(cv, t, T('b3') - 0.3, 'bnsf_v', ('bnsf1', 'bnsf2', 'up1'), LX0, 260, LX1, 693, a, sat=0.85, gain=0.95)
+    kr = media(cv, t, T('b3') - 0.3, 'bnsf_v', ('up1',), LX0, 260, LX1, 693, a, sat=0.85, gain=0.95)
+    k5 = ease(lin(t, T('b5') - 0.8, T('b5') - 0.2))   # 视频 40 秒：b5 起换成照片，不放定格
+    if kr.startswith('v_') and k5 > 0.003 and has('up1'): pic(cv, 'up1', LX0, 260, LX1, 693, a * k5, 1.0, edge=GOLD, sat=0.85, gain=0.95)
+    if kr.startswith('v_') and k5 > 0.5 and has('up1'): kr = 'up1'
     label(cv, '美国的铁路：正好相反', 475, 750, 36, WHITE, a, 'sans_black')
     s_, oa = pop(t, HIT['allin'] - 0.5, 0.5)
     chip(cv, '2009 · 巴菲特宣布买下 BNSF', RX, 290, oa * a, GOLD, 30)
