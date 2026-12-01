@@ -136,9 +136,9 @@ def chip(cv, s, x, y, size=30, a=1.0, col=GOLD, fill=(0.08, 0.06, 0.05), fnt='sa
 
 def source(cv, s, a=1.0, y=1392):
     if a <= 0.004: return
-    lines = split_balanced(s, 'sans_light', 24, 980)
+    lines = split_balanced(s, 'sans_med', 24, 980)
     for i, l in enumerate(lines):
-        cv.text(l, W / 2, y + (i - (len(lines) - 1) / 2) * 32, 24, 'sans_light', col=(0.55, 0.53, 0.52), a=a * 0.95)
+        cv.text(l, W / 2, y + (i - (len(lines) - 1) / 2) * 33, 24, 'sans_med', col=(0.70, 0.68, 0.65), a=a * 0.95)
 
 
 def wrap(s, fnt, size, maxw):
@@ -313,21 +313,25 @@ _chunks = {}
 
 
 def _split(s):
-    """按标点切成短语（保留语义完整的最小单位），过短的并入下一段"""
+    """按标点切成短语（保留语义完整的最小单位），过短的并入相邻一段；句号处不跨句合并（短句并到前一段）"""
     parts = [x for x in _re.split('([' + _PUNCT + '])', s)]
     out, cur = [], ''
     for x in parts:
         if not x: continue
         if x in _PUNCT:
             cur += x if x in '？！' else ''
-            out.append(cur); cur = ''
+            out.append((cur, x)); cur = ''
         else: cur += x
-    if cur: out.append(cur)
-    merged = []
-    for x in out:
-        if merged and len(merged[-1].strip('“”')) < 5: merged[-1] += x
-        else: merged.append(x)
-    return [m for m in merged if m.strip()]
+    if cur: out.append((cur, ''))
+    merged = []          # [文字, 结尾标点]
+    for x, p in out:
+        sep = ' ' if merged and merged[-1][1] in '，、；：' else ''
+        if merged and len(merged[-1][0].strip('“”')) < 5 and merged[-1][1] not in '。？！':
+            merged[-1] = [merged[-1][0] + sep + x, p]
+        elif merged and len(x.strip('“”')) < 5 and p in '。？！' and merged[-1][1] not in '。？！':
+            merged[-1] = [merged[-1][0] + sep + x, p]
+        else: merged.append([x, p])
+    return [m for m, _ in merged if m.strip()]
 
 
 def sub_chunks(seg):
@@ -391,12 +395,7 @@ def chapter_label(cv, t):
 
 
 NAV = ['信任', '闭环', '账本', 'Costco', '会员', '风险', '答案']
-TAKE = {'tk_ch1': ('01', '信任', '丑闻伤了钱包，没伤到信任', '金融生意，卖的是“毫无疑问的信任”'),
-        'tk_ch2': ('02', '闭环', '持卡人、网络、商户，握在一只手里', '钱和数据，都进了同一个口袋'),
-        'tk_ch3': ('03', '高回报，不靠高风险', '四分之三的收入，不靠放贷利差', '每百美元资产赚 3.8 美元；核销率约为银行业一半'),
-        'tk_ch4': ('04', '失去之后', '丢了大客户，转向会员费', '年费收入 2018 → 2025 差不多三倍（事后看的结果）'),
-        'tk_ch5': ('05', '面子与里子', '面子请进门，里子留下来', '年费越高，权益越要值这份钱'),
-        'tk_ch6': ('06', '护城河也有边界', '信贷、成本、集中度、费率', '盯住：年费增长、核销率、积分与服务的花费')}
+TAKE = {}                     # 第二季标准：不放“本章要点”卡
 
 
 def nav(cv, t):
@@ -424,8 +423,8 @@ def interlude(t):
         if title is None: continue
         c0 = CH[cid][0]
         prev = 'tk_ch%d' % (int(cid[2]) - 1)
-        a0 = CH[prev][0] - 0.15 if prev in CH else c0
-        m = max(m, env(t, a0, c0 + 2.6, 0.5, 0.75))
+        a0 = CH[prev][0] - 0.15 if prev in CH else c0 - 0.35
+        m = max(m, env(t, a0, c0 + 2.25, 0.35, 0.5))
     return m
 
 
@@ -468,7 +467,7 @@ def chapter_card(cv, t):
     """章节卡（压暗由 interlude_dim 统一负责）。v3：编号光环从要点卡退场处升起；结束时标题向上收起，第一句旁白开口时画面已经亮起"""
     for cid, title, en in CHAPTERS:
         if title is None: continue
-        t0 = CH[cid][0]; t1 = t0 + 2.45
+        t0 = CH[cid][0]; t1 = t0 + 2.15
         a = env(t, t0, t1, 0.4, 0.55)
         if a <= 0.004: continue
         p = (t - t0)
@@ -476,17 +475,17 @@ def chapter_card(cv, t):
         dy = -60 * q + 40 * (1 - eo(p / 0.7))
         num = '0' + str(int(cid[2]))
         sc = 1 + 0.04 * p
-        kn = eo((p - 0.45) / 0.45)                      # 要点卡完全离开后，编号与光环才升起
+        kn = eo((p - 0.15) / 0.45)                      # v3：没有要点卡，编号与光环随重拍立刻升起
         cv.text(num, W / 2, 640 + dy, int(260 * sc), 'oswald', col=GOLD, a=a * 0.16 * kn, mode='add')
-        cv.text(title, W / 2, 900 + dy, 78, 'serif_black', gold=True, a=a, reveal=eo((p - 0.5) / 0.7), glow=0.25)
-        L = 300 * eo((p - 0.5) / 0.8)
+        cv.text(title, W / 2, 900 + dy, 78, 'serif_black', gold=True, a=a, reveal=eo((p - 0.2) / 0.6), glow=0.25)
+        L = 300 * eo((p - 0.2) / 0.6)
         cv.line((W / 2 - L, 990 + dy), (W / 2 + L, 990 + dy), GOLD_D, a * 0.8, 2)
-        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - 0.85) / 0.6), track=0.35)
-        cv.text('第' + '一二三四五六七'[int(cid[2]) - 1] + '章', W / 2, 812 + dy, 30, 'sans_light', col=CREAM, a=a * 0.8 * eo((p - 0.45) / 0.5), track=0.5)
+        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - 0.55) / 0.5), track=0.35)
+        cv.text('第' + '一二三四五六七'[int(cid[2]) - 1] + '章', W / 2, 812 + dy, 30, 'sans_light', col=CREAM, a=a * 0.8 * eo((p - 0.15) / 0.4), track=0.5)
         import fx                                     # 变形宽银幕光晕横扫标题 + 缓转的细环
-        fl = math.exp(-((p - 1.0) / 0.32) ** 2)
-        if fl > 0.02: fx.flare(cv, W / 2 - 380 + (p - 0.35) * 520, 900 + dy, a * fl * 0.8, length=760)
-        ring = eo((p - 0.45) / 0.6)
+        fl = math.exp(-((p - 0.6) / 0.3) ** 2)
+        if fl > 0.02: fx.flare(cv, W / 2 - 380 + (p - 0.05) * 600, 900 + dy, a * fl * 0.8, length=760)
+        ring = eo((p - 0.15) / 0.5)
         for k in range(3):
             ang = p * (0.5 + k * 0.25) * (1 if k % 2 else -1) + k * 2.1
             if ring > 0: cv.arc((W / 2, 640 + dy), (150 + 60 * ring) + k * 26, ang, ang + (1.6 + 0.4 * k) * ring, GOLD if k != 1 else GOLD_D, a * (0.5 - 0.12 * k) * ring, 2)
@@ -596,7 +595,7 @@ def shot_end(cv, t):
     if t < t0 - 0.6: return
     cx, cy = W / 2, 760
     t_dis = hit - MP.get('dissolve', 1.5)                  # 文字开始化作粒子
-    # 0) 第七期起不再预告下一期：接住 c7d 的落版字，停留片刻后化作粒子（gg.py 的 c7d 在 CH['end'][0] 交棒）
+    # 0) 第一季收官不预告：接住 c7d 的落版字，停留片刻后化作粒子（gg.py 的 c7d 在 CH['end'][0] 交棒）
     ad = 1 - eo((t - t_dis) / 0.6)
     if t >= t0 and ad > 0.004:
         cv.text(END_L, W / 2, END_Y, END_SZ, 'serif_black', gold=True, a=ad, glow=0.15)
@@ -642,6 +641,7 @@ def shot_end(cv, t):
         fa = eo((t - hit - 1.9) / 0.7)
         if fa > 0:
             gold_line_text(cv, t, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', W / 2, 1300, 36, fa, hit + 2.7)
+            cv.text('配乐：Kevin MacLeod（incompetech.com）· CC BY 4.0', W / 2, 1380, 22, 'sans_light', col=GREY, a=fa * 0.9)
 
 
 _gt = {}

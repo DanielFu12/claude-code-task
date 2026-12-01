@@ -11,7 +11,7 @@ OIL = C(214, 170, 60)
 def A(t, t0, t1, fi=0.4, fo=0.4): return env(t, t0, t1, fi, fo)
 
 
-def win2(i, j=None, pre=0.3, post=0.2):
+def win2(i, j=None, pre=0.3, post=-0.15):          # 第二季标准：相邻镜头叠化重叠（下一句开口后 0.15 s 才收完），不掉黑
     """从 i 句开口前 pre 秒，到 j（或 i）句之后的下一句开口前 post 秒"""
     j = j or i
     nx = nxt(j)
@@ -134,7 +134,7 @@ def shot_hook(cv, t):
             node(cv, 780, 1180, '美国运通', a * kb, col=AX_BLUE, size=40, w=300)
         source(cv, 'CNBC Squawk Box · Becky Quick 专访巴菲特 · 2026-07-15', a, y=1462)
     # h2：1995 年基本买完，约 13 亿；二十多年一股没动
-    t0, t1 = S('h2') - 0.5, S('h3') - 0.2
+    t0, t1 = S('h2') - 0.5, S('h3') + 0.15
     a = A(t, t0, t1, 0.5, 0.4)
     if a > 0:
         pic(cv, ['buffett_2015', 'buffett_2010'], t, t0, t1, cy=520, h=480, a=a, cap='沃伦·巴菲特')
@@ -245,7 +245,7 @@ def shot_ch1(cv, t):
             chip(cv, '1963 · 一罐色拉油', W / 2, 1260, 36, a * k2, col=COST_R)
         source(cv, '本片概括', a * 0.6, y=1462)
     # c1c–c1d：骗局——仓单与油罐
-    t0, t1 = S('c1c') - 0.3, S('c1e') - 0.2
+    t0, t1 = S('c1c') - 0.3, S('c1e') + 0.15
     a = A(t, t0, t1)
     if a > 0:
         ph = pic(cv, ['bayonne'], t, t0, S('c1d') - 0.1, cy=520, h=480, a=a, cap='新泽西州贝永的油罐区（今日，仅示地点）')
@@ -339,7 +339,7 @@ def shot_ch1(cv, t):
             cv.text('> 5% 股权 · 1300 万美元', 700, 1090, 28, 'sans_light', col=GREY, a=a * k2)
         source(cv, '伯克希尔 1994 年致股东信', a, y=1462)
     # c1i + 引语卡：2023 年信“毫无疑问的金融信任”
-    t0, t1 = S('c1i') - 0.3, S('c1j') - 0.2
+    t0, t1 = S('c1i') - 0.3, S('c1j') + 0.15
     a = A(t, t0, t1)
     if a > 0:
         cv.text('2023 年致股东信', W / 2, 420, 34, 'sans_med', col=GOLD, a=a)
@@ -347,7 +347,7 @@ def shot_ch1(cv, t):
         qcard(cv, 'qtrust', t, E('c1i') - 0.3, t1, cy=900, en=38, cn=44, a=a, typing=2.4, w=980)
         source(cv, '伯克希尔 2023 年致股东信（原文比较可口可乐与美国运通）', a, y=1462)
     # c1j：信任，怎么变成钱？
-    t0, t1 = S('c1j') - 0.3, CH['tk_ch1'][0] + 0.3
+    t0, t1 = S('c1j') - 0.3, CH['ch2'][0] + 0.3
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['ad89_gold'], cy=520, h=480, a=a, cap='美国运通金卡（1989 年广告）')
@@ -371,7 +371,7 @@ def four_party(cv, t, a, y, ks, labels=None, dim=1.0):
 
 def shot_ch2(cv, t):
     # c2a–c2b：四方模式
-    t0, t1 = S('c2a') - 0.3, S('c2c') - 0.2
+    t0, t1 = S('c2a') - 0.3, S('c2c') + 0.15
     a = A(t, t0, t1)
     if a > 0:
         if not pic(cv, ['terminal', 'contactless'], t, t0, t1, cy=520, h=480, a=a, cap='刷卡支付'):
@@ -396,7 +396,7 @@ def shot_ch2(cv, t):
         note(cv, '示意（行业通行结构）', 1380, a * 0.8, 20)
         source(cv, '四方模式为信用卡行业通行结构；本片概括', a * 0.7, y=1462)
     # c2c–c2d：闭环
-    t0, t1 = S('c2c') - 0.3, S('c2e') - 0.2
+    t0, t1 = S('c2c') - 0.3, S('c2e') + 0.15
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['lg_front', 'lg_window', 'lg_seats', 'lg_conf'], cy=520, h=480, a=a, cap='百夫长贵宾厅（2018）')
@@ -436,7 +436,7 @@ def shot_ch2(cv, t):
         note(cv, '2025 年；受理点含第三方收单、支付机构与数字钱包', 1400, a * 0.8, 20)
         source(cv, '美国运通 2025 Form 10-K：billed business $1,670B；86.6M proprietary cards；66.2M third-party cards；170M+ merchant locations', a, y=1462)
     # c2f–c2g：飞轮
-    t0, t1 = S('c2f') - 0.3, CH['tk_ch2'][0] + 0.3
+    t0, t1 = S('c2f') - 0.3, CH['ch3'][0] + 0.3
     a = A(t, t0, t1)
     if a > 0:
         tg = S('c2g') - 0.2
@@ -477,7 +477,7 @@ def shot_ch3(cv, t):
         big_num(cv, t, WT('c3a', '七百二十二亿'), '$722 亿', 1150, 140, a, sub='2025 年营收（扣除利息支出后）')
         source(cv, '美国运通 2025 年第四季度财报附表（Exhibit 99.2）', a, y=1462)
     # c3b–c3c：收入结构
-    t0, t1 = S('c3b') - 0.3, S('c3d') - 0.2
+    t0, t1 = S('c3b') - 0.3, S('c3d') + 0.15
     a = A(t, t0, t1)
     if a > 0:
         cv.text('2025 年营收从哪里来（亿美元）', W / 2, 340, 36, 'sans_med', col=CREAM, a=a)
@@ -584,7 +584,7 @@ def shot_ch3(cv, t):
         if k2 > 0: cv.text('这些钱，不是白来的', W / 2, 1290, 44, 'serif_black', col=CREAM, a=a * k2)
         source(cv, '运通 2025Q4 附表：Card Member rewards $18,409M；Card Member services $6,057M（合计 ≈ 营收 34%）', a, y=1462)
     # c3i：76 亿还给股东；回购让伯克希尔持股上升
-    t0, t1 = S('c3i') - 0.3, CH['tk_ch3'][0] + 0.3
+    t0, t1 = S('c3i') - 0.3, CH['ch4'][0] + 0.3
     a = A(t, t0, t1)
     if a > 0:
         k = max(appear(t, 'c3i', '七十六亿'), eo((t - t0 - 0.3) / 0.5) * 0)
@@ -686,7 +686,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4f')
     a = A(t, t0, t1)
     if a > 0:
-        seq(cv, t, t0, t1, ['lg_family', 'lg_seats'], cy=520, h=480, a=a, cap='百夫长贵宾厅（2018）')
+        seq(cv, t, t0, t1, ['lg_front', 'lg_seats'], cy=520, h=480, a=a, cap='百夫长贵宾厅（2018）')
         k = appear(t, 'c4f', '收年费的卡')
         if k > 0: cv.text('更多力气：收年费的卡', W / 2, 880, 44, 'serif_black', gold=True, a=a * k)
         ks = appear(t, 'c4f', '二零一八')
@@ -705,7 +705,7 @@ def shot_ch4(cv, t):
         if k > 0: chip(cv, '差不多三倍', W / 2, 1280, 44, a * k, col=GOLD_L)
         source(cv, '运通 2019Q4 财报附表（SEC EX-99.2：2018 年 net card fees $3,441M）；2025Q4 附表（$9,993M）', a, y=1462)
     # c4h：事后看的结果
-    t0, t1 = S('c4h') - 0.3, CH['tk_ch4'][0] + 0.3
+    t0, t1 = S('c4h') - 0.3, CH['ch5'][0] + 0.3
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['ad89_gold', 'ad88_card', 'lg_window'], cy=520, h=480, a=a, cap='运通卡（1989 / 1988 年广告）')
@@ -869,7 +869,7 @@ def shot_ch5(cv, t):
         qcard(cv, 'qplat', t, WT('c5j', '改版后') - 0.2, t1, cy=1100, en=34, cn=40, a=a, typing=1.0, w=920)
         source(cv, '美国运通 2025 年报·致股东信', a, y=1462)
     # c5k：面子请进门，里子留下来
-    t0, t1 = S('c5k') - 0.3, CH['tk_ch5'][0] + 0.3
+    t0, t1 = S('c5k') - 0.3, CH['ch6'][0] + 0.3
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['lg_family'], cy=520, h=480, a=a, cap='百夫长贵宾厅（2018）')
@@ -896,7 +896,7 @@ def risk_list(cv, t, a, cur, ks):
 
 
 def shot_ch6(cv, t):
-    t0, t1 = S('c6a') - 0.3, S('c6f') - 0.2
+    t0, t1 = S('c6a') - 0.3, S('c6f') + 0.15
     a = A(t, t0, t1)
     if a > 0:
         cur = 3 if t >= S('c6e') - 0.2 else 2 if t >= S('c6d') - 0.2 else 1 if t >= S('c6c') - 0.2 else 0 if t >= S('c6b') - 0.2 else -1
@@ -934,7 +934,7 @@ def shot_ch6(cv, t):
                3: '运通 2025 Form 10-K 风险因素'}.get(cur, '本片过渡')
         source(cv, src, a, y=1462)
     # c6f：三个数
-    t0, t1 = S('c6f') - 0.3, CH['tk_ch6'][0] + 0.3
+    t0, t1 = S('c6f') - 0.3, CH['ch7'][0] + 0.3
     a = A(t, t0, t1)
     if a > 0:
         cv.text('看运通，盯住三个数', W / 2, 420, 56, 'serif_black', gold=True, a=a * eo((t - t0 - 0.2) / 0.5))
@@ -947,7 +947,7 @@ def shot_ch6(cv, t):
 # ======================================================================== 第七章：三家公司，一个答案
 def shot_ch7(cv, t):
     # c7a–c7b：三家公司
-    t0, t1 = S('c7a') - 0.3, S('c7c') - 0.2
+    t0, t1 = S('c7a') - 0.3, S('c7c') + 0.15
     a = A(t, t0, t1)
     if a > 0:
         cols = [('喜诗糖果', '顾客愿意多付钱', '品牌定价权', WT('c7a', '喜诗糖果')),
