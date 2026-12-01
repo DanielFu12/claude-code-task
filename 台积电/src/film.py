@@ -115,15 +115,15 @@ def _card_w(t):
     return w
 
 
-def _feather(h, w, f=40):
-    y = np.minimum(np.arange(h) + 1, np.arange(h)[::-1] + 1)[:, None] / f
+def _feather(h, w, f=40, fb=None):
+    y = np.minimum((np.arange(h) + 1) / f, (np.arange(h)[::-1] + 1) / (fb or f))[:, None]
     x = np.minimum(np.arange(w) + 1, np.arange(w)[::-1] + 1)[None, :] / f
     return np.clip(np.minimum(y, x), 0, 1).astype(np.float32)
 
 
-def _paste(dst, src, x0, y0, a):
+def _paste(dst, src, x0, y0, a, fb=None):
     h, w = src.shape[:2]
-    m = (_feather(h, w) * a)[..., None]
+    m = (_feather(h, w, fb=fb) * a)[..., None]
     reg = dst[y0:y0 + h, x0:x0 + w]
     reg *= 1 - m; reg += src * m
 
@@ -153,9 +153,9 @@ def landscape(snap, t, i, fade):
     a_split = cl(1 - 2 * wc); a_card = cl(2 * wc - 1)          # 两种排版之间先淡出、再淡入（不叠在一起出现重影）
     if a_split > 0.001:                                      # 常规：左画窗 + 右解读
         a = a_split
-        L = _block(v, 246, 870, 0.955)                      # 画窗 + 署名（竖版 y 246–870，整宽，署名不截断）
-        R = _block(v, 852, 1500, 0.86, 40, 1040)            # 解读 + 出处（竖版 y 852–1500、x 40–1040）
-        _paste(out, L, 20, 176, a)
+        L = _block(v, 246, 884, 0.955)                      # 画窗 + 署名（竖版 y 246–884，整宽；下沿只留窄羽化，署名不被压暗）
+        R = _block(v, 852, 1560, 0.86, 40, 1040)            # 解读 + 出处（竖版 y 852–1560、x 40–1040；下沿留出羽化区，两行出处不被裁）
+        _paste(out, L, 20, 176, a, fb=4)
         _paste(out, R, HW - R.shape[1] - 20, 176 + (L.shape[0] - R.shape[0]) // 2, a)
     if a_card > 0.001:                                      # 片名、章节卡、片尾：中央大块
         C_ = _block(v, 400, 1500, 0.88)
