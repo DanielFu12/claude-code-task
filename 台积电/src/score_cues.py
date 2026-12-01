@@ -98,7 +98,8 @@ def plan():
     # ======== 第一章 快进快出：Ice Flow（144 拍，冷峻的拨奏）；章卡落在 0.89 s；“我不喜欢”前静默 → 43.76 s 的重音
     tl = WT('c1e', '我不喜欢')
     cue2('ice', ch('ch1') - 0.02, tl - G, (ch('ch1'), 0.89), (tl, 43.76), fi=0.01, fo=0.10, db=-2.0, hit=True)
-    cue2('ice', tl - 0.02, ch('ch2') + 0.3, (ch('ch1'), 0.89), (tl, 43.76), fi=0.01, fo=1.0, db=0.0, hit=True)
+    cue2('ice', tl - 0.02, ch('ch2') + 0.3, (ch('ch1'), 0.89), (tl, 43.76), fi=0.01, fo=1.0, db=0.0)
+    HITS.append(round(tl, 3))
     # ======== 第二章 台积电从哪来：Atlantean Twilight（空灵、慢慢展开）；“二纳米”前静默 → 98.88 s 的乐队进入
     t2n = WT('c2e', '二纳米')
     cue('atlantean', ch('ch2') - 0.02, t2n - G, (ch('ch2'), 10.80), fi=0.3, fo=0.10, db=11.0, hit=True)
@@ -143,8 +144,8 @@ def plan():
     cue2('cleansoul', ch('ch7') - 0.02, k2 + 0.15, A1, A2, fi=0.02, fo=0.3, db=6.0, hit=True)
     cue2('cleansoul', k2 - 0.15, k3 + 0.15, A1, A2, fi=0.3, fo=0.3, db=9.0)
     cue2('cleansoul', k3 - 0.15, te - G, A1, A2, fi=0.3, fo=0.10, db=12.0)
-    cue2('cleansoul', te - 0.02, S('p1') - 0.2, A1, A2, fi=0.01, fo=0.6, db=6.0, hit=True)
-    HITS.extend([round(k2, 3), round(k3, 3)])
+    cue2('cleansoul', te - 0.02, S('p1') - 0.2, A1, A2, fi=0.01, fo=0.6, db=6.0)
+    HITS.extend([round(k2, 3), round(k3, 3), round(te, 3)])
     # ======== 下期预告：第一章的 Ice Flow 回来；logo 落在 89.18 s 的重新进入
     logo = TL['logo']
     cue2('ice', S('p1') - 0.3, TL['total'] + 0.5, (S('p1') - 0.3, 68.61), (logo, 89.18), fi=0.5, fo=3.0, db=0.0)
