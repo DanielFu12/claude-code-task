@@ -210,7 +210,7 @@
 影像只取画面、不用原声，画面上逐镜署名；第一季回顾片段取自本系列成片（只取画面，裁掉原片角标）。照片：
 - `c_moody1903`：John Moody (financial analyst) 1903.jpg，Scherer, New York，Public domain，https://commons.wikimedia.org/wiki/File:John_Moody_%28financial_analyst%29_1903.jpg
 - `c_rrgroups`：Greater Steam Railroad Groups, 1904.jpg，John Moody，Public domain，https://commons.wikimedia.org/wiki/File:Greater_Steam_Railroad_Groups%2C_1904.jpg
-- `c_obama_buffett`：President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg，.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;c，Public domain，https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg
+- `c_obama_buffett`：President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg，The White House，Public domain，https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg
 - `c_buffett_2010`：Warren Buffett in 2010.jpg，USA White House，Public domain，https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg
 - `c_7wtc`：7 World Trade Center 2024.jpg，Kidfly182，CC BY 4.0，https://commons.wikimedia.org/wiki/File:7_World_Trade_Center_2024.jpg
 - `c_foreclosure`：Foreclosure sign.jpeg，Casey Serin，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Foreclosure_sign.jpeg

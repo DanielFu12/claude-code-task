@@ -11,7 +11,7 @@
  "c_obama_buffett": {
   "file": "President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg",
-  "artist": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;c",
+  "artist": "The White House",
   "license": "Public domain",
   "use": "巴菲特在白宫（2010-07-14，白宫官方照片）",
   "date": "Taken on 14 July 2010, 11:21"
@@ -43,7 +43,7 @@
  "c_morris_mit": {
   "file": "Morris Chang 1951 MIT yearbook portrait.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Morris_Chang_1951_MIT_yearbook_portrait.jpg",
-  "artist": "Unknown author Unknown author",
+  "artist": "作者不详",
   "license": "Public domain",
   "use": "张忠谋（1951 年麻省理工学院年鉴照片）",
   "date": "1951"
@@ -51,10 +51,11 @@
  "c_morris": {
   "file": "Morris Chang 2018-11-12.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Morris_Chang_2018-11-12.jpg",
-  "artist": "Mori / Office of the President (中華民國總統府)",
+  "artist": "Mori / Office of the President",
   "license": "CC BY 2.0",
   "use": "张忠谋（2018）",
-  "date": "12 November 2018, 10:04:34"
+  "date": "12 November 2018, 10:04:34",
+  "credit": "Mori / Office of the President"
  },
  "c_wafer12": {
   "file": "12-inch silicon wafer.jpg",
@@ -75,7 +76,7 @@
  "c_cleanroom": {
   "file": "Semiconductor clean room.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Semiconductor_clean_room.jpg",
-  "artist": "Aileen Devlin/ Jefferson Lab from Newport News, USA",
+  "artist": "Aileen Devlin / Jefferson Lab",
   "license": "Public domain",
   "use": "半导体无尘室",
   "date": "14 December 2022, 10:01"
@@ -155,7 +156,7 @@
  "c_cleanroom2": {
   "file": "Clean room.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Clean_room.jpg",
-  "artist": "Uploaded by Duk 08:45, 16 Feb 2005 (UTC)",
+  "artist": "",
   "license": "Public domain",
   "use": "无尘室",
   "date": "1 May 2004"
@@ -171,7 +172,7 @@
  "c_taiwan_modis": {
   "file": "Taiwan NASA Terra MODIS 23791.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Taiwan_NASA_Terra_MODIS_23791.jpg",
-  "artist": "Jeff Schmaltz, MODIS Rapid Response Team, NASA/GSFC",
+  "artist": "Jeff Schmaltz / NASA GSFC",
   "license": "Public domain",
   "use": "台湾卫星图（NASA）",
   "date": "15 December 2002"

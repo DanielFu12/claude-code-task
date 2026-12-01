@@ -190,7 +190,7 @@
 
 影像只取画面、不用原声，画面上逐镜署名；回顾片段 `s1_japan` 取自本系列《东京下注——巴菲特与日本五大商社》成片（只取画面，画面标「回顾 · 日本商社」）。1942 年影片只取不带其他公司字样的镜头。照片：
 - `c_buffett_2010`：Warren Buffett in 2010.jpg，USA White House，Public domain，https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg
-- `c_obama_buffett`：President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg，.mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;font-size:95%;text-align:start;c，Public domain，https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg
+- `c_obama_buffett`：President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg，The White House，Public domain，https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg
 - `c_lehman`：Lehman Brothers-NYC-20080915.jpg，Robert Scoble，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Lehman_Brothers-NYC-20080915.jpg
 - `c_buffett_ku`：Warren Buffett KU Visit.jpg，Mark Hirschey，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg
 - `c_munger`：Charlie Munger.jpg，Nick，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Charlie_Munger.jpg
