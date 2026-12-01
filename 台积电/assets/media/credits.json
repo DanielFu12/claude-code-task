@@ -159,5 +159,13 @@
   "license": "Public domain",
   "use": "无尘室",
   "date": "1 May 2004"
+ },
+ "c_intel_fab": {
+  "file": "Intel Fab 12, Fab 22, Fab 32.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Intel_Fab_12%2C_Fab_22%2C_Fab_32.jpg",
+  "artist": "neepster",
+  "license": "CC BY-SA 2.0",
+  "use": "英特尔在亚利桑那州的晶圆厂",
+  "date": "19 August 2007, 11:05:00"
  }
 }
