@@ -8,6 +8,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
+cv2.setNumThreads(1)          # 4 个渲染进程并行：每个进程单线程，避免线程争抢
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 FONT_DIR = os.path.join(ROOT, 'fonts')
@@ -228,7 +229,7 @@ class Canvas:
             self.add(col_img, m * a, x0, y0, glow)
         else:
             self.over(col_img, m * a, x0, y0)
-            if glow: self.add(col_img, m * a * 0, x0, y0); self._glow(col_img, m * a * glow, x0, y0)
+            if glow: self._glow(col_img, m * a * glow * 0.45, x0, y0)          # v4：文字辉光减半，字更利落
         return w
 
     def _glow(self, rgb, a, x0, y0):
@@ -363,14 +364,14 @@ def bloom(src, k=1.0):
     s2 = cv2.resize(src, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
     s8 = cv2.resize(s2, (W // 8, H // 8), interpolation=cv2.INTER_AREA)
     s32 = cv2.resize(s8, (W // 32, H // 32), interpolation=cv2.INTER_AREA)
-    b = cv2.resize(cv2.GaussianBlur(s2, (0, 0), 3), (W, H)) * 0.35 \
-        + cv2.resize(cv2.GaussianBlur(s8, (0, 0), 3), (W, H)) * 0.45 \
+    b = cv2.resize(cv2.GaussianBlur(s2, (0, 0), 3), (W, H)) * 0.12 \
+        + cv2.resize(cv2.GaussianBlur(s8, (0, 0), 3), (W, H)) * 0.32 \
         + cv2.resize(cv2.GaussianBlur(s32, (0, 0), 2.5), (W, H)) * 0.35
     return b * k
 
 
 HUD = None
-def finish(cv, frame_idx, bloom_k=1.0, grain=0.018, vig=True, hud_alpha=1.0, fade=1.0, post=None):
+def finish(cv, frame_idx, bloom_k=1.0, grain=0.0, vig=True, hud_alpha=1.0, fade=1.0, post=None):
     """合成：线条层 + 辉光 + 色调映射 + 暗角 + 颗粒 + 品牌角标 → uint8"""
     global HUD
     img = cv.img
@@ -380,12 +381,13 @@ def finish(cv, frame_idx, bloom_k=1.0, grain=0.018, vig=True, hud_alpha=1.0, fad
     if bloom_k > 0 and cv.glow.any():
         img = img + bloom(cv.glow, bloom_k)
     # 柔肩色调映射：高光不硬切
-    img = np.where(img > 0.82, 0.82 + 0.18 * (1 - np.exp(-(img - 0.82) / 0.18)), img)
+    hm = img > 0.82                                              # 只在高光像素上算指数（渲染提速）
+    if hm.any(): img[hm] = 0.82 + 0.18 * (1 - np.exp(-(img[hm] - 0.82) / 0.18))
     if vig: img = img * vignette()
     if grain > 0:
         g = _grain_tiles()[frame_idx % 8]
         g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
-        lum = img.mean(2, keepdims=True)
+        lum = cv2.cvtColor(np.ascontiguousarray(img, np.float32), cv2.COLOR_RGB2GRAY)[..., None]
         img = img + g[..., None] * grain * (0.35 + 0.65 * np.sqrt(np.clip(lum, 0, 1)))
     if post is not None: post(img)
     img *= fade

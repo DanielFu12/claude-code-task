@@ -68,10 +68,39 @@ w('\n影像只取画面、不用原声（原声段落除外），画面上逐镜
 for k, v in CR.items():
     w(f'- `{k}`：{v.get("title") or v.get("file")}，{v.get("artist", "")}，{v.get("license", "")}，{v["page"]}')
 w('\n## 声音\n')
-w('- 旁白：豆包语音合成 2.0（刘飞音色），逐段整读；离线中文识别逐句回听核对（`src/check_lines.py`），英文专名另用英文识别复核。')
-w('- 配乐：本期原创，程序作曲（`src/music.py`），FluidSynth + FluidR3 GM 音色库渲染。全片统一小节网格：片名、股价跌到“三十七美元”、“闭环”、'
-  '“三点八美元”、“不再续约”、“里子把人留下来”与片尾 logo 处卡点，每章要点卡期间上扬、章节号亮起时重拍；原声下只留铺底。')
-w('- 原声：影像原片音轨，整段响度对齐旁白，原声下配乐再压低。除原声外，不模仿、不合成任何真实人物的声音。')
+w('- 旁白（按第二季标准重做，`docs/旁白一致性与自然衔接.md`）：豆包语音合成 3.0（刘飞 3.0 音色 multi_male_liufei2_v3_uranus_bigtts；2.0 接口自 2026-11-26 起不再可用），'
+  '每章一条录完（章内不拼接，章与章只在章节卡处相接），另逐句合成参考音频只用于对齐（`src/tts_take.py`）；拉平长文本音高漂移、逐句子序列 DTW 在停顿正中切句，对齐校验全部通过（`src/voice_build.py`）。')
+w('  - 一致性：`src/pitch_level.py` 把各章音高中位数找平到全篇中位数 ±0.3 个半音以内（第一、二、七章分别平移 −0.50、−1.00、−0.38 个半音，PSOLA，不改共振峰与时长），'
+  '再把各章响度找平（整章一个增益，±1 dB 以内）；找平后各章音高中位数最大相差 0.47 个半音（`src/voice_check.py`，要求 < 1.5），有声语速 5.0–5.8 字/秒，谐噪比修正后不降反升（10.07 → 10.63 dB）。')
+w('  - 逐句核对：离线中文识别（`src/check_vo.py`）回听全部 59 句，差异均为同音字或英文专名（里/李、得/的、它/他、百夫长/百富涨、Resy 等），没有漏读、多读。')
+w('- 原声：影像原片音轨，单独一轨、不压缩不加混响，整段响度对齐旁白，原声下配乐再压低。除原声外，不模仿、不合成任何真实人物的声音。')
+w('- 成片：竖版 1080×1920 与横版 1920×1080 两条（同一次渲染、同一条音轨；横版按画面内容切换排版：有影像画窗时左画窗 + 右解读，整屏图表居中，原声段落左采访、右原话，见 `src/film.py` 的 landscape）。不再输出预览版，成片不入库。')
+import score_cues as SC
+SC.CUES.clear(); SC.HITS.clear(); SC.plan()
+_hn = [('h3', '百分之二十二点一', '“百分之二十二点一”'), ('c1e', '三十七美元', '股价跌到“三十七美元”'), ('c1g', '照用不误', '“照用不误”'),
+       ('c2c', '闭环', '“闭环”'), ('c3e', '三点八美元', '“三点八美元”'), ('c4c', '不再续约', '“不再续约”'), ('c4g', '差不多三倍', '“差不多三倍”'),
+       ('c5k', '里子把人留下来', '“里子把人留下来”')]
+HITNAME = {round(SC.WT(i, w_), 3): lab for i, w_, lab in _hn}
+HITNAME.update({round(TL['chapters']['title'][0], 3): '片名', round(TL['logo'], 3): '片尾 logo'})
+HITNAME.update({round(TL['chapters'][c][0], 3): '第' + '一二三四五六七'[int(c[2]) - 1] + '章章节卡' for c in ('ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7')})
+HITNAME.update({round(SEG['c6f']['start'], 3): '“三个数”', round(TL['chapters']['ch2'][0] + 0.6, 3): '第二章章节卡（章节号亮起）'})
+used = sorted({c['name'] for c in SC.CUES})
+w('- 配乐（`src/score_cues.py`，按第二季标准重做，取代第一版的程序作曲）：用高质量授权音乐按旁白剪辑、卡点。先做了开场 100 秒的小样（`配乐小样_美国运通_开场.m4a`）。曲目全部出自 **Kevin MacLeod（incompetech.com），授权 CC BY 4.0**（可商用，需署名；片尾已署名）：'
+  + '、'.join('《' + SC.TRACKS[n][0][:-4] + '》' for n in used) + '。')
+w('  - 做法：每章按情绪换一首曲子（开场暗涌 → 丑闻悬疑 → 信任回暖 → 闭环明亮 → 账本推进 → 谈判暗流 → 重新出发 → 贵宾厅的从容 → 风险的冷静 → 收官的宏大）；每段把曲子的某一段放到时间线上，两个锚点之间最多变速 ±3%（ffmpeg atempo），'
+  '让曲子里的齐奏或段落进入正好落在关键词、章节卡和片尾 logo 上；重拍前留 0.4 秒真正的静默；巴菲特原声与引语卡下只留铺底；同一首曲子的同一段不重复使用；每段曲子先按自身响度对齐，再按能量曲线加减。')
+w('  - 自检：全片配乐按 2 秒窗口统计能量，没有连续 20 秒起伏小于 2 dB 的平直段（`docs/配乐能量曲线.png`）；说话时旁白比配乐高约 11 LU（实测 11.3 LU）；母带 −14 LUFS、峰值 −1 dBFS。')
+w('\n### 配乐分段表\n')
+w('| 时间线 | 曲目 | 曲中段落 | 变速 |'); w('|---|---|---|---|')
+for c in SC.CUES:
+    w(f"| {ts(c['Ta'])}–{ts(c['Tb'])} | {SC.TRACKS[c['name']][0][:-4]} | {c['ta']:.1f}–{c['tb']:.1f} s | {(c['rate'] - 1) * 100:+.1f}% |")
+w('\n### 卡点表（重拍与画面同帧）\n')
+w('| 时间 | 落点 |'); w('|---|---|')
+for h in sorted(set(SC.HITS)):
+    w(f'| {ts(h)} | {HITNAME.get(round(h, 3), "")} |')
+w('')
+w('- 混音（`src/audio_mix.py`）：旁白 70 Hz 高通、2.2:1 轻压缩、很淡的短混响与 −64 dBFS 噪底；配乐保留自身起伏（各章只做 ±3 dB 内的校平）；'
+  '闪避放在最后一步（−10.5 dB，人声频段再 −3 dB，只有大重拍短暂放开），原声下再压 4 dB；线性增益到 −14 LUFS 并限峰。')
 open(os.path.join(ROOT, 'docs', 'SOURCES.md'), 'w').write('\n'.join(out) + '\n')
 print('docs/SOURCES.md', len(out), 'lines')
 
@@ -79,7 +108,7 @@ print('docs/SOURCES.md', len(out), 'lines')
 # ------------------------------------------------------------------ docs/脚本.md：旁白全文（含时间戳与原声）
 SOT_NAME = {'cnbc': 'CNBC Squawk Box · Becky Quick 专访巴菲特 · 2026-07-15'}
 o = []; w = o.append
-w('# 《银行赚 13%，它凭什么赚 30%？——巴菲特持有三十年的美国运通》旁白脚本（第七期）\n')
+w('# 《银行赚 13%，它凭什么赚 30%？——巴菲特持有三十年的美国运通》旁白脚本（第一季收官一期，按第二季标准重做）\n')
 w(f'片长 {ts(TL["total"])}。出处见 `docs/SOURCES.md`，核实过程与参考脚本勘误见 `research/核实笔记.md`。\n')
 CHE = {c[0]: c for c in CHAPTERS}
 cur = None
@@ -97,3 +126,19 @@ w(f'\n## 片尾（{ts(TL["chapters"]["end"][0])}）\n')
 w('- 无旁白：落版字化作粒子，汇聚成「巴芒价值」logo。')
 open(os.path.join(ROOT, 'docs', '脚本.md'), 'w').write('\n'.join(o) + '\n')
 print('docs/脚本.md', len(o), 'lines')
+
+
+# ------------------------------------------------------------------ 配乐能量曲线（制作宪章 三.3：自检要量化）
+import numpy as np, soundfile as sf
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+m, sr = sf.read(os.path.join(work, 'music', 'score_raw.wav')); m = m.mean(1) if m.ndim > 1 else m
+tt = np.arange(0, len(m) / sr - 2, 1.0)
+db = [20 * np.log10(np.sqrt(np.mean(m[int(t * sr):int((t + 2) * sr)] ** 2)) + 1e-6) for t in tt]
+fig, ax = plt.subplots(figsize=(14, 3.2), dpi=120)
+ax.plot(tt, db, color='#d9a441', lw=1.4)
+for h in sorted(set(SC.HITS)): ax.axvline(h, color='#c0392b', lw=0.8, alpha=0.6)
+for k, (a_, b_) in TL['chapters'].items():
+    ax.axvspan(a_, a_ + 0.01, color='#555'); ax.text(a_ + 1, max(db) + 1, k, fontsize=7, color='#333')
+ax.set_xlim(0, tt[-1]); ax.set_ylim(-45, max(db) + 4); ax.set_xlabel('s'); ax.set_ylabel('dB (2 s RMS)')
+ax.set_title('Music energy curve (red lines = hit points)')
+fig.tight_layout(); fig.savefig(os.path.join(ROOT, 'docs', '配乐能量曲线.png')); print('docs/配乐能量曲线.png')

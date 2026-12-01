@@ -1,4 +1,4 @@
-"""第四期（谷歌）沿用第三期 media.py。真实影像素材：照片（Ken Burns 推拉）与视频片段（逐帧解码），全部来自 Wikimedia Commons 的公有领域 / CC 授权素材，
+"""第八期沿用前几期的 media.py。真实影像素材：照片（Ken Burns 推拉）与视频片段（逐帧解码），来自美国国会图书馆、archive.org、Wikimedia Commons 的公有领域 / CC 授权素材与文件影像，
 作者与授权写在 assets/media/credits.json，画面上以小字署名，片尾与 SOURCES.md 汇总。
 
 两种构图：
@@ -76,7 +76,10 @@ def credit_text(name):
     if name in IA: return '影像：' + IA[name]['source']
     c = CREDITS.get(name.split('#')[0])
     if not c: return ''
-    if c.get('via'): return '图片：' + c['via']                 # 新闻图片：注明刊发媒体
+    if c.get('via'): return '影像：' + c['via']                 # 文件影像 / 新闻图片：注明出处
+    if 'loc.gov' in (c.get('page') or ''):                      # 美国国会图书馆（公有领域）
+        art = (c.get('artist') or '').split(',')[0].strip()
+        return f'{art} · 美国国会图书馆' if art else '美国国会图书馆'
     art = (c.get('artist') or '').replace('\n', ' ').strip()
     if art.startswith('http') or 'flickr.com' in art: art = (c.get('credit') or '').strip() if not (c.get('credit') or '').startswith('http') else ''
     if art.lower() in ('own work', '') or art.startswith('http'): art = ''
@@ -99,7 +102,14 @@ def _crop(src, w, h, z, fx, fy, px=0.0, py=0.0):
     cw, chh = w / s, h / s
     ox = cl(fx * iw - cw / 2 + px * iw, 0, max(iw - cw, 0)); oy = cl(fy * ih - chh / 2 + py * ih, 0, max(ih - chh, 0))
     M = np.array([[s, 0, -ox * s], [0, s, -oy * s]], np.float32)
-    return cv2.warpAffine(src, M, (int(w), int(h)), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if s <= 1.15:
+        return cv2.warpAffine(src, M, (int(w), int(h)), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    # v4：低清素材放大时用 Lanczos 插值 + 按放大倍数的反锐化，画面不发糊
+    out = cv2.warpAffine(src, M, (int(w), int(h)), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+    if w >= 300:
+        sig = min(0.6 + 0.5 * s, 2.2); amt = min(0.35 + 0.18 * s, 0.9)
+        out = np.clip(out + (out - cv2.GaussianBlur(out, (0, 0), sig)) * amt, 0, 1)
+    return out
 
 
 _grad = {}
@@ -176,9 +186,21 @@ def full(cv, name, t, t0, t1, z0=1.04, z1=1.14, focus=(0.5, 0.5), pan=(0, 0, 0, 
     return al
 
 
+BD = []          # 本帧画窗登记的“氛围背景”（同一画面放大、虚化、压暗，铺满整屏），由 film.py 在下一帧最底层画出
+
+
+def backdrop_register(src, al, focus=(0.5, 0.5)):
+    """登记一张氛围背景：只存 1/10 分辨率的虚化小图，代价很小"""
+    if al <= 0.01 or src is None: return
+    small = _crop(src, W // 10, H // 10, 1.2, focus[0], focus[1])
+    lum = float(np.mean(small))
+    if lum > 0.5: al *= max(0.25, 1.0 - (lum - 0.5) * 2.5)       # 白底字卡、亮纸张：氛围背景减弱，免得铺出一大片发灰的虚影
+    BD.append((cv2.GaussianBlur(small, (0, 0), 3.0), float(al)))
+
+
 def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0,
           fi=0.6, fo=0.6, warm=0.25, sat=0.85, src_t0=0.0, speed=1.0, bg=False, credit=True, cap=None, border=True, bw=False,
-          fit='cover', hold=False):
+          fit='cover', hold=False, cx=None):
     """窗口构图：清晰的画面放在中部，背后同一画面虚化放大并压暗。
     hold=True：画面本身不淡出（由压在上面的下一段素材淡入完成叠化，中间不掉黑），只有署名文字淡出"""
     al = env(t, t0, t1, fi, fo) * a
@@ -191,6 +213,7 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
     src, isv = source_frame(name, t, t0, src_t0, speed)
     if src is None: return 0.0
     p = eio((t - t0) / max(t1 - t0, 1e-3))
+    if w >= 700 and h >= 300: backdrop_register(src, al, focus)
     if bg:
         small = _crop(src, W // 8, H // 8, 1.15, focus[0], focus[1])
         b = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.0), (W, H), interpolation=cv2.INTER_LINEAR)
@@ -211,7 +234,7 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
         fr = _crop(src, w, h, z, focus[0], focus[1], lerp(pan[0], pan[2], p), lerp(pan[1], pan[3], p))
     if bw: g = fr @ np.array([0.3, 0.59, 0.11], np.float32); fr = np.repeat(g[..., None], 3, 2)
     fr = grade(fr, warm, sat)
-    x0, y0 = W / 2 - w / 2, cy - h / 2
+    x0, y0 = (W / 2 if cx is None else cx) - w / 2, cy - h / 2
     # 柔和投影
     sh = np.zeros((int(h) + 80, int(w) + 80), np.float32); sh[40:-40, 40:-40] = 1
     sh = cv2.GaussianBlur(sh, (0, 0), 18) * 0.6 * al
@@ -220,7 +243,7 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
     if border: cv.rrect(x0 - 1, y0 - 1, x0 + w + 1, y0 + h + 1, 2, GOLD_D, al * 0.5, fill=False, th=2)
     if credit:
         txt = (cap + ' · ' if cap else '') + credit_text(name)
-        cv.text(txt, W / 2, y0 + h + 30, 19, 'sans_light', col=(0.62, 0.60, 0.58), a=al_c * 0.9)
+        cv.text(txt, x0 + w / 2, y0 + h + 30, 19, 'sans_light', col=(0.62, 0.60, 0.58), a=al_c * 0.9)
     return al_c
 
 
