@@ -67,5 +67,25 @@
   "license": "CC BY-SA 4.0",
   "artist": "Tyg728",
   "date": ""
+ },
+ "buffalo": {
+  "file": "File:Downtown skyline from Ohio Street, Buffalo, New York - 20200404.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Downtown_skyline_from_Ohio_Street%2C_Buffalo%2C_New_York_-_20200404.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Andre Carrotflower",
+  "date": ""
+ },
+ "v_press_v2": {
+  "file": "The 910 ton printing presses at the Las Vegas Review-Journal were the largest in the world when installed in 2000.webm",
+  "artist": "Harrison Keely",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:The_910_ton_printing_presses_at_the_Las_Vegas_Review-Journal_were_the_largest_in_the_world_when_installed_in_2000.webm"
+ },
+ "tower": {
+  "file": "File:Ice and Snow World (Ice and Snow Sculpture Festival) 3 Cell Tower by China Tower.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ice_and_Snow_World_%28Ice_and_Snow_Sculpture_Festival%29_3_Cell_Tower_by_China_Tower.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "闫恩铭 / Enming Yan",
+  "date": ""
  }
 }
