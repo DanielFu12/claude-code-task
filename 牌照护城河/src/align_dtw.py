@@ -33,11 +33,11 @@ def voiced(c): return c not in PUNCT
 def ref_line(lid):
     t = TXT[lid]; h = hashlib.md5((t + '|ref|%s' % SPEED).encode()).hexdigest()[:12]
     mp3 = os.path.join(REF, h + '.mp3'); js = mp3.replace('.mp3', '.json')
-    for _ in range(4):
+    for _ in range(3):   # 单句很短，时间戳几乎总是完整；最多重试 2 次
         if os.path.exists(js):
             w = json.load(open(js))
             if sum(len(x[0]) for x in w) >= 0.97 * len(t.replace(' ', '')): return mp3, w
-        json.dump(synth(t, mp3, voice_settings={'speed': SPEED}), open(js, 'w'), ensure_ascii=False)
+        json.dump(synth(t, mp3, tag='ref:' + lid, voice_settings={'speed': SPEED}), open(js, 'w'), ensure_ascii=False)
     raise RuntimeError('参考录音时间戳仍不完整：' + lid)
 
 

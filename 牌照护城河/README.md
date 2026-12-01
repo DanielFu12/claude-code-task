@@ -46,12 +46,12 @@
 ```
 
 依赖：ffmpeg、fluidsynth（FluidR3_GM 音色库）、python3（numpy、opencv-python-headless、pillow、soundfile、scipy、pretty_midi、pyloudnorm、fonttools、parselmouth、librosa）。
-旁白请求 `voice.cn-beijing.volces.com`，API Key 由环境网络代理注入；合成结果按文本哈希缓存在 `work/vo_takes/`。时间戳不完整时，先跑 `python3 src/align_dtw.py work 12`，再 `NOSYN=1 LCAP=4 WIN=25 python3 src/tts_single.py work 12`。
+旁白请求 `voice.cn-beijing.volces.com`，API Key 由环境网络代理注入；合成结果按文本哈希缓存在 `work/vo_takes/`。时间戳不完整时 `tts_single.py` 会自动调用 `align_dtw.py` 补全，不再重合成。
 
 | 文件 | 作用 |
 |---|---|
 | `src/script.py` | 旁白脚本：配音文本（数字口语化、多音字改写、句末一律带标点）、字幕文本、句前留白、语速 1.10 |
-| `src/tts.py` / `src/tts_single.py` / `src/voice_qc_single.py` / `src/align_dtw.py` | Seed-TTS 3.0；整篇一次合成多条择优 + 残余漂移小幅修正；验收；时间戳补全 |
+| `src/tts.py` / `src/tts_single.py` / `src/voice_qc_single.py` / `src/align_dtw.py` / `src/tts_patch.py` | Seed-TTS 3.0（每次请求记账到 `work/tts_usage.tsv`）；整篇一次合成、逐条达标即停 + 残余漂移小幅修正（第 10 期起的新流程，本期成片仍是旧流程的 12 选 1）；验收；时间戳补全；成片后局部修补 |
 | `src/timeline.py` | 句子排布、章节句首对齐 96 BPM 节拍；`WT(句, '词')` 取某个词的发声时刻 |
 | `src/music.py` / `src/mix.py` | 程序作曲（`drive()` 持续律动、`riser()` 章前渐强、`stab()` 重拍）+ `hits.json`；旁白处理、配乐闪避、−14 LUFS |
 | `src/video.py` / `src/video_h.py` | 竖版 / 横版分镜（20 个场景，覆盖 46 句）；`tollgate()` 收费闸口、`area_box()` 面积；`media()` 视频播完前交叉淡化到照片、左下角素材说明 `CAPS` |

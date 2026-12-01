@@ -21,12 +21,9 @@ hnr = [call(call(snd.extract_part(a, min(a + 60, snd.duration)), 'To Harmonicity
 s_ = [w[1] for w in win]; d_ = [w[2] for w in win]
 print('60 秒窗音高范围 %.2f 半音；斜率 %+.2f 半音/分；窗响度范围 %.2f dB；HNR/分 %s' % (max(s_) - min(s_), np.polyfit(T / 60, st, 1)[0], max(d_) - min(d_), ' '.join('%.1f' % h for h in hnr)))
 adj = np.abs(np.diff(st)); print('相邻句音高差：中位 %.2f、90%% 分位 %.2f 半音' % (np.median(adj), np.percentile(adj, 90)))
-# 切句检查：首字时间戳之前若有“一截声音 + ≥0.1 秒静音”，就是上一句的句尾字被切过来了（第 03 期 07:02 的“值”）
+# 切句检查：句首字之前若有“一截声音 + 静音”，就是上一句的句尾字被切过来了（第 03 期 07:02 的“值”）；门槛相对于底噪
 import json
-vo = json.load(open(os.path.join(WORK, 'vo.json'))); leak = []
-for lid in ids[1:]:
-    y, sr = sf.read(os.path.join(WORK, 'vo', lid + '.wav')); h = int(0.01 * sr)
-    seg = y[int(0.012 * sr):int(max(0.02, vo[lid]['speech'][0] - 0.08) * sr)]
-    d = np.array([20 * np.log10(np.sqrt(np.mean(seg[p:p + h] ** 2)) + 1e-9) for p in range(0, len(seg) - h, h)])
-    if len(d) > 12 and d[:4].max() > -40 and (d < -44).sum() >= 10: leak.append(lid)
-print('切句检查：' + ('句首带上一句尾巴 → ' + ' '.join(leak) if leak else '0 处'))
+from tts_chunks import leak
+vo = json.load(open(os.path.join(WORK, 'vo.json')))
+bad = [lid for lid in ids[1:] if leak(*sf.read(os.path.join(WORK, 'vo', lid + '.wav')), vo[lid]['speech'][0])]
+print('切句检查：' + ('句首带上一句尾巴 → ' + ' '.join(bad) if bad else '0 处'))

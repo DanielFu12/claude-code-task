@@ -24,10 +24,10 @@ def build(work):
         t += BREAK.get(lid, 0.0)
         if lid in SNAP:  # 章节句首（第一个发声字）对齐半小节
             sp = vo[lid]["speech"][0]; g = BEAT
-            k = -(-(t + sp) // g); t = k * g - sp
+            k = -(-(t + sp - 1e-6) // g); t = k * g - sp
         segs.append(dict(id=lid, start=round(t, 4), dur=vo[lid]['dur'], speech=vo[lid]['speech'],
                          chars=vo[lid]['chars'], sub=vo[lid]['sub'], text=vo[lid]['text']))
-        t += vo[lid]['dur']
+        t += vo[lid].get('adv', vo[lid]['dur'])   # adv：局部修补后，新旧时长差在这句后面的停顿里消化（tts_patch.py）
     total = t + OUTRO
     ch = []
     for i, (lid, name, en) in enumerate(CHAPTERS):
