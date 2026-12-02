@@ -4,7 +4,7 @@
   冷开场   巴菲特原声“年报不是推销文件”：2017 年 HBO 采访真实影像 + 英文逐词字幕 + 中文译文 + 声波
   片名     巴菲特 / 十大投资失误
   十个案例 每个 4 小节（所罗门兄弟 5 小节）：
-           序号与公司名逐字出现 → 两句背景 → 代价模块（投入 → 结果，右侧是损失比例或巴菲特本人的评语）→ 第一性原理
+           序号与公司名逐字出现 → 两句背景 → 代价模块（投入 → 结果，右侧是损失比例或巴菲特本人的评语）→ 投资教训
            上方是真实照片；所罗门兄弟段换成 1991 年巴菲特在国会作证的真实影像；
            德克斯特、通用再保险两段是“付出的伯克希尔股票”示意卡
            底部常驻动态时间轴 1950—2025，当前案例的年份点亮
@@ -49,60 +49,63 @@ CASES = {
                     note='1985年7月，伯克希尔关闭了纺织业务',
                     wis='便宜买进一门注定衰落的生意，买到的是它的麻烦：价格救不了夕阳行业。'),
     'salomon': dict(n='02', zh='所罗门兄弟', en='SALOMON BROTHERS', yr='1987 — 1991', year=1987, voice='ruthless', footage='salomon',
-                    foot_cap='1991年9月4日，出任所罗门临时董事长的巴菲特在美国众议院作证（C-SPAN）',
-                    inv=(7, '{:.0f}亿美元', '1987年买入9%可转换优先股'), out=(1500, '{:,.0f}亿美元', '丑闻爆发时公司的负债'),
-                    tags=('投入', '负债'), verdict=('“险些酿成灾难”', '巴菲特，2022年致股东信'),
+                    foot_cap='1991年9月4日，出任临时董事长的巴菲特在众议院作证（C-SPAN）· 1997年所罗门并入旅行者集团',
+                    inv=(7, '{:.0f}亿美元', '1987年买入9%可转换优先股'), out=(1500, '{:,.0f}亿美元', '丑闻爆发时所罗门的负债'),
+                    tags=('投入', '风险'), verdict=('“险些酿成灾难”', '巴菲特，2022年致股东信'),
                     wis='钱亏了还能再赚，声誉丢了就回不来。'),
-    'usair': dict(n='03', zh='全美航空', en='USAIR', yr='1989', year=1989, photo='usair', cap='全美航空的波音737（1989年6月，迈阿密）',
-                  story=['1989年，他用3.58亿美元买入全美航空的优先股；', '1990—1994年，公司累计亏损24亿美元。'],
-                  inv=(3.58, '{:.2f}亿美元', '9.25%优先股'), out=(8950, '{:,.0f}万美元', '减记后的账面价值'),
-                  tags=('投入', '减记'), loss=(75, '{:.0f}', '%', '−', '减记幅度'),
-                  note='1996年后航空业回暖、补发股息，这笔钱才侥幸保住',
-                  wis='成本刚性、价格透明、竞争惨烈：条款再好的优先股，也保护不了一门坏生意。'),
-    'dexter': dict(n='04', zh='德克斯特鞋业', en='DEXTER SHOE', yr='1993', year=1993, photo='dexter',
-                   story=['1993年，他用伯克希尔A股买下这家鞋厂；', '几年后，海外低价竞争让它的价值归零。'],
+    'dexter': dict(n='03', zh='德克斯特鞋业', en='DEXTER SHOE', yr='1993', year=1993, photo='dexter',
+                   story=['1993年，他用伯克希尔A股买下这家鞋厂；', '几年后它一文不值，付出的股票却越来越值钱。'],
                    inv=(4.33, '{:.2f}亿美元', '当时支付的25,203股A股'), out=(217, '约{:.0f}亿美元', '这些股票如今的市值（2026年11月末）'),
                    tags=('付出', '如今'), verdict=('“迄今最糟糕的交易”', '巴菲特，2007年致股东信'),
-                   note='德克斯特很快一文不值；用股票付款，让代价放大了约50倍',
+                   note='1998年收购通用再保险，他又用了股票：伯克希尔股本增加21.8%',
                    wis='用自己最好的股票去买平庸的生意：护城河会消失，付出去的股票却回不来。'),
-    'genre': dict(n='05', zh='通用再保险', en='GENERAL RE', yr='1998', year=1998, photo='genre',
-                  story=['1998年，他增发伯克希尔A股收购通用再保险，', '伯克希尔的总股本因此增加了21.8%。'],
-                  inv=(272200, '{:,.0f}股', '增发的伯克希尔A股'), out=(2343, '约{:,.0f}亿美元', '这些股票如今的市值（2026年11月末）'),
-                  tags=('增发', '如今'), verdict=('“可怕的错误”', '巴菲特，2016年致股东信'),
-                  note='通用再保险后来成了好公司，错的是用股票付款',
-                  wis='增发股票收购，就是卖掉股东的一部分所有权：公司越好，这样付款越贵。'),
-    'efh': dict(n='06', zh='能源未来控股', en='ENERGY FUTURE HOLDINGS', yr='2007 — 2013', year=2007, photo='efh',
+    'efh': dict(n='04', zh='能源未来控股', en='ENERGY FUTURE HOLDINGS', yr='2007 — 2013', year=2007, photo='efh',
                 cap='达拉斯能源广场，能源未来控股总部所在地',
                 story=['2007年，一宗巨型杠杆收购组建了这家公司；', '他没和芒格商量，就买入了约20亿美元的债券。'],
                 inv=(20, '约{:.0f}亿美元', '买入债券'), out=(2.59, '{:.2f}亿美元', '2013年卖出所得（另收利息8.37亿）'),
                 tags=('投入', '卖出'), loss=(8.73, '{:.2f}', '亿美元', '亏', '税前亏损'),
                 note='巴菲特：“下次我会给查理打电话。”',
                 wis='高杠杆把公司的命运押在一个变量上：天然气价格一跌，连债主也跟着受伤。'),
-    'conoco': dict(n='07', zh='康菲石油', en='CONOCOPHILLIPS', yr='2008', year=2008, photo='conoco', cap='康菲石油休斯敦总部',
+    'conoco': dict(n='05', zh='康菲石油', en='CONOCOPHILLIPS', yr='2008', year=2008, photo='conoco', cap='康菲石油休斯敦总部',
                    story=['2008年油价接近顶峰时，他大量买入康菲石油；', '下半年油价暴跌，他承认自己“完全错了”。'],
                    inv=(70.08, '{:.2f}亿美元', '持仓成本（8,490万股）'), out=(43.98, '{:.2f}亿美元', '2008年末市值'),
                    tags=('投入', '年末'), loss=(37, '{:.0f}', '%', '−', '账面亏损'),
                    note='巴菲特：糟糕的买入时机让伯克希尔损失了数十亿美元',
                    wis='大宗商品公司的利润随价格起落：在价格顶点估值，等于把最好的一年当成常态。'),
-    'tesco': dict(n='08', zh='乐购', en='TESCO', yr='2012 — 2014', year=2012, photo='tesco', cap='英国斯劳的乐购大卖场',
+    'tesco': dict(n='06', zh='乐购', en='TESCO', yr='2012 — 2014', year=2012, photo='tesco', cap='英国斯劳的乐购大卖场',
                   story=['2012年底持有乐购4.15亿股，成本23亿美元；', '他对管理层起了疑虑，却卖得太慢。'],
                   inv=(23, '{:.0f}亿美元', '持仓成本'), out=(4.44, '{:.2f}亿美元', '2014年清仓时的税后亏损'),
                   tags=('投入', '亏损'), verdict=('“吮手指”', '芒格对这种拖延的说法，2014年致股东信'),
                   note='厨房里看到一只蟑螂，接下来就会遇到它的亲戚',
                   wis='发现问题却迟迟不动，代价最大：卖出的理由一旦成立，就该立刻行动。'),
-    'khc': dict(n='09', zh='卡夫亨氏', en='THE KRAFT HEINZ COMPANY', yr='2013 — 2015', year=2013, photo='khc',
+    'khc': dict(n='07', zh='卡夫亨氏', en='THE KRAFT HEINZ COMPANY', yr='2013 — 2015', year=2013, photo='khc',
                 story=['2013年联手3G资本收购亨氏，2015年与卡夫合并；', '十年后，伯克希尔两次为它大额减记。'],
                 inv=(98, '{:.0f}亿美元', '持股成本（3.26亿股）'), out=(73.98, '{:.2f}亿美元', '2026年9月末市值'),
                 tags=('投入', '如今'), loss=(25, '{:.0f}', '%', '−', '市值低于成本（不含股息）'),
                 note='2018年、2025年两次减记，分别为30亿和50亿美元',
                 wis='好品牌不等于好投资：买入价格决定回报，品牌的定价权也会被零售商和新口味慢慢削弱。'),
-    'pcc': dict(n='10', zh='精密铸件', en='PRECISION CASTPARTS', yr='2016', year=2016, photo='pcc',
+    'pcc': dict(n='08', zh='精密铸件', en='PRECISION CASTPARTS', yr='2016', year=2016, photo='pcc',
                 cap='航空发动机（图为罗尔斯·罗伊斯RB211）：精密铸件最重要的客户来自航空业',
                 story=['2016年，伯克希尔以327亿美元现金收购精密铸件；', '2020年航空业遇冷，他承认“付的价钱太高”。'],
                 inv=(327, '{:.0f}亿美元', '收购价'), out=(98, '约{:.0f}亿美元', '2020年减记的商誉与无形资产'),
                 tags=('收购', '减记'), loss=(30, '{:.0f}', '%', '', '减记占收购价'),
                 note='巴菲特：公司是好公司，错在高估了它的平均盈利',
                 wis='好公司也会被买贵：估值要用平均盈利，而不是最好的那几年。'),
+    'airlines': dict(n='09', zh='航空股', en='USAIR · DELTA · SOUTHWEST · UNITED · AMERICAN', yr='1989 · 2016 — 2020', year=2016,
+                     photo='usair', cap='1989年他买入的全美航空（1989年6月，迈阿密）',
+                     story=['1989年买入全美航空，他后来说“一开始买就错了”；', '2016年又买入美国四大航空，2020年疫情中全部卖出。'],
+                     inv=(101.94, '{:.2f}亿美元', '2019年末四家持股市值（三家成本至少62.6亿）'),
+                     out=(51.71, '{:.2f}亿美元', '2020年3月末市值，随后全部卖出'),
+                     tags=('持有', '卖前'), loss=(49, '{:.0f}', '%', '−', '一个季度的市值跌幅'),
+                     note='巴菲特2020年：“我在航空业的投资上犯了错。”',
+                     wis='成本刚性、产品同质、需求一停就失血：再低的价格，也补不了生意本身的脆弱。'),
+    'paramount': dict(n='10', zh='派拉蒙环球', en='PARAMOUNT GLOBAL', yr='2022 — 2024', year=2022, photo='paramount',
+                      cap='好莱坞派拉蒙影业片场的水塔（派拉蒙影业属于派拉蒙环球）',
+                      story=['2022年起买入派拉蒙环球，最多持有9,364万股；', '2023年起减持，到2024年6月底已全部卖出。'],
+                      inv=(37.81, '{:.2f}美元', '2022年3月末每股市值'), out=(11.77, '{:.2f}美元', '2024年3月末每股市值，随后清仓'),
+                      tags=('买入', '卖前'), loss=(69, '{:.0f}', '%', '−', '持有期间股价跌幅'),
+                      note='巴菲特2024年：“这100%是我的决定……我们亏了不少钱。”',
+                      wis='行业格局一变，过去的盈利就不再可靠：护城河要看未来，不能只看历史。'),
 }
 VOICE = json.load(open(os.path.join(HERE, 'voice.json')))
 ZH = {'report': ['股东把钱托付给了我。所以在年报里，', '我会把自己犯过的错误告诉他们。', '我认为这是一份年报，而不是一份推销文件。'],
@@ -230,7 +233,7 @@ def draw_timeline(f, t, a):
         add_mask(f, x - sp.shape[1] / 2, y - sp.shape[0] / 2, sp, col * (0.95 if on else 0.6) * a)
         if k == cur:
             g = dot(20); add_mask(f, x - g.shape[1] / 2, y - g.shape[0] / 2, g, GOLD * 0.22 * a)
-            draw_text(f, c['yr'].split(' ')[0], x, y - 22, 'num', 26, GOLD_HI, a, 'c', track=0.05)
+            draw_text(f, str(int(c['year'])), x, y - 22, 'num', 26, GOLD_HI, a, 'c', track=0.05)
     if pos is not None:
         g = dot(11); add_mask(f, pos - g.shape[1] / 2, y - g.shape[0] / 2, g, np.array([1, .95, .8], np.float32) * 0.8 * a)
 
@@ -363,7 +366,7 @@ def draw_return(f, c, x, y, lt, a, t_in, compact=False):
     rows = [(t1, vi, fi, li, t_in, SOFT), (t2, vo, fo, lo, t_in + 0.7, IVORY)]
     gap = 84 if compact else 108
     for k, (tag, v, fm, lab, ti, col) in enumerate(rows):
-        yy = y + k * gap; aa = a * fade(lt, ti, 0.4); u = clamp01((lt - ti) / 1.1)
+        yy = y + k * gap; aa = a * fade(lt, ti, 0.4); u = clamp01((lt - ti) / 0.6)
         if aa <= 0.002: continue
         draw_text(f, tag, x, yy + 4, 'sans_bold', 25, RED if k else SOFT, aa, 'l', track=0.3)
         w = draw_mixed(f, count(v, fm, u), x + 78, yy + 8, size, col, aa)
@@ -378,7 +381,7 @@ def draw_return(f, c, x, y, lt, a, t_in, compact=False):
     # 右侧：损失指标（暗红数字滚动）或巴菲特本人的评语
     ti = t_in + 1.2; aa = a * fade(lt, ti, 0.35); mx = L['mult_x']; my = y + gap + (8 if compact else 20)
     if c.get('loss') and aa > 0.002:
-        v, fm, unit, pre, cap = c['loss']; u = clamp01((lt - ti) / 1.5)
+        v, fm, unit, pre, cap = c['loss']; u = clamp01((lt - ti) / 0.6)
         num = pre + fm.format(v * ease_out(u)) if pre in ('−', '') else fm.format(v * ease_out(u))
         big = 104 if compact else 128
         wn = text_mask(num, 'num', big)[0].shape[1]
@@ -442,14 +445,14 @@ def case_fg(f, name, t, a):
                           rise=8 * (1 - ease_out((lt - 0.7 - 0.25 * i) / 0.7)))
                 y += 50
         draw_return(f, c, x, L['ret_y'] + (0 if y <= L['story_y'] + 100 else 30), lt, a, t_in=1.4)
-    # 第一性原理
+    # 投资教训
     wt = 4.4 if not c.get('voice') else 4.0
     wa = a * fade(lt, wt, 0.6); wy = rb + 94 if c.get('voice') else L['wis_y']
     if os.environ.get('DBG_LAYOUT'): print(name, 'wisdom baseline', wy, 'lines end', wy + 58)
     if wa > 0.002:
-        draw_text(f, '第一性原理', x + 2, wy - 50, 'sans_bold', 25, GOLD, wa * 0.95, 'l', track=0.3)
-        lw = text_mask('第一性原理', 'sans_bold', 25, 0.3)[0].shape[1]
-        draw_text(f, 'FIRST PRINCIPLES', x + lw + 22, wy - 51, 'en', 19, GOLD, wa * 0.7, 'l', track=0.25)
+        draw_text(f, '投资教训', x + 2, wy - 50, 'sans_bold', 25, GOLD, wa * 0.95, 'l', track=0.3)
+        lw = text_mask('投资教训', 'sans_bold', 25, 0.3)[0].shape[1]
+        draw_text(f, 'LESSON', x + lw + 22, wy - 51, 'en', 19, GOLD, wa * 0.7, 'l', track=0.25)
         lines = wrap_px(c['wis'], 'serif_bold', 41, L['text_w'] - 30)
         f[int(wy - 38):int(wy - 38 + 58 * len(lines) + 8), x - 20:x - 16] = \
             f[int(wy - 38):int(wy - 38 + 58 * len(lines) + 8), x - 20:x - 16] * (1 - 0.85 * wa) + GOLD * 0.85 * wa
@@ -621,7 +624,7 @@ def render(t):
         elif n == 'title': title_fg(out, t, a)
         elif n == 'close': close_fg(out, t, a)
         elif n == 'end': end_fg(out, t, a)
-    c0 = section('textile')[0]; c1 = section('pcc')[1]
+    c0 = section('textile')[0]; c1 = section('paramount')[1]
     draw_timeline(out, t, fade(t, c0 - 0.3, 0.8, c1 - 0.5, 0.6))
     out *= 1 - smooth((t - (DURATION - 1.0)) / 1.0)
     HUD.draw(out, t, fade(t, 0.8, 0.8, END_T - 0.9, 0.8))
