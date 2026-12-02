@@ -30,6 +30,7 @@ IVORY = np.array([0.95, 0.93, 0.89], np.float32)      # 字幕主色：象牙白
 GREY = np.array([0.70, 0.67, 0.61], np.float32)       # 英文/次要文字
 GOLD = np.array([0.87, 0.71, 0.44], np.float32)       # 金色（与品牌小字同色系）
 GOLD_HI = np.array([1.00, 0.87, 0.62], np.float32)
+EN_COL = np.array([0.84, 0.81, 0.74], np.float32)      # 字幕下方的英文原文：比次要文字更亮，手机上也看得清
 
 
 # ------------------------------------------------------------------ 缓动函数
@@ -353,7 +354,7 @@ def draw_captions(f, s, lt, a):
         draw_text(f, ln, 960, y, 'serif_semi', 40, IVORY, a * fade(lt, ti, 0.5), 'c', track=0.06,
                   rise=10 * (1 - ease_out((lt - ti) / 0.7)))
     if s.get('en'):
-        draw_text(f, s['en'], 960, 1014, 'corm_it', 24, GREY, a * fade(lt, 0.9, 0.6) * 0.9, 'c', track=0.01)
+        draw_text(f, s['en'], 960, 1016, 'corm_it', 28, EN_COL, a * fade(lt, 0.9, 0.6), 'c', track=0.01)
 
 
 def progress(s, t):
