@@ -115,9 +115,17 @@ def voice_env(name):
 _cache = {}
 
 
+CROP = {'amex': (0.13, 0.17, 0.87, 0.49)}   # 美国运通卡片照：只保留卡面上半部分，去掉持卡人姓名与卡号（隐私）
+
+
 def photo(pid, bw=False, neutral=False):
     k = (pid, bw, neutral)
-    if k not in _cache: _cache[k] = grade(read_rgb(os.path.join(A, pid + '.jpg')), bw=bw, neutral=neutral)
+    if k not in _cache:
+        img = read_rgb(os.path.join(A, pid + '.jpg'))
+        if pid in CROP:
+            x0, y0, x1, y1 = CROP[pid]; h, w = img.shape[:2]
+            img = img[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
+        _cache[k] = grade(img, bw=bw, neutral=neutral)
     return _cache[k]
 
 
