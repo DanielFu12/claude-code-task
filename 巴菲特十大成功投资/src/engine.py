@@ -106,6 +106,9 @@ def blend(frame, x0, y0, mask, color, alpha):
     reg *= (1 - m); reg += m * col
 
 
+SHADOW = 0.0          # 文字投影强度（0 = 不加）；投影让文字和背景分开，手机上更清楚
+
+
 def draw_text(frame, s, x, y, name, size, color, alpha, align='c', track=0.0, width=None, glow=0.0, rise=0.0):
     """在 (x, 基线 y) 处写一行字。align: l 左对齐 / c 居中 / r 右对齐；rise: 向上偏移的像素"""
     if alpha <= 0.002 or not s: return 0
@@ -123,8 +126,25 @@ def draw_text(frame, s, x, y, name, size, color, alpha, align='c', track=0.0, wi
     if col.ndim == 2:                                   # 竖向渐变色（金色数字、品牌字）：重采样到字高
         src = np.linspace(0, 1, len(col)); dst = np.linspace(0, 1, m.shape[0])
         col = np.stack([np.interp(dst, src, col[:, c]) for c in range(3)], 1).astype(np.float32)
+    if SHADOW > 0:                                      # 柔和投影：模糊字形，向下偏移 2px，压暗背景
+        sh = _shadow(s, name, size, track, width)
+        p_ = (sh.shape[1] - w) // 2
+        blend(frame, round(x0 - p_ + 1), round(y0 - (sh.shape[0] - m.shape[0]) // 2 + 2), sh,
+              np.zeros(3, np.float32), alpha * SHADOW)
     blend(frame, x0, y0, m, col, alpha)
     return w
+
+
+_shadow_cache = {}
+
+
+def _shadow(s, name, size, track, width):
+    k = (s, name, size, track, width)
+    if k not in _shadow_cache:
+        m, _ = text_mask(s, name, size, track, width)
+        p = max(4, int(size * 0.25))
+        _shadow_cache[k] = np.clip(cv2.GaussianBlur(np.pad(m, p), (0, 0), max(1.5, size * 0.07)) * 1.6, 0, 1)
+    return _shadow_cache[k]
 
 
 _glow_cache = {}

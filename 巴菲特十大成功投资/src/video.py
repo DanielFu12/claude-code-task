@@ -28,6 +28,7 @@ W, H = (1080, 1920) if VERT else (1920, 1080)
 CX = W // 2
 E.setup(W, H, (960, 560, CX, 430) if VERT else (860, 560, 1390, 430))
 E.FONT_DIR = os.path.join(ROOT, 'fonts')
+E.SHADOW = 0.55                                  # 所有文字加柔和投影
 cv2.setNumThreads(1)
 A = os.path.join(ROOT, 'assets'); WK = os.path.join(ROOT, 'work')
 DIM = np.array([0.40, 0.38, 0.35], np.float32)
@@ -40,12 +41,12 @@ CASES = {
                   story=['1951年，20岁的他敲开GEICO总部大门；', '1976年公司濒临破产时，伯克希尔重仓买入。'],
                   inv=(4570, '{:,.0f}万美元', '1976—1980年投入'), out=(23, '约{:.0f}亿美元', '1995年所持一半股权的价值'),
                   mult=(50, '{:.0f}', '倍', '约'), note='按1995年以23亿美元收购另一半的价格推算',
-                  wis='成本结构决定定价权：对手学不会的低成本，才是真正的护城河。'),
+                  wis='同样的保障，成本最低者长期胜出：直销省下的佣金，就是对手学不会的护城河。'),
     'amex': dict(n='02', zh='美国运通', en='AMERICAN EXPRESS', yr='1964 · 1995', year=1964, photo='amex',
                  story=['1964年“色拉油丑闻”重创股价，', '他发现：客户依然照常使用运通的服务。'],
                  inv=(12.87, '{:.2f}亿美元', '累计买入成本（1995年基本完成）'), out=(248.04, '{:.2f}亿美元', '2021年末市值'),
                  mult=(19, '{:.0f}', '倍', '约'), note='此外，每年股息从4,100万美元增至3.02亿美元',
-                 wis='股价下跌不等于价值下跌：只要客户还在用，品牌就没有受损。'),
+                 wis='股价下跌不等于价值下跌：判断损伤是否永久，就看客户有没有离开。'),
     'nico': dict(n='03', zh='国民赔偿保险', en='NATIONAL INDEMNITY', yr='1967', year=1967, photo='nico',
                  story=['1967年，以860万美元收购这家奥马哈保险公司，', '伯克希尔的保险版图由此起步。'],
                  inv=(860, '{:,.0f}万美元', '1967年收购价'), out=(1710, '{:,.0f}亿美元', '伯克希尔保险浮存金（2024年）'),
@@ -64,7 +65,7 @@ CASES = {
     'coke': dict(n='06', zh='可口可乐', en='COCA-COLA', yr='1988 — 1994', year=1988, photo='coke', voice='coke',
                  inv=(13, '{:.0f}亿美元', '买入4亿股'), out=(250, '{:.0f}亿美元', '2022年末市值'),
                  mult=(19, '{:.0f}', '倍', '约'), note='2022年股息7.04亿美元，一年就收回成本的54%',
-                 wis='占据心智的品牌可以持续提价：一美分乘以几十亿份，就是复利。'),
+                 wis='品牌占据心智，多收一美分，顾客也不会走。'),
     'byd': dict(n='08', zh='比亚迪', en='BYD', yr='2008', year=2008, photo='byd', voice='byd', footage=True,
                 inv=(2.32, '{:.2f}亿美元', '买入2.25亿股'), out=(76.93, '{:.2f}亿美元', '2021年末市值'),
                 mult=(33, '{:.0f}', '倍', '约'), note='',
@@ -185,7 +186,7 @@ def draw_timeline(f, t, a):
     y = L['tl_y']; x0, x1 = L['tl_x0'], L['tl_x1']
     hline(f, x0, x1, y, GREY, 0.35 * a)
     for yr in (1950, 1975, 2000, 2025):
-        draw_text(f, str(yr), tl_x(yr), y + 34, 'corm_semi', 22, GREY, 0.75 * a, 'c', track=0.08)
+        draw_text(f, str(yr), tl_x(yr), y + 34, 'num', 22, GREY, 0.75 * a, 'c', track=0.08)
         f[y - 6:y + 7, int(tl_x(yr))] = f[y - 6:y + 7, int(tl_x(yr))] * (1 - 0.4 * a) + GREY * 0.4 * a
     cur, pos = -1, None
     for k, n in enumerate(ORDER):
@@ -202,7 +203,7 @@ def draw_timeline(f, t, a):
         add_mask(f, x - sp.shape[1] / 2, y - sp.shape[0] / 2, sp, col * (0.95 if on else 0.6) * a)
         if k == cur:
             g = dot(20); add_mask(f, x - g.shape[1] / 2, y - g.shape[0] / 2, g, GOLD * 0.22 * a)
-            draw_text(f, c['yr'].split(' ')[0], x, y - 22, 'corm_semi', 26, GOLD_HI, a, 'c', track=0.05)
+            draw_text(f, c['yr'].split(' ')[0], x, y - 22, 'num', 26, GOLD_HI, a, 'c', track=0.05)
     if pos is not None:
         g = dot(11); add_mask(f, pos - g.shape[1] / 2, y - g.shape[0] / 2, g, np.array([1, .95, .8], np.float32) * 0.8 * a)
 
@@ -214,21 +215,21 @@ def mixed_width(s, size):
     w = 0
     for part in _CJK.split(s):
         if not part: continue
-        if _CJK.fullmatch(part): w += text_mask(part, 'serif_semi', int(size * 0.44))[0].shape[1] + 10
-        else: w += text_mask(part, 'corm_semi', size)[0].shape[1] + 2
+        if _CJK.fullmatch(part): w += text_mask(part, 'sans_med', int(size * 0.42))[0].shape[1] + 10
+        else: w += text_mask(part, 'num', size)[0].shape[1] + 2
     return w
 
 
 def draw_mixed(f, s, x, y, size, color, a, glow=0.0, align='l'):
-    """数字用 Cormorant（大），汉字单位用思源宋体（约 0.44 倍字号），基线对齐"""
+    """数字用 Source Serif 4（等高数字），汉字单位用思源黑体（约 0.42 倍字号），基线对齐"""
     if align != 'l': x -= mixed_width(s, size) * (0.5 if align == 'c' else 1.0)
     xx = x
     for part in _CJK.split(s):
         if not part: continue
         if _CJK.fullmatch(part):
-            xx += draw_text(f, part, xx + 5, y, 'serif_semi', int(size * 0.44), GOLD if np.ndim(color) == 2 else color, a, 'l') + 10
+            xx += draw_text(f, part, xx + 5, y, 'sans_med', int(size * 0.42), GOLD if np.ndim(color) == 2 else color, a, 'l') + 10
         else:
-            xx += draw_text(f, part, xx, y, 'corm_semi', size, color, a, 'l', glow=glow) + 2
+            xx += draw_text(f, part, xx, y, 'num', size, color, a, 'l', glow=glow) + 2
     return xx - x
 
 
@@ -280,7 +281,7 @@ def wrap_px(s, name, size, width):
 
 def draw_voice_lines(f, name, vt, x, y, a, en_size, zh_size, width, align):
     """原声字幕：英文按说话时间逐词浮现，中文译文整句淡入"""
-    ws = words(name); fnt = E.font('corm_it', en_size); sp = en_size * 0.22; width = width * 0.9   # 逐词排版比整行略宽，留余量
+    ws = words(name); fnt = E.font('num_it', en_size); width = width * 0.96
     lines, cur = [], []
     for w, t in ws:
         trial = ' '.join(x_[0] for x_ in cur + [(w, t)])
@@ -289,16 +290,16 @@ def draw_voice_lines(f, name, vt, x, y, a, en_size, zh_size, width, align):
     lines.append(cur)
     lh = en_size * 1.34
     for j, ln in enumerate(lines):
-        lw = sum(text_mask(w, 'corm_it', en_size)[0].shape[1] for w, _ in ln) + sp * (len(ln) - 1)
-        xx = x - (lw / 2 if align == 'c' else 0)
-        for w, t in ln:
-            wm = text_mask(w, 'corm_it', en_size)[0].shape[1]
-            draw_text(f, w, xx, y + j * lh, 'corm_it', en_size, IVORY, a * fade(vt, t - 0.12, 0.25), 'l')
-            xx += wm + sp
+        full = ' '.join(w for w, _ in ln); lw = fnt.getlength(full)
+        x0 = x - (lw / 2 if align == 'c' else 0); pen = 0.0
+        for w, t in ln:                                   # 按笔位（含字距）放每个词，再减去墨迹左边距
+            ink = fnt.getbbox(w, anchor='ls')[0] - 2
+            draw_text(f, w, x0 + pen + ink, y + j * lh, 'num_it', en_size, IVORY, a * fade(vt, t - 0.12, 0.25), 'l')
+            pen += fnt.getlength(w + ' ')
     yz = y + len(lines) * lh + zh_size * 0.75
     for ln in ZH[name]:
-        for part in wrap_px(ln, 'serif_semi', zh_size, width):
-            draw_text(f, part, x, yz, 'serif_semi', zh_size, GOLD_HI, a * fade(vt, 0.4, 0.6) * 0.96, align, track=0.04)
+        for part in wrap_px(ln, 'sans_med', zh_size, width):
+            draw_text(f, part, x, yz, 'sans_med', zh_size, GOLD_HI, a * fade(vt, 0.4, 0.6) * 0.96, align, track=0.04)
             yz += zh_size * 1.5
     return yz
 
@@ -314,9 +315,9 @@ def draw_wave(f, name, vt, x, y, a, n=34, w=4, gap=5, hmax=30):
 
 
 def voice_badge(f, name, vt, x, y, a):
-    draw_text(f, '巴菲特原声', x, y, 'serif_semi', 26, GOLD, a, 'l', track=0.18)
+    draw_text(f, '巴菲特原声', x, y, 'sans_bold', 26, GOLD, a, 'l', track=0.18)
     draw_wave(f, name, vt, x + 176, y - 10, a)
-    draw_text(f, SRC[name], x, y + 34, 'sans_med', 20, SOFT, a * 0.85, 'l', track=0.04)
+    draw_text(f, SRC[name], x, y + 36, 'sans_med', 22, SOFT, a * 0.85, 'l', track=0.04)
 
 
 # ------------------------------------------------------------------ 案例
@@ -329,21 +330,22 @@ def case_bg(f, name, t):
 def draw_return(f, c, x, y, lt, a, t_in, compact=False):
     """收益模块：左侧“投入 → 回报”两行数字滚动；右侧大号倍数从 1 滚动到最终值"""
     (vi, fi, li), (vo, fo, lo) = c['inv'], c['out']
-    size = 46 if compact else 54
+    size = 52 if compact else 62
     rows = [('投入', vi, fi, li, t_in, SOFT), ('回报', vo, fo, lo, t_in + 0.7, GOLD_HI)]
-    gap = 74 if compact else 98
+    gap = 84 if compact else 108
     for k, (tag, v, fm, lab, ti, col) in enumerate(rows):
         yy = y + k * gap; aa = a * fade(lt, ti, 0.4); u = clamp01((lt - ti) / 1.1)
         if aa <= 0.002: continue
-        draw_text(f, tag, x, yy, 'sans_med', 24, GOLD if k else SOFT, aa, 'l', track=0.3)
+        draw_text(f, tag, x, yy + 4, 'sans_bold', 25, GOLD if k else SOFT, aa, 'l', track=0.3)
         w = draw_mixed(f, count(v, fm, u), x + 78, yy + 8, size, col, aa)
-        draw_text(f, lab, x + 78, yy + (34 if compact else 42), 'sans_med', 20, SOFT, aa * 0.85, 'l', track=0.04)
+        draw_text(f, lab, x + 78, yy + (38 if compact else 46), 'sans_med', 22, SOFT, aa * 0.9, 'l', track=0.04)
     # 箭头：投入 → 回报
     aa = a * fade(lt, t_in + 0.45, 0.4)
     if aa > 0.002:
         ax = x + 28; y0_, y1_ = y + 18, y + gap - 30
         f[int(y0_):int(y1_), ax:ax + 2] = f[int(y0_):int(y1_), ax:ax + 2] * (1 - 0.7 * aa) + GOLD * 0.7 * aa
-        draw_text(f, '▼', ax + 1, y1_ + 12, 'sans_med', 14, GOLD, aa, 'c')
+        for d in range(7):                                    # 小箭头（画出来，不用字符）
+            yy_ = int(y1_ + d); f[yy_, ax - 6 + d:ax + 8 - d] = f[yy_, ax - 6 + d:ax + 8 - d] * (1 - 0.8 * aa) + GOLD * 0.8 * aa
     # 倍数 / 直观指标
     m = c.get('mult')
     if m:
@@ -352,18 +354,20 @@ def draw_return(f, c, x, y, lt, a, t_in, compact=False):
             num = fm.format(1 + (v - 1) * ease_out(u)) if unit == '倍' else fm.format(v * ease_out(u))
             big = 104 if compact else 136
             mx = L['mult_x']; my = y + (gap if compact else gap) + (8 if compact else 20)
-            wn = text_mask(num, 'corm_semi', big)[0].shape[1]
-            wu = text_mask(unit, 'serif_semi' if _CJK.search(unit) else 'corm_semi', 40)[0].shape[1]
+            wn = text_mask(num, 'num', big)[0].shape[1]
+            wu = text_mask(unit, 'serif_bold' if _CJK.search(unit) else 'num', 40)[0].shape[1]
             x0 = mx - wn - wu - 8
-            if pre: draw_text(f, pre, x0 - 10, my, 'serif_semi', 36, SOFT, aa, 'r')
-            draw_text(f, num, x0, my, 'corm_semi', big, gold_ramp(240), aa, 'l', glow=0.10 + 0.10 * math.exp(-max(0, lt - ti - 1.5) * 3))
-            draw_text(f, unit, x0 + wn + 8, my, 'serif_semi' if _CJK.search(unit) else 'corm_semi', 40, GOLD_HI, aa, 'l')
+            if pre: draw_text(f, pre, x0 - 10, my, 'serif_bold', 36, SOFT, aa, 'r')
+            draw_text(f, num, x0, my, 'num', big, gold_ramp(240), aa, 'l', glow=0.10 + 0.10 * math.exp(-max(0, lt - ti - 1.5) * 3))
+            draw_text(f, unit, x0 + wn + 8, my, 'serif_bold' if _CJK.search(unit) else 'num', 40, GOLD_HI, aa, 'l')
             cap = c.get('mult_cap', '投资回报倍数' if unit == '倍' else '')
-            if cap: draw_text(f, cap, mx, my + 40, 'sans_med', 20, SOFT, aa * 0.85, 'r', track=0.04)
+            if cap: draw_text(f, cap, mx, my + 42, 'sans_med', 22, SOFT, aa * 0.9, 'r', track=0.04)
             sweep(f, x0 - 40, my - big, mx + 20, my + 10, (lt - ti - 1.6) / 1.0, 0.7)
     if c.get('note'):
         ny = y + gap * 2 + (2 if compact else 18)
-        draw_text(f, c['note'], x, ny, 'sans_med', 22, SOFT, a * fade(lt, t_in + 1.8, 0.5) * 0.9, 'l', track=0.03)
+        draw_text(f, c['note'], x, ny, 'sans_med', 24, SOFT, a * fade(lt, t_in + 1.8, 0.5) * 0.92, 'l', track=0.03)
+        return ny + 10
+    return y + gap * 2 - 20
 
 
 def case_fg(f, name, t, a):
@@ -382,20 +386,20 @@ def case_fg(f, name, t, a):
         y0, x0 = int(by - img.shape[0] / 2), int(bx - img.shape[1] / 2)
         reg = f[y0:y0 + img.shape[0], x0:x0 + img.shape[1]]
         reg[:] = reg * (1 - ah) + img * ah
-        draw_text(f, '2010年 · 巴菲特、芒格与比尔·盖茨接受专访', bx, y0 + img.shape[0] + 40, 'sans_med', 20, SOFT, ah * 0.85, 'c', track=0.04)
+        draw_text(f, '2010年 · 巴菲特、芒格与比尔·盖茨接受专访', bx, y0 + img.shape[0] + 40, 'sans_med', 23, SOFT, ah * 0.85, 'c', track=0.04)
         if lt < 2.4: get_print(c['photo']).draw(f, alpha=a * (1 - smooth((lt - 1.8) / 0.5)), k=1.0 + 0.04 * p, dy=rise)
     else:
         get_print(c['photo']).draw(f, alpha=a, k=1.0 + 0.04 * p, dx=-4 + 8 * p, dy=rise)
     x = L['x']
     # 序号：字距从宽收紧 + 一道流光
     tr = 0.02 + 0.25 * (1 - ease_out(lt / 0.9))
-    draw_text(f, c['n'], x - 6, L['idx_y'], 'corm_semi', 128, gold_ramp(220), a * fade(lt, 0.0, 0.45), 'l', track=round(tr, 2), glow=0.07)
+    draw_text(f, c['n'], x - 6, L['idx_y'], 'num', 128, gold_ramp(220), a * fade(lt, 0.0, 0.45), 'l', track=round(tr, 2), glow=0.07)
     sweep(f, x - 10, L['idx_y'] - 110, x + 150, L['idx_y'] + 10, (lt - 0.6) / 0.9, 0.8)
     # 公司名逐字出现
     nsize = 56 if len(c['zh']) <= 6 else 50
-    draw_stagger(f, c['zh'], L['name_x'], L['name_y'], 'serif_semi', nsize, IVORY, a, lt, 0.15)
-    draw_text(f, c['en'], L['name_x'] + 2, L['en_y'], 'corm_semi', 21, SOFT, a * fade(lt, 0.45, 0.5), 'l', track=0.28)
-    draw_text(f, c['yr'], L['name_x'] + 2, L['yr_y'], 'corm_semi', 32, GOLD, a * fade(lt, 0.55, 0.5), 'l', track=0.1)
+    draw_stagger(f, c['zh'], L['name_x'], L['name_y'], 'serif_bold', nsize, IVORY, a, lt, 0.15)
+    draw_text(f, c['en'], L['name_x'] + 2, L['en_y'], 'en', 21, SOFT, a * fade(lt, 0.45, 0.5), 'l', track=0.28)
+    draw_text(f, c['yr'], L['name_x'] + 2, L['yr_y'], 'num', 32, GOLD, a * fade(lt, 0.55, 0.5), 'l', track=0.1)
     # 金色分隔线：从左向右展开
     wv = (L['text_w']) * ease_out((lt - 0.4) / 0.9)
     if wv > 2: hline(f, x, x + wv, L['rule_y'], GOLD, 0.45 * a)
@@ -404,27 +408,28 @@ def case_fg(f, name, t, a):
     if c.get('voice'):
         vt = t - VOICE_AT[c['voice']]; av = a * fade(vt, -0.6, 0.5)
         voice_badge(f, c['voice'], vt, x, y, av)
-        yz = draw_voice_lines(f, c['voice'], vt, x, y + 74, av, 34, 30, L['text_w'], 'l')
-        draw_return(f, c, x, max(yz + 6, 1318), lt, a, t_in=0.9, compact=True)
+        yz = draw_voice_lines(f, c['voice'], vt, x, y + 72, av, 33, 29, L['text_w'], 'l')
+        rb = draw_return(f, c, x, yz + 8, lt, a, t_in=0.9, compact=True)
     else:
         for i, s in enumerate(c.get('story', [])):
-            for part in wrap_px(s, 'serif_semi', 33, L['text_w']):
-                draw_text(f, part, x, y, 'serif_semi', 33, IVORY, a * fade(lt, 0.7 + 0.25 * i, 0.5) * 0.93, 'l', track=0.03,
+            for part in wrap_px(s, 'sans_med', 34, L['text_w']):
+                draw_text(f, part, x, y, 'sans_med', 34, IVORY, a * fade(lt, 0.7 + 0.25 * i, 0.5) * 0.93, 'l', track=0.03,
                           rise=8 * (1 - ease_out((lt - 0.7 - 0.25 * i) / 0.7)))
                 y += 50
         draw_return(f, c, x, L['ret_y'] + (0 if y <= L['story_y'] + 100 else 30), lt, a, t_in=1.4)
     # 第一性原理
     wt = 4.4 if not c.get('voice') else 4.0
-    wa = a * fade(lt, wt, 0.6); wy = L['wis_y'] + (64 if c.get('voice') else 0)
+    wa = a * fade(lt, wt, 0.6); wy = rb + 94 if c.get('voice') else L['wis_y']
+    if os.environ.get('DBG_LAYOUT'): print(name, 'wisdom baseline', wy, 'lines end', wy + 58)
     if wa > 0.002:
-        draw_text(f, '第一性原理', x + 2, wy - 50, 'serif_semi', 24, GOLD, wa * 0.95, 'l', track=0.3)
-        lw = text_mask('第一性原理', 'serif_semi', 24, 0.3)[0].shape[1]
-        draw_text(f, 'FIRST PRINCIPLES', x + lw + 22, wy - 51, 'corm_semi', 18, GOLD, wa * 0.6, 'l', track=0.3)
-        lines = wrap_px(c['wis'], 'serif_semi', 40, L['text_w'] - 30)
-        f[int(wy - 38):int(wy - 38 + 54 * len(lines) + 8), x - 20:x - 16] = \
-            f[int(wy - 38):int(wy - 38 + 54 * len(lines) + 8), x - 20:x - 16] * (1 - 0.85 * wa) + GOLD * 0.85 * wa
+        draw_text(f, '第一性原理', x + 2, wy - 50, 'sans_bold', 25, GOLD, wa * 0.95, 'l', track=0.3)
+        lw = text_mask('第一性原理', 'sans_bold', 25, 0.3)[0].shape[1]
+        draw_text(f, 'FIRST PRINCIPLES', x + lw + 22, wy - 51, 'en', 19, GOLD, wa * 0.7, 'l', track=0.25)
+        lines = wrap_px(c['wis'], 'serif_bold', 41, L['text_w'] - 30)
+        f[int(wy - 38):int(wy - 38 + 58 * len(lines) + 8), x - 20:x - 16] = \
+            f[int(wy - 38):int(wy - 38 + 58 * len(lines) + 8), x - 20:x - 16] * (1 - 0.85 * wa) + GOLD * 0.85 * wa
         for j, s in enumerate(lines):
-            draw_text(f, s, x, wy + j * 56, 'serif_semi', 40, IVORY, a * fade(lt, wt + 0.15 * j, 0.6), 'l', track=0.04,
+            draw_text(f, s, x, wy + j * 58, 'serif_bold', 41, IVORY, a * fade(lt, wt + 0.15 * j, 0.6), 'l', track=0.04,
                       rise=8 * (1 - ease_out((lt - wt - 0.15 * j) / 0.8)))
 
 
@@ -455,7 +460,7 @@ def voice_card(f, name, t, a, pid, neutral, caption=None):
     al = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR)[..., None] * a * fade(t, t0 + 0.1, 1.4)
     f[:] = f * (1 - al) + im * al * 0.88
     if caption:
-        draw_text(f, caption, CX if VERT else W - 520, (140 + img.shape[0] - 60) if VERT else H - 60, 'sans_med', 20, SOFT,
+        draw_text(f, caption, CX if VERT else W - 520, (140 + img.shape[0] - 60) if VERT else H - 60, 'sans_med', 23, SOFT,
                   a * fade(t, t0 + 1.0, 1.0) * 0.8, 'c', track=0.04)
     if VERT:
         x, y, align, width = CX, 1290, 'c', 1000
@@ -473,14 +478,14 @@ def open_fg(f, t, a):
 def title_fg(f, t, a):
     t0, _ = section('title'); lt = t - t0
     cy = 900 if VERT else 470
-    draw_text(f, 'TEN GREAT INVESTMENTS', CX, cy - 196, 'corm_semi', 24, GOLD, a * fade(lt, 0.0, 0.6), 'c', track=0.5)
+    draw_text(f, 'TEN GREAT INVESTMENTS', CX, cy - 196, 'num', 24, GOLD, a * fade(lt, 0.0, 0.6), 'c', track=0.5)
     wv = 300 * ease_out((lt - 0.1) / 0.9); hline(f, CX - wv / 2, CX + wv / 2, cy - 166, GOLD, 0.55 * a)
-    s1 = '巴菲特'; w1 = sum(E.font('serif_semi', 70).getlength(ch) + 0.3 * 70 for ch in s1) - 0.3 * 70
-    draw_stagger(f, s1, CX - w1 / 2, cy - 72, 'serif_semi', 70, IVORY, a, lt, 0.1, step=0.07, track=0.3)
+    s1 = '巴菲特'; w1 = sum(E.font('serif_bold', 70).getlength(ch) + 0.3 * 70 for ch in s1) - 0.3 * 70
+    draw_stagger(f, s1, CX - w1 / 2, cy - 72, 'serif_bold', 70, IVORY, a, lt, 0.1, step=0.07, track=0.3)
     s2 = '十大成功投资'; w2 = sum(E.font('serif_black', 112).getlength(ch) + 0.06 * 112 for ch in s2) - 0.06 * 112
     draw_stagger(f, s2, CX - w2 / 2, cy + 70, 'serif_black', 112, IVORY, a, lt, 0.35, step=0.06, track=0.06, rise=16)
     sweep(f, CX - w2 / 2 - 40, cy - 50, CX + w2 / 2 + 40, cy + 100, (lt - 1.2) / 1.1, 0.6)
-    draw_text(f, '十笔投资，一以贯之：只在好球区挥棒', CX, cy + 170, 'serif_semi', 34, GOLD_HI, a * fade(lt, 1.0, 0.7), 'c', track=0.08)
+    draw_text(f, '十笔投资，一以贯之：只在好球区挥棒', CX, cy + 170, 'sans_med', 34, GOLD_HI, a * fade(lt, 1.0, 0.7), 'c', track=0.08)
 
 
 def close_fg(f, t, a):
@@ -491,7 +496,7 @@ def close_fg(f, t, a):
         xs = [CX - 345, CX - 115, CX + 115, CX + 345]
         for k, s in enumerate(items):
             aa = a * fade(lt, 10.0 + 0.35 * k, 0.5)
-            draw_text(f, s, xs[k], 1770, 'serif_semi', 38, GOLD_HI, aa, 'c', track=0.12, rise=10 * (1 - ease_out((lt - 10 - 0.35 * k) / 0.7)))
+            draw_text(f, s, xs[k], 1770, 'serif_bold', 38, GOLD_HI, aa, 'c', track=0.12, rise=10 * (1 - ease_out((lt - 10 - 0.35 * k) / 0.7)))
             if k: draw_text(f, '·', (xs[k] + xs[k - 1]) / 2, 1770, 'serif_semi', 38, GOLD, aa * 0.7, 'c')
     else:
         for k, s in enumerate(items):
@@ -589,7 +594,7 @@ if __name__ == '__main__':
         a, b, out = int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
         b = min(b, int(round(DURATION * FPS)))
         ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
-                               '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-tune', 'film',
+                               '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-tune', 'film',
                                '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
         for i in range(a, b):
             ff.stdin.write(to8(render(i / FPS)).tobytes())
