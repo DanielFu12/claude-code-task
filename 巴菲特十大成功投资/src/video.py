@@ -286,13 +286,19 @@ def draw_voice_lines(f, name, vt, x, y, a, en_size, zh_size, width, align, zh_ga
         m, base = text_mask('“' + full + '”' if False else full, 'corm_it', en_size)
         lw = m.shape[1]; xs = x - (lw / 2 if align == 'c' else 0)
         xx = xs
+        sp = en_size * 0.20                                     # 词间距
+        lw = sum(text_mask(w, 'corm_it', en_size)[0].shape[1] for w, _ in ln) + sp * (len(ln) - 1)
+        xx = x - (lw / 2 if align == 'c' else 0)
         for w, t in ln:
             aw = a * fade(vt, t - 0.12, 0.25)
-            ww = draw_text(f, w, xx, y + j * lh, 'corm_it', en_size, IVORY, aw, 'l')
-            xx += fnt.getlength(w + ' ')
+            wm = text_mask(w, 'corm_it', en_size)[0].shape[1]     # 按实际字形宽度排，词距才均匀
+            draw_text(f, w, xx, y + j * lh, 'corm_it', en_size, IVORY, aw, 'l')
+            xx += wm + sp
     yz = y + len(lines) * lh + (zh_gap or zh_size * 0.9)
+    zf = E.font('serif_reg', zh_size); maxc = max(8, int(width / (zh_size * 1.06)))   # 按宽度折行，避免孤字
     for j, ln in enumerate(ZH[name]):
-        for k, part in enumerate(wrap_cn(ln, 21 if VERT else 40)):
+        parts = [ln] if zf.getlength(ln) * 1.05 <= width else wrap_cn(ln, (len(ln) + 1) // 2 if len(ln) <= 2 * maxc else maxc)
+        for k, part in enumerate(parts):
             draw_text(f, part, x, yz, 'serif_reg', zh_size, GOLD_HI, a * fade(vt, 0.4, 0.6) * 0.95, align, track=0.04)
             yz += zh_size * 1.5
     return yz
