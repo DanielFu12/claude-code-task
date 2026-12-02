@@ -105,6 +105,8 @@ def plan():
     # ======== 开场：Interloper（暗涌、逐步加厚）。h1 轻起 → 巴菲特原声下只留铺底 → h2 从曲子的收薄处重新起势 →
     #   “百分之二十二点一”落在 53.1 s 的乐队全开 → 两个问题一路推高 → 片名前抽空，片名落在 Five Armies 14.2 s 的齐奏
     t22 = WT('h3', '百分之二十二点一')
+    #   （巴菲特去世后）开场第一句是伯克希尔的公告：只留 Lasting Hope 开头很轻的钢琴，h1 起 Interloper 再进入
+    cue('hope', S('h0') - 0.8, S('h1') + 0.3, (S('h0') - 0.8, 0.0), fi=1.2, fo=0.8, db=-9.0)
     cue('interloper', S('h1') - 0.4, so1 - 5.6, (S('h1') - 0.4, 1.8), fi=0.6, fo=3.0, db=-5.0)    # 原声最后几秒抽空，h2 再起
     cue('interloper', S('h2') - 0.3, t22 - G, (t22, 53.1), fi=0.8, fo=0.10, db=-3.0)
     cue('interloper', t22 - 0.02, title - G, (t22, 53.1), fi=0.01, fo=0.10, db=0.5, hit=True)
@@ -153,7 +155,10 @@ def plan():
     #   “六十年”一句从 40 s 的再起势接上，logo 落在 52.7 s 的齐奏
     cue('heroic', ch('ch7') - 0.02, st0 + 0.3, (ch('ch7'), 4.2), fi=0.01, fo=1.0, db=0.0, hit=True)
     cue('cleansoul', st0 - 0.4, st1 + 0.6, (st0 - 0.4, 1.0), fi=0.8, fo=0.8, db=-6.0)
-    cue('heroic', S('c7d') - 0.6, TL['total'] + 0.5, (logo, 52.7), fi=0.8, fo=3.0, db=1.0)
+    HA = (logo, 52.7)
+    cue('heroic', S('c7d') - 0.6, S('c7e') + 0.2, HA, fi=0.8, fo=0.6, db=1.0)
+    cue('heroic', S('c7e') - 0.2, logo - G, HA, fi=0.6, fo=0.10, db=-4.0)            # “如今他走了”：收下来
+    cue('heroic', logo - 0.02, TL['total'] + 0.5, HA, fi=0.01, fo=3.0, db=1.0)
     HITS.extend([round(x, 3) for x in (t22, t37, tloop, t38, tcut, t3x, tkeep, logo)])
 
 

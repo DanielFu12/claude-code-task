@@ -13,6 +13,20 @@ def f0med(y, sr):
     return float(np.nanmedian(f0))
 med = {}; chs = {}
 vo = json.load(open(os.path.join(work, 'vo', 'vo.json')))
+# 可口可乐第三版（先做单句校正，再量各章）：个别句子音高明显跳出（“那他为什么一直没卖？”接口两次合成都读到中位约 185–205 Hz，比前后高 6–8 个半音、响 3–4 dB），
+# 单句用 PSOLA 下移（共振峰与时长不变）并降一点增益，保留问句自然的上扬。(半音, dB)
+LINE_ADJUST = {}
+for i, (st_, g_) in (LINE_ADJUST.items() if not os.environ.get('PASS2') else []):
+    p = os.path.join(work, 'vo', i + '.wav')
+    snd = parselmouth.Sound(p)
+    man = call(snd, 'To Manipulation', 0.01, 60, 400)
+    pt = call(man, 'Extract pitch tier')
+    call(pt, 'Multiply frequencies', 0, snd.duration, float(2 ** (st_ / 12)))
+    call([man, pt], 'Replace pitch tier')
+    y = call(man, 'Get resynthesis (overlap-add)').values.T.squeeze()[:snd.values.shape[1]] * 10 ** (g_ / 20)
+    sf.write(p, np.clip(y, -1, 1).astype(np.float32), int(snd.sampling_frequency), subtype='PCM_16')
+    print(f'单句校正 {i}: {st_:+.1f} 半音, {g_:+.1f} dB')
+
 for l in LINES:      # 美国运通：只量有声部分（与 voice_check.py 同一口径），章内取逐句中位数的中位数
     y, sr = sf.read(os.path.join(work, 'vo', l[0] + '.wav')); y = y if y.ndim == 1 else y.mean(1)
     m = vo[l[0]]; med[l[0]] = f0med(y[int(m['lead'] * sr):int((m['lead'] + m['dur']) * sr)], sr); chs.setdefault(l[1], []).append(l[0])
@@ -54,3 +68,9 @@ for ch, ids in chs.items():
         p = os.path.join(work, 'vo', i + '.wav'); y, sr = sf.read(p)
         sf.write(p, np.clip(y * 10 ** (g / 20), -1, 1).astype(np.float32), sr, subtype='PCM_16')
 print('逐章响度找平（dB）', {ch: round(g_ref - v, 2) for ch, v in cm.items()})
+
+
+# 可口可乐第三版：找平后再量一遍、再平一次（第一遍的量法与 voice_check 略有出入，两遍后各章相差 < 0.5 半音）；第二遍不重复单句校正
+if not os.environ.get('PASS2'):
+    os.environ['PASS2'] = '1'
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), work])

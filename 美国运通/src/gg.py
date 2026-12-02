@@ -112,19 +112,34 @@ def black_card(cv, cx, cy, s, a, rot=0.0, t=0.0, q=False):
 
 # ======================================================================== 开场
 def shot_hook(cv, t):
-    a0 = env(t, 0, S('h1') + 0.6, 0.0, 0.5)
+    a0 = env(t, 0, S('h0') + 0.6, 0.0, 0.5)
     if a0 > 0:
         L = 420 * eo(t / 1.1); hb = math.exp(-max(t - 0.25, 0) * 6) * (t >= 0.25)
         cv.line((W / 2 - L, 960), (W / 2 + L, 960), GOLD, a0 * (0.5 + 0.5 * hb), 2)
         cv.glow_dot((W / 2, 960), 30 + 40 * hb, GOLD, a0 * 0.6)
     so = SEG['sot_open']; so_in = so['start'] - so['lead']
+    # h0（巴菲特去世后新增）：“2026 年 12 月 1 日，伯克希尔宣布：巴菲特安详离世，享年 96 岁。”
+    #   黑白照片缓慢推近；生卒年与公告日期；画面安静，不加光效
+    t0, t1 = S('h0') - 0.4, S('h1') + 0.25
+    a = A(t, t0, t1, 0.7, 0.5)
+    if a > 0:
+        n = first_have(['buffett_2010', 'buffett_2015'])
+        if n:
+            photo_win(cv, n, t, t0, t1, cy=520, h=480, a=a, z0=1.02, z1=1.10, cap='沃伦·巴菲特（2010 年）' if n == 'buffett_2010' else '沃伦·巴菲特（2015 年）')
+            x0, y0 = int(W / 2 - 500), int(520 - 240)           # 标准画窗（与其他照片同位，横版左画窗完整）转黑白
+            reg = cv.img[y0:y0 + 480, x0:x0 + 1000]; g = reg.mean(2, keepdims=True); reg[:] = reg * 0.1 + g * 0.9
+        p = t - t0
+        cv.text('沃伦·巴菲特', W / 2, 1000, 64, 'serif_black', col=CREAM, a=a * eo((p - 0.6) / 0.8))
+        cv.text('1930 – 2026', W / 2, 1110, 56, 'oswald', col=GOLD_L, a=a * eo((p - 1.0) / 0.8), track=0.12)
+        cv.text('2026 年 12 月 1 日 · 伯克希尔公告：安详离世，享年 96 岁', W / 2, 1210, 28, 'sans_light', col=GREY, a=a * eo((p - 1.6) / 0.8))
+        source(cv, '伯克希尔公告（Business Wire，2026-12-01）', a, y=1462)
     # h1：2026 年 7 月，CNBC 专访
     t0, t1 = S('h1') - 0.3, so_in + 0.2
     a = A(t, t0, t1, 0.5, 0.35)
     if a > 0:
         seq(cv, t, t0, t1, ['ad89_city'], cy=520, h=480, a=a, cap='纽约（1989 年运通广告画面）')
         tag(cv, '2026 年 7 月 15 日 · CNBC 专访', t, t0 + 0.3, W / 2, 900, 30, GOLD, a)
-        k = appear(t, 'h1', '九十五岁')
+        k = appear(t, 'h1', 'CNBC')
         if k > 0:
             cv.text('95 岁的巴菲特', W / 2, 1010, 56, 'serif_black', gold=True, a=a * k, glow=0.15)
         kb = appear(t, 'h1', '拿美国运通')
@@ -146,7 +161,7 @@ def shot_hook(cv, t):
         money(cv, t, WT('h2', '十三亿'), '约 13 亿美元', xa + 150, y - 80, 46, a, sub='买入基本完成')
         k2 = appear(t, 'h2', '最近')
         if k2 > 0:
-            cv.text('今天', xb, y + 52, 32, 'sans_bold', col=GOLD_L, a=a * k2)
+            cv.text('2025 年底', xb, y + 52, 32, 'sans_bold', col=GOLD_L, a=a * k2)
             cv.glow_dot((xb, y), 10, GOLD_L, a * k2)
             cv.text('二十多年', (xa + xb) / 2 + 120, y - 50, 40, 'sans_bold', col=CREAM, a=a * k2)
         for j, s_ in enumerate(('一股没买', '一股没卖')):
@@ -975,19 +990,42 @@ def shot_ch7(cv, t):
         pic(cv, ['buffett_2010', 'buffett_2015'], t, t0, t1, cy=520, h=480, a=a, cap='沃伦·巴菲特')
         tag(cv, 'CNBC 专访 · 2026-07-15', t, t0 + 0.2, W / 2, 900, 30, GOLD, a)
     # c7d：六十年
-    t0, t1 = S('c7d') - 0.3, CH['end'][0] + 0.4
+    t0, t1 = S('c7d') - 0.3, S('c7e') + 0.3
     a = A(t, t0, t1, 0.4, 0.6)
     if a > 0:
         seq(cv, t, t0, t1, ['tc_logo2', 'tc_cheque', 'lg_logo', 'lg_window'], cy=520, h=480, a=a, cap='1960 年代广告 / 2018 年百夫长贵宾厅')
         y = 1060; xa, xb = 200, 880
         k = eexp((t - WT('c7d', '一九六四') + 0.1) / 2.0)
         cv.line((xa, y), (xa + (xb - xa) * k, y), GOLD, a, 4)
-        for x, yr, lb, kk in ((xa, '1964', '合伙基金重仓', min(1, k * 4)), (xb, '今天', '伯克希尔持有 22.1%', appear(t, 'c7d', '今天'))):
+        for x, yr, lb, kk in ((xa, '1964', '合伙基金重仓', min(1, k * 4)), (xb, '2025 年底', '伯克希尔持有 22.1%', appear(t, 'c7d', '二零二五年底'))):
             if kk <= 0: continue
             cv.glow_dot((x, y), 12, GOLD_L, a * kk)
             cv.text(yr, x, y - 60, 52 if yr.isdigit() else 46, 'oswald' if yr.isdigit() else 'sans_bold', col=GOLD_L, a=a * kk)
             cv.text(lb, x, y + 56, 28, 'sans_med', col=CREAM, a=a * kk)
-        k2 = appear(t, 'c7d', '六十年')
-        if k2 > 0 and t < CH['end'][0]:      # 落版字在片尾开始时交给 common.shot_end（同一位置），随后化作粒子
-            cv.text('六十年，看的是同一件事', W / 2, 1260, 50, 'serif_black', gold=True, a=k2, glow=0.15)
         source(cv, '伯克希尔 1994 年信；伯克希尔 2025 年信持仓表', a, y=1462)
+    # 落版字：c7d 读到“六十年”亮起，一直留到片尾开始，交给 common.shot_end（同一位置）化作粒子
+    if S('c7d') - 0.3 <= t < CH['end'][0]:
+        k2 = appear(t, 'c7d', '六十年')
+        if k2 > 0:
+            cv.text('六十年，看的是同一件事', W / 2, 1260, 50, 'serif_black', gold=True, a=k2, glow=0.15)
+    # c7e（巴菲特去世后新增）：“如今他走了。截至 2026 年 9 月底，这约 1.52 亿股运通，还在伯克希尔的账上。”
+    #   13F 持仓表前五名（原表名称，按市值），美国运通一行点亮
+    t0, t1 = S('c7e') - 0.3, CH['end'][0] + 0.15
+    a = A(t, t0, t1, 0.5, 0.9)
+    if a > 0:
+        p = t - t0
+        cv.text('1930 – 2026', W / 2, 400, 44, 'oswald', col=GOLD, a=a * eo(p / 0.8), track=0.14)
+        cv.text('伯克希尔 13F 持仓报告 · 截至 2026-09-30', W / 2, 500, 30, 'sans_light', col=CREAM, a=a * eo((p - 0.4) / 0.6))
+        rows = [('APPLE INC', '…'), ('AMERICAN EXPRESS CO', '151,610,700'), ('ALPHABET INC', '…'), ('COCA COLA CO', '…'), ('BANK OF AMER CORP', '…')]
+        kk = appear(t, 'c7e', '一点五二亿')
+        for i, (nm, sh_) in enumerate(rows):
+            y = 620 + i * 100; hl = nm.startswith('AMERICAN')
+            k = eo((p - 0.6 - i * 0.12) / 0.5)
+            if k <= 0: continue
+            aa = a * k * (1.0 if hl else 0.28)
+            if hl:
+                cv.rrect(110, y - 42, 970, y + 42, 12, (0.05, 0.08, 0.18), a * kk * 0.9)
+                cv.rrect(110, y - 42, 970, y + 42, 12, GOLD, a * kk, fill=False, th=2)
+            cv.text(nm, 150, y, 34, 'oswald', col=GOLD_L if hl else GREY, a=aa, anchor='l', track=0.04)
+            cv.text(sh_, 930, y, 34, 'oswald', col=GOLD_L if hl else GREY, a=aa, anchor='r')
+        source(cv, '伯克希尔 13F-HR（SEC，2026-11-16 提交，accession 0001193125-26-463399）：美国运通合计 151,610,700 股', a, y=1462)
