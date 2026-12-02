@@ -486,16 +486,16 @@ _end = {}
 def end_fg(f, s, t, a):
     lt = t - s['t0']
     if 'logo' not in _end:
-        rgb, a = load_logo(210)
+        rgb, la = load_logo(210)
         pad = 60
-        g = cv2.GaussianBlur(np.pad(a, pad), (0, 0), 24)
-        _end.update(logo=(rgb, a), glow=g, pad=pad)
-    rgb, a = _end['logo']
+        g = cv2.GaussianBlur(np.pad(la, pad), (0, 0), 24)
+        _end.update(logo=(rgb, la), glow=g, pad=pad)
+    rgb, la = _end['logo']                                  # la：logo 的透明度遮罩
     al = a * fade(lt, 0.0, 0.8)
     x0, y0 = 960 - 105, 330
     add_mask(f, x0 - _end['pad'], y0 - _end['pad'], _end['glow'], np.array([110, 175, 255], np.float32) / 255 * 0.28 * al)
     reg = f[y0:y0 + 210, x0:x0 + 210]
-    aa = (a * al)[..., None]
+    aa = (la * al)[..., None]
     reg *= (1 - aa); reg += rgb * aa
     ramp = gold_ramp(int(84 * 1.75))
     tw = draw_text(f, '巴芒价值', 960, 668, 'serif_black', 84, ramp, a * fade(lt, 0.25, 0.8), 'c', track=0.12, glow=0.10)
