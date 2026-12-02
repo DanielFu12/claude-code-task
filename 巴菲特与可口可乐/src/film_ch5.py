@@ -76,8 +76,8 @@ def shot_ch5(cv, t):
         cv.text('识别', W / 2 - 330, 715, 30, 'sans_light', col=CREAM, a=a * eo((t - S('s47') - 2.2) / 0.5))
         cv.text('基本面未变时', W / 2, 1100, 30, 'sans_light', col=CREAM, a=a * eo((t - S('s47') - 5.0) / 0.5))
     # ---- s48：时间是优秀企业的朋友
-    t0, t1 = S('s48') - 0.3, CH['end'][0] + 0.15
-    a = env(t, t0, t1, 0.4, 0.9)
+    t0, t1 = S('s48') - 0.3, S('s49') + 0.3
+    a = env(t, t0, t1, 0.4, 0.6)
     if a > 0:
         p = t - t0
         rng = np.random.default_rng(12)
@@ -89,3 +89,25 @@ def shot_ch5(cv, t):
         clear_glow(cv, 40, 975, W - 40, 1100, a * 0.8)
         cv.text('“Time is the friend of the wonderful business.”', W / 2, 1010, 34, 'typewriter', col=CREAM, a=a * eo((p - 1.2) / 0.6), shadow=0.8)
         cv.text('Warren Buffett · 2010 Chairman’s Letter', W / 2, 1070, 24, 'corm', col=GOLD, a=a * eo((p - 1.4) / 0.6))
+
+    # ---- s49（第三版新增）：“如今他走了。截至2026年9月底，这4亿股可口可乐，还在伯克希尔的账上。”
+    #   13F 持仓表的一行被点亮；上方小字 1930–2026
+    t0, t1 = S('s49') - 0.3, CH['end'][0] + 0.15
+    a = env(t, t0, t1, 0.5, 0.9)
+    if a > 0:
+        p = t - t0
+        cv.text('1930 – 2026', W / 2, 560, 44, 'oswald', col=GOLD, a=a * eo(p / 0.8), track=0.14)
+        cv.text('伯克希尔 13F 持仓报告 · 截至 2026-09-30', W / 2, 700, 30, 'sans_light', col=CREAM, a=a * eo((p - 0.4) / 0.6))
+        rows = [('APPLE INC', '…'), ('AMERICAN EXPRESS CO', '…'), ('ALPHABET INC', '…'), ('COCA COLA CO', '400,000,000'), ('BANK OF AMER CORP', '…')]   # 13F 按市值前五（原表名称）
+        for i, (nm, sh_) in enumerate(rows):
+            y = 800 + i * 100; hl = nm.startswith('COCA')
+            k = eo((p - 0.6 - i * 0.12) / 0.5)
+            if k <= 0: continue
+            aa = a * k * (1.0 if hl else 0.28)
+            if hl:
+                kk = eo((t - WT('s49', '四亿股') + 0.1) / 0.5)
+                cv.rrect(110, y - 42, 970, y + 42, 12, (0.18, 0.06, 0.05), a * kk * 0.9)
+                cv.rrect(110, y - 42, 970, y + 42, 12, GOLD, a * kk, fill=False, th=2)
+            cv.text(nm, 150, y, 34, 'oswald', col=GOLD_L if hl else GREY, a=aa, anchor='l', track=0.04)
+            cv.text(sh_, 930, y, 34, 'oswald', col=GOLD_L if hl else GREY, a=aa, anchor='r')
+        source(cv, '伯克希尔 13F-HR（SEC，2026-11-16 提交，accession 0001193125-26-463399）：可口可乐合计 400,000,000 股', a)

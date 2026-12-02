@@ -97,10 +97,13 @@ def cue2(name, Ta, Tb, a1, a2, **kw):
 def plan():
     title = CH['title'][0]; ch = lambda k: CH[k][0]; logo = TL['logo']
     G = 0.42                                              # 重拍前的静默（抽空再重拍）
-    # ======== 开场：Impact Prelude（急促、层层加压，像一条突发新闻）。“一百美元”落在曲中 5.3 s 的进入；
+    # ======== 开场（第三版）：Impact Prelude 急促加压，“一百美元”落在 5.3 s 的进入；“巴菲特安详离世”前收住，
+    #   这一句下只留 Clean Soul 开头的钢琴（很轻）；“他留下的投资里”从 Impact Prelude 29.3 s 的进入重新起势；
     #   “为什么？”之后整段静默 → 片名落在 Five Armies 14.2 s 的齐奏
     t100 = WT('s01', '一百美元'); twhy = WT('s05', '为什么')
-    cue('impact', 0.2, twhy + 0.45, (t100, 5.3), fi=0.4, fo=0.35, db=-1.0, hit=True)
+    cue('impact', 0.2, S('s02') - 0.2, (t100, 5.3), fi=0.4, fo=0.9, db=-1.0, hit=True)
+    cue('cleansoul', S('s02') - 0.5, S('s03') + 0.4, (S('s02') - 0.5, 0.5), fi=1.0, fo=0.8, db=-9.0)
+    cue('impact', S('s03') - 0.1, twhy + 0.45, (S('s03') - 0.1, 29.3), fi=0.6, fo=0.35, db=-2.0)
     cue('armies', title - 0.02, ch('ch1') + 0.7, (title, 14.2), fi=0.01, fo=1.0, db=2.0, hit=True)
     # ======== 第一章 迟到52年的买入：Inspired（温暖、怀旧的钢琴与弦乐）。童年 → 引语 → 数字，三档逐级抬起
     I0 = (ch('ch1'), 2.0)
@@ -134,7 +137,8 @@ def plan():
     C0 = (tgreat, 73.7)
     cue('cleansoul', ch('ch5') - 0.02, S('s46') + 0.2, C0, fi=0.3, fo=0.4, db=-3.0, hit=True)
     cue('cleansoul', S('s46') - 0.2, tgreat - G, C0, fi=0.4, fo=0.10, db=-0.5)
-    cue('cleansoul', tgreat - 0.02, S('tease') + 0.3, C0, fi=0.01, fo=1.2, db=2.0, hit=True)
+    cue('cleansoul', tgreat - 0.02, S('s49') + 0.2, C0, fi=0.01, fo=0.6, db=2.0, hit=True)
+    cue('cleansoul', S('s49') - 0.2, S('tease') + 0.3, C0, fi=0.6, fo=1.2, db=-4.0)          # “如今他走了”：收下来
     cue('cleansoul', S('tease') - 0.4, logo - G, C0, fi=0.6, fo=0.10, db=-8.0)
     cue('armies', logo - 0.02, TL['total'] + 0.5, (logo, 27.0), fi=0.01, fo=3.0, db=1.0, hit=True)
     HITS.extend([round(x, 3) for x in (t100, tlol, t398, tok, tgreat, logo)])

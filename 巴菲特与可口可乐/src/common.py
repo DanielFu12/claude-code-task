@@ -458,11 +458,11 @@ def shot_hook(cv, t):
         hb = sum(math.exp(-max(t - k, 0) * 6) * (t >= k) for k in (0.25,))
         cv.line((W / 2 - L, 960), (W / 2 + L, 960), GOLD, a0 * (0.5 + 0.5 * hb), 2)
         cv.glow_dot((W / 2, 960), 30 + 40 * hb, GOLD, a0 * 0.6)
-    # ---- s01：“可口可乐，创历史新高了——盘中一度突破 100 美元。” 股价长线一口气冲上历史新高
-    t0, t1 = S('s01') - 0.25, S('s03') + 0.25
+    # ---- s01：“2026年11月16日，可口可乐盘中一度突破100美元，创下历史新高。” 股价长线一口气冲上历史新高
+    t0, t1 = S('s01') - 0.25, S('s02') + 0.3
     a = env(t, t0, t1, 0.35, 0.5)
     if a > 0:
-        t_ath = WT('s01', '创历史新高')
+        t_ath = WT('s01', '历史新高')
         p = eio5((t - t0) / (t_ath + 0.25 - t0))
         r = ko_chart(cv, t, t0, 110, 990, 560, 1210, reveal=0.02 + 0.98 * p, a=a, col=RED)
         cv.text('KO', 120, 300, 40, 'oswald', col=CREAM, a=a, anchor='l', track=0.1)
@@ -477,8 +477,20 @@ def shot_hook(cv, t):
         kp = eo((t - WT('s01', '一百美元') + 0.1) / 0.35)
         if kp > 0:
             cv.text('$100.56', W / 2 + 120, 470, 150, 'sans_bold', gold=True, a=a * kp, glow=0.35, scale=1.1 - 0.1 * kp)
-            cv.text('2026.11.16 盘中最高 · 当日收盘 $99.48（历史最高收盘）', W / 2 + 120, 570, 24, 'sans_light', col=GREY, a=a * kp)
+            cv.text('2026.11.16', W / 2 + 120, 360, 48, 'oswald', col=GOLD_L, a=a * kp, track=0.08)
+            cv.text('盘中最高 · 当日收盘 $99.48（历史最高收盘）', W / 2 + 120, 570, 24, 'sans_light', col=GREY, a=a * kp)
         source(cv, '数据：Nasdaq / Yahoo Finance 日线（拆股调整）', a * 0.9)
+    # ---- s02（第三版新增）：“两周后，12月1日，伯克希尔宣布：巴菲特安详离世，享年96岁。”
+    #   黑白照片缓慢推近；生卒年与公告日期；画面安静，不加光效
+    t0, t1 = S('s02') - 0.3, S('s03') + 0.2
+    a = env(t, t0, t1, 0.6, 0.5)
+    if a > 0:
+        p = t - t0
+        photo(cv, 'buffett_2015', t, t0, t1, W / 2, 640, 760, 900, z0=1.02, z1=1.10, mode='bw', fi=0.8, fo=0.5)
+        cv.text('沃伦·巴菲特', W / 2, 1160, 64, 'serif_black', col=CREAM, a=a * eo((p - 0.6) / 0.8))
+        cv.text('1930 – 2026', W / 2, 1250, 56, 'oswald', col=GOLD_L, a=a * eo((p - 1.0) / 0.8), track=0.12)
+        cv.text('2026 年 12 月 1 日 · 伯克希尔公告：安详离世，享年 96 岁', W / 2, 1325, 28, 'sans_light', col=GREY, a=a * eo((p - 1.6) / 0.8))
+        source(cv, '伯克希尔公告（Business Wire，2026-12-01）· 照片：USA International Trade Administration，2015（公有领域）', a)
     # ---- s03 前半：“有一位股东，已经持有它 38 年”——股东名册中被点亮的一行
     t_split = WT('s03', '当年')
     t0, t1 = S('s03') - 0.15, t_split + 0.25
@@ -557,7 +569,12 @@ def shot_hook(cv, t):
             if k > 0:
                 cv.text(yr, W / 2, 760, 200, 'oswald', col=RED, a=a * k * 0.9, glow=0.4)
                 cv.text(nm, W / 2, 920, 56, 'serif_black', col=CREAM, a=a * k)
-        tq = WT('s05', '他一股') - t0
+        t38 = WT('s05', '38') - t0                       # 第三版：“……38年，”接在三次危机之后，先亮出“38 年”
+        k38 = env(p, t38 - 0.1, WT('s05', '一股未卖') - t0 + 0.1, 0.15, 0.3)
+        if k38 > 0:
+            cv.text('38', W / 2 - 40, 800, 220, 'oswald', col=GOLD_L, a=a * k38, glow=0.3)
+            cv.text('年', W / 2 + 120, 850, 64, 'sans_med', col=GOLD, a=a * k38)
+        tq = WT('s05', '一股未卖') - t0
         k = env(p, tq, 99, 0.25, 0)
         if k > 0:
             cv.text('一股未卖', W / 2, 840, 150, 'serif_black', gold=True, a=a * k, glow=0.35, scale=1.06 - 0.06 * eo((p - tq) / 0.8))
