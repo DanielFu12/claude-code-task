@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键重建《致敬 · 沃伦·巴菲特》（约 59 秒，1920×1080，30fps）
+# 一键重建《致敬 · 沃伦·巴菲特》（约 103 秒，30fps）：横版 1920×1080 + 竖版 1080×1920
 # 依赖：ffmpeg、fluidsynth、fluid-soundfont-gm，python3（numpy opencv-python-headless pillow scipy soundfile pretty_midi）
 # 品牌角标取自仓库根目录 brand/（见 brand/BRAND.md）
 set -euo pipefail
@@ -24,13 +24,14 @@ fi
 python3 src/music.py "$WORK" "$SF" /usr/share/sounds/sf2/FluidR3_GM.sf2
 ffmpeg -loglevel error -y -i "$WORK/music_raw.wav" -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 "$WORK/music.wav"
 
-# 4) 逐帧渲染（4 进程并行，每段约 446 帧）
+# 4) 逐帧渲染（4 进程并行）+ 合成配乐：先横版，再竖版
 N=$(python3 -c "import sys; sys.path.insert(0,'src'); from timeline import *; print(round(DURATION*FPS))")
 S=$(( (N + 3) / 4 ))
-for k in 0 1 2 3; do python3 src/video.py chunk $((k*S)) $(((k+1)*S)) "$WORK/seg$k.mp4" & done; wait
-printf "file '%s'\n" seg0.mp4 seg1.mp4 seg2.mp4 seg3.mp4 > "$WORK/list.txt"
-
-# 5) 合成：画面 + 配乐
-ffmpeg -loglevel error -y -f concat -safe 0 -i "$WORK/list.txt" -i "$WORK/music.wav" \
-  -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "致敬沃伦·巴菲特.mp4"
-echo "done -> $(pwd)/致敬沃伦·巴菲特.mp4"
+for O in h v; do
+  for k in 0 1 2 3; do ORIENT=$O python3 src/video.py chunk $((k*S)) $(((k+1)*S)) "$WORK/${O}_seg$k.mp4" & done; wait
+  printf "file '%s'\n" ${O}_seg0.mp4 ${O}_seg1.mp4 ${O}_seg2.mp4 ${O}_seg3.mp4 > "$WORK/${O}_list.txt"
+  OUT="致敬沃伦·巴菲特.mp4"; [ $O = v ] && OUT="致敬沃伦·巴菲特_竖版.mp4"
+  ffmpeg -loglevel error -y -f concat -safe 0 -i "$WORK/${O}_list.txt" -i "$WORK/music.wav" \
+    -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$OUT"
+  echo "done -> $(pwd)/$OUT"
+done
