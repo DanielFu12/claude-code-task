@@ -4,7 +4,7 @@
   冷开场   巴菲特原声“年报不是推销文件”：2017 年 HBO 采访真实影像 + 英文逐词字幕 + 中文译文 + 声波
   片名     巴菲特 / 十大投资失误
   十个案例 每个 4 小节（所罗门兄弟 5 小节）：
-           序号与公司名逐字出现 → 两句背景 → 代价模块（投入 → 结果，右侧是损失比例或巴菲特本人的评语）→ 第一性原理
+           序号与公司名逐字出现 → 两句背景 → 代价模块（投入 → 结果，右侧是损失比例或巴菲特本人的评语）→ 投资教训
            上方是真实照片；所罗门兄弟段换成 1991 年巴菲特在国会作证的真实影像；
            德克斯特、通用再保险两段是“付出的伯克希尔股票”示意卡
            底部常驻动态时间轴 1950—2025，当前案例的年份点亮
@@ -445,14 +445,14 @@ def case_fg(f, name, t, a):
                           rise=8 * (1 - ease_out((lt - 0.7 - 0.25 * i) / 0.7)))
                 y += 50
         draw_return(f, c, x, L['ret_y'] + (0 if y <= L['story_y'] + 100 else 30), lt, a, t_in=1.4)
-    # 第一性原理
+    # 投资教训
     wt = 4.4 if not c.get('voice') else 4.0
     wa = a * fade(lt, wt, 0.6); wy = rb + 94 if c.get('voice') else L['wis_y']
     if os.environ.get('DBG_LAYOUT'): print(name, 'wisdom baseline', wy, 'lines end', wy + 58)
     if wa > 0.002:
-        draw_text(f, '第一性原理', x + 2, wy - 50, 'sans_bold', 25, GOLD, wa * 0.95, 'l', track=0.3)
-        lw = text_mask('第一性原理', 'sans_bold', 25, 0.3)[0].shape[1]
-        draw_text(f, 'FIRST PRINCIPLES', x + lw + 22, wy - 51, 'en', 19, GOLD, wa * 0.7, 'l', track=0.25)
+        draw_text(f, '投资教训', x + 2, wy - 50, 'sans_bold', 25, GOLD, wa * 0.95, 'l', track=0.3)
+        lw = text_mask('投资教训', 'sans_bold', 25, 0.3)[0].shape[1]
+        draw_text(f, 'LESSON', x + lw + 22, wy - 51, 'en', 19, GOLD, wa * 0.7, 'l', track=0.25)
         lines = wrap_px(c['wis'], 'serif_bold', 41, L['text_w'] - 30)
         f[int(wy - 38):int(wy - 38 + 58 * len(lines) + 8), x - 20:x - 16] = \
             f[int(wy - 38):int(wy - 38 + 58 * len(lines) + 8), x - 20:x - 16] * (1 - 0.85 * wa) + GOLD * 0.85 * wa
