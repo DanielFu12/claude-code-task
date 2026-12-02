@@ -56,14 +56,6 @@
   "page": "https://commons.wikimedia.org/wiki/File:BYD_F0_Sanming_02_2022-06-30.jpg"
  },
  {
-  "id": "gs",
-  "title": "File:200 West Street (Goldman Sachs Tower), Manhattan, seen from One World Observatory (24326787965).jpg",
-  "license": "CC0",
-  "artist": "www.Pixel.la Free Stock Photos",
-  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/200_West_Street_%28Goldman_Sachs_Tower%29%2C_Manhattan%2C_seen_from_One_World_Observatory_%2824326787965%29.jpg/1920px-200_West_Street_%28Goldman_Sachs_Tower%29%2C_Manhattan%2C_seen_from_One_World_Observatory_%2824326787965%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "page": "https://commons.wikimedia.org/wiki/File:200_West_Street_(Goldman_Sachs_Tower),_Manhattan,_seen_from_One_World_Observatory_(24326787965).jpg"
- },
- {
   "id": "bnsf",
   "title": "File:BNSF train marsh.jpg",
   "license": "CC0",
@@ -78,5 +70,13 @@
   "artist": "Nils Huenerfuerst",
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Apple_Park_aerial_view%2C_June_2024.jpg/1920px-Apple_Park_aerial_view%2C_June_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://commons.wikimedia.org/wiki/File:Apple_Park_aerial_view,_June_2024.jpg"
+ },
+ {
+  "id": "wells",
+  "title": "File:Wells Fargo Stagecoach (32643296725).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Prayitno / Thank you for (12 millions +)",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Wells_Fargo_Stagecoach_%2832643296725%29.jpg/1920px-Wells_Fargo_Stagecoach_%2832643296725%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Stagecoach_(32643296725).jpg"
  }
 ]

@@ -20,6 +20,9 @@ for p in json.load(open(os.path.join(HERE, 'photos_commons.json'))):
 tribute = {p['id']: p for p in json.load(open(os.path.join(ROOT, '..', '巴菲特致敬视频', 'src', 'photos.json')))['photos']}
 get(tribute['portrait']['url'], os.path.join(A, 'buffett_portrait.jpg'))
 get(tribute['office1966']['url'], os.path.join(A, 'buffett_1966.jpg'))
+# 片头：1995 年 4 月巴菲特在奥马哈小联盟球赛开球（奥马哈世界先驱报，图说见 README）
+get('https://bloximages.chicago2.vip.townnews.com/tucson.com/content/tncms/assets/v3/editorial/6/a1/6a17db25-fb37-5825-b529-dc53f101ffe6/60d33d5685245.image.jpg',
+    os.path.join(A, 'buffett_pitch1995.jpg'))
 
 V = json.load(open(os.path.join(HERE, 'voice.json')))
 for k, s in V['sources'].items():
