@@ -5,7 +5,8 @@
   2. 照片：调色后的照片像一张相片挂在画面中央，缓慢推近（Ken Burns）
   3. 文字：左上角章节名、底部中英文字幕（逐行淡入、轻微上浮）
   4. 全局：金色微尘、胶片颗粒、暗角，最后是右上角「巴芒价值」品牌角标
-镜头之间用 1 秒交叉溶解，切点都在音乐小节线上（见 timeline.py）。
+切点都在音乐小节线上（见 timeline.py）。转场分两层：背景在切点前后 1 秒交叉溶解；
+照片和文字先淡出、再淡入，前后两张照片不会叠在一起（避免“双重曝光”的脏画面）。
 
 用法：python3 src/video.py chunk <起始帧> <结束帧> <输出.mp4>
       python3 src/video.py still <秒数> <输出.png>       # 单帧预览
@@ -179,10 +180,10 @@ def load_photo(pid):
         tint = np.array([1, 1, 1], np.float32) if p.get('neutral') else np.array([1.0, 0.965, 0.905], np.float32)
         out = L[..., None] * tint
     else:
-        # 彩色照片：拉开色阶，饱和度降到 82%，整体略暖，轻微 S 曲线
+        # 彩色照片：拉开色阶，饱和度降到 74%，整体略暖，轻微 S 曲线
         out = np.clip((img - lo) / (hi - lo), 0, 1)
         g = out @ np.array([0.299, 0.587, 0.114], np.float32)
-        out = g[..., None] + (out - g[..., None]) * 0.82
+        out = g[..., None] + (out - g[..., None]) * 0.74
         out *= np.array([1.025, 1.0, 0.95], np.float32)
         out = np.clip(out, 0, 1)
         out = out + 0.22 * (out * out * (3 - 2 * out) - out)
@@ -343,81 +344,106 @@ def draw_label(f, label, a):
     draw_text(f, en, lx + 19, 104, 'corm', 15, GREY, a * 0.85, 'l', track=0.32)
 
 
-def draw_captions(f, s, lt, dur):
+def draw_captions(f, s, lt, a):
     lines = s.get('lines', [])
     tins = s.get('line_t', [0.4, 0.55])
     for i, ln in enumerate(lines):
         ti = tins[i] if i < len(tins) else 0.55
-        a = fade(lt, ti, 0.5)
         y = 908 + i * 58
-        draw_text(f, ln, 960, y, 'serif_semi', 40, IVORY, a, 'c', track=0.06, rise=10 * (1 - ease_out((lt - ti) / 0.7)))
+        draw_text(f, ln, 960, y, 'serif_semi', 40, IVORY, a * fade(lt, ti, 0.5), 'c', track=0.06,
+                  rise=10 * (1 - ease_out((lt - ti) / 0.7)))
     if s.get('en'):
-        a = fade(lt, 0.95, 0.6) * 0.9
-        draw_text(f, s['en'], 960, 1014, 'corm_it', 24, GREY, a, 'c', track=0.01)
+        draw_text(f, s['en'], 960, 1014, 'corm_it', 24, GREY, a * fade(lt, 0.9, 0.6) * 0.9, 'c', track=0.01)
 
 
-def render_photo(f, s, t):
-    lt, dur = t - s['t0'], s['t1'] - s['t0']
-    p = clamp01((t - (s['t0'] - XF / 2)) / (dur + XF))      # 镜头内进度 0..1（含溶解）
-    pids = s['photos']
+def progress(s, t):
+    """镜头内进度 0..1（含前后溶解），用来驱动缓慢推近"""
+    return clamp01((t - (s['t0'] - XF / 2)) / (s['t1'] - s['t0'] + XF))
+
+
+# 每类镜头拆成两层：bg（背景，镜头之间交叉溶解）和 fg（照片+文字，先淡出再淡入，不重叠，避免叠影）
+def black_bg(f, s, t):
+    f[:] = 0.010
+
+
+def photo_bg(f, s, t):
+    p = progress(s, t); pids = s['photos']
     if len(pids) == 1:
-        pr = get_print(pids[0])
-        f[:] = pr.bg * (1.0 + 0.04 * p)
-        pr.draw(f, k=1.0 + 0.035 * p, dx=-6 + 12 * p)
-    else:                                                    # 一个镜头里两张照片（婴儿 → 少年）
-        pa, pb = get_print(pids[0]), get_print(pids[1])
+        f[:] = get_print(pids[0]).bg * (1.0 + 0.04 * p)
+    else:
+        u = smooth((t - s['t0'] - s['swap'] + 0.35) / 0.7)
+        f[:] = get_print(pids[0]).bg * (1 - u) + get_print(pids[1]).bg * u
+
+
+def photo_fg(f, s, t, a):
+    lt = t - s['t0']; p = progress(s, t); pids = s['photos']
+    kw = dict(k=1.0 + 0.035 * p, dx=-6 + 12 * p)
+    if len(pids) == 1:
+        get_print(pids[0]).draw(f, alpha=a, **kw)
+    else:                                                    # 一个镜头里两张照片（婴儿 → 少年），同尺寸叠化
         u = smooth((lt - s['swap'] + 0.35) / 0.7)
-        f[:] = pa.bg * (1 - u) + pb.bg * u
-        pa.draw(f, k=1.0 + 0.035 * p, dx=-6 + 12 * p, alpha=1.0)
-        pb.draw(f, k=1.0 + 0.035 * p, dx=-6 + 12 * p, alpha=u)
-    draw_label(f, s['label'], fade(lt, 0.15, 0.5))
-    draw_captions(f, s, lt, dur)
+        if u < 0.999: get_print(pids[0]).draw(f, alpha=a, **kw)
+        get_print(pids[1]).draw(f, alpha=a * u, **kw)
+    draw_captions(f, s, lt, a)
 
 
-def render_title(f, t):
-    a = fade(t, 0.25, 1.1)
-    draw_text(f, '致　敬', 960, 392, 'serif_reg', 30, GOLD, a * 0.95, 'c', track=0.5, rise=6 * (1 - ease_out(t / 1.4)))
-    a2 = fade(t, 0.5, 1.2)
-    draw_text(f, '沃伦·巴菲特', 960, 512, 'serif_semi', 108, IVORY, a2, 'c', track=0.08, glow=0.18,
+def title_fg(f, s, t, a):
+    draw_text(f, '致　敬', 960, 392, 'serif_reg', 30, GOLD, a * fade(t, 0.25, 1.1) * 0.95, 'c', track=0.5,
+              rise=6 * (1 - ease_out(t / 1.4)))
+    draw_text(f, '沃伦·巴菲特', 960, 512, 'serif_semi', 108, IVORY, a * fade(t, 0.5, 1.2), 'c', track=0.08, glow=0.18,
               rise=8 * (1 - ease_out((t - 0.5) / 1.5)))
-    a3 = fade(t, 0.9, 1.0)
+    a3 = a * fade(t, 0.9, 1.0)
     draw_text(f, 'WARREN EDWARD BUFFETT', 960, 592, 'corm', 25, GREY, a3, 'c', track=0.55)
     w = 240 * ease_out((t - 1.0) / 1.2)
     hline(f, 960 - w / 2, 960 + w / 2, 636, GOLD, 0.6 * a3)
-    draw_text(f, '1930 — 2026', 960, 700, 'corm_semi', 40, GOLD, fade(t, 1.2, 1.0), 'c', track=0.18)
+    draw_text(f, '1930 — 2026', 960, 700, 'corm_semi', 40, GOLD, a * fade(t, 1.2, 1.0), 'c', track=0.18)
 
 
-def render_data(f, s, t):
-    lt = t - s['t0']; dur = s['t1'] - s['t0']
-    p = clamp01((t - (s['t0'] - XF / 2)) / (dur + XF))
-    pr = get_print(s['photos'][0], box_w=760, box_h=560, cx=1348, cy=480)
-    f[:] = pr.bg * 0.9
-    pr.draw(f, k=1.0 + 0.03 * p, dx=-5 + 10 * p)
-    draw_label(f, s['label'], fade(lt, 0.15, 0.5))
-    x = 168
-    draw_text(f, '1965 — 2025', x, 250, 'corm_semi', 32, GOLD, fade(lt, 0.1, 0.5), 'l', track=0.16)
-    u = ease_out((lt - 0.25) / 1.3)
-    num = '%.1f%%' % (19.7 * u)
-    ramp = gold_ramp(int(190 * 1.75))
-    draw_text(f, num, x - 6, 420, 'corm_semi', 190, ramp, fade(lt, 0.2, 0.5), 'l', glow=0.10)
-    draw_text(f, '伯克希尔每股市值 · 年复合增长率', x, 534, 'serif_reg', 30, IVORY, fade(lt, 0.55, 0.5), 'l', track=0.06)
-    hline(f, x, x + 712 * ease_out((lt - 0.7) / 0.8), 576, GOLD, 0.45)
-    rows = [('同期标普500 年复合增长率', '10.5%', IVORY), ('伯克希尔累计涨幅（1964—2025）', '6,099,294%', GOLD_HI),
-            ('标普500累计涨幅（1964—2025）', '46,061%', IVORY)]
-    for i, (k, v, c) in enumerate(rows):
-        a = fade(lt, 0.85 + i * 0.22, 0.45)
-        y = 634 + i * 54
-        draw_text(f, k, x, y, 'serif_reg', 25, GREY, a, 'l', track=0.04)
-        draw_text(f, v, x + 712, y + 2, 'corm_semi', 38, c, a, 'r', track=0.02)
-    draw_text(f, '数据来源：伯克希尔·哈撒韦 2025 年致股东信（标普500含股息）', x, 818, 'sans_light', 17, GREY,
-              fade(lt, 1.5, 0.5) * 0.75, 'l', track=0.04)
+_data = {}
+_yy, _xx = np.mgrid[:H, :W].astype(np.float32)
+DATA_SHADE = (1 - 0.5 * np.exp(-((_xx - 960) / 720) ** 2 - ((_yy - 600) / 360) ** 2))[..., None].astype(np.float32)
+del _yy, _xx
+
+
+def data_bg(f, s, t):
+    """数据页：整幅照片铺满、轻微模糊压暗，缓慢推近"""
+    if 'img' not in _data:
+        img = load_photo(s['photos'][0]); h, w = img.shape[:2]
+        sc = max(W / w, H / h) * 1.06
+        im = cv2.resize(img, (int(w * sc), int(h * sc)), interpolation=cv2.INTER_AREA)
+        im = cv2.GaussianBlur(im, (0, 0), 2.5)
+        g = im.mean(2, keepdims=True)
+        _data['img'] = ((g + (im - g) * 0.55) * 0.27).astype(np.float32)
+    im = _data['img']; ih, iw = im.shape[:2]
+    k = 1.0 + 0.05 * progress(s, t)
+    M = np.float32([[k, 0, W / 2 - iw * k / 2], [0, k, H / 2 - ih * k / 2]])
+    f[:] = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    f *= DATA_SHADE                                          # 数字后面再压暗一些，保证可读
+
+
+def data_fg(f, s, t, a):
+    lt = t - s['t0']
+    draw_text(f, '1965 — 2025', 960, 262, 'corm_semi', 34, GOLD, a * fade(lt, 0.0, 0.45), 'c', track=0.22)
+    draw_text(f, '伯克希尔每股市值 · 年复合增长率', 960, 318, 'serif_reg', 30, IVORY, a * fade(lt, 0.1, 0.45), 'c',
+              track=0.12)
+    u = ease_out((lt - 0.05) / 0.95)                          # 数字从 0 滚动到 19.7
+    draw_text(f, '%.1f%%' % (19.7 * u), 960, 560, 'corm_semi', 240, gold_ramp(420), a * fade(lt, 0.0, 0.35), 'c',
+              glow=0.12)
+    w = 330 * ease_out((lt - 0.7) / 0.8)
+    hline(f, 960 - w, 960 + w, 676, GOLD, 0.5 * a)
+    for cx, k, v, c, t_in in [(690, '同期标普500', '10.5%', IVORY, 0.85), (1230, '伯克希尔累计涨幅', '6,099,294%', GOLD_HI, 1.05)]:
+        aa = a * fade(lt, t_in, 0.45)
+        draw_text(f, k, cx, 738, 'serif_reg', 26, GREY, aa, 'c', track=0.1)
+        draw_text(f, v, cx, 808, 'corm_semi', 58, c, aa, 'c', track=0.02)
+    draw_text(f, '数据来源：伯克希尔·哈撒韦 2025 年致股东信（1964—2025，标普500含股息）', 960, 890, 'sans_light', 18, GREY,
+              a * fade(lt, 1.3, 0.5) * 0.72, 'c', track=0.04)
 
 
 _portrait = {}
 
 
-def render_portrait(f, s, t):
-    lt = t - s['t0']; dur = s['t1'] - s['t0']
+def portrait_fg(f, s, t, a):
+    lt = t - s['t0']
     if 'img' not in _portrait:
         img = load_photo('portrait')
         S = 1120
@@ -427,27 +453,26 @@ def render_portrait(f, s, t):
         m = np.clip(xs / 0.36, 0, 1) ** 1.6 * np.clip((1 - ys) / 0.16, 0, 1) ** 1.2
         _portrait['img'], _portrait['m'] = img, m.astype(np.float32)
     img, m = _portrait['img'], _portrait['m']
-    p = clamp01((t - (s['t0'] - XF / 2)) / (dur + XF))
-    f[:] = 0.012
+    p = progress(s, t)
     k = 1.0 + 0.045 * p
     S = img.shape[0]
     cx, cy = 1452 - 14 * p, 540
     M = np.float32([[k, 0, cx - S * k / 2], [0, k, cy - S * k / 2]])
     im = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR)
-    a = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR)[..., None]
-    f[:] = f * (1 - a) + im * a
-    f *= HUD_SHADE                      # 右上角压暗一点，保证品牌角标清晰
+    al = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR)[..., None] * a
+    f[:] = f * (1 - al) + im * al
+    f *= 1 - (1 - HUD_SHADE) * a                                # 右上角压暗一点，保证品牌角标清晰
     x = 500
-    draw_text(f, '沃伦·巴菲特', x, 372, 'serif_semi', 84, IVORY, fade(lt, 0.35, 0.9), 'c', track=0.08, glow=0.12)
-    draw_text(f, 'WARREN EDWARD BUFFETT', x, 432, 'corm', 22, GREY, fade(lt, 0.65, 0.8), 'c', track=0.42)
-    draw_text(f, '1930.08.30 — 2026.12.01', x, 500, 'corm_semi', 36, GOLD, fade(lt, 0.95, 0.8), 'c', track=0.06)
-    hline(f, x - 90 * ease_out((lt - 1.1) / 1.0), x + 90 * ease_out((lt - 1.1) / 1.0), 544, GOLD, 0.55)
-    draw_text(f, '致敬一代投资大师', x, 604, 'serif_reg', 32, IVORY, fade(lt, 1.35, 0.9), 'c', track=0.3)
-    qa = fade(lt, 3.1, 1.0)
-    draw_text(f, '“善意不花分文，却无比珍贵。”', x, 740, 'serif_reg', 30, IVORY, qa * 0.92, 'c', track=0.06,
-              rise=6 * (1 - ease_out((lt - 3.1) / 1.2)))
-    draw_text(f, 'Kindness is costless but also priceless.', x, 790, 'corm_it', 26, GREY, fade(lt, 3.45, 0.9), 'c')
-    draw_text(f, '—— 巴菲特，2025 年感恩节致股东信', x, 840, 'sans_light', 18, GREY, fade(lt, 3.8, 0.9) * 0.75, 'c',
+    draw_text(f, '沃伦·巴菲特', x, 372, 'serif_semi', 84, IVORY, a * fade(lt, 0.35, 0.9), 'c', track=0.08, glow=0.12)
+    draw_text(f, 'WARREN EDWARD BUFFETT', x, 432, 'corm', 22, GREY, a * fade(lt, 0.65, 0.8), 'c', track=0.42)
+    draw_text(f, '1930.08.30 — 2026.12.01', x, 500, 'corm_semi', 36, GOLD, a * fade(lt, 0.95, 0.8), 'c', track=0.06)
+    hw = 90 * ease_out((lt - 1.1) / 1.0)
+    hline(f, x - hw, x + hw, 544, GOLD, 0.55 * a)
+    draw_text(f, '致敬一代投资大师', x, 604, 'serif_reg', 32, IVORY, a * fade(lt, 1.35, 0.9), 'c', track=0.3)
+    draw_text(f, '“善意不花分文，却无比珍贵。”', x, 740, 'serif_reg', 30, IVORY, a * fade(lt, 3.0, 1.0) * 0.92, 'c',
+              track=0.06, rise=6 * (1 - ease_out((lt - 3.0) / 1.2)))
+    draw_text(f, 'Kindness is costless but also priceless.', x, 790, 'corm_it', 26, GREY, a * fade(lt, 3.35, 0.9), 'c')
+    draw_text(f, '—— 巴菲特，2025 年感恩节致股东信', x, 840, 'sans_light', 18, GREY, a * fade(lt, 3.7, 0.9) * 0.75, 'c',
               track=0.06)
 
 
@@ -458,26 +483,25 @@ del _yy, _xx
 _end = {}
 
 
-def render_end(f, s, t):
+def end_fg(f, s, t, a):
     lt = t - s['t0']
-    f[:] = 0.008
     if 'logo' not in _end:
         rgb, a = load_logo(210)
         pad = 60
         g = cv2.GaussianBlur(np.pad(a, pad), (0, 0), 24)
         _end.update(logo=(rgb, a), glow=g, pad=pad)
     rgb, a = _end['logo']
-    al = fade(lt, 0.0, 0.8)
+    al = a * fade(lt, 0.0, 0.8)
     x0, y0 = 960 - 105, 330
     add_mask(f, x0 - _end['pad'], y0 - _end['pad'], _end['glow'], np.array([110, 175, 255], np.float32) / 255 * 0.28 * al)
     reg = f[y0:y0 + 210, x0:x0 + 210]
     aa = (a * al)[..., None]
     reg *= (1 - aa); reg += rgb * aa
     ramp = gold_ramp(int(84 * 1.75))
-    tw = draw_text(f, '巴芒价值', 960, 668, 'serif_black', 84, ramp, fade(lt, 0.25, 0.8), 'c', track=0.12, glow=0.10)
+    tw = draw_text(f, '巴芒价值', 960, 668, 'serif_black', 84, ramp, a * fade(lt, 0.25, 0.8), 'c', track=0.12, glow=0.10)
     m, _ = text_mask('巴芒价值', 'serif_black', 84, 0.12)
     draw_text(f, 'BUFFETT · MUNGER', 960, 718, 'corm_semi', 24, np.array(SUB_GOLD, np.float32) / 255,
-              fade(lt, 0.5, 0.8), 'c', width=m.shape[1] - 8)
+              a * fade(lt, 0.5, 0.8), 'c', width=m.shape[1] - 8)
     # 流光：一道亮带从左扫到右
     u = (lt - 1.0) / 1.4
     if 0 < u < 1:
@@ -487,7 +511,7 @@ def render_end(f, s, t):
         band = np.exp(-((xs - pos) / 28) ** 2)[..., None]
         sub = f[y0t:y1t]
         lum = sub.mean(2, keepdims=True)
-        sub += band * np.clip(lum - 0.05, 0, 1) * 0.9
+        sub += band * np.clip(lum - 0.05, 0, 1) * 0.9 * a
 
 
 # ------------------------------------------------------------------ 全局：微尘、颗粒、暗角、角标
@@ -527,7 +551,7 @@ yy, xx = np.mgrid[:H, :W].astype(np.float32)
 _r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) / math.sqrt(2)
 VIGNETTE = (1 - 0.42 * np.clip((_r - 0.42) / 0.58, 0, 1) ** 1.8)[..., None].astype(np.float32)
 del yy, xx, _r
-NOISE = [rng.normal(0, 1, (H, W)).astype(np.float32) for _ in range(6)]
+NOISE = [cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.7) * 2.2 for _ in range(6)]  # 颗粒略粗一点
 HUD = Hud()
 
 
@@ -539,27 +563,52 @@ def finish(f, t):
     k = int(t * FPS)
     n = np.roll(NOISE[k % 6], (k * 37) % H, 0)
     lum = f.mean(2, keepdims=True)
-    f += n[..., None] * (0.010 + 0.020 * np.sqrt(np.clip(lum, 0, 1)))     # 胶片颗粒：亮部略多
+    f += n[..., None] * (0.005 + 0.011 * np.sqrt(np.clip(lum, 0, 1)))     # 胶片颗粒：亮部略多
     hud_a = fade(t, 0.8, 0.8, 55.4, 0.8)
     HUD.draw(f, t, hud_a)
     np.clip(f, 0, 1, out=f)
     return f
 
 
+LAYERS = {'title': (black_bg, title_fg), 'photo': (photo_bg, photo_fg), 'data': (data_bg, data_fg),
+          'portrait': (black_bg, portrait_fg), 'end': (black_bg, end_fg)}
+
+
+def fg_alpha(s, t):
+    """照片和文字层：在切点前 0.42 秒开始淡出、切点后 0.4 秒内淡入，前后两张不会叠在一起"""
+    a = 1.0
+    if s['t0'] > 0: a *= smooth((t - (s['t0'] - 0.05)) / 0.45)
+    if s['t1'] < DURATION: a *= 1 - smooth((t - (s['t1'] - 0.42)) / 0.47)
+    return a
+
+
+def label_alpha(i, t):
+    """左上角章节名：同一章节的相邻镜头之间保持不动，换章节时淡出再淡入"""
+    s = SHOTS[i]; lab = s.get('label')
+    if not lab: return 0.0
+    same_prev = i > 0 and SHOTS[i - 1].get('label') == lab
+    same_next = i + 1 < len(SHOTS) and SHOTS[i + 1].get('label') == lab
+    if (same_prev and t < s['t0']) or (same_next and t >= s['t1']): return 0.0
+    a = 1.0
+    if not same_prev: a *= fade(t, s['t0'] + 0.05, 0.5)
+    if not same_next: a *= 1 - smooth((t - (s['t1'] - 0.45)) / 0.45)
+    return a
+
+
 def render(t):
     out = np.zeros((H, W, 3), np.float32)
-    buf = np.zeros((H, W, 3), np.float32)
-    for s in SHOTS:
+    buf = np.empty_like(out)
+    for s in SHOTS:                                         # 第 1 遍：背景交叉溶解
         w = weight(s, t)
         if w <= 0.001: continue
-        if s['kind'] == 'end' and t < s['t0'] - XF / 2: continue
-        buf[:] = 0
-        if s['kind'] == 'title': render_title(buf, t)
-        elif s['kind'] == 'photo': render_photo(buf, s, t)
-        elif s['kind'] == 'data': render_data(buf, s, t)
-        elif s['kind'] == 'portrait': render_portrait(buf, s, t)
-        elif s['kind'] == 'end': render_end(buf, s, t)
+        LAYERS[s['kind']][0](buf, s, t)
         out += buf * w
+    for i, s in enumerate(SHOTS):                           # 第 2 遍：照片与文字
+        a = fg_alpha(s, t)
+        if a > 0.002 and s['t0'] - 0.1 <= t <= s['t1'] + 0.1:
+            LAYERS[s['kind']][1](out, s, t, a)
+        la = label_alpha(i, t)
+        if la > 0.002: draw_label(out, s['label'], la)
     out *= 1 - smooth((t - (DURATION - 0.75)) / 0.75)          # 最后 0.75 秒淡到全黑
     return finish(out, t)
 
@@ -578,7 +627,7 @@ if __name__ == '__main__':
         b = min(b, int(round(DURATION * FPS)))
         ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
                                '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow',
-                               '-crf', '14', '-tune', 'film', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+                               '-crf', '19', '-tune', 'film', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
         for i in range(a, b):
             ff.stdin.write(to8(render(i / FPS)).tobytes())
             if (i - a) % 60 == 0: print(f'{out}: frame {i}/{b}', flush=True)
