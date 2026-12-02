@@ -442,7 +442,7 @@ def draw_rows(f, c, x, y, lt, a, t_in):
     """数据模块：左侧两行数字（可滚动计数），右侧大数字或引语"""
     size, gap = 54, 92
     for k, (tag, v, lab, col) in enumerate(c['rows']):
-        yy = y + k * gap; ti = t_in + 0.6 * k; aa = a * fade(lt, ti, 0.4); u = clamp01((lt - ti) / 1.1)
+        yy = y + k * gap; ti = t_in + 0.6 * k; aa = a * fade(lt, ti, 0.4); u = clamp01((lt - ti) / 0.6)
         if aa <= 0.002: continue
         draw_text(f, tag, x, yy + 2, 'sans_bold' if _CJK.search(tag) else 'num', 24, GOLD, aa, 'l', track=0.12)
         s = count(v[0], v[1], u) if isinstance(v, tuple) else v
@@ -450,7 +450,7 @@ def draw_rows(f, c, x, y, lt, a, t_in):
         draw_text(f, lab, x + 136, yy + 42, 'sans_med', 22, SOFT, aa * 0.9, 'l', track=0.04)
     ti = t_in + 1.3; aa = a * fade(lt, ti, 0.35); mx = L['mult_x']; my = y + gap + 8
     if c.get('big') and aa > 0.002:
-        v, fm, unit, cap, col = c['big']; u = clamp01((lt - ti) / 1.5)
+        v, fm, unit, cap, col = c['big']; u = clamp01((lt - ti) / 0.6)
         num = fm.format(round(v * ease_out(u)) if '.0f' in fm else v * ease_out(u))
         pre = ''
         if _CJK.match(num): pre, num = num[0], num[1:]
@@ -473,7 +473,7 @@ def draw_bars(f, c, x, y, lt, a, t_in):
     """07：伯克希尔股价的四次大跌，暗红横条从左向右长出"""
     gap = 58; x_bar = x + 190; full = 560
     for k, (per, pct) in enumerate(c['bars']):
-        yy = y + k * gap; ti = t_in + 0.25 * k; aa = a * fade(lt, ti, 0.35); u = ease_out((lt - ti) / 1.0)
+        yy = y + k * gap; ti = t_in + 0.25 * k; aa = a * fade(lt, ti, 0.35); u = ease_out((lt - ti) / 0.6)
         if aa <= 0.002: continue
         draw_text(f, per, x, yy, 'num', 30, SOFT, aa, 'l', track=0.02)
         wbar = full * pct / 60 * u
