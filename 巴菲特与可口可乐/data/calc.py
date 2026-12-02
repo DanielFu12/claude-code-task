@@ -2,7 +2,7 @@
 
 数据来源（均为一手或可复核来源）：
   - 持股数 / 成本：伯克希尔致股东信持仓表（1988、1989、1994、2025 年报）；
-    2026-06-30 持股数来自伯克希尔 13F-HR（SEC，2026-08-14 提交）。
+    2026-09-30 持股数来自伯克希尔 13F-HR（SEC，2026-11-16 提交，accession 0001193125-26-463399：合计 400,000,000 股）。
   - 股价 / 每股股息 / 拆股：Yahoo Finance 日线（ko_daily.json，已按拆股调整到当前股本口径）。
   - 标普 500 全收益指数：Yahoo Finance ^SP500TR（sp500tr_daily.json，1988-01-04 起）。
   - 伯克希尔公布的年度股息：1994 年 $75M（2022 信）、1995 年 $88M（2010 信）、
@@ -68,8 +68,13 @@ def shares_at(day):
     return 400_000_000
 
 
+ASOF = dt.date(2026, 11, 16)      # 第二版：可口可乐创历史新高那天（盘中最高 $100.56、收盘 $99.48，均为历史最高）；此后的数据不计入
+
+
 def main():
     px, divs = load_ko(); sp = load_sp()
+    px = {k: v for k, v in px.items() if k <= ASOF}; sp = {k: v for k, v in sp.items() if k <= ASOF}
+    divs = [x for x in divs if x[0] <= ASOF]
     last_day = max(px); close, _, _ = px[last_day]
     ath_close_day = max(px, key=lambda k: px[k][0])
     ath_high_day = max(px, key=lambda k: px[k][2] or 0)

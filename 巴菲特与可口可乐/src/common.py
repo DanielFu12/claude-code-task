@@ -26,19 +26,23 @@ def S(i): return SEG[i]['start']
 def E(i): return SEG[i]['start'] + SEG[i]['dur']
 
 
-_SAY = {l[0]: (l[3] or l[2]) for l in LINES}; _SAY['tease'] = TEASE[1]
+from script import spoken as _spoken, VO_LINES as _VO
+_SAY = {l[0]: _spoken(l) for l in _VO}
 _TXT = {l[0]: l[2] for l in LINES}; _TXT['tease'] = TEASE[0]
 
 
 def WT(i, sub):
-    """句内某个词开始发声的时刻：有强制对齐数据（ct）时精确到字，否则按字数比例估算"""
+    """句内某个词开始发声的时刻：有逐字时间（ct，朗读文本的字符下标）时精确到字，否则按字数比例估算。
+    第二版：朗读文本里的数字已转成汉字读法（cnnum.to_reading），词锚点写阿拉伯数字时自动换成读法再找"""
+    from cnnum import to_reading
     for src, exact in ((_SAY[i], True), (_TXT[i], False)):
-        k = src.find(sub)
-        if k < 0: continue
-        if exact and SEG[i].get('ct'):
-            for idx, tt in SEG[i]['ct']:
-                if idx >= k: return S(i) + tt
-        return S(i) + SEG[i]['dur'] * k / max(len(src), 1)
+        for s_ in (sub, to_reading(sub)):
+            k = src.find(s_)
+            if k < 0: continue
+            if exact and SEG[i].get('ct'):
+                for idx, tt in SEG[i]['ct']:
+                    if idx >= k: return S(i) + tt
+            return S(i) + SEG[i]['dur'] * k / max(len(src), 1)
     raise KeyError(f'{sub} not in {i}')
 
 
@@ -54,17 +58,20 @@ def beat_pulse(t, decay=7.0):
 
 
 # ------------------------------------------------------------------ 数据
+ASOF = dt.date(2026, 11, 16)      # 第二版：可口可乐创历史新高那天（与 data/calc.py 一致）
+
+
 def load_ko():
     d = json.load(open(os.path.join(ROOT, 'data', 'ko_daily.json')))['chart']['result'][0]
     q = d['indicators']['quote'][0]; adj = d['indicators']['adjclose'][0]['adjclose']
     rows = [(dt.datetime.fromtimestamp(ts, dt.UTC).date(), c, a) for ts, c, a in zip(d['timestamp'], q['close'], adj) if c]
-    return rows
+    return [r for r in rows if r[0] <= ASOF]
 
 
 def load_sp():
     d = json.load(open(os.path.join(ROOT, 'data', 'sp500tr_daily.json')))['chart']['result'][0]
     c = d['indicators']['quote'][0]['close']
-    return [(dt.datetime.fromtimestamp(ts, dt.UTC).date(), v) for ts, v in zip(d['timestamp'], c) if v]
+    return [(dt.datetime.fromtimestamp(ts, dt.UTC).date(), v) for ts, v in zip(d['timestamp'], c) if v and dt.datetime.fromtimestamp(ts, dt.UTC).date() <= ASOF]
 
 
 def yearf(d): return d.year + (d.timetuple().tm_yday - 0.5) / 366
@@ -312,9 +319,12 @@ def sub_backing(cv, x0, y0, x1, y1, a, target=0.30, feather=30):
 
 
 def subtitles(cv, t):
-    for s in TL['segs']:
+    segs = TL['segs']
+    for k_, s in enumerate(segs):
         if s['id'] == 'tease': continue                 # 预告在片尾卡上单独排版
-        a = env(t, s['start'] - 0.05, s['start'] + s['dur'] + 0.2, 0.12, 0.18)
+        end = s['start'] + s['dur'] + 0.2
+        if k_ + 1 < len(segs): end = min(end, segs[k_ + 1]['start'] - 0.1)   # 第二版：句子首尾相接，下一条出现前 0.1 s 收掉，不叠字幕
+        a = env(t, s['start'] - 0.05, end, 0.12, 0.18)
         if a <= 0.004: continue
         txt = s['text'].replace('——', '—')
         size = 44
@@ -448,7 +458,7 @@ def shot_hook(cv, t):
         hb = sum(math.exp(-max(t - k, 0) * 6) * (t >= k) for k in (0.25,))
         cv.line((W / 2 - L, 960), (W / 2 + L, 960), GOLD, a0 * (0.5 + 0.5 * hb), 2)
         cv.glow_dot((W / 2, 960), 30 + 40 * hb, GOLD, a0 * 0.6)
-    # ---- s01：“可口可乐，创历史新高了——93.9 美元。” 股价长线一口气冲上历史新高
+    # ---- s01：“可口可乐，创历史新高了——盘中一度突破 100 美元。” 股价长线一口气冲上历史新高
     t0, t1 = S('s01') - 0.25, S('s03') + 0.25
     a = env(t, t0, t1, 0.35, 0.5)
     if a > 0:
@@ -464,10 +474,10 @@ def shot_hook(cv, t):
             if r:
                 cv.glow_dot(r[0], 50 + 70 * flash, GOLD, ath * (0.35 + 0.45 * flash))
                 cv.circle(r[0], 20 + 260 * (1 - math.exp(-max(t - t_ath, 0) * 3)), GOLD_L, ath * flash, 2)
-        kp = eo((t - WT('s01', '九十三点九') + 0.1) / 0.35)
+        kp = eo((t - WT('s01', '一百美元') + 0.1) / 0.35)
         if kp > 0:
-            cv.text('$93.90', W / 2 + 120, 470, 150, 'sans_bold', gold=True, a=a * kp, glow=0.35, scale=1.1 - 0.1 * kp)
-            cv.text('2026.10.16 收盘 · 盘中高点 $94.10（10.15）', W / 2 + 120, 570, 24, 'sans_light', col=GREY, a=a * kp)
+            cv.text('$100.56', W / 2 + 120, 470, 150, 'sans_bold', gold=True, a=a * kp, glow=0.35, scale=1.1 - 0.1 * kp)
+            cv.text('2026.11.16 盘中最高 · 当日收盘 $99.48（历史最高收盘）', W / 2 + 120, 570, 24, 'sans_light', col=GREY, a=a * kp)
         source(cv, '数据：Nasdaq / Yahoo Finance 日线（拆股调整）', a * 0.9)
     # ---- s03 前半：“有一位股东，已经持有它 38 年”——股东名册中被点亮的一行
     t_split = WT('s03', '当年')
@@ -495,12 +505,12 @@ def shot_hook(cv, t):
         cv.text('38', W / 2, 420, 230, 'sans_light', col=WHITE, a=a * k38, glow=0.15)
         cv.text('年', W / 2 + 165, 470, 60, 'sans_med', col=GOLD, a=a * k38)
         cv.text('股东名册（示意）', W / 2, 1310, 22, 'sans_light', col=DIM, a=a * 0.8)
-    # ---- s03 后半：13亿 → 376亿
+    # ---- s03 后半：13亿 → 398亿
     t0, t1 = t_split - 0.1, S('s04') + 0.15
     a = env(t, t0, t1, 0.3, 0.4)
     if a > 0:
         p = t - t0
-        t376 = WT('s03', '376') - t0
+        t376 = WT('s03', '398') - t0
         base = 1330
         cube(cv, 200, base - 40, 70, a * eo(p / 0.5))
         kk = eexp((p - t376 + 0.6) / 1.6)
@@ -514,11 +524,11 @@ def shot_hook(cv, t):
         cv.text('$13亿', W / 2, 640, 120, 'sans_light', col=CREAM, a=a * (1 - 0.6 * eo((p - t376 + 0.6) / 0.6)))
         k = eo((p - t376 + 0.6) / 0.5)
         if k > 0:
-            v = counter(13, 376, t, t0 + t376 - 0.6, 1.4, lambda v: f'${v:,.0f}亿')
+            v = counter(13, 398, t, t0 + t376 - 0.6, 1.4, lambda v: f'${v:,.0f}亿')
             cv.text('今日市值', W / 2, 800, 32, 'sans_light', col=GOLD, a=a * k)
             cv.text(v, W / 2, 960, 210, 'sans_bold', gold=True, a=a * k, glow=0.35, scale=0.94 + 0.06 * k)
-            cv.text('×28.9', W / 2, 1130, 54, 'oswald', col=GOLD_L, a=a * eo((p - t376 - 0.6) / 0.5), track=0.06)
-        source(cv, '成本：伯克希尔1994年报 $12.99亿 · 市值：4亿股 × $93.90', a)
+            cv.text('×30.6', W / 2, 1130, 54, 'oswald', col=GOLD_L, a=a * eo((p - t376 - 0.6) / 0.5), track=0.06)
+        source(cv, '成本：伯克希尔1994年报 $12.99亿 · 市值：4亿股 × $99.48（2026-11-16 收盘）', a)
     # ---- s04：股息 8.48 亿
     t0, t1 = S('s04') - 0.1, S('s05') + 0.1
     a = env(t, t0, t1, 0.35, 0.35)
@@ -681,6 +691,7 @@ def shot_end(cv, t):
         fa = eo((t - hit - 1.9) / 0.7)
         if fa > 0:
             gold_line_text(cv, t, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', W / 2, 1300, 36, fa, hit + 2.7)
+            cv.text('配乐：Kevin MacLeod（incompetech.com）· CC BY 4.0', W / 2, 1380, 22, 'sans_light', col=GREY, a=fa * 0.9)
 
 
 _gt = {}

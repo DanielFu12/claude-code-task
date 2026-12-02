@@ -1,9 +1,10 @@
-"""根据旁白排出全片时间线：work/timeline.json
+"""根据旁白排出全片时间线：work/timeline.json（第二版，docs/旁白一致性与自然衔接.md 第二节 5）
 
-旁白按段落整段录制（src/tts_passage.py），src/voice_build.py 对齐后切成逐句；这里：
-  · 同一段落内：句与句之间保留原录音里的自然停顿（真人换气），不变速、不压停顿；
-  · 段落之间、章节卡前后、钩子“为什么？”之后、“但这条路，并不平坦”之前：留出整段空气；
-  · 配乐反过来按这里给出的叙事节点逐帧对位（src/score.py），旁白不再为音乐让步。
+旁白按章一次合成（src/tts_take.py），src/voice_build.py 在停顿正中切成逐句；这里：
+  · 段内首尾相接：t_next = t + dur + 原录音里的自然间隔（vo.json 的 gap），不插停顿——放回去就是原来那一条录音；
+  · 只在“本来就该停”的地方留白：“为什么？”之后、片名、章节卡、“但这条路，并不平坦”之前；
+  · 少数关键句之后加“讲故事的停顿”（STORY），比整体放慢更有效；
+  · 配乐按这里给出的叙事节点剪辑卡点（src/score_cues.py），旁白不为音乐让步。
 """
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,9 +16,12 @@ TITLE_HOLD = 4.2           # 标题段落（含重拍）
 PRE_CARD = 0.7             # 章节最后一句之后、下一章节卡之前
 CHAPTER_CARD = 2.0         # 章节卡
 CARD_EXTRA = {'ch4': 0.6}  # 章节卡之后再多留的空气（“并不平坦”之前）
-PASSAGE_GAP = 0.7          # 同一章节内两个段落之间
-GAP_MIN, GAP_MAX = 0.6, 0.95   # 段内自然停顿的上下限（极端值才修正）
-GAP_EXTRA = {'s45': 0.15}   # 核心句前后再多留一点
+# 讲故事的停顿：揭晓、转折、数字落地、引语之后（其余句子首尾相接，保留录音里的自然换气）
+STORY = {'s03': 0.4, 's04': 0.5, 's08': 0.4, 's09': 0.6, 's11': 0.4, 's12': 0.6,
+         's14': 0.3, 's15': 0.6, 's16': 0.3, 's17a': 0.3, 's17b': 0.3, 's17c': 0.3, 's17d': 0.8, 's18': 0.4, 's19': 0.3, 's20': 0.8, 's21': 0.5, 's22': 0.4,
+         's25': 0.3, 's26': 0.3, 's27': 0.4, 's28': 0.9, 's29': 0.6, 's30': 0.5, 's30b': 0.8,
+         's35': 0.5, 's37': 0.7, 's38': 0.6, 's39': 0.5, 's40': 0.5, 's41': 0.4,
+         's43': 0.5, 's44': 0.5, 's45': 0.8, 's46': 0.8, 's47': 0.6}
 END_GAP = 0.9              # 最后一句之后 → 片尾卡
 TEASE_LEAD, DISSOLVE, POST_LOGO = 0.8, 1.5, 5.8   # 片尾：预告 → 文字化作粒子汇聚成 logo → 品牌字/关注语 → 淡出
 
@@ -42,11 +46,7 @@ def build(work, quiet=False):
             cur = ch
         elif segs:
             prev = segs[-1]; pm = vo[prev['id']]
-            same = pm['passage'].split(':')[0] == vo[lid]['passage'].split(':')[0]
-            if not same: gap = PASSAGE_GAP
-            elif pm['gap'] is None: gap = 0.55                  # 退回逐句录音时的句间停顿
-            else: gap = min(max(pm['gap'], GAP_MIN), GAP_MAX)
-            t = prev['start'] + prev['dur'] + gap + GAP_EXTRA.get(prev['id'], 0)
+            t = prev['start'] + prev['dur'] + pm['gap'] + STORY.get(prev['id'], 0)
         m = vo[lid]
         segs.append(dict(id=lid, ch=ch, text=l[2], start=round(t, 3), dur=m['dur'], ct=m['ct']))
     last = segs[-1]

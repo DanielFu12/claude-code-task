@@ -93,7 +93,7 @@ def shot_ch4(cv, t):
         cv.line((x0, y1 - (0 - lo) / (hi - lo) * (y1 - y0)), (x1, y1 - (0 - lo) / (hi - lo) * (y1 - y0)), DIM, a * 0.6, 1)
         cv.text('1998.7 高点买入，持有至今', W / 2, 330, 36, 'sans_med', col=CREAM, a=a)
         cv.text('机会成本', W / 2, 410, 64, 'serif_black', gold=True, a=a * eo((p - 3.4) / 0.5))
-        source(cv, '口径：1998-07-14 收盘 → 2026-10-16 收盘；KO 复权价、^SP500TR（Yahoo Finance）', a)
+        source(cv, '口径：1998-07-14 收盘 → 2026-11-16 收盘；KO 复权价、^SP500TR（Yahoo Finance）', a)
     # ---- s39：那他为什么还不卖？
     t0, t1 = S('s39') - 0.25, S('s40') + 0.1
     a = env(t, t0, t1, 0.2, 0.3)
@@ -123,7 +123,7 @@ def shot_ch4(cv, t):
     a = env(t, t0, t1, 0.3, 0.3)
     if a > 0:
         p = t - t0
-        for i, (x, title, big, sub, colr) in enumerate([(290, '如果卖出', '≈$76亿', '按 21% 联邦企业所得税\n估算的税款', RED),
+        for i, (x, title, big, sub, colr) in enumerate([(290, '如果卖出', '≈$81亿', '按 21% 联邦企业所得税\n估算的税款', RED),
                                                         (790, '换成什么？', '极少', '同样优秀、能长期\n持有的企业', GOLD)]):
             k = eo((p - 0.2 - i * 0.9) / 0.5)
             cv.rrect(x - 220, 520, x + 220, 1080, 22, (0.06, 0.05, 0.05), a * k * 0.9)
@@ -132,7 +132,7 @@ def shot_ch4(cv, t):
             cv.text(big, x, 780, 96, 'sans_bold', col=colr, a=a * k, glow=0.2)
             for j, l in enumerate(sub.split('\n')):
                 cv.text(l, x, 930 + j * 44, 28, 'sans_light', col=GREY, a=a * k)
-        source(cv, '本片估算：$363亿未实现收益 × 21%；实际税负取决于税法与州税，并非巴菲特原话', a)
+        source(cv, '本片估算：$385亿未实现收益 × 21%；实际税负取决于税法与州税，并非巴菲特原话', a)
     # ---- s42：持有是有条件的（阿贝尔 2025 年报致股东信）
     t0, t1 = S('s42') - 0.3, CH['ch5'][0] + 0.05
     a = env(t, t0, t1, 0.4, 0.4)

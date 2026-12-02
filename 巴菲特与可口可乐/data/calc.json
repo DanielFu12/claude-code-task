@@ -1,19 +1,19 @@
 {
- "asof": "2026-10-16",
- "close": 93.9,
+ "asof": "2026-11-16",
+ "close": 99.48,
  "ath_close": [
-  "2026-10-16",
-  93.9
+  "2026-11-16",
+  99.48
  ],
  "ath_intraday": [
-  "2026-10-15",
-  94.1
+  "2026-11-16",
+  100.56
  ],
  "shares": 400000000,
  "cost": 1298888000,
- "market_value": 37560000610.35156,
- "unrealized_gain": 36261112610.35156,
- "multiple": 28.91704335581787,
+ "market_value": 39792001342.77344,
+ "unrealized_gain": 38493113342.77344,
+ "multiple": 30.63543688352917,
  "avg_cost_per_share": 3.24722,
  "tranches": [
   {
@@ -21,8 +21,8 @@
    "add_shares_now": 226760000,
    "add_cost": 592540000,
    "cost_per_share_now": 2.6130710883753747,
-   "value_now": 21292764346.0083,
-   "multiple": 35.9347290410914,
+   "value_now": 22558085561.21826,
+   "multiple": 38.0701481102006,
    "cum_shares_now": 226760000,
    "cum_cost": 592540000
   },
@@ -31,8 +31,8 @@
    "add_shares_now": 146840000,
    "add_cost": 431380000,
    "cost_per_share_now": 2.937755380005448,
-   "value_now": 13788276224.060059,
-   "multiple": 31.963179155408362,
+   "value_now": 14607643692.932129,
+   "multiple": 33.86258911616702,
    "cum_shares_now": 373600000,
    "cum_cost": 1023920000
   },
@@ -41,8 +41,8 @@
    "add_shares_now": 26400000,
    "add_cost": 274968000,
    "cost_per_share_now": 10.415454545454546,
-   "value_now": 2478960040.283203,
-   "multiple": 9.015449216938709,
+   "value_now": 2626272088.623047,
+   "multiple": 9.55119173366736,
    "cum_shares_now": 400000000,
    "cum_cost": 1298888000
   }
@@ -149,47 +149,47 @@
  "cum_dividends": 13053643650.0,
  "annual_dividend_run_rate": 848000000.0,
  "dividend_yield_on_cost": 0.6528661439631439,
- "dividend_yield_at_price": 0.02257720943077649,
+ "dividend_yield_at_price": 0.021310815525341854,
  "div_2026_so_far": 636000000.0,
  "compare": {
-  "berkshire_actual_total": 50613644260.35156,
-  "ko_dividends_reinvested": 93903584432.38745,
-  "sp500_total_return": 69528273680.40128
+  "berkshire_actual_total": 52845644992.77344,
+  "ko_dividends_reinvested": 99483803544.13017,
+  "sp500_total_return": 67377333972.19568
  },
  "bubble": {
   "peak_day": "1998-07-14",
   "peak_close_now_basis": 43.969,
   "price_recovered_on": "2014-10-08",
   "years_to_recover": 16.2,
-  "ko_tr_since_peak": 4.574501136873639,
-  "sp_tr_since_peak": 10.817865922976768,
-  "ko_tr_1988_to_peak": 19.999829393859745,
+  "ko_tr_since_peak": 4.846340646191859,
+  "sp_tr_since_peak": 10.483202394888425,
+  "ko_tr_1988_to_peak": 19.99982937266366,
   "sp_tr_1988_to_peak": 5.715773328753035
  },
- "cagr_price_from_1988_tranche": 0.09861325070763027,
+ "cagr_price_from_1988_tranche": 0.1000459829633411,
  "decomp": {
   "eps_1988": 0.185,
   "eps_2025": 3.04,
   "eps_growth": 16.43243243243243,
   "pe_1988": 15.08108108108108,
-  "pe_now": 30.888158396670693,
-  "price_growth": 33.655914525404626,
+  "pe_now": 32.72368531478079,
+  "price_growth": 35.65591518169663,
   "dps_1988": 0.075,
   "dps_2026": 2.12,
   "dps_growth": 28.26666666666667
  },
- "cagr_ko_tr_1988": 0.12590520354173873,
- "cagr_sp_tr_1988": 0.11438157359790724,
- "cagr_price_from_avg_cost": 0.09576564303281176,
+ "cagr_ko_tr_1988": 0.12731201430570072,
+ "cagr_sp_tr_1988": 0.11319634425841585,
+ "cagr_price_from_avg_cost": 0.0972514378873619,
  "per_dollar_1988": {
-  "years": 38.08,
-  "price": 35.93472904109141,
-  "cash_dividends": 48.44491299491731,
-  "reinvested": 91.48924229948992,
-  "sp500_tr": 61.83246951657675,
-  "cagr_price": 0.09861325070763027,
-  "cagr_cash": 0.10726454665475571,
-  "cagr_reinvested": 0.12590520354173873,
-  "cagr_sp500_tr": 0.11438157359790724
+  "years": 38.17,
+  "price": 38.0701481102006,
+  "cash_dividends": 50.5803320640265,
+  "reinvested": 96.92598600564135,
+  "sp500_tr": 59.9196086486231,
+  "cagr_price": 0.1000459829633411,
+  "cagr_cash": 0.10826548106716793,
+  "cagr_reinvested": 0.12731201430570072,
+  "cagr_sp500_tr": 0.11319634425841585
  }
 }

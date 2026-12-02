@@ -69,18 +69,18 @@ def shot_ch3(cv, t):
         yc = y1 - (math.log(3.247) - lo) / (hi - lo) * (y1 - y0)
         cv.line((x0, yc), (x1, yc), RED, a, 2)
         cv.text('平均成本 $3.25', x1, yc + 30, 26, 'sans_med', col=RED, a=a, anchor='r')
-        cv.text('$93.90', x1, y0 - 30, 52, 'sans_bold', col=GOLD_L, a=a * eo((p - 1.8) / 0.4), anchor='r')
+        cv.text('$99.48', x1, y0 - 30, 52, 'sans_bold', col=GOLD_L, a=a * eo((p - 1.8) / 0.4), anchor='r')
         cv.text('4 亿股', 140, 300, 72, 'sans_bold', gold=True, a=a * eo(p / 0.4), anchor='l')
         cv.text('平均成本 $3.25 / 股', 140, 370, 36, 'sans_med', col=CREAM, a=a * eo((p - 0.3) / 0.4), anchor='l')
-    # ---- s28：市值揭晓（“$376亿”与旁白读出“376”、配乐最大重拍同一帧炸开）
+    # ---- s28：市值揭晓（“$398亿”与旁白读出“398”、配乐最大重拍同一帧炸开）
     t0, t1 = S('s28') - 0.05, S('s29') + 0.1
     a = env(t, t0, t1, 0.15, 0.4)
     if a > 0:
-        t_rev = WT('s28', '376') - 0.03
+        t_rev = WT('s28', '398') - 0.03
         p = t - t_rev
         cv.text('今日市值', W / 2, 470, 40, 'sans_light', col=CREAM, a=a)
         if p < 0:                                         # 揭晓前：数字在暗处蓄势
-            cv.text('4 亿股 × $93.90', W / 2, 640, 64, 'sans_light', col=GREY, a=a * 0.8)
+            cv.text('4 亿股 × $99.48', W / 2, 640, 64, 'sans_light', col=GREY, a=a * 0.8)
         else:
             burst = math.exp(-p * 3)
             cv.glow_dot((W / 2, 700), 300, GOLD, a * burst * 0.8)
@@ -88,13 +88,13 @@ def shot_ch3(cv, t):
             n = 900; ang = rng.uniform(0, 2 * np.pi, n); sp = rng.uniform(200, 900, n)
             r = sp * (1 - math.exp(-p * 2.2))
             cv.splat(W / 2 + np.cos(ang) * r, 700 + np.sin(ang) * r * 1.2, GOLD_L, a * math.exp(-p * 1.2) * 0.8, glow=1.5)
-            cv.text('$376亿', W / 2, 640, 230, 'sans_bold', gold=True, a=a * eo(p / 0.08), glow=0.4, scale=1.06 - 0.06 * eo(p / 0.6))
+            cv.text('$398亿', W / 2, 640, 230, 'sans_bold', gold=True, a=a * eo(p / 0.08), glow=0.4, scale=1.06 - 0.06 * eo(p / 0.6))
         k = eo((p - 1.6) / 0.5)
         cv.text('账面浮盈', W / 2 - 220, 900, 34, 'sans_light', col=CREAM, a=a * k)
-        cv.text('$363亿', W / 2 - 220, 990, 84, 'sans_light', col=WHITE, a=a * k)
+        cv.text('$385亿', W / 2 - 220, 990, 84, 'sans_light', col=WHITE, a=a * k)
         cv.text('是成本的', W / 2 + 230, 900, 34, 'sans_light', col=CREAM, a=a * k)
         cv.text('28.9 倍', W / 2 + 230, 990, 84, 'sans_light', col=WHITE, a=a * k)
-        source(cv, '4 亿股 × $93.90（2026-10-16 收盘）；浮盈未扣税；伯克希尔 13F（2026-06-30）仍持有 4 亿股', a)
+        source(cv, '4 亿股 × $99.48（2026-11-16 收盘，历史最高）；浮盈未扣税；伯克希尔 13F（2026-09-30）仍持有 4 亿股', a)
     # ---- s29：股息曲线
     t_cum = WT('s29', '38年累计')
     t0, t1 = S('s29') - 0.2, t_cum + 0.25
@@ -128,7 +128,7 @@ def shot_ch3(cv, t):
     if a > 0:
         p = t - t0
         yb = 1120; hmax = 640
-        for i, (x, val, lab, sub, colr) in enumerate([(330, 363, '股价回报', '未实现浮盈', GOLD), (750, 130, '股息回报', '38 年累计现金', RED)]):
+        for i, (x, val, lab, sub, colr) in enumerate([(330, 385, '股价回报', '未实现浮盈', GOLD), (750, 130, '股息回报', '38 年累计现金', RED)]):
             k = eexp((p - 0.2 - i * 0.8) / 1.0)
             h = val / 380 * hmax * k
             cv.rrect(x - 120, yb - h, x + 120, yb, 10, colr * 0.8, a, glow=0.2)
@@ -143,7 +143,7 @@ def shot_ch3(cv, t):
     if a > 0:
         PD = CALC['per_dollar_1988']
         cv.text('1988 年投下的 1 美元', W / 2, 300, 64, 'serif_black', gold=True, a=a)
-        cv.text('到 2026 年 10 月，值多少？', W / 2, 385, 36, 'sans_light', col=CREAM, a=a)
+        cv.text('到 2026 年 11 月，值多少？', W / 2, 385, 36, 'sans_light', col=CREAM, a=a)
         BRIGHT = np.array([1.0, 0.80, 0.38], np.float32)
         rows = [('只算股价', PD['price'], PD['cagr_price'], np.array([0.62, 0.58, 0.52], np.float32), S('s30') + 0.3),
                 ('股息拿现金', PD['cash_dividends'], PD['cagr_cash'], GOLD * 0.72, WT('s30', '拿现金')),
@@ -164,7 +164,7 @@ def shot_ch3(cv, t):
             cv.text(f'${val * kb:.0f}', x0 + max(wv, 10) + 22, y, 68, 'sans_bold', col=BRIGHT if i == 2 else WHITE, a=a * k,
                     anchor='l', glow=0.25 if i == 2 else 0)
             ends.append(x0 + wmax * val / vmax)
-        # 48 → 91：复利（右侧竖括线连接两行，下方大字）
+        # 51 → 97：复利（右侧竖括线连接两行，下方大字）
         kc = eo((t - WT('s30b', '差距') + 0.1) / 0.5)
         if kc > 0 and ends[1] and ends[2]:
             xe, ya, yb = W - 26, Y0 + DY + 24, Y0 + 2 * DY - 24
@@ -172,9 +172,9 @@ def shot_ch3(cv, t):
             cv.line((xe - 26, yb), (xe, yb), GOLD_L, a * kc, 3)
             cv.line((xe, ya), (xe, ya + (yb - ya) * eo((t - WT('s30b', '差距')) / 0.4)), GOLD_L, a * kc, 3)
             cv.text(f'复利 ×{PD["reinvested"] / PD["cash_dividends"]:.1f}', W / 2, 1255, 76, 'serif_black', gold=True, a=a * kc, glow=0.3)
-        source(cv, '口径：1988 年批次（每股成本 $2.61，拆股调整）至 2026-10-16；现金股息按每股股息累计、不再投资（1988 年不计）；'
+        source(cv, '口径：1988 年批次（每股成本 $2.61，拆股调整）至 2026-11-16；现金股息按每股股息累计、不再投资（1988 年不计）；'
                    '再投入按 KO 复权价，标普 500 为 ^SP500TR（1988 年下半年均价起）；均未扣税', a)
-    # ---- s31：年化不到 10%
+    # ---- s31：年化约 10%
     t_dec = WT('s31', '每股利润')
     t0, t1 = S('s31') - 0.2, t_dec + 0.2
     a = env(t, t0, t1, 0.3, 0.3)
@@ -182,16 +182,16 @@ def shot_ch3(cv, t):
         p = t - t0
         cv.text('股价年化', W / 2, 470, 44, 'sans_light', col=CREAM, a=a)
         cv.text(f'{counter(0, 9.9, t, t0 + 0.2, 1.4, lambda v: f"{v:.1f}")}%', W / 2, 640, 220, 'sans_light', col=WHITE, a=a)
-        cv.text('1988 年批次每股成本 $2.61 → 2026-10-16 收盘 $93.90', W / 2, 860, 30, 'sans_light', col=GREY, a=a * eo((p - 0.6) / 0.5))
-        source(cv, '口径：1988 年批次每股成本（拆股调整）至 2026-10-16 收盘，不含股息', a)
+        cv.text('1988 年批次每股成本 $2.61 → 2026-11-16 收盘 $99.48', W / 2, 860, 30, 'sans_light', col=GREY, a=a * eo((p - 0.6) / 0.5))
+        source(cv, '口径：1988 年批次每股成本（拆股调整）至 2026-11-16 收盘，不含股息', a)
     # ---- s31 后半：回报拆解
     t0, t1 = t_dec - 0.1, CH['ch4'][0] + 0.05
     a = env(t, t0, t1, 0.3, 0.4)
     if a > 0:
         p = t - t0
         y = 620
-        cells = [('股价', '×34', CREAM, 0.0), ('=', '', GREY, 0.4), ('每股利润', '×16', GOLD, 0.6),
-                 ('×', '', GREY, 1.6), ('市盈率', '15→31倍', RED, 1.9)]
+        cells = [('股价', '×36', CREAM, 0.0), ('=', '', GREY, 0.4), ('每股利润', '×16', GOLD, 0.6),
+                 ('×', '', GREY, 1.6), ('市盈率', '15→33倍', RED, 1.9)]
         xs = [150, 300, 500, 690, 870]
         for (lab, val, colr, d), x in zip(cells, xs):
             k = eo((p - d) / 0.5)
