@@ -25,5 +25,6 @@ python3 src/voice_check.py $WORK           # 自检（work/vo/voice_check.txt）
 python3 src/timeline.py $WORK
 python3 src/score_cues.py $WORK --fetch    # 配乐曲源：Kevin MacLeod（incompetech.com，CC BY 4.0）→ work/music_src/（不入库）
 python3 src/score_cues.py $WORK && python3 src/audio_mix.py $WORK
+python3 src/hlayout.py $WORK              # 横版版面分析：每句找内容的上下块与空白带 → work/hlayout.json（横版两栏重排）
 WORK=$WORK bash render.sh                  # 竖版 + 横版两条成片（不再输出预览版，成片不入库）
 python3 src/make_docs.py $WORK             # docs/SOURCES.md（含配乐分段表、卡点表）与 docs/配乐能量曲线.png

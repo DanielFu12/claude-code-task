@@ -93,7 +93,7 @@ def shot_ch3(cv, t):
         cv.text('账面浮盈', W / 2 - 220, 900, 34, 'sans_light', col=CREAM, a=a * k)
         cv.text('$385亿', W / 2 - 220, 990, 84, 'sans_light', col=WHITE, a=a * k)
         cv.text('是成本的', W / 2 + 230, 900, 34, 'sans_light', col=CREAM, a=a * k)
-        cv.text('28.9 倍', W / 2 + 230, 990, 84, 'sans_light', col=WHITE, a=a * k)
+        cv.text(f'{CALC["multiple"]:.1f} 倍', W / 2 + 230, 990, 84, 'sans_light', col=WHITE, a=a * k)
         source(cv, '4 亿股 × $99.48（2026-11-16 收盘，历史最高）；浮盈未扣税；伯克希尔 13F（2026-09-30）仍持有 4 亿股', a)
     # ---- s29：股息曲线
     t_cum = WT('s29', '38年累计')

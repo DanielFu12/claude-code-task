@@ -5,7 +5,7 @@ python3 src/film.py WORK chunk 0 900 seg0.mp4         # 渲染帧区间（同时
 python3 src/film.py WORK hframe 12.5s out_#.jpg        # 横版单帧
 第二版（按第二季标准）：一次渲染同时输出竖版（1080×1920）和横版（1920×1080）。
 """
-import sys, os, subprocess, math
+import sys, os, subprocess, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *          # noqa
 # ------------------------------------------------------------------ 章节镜头（见 film_ch*.py）
@@ -54,6 +54,7 @@ def render(i):
 WANT_H = os.environ.get('NO_H') is None
 HW, HH = 1920, 1080
 _HUD_H = None
+_LASTV = [None]
 from script import CHAPTERS
 
 
@@ -113,17 +114,65 @@ def _put(out, src, X0, Y0, gain=1.4, shade=0.0):
     reg *= (1 - al)[..., None]; reg += src * al[..., None] / np.maximum(al[..., None], 1e-3) * al[..., None]
 
 
+HLAY = json.load(open(os.path.join(WORK, 'hlayout.json'))) if os.path.exists(os.path.join(WORK, 'hlayout.json')) else {}
+from script import LINES as _LN
+_LSTART = [(SEG[l[0]]['start'] - 0.35, l[0]) for l in _LN]
+
+
+def _active_line(t):
+    """当前句与上一句、交叉淡化权重（0..1）"""
+    cur, prev, ts = _LSTART[0][1], None, -1e9
+    for k, (st, lid) in enumerate(_LSTART):
+        if t >= st: cur, ts = lid, st; prev = _LSTART[k - 1][1] if k else None
+    return cur, prev, cl((t - ts) / 0.5)
+
+
+def _fit(blk, maxw, maxh, up=1.25):
+    h, w = blk.shape[:2]
+    sc = min(maxw / w, maxh / h, up)
+    return cv2.resize(blk, (max(int(w * sc), 1), max(int(h * sc), 1)), interpolation=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC)
+
+
+def _compose(dst, v, L):
+    """横版主体：上方页眉条 + 两栏（或一整块放大居中）+ 下方出处。区域：页眉 y 40–130，主体 y 130–905，出处 y 905–960（字幕在 965 以下）"""
+    if L is None: L = dict(mode='single', box=[110, 1440])
+    y_top, y_bot = 130, 905
+    if 'header' in L:
+        hb = _fit(v[L['header'][0]:L['header'][1]], 1500, 90, up=1.0)
+        _paste(dst, hb, (HW - hb.shape[1]) // 2, 120 - hb.shape[0] // 2 - 10, 1.0)
+        y_top = 175
+    if 'footer' in L:
+        fb_ = _fit(v[L['footer'][0]:L['footer'][1]], 1700, 50, up=0.8)
+        _paste(dst, fb_, (HW - fb_.shape[1]) // 2, 908, 1.0)
+    ah = y_bot - y_top
+    if L['mode'] == 'split':
+        A = _fit(v[L['top'][0]:L['top'][1]], 900, ah); B = _fit(v[L['bot'][0]:L['bot'][1]], 900, ah)
+        _paste(dst, A, 60 + (900 - A.shape[1]) // 2, y_top + (ah - A.shape[0]) // 2, 1.0)
+        _paste(dst, B, 960 + (900 - B.shape[1]) // 2, y_top + (ah - B.shape[0]) // 2, 1.0)
+    else:
+        C_ = _fit(v[L['box'][0]:L['box'][1]], 1500, ah)
+        _paste(dst, C_, (HW - C_.shape[1]) // 2, y_top + (ah - C_.shape[0]) // 2, 1.0)
+
+
 def landscape(snap, t, i, fade):
     global _HUD_H
     v = np.clip(np.nan_to_num(finish(snap, i, bloom_k=1.0, fade=1.0, hud_alpha=0.0).astype(np.float32) / 255), 0, 1)
+    _LASTV[0] = v
     out = np.zeros((HH, HW, 3), np.float32)
     small = cv2.resize(v[300:1500], (96, 54), interpolation=cv2.INTER_AREA)
     out[:] = cv2.resize(cv2.GaussianBlur(small, (0, 0), 2.0), (HW, HH), interpolation=cv2.INTER_LINEAR) * 0.42
     wc = _card_w(t)
-    a_full = cl(1 - 2 * wc); a_card = cl(2 * wc - 1)
-    if a_full > 0.001:
-        F_ = _block(v, 100, 1450, 0.68)                       # 内容区整块居中（下沿停在字幕之上）
-        _paste(out, F_, (HW - F_.shape[1]) // 2, 22, a_full)
+    a_body = cl(1 - 2 * wc); a_card = cl(2 * wc - 1)
+    if a_body > 0.001:
+        # 第三版：按句取版面（src/hlayout.py → WORK/hlayout.json）；句与句交界 0.5 s 内两种版面交叉淡化
+        lid, prev, w_ = _active_line(t)
+        if prev is not None and w_ < 1:
+            out_a = np.zeros_like(out); _compose(out_a, v, HLAY.get(prev)); out_b = np.zeros_like(out); _compose(out_b, v, HLAY.get(lid))
+            blk = out_a * (1 - w_) + out_b * w_
+        else:
+            blk = np.zeros_like(out); _compose(blk, v, HLAY.get(lid))
+        m = (blk.max(2, keepdims=True) > 0.002).astype(np.float32)
+        out[:] = out * (1 - m * a_body) + blk * a_body
     if a_card > 0.001:
         C_ = _block(v, 150, 1700, 0.62)                       # 片名、章节卡、片尾
         _paste(out, C_, (HW - C_.shape[1]) // 2, 50, a_card)
