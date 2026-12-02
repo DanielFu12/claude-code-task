@@ -476,7 +476,7 @@ if not VERT:   # 横版左侧文字区压暗，保证可读
 else:
     LEFT_SHADE = (1 - 0.45 * np.clip((yy_ - 780) / 400, 0, 1))[..., None].astype(np.float32)
 del yy_, xx_, _r
-NOISE = [cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 0.7) * 2.2 for _ in range(6)]
+NOISE = [cv2.GaussianBlur(rng.normal(0, 1, (H + 64, W)).astype(np.float32), (0, 0), 0.7) * 2.2 for _ in range(4)]  # 多 64 行，用错位切片代替整图复制
 HUD = Hud(frame_w=W)
 END_T = bar_t(END_BAR)
 
@@ -519,7 +519,7 @@ def render(t):
     draw_timeline(out, t, fade(t, c0 - 0.3, 0.8, c1 - 0.5, 0.6))
     out *= 1 - smooth((t - (DURATION - 1.0)) / 1.0)
     out *= VIGNETTE
-    k = int(t * FPS); n_ = np.roll(NOISE[k % 6], (k * 37) % H, 0)
+    k = int(t * FPS); o = (k * 37) % 64; n_ = NOISE[k % 4][o:o + H]
     lum = out.mean(2, keepdims=True); out += n_[..., None] * (0.004 + 0.009 * np.sqrt(np.clip(lum, 0, 1)))
     HUD.draw(out, t, fade(t, 0.8, 0.8, END_T - 0.9, 0.8))
     np.clip(out, 0, 1, out=out)
