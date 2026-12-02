@@ -4,7 +4,7 @@
   冷开场   巴菲特原声“好球区”：1995 年他在奥马哈开球的黑白照片 + 英文原话随声音逐词出现 + 中文译文 + 声波
   片名     巴菲特 / 十大成功投资
   十个案例 每个 4 小节（可口可乐、比亚迪 5 小节）：
-           序号与公司名逐字出现 → 两句背景 → 收益模块（投入 → 回报，倍数从 1 滚动到最终值）→ 第一性原理
+           序号与公司名逐字出现 → 两句背景 → 收益模块（投入 → 回报，倍数从 1 滚动到最终值）→ 投资智慧
            上方是真实照片；比亚迪段换成 2010 年巴菲特本人谈比亚迪的真实影像
            底部常驻动态时间轴 1950—2025，当前案例的年份点亮
   结尾     巴菲特原声“能力圈” + 四个关键词 → 品牌片尾
@@ -335,7 +335,7 @@ def draw_return(f, c, x, y, lt, a, t_in, compact=False):
     rows = [(t1, vi, fi, li, t_in, SOFT), (t2, vo, fo, lo, t_in + 0.7, GOLD_HI)]
     gap = 84 if compact else 108
     for k, (tag, v, fm, lab, ti, col) in enumerate(rows):
-        yy = y + k * gap; aa = a * fade(lt, ti, 0.4); u = clamp01((lt - ti) / 1.1)
+        yy = y + k * gap; aa = a * fade(lt, ti, 0.4); u = clamp01((lt - ti) / 0.6)
         if aa <= 0.002: continue
         draw_text(f, tag, x, yy + 4, 'sans_bold', 25, GOLD if k else SOFT, aa, 'l', track=0.3)
         w = draw_mixed(f, count(v, fm, u), x + 78, yy + 8, size, col, aa)
@@ -350,7 +350,7 @@ def draw_return(f, c, x, y, lt, a, t_in, compact=False):
     # 倍数 / 直观指标
     m = c.get('mult')
     if m:
-        v, fm, unit, pre = m; ti = t_in + 1.2; u = clamp01((lt - ti) / 1.5); aa = a * fade(lt, ti, 0.35)
+        v, fm, unit, pre = m; ti = t_in + 1.2; u = clamp01((lt - ti) / 0.6); aa = a * fade(lt, ti, 0.35)
         if aa > 0.002:
             num = fm.format(1 + (v - 1) * ease_out(u)) if unit == '倍' else fm.format(v * ease_out(u))
             big = 104 if compact else 136
@@ -421,14 +421,14 @@ def case_fg(f, name, t, a):
                           rise=8 * (1 - ease_out((lt - 0.7 - 0.25 * i) / 0.7)))
                 y += 50
         draw_return(f, c, x, L['ret_y'] + (0 if y <= L['story_y'] + 100 else 30), lt, a, t_in=1.4)
-    # 第一性原理
+    # 投资智慧
     wt = 4.4 if not c.get('voice') else 4.0
     wa = a * fade(lt, wt, 0.6); wy = rb + 94 if c.get('voice') else L['wis_y']
     if os.environ.get('DBG_LAYOUT'): print(name, 'wisdom baseline', wy, 'lines end', wy + 58)
     if wa > 0.002:
-        draw_text(f, '第一性原理', x + 2, wy - 50, 'sans_bold', 25, GOLD, wa * 0.95, 'l', track=0.3)
-        lw = text_mask('第一性原理', 'sans_bold', 25, 0.3)[0].shape[1]
-        draw_text(f, 'FIRST PRINCIPLES', x + lw + 22, wy - 51, 'en', 19, GOLD, wa * 0.7, 'l', track=0.25)
+        draw_text(f, '投资智慧', x + 2, wy - 50, 'sans_bold', 25, GOLD, wa * 0.95, 'l', track=0.3)
+        lw = text_mask('投资智慧', 'sans_bold', 25, 0.3)[0].shape[1]
+        draw_text(f, 'WISDOM', x + lw + 22, wy - 51, 'en', 19, GOLD, wa * 0.7, 'l', track=0.25)
         lines = wrap_px(c['wis'], 'serif_bold', 41, L['text_w'] - 30)
         f[int(wy - 38):int(wy - 38 + 58 * len(lines) + 8), x - 20:x - 16] = \
             f[int(wy - 38):int(wy - 38 + 58 * len(lines) + 8), x - 20:x - 16] * (1 - 0.85 * wa) + GOLD * 0.85 * wa
