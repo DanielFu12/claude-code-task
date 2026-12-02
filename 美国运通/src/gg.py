@@ -171,7 +171,7 @@ def shot_hook(cv, t):
     t0, t1 = win2('h3')
     a = A(t, t0, t1)
     if a > 0:
-        pic(cv, ['axp_tower', 'bldg65'], t, t0, t1, fb=['nyse_tick', 'nyse5', 'nyse4', 'nyse3'], fbcap='纽约证券交易所（1958 年资料画面）', cy=520, h=480, a=a, cap='纽约的美国运通大厦')
+        pic(cv, ['axp_tower', 'bldg65'], t, t0, t1, fb=['nyse_tick', 'nyse5', 'nyse2', 'nyse4', 'nyse3'], fbcap='纽约证券交易所（1958 年资料画面）', cy=520, h=480, a=a, cap='纽约的美国运通大厦')
         kg = eexp((t - WT('h3', '百分之二十二点一') + 0.1) / 1.0)
         if kg > 0:
             gauge(cv, 230, 960, 78, 0.221 * kg, a * min(1, kg * 3), GOLD, None, size=40)
