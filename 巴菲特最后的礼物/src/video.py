@@ -37,18 +37,18 @@ MARK = np.array([0.95, 0.80, 0.45], np.float32)              # 金色荧光笔
 # ------------------------------------------------------------------ 两封信与六章（英文逐字照录原文，[ ] 内为金色高亮）
 LETTER = {2025: 'NOVEMBER 10, 2025', 2026: 'NOVEMBER 16, 2026'}
 CH = {
-    'grow': dict(n='01', title='成长永远不嫌晚', letter=2025, sub='别为过去的错误苛责自己：从中学到一点，然后往前走',
-                 photo='buffett_portrait', cap='',
+    'grow': dict(n='01', title='成长永远不嫌晚', letter=2025, sub='人生的后半段，可以比前半段更好',
+                 photo='buffett_office1966', cap='1966年，35岁的巴菲特',
                  en='One perhaps self-serving observation. I’m happy to say I feel better about the second half of my life '
                     'than the first. My advice: [Don’t beat yourself up over past mistakes – learn at least a little from '
                     'them and move on. It is never too late to improve.]',
                  zh='我很高兴地说，人生的后半段比前半段让我更满意。我的建议是：别为过去的错误苛责自己——至少从中学到一点，'
                     '然后往前走。改进，永远不嫌晚。'),
-    'heroes': dict(n='02', title='选择你的英雄', letter=2025, sub='找对榜样，然后照着他们去做', photo='murphy',
+    'heroes': dict(n='02', title='选择你的英雄', letter=2025, sub='你会慢慢活成你所效仿的人', photo='murphy',
                    cap='汤姆·墨菲，大都会通信公司（1985年）', voice='blessed',
                    en='[Get the right heroes and copy them.] You can start with Tom Murphy; he was the best.',
                    zh='找对你的英雄，然后照着他们去做。可以从汤姆·墨菲开始，他是最好的。'),
-    'obit': dict(n='03', title='过值得被铭记的人生', letter=2025, sub='先想好讣告上写什么，再去过配得上它的人生', photo='nobel',
+    'obit': dict(n='03', title='过值得被铭记的人生', letter=2025, sub='用终点的眼光，过好今天', photo='nobel',
                  cap='阿尔弗雷德·诺贝尔（1833—1896）',
                  en='Remember Alfred Nobel, later of Nobel Prize fame, who – reportedly – read his own obituary that was '
                     'mistakenly printed when his brother died and a newspaper got mixed up. He was horrified at what he read '
@@ -56,21 +56,21 @@ CH = {
                     'like your obituary to say and live the life to deserve it.]',
                  zh='记得阿尔弗雷德·诺贝尔吗？据说，他的哥哥去世时，一家报纸弄混了，误登了他本人的讣告。他读后惊骇不已，'
                     '意识到自己该改变做法。别指望报社再弄错一次：先想好你希望讣告上写什么，然后去过配得上它的人生。'),
-    'great': dict(n='04', title='重新定义伟大', letter=2025, sub='伟大不来自财富、名声与权力，而来自帮助他人',
+    'great': dict(n='04', title='重新定义伟大', letter=2025, sub='伟大不在拥有多少，而在帮助了多少人',
                   photo='buffett_duo_chairs', cap='巴菲特与芒格',
                   en='[Greatness does not come about through accumulating great amounts of money, great amounts of publicity '
                      'or great power in government. When you help someone in any of thousands of ways, you help the world.] '
                      '… Keep in mind that the cleaning lady is as much a human being as the Chairman.',
                   zh='伟大，不是靠积累巨额财富、铺天盖地的名声\n或政府里的大权得来的。你用成千上万种方式中的\n'
                      '任何一种帮助一个人，就是在帮助这个世界。\n……记住，清洁工和董事长一样，都是人。'),
-    'compound': dict(n='05', title='善意的复利', letter=2026, sub='善意不花分文却又无价；一年后，他补充：它会复利',
+    'compound': dict(n='05', title='善意的复利', letter=2026, sub='善意不花分文，却是回报最高的投资',
                      en='Last Thanksgiving I wrote that kindness is costless but also priceless. A year later, I would only add '
                         'that [it compounds, and at a better rate than anything Charlie and I ever bought.] Both of us received '
                         'beyond measurement costless benefits from a few teachers such as Ben Graham, Joe Rosenfield and Tom Murphy.',
                      zh='去年感恩节我写过：善意不花分文，却又无价。\n一年后，我只想补充一句：它会复利增长，\n'
                         '而且回报率比查理和我买过的任何东西都高。\n我们俩都从几位老师那里得到了无法估量、分文未花的恩惠，\n'
                         '比如本·格雷厄姆、乔·罗森菲尔德和汤姆·墨菲。'),
-    'pass': dict(n='06', title='让善意继续复利', letter=2026, sub='纪念他最好的方式，是把善意传给更多的人',
+    'pass': dict(n='06', title='让善意继续复利', letter=2026, sub='受过的恩惠，再传给下一个人',
                  en='Much of my good fortune has come in the form of people who were kind to me and expected nothing in return. '
                     'I’m grateful to every one of them. This Thanksgiving, thank one of those selfless people in your own life. '
                     '[Better yet, be a benefactor for someone else.]',
@@ -504,26 +504,33 @@ def title_fg(f, t, a):
     draw_stagger(f, s2, CX - w2 / 2, cy + 76, 'serif_black', 120, IVORY, a, lt, 0.35, step=0.08, track=0.08, rise=16)
     sweep(f, CX - w2 / 2 - 40, cy - 50, CX + w2 / 2 + 40, cy + 110, (lt - 1.2) / 1.1, 0.6)
     draw_text(f, '他的最后两封感恩节信', CX, cy + 176, 'sans_med', 34, GOLD_HI, a * fade(lt, 1.0, 0.7), 'c', track=0.1)
+    draw_text(f, '2025.11.10  ·  2026.11.16', CX, cy + 236, 'num', 28, SOFT, a * fade(lt, 1.5, 0.7), 'c', track=0.14)
 
 
 _cls = {}
 
 
 def close_fg(f, t, a):
-    """课堂影像 + 原声：“……我觉得非常、非常幸运。好了，下课。”"""
+    """课堂影像（放大到满宽、居中裁切）+ 原声：“……我觉得非常、非常幸运。好了，下课。”"""
     t0, t1 = section('close'); lt = t - t0; vt = t - VOICE_AT['lucky']
     fr = footage_frame('class', vt + 0.5)
-    img = cv2.resize(fr, (W, int(fr.shape[0] * W / fr.shape[1])), interpolation=cv2.INTER_CUBIC)
-    blur = cv2.GaussianBlur(img, (0, 0), 1.4); img = np.clip(img + 0.45 * (img - blur), 0, 1)
-    hh = img.shape[0]; y0 = 300
+    HH = 720; ww = int(fr.shape[1] * HH / fr.shape[0])
+    ox0 = int((ww - W) * 0.70)                                # 巴菲特坐在画面右侧：裁切窗口偏右
+    img = cv2.resize(fr, (ww, HH), interpolation=cv2.INTER_CUBIC)[:, ox0:ox0 + W]
+    blur = cv2.GaussianBlur(img, (0, 0), 1.6); img = np.clip(img + 0.5 * (img - blur), 0, 1)
+    k = 1.0 + 0.03 * clamp01(lt / (t1 - t0))                  # 缓慢推近
+    if k != 1.0:
+        big = cv2.resize(img, (int(W * k), int(HH * k)), interpolation=cv2.INTER_LINEAR)
+        oy, ox = (big.shape[0] - HH) // 2, (big.shape[1] - W) // 2; img = big[oy:oy + HH, ox:ox + W]
+    y0 = 170
     if 'm' not in _cls:
-        ys = np.linspace(0, 1, hh)[:, None]
-        _cls['m'] = (np.clip(ys / 0.10, 0, 1) * np.clip((1 - ys) / 0.28, 0, 1) ** 1.4)[..., None].astype(np.float32)
+        ys = np.linspace(0, 1, HH)[:, None]
+        _cls['m'] = (np.clip(ys / 0.08, 0, 1) * np.clip((1 - ys) / 0.26, 0, 1) ** 1.4)[..., None].astype(np.float32)
     al = _cls['m'] * a * fade(lt, 0.0, 1.0)
-    f[y0:y0 + hh] = f[y0:y0 + hh] * (1 - al) + img * al * 0.95
-    draw_text(f, '巴菲特与学生交流（HBO纪录片《成为沃伦·巴菲特》）', CX, y0 + hh + 10, 'sans_med', 22, SOFT, a * 0.8, 'c', track=0.04)
-    voice_badge(f, 'lucky', vt, CX - 170, 1100, a * fade(vt, -0.5, 0.5))
-    draw_voice_lines(f, 'lucky', vt, CX, 1220, a, 38, 32, 960, 'c')
+    f[y0:y0 + HH] = f[y0:y0 + HH] * (1 - al) + img * al * 0.95
+    draw_text(f, '巴菲特与学生交流（HBO纪录片《成为沃伦·巴菲特》）', CX, y0 + HH + 8, 'sans_med', 22, SOFT, a * 0.8, 'c', track=0.04)
+    voice_badge(f, 'lucky', vt, CX - 170, 1040, a * fade(vt, -0.5, 0.5))
+    draw_voice_lines(f, 'lucky', vt, CX, 1160, a, 40, 33, 960, 'c')
 
 
 # ------------------------------------------------------------------ 终章：全片最亮的一页
