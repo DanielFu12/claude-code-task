@@ -14,7 +14,7 @@ get "Noto+Sans+SC:wght@500" sans_med; get "Noto+Sans+SC:wght@700" sans_bold
 python3 src/fetch_assets.py                                  # 照片、原声片段、真实影像
 SF=../巴菲特致敬视频/work/sf/YDP-GrandPiano-SF2-20160804/YDP-GrandPiano-20160804.sf2
 python3 src/music.py $WORK $SF /usr/share/sounds/sf2/FluidR3_GM.sf2   # 配乐 + 原声混音
-ffmpeg -loglevel error -y -i $WORK/mix_raw.wav -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 $WORK/mix.wav
+ffmpeg -loglevel error -y -i $WORK/mix_raw.wav -af "loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.79:attack=5:release=60:level=disabled" -ar 48000 $WORK/mix.wav
 N=$(python3 -c "import sys; sys.path.insert(0,'src'); from timeline import *; print(round(DURATION*FPS))")
 S=$(( (N + 3) / 4 ))
 for O in ${ORIENTS:-v}; do   # 默认只出竖版；需要横版时：ORIENTS="h v" ./build.sh
