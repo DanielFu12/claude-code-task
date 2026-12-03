@@ -1,11 +1,11 @@
 """原创配乐 + 巴菲特原声混音。F 大调，72 BPM，42 小节（约 142 秒）。温暖、克制，像一封信。
 
 结构：
-  1–5   开场：弦乐长音铺底 + 零星钢琴
-  6–7   片名：定音鼓滚奏推进，第 6 小节落下
-  8–35  六章：钢琴八分音符持续音型（F–C/E–Dm–B♭），每章开头一记轻定音鼓；
+  1–2   片名：直接开场，第 1 小节一记定音鼓
+  3–30  六章：钢琴八分音符持续音型（F–C/E–Dm–B♭），每章开头一记轻定音鼓；
         第 05 章“善意的复利”是高潮（Dm–B♭–F–C 再起，小提琴叠主题）；原声出现时音乐自动压低
-  36–41 结尾：B♭–F/A–Gm–C 收束，课堂原声之后留白
+  31–35 课堂原声：B♭–F/A–Gm–C 收束
+  36–41 终章：F–C/E–Dm–B♭–Gm–C 渐强
   42    F 大调终止和弦
 用法：python3 src/music.py <work 目录> <钢琴 sf2> <GM sf2>
 """
@@ -24,12 +24,12 @@ rng = np.random.default_rng(1930)
 F = (41, [53, 57, 60, 65]); C_E = (40, [52, 55, 60, 64]); DM = (38, [50, 53, 57, 62]); BB = (34, [50, 53, 58, 62])
 C = (36, [48, 52, 55, 60]); GM = (43, [50, 55, 58, 62]); F_A = (45, [53, 57, 60, 65]); CSUS = (36, [48, 53, 55, 60])
 
-OPEN_END = [b for n, a, b in SECTIONS if n == 'open'][0]
+OPEN_END = ([b for n, a, b in SECTIONS if n == 'open'] or [0])[0]   # 没有开场段时为 0
 TITLE_A, TITLE_B = [(a, b) for n, a, b in SECTIONS if n == 'title'][0]
 CLOSE_A = [a for n, a, b in SECTIONS if n == 'close'][0]
 FIN_A, FIN_B = [(a, b) for n, a, b in SECTIONS if n == 'finale'][0]
 CASES = [s for s in SECTIONS if s[0] not in ('open', 'title', 'close', 'finale', 'end')]
-CHORDS = {1: F, 2: C_E, 3: DM, 4: BB, 5: CSUS, TITLE_A: F, TITLE_B: C}
+CHORDS = {TITLE_A: F, TITLE_B: C}
 CASE_START = {}
 for k, (name, a, b) in enumerate(CASES):
     CASE_START[a] = k

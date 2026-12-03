@@ -1,8 +1,7 @@
 """《最后的礼物》逐帧渲染（竖版 1080×1920，30fps，约 142 秒）。
 
 以巴菲特最后两封感恩节信（2025-11-10、2026-11-16）为主线，信纸本身就是画面：
-  冷开场   2025 年信：“我要‘安静下来’了”——此后只在感恩节写信；一年后第二封，十五天后他离世
-  片名     最后的礼物
+  片名     最后的礼物（直接开场）
   六章     01 成长永远不嫌晚 → 02 选择你的英雄（原声）→ 03 过值得被铭记的人生 → 04 重新定义伟大
            → 05 善意的复利（2025“无价”→ 2026“复利”，全片高潮）→ 06 让善意继续复利
            每章：上方一页信纸（英文原文逐行浮现，关键句金色荧光笔划过）→ 章名与一句提炼 → 中文译文
@@ -637,8 +636,6 @@ def finale_fg(f, t, a):
                   glow=0.18, rise=10 * (1 - ease_out((lt - T3 - 0.8) / 1.0)))
         draw_text(f, 'WARREN E. BUFFETT', CX, yn + 66, 'en', 26, GOLD, a3 * fade(lt, T3 + 1.2, 1.0), 'c', track=0.42)
         draw_text(f, '1930 — 2026', CX, yn + 150, 'num', 46, GOLD_HI, a3 * fade(lt, T3 + 1.6, 1.0), 'c', track=0.16, glow=0.10)
-        draw_text(f, '这个感恩节，谢谢你，巴菲特先生。', CX, yn + 260, 'serif_bold', 40, IVORY, a3 * fade(lt, T3 + 2.6, 1.2), 'c',
-                  track=0.08)
         sweep(f, CX - 320, yn - 90, CX + 320, yn + 170, (lt - T3 - 2.0) / 1.6, 0.8)
 
 
@@ -718,6 +715,7 @@ def render(t):
         elif n == 'finale': finale_fg(out, t, a)
         elif n == 'end': end_fg(out, t, a)
     out *= 1 - smooth((t - (DURATION - 1.0)) / 1.0)
+    out *= smooth(t / 1.0)                                  # 片头从黑场淡入
     HUD.draw(out, t, fade(t, 0.8, 0.8, END_T - 0.9, 0.8))
     np.clip(out, 0, 1, out=out)
     return out
