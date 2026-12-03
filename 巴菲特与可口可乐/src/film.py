@@ -115,6 +115,11 @@ def _put(out, src, X0, Y0, gain=1.4, shade=0.0):
 
 
 HLAY = json.load(open(os.path.join(WORK, 'hlayout.json'))) if os.path.exists(os.path.join(WORK, 'hlayout.json')) else {}
+HLAY_FIX = {'s11': 'single'}          # 人工校正：1988 年两个圆环与下方标签是一体的，不拆
+for _k, _m in HLAY_FIX.items():
+    if _k in HLAY and _m == 'single':
+        _b = HLAY[_k]; HLAY[_k] = {k: v for k, v in _b.items() if k in ('header', 'footer')}
+        HLAY[_k].update(mode='single', box=[_b.get('top', _b.get('box'))[0], _b.get('bot', _b.get('box'))[1]])
 from script import LINES as _LN
 _LSTART = [(SEG[l[0]]['start'] - 0.35, l[0]) for l in _LN]
 
@@ -166,11 +171,13 @@ def landscape(snap, t, i, fade):
     if a_body > 0.001:
         # 第三版：按句取版面（src/hlayout.py → WORK/hlayout.json）；句与句交界 0.5 s 内两种版面交叉淡化
         lid, prev, w_ = _active_line(t)
-        if prev is not None and w_ < 1:
-            out_a = np.zeros_like(out); _compose(out_a, v, HLAY.get(prev)); out_b = np.zeros_like(out); _compose(out_b, v, HLAY.get(lid))
-            blk = out_a * (1 - w_) + out_b * w_
+        blk = np.zeros_like(out)
+        if prev is not None and w_ < 1 and HLAY.get(prev) != HLAY.get(lid):
+            # 版面变化时先淡出、再淡入（不叠化，免得同一帧的两种排法叠出重影）
+            if w_ < 0.5: _compose(blk, v, HLAY.get(prev)); blk *= 0.35 + 0.65 * (1 - eio(w_ * 2))       # 不压到全黑（不掉黑）
+            else: _compose(blk, v, HLAY.get(lid)); blk *= 0.35 + 0.65 * eio(w_ * 2 - 1)
         else:
-            blk = np.zeros_like(out); _compose(blk, v, HLAY.get(lid))
+            _compose(blk, v, HLAY.get(lid))
         m = (blk.max(2, keepdims=True) > 0.002).astype(np.float32)
         out[:] = out * (1 - m * a_body) + blk * a_body
     if a_card > 0.001:
