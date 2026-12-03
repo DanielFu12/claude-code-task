@@ -27,7 +27,8 @@ C = (36, [48, 52, 55, 60]); GM = (43, [50, 55, 58, 62]); F_A = (45, [53, 57, 60,
 OPEN_END = [b for n, a, b in SECTIONS if n == 'open'][0]
 TITLE_A, TITLE_B = [(a, b) for n, a, b in SECTIONS if n == 'title'][0]
 CLOSE_A = [a for n, a, b in SECTIONS if n == 'close'][0]
-CASES = [s for s in SECTIONS if s[0] not in ('open', 'title', 'close', 'end')]
+FIN_A, FIN_B = [(a, b) for n, a, b in SECTIONS if n == 'finale'][0]
+CASES = [s for s in SECTIONS if s[0] not in ('open', 'title', 'close', 'finale', 'end')]
 CHORDS = {1: F, 2: C_E, 3: DM, 4: BB, 5: CSUS, TITLE_A: F, TITLE_B: C}
 CASE_START = {}
 for k, (name, a, b) in enumerate(CASES):
@@ -35,8 +36,9 @@ for k, (name, a, b) in enumerate(CASES):
     n = b - a + 1
     prog = {4: [F, C_E, DM, BB], 5: [F, C_E, DM, BB, C], 6: [DM, BB, F, C, BB, CSUS]}[n]
     for i, bar in enumerate(range(a, b + 1)): CHORDS[bar] = prog[i]
-CHORDS.update({CLOSE_A: BB, CLOSE_A + 1: F_A, CLOSE_A + 2: GM, CLOSE_A + 3: C, CLOSE_A + 4: BB, CLOSE_A + 5: CSUS, END_BAR: F})
-LAST_CASES = set(range([a for n, a, b in SECTIONS if n == 'compound'][0], [b for n, a, b in SECTIONS if n == 'compound'][0] + 1))
+CHORDS.update({CLOSE_A: BB, CLOSE_A + 1: F_A, CLOSE_A + 2: GM, CLOSE_A + 3: C, CLOSE_A + 4: CSUS,
+               FIN_A: F, FIN_A + 1: C_E, FIN_A + 2: DM, FIN_A + 3: BB, FIN_A + 4: GM, FIN_A + 5: CSUS, END_BAR: F})
+LAST_CASES = set(range([a for n, a, b in SECTIONS if n == 'compound'][0], [b for n, a, b in SECTIONS if n == 'compound'][0] + 1)) | set(range(FIN_A, FIN_B + 1))
 VOICE_BARS = set()          # 原声出现的小节：钢琴更轻、右手不弹
 for name, t in VOICE_AT.items():
     L = sf.info(os.path.join(WORK, f'voice_{name}.wav')).duration          # 原声片段实际长度
@@ -49,7 +51,9 @@ def dyn(bar):
     if bar <= OPEN_END: return 0.34
     if bar <= TITLE_B: return 0.5 + 0.1 * (bar - TITLE_A)
     if bar < CLOSE_A: return 0.48 + 0.26 * (bar - TITLE_B - 1) / (CLOSE_A - TITLE_B - 2)
-    return 0.5 - 0.02 * (bar - CLOSE_A)
+    if bar < FIN_A: return 0.46
+    if bar <= FIN_B: return 0.56 + 0.05 * (bar - FIN_A)               # 终章渐强
+    return 0.6
 
 
 def t_of(bar, beat=0.0):
@@ -71,7 +75,7 @@ def build():
             cel.notes.append(pretty_midi.Note(64, 41, t0, t0 + 6))
             tim.notes.append(pretty_midi.Note(60, 41, t0, t0 + 2))
             continue
-        if TITLE_A <= bar < CLOSE_A:                         # 钢琴八分音符持续音型（开场和结尾不弹）
+        if TITLE_A <= bar < CLOSE_A or FIN_A <= bar <= FIN_B:   # 钢琴八分音符持续音型（开场和课堂段不弹）
             pat = [bass + 12, tones[0], tones[1], tones[2], tones[3], tones[2], tones[1], tones[0]]
             for k in range(8):
                 s = t0 + k * BEAT / 2 + rng.normal(0, 0.004)
@@ -81,7 +85,7 @@ def build():
             for k, p in enumerate([tones[1] + 12, tones[3] + 12]):
                 s = t0 + k * 2 * BEAT + 0.02
                 pno.notes.append(pretty_midi.Note(int(48 * d / 0.34 * 0.5), p, s, s + BEAT * 2.2))
-        if TITLE_B < bar < CLOSE_A and not quiet and (bar - TITLE_B - 1) % 2 == 0:   # 右手主题：每两小节一句
+        if (TITLE_B < bar < CLOSE_A or FIN_A <= bar <= FIN_B) and not quiet and (bar - TITLE_B - 1) % 2 == 0:   # 右手主题
             top = tones[-1] + 12
             for (b, du, dp) in [(0, 1.5, 0), (1.5, 0.5, -2), (2, 2, -3)]:
                 s = t_of(bar, b) + 0.01
@@ -90,7 +94,7 @@ def build():
             for p in sorted({(x % 12) + 60 for x in tones})[:3]:
                 pad.notes.append(pretty_midi.Note(int(58 * (0.75 if quiet else 1)), p, t0, t0 + BAR + 0.1))
             cel.notes.append(pretty_midi.Note(int(66 * (0.8 if quiet else 1)), bass + 12 if bass < 36 else bass, t0 + 0.02, t0 + BAR + 0.1))
-        if bar in CASE_START or bar == TITLE_A:              # 案例切换：定音鼓重音 + 底鼓
+        if bar in CASE_START or bar == TITLE_A or bar == FIN_A:   # 段落切换：定音鼓重音 + 底鼓
             tim.notes.append(pretty_midi.Note(int(45 + 30 * d), bass + 12 if bass < 36 else bass, t0, t0 + 1.2))
             drm.notes.append(pretty_midi.Note(int(50 + 40 * d), 35, t0, t0 + 0.4))
         if bar == TITLE_A - 1:                                # 片名前定音鼓滚奏渐强

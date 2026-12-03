@@ -511,43 +511,135 @@ _cls = {}
 
 
 def close_fg(f, t, a):
+    """课堂影像 + 原声：“……我觉得非常、非常幸运。好了，下课。”"""
     t0, t1 = section('close'); lt = t - t0; vt = t - VOICE_AT['lucky']
-    TQ = 13.6                                                 # 信的最后一句出现
-    av = a * fade(lt, 0.0, 1.0, TQ - 1.0, 0.9)
-    if av > 0.002:
-        fr = footage_frame('class', vt + 0.5)
-        img = cv2.resize(fr, (W, int(fr.shape[0] * W / fr.shape[1])), interpolation=cv2.INTER_CUBIC)
-        blur = cv2.GaussianBlur(img, (0, 0), 1.4); img = np.clip(img + 0.45 * (img - blur), 0, 1)
-        hh = img.shape[0]; y0 = 200
-        if 'm' not in _cls:
-            ys = np.linspace(0, 1, hh)[:, None]
-            _cls['m'] = (np.clip(ys / 0.10, 0, 1) * np.clip((1 - ys) / 0.28, 0, 1) ** 1.4)[..., None].astype(np.float32)
-        al = _cls['m'] * av
-        f[y0:y0 + hh] = f[y0:y0 + hh] * (1 - al) + img * al * 0.95
-        draw_text(f, '巴菲特与学生交流（HBO纪录片《成为沃伦·巴菲特》）', CX, y0 + hh + 10, 'sans_med', 22, SOFT, av * 0.8, 'c', track=0.04)
-        voice_badge(f, 'lucky', vt, CX - 170, 1000, av * fade(vt, -0.5, 0.5))
-        draw_voice_lines(f, 'lucky', vt, CX, 1120, av, 38, 31, 960, 'c')
-    lq = lt - TQ; aq = a * fade(lq, 0.0, 0.9)
-    if aq > 0.002:
-        draw_text(f, '2025 年感恩节信的最后一句', CX, 600, 'sans_med', 26, SOFT, aq * 0.9, 'c', track=0.12)
-        fnt = E.font('num_it', 42); en_lines, cur = [], ''
+    fr = footage_frame('class', vt + 0.5)
+    img = cv2.resize(fr, (W, int(fr.shape[0] * W / fr.shape[1])), interpolation=cv2.INTER_CUBIC)
+    blur = cv2.GaussianBlur(img, (0, 0), 1.4); img = np.clip(img + 0.45 * (img - blur), 0, 1)
+    hh = img.shape[0]; y0 = 300
+    if 'm' not in _cls:
+        ys = np.linspace(0, 1, hh)[:, None]
+        _cls['m'] = (np.clip(ys / 0.10, 0, 1) * np.clip((1 - ys) / 0.28, 0, 1) ** 1.4)[..., None].astype(np.float32)
+    al = _cls['m'] * a * fade(lt, 0.0, 1.0)
+    f[y0:y0 + hh] = f[y0:y0 + hh] * (1 - al) + img * al * 0.95
+    draw_text(f, '巴菲特与学生交流（HBO纪录片《成为沃伦·巴菲特》）', CX, y0 + hh + 10, 'sans_med', 22, SOFT, a * 0.8, 'c', track=0.04)
+    voice_badge(f, 'lucky', vt, CX - 170, 1100, a * fade(vt, -0.5, 0.5))
+    draw_voice_lines(f, 'lucky', vt, CX, 1220, a, 38, 32, 960, 'c')
+
+
+# ------------------------------------------------------------------ 终章：全片最亮的一页
+FY = 820                                                    # 光源中心
+_fin = {}
+
+
+def finale_init():
+    yy, xx = np.mgrid[:H, :W].astype(np.float32)
+    dx, dy = xx - CX, yy - FY
+    _fin['theta'] = np.arctan2(dy, dx).astype(np.float32)
+    _fin['r'] = np.sqrt(dx ** 2 + dy ** 2).astype(np.float32)
+    _fin['bloom'] = np.exp(-(_fin['r'] / 620) ** 2).astype(np.float32)
+    _fin['halo'] = np.exp(-(_fin['r'] / 1150) ** 2).astype(np.float32)
+    rr = np.random.default_rng(1930); n = 150
+    _fin['p'] = dict(x=rr.uniform(40, W - 40, n), y=rr.uniform(0, H, n), v=rr.uniform(18, 55, n),
+                     s=rr.choice([2.2, 3, 4, 5.5, 7.5], n, p=[.3, .3, .2, .12, .08]), ph=rr.uniform(0, 6.28, n),
+                     sway=rr.uniform(6, 22, n))
+    _fin['dots'] = {}
+
+
+def gdot(r):
+    if r not in _fin['dots']:
+        n = int(r * 4) * 2 + 1; yy, xx = np.mgrid[:n, :n] - n // 2
+        _fin['dots'][r] = np.exp(-(xx ** 2 + yy ** 2) / (2 * (r / 1.7) ** 2)).astype(np.float32)
+    return _fin['dots'][r]
+
+
+WARM = np.array([1.00, 0.80, 0.50], np.float32)
+
+
+def finale_light(f, t, a):
+    """背景光：金色晨光从中心升起，光芒缓慢旋转，金色微粒向上飘"""
+    if a <= 0.002: return
+    if not _fin: finale_init()
+    t0, _ = section('finale'); lt = t - t0
+    grow = ease_out(clamp01(lt / 6.0)) * (0.82 + 0.18 * ease_out(clamp01((lt - 12.5) / 3.0)))   # 第三幕更亮
+    rays = (0.5 + 0.5 * np.cos(16 * _fin['theta'] + 0.10 * lt)) ** 10 * np.exp(-_fin['r'] / 900)
+    rays2 = (0.5 + 0.5 * np.cos(9 * _fin['theta'] - 0.06 * lt + 1.3)) ** 14 * np.exp(-_fin['r'] / 1100)
+    core = np.exp(-(_fin['r'] / 300) ** 2)
+    light = (0.34 * _fin['bloom'] + 0.10 * _fin['halo'] + 0.10 * core + 0.08 * rays + 0.05 * rays2) * grow * a
+    f += light[..., None] * WARM
+    P = _fin['p']
+    for k in range(len(P['x'])):
+        y = (P['y'][k] - P['v'][k] * lt) % (H + 60) - 30
+        x = P['x'][k] + P['sway'][k] * math.sin(0.4 * lt + P['ph'][k])
+        tw = 0.55 + 0.45 * math.sin(1.7 * lt + P['ph'][k] * 3)
+        g = gdot(P['s'][k])
+        add_mask(f, x - g.shape[1] / 2, y - g.shape[0] / 2, g, WARM * 0.55 * tw * a * clamp01(lt / 2.0))
+
+
+_fport = {}
+
+
+def finale_portrait(f, lt, a):
+    """第三幕：巴菲特微笑的黑白肖像，融在光里"""
+    if a <= 0.002: return
+    if 'p' not in _fport:
+        img = photo('buffett_portrait'); S = 560
+        img = resize_hq(img, S, int(img.shape[0] * S / img.shape[1]))[:S]
+        yy, xx = np.mgrid[:S, :S].astype(np.float32) - S / 2
+        m = np.clip(1 - (np.sqrt(xx ** 2 + yy ** 2) / (S * 0.5)) ** 2.2, 0, 1) ** 1.2
+        warm = img * np.array([1.06, 1.0, 0.90], np.float32)
+        _fport['p'] = (np.clip(warm, 0, 1), m[..., None].astype(np.float32))
+    img, m = _fport['p']; S = img.shape[0]
+    k = 1.0 + 0.03 * clamp01((lt - 12.5) / 7.5)
+    if k != 1.0:
+        Sk = int(S * k); img = cv2.resize(img, (Sk, Sk)); m = cv2.resize(m[..., 0], (Sk, Sk))[..., None]; S = Sk
+    y0, x0 = int(FY - 40 - S / 2), int(CX - S / 2)
+    reg = f[y0:y0 + S, x0:x0 + S]; mm = m * a * 0.92
+    reg[:] = reg * (1 - mm) + img * mm
+
+
+def finale_fg(f, t, a):
+    t0, t1 = section('finale'); lt = t - t0
+    T2, T3 = 6.8, 12.6                                       # 第二幕（纪念语）、第三幕（肖像与姓名）
+    # 第一幕：信的最后一句（英文 → 金色中文）
+    a1 = a * fade(lt, 0.4, 0.9, T3 - 1.0, 1.0)
+    if a1 > 0.002:
+        draw_text(f, '2025 年感恩节信的最后一句', CX, 600, 'sans_med', 27, SOFT, a1 * 0.9, 'c', track=0.14)
+        fnt = E.font('num_it', 40); en_lines, cur = [], ''
         for w_ in LAST_EN.split(' '):
             tr = (cur + ' ' + w_).strip()
             if cur and fnt.getlength(tr) > 900: en_lines.append(cur); cur = w_
             else: cur = tr
         en_lines.append(cur)
-        for j, s in enumerate(en_lines):
-            draw_text(f, s, CX, 720 + j * 58, 'num_it', 42, IVORY, aq * fade(lq, 0.2 + 0.2 * j, 0.7), 'c')
-        y = 720 + len(en_lines) * 58 + 70
-        for j, s in enumerate(['认真选择你的英雄，然后效仿他们。', '你永远不会完美，但你永远可以变得更好。']):
-            draw_text(f, s, CX, y + j * 80, 'serif_bold', 50, gold_ramp(70), aq * fade(lq, 1.0 + 0.5 * j, 0.8), 'c',
-                      track=0.05, glow=0.08, rise=8 * (1 - ease_out((lq - 1.0 - 0.5 * j) / 0.8)))
-        y += 230
-        hline(f, CX - 60, CX + 60, y, GOLD, 0.5 * aq * fade(lq, 2.4, 0.6))
-        am = aq * fade(lq, 2.8, 0.8)
-        draw_text(f, '纪念他最好的方式，', CX, y + 80, 'sans_med', 32, IVORY, am * 0.92, 'c', track=0.08)
-        draw_text(f, '是学习他的智慧，践行他的价值观，把善意传给更多的人。', CX, y + 130, 'sans_med', 32, IVORY, am * 0.92, 'c', track=0.04)
-        draw_text(f, '沃伦·巴菲特  1930 — 2026', CX, y + 240, 'serif_bold', 34, GOLD, aq * fade(lq, 3.8, 0.8), 'c', track=0.12)
+        for j, s_ in enumerate(en_lines):
+            draw_text(f, s_, CX, 700 + j * 56, 'num_it', 40, IVORY, a1 * fade(lt, 0.6 + 0.25 * j, 0.8), 'c')
+        y = 700 + len(en_lines) * 56 + 90
+        zh = [('认真选择你的英雄，然后效仿他们。', 54), ('你永远不会完美，', 70), ('但你永远可以变得更好。', 70)]
+        for j, (s_, sz) in enumerate(zh):
+            tj = 1.8 + 0.7 * j
+            draw_text(f, s_, CX, y, 'serif_black', sz, gold_ramp(int(sz * 1.3)), a1 * fade(lt, tj, 0.9), 'c', track=0.06,
+                      glow=0.16, rise=10 * (1 - ease_out((lt - tj) / 1.0)))
+            y += sz + 40
+        sweep(f, 60, y - 260, W - 60, y - 20, (lt - 4.3) / 1.6, 0.7)
+        # 第二幕：纪念语
+        am = a1 * fade(lt, T2, 1.0)
+        if am > 0.002:
+            hline(f, CX - 80, CX + 80, y + 30, GOLD, 0.6 * am)
+            for j, s_ in enumerate(['纪念他最好的方式，', '是学习他的智慧，践行他的价值观，', '把善意传给更多的人。']):
+                draw_text(f, s_, CX, y + 120 + j * 62, 'serif_bold', 40, IVORY, am * fade(lt, T2 + 0.4 * j, 0.8), 'c',
+                          track=0.06, rise=8 * (1 - ease_out((lt - T2 - 0.4 * j) / 0.9)))
+    # 第三幕：肖像、姓名与年份
+    a3 = a * fade(lt, T3, 1.4)
+    if a3 > 0.002:
+        finale_portrait(f, lt, a3)
+        yn = FY + 360
+        draw_text(f, '沃伦·巴菲特', CX, yn, 'serif_black', 84, gold_ramp(110), a3 * fade(lt, T3 + 0.8, 1.0), 'c', track=0.12,
+                  glow=0.18, rise=10 * (1 - ease_out((lt - T3 - 0.8) / 1.0)))
+        draw_text(f, 'WARREN E. BUFFETT', CX, yn + 66, 'en', 26, GOLD, a3 * fade(lt, T3 + 1.2, 1.0), 'c', track=0.42)
+        draw_text(f, '1930 — 2026', CX, yn + 150, 'num', 46, GOLD_HI, a3 * fade(lt, T3 + 1.6, 1.0), 'c', track=0.16, glow=0.10)
+        draw_text(f, '这个感恩节，谢谢你，巴菲特先生。', CX, yn + 260, 'serif_bold', 40, IVORY, a3 * fade(lt, T3 + 2.6, 1.2), 'c',
+                  track=0.08)
+        sweep(f, CX - 320, yn - 90, CX + 320, yn + 170, (lt - T3 - 2.0) / 1.6, 0.8)
 
 
 _end = {}
@@ -611,6 +703,8 @@ def render(t):
     k = int(t * FPS); o = (k * 37) % 64; n_ = NOISE[k % 4][o:o + H]
     lum = out.mean(2, keepdims=True); out += n_[..., None] * (0.004 + 0.010 * np.sqrt(np.clip(lum, 0, 1)))
     out *= VIGNETTE
+    t0f, t1f = section('finale')
+    if t0f - 0.8 <= t <= t1f + 0.8: finale_light(out, t, fade(t, t0f - 0.6, 1.6, t1f - 0.4, 1.2))
     for n, _, _ in SECTIONS:
         t0, t1 = section(n)
         if not (t0 - 0.1 <= t <= t1 + 0.1): continue
@@ -621,6 +715,7 @@ def render(t):
         elif n == 'pass': pass_fg(out, t, a)
         elif n in CH: chapter_fg(out, n, t, a)
         elif n == 'close': close_fg(out, t, a)
+        elif n == 'finale': finale_fg(out, t, a)
         elif n == 'end': end_fg(out, t, a)
     out *= 1 - smooth((t - (DURATION - 1.0)) / 1.0)
     HUD.draw(out, t, fade(t, 0.8, 0.8, END_T - 0.9, 0.8))
