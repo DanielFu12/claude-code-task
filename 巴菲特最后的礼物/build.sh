@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键重建《巴菲特最后的礼物》：竖版 1080×1920（视频号），约 142 秒；ORIENTS="h v" 可同时出横版
+# 一键重建《巴菲特最后的礼物》：竖版 1080×1920（视频号），约 143 秒；ORIENTS="h v" 可同时出横版
 # 依赖：ffmpeg、fluidsynth、fluid-soundfont-gm；python3（numpy opencv-python-headless pillow scipy soundfile pretty_midi）
 # 部分字体与钢琴音色复用 ../巴菲特致敬视频（先在那里跑过一次 build.sh）；本片新增字体自动下载
 set -euo pipefail

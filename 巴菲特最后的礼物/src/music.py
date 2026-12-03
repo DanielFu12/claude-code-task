@@ -164,6 +164,10 @@ if __name__ == '__main__':
         duck[max(0, i - int(0.35 * SR)):i + len(v) + int(0.25 * SR)] = 1
     k = int(0.3 * SR); duck = np.convolve(duck, np.ones(k) / k, mode='same')
     music *= (1 - 0.72 * duck)[:, None]                                  # 原声时音乐压低约 11 dB
+    # 情绪弧线：前面各章略收；终章前 8 秒渐强约 +3.4 dB 并保持到片尾和弦
+    tt = np.arange(N) / SR; tf = (FIN_A - 1) * BAR
+    arc = 0.86 + (1.27 - 0.86) * np.clip((tt - tf) / 8.0, 0, 1) ** 1.5
+    music *= arc[:, None]
     mix = music + voice[:, None]
     t = np.arange(N) / SR
     mix *= (np.clip((DURATION - t) / 2.0, 0, 1) ** 1.5)[:, None]

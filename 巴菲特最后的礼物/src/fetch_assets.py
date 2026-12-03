@@ -22,7 +22,7 @@ def ff(*args):
 for p in json.load(open(os.path.join(HERE, 'photos_commons.json'))):
     get(p['url'], os.path.join(A, p['id'] + '.jpg'))
 tribute = {p['id']: p for p in json.load(open(os.path.join(ROOT, '..', '巴菲特致敬视频', 'src', 'photos.json')))['photos']}
-for pid in ('portrait', 'duo_late', 'duo_chairs'):
+for pid in ('portrait', 'duo_late', 'duo_chairs', 'office1966'):
     get(tribute[pid]['url'], os.path.join(A, 'buffett_' + pid + '.jpg'))
 
 V = json.load(open(os.path.join(HERE, 'voice.json')))

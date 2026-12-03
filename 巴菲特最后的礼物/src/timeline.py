@@ -18,7 +18,7 @@ SECTIONS = [
     ('end', 42, 42),       # 品牌片尾
 ]
 END_BAR = 42
-DURATION = (END_BAR - 1) * BAR + 5.5
+DURATION = (END_BAR - 1) * BAR + 6.5                      # 片尾和弦多留 1 秒余韵
 
 # 巴菲特原声的播放时刻（秒）
 VOICE_AT = {
