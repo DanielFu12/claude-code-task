@@ -544,53 +544,6 @@
     ]
    ]
   },
-  "america": {
-   "source": "kffint",
-   "start": 966.9,
-   "end": 973.9,
-   "words": [
-    [
-     "America",
-     0.0
-    ],
-    [
-     "has",
-     1.44
-    ],
-    [
-     "been",
-     2.54
-    ],
-    [
-     "unbelievably",
-     2.78
-    ],
-    [
-     "good",
-     3.7
-    ],
-    [
-     "to",
-     4.3
-    ],
-    [
-     "me",
-     4.5
-    ],
-    [
-     "and",
-     4.92
-    ],
-    [
-     "my",
-     5.76
-    ],
-    [
-     "family.",
-     6.44
-    ]
-   ]
-  },
   "partners": {
    "source": "kffint",
    "start": 2424.0,
@@ -687,6 +640,69 @@
     [
      "time.",
      6.42
+    ]
+   ]
+  },
+  "mistake": {
+   "source": "kffint",
+   "start": 2449.55,
+   "end": 2458.45,
+   "words": [
+    [
+     "Probably",
+     0.0
+    ],
+    [
+     "the",
+     0.58
+    ],
+    [
+     "worst",
+     1.44
+    ],
+    [
+     "mistakes",
+     2.32
+    ],
+    [
+     "involve",
+     3.96
+    ],
+    [
+     "not",
+     4.5
+    ],
+    [
+     "understanding",
+     5.66
+    ],
+    [
+     "other",
+     6.14
+    ],
+    [
+     "people",
+     6.44
+    ],
+    [
+     "as",
+     6.72
+    ],
+    [
+     "well",
+     6.98
+    ],
+    [
+     "as",
+     7.34
+    ],
+    [
+     "you",
+     8.42
+    ],
+    [
+     "might.",
+     8.58
     ]
    ]
   }
