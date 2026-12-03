@@ -3,11 +3,11 @@
 画面结构：
   冷开场   巴菲特原声谈写致股东信：2015 年 HBO 采访真实影像 + 英文逐词字幕 + 中文译文 + 声波
   片名     巴菲特 / 投资智慧 · 写在致股东信里的十句话
-  十条智慧 每条 4 小节（有原声的四条 5 小节）：
+  十条智慧 按投资理念排列，每条 4 小节（有原声的四条 5 小节）：
            序号与标题逐字出现 → 致股东信原话（中文 + 英文原文）→ 伯克希尔的真实例子 → 数据模块 → 一句话
            上方是真实照片；有原声的四条在原声响起时切到采访影像，字幕叠在影像下部
-           底部常驻动态时间轴 1980—2025，当前这句话写下的年份点亮
-  结尾     巴菲特原声“长期做明智的决定，得到合理的回报” + 四条总结 → 品牌片尾
+           底部常驻 01—10 进度条，当前这条上方标出原话出自哪一年的致股东信
+  结尾     巴菲特原声“长期做明智的决定，得到合理的回报” + 看得懂 · 买得便宜 · 选对人 · 拿得住 → 品牌片尾
 用法：ORIENT=v python3 src/video.py chunk <起始帧> <结束帧> <输出.mp4>
       ORIENT=v python3 src/video.py still <秒数> <输出.png>
 """
@@ -43,7 +43,7 @@ RED_STOPS = [(0.0, (250, 196, 178)), (0.5, (226, 118, 96)), (1.0, (168, 70, 56))
 # big = 右侧大数字 (数, 格式, 单位, 说明, 颜色)；verdict = 右侧引语 (文字, 出处)；bars = 07 的四次大跌
 # note = 补充说明；one = 一句话总结；voice = 本条的巴菲特原声
 CASES = {
-    'fear': dict(n='01', zh='别人贪婪时恐惧', en='BE FEARFUL WHEN OTHERS ARE GREEDY', year=1986, photo='goldman',
+    'fear': dict(n='03', zh='别人贪婪时恐惧', en='BE FEARFUL WHEN OTHERS ARE GREEDY', year=1986, photo='goldman',
                  cap='纽约西街200号，高盛总部',
                  quote='我们只是试着在别人贪婪时恐惧，只在别人恐惧时贪婪。',
                  qen='We simply attempt to be fearful when others are greedy and to be greedy only when others are fearful.',
@@ -61,7 +61,7 @@ CASES = {
                          ('25天后', (2675, '{:,.0f}美元'), '10月27日，下跌37.1%', RED)],
                    big=(19.5, '+{:.1f}', '%', '1987年伯克希尔净值增长', GOLD),
                    one='股价是市场的情绪，价值是生意的结果。'),
-    'wonderful': dict(n='03', zh='以合理价格买好公司', en='A WONDERFUL COMPANY AT A FAIR PRICE', year=1989, photo='sees', voice='charlie',
+    'wonderful': dict(n='07', zh='以合理价格买好公司', en='A WONDERFUL COMPANY AT A FAIR PRICE', year=1989, photo='sees', voice='charlie',
                       cap='加州桑尼维尔的喜诗糖果门店',
                       quote='以合理的价格买一家出色的公司，远胜过以出色的价格买一家平庸的公司。',
                       qen="It's far better to buy a wonderful company at a fair price than a fair company at a wonderful price.",
@@ -87,7 +87,7 @@ CASES = {
                    rows=[('1999', '−19.9%', '伯克希尔股价　｜　同期标普500 +21.0%', RED),
                          ('2000—02', '+29.7%', '伯克希尔股价　｜　同期标普500 −37.6%', GREEN)],
                    one='错过看不懂的机会，不算损失。'),
-    'hold': dict(n='06', zh='长期持有', en='OWN IT FOR TEN YEARS', year=1996, photo='coke', voice='sit',
+    'hold': dict(n='01', zh='买股票就是买企业', en='OWN A BUSINESS, NOT A TICKER', year=1996, photo='coke', voice='sit',
                  cap='可口可乐',
                  quote='如果你不愿意持有一只股票十年，那就连十分钟都不要持有。',
                  qen="If you aren't willing to own a stock for ten years, don't even think about owning it for ten minutes.",
@@ -96,7 +96,7 @@ CASES = {
                        ('2025', (8.16, '{:.2f}亿美元'), '持股不变，全年股息', IVORY)],
                  big=(11, '约{:.0f}', '倍', '股息增长', GOLD),
                  one='持有的是生意，不是股价。'),
-    'naked': dict(n='07', zh='别做裸泳的人', en='WHO IS SWIMMING NAKED', year=2001, photo='tide',
+    'naked': dict(n='09', zh='别做裸泳的人', en='WHO IS SWIMMING NAKED', year=2001, photo='tide',
                   cap='退潮时的海滩（法国诺曼底阿罗芒什）',
                   quote='毕竟，只有潮水退去，你才知道谁在裸泳。',
                   qen='After all, you only find out who is swimming naked when the tide goes out.',
@@ -104,7 +104,7 @@ CASES = {
                   bars=[('1973—75', 59.1), ('1987', 37.1), ('1998—2000', 48.9), ('2008—09', 50.7)],
                   note='伯克希尔承诺：始终持有300亿美元以上的现金',
                   one='不借钱，才能熬过每一次退潮。'),
-    'moat': dict(n='08', zh='护城河', en='AN ENDURING MOAT', year=2007, photo='geico',
+    'moat': dict(n='06', zh='护城河', en='AN ENDURING MOAT', year=2007, photo='geico',
                  cap='马里兰州切维蔡斯的GEICO总部',
                  quote='真正伟大的企业，必须有一条持久的“护城河”，保护它出色的资本回报。',
                  qen='A truly great business must have an enduring “moat” that protects excellent returns on invested capital.',
@@ -113,7 +113,7 @@ CASES = {
                        ('2024', (11.6, '约{:.1f}%'), '全美第三大车险公司', IVORY)],
                  verdict=('“对手无法跨越”', '巴菲特，2016年致股东信'),
                  one='好的护城河，会一年比一年宽。'),
-    'index': dict(n='09', zh='低成本指数基金', en='PERFORMANCE COMES, FEES NEVER FALTER', year=2017, photo='nyse',
+    'index': dict(n='10', zh='低成本指数基金', en='PERFORMANCE COMES, FEES NEVER FALTER', year=2017, photo='nyse',
                   cap='纽约证券交易所',
                   quote='业绩来来去去，费用从不缺席。',
                   qen='Performance comes, performance goes. Fees never falter.',
@@ -122,22 +122,23 @@ CASES = {
                         ('对手', '+2.8%—87.7%', '5只基金中的基金，年均0.3%—6.5%', SOFT)],
                   note='他给妻子的遗产信托：90%买低成本标普500指数基金，10%买短期国债',
                   one='对大多数人，低成本指数基金就是最好的答案。'),
-    'america': dict(n='10', zh='永远不要做空美国', en='NEVER BET AGAINST AMERICA', year=2021, photo='manhattan', voice='america',
-                    cap='约1931年的曼哈顿下城，城市服务公司大楼正在建成',
-                    quote='那天道琼斯指数收在99点——这个事实在向你大声疾呼：永远不要做空美国。',
-                    qen='The Dow Jones Industrial Average that day closed at 99, a fact that should scream to you: Never bet against America.',
-                    ex='1942年3月11日，11岁的巴菲特用全部积蓄114.75美元，买了3股城市服务公司的优先股。',
-                    rows=[('1942', (114.75, '{:.2f}美元'), '11岁，人生第一笔股票投资', SOFT),
-                          ('2019', (606811, '{:,.0f}美元'), '若一直放在标普500指数基金、股息再投资', IVORY)],
-                    big=(5288, '{:,.0f}', '倍', '至2019年1月31日', GOLD),
-                    one='复利只需要两样东西：时间，和不下牌桌。'),
+    'manage': dict(n='08', zh='重视管理层与资本配置', en='ABLE AND HONEST MANAGEMENT', year=1989, photo='nfm', voice='mistake',
+                   cap='内布拉斯加家具城（堪萨斯城门店）',
+                   quote='我们不愿和缺乏令人钦佩品质的管理者合作，不管他们的生意前景多诱人。和坏人做成好交易，我们从来没有成功过。',
+                   qen="We do not wish to join with managers who lack admirable qualities, no matter how attractive the prospects of their business. We've never succeeded in making a good deal with a bad person.",
+                   ex='1983年买下内布拉斯加家具城90%，没审计也没盘点。“我们给了B夫人一张5,500万美元的支票，她给了我们她的承诺。”',
+                   rows=[('1937', '500美元', 'B夫人开家具城的全部本钱', SOFT),
+                         ('1983', (5500, '{:,.0f}万美元'), '伯克希尔买下90%，没做审计', IVORY)],
+                   verdict=('“一笔对等的交换”', '巴菲特，1984年致股东信'),
+                   note='资本配置：好主业也可能掩盖糟糕的收购（1984年信）',
+                   one='选人先看人品，再看他怎么花股东的钱。'),
 }
 VOICE = json.load(open(os.path.join(HERE, 'voice.json')))
 ZH = {'letter': ['我想告诉他们的，是如果角色互换——', '他们经营公司、我是股东——我会想知道的事。'],
       'stock': ['股票不知道你持有它。你对它有各种感情，', '它对你却没有任何感情。它只会反映背后那家公司做得怎么样。'],
       'charlie': ['（芒格）对我影响很大：让我从格雷厄姆那里走出来一些，', '去找价格合理的真正出色的公司，而不是价格诱人的普通公司。'],
       'sit': ['频繁交易只会让他们付一大堆佣金。', '最重要的，是买进一家出色的企业，然后安静地持有它。'],
-      'america': ['美国对我和我的家人，好得难以置信。'],
+      'mistake': ['最糟糕的错误，大概都是因为没把人看透。'],
       'partners': ['我希望我的合伙人，期待的是：', '在很长的时间里，靠明智的决策，得到合理的回报。']}
 SRC = {k: 'HBO纪录片《成为沃伦·巴菲特》采访（2015）' for k in ZH}
 
@@ -192,11 +193,9 @@ if VERT:
 else:
     L = dict(x=150, idx_y=205, name_x=300, name_y=170, en_y=210, yr_y=252, rule_y=290, body_y=350,
              tl_y=1018, tl_x0=170, tl_x1=1750, text_w=760, mult_x=900)
-TL0, TL1 = 1980, 2025
-
-
-def tl_x(year):
-    return L['tl_x0'] + (year - TL0) / (TL1 - TL0) * (L['tl_x1'] - L['tl_x0'])
+def tl_x(k):
+    """第 k 条（0..9）在进度条上的位置"""
+    return L['tl_x0'] + k / 9 * (L['tl_x1'] - L['tl_x0'])
 
 
 ORDER = [n for n, _, _ in SECTIONS if n in CASES]
@@ -211,30 +210,27 @@ def dot(r):
 
 
 def draw_timeline(f, t, a):
-    """底部动态时间轴：1980—2025，十句话写下的年份；当前这条点亮，光点在节点间滑动"""
+    """底部进度条：十条依次点亮（01—10），当前这条上方标出原话写在哪一年的致股东信"""
     if a <= 0.002: return
     y = L['tl_y']; x0, x1 = L['tl_x0'], L['tl_x1']
     hline(f, x0, x1, y, GREY, 0.35 * a)
-    for yr in (1980, 1995, 2010, 2025):
-        draw_text(f, str(yr), tl_x(yr), y + 34, 'num', 22, GREY, 0.75 * a, 'c', track=0.08)
-        f[y - 6:y + 7, int(tl_x(yr))] = f[y - 6:y + 7, int(tl_x(yr))] * (1 - 0.4 * a) + GREY * 0.4 * a
     cur, pos = -1, None
     for k, n in enumerate(ORDER):
         if t >= section(n)[0] - 0.6: cur = k
     if cur >= 0:
-        t0, _ = section(ORDER[cur]); y_now = CASES[ORDER[cur]]['year']
-        y_prev = CASES[ORDER[cur - 1]]['year'] if cur > 0 else TL0
-        pos = tl_x(y_prev + (y_now - y_prev) * smooth((t - (t0 - 0.6)) / 1.0))
+        t0, _ = section(ORDER[cur])
+        pos = tl_x(max(cur - 1, 0) + (1 if cur > 0 else 0) * smooth((t - (t0 - 0.6)) / 1.0))
         f[y - 1:y + 1, int(x0):int(pos)] = f[y - 1:y + 1, int(x0):int(pos)] * (1 - 0.85 * a) + GOLD * 0.85 * a
     for k, n in enumerate(ORDER):
-        c = CASES[n]; x = tl_x(c['year']); on = k <= cur
-        if k > 0 and CASES[ORDER[k - 1]]['year'] == c['year'] and k != cur: continue   # 1996 年有两条，节点只画一个
+        c = CASES[n]; x = tl_x(k); on = k <= cur
         col = GOLD_HI if k == cur else (IVORY if on else DIM)
         sp = dot(8 if k == cur else 4.5)
         add_mask(f, x - sp.shape[1] / 2, y - sp.shape[0] / 2, sp, col * (0.95 if on else 0.6) * a)
+        draw_text(f, c['n'], x, y + 34, 'num', 22, GOLD_HI if k == cur else GREY, (1.0 if k == cur else 0.7) * a, 'c', track=0.05)
         if k == cur:
             g = dot(20); add_mask(f, x - g.shape[1] / 2, y - g.shape[0] / 2, g, GOLD * 0.22 * a)
-            draw_text(f, str(c['year']), x, y - 22, 'num', 26, GOLD_HI, a, 'c', track=0.05)
+            al = 'l' if k == 0 else ('r' if k == len(ORDER) - 1 else 'c')
+            draw_text(f, f"{c['year']}年致股东信", x + (-12 if al == 'l' else 12 if al == 'r' else 0), y - 22, 'sans_med', 22, GOLD_HI, a, al, track=0.06)
     if pos is not None:
         g = dot(11); add_mask(f, pos - g.shape[1] / 2, y - g.shape[0] / 2, g, np.array([1, .95, .8], np.float32) * 0.8 * a)
 
@@ -630,7 +626,7 @@ def title_fg(f, t, a):
 def close_fg(f, t, a):
     voice_card(f, 'partners', t, a, 'buffett_portrait', True)
     t0, _ = section('close'); lt = t - t0
-    items = ['看得懂', '买得便宜', '拿得住', '不借钱']
+    items = ['看得懂', '买得便宜', '选对人', '拿得住']
     if VERT:
         xs = [CX - 372, CX - 124, CX + 124, CX + 372]
         for k, s in enumerate(items):
@@ -713,7 +709,7 @@ def render(t):
         elif n == 'title': title_fg(out, t, a)
         elif n == 'close': close_fg(out, t, a)
         elif n == 'end': end_fg(out, t, a)
-    c0 = section('fear')[0]; c1 = section('america')[1]
+    c0 = section('hold')[0]; c1 = section('index')[1]
     draw_timeline(out, t, fade(t, c0 - 0.3, 0.8, c1 - 0.5, 0.6))
     out *= 1 - smooth((t - (DURATION - 1.0)) / 1.0)
     HUD.draw(out, t, fade(t, 0.8, 0.8, END_T - 0.9, 0.8))
