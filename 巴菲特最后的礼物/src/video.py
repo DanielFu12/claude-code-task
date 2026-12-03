@@ -643,6 +643,9 @@ def finale_fg(f, t, a):
                   glow=0.18, rise=10 * (1 - ease_out((lt - T3 - 0.8) / 1.0)))
         draw_text(f, 'WARREN E. BUFFETT', CX, yn + 66, 'en', 26, GOLD, a3 * fade(lt, T3 + 1.2, 1.0), 'c', track=0.42)
         draw_text(f, '1930 — 2026', CX, yn + 150, 'num', 46, GOLD_HI, a3 * fade(lt, T3 + 1.6, 1.0), 'c', track=0.16, glow=0.10)
+        hline(f, CX - 50, CX + 50, yn + 205, GOLD, 0.45 * a3 * fade(lt, T3 + 2.4, 0.8))
+        draw_text(f, '下课了。他教的，我们还在学。', CX, yn + 285, 'serif_bold', 44, IVORY, a3 * fade(lt, T3 + 2.8, 1.2), 'c',
+                  track=0.08, glow=0.06, rise=8 * (1 - ease_out((lt - T3 - 2.8) / 1.2)))
         sweep(f, CX - 320, yn - 90, CX + 320, yn + 170, (lt - T3 - 2.0) / 1.6, 0.8)
 
 
