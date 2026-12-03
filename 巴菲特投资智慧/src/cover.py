@@ -17,7 +17,7 @@ old = (E.W, E.H); E.W, E.H = Wc, Hc                  # 文字函数按封面尺�
 E.draw_text(f, 'THE WISDOM OF WARREN BUFFETT', 540, 1010, 'num', 26, E.GOLD, 1, 'c', track=0.5)
 E.draw_text(f, '巴菲特投资智慧', 540, 1135, 'serif_black', 104, E.IVORY, 1, 'c', track=0.06, glow=0.16)
 E.hline(f, 400, 680, 1215, E.GOLD, 0.6)
-E.draw_text(f, '写在致股东信里的十句话', 540, 1300, 'sans_med', 34, E.GOLD_HI, 1, 'c', track=0.06)
+E.draw_text(f, '他用一生验证的十条原则', 540, 1300, 'sans_med', 34, E.GOLD_HI, 1, 'c', track=0.06)
 E.W, E.H = old
 yy, xx = np.mgrid[:Hc, :Wc].astype(np.float32)          # 右上角压暗，保证角标清晰
 f *= (1 - 0.6 * np.exp(-(((xx - 900) / 300) ** 2 + ((yy - 60) / 140) ** 2)))[..., None]

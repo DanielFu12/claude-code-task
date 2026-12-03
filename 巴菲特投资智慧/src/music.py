@@ -1,12 +1,11 @@
-"""原创配乐 + 巴菲特原声混音。G 大调，76 BPM，55 小节（约 176 秒）。比上一集更温暖、更从容。
+"""原创配乐 + 巴菲特原声混音。G 大调，76 BPM，51 小节（约 163 秒）。比上一集更温暖、更从容。
 
 结构：
-  1–4   冷开场：弦乐长音铺底 + 零星钢琴，让出巴菲特原声（Em–C–G–Dsus）
-  5–6   片名：定音鼓滚奏推进，第 5 小节重拍落下
-  7–50  十条智慧：钢琴八分音符持续音型（G–D/F#–Em–C，五小节的一条加 D），每条开头一记定音鼓；
+  1–2   片名：第 1 小节吊镲与定音鼓落拍（没有冷开场）
+  3–46  十条智慧：钢琴八分音符持续音型（G–D/F#–Em–C，五小节的一条加 D），每条开头一记定音鼓；
         原声出现时音乐自动压低（ducking）
-  51–54 结尾原声：C–G/B–Am–Dsus 收束
-  55    G 大调终止和弦
+  47–50 结尾原声：C–G/B–Am–Dsus 收束
+  51    G 大调终止和弦
 用法：python3 src/music.py <work 目录> <钢琴 sf2> <GM sf2>
 """
 import sys, os, json, subprocess
@@ -24,11 +23,11 @@ rng = np.random.default_rng(1942)
 G = (43, [50, 55, 59, 62]); D_F = (42, [50, 54, 57, 62]); EM = (40, [52, 55, 59, 64]); C = (36, [48, 52, 55, 60])
 D = (38, [50, 54, 57, 62]); DSUS = (38, [50, 55, 57, 62]); AM = (45, [52, 57, 60, 64]); G_B = (35, [50, 55, 59, 62])
 
-OPEN_END = [b for n, a, b in SECTIONS if n == 'open'][0]
+OPEN_END = 0                                   # 没有冷开场，第 1 小节就是片名
 TITLE_A, TITLE_B = [(a, b) for n, a, b in SECTIONS if n == 'title'][0]
 CLOSE_A = [a for n, a, b in SECTIONS if n == 'close'][0]
 CASES = [s for s in SECTIONS if s[0] not in ('open', 'title', 'close', 'end')]
-CHORDS = {1: EM, 2: C, 3: G, 4: DSUS, TITLE_A: G, TITLE_B: D}
+CHORDS = {TITLE_A: G, TITLE_B: D}
 CASE_START = {}
 for k, (name, a, b) in enumerate(CASES):
     CASE_START[a] = k
@@ -85,13 +84,15 @@ def build():
             for (b, du, dp) in [(0, 1.5, 0), (1.5, 0.5, -2), (2, 2, -3)]:
                 s = t_of(bar, b) + 0.01
                 pno.notes.append(pretty_midi.Note(int(70 * d), top + dp, s, s + du * BEAT))
-        if bar >= 3:                                         # 弦乐长音与大提琴
+        if True:                                             # 弦乐长音与大提琴
             for p in sorted({(x % 12) + 60 for x in tones})[:3]:
                 pad.notes.append(pretty_midi.Note(int(58 * (0.75 if quiet else 1)), p, t0, t0 + BAR + 0.1))
             cel.notes.append(pretty_midi.Note(int(66 * (0.8 if quiet else 1)), bass + 12 if bass < 36 else bass, t0 + 0.02, t0 + BAR + 0.1))
         if bar in CASE_START or bar == TITLE_A:              # 案例切换：定音鼓重音 + 底鼓
             tim.notes.append(pretty_midi.Note(int(60 + 40 * d), bass + 12 if bass < 36 else bass, t0, t0 + 1.2))
             drm.notes.append(pretty_midi.Note(int(50 + 40 * d), 35, t0, t0 + 0.4))
+        if bar == TITLE_A:                                    # 片名落拍：吊镲 + 定音鼓
+            drm.notes.append(pretty_midi.Note(62, 49, t0 + 0.02, t0 + 2))
         if bar == TITLE_A - 1:                                # 片名前定音鼓滚奏渐强
             for k in range(16):
                 s = t_of(bar, 2 + k * 0.125)
