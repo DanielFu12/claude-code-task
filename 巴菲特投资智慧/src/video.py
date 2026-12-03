@@ -1,10 +1,9 @@
-"""《巴菲特投资智慧》逐帧渲染（竖版 1080×1920，30fps，约 176 秒；ORIENT=h 只用于草稿，版式按竖版设计）。
+"""《巴菲特投资智慧》逐帧渲染（竖版 1080×1920，30fps，约 163 秒；ORIENT=h 只用于草稿，版式按竖版设计）。
 
 画面结构：
-  冷开场   巴菲特原声谈写致股东信：2015 年 HBO 采访真实影像 + 英文逐词字幕 + 中文译文 + 声波
-  片名     巴菲特 / 投资智慧 · 写在致股东信里的十句话
+  片名     巴菲特 / 投资智慧 · 他用一生验证的十条原则
   十条智慧 按投资理念排列，每条 4 小节（有原声的四条 5 小节）：
-           序号与标题逐字出现 → 致股东信原话（中文 + 英文原文）→ 伯克希尔的真实例子 → 数据模块 → 一句话
+           序号与标题逐字出现 → 致股东信原话（中文 + 英文原文）→ 伯克希尔的真实例子 → 数据模块 → 投资智慧
            上方是真实照片；有原声的四条在原声响起时切到采访影像，字幕叠在影像下部
            底部常驻 01—10 进度条，当前这条上方标出原话出自哪一年的致股东信
   结尾     巴菲特原声“长期做明智的决定，得到合理的回报” + 看得懂 · 买得便宜 · 选对人 · 拿得住 → 品牌片尾
@@ -41,7 +40,7 @@ RED_STOPS = [(0.0, (250, 196, 178)), (0.5, (226, 118, 96)), (1.0, (168, 70, 56))
 # quote = 中文译文（主）/ en = 致股东信英文原文；ex = 伯克希尔的真实例子（一到两句）
 # rows = 数据行 (标签, 数值, 说明, 颜色)；数值为 (数, 格式) 时滚动计数，为字符串时直接显示
 # big = 右侧大数字 (数, 格式, 单位, 说明, 颜色)；verdict = 右侧引语 (文字, 出处)；bars = 07 的四次大跌
-# note = 补充说明；one = 一句话总结；voice = 本条的巴菲特原声
+# note = 补充说明；one = 本条的投资智慧（本片提炼）；voice = 本条的巴菲特原声
 CASES = {
     'fear': dict(n='03', zh='别人贪婪时恐惧', en='BE FEARFUL WHEN OTHERS ARE GREEDY', year=1986, photo='goldman',
                  cap='纽约西街200号，高盛总部',
@@ -189,7 +188,7 @@ def get_print(pid, **kw):
 # ------------------------------------------------------------------ 版式（竖版为主）
 if VERT:
     L = dict(x=80, idx_y=828, name_x=232, name_y=786, en_y=826, yr_y=870, rule_y=908, body_y=972,
-             tl_y=1790, tl_x0=90, tl_x1=990, text_w=920, mult_x=1000)
+             tl_y=1790, tl_x0=94, tl_x1=986, text_w=920, mult_x=1000)
 else:
     L = dict(x=150, idx_y=205, name_x=300, name_y=170, en_y=210, yr_y=252, rule_y=290, body_y=350,
              tl_y=1018, tl_x0=170, tl_x1=1750, text_w=760, mult_x=900)
@@ -212,7 +211,7 @@ def dot(r):
 def draw_timeline(f, t, a):
     """底部进度条：十条依次点亮（01—10），当前这条上方标出原话写在哪一年的致股东信"""
     if a <= 0.002: return
-    y = L['tl_y']; x0, x1 = L['tl_x0'], L['tl_x1']
+    y = L['tl_y']; x0, x1 = L['x'], L['x'] + L['text_w']
     hline(f, x0, x1, y, GREY, 0.35 * a)
     cur, pos = -1, None
     for k, n in enumerate(ORDER):
@@ -226,11 +225,13 @@ def draw_timeline(f, t, a):
         col = GOLD_HI if k == cur else (IVORY if on else DIM)
         sp = dot(8 if k == cur else 4.5)
         add_mask(f, x - sp.shape[1] / 2, y - sp.shape[0] / 2, sp, col * (0.95 if on else 0.6) * a)
-        draw_text(f, c['n'], x, y + 34, 'num', 22, GOLD_HI if k == cur else GREY, (1.0 if k == cur else 0.7) * a, 'c', track=0.05)
+        al_n = 'l' if k == 0 else ('r' if k == len(ORDER) - 1 else 'c')
+        draw_text(f, c['n'], x0 if k == 0 else (x1 if al_n == 'r' else x), y + 34, 'num', 22, GOLD_HI if k == cur else GREY,
+                  (1.0 if k == cur else 0.7) * a, al_n, track=0.05)
         if k == cur:
             g = dot(20); add_mask(f, x - g.shape[1] / 2, y - g.shape[0] / 2, g, GOLD * 0.22 * a)
             al = 'l' if k == 0 else ('r' if k == len(ORDER) - 1 else 'c')
-            draw_text(f, f"{c['year']}年致股东信", x + (-12 if al == 'l' else 12 if al == 'r' else 0), y - 22, 'sans_med', 22, GOLD_HI, a, al, track=0.06)
+            draw_text(f, f"{c['year']}年致股东信", x0 if al == 'l' else (x1 if al == 'r' else x), y - 22, 'sans_med', 22, GOLD_HI, a, al, track=0.06)
     if pos is not None:
         g = dot(11); add_mask(f, pos - g.shape[1] / 2, y - g.shape[0] / 2, g, np.array([1, .95, .8], np.float32) * 0.8 * a)
 
@@ -532,11 +533,13 @@ def case_fg(f, name, t, a):
     if c.get('note'):
         y += 50
         draw_text(f, c['note'], x, y, 'sans_med', 24, SOFT, a * fade(lt, t_in + 1.8, 0.5) * 0.92, 'l', track=0.03)
-    # 一句话
+    # 投资智慧
     wt = dur - 5.4; wa = a * fade(lt, wt, 0.6); wy = y + 108
     if os.environ.get('DBG_LAYOUT'): print(name, 'one-liner baseline', int(wy))
     if wa > 0.002:
-        draw_text(f, '一句话', x + 2, wy - 50, 'sans_bold', 24, GOLD, wa * 0.95, 'l', track=0.3)
+        draw_text(f, '投资智慧', x + 2, wy - 50, 'sans_bold', 24, GOLD, wa * 0.95, 'l', track=0.3)
+        lw = text_mask('投资智慧', 'sans_bold', 24, 0.3)[0].shape[1]
+        draw_text(f, 'WISDOM', x + lw + 18, wy - 51, 'en', 19, GOLD, wa * 0.7, 'l', track=0.25)
         lines = wrap_lines(c['one'], 'serif_bold', 42, L['text_w'] - 30)
         f[int(wy - 38):int(wy - 38 + 60 * len(lines) + 8), x - 20:x - 16] = \
             f[int(wy - 38):int(wy - 38 + 60 * len(lines) + 8), x - 20:x - 16] * (1 - 0.85 * wa) + GOLD * 0.85 * wa
@@ -620,7 +623,7 @@ def title_fg(f, t, a):
     s2 = '投资智慧'; w2 = sum(E.font('serif_black', 112).getlength(ch) + 0.06 * 112 for ch in s2) - 0.06 * 112
     draw_stagger(f, s2, CX - w2 / 2, cy + 70, 'serif_black', 112, IVORY, a, lt, 0.35, step=0.06, track=0.06, rise=16)
     sweep(f, CX - w2 / 2 - 40, cy - 50, CX + w2 / 2 + 40, cy + 100, (lt - 1.2) / 1.1, 0.6)
-    draw_text(f, '写在致股东信里的十句话', CX, cy + 170, 'sans_med', 34, GOLD_HI, a * fade(lt, 1.0, 0.7), 'c', track=0.08)
+    draw_text(f, '他用一生验证的十条原则', CX, cy + 170, 'sans_med', 34, GOLD_HI, a * fade(lt, 1.0, 0.7), 'c', track=0.08)
 
 
 def close_fg(f, t, a):
@@ -712,6 +715,7 @@ def render(t):
     c0 = section('hold')[0]; c1 = section('index')[1]
     draw_timeline(out, t, fade(t, c0 - 0.3, 0.8, c1 - 0.5, 0.6))
     out *= 1 - smooth((t - (DURATION - 1.0)) / 1.0)
+    out *= smooth(t / 0.6)                                    # 片头从黑场淡入
     HUD.draw(out, t, fade(t, 0.8, 0.8, END_T - 0.9, 0.8))
     np.clip(out, 0, 1, out=out)
     return out
