@@ -306,7 +306,10 @@ class Dust:
         for (x, y), (vx, vy), s, ph in zip(self.p, self.v, self.s, self.ph):
             px = (x + vx * t) % W; py = (y + vy * t) % H
             circle(lay, (px, py), s, v=0.5 + 0.5 * math.sin(t * 0.9 + ph), fill=True)
+        global GMASK
+        g, GMASK = GMASK, None          # 背景尘埃画在所有文字之前、不遮字，不计入版面审计
         stroke_layer(cv, lay, color, alpha, glow=1.2, add=True)
+        GMASK = g
 
 
 @functools.lru_cache(64)

@@ -82,6 +82,7 @@ REC = None        # 版面审计：不为 None 时记录 (类型, x0, y0, x1, y1
 GMASK = None      # 版面审计：线条/圆环/点等描边图形的覆盖掩膜
 TMASK = np.zeros((H, W), np.float32)   # 本帧文字的字形掩膜：finish() 在这些像素上不加颗粒、不参与泛光，保证文字锐利
 TXT_INK = None    # 版面审计：每段文字的字形像素 (文字, x0, y0, alpha 子图, 有效不透明度)
+AUD_MIN = float(os.environ.get('AUD_MIN', '0.08'))   # 版面审计：可见度达到这个值就记录（半透明的残影也算）
 CUR_W = 1.0       # 当前场景在交叉溶解中的权重（由 video.render 设置）
 
 
@@ -94,7 +95,7 @@ def ink_box(s, fname, size, track, stroke, grad):
 
 
 def rec_box(kind, x0, y0, x1, y1, label, a):
-    if REC is not None and a * CUR_W >= 0.35: REC.append((kind, float(x0), float(y0), float(x1), float(y1), label, a * CUR_W))
+    if REC is not None and a * CUR_W >= AUD_MIN: REC.append((kind, float(x0), float(y0), float(x1), float(y1), label, a * CUR_W))
 
 
 def text(cv, s, x, y, fname='sans_med', size=48, color=WHITE, anchor='c', alpha=1.0, scale=1.0, track=0.0,
@@ -104,7 +105,7 @@ def text(cv, s, x, y, fname='sans_med', size=48, color=WHITE, anchor='c', alpha=
     if grad is None and sum(color) / 3 < 0.45: shadow = 0.0; glow = 0.0    # 深色字（在浅色卡片上）不加阴影，否则字边一圈灰晕显得糊
     if size < 24: size = 24
     rgb, al = text_patch(s, fname, int(size), tuple(color), track, stroke, grad)
-    if REC is not None and alpha * CUR_W >= 0.35:
+    if REC is not None and alpha * CUR_W >= AUD_MIN:
         ib = ink_box(s, fname, int(size), track, stroke, grad)
         if ib:
             bx0, by0, bx1, by1, w0, h0 = ib; w0 *= scale; h0 *= scale
@@ -194,7 +195,7 @@ def layer(): return np.zeros((H, W), np.float32)
 
 
 def stroke_layer(cv, lay, color, alpha=1.0, glow=0.0, add=False):
-    if GMASK is not None and alpha * CUR_W >= 0.35: np.maximum(GMASK, np.clip(lay, 0, 1) * alpha * CUR_W, out=GMASK)
+    if GMASK is not None and alpha * CUR_W >= AUD_MIN: np.maximum(GMASK, np.clip(lay, 0, 1) * alpha * CUR_W, out=GMASK)
     if glow > 0:
         small = cv2.resize(lay, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
         g = cv2.resize(cv2.GaussianBlur(small, (0, 0), 6), (W, H))
@@ -305,7 +306,10 @@ class Dust:
         for (x, y), (vx, vy), s, ph in zip(self.p, self.v, self.s, self.ph):
             px = (x + vx * t) % W; py = (y + vy * t) % H
             circle(lay, (px, py), s, v=0.5 + 0.5 * math.sin(t * 0.9 + ph), fill=True)
+        global GMASK
+        g, GMASK = GMASK, None          # 背景尘埃画在所有文字之前、不遮字，不计入版面审计
         stroke_layer(cv, lay, color, alpha, glow=1.2, add=True)
+        GMASK = g
 
 
 @functools.lru_cache(64)

@@ -587,21 +587,7 @@ def subtitle(cv, t):
 
 def render(fi):
     t = fi / FPS; cv = np.zeros((H, W, 3), np.float32)
-    act = []
-    for s0, s1, fn in SC:
-        xf0 = V.XF_END if s0 == HIT['logo'] else V.XF; xf1 = V.XF_END if s1 == HIT['logo'] else V.XF
-        lead = 0 if s0 in V.HARD else xf0 / 2; tail = 0 if s1 in V.HARD else xf1 / 2
-        if s0 - lead <= t < s1 + tail:
-            w = 1.0
-            if t < s0 + lead and lead: w = min(w, ease((t - (s0 - lead)) / (2 * lead)))
-            if t > s1 - tail and tail: w = min(w, 1 - ease((t - (s1 - tail)) / (2 * tail)))
-            act.append((w, fn))
-    tot = sum(w for w, _ in act) or 1
-    for w, fn in act:
-        _e.CUR_W = w / tot if len(act) > 1 else w
-        if _e.REC is not None: _e.SCENE_START = [len(_e.REC), len(_e.TXT_INK)]
-        tmp = np.zeros_like(cv); fn(tmp, t); cv += tmp * _e.CUR_W
-    _e.CUR_W = 1.0
+    V.SC = SC; V.draw_scenes(cv, t)
     V.chapter_tag(cv, t)
     finish(cv, fi)
     subtitle(cv, t)
@@ -637,6 +623,6 @@ if __name__ == '__main__':
                 if xb <= xa or yb <= ya: continue
                 mm = m[ya - y0:yb - y0, xa - x0:xb - x0]; g = _e.GMASK[ya:yb, xa:xb] > 0.3
                 n = int((mm & g).sum()); tot = int(mm.sum())
-                if a >= 0.35 and (n >= 60 or n >= 0.008 * max(1, tot)) and n >= 20: hits.append(('onGraphic', s_, n, round(n / max(1, tot), 3), a))
+                if a >= _e.AUD_MIN and (n >= 60 or n >= 0.008 * max(1, tot)) and n >= 20: hits.append(('onGraphic', s_, n, round(n / max(1, tot), 3), a))
             res.append((round(float(t), 2), _e.REC + hits)); _e.REC = None; _e.GMASK = None; _e.TXT_INK = None
         json.dump(res, open(out, 'w'), ensure_ascii=False)

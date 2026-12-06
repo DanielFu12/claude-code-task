@@ -7,12 +7,13 @@ def inter(a, b):
     x0, y0 = max(a[1], b[1]), max(a[2], b[2]); x1, y1 = min(a[3], b[3]), min(a[4], b[4])
     return max(0, x1 - x0) * max(0, y1 - y0)
 def area(a): return max(1, (a[3] - a[1]) * (a[4] - a[2]))
+AMIN = float(os.environ.get('AUD_MIN', '0.08'))   # 半透明的残影也算重叠
 issues = collections.defaultdict(list)
 # 有意的叠加：删除线、划掉的价格
 ALLOW = {'成本高低  ≠  公司大小', '不是谁的总量最大'}   # 有意的删除线
 for f in sys.argv[1:]:
     for t, recs in json.load(open(f)):
-        texts = [r for r in recs if r[0] == 'text' and r[6] >= 0.35]; cards = [r for r in recs if r[0] == 'card' and r[6] >= 0.35]
+        texts = [r for r in recs if r[0] == 'text' and r[6] >= AMIN]; cards = [r for r in recs if r[0] == 'card' and r[6] >= 0.35]
         for r in recs:
             if r[0] == 'onGraphic' and r[1] not in ALLOW: issues[('压在线条/图形上', r[1])].append(t)
         for i in range(len(texts)):

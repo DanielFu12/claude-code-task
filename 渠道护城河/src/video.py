@@ -1376,24 +1376,36 @@ def subtitle(cv, t):
             text(cv, s, W / 2, SUB_Y, 'sans_bold', size, WHITE, alpha=a, shadow=0.5)
 
 
-def render(fi):
-    t = fi / FPS; cv = np.zeros((H, W, 3), np.float32)
+def scene_weights(t):
+    """场景转场不交叠：上一个场景先在交界前淡出到底色，下一个场景在交界后再淡入。
+    同一时刻最多只有一个场景可见，新旧画面的文字、图形不会叠在一起。"""
     act = []
     for s0, s1, fn in SC:
         xf0 = XF_END if s0 == HIT['logo'] else XF; xf1 = XF_END if s1 == HIT['logo'] else XF
         lead = 0 if s0 in HARD else xf0 / 2; tail = 0 if s1 in HARD else xf1 / 2
-        if s0 - lead <= t < s1 + tail:
+        if s0 <= t < s1:
             w = 1.0
-            if t < s0 + lead and lead: w = min(w, ease((t - (s0 - lead)) / (2 * lead)))
-            if t > s1 - tail and tail: w = min(w, 1 - ease((t - (s1 - tail)) / (2 * tail)))
+            if lead and t < s0 + lead: w = min(w, ease((t - s0) / lead))
+            if tail and t > s1 - tail: w = min(w, 1 - ease((t - (s1 - tail)) / tail))
             act.append((w, fn))
-    tot = sum(w for w, _ in act) or 1
+    return act
+
+
+def draw_scenes(cv, t):
     import engine as _e
+    act = scene_weights(t); tot = sum(w for w, _ in act)
+    if tot < 0.999:                      # 转场中途：露出统一的深色底
+        b = np.zeros_like(cv); bg(b, t); cv += b * (1 - tot)
     for w, fn in act:
-        _e.CUR_W = w / tot if len(act) > 1 else w
+        _e.CUR_W = w
         if _e.REC is not None: _e.SCENE_START = [len(_e.REC), len(_e.TXT_INK)]
-        tmp = np.zeros_like(cv); fn(tmp, t); cv += tmp * _e.CUR_W
+        tmp = np.zeros_like(cv); fn(tmp, t); cv += tmp * w
     _e.CUR_W = 1.0
+
+
+def render(fi):
+    t = fi / FPS; cv = np.zeros((H, W, 3), np.float32)
+    draw_scenes(cv, t)
     chapter_tag(cv, t)
     finish(cv, fi)
     subtitle(cv, t)
@@ -1433,6 +1445,6 @@ if __name__ == '__main__':
                 if xb <= xa or yb <= ya: continue
                 mm = m[ya - y0:yb - y0, xa - x0:xb - x0]; g = _e.GMASK[ya:yb, xa:xb] > 0.3
                 n = int((mm & g).sum()); tot = int(mm.sum())
-                if a >= 0.35 and (n >= 60 or n >= 0.008 * max(1, tot)) and n >= 20: hits.append(('onGraphic', s_, n, round(n / max(1, tot), 3), a))
+                if a >= _e.AUD_MIN and (n >= 60 or n >= 0.008 * max(1, tot)) and n >= 20: hits.append(('onGraphic', s_, n, round(n / max(1, tot), 3), a))
             res.append((round(float(t), 2), _e.REC + hits)); _e.REC = None; _e.GMASK = None; _e.TXT_INK = None
         json.dump(res, open(out, 'w'), ensure_ascii=False)
