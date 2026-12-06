@@ -117,5 +117,85 @@
   "start": 28.0,
   "dur": 9.5,
   "note": "本系列成片片段（日本五大商社：投入 154 亿，市值 354 亿）"
+ },
+ "v_morris13": {
+  "source": "非凡電視（USTV） · CC BY 3.0 · Wikimedia Commons",
+  "title": "非凡新闻《張忠謀親帶研發部》（2013-09-30）",
+  "ia": "https://commons.wikimedia.org/wiki/File:%E5%BC%B5%E5%BF%A0%E8%AC%80%E8%A6%AA%E5%B8%B6%E7%A0%94%E7%99%BC%E9%83%A8.webm",
+  "start": 93.5,
+  "dur": 7.7,
+  "note": "张忠谋（2013 年，非凡新闻）"
+ },
+ "v_wei_jasm": {
+  "source": "首相官邸 · CC BY 3.0 · Wikimedia Commons",
+  "title": "首相官邸《TSMC及び地元中小企業との車座》（2024-04-06）",
+  "ia": "https://commons.wikimedia.org/wiki/File:TSMC%E5%8F%8A%E3%81%B3%E5%9C%B0%E5%85%83%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E3%81%A8%E3%81%AE%E8%BB%8A%E5%BA%A7_%E5%B2%B8%E7%94%B0%E7%B7%8F%E7%90%86.webm",
+  "start": 39.6,
+  "dur": 11.5,
+  "note": "魏哲家在熊本，谈台积电日本工厂（2024-04-06，首相官邸）"
+ },
+ "v_wei_wh": {
+  "source": "The White House · 公有领域 · Wikimedia Commons",
+  "title": "白宫《President Donald Trump Makes an Investment Announcement》（2025-03-03）",
+  "ia": "https://commons.wikimedia.org/wiki/File:President_Donald_Trump_Makes_an_Investment_Announcement.webm",
+  "start": 470.5,
+  "dur": 13.0,
+  "note": "魏哲家在白宫宣布对美投资（2025-03-03）"
+ },
+ "v_st_fab": {
+  "source": "STMicroelectronics · CC BY 3.0 · Wikimedia Commons",
+  "title": "意法半导体《How ST designs and manufactures semiconductor devices》（2022）",
+  "ia": "https://commons.wikimedia.org/wiki/File:How_ST_designs_and_manufactures_semiconductor_devices.webm",
+  "start": 28.4,
+  "dur": 8.0,
+  "note": "现代晶圆厂内部（意法半导体资料片）"
+ },
+ "v_st_clean": {
+  "source": "STMicroelectronics · CC BY 3.0 · Wikimedia Commons",
+  "title": "意法半导体《How ST designs and manufactures semiconductor devices》（2022）",
+  "ia": "https://commons.wikimedia.org/wiki/File:How_ST_designs_and_manufactures_semiconductor_devices.webm",
+  "start": 244.6,
+  "dur": 2.7,
+  "note": "无尘室与晶圆（意法半导体资料片）"
+ },
+ "v_st_back": {
+  "source": "STMicroelectronics · CC BY 3.0 · Wikimedia Commons",
+  "title": "意法半导体《How ST designs and manufactures semiconductor devices》（2022）",
+  "ia": "https://commons.wikimedia.org/wiki/File:How_ST_designs_and_manufactures_semiconductor_devices.webm",
+  "start": 110.6,
+  "dur": 2.9,
+  "note": "芯片封装测试设备（意法半导体资料片）"
+ },
+ "v_ibm_wafer": {
+  "source": "IBM Research · CC BY 3.0 · Wikimedia Commons",
+  "title": "IBM 研究院《The future of computer chips is being made in Albany, NY》（2022）",
+  "ia": "https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany%2C_NY.webm",
+  "start": 129.0,
+  "dur": 8.8,
+  "note": "做好芯片的晶圆（IBM 研究院资料片）"
+ },
+ "v_ibm_foup": {
+  "source": "IBM Research · CC BY 3.0 · Wikimedia Commons",
+  "title": "IBM 研究院《The future of computer chips is being made in Albany, NY》（2022）",
+  "ia": "https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany%2C_NY.webm",
+  "start": 120.0,
+  "dur": 4.3,
+  "note": "装晶圆的晶圆盒送进机台（IBM 研究院资料片）"
+ },
+ "v_ibm_fab": {
+  "source": "IBM Research · CC BY 3.0 · Wikimedia Commons",
+  "title": "IBM 研究院《The future of computer chips is being made in Albany, NY》（2022）",
+  "ia": "https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany%2C_NY.webm",
+  "start": 166.6,
+  "dur": 3.3,
+  "note": "晶圆厂无尘室（IBM 研究院资料片）"
+ },
+ "v_ibm_fab2": {
+  "source": "IBM Research · CC BY 3.0 · Wikimedia Commons",
+  "title": "IBM 研究院《The future of computer chips is being made in Albany, NY》（2022）",
+  "ia": "https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany%2C_NY.webm",
+  "start": 217.0,
+  "dur": 5.9,
+  "note": "晶圆厂无尘室（IBM 研究院资料片）"
  }
 }

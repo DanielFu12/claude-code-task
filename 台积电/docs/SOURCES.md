@@ -166,31 +166,24 @@
 
 ## 影像素材
 
-- `fc_lab`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 52.0s，34.0s）—— 1960 年代的芯片实验室（仙童半导体资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_line`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 121.0s，26.0s）—— 1960 年代的芯片生产线（仙童半导体资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_poly`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 151.5s，8.0s）—— 多晶硅原料（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_grow`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 171.0s，28.0s）—— 拉制单晶硅（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_polish`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 241.0s，11.0s）—— 研磨晶圆（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_handle`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 262.0s，37.0s）—— 处理晶圆（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_furnace`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 342.0s，57.0s）—— 扩散炉（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_furnace2`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 412.0s，53.0s）—— 扩散炉里的晶圆（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_die`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 491.0s，27.0s）—— 做好芯片的晶圆（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_probe`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 542.0s，26.0s）—— 探针测试芯片（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_assembly`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 731.0s，64.0s）—— 芯片封装生产线（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `fc_micro`：《Microcircuits for Industry》素材（Vista Productions 为仙童半导体拍摄，1960 年代，Prelinger Archives）（片源起点 822.0s，58.0s）—— 显微镜下检查芯片（1960 年代资料片），https://archive.org/details/Vista_Color_Fairchild_Reel_65
-- `cx_floor`：《Work of the Stock Exchange》（1941，芝加哥证券交易所，Prelinger Archives）（片源起点 704.0s，18.5s）—— 交易所交易大厅（1941 年影片），https://archive.org/details/0552_Work_of_the_Stock_Exchange_10_39_27_00
 - `ny_floor`：《Vista Stock Shots: New York Stock Exchange》（纽约证券交易所资料片，Prelinger Archives）（片源起点 420.0s，80.0s）—— 纽约证券交易所交易大厅（资料片），https://archive.org/details/0803_Vista_Stock_Shots_New_York_Stock_Exchange_13_00_55_00
 - `ny_ticker`：《Vista Stock Shots: New York Stock Exchange》（纽约证券交易所资料片，Prelinger Archives）（片源起点 1205.0s，30.0s）—— 纽约证券交易所报价带（资料片），https://archive.org/details/0803_Vista_Stock_Shots_New_York_Stock_Exchange_13_00_55_00
 - `s1_apple`：本系列《十年苹果——巴菲特为什么卖掉了大半》成片（需 git lfs pull）（片源起点 507.0s，6.6s）—— 本系列成片片段（十年苹果：卖掉的是判断），
 - `s1_japan`：本系列《东京下注——巴菲特与日本五大商社》成片（需 git lfs pull）（片源起点 28.0s，9.5s）—— 本系列成片片段（日本五大商社：投入 154 亿，市值 354 亿），
+- `v_morris13`：非凡電視（USTV） · CC BY 3.0 · Wikimedia Commons（片源起点 93.5s，7.7s）—— 张忠谋（2013 年，非凡新闻），https://commons.wikimedia.org/wiki/File:%E5%BC%B5%E5%BF%A0%E8%AC%80%E8%A6%AA%E5%B8%B6%E7%A0%94%E7%99%BC%E9%83%A8.webm
+- `v_wei_wh`：The White House · 公有领域 · Wikimedia Commons（片源起点 470.5s，13.0s）—— 魏哲家在白宫宣布对美投资（2025-03-03），https://commons.wikimedia.org/wiki/File:President_Donald_Trump_Makes_an_Investment_Announcement.webm
+- `v_st_fab`：STMicroelectronics · CC BY 3.0 · Wikimedia Commons（片源起点 28.4s，8.0s）—— 现代晶圆厂内部（意法半导体资料片），https://commons.wikimedia.org/wiki/File:How_ST_designs_and_manufactures_semiconductor_devices.webm
+- `v_st_clean`：STMicroelectronics · CC BY 3.0 · Wikimedia Commons（片源起点 244.6s，2.7s）—— 无尘室与晶圆（意法半导体资料片），https://commons.wikimedia.org/wiki/File:How_ST_designs_and_manufactures_semiconductor_devices.webm
+- `v_ibm_wafer`：IBM Research · CC BY 3.0 · Wikimedia Commons（片源起点 129.0s，8.8s）—— 做好芯片的晶圆（IBM 研究院资料片），https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany%2C_NY.webm
+- `v_ibm_foup`：IBM Research · CC BY 3.0 · Wikimedia Commons（片源起点 120.0s，4.3s）—— 装晶圆的晶圆盒送进机台（IBM 研究院资料片），https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany%2C_NY.webm
+- `v_ibm_fab`：IBM Research · CC BY 3.0 · Wikimedia Commons（片源起点 166.6s，3.3s）—— 晶圆厂无尘室（IBM 研究院资料片），https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany%2C_NY.webm
+- `v_ibm_fab2`：IBM Research · CC BY 3.0 · Wikimedia Commons（片源起点 217.0s，5.9s）—— 晶圆厂无尘室（IBM 研究院资料片），https://commons.wikimedia.org/wiki/File:The_future_of_computer_chips_is_being_made_in_Albany%2C_NY.webm
 
-影像只取画面、不用原声，画面上逐镜署名；回顾片段 `s1_apple`、`s1_japan` 取自本系列《十年苹果》《东京下注》成片（只取画面，画面标「回顾 · 某期」）。1960 年代仙童半导体资料片不取带公司招牌的镜头。照片：
+影像只取画面、不用原声，画面上逐镜署名；回顾片段 `s1_apple`、`s1_japan` 取自本系列《十年苹果》《东京下注》成片（只取画面，画面标「回顾 · 某期」）。新闻与资料影像（非凡新闻、首相官邸、白宫、意法半导体、IBM 研究院）均取自维基共享资源、授权见上表；新闻影像裁掉台标和字幕，意法半导体、IBM 的厂内画面在画面署名里标明是谁家的工厂，不当作台积电工厂。照片：
 - `c_buffett_2010`：Warren Buffett in 2010.jpg，USA White House，Public domain，https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg
-- `c_obama_buffett`：President Barack Obama and Warren Buffett in the Oval Office, July 14, 2010.jpg，The White House，Public domain，https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office%2C_July_14%2C_2010.jpg
 - `c_buffett_ku`：Warren Buffett KU Visit.jpg，Mark Hirschey，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg
 - `c_fab18`：TSMC Fab 18 May 2025.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab_18_May_2025.jpg
 - `c_fab14b`：TSMC Fab 14B May 2025 1.jpg，4300streetcar，CC BY 4.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab_14B_May_2025_1.jpg
-- `c_morris_mit`：Morris Chang 1951 MIT yearbook portrait.jpg，作者不详，Public domain，https://commons.wikimedia.org/wiki/File:Morris_Chang_1951_MIT_yearbook_portrait.jpg
 - `c_morris`：Morris Chang 2018-11-12.jpg，Mori / Office of the President，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Morris_Chang_2018-11-12.jpg
 - `c_wafer12`：12-inch silicon wafer.jpg，Peellden，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg
 - `c_wafer_ff`：5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg，Rob Bulmahn，CC BY 2.0，https://commons.wikimedia.org/wiki/File:5C2A5953R_-_49913961083_%E2%80%93_Silicon_Wafer_20200519.jpg
@@ -207,8 +200,26 @@
 - `c_cleanroom2`：Clean room.jpg，，Public domain，https://commons.wikimedia.org/wiki/File:Clean_room.jpg
 - `c_intel_fab`：Intel Fab 12, Fab 22, Fab 32.jpg，neepster，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Intel_Fab_12%2C_Fab_22%2C_Fab_32.jpg
 - `c_taiwan_modis`：Taiwan NASA Terra MODIS 23791.jpg，Jeff Schmaltz / NASA GSFC，Public domain，https://commons.wikimedia.org/wiki/File:Taiwan_NASA_Terra_MODIS_23791.jpg
+- `c_bh2025`：Berkshire Hathaway Annual Meeting 2025.jpg，Good-investing，CC0，https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
+- `c_bh2025_stage`：Berkshire Hathaway Annual Meeting 2025.jpg，Good-investing，CC0，https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
+- `c_biden_az`：Joe Biden at the TSMC Semiconductor Plant in Phoenix (P20221206AS-0794).jpg，The White House，Public domain，https://commons.wikimedia.org/wiki/File:Joe_Biden_at_the_TSMC_Semiconductor_Plant_in_Phoenix_%28P20221206AS-0794%29.jpg
+- `c_twse`：Market data on display at Taiwan Stock Exchange 20210208.jpg，中華民國總統府，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg
+- `c_tsmc_rd`：TSMC Global R＆D Center.jpg，曾 成訓，CC BY 2.0，https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center.jpg
+- `c_fab12a_b`：TSMC Fab 12A 02.jpg，曾 成訓，CC BY 2.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab_12A_02.jpg
+- `c_hsinchu_fab`：TSMC fabs in Hsinchu 01.jpg，曾 成訓，CC BY 2.0，https://commons.wikimedia.org/wiki/File:TSMC_fabs_in_Hsinchu_01.jpg
+- `c_tsmc_rd_night`：TSMC Global R＆D Center at night.jpg，曾 成訓，CC BY 2.0，https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center_at_night.jpg
+- `c_hsinchu_tower`：TSMC fabs in Hsinchu 02.jpg，曾 成訓，CC BY 2.0，https://commons.wikimedia.org/wiki/File:TSMC_fabs_in_Hsinchu_02.jpg
+- `c_wei_itri`：10.27 總統出席「第9屆工業技術研究院院士授證典禮」 (50536154856).jpg，總統府，CC BY 2.0，https://commons.wikimedia.org/wiki/File:10.27_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E7%AC%AC9%E5%B1%86%E5%B7%A5%E6%A5%AD%E6%8A%80%E8%A1%93%E7%A0%94%E7%A9%B6%E9%99%A2%E9%99%A2%E5%A3%AB%E6%8E%88%E8%AD%89%E5%85%B8%E7%A6%AE%E3%80%8D_%2850536154856%29.jpg
+- `c_taichung`：TSMC factory in Taichung's Central Taiwan Science Park.jpg，Briáxis F. Mendes (孟必思)，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:TSMC_factory_in_Taichung%27s_Central_Taiwan_Science_Park.jpg
+- `c_blades`：CAST TURBINE BLADES - NARA - 17470242.jpg，美国国家档案馆，Public domain，https://commons.wikimedia.org/wiki/File:CAST_TURBINE_BLADES_-_NARA_-_17470242.jpg
+- `c_blade_wax`：Turbine blade with wax pattern.jpg，Olivier Cleynen，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Turbine_blade_with_wax_pattern.jpg
+- `c_biden_tour`：P20221206AS-0874 (52651359370).jpg，The White House，Public domain，https://commons.wikimedia.org/wiki/File:P20221206AS-0874_%2852651359370%29.jpg
+- `c_bnsf_coal`：BNSF train at Sheep Mountain - Montana - 2013-07-07.jpg，Tim Evanson，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:BNSF_train_at_Sheep_Mountain_-_Montana_-_2013-07-07.jpg
+- `c_bnsf_bridge`：BNSF Railway train passing over the Canyon Diablo Railroad Bridge - August 2016.jpg，Bill Morrow，CC BY 2.0，https://commons.wikimedia.org/wiki/File:BNSF_Railway_train_passing_over_the_Canyon_Diablo_Railroad_Bridge_-_August_2016.jpg
+- `c_sec_hq`：U.S. Securities and Exchange Commission headquarters.JPG，AgnosticPreachersKid，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:U.S._Securities_and_Exchange_Commission_headquarters.JPG
+- `c_tokyo`：Nikkei Inc. headquarters (2014.05.03) 1.jpg，Lombroso，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Nikkei_Inc._headquarters_%282014.05.03%29_1.jpg
 
-照片来自维基共享资源（逐张核对授权，作者与协议见上表；`src/fetch_commons.py` 逐张间隔下载原图）。
+照片来自维基共享资源（逐张核对授权，作者与协议见上表；`src/fetch_commons.py`、`src/fetch_commons2.py` 下载；第二批因原图限流，取维基共享资源的标准缩略图与转码视频）。
 
 ## 声音
 

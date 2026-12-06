@@ -2,8 +2,10 @@
 
 版式（沿用前两期）：上方画窗（cy≈540，1000×560）放真实影像；下方 y 880–1420 放动画解读；y≈1462 出处；y≈1555 字幕。
 素材：
-  · archive.org：1960 年代仙童半导体资料片 fc_*（Vista Productions，Prelinger Archives；不取带公司招牌的镜头）、交易所资料片 cx_* / ny_*；
-  · 维基共享资源：台积电各厂区、亚利桑那与熊本工厂、晶圆、无尘室、张忠谋、巴菲特、台湾卫星图（NASA）等照片（assets/media/credits.json）；
+  · 2026-12-06 用户反馈“素材对不上”后逐句重配（vseq），只用与旁白对应的画面，不再用 1960 年代仙童资料片和与本期无关的照片：
+  · archive.org：纽约证券交易所资料片 ny_*；
+  · 维基共享资源影像（src/fetch_commons2.py）：张忠谋（非凡新闻 2013）、魏哲家在熊本（首相官邸 2024）与白宫（2025）、意法半导体与 IBM 研究院的晶圆厂画面（署名标明是谁家的厂）；
+  · 维基共享资源照片：伯克希尔股东会、美国证监会、日经总部、台湾证交所、台积电各厂区与研发中心、亚利桑那与熊本工厂、晶圆、无尘室、张忠谋、魏哲家、巴菲特、台湾卫星图、BNSF 列车、涡轮叶片等（assets/media/credits.json）；
   · 本系列成片片段 s1_apple、s1_japan，画面标「回顾 · 某期」；
   · 其余为 13F、年报、业绩会、新闻稿数据的图表与示意动画。世界地图是厂区位置示意；客户只写名字，不画任何公司的商标。
 时间全部挂在旁白句子与词锚点上（WT 用朗读文本）。
@@ -66,6 +68,60 @@ def vis(cv, t, t0, t1, names, a, focus=None, cap=None):
         photo_win(cv, photos[0], t, t0, t1, cy=WCY, h=WH, a=a, cap=cap if cap is not None else capof(photos[0]), focus=focus or (0.5, 0.5))
     elif clips:
         seq(cv, t, t0, t1, clips, cy=WCY, h=WH, a=a, cap=cap, focus=focus)
+
+
+XF = 0.45      # vseq 段间叠化
+
+
+def vseq(cv, t, t0, t1, items, a, bounds=None):
+    """画窗里按顺序换几张与旁白对应的照片 / 影片（2026-12-06 用户反馈“素材对不上”后改用）。
+    items：名称，或 (名称, 选项)。选项：w 时长权重；focus；z=(z0, z1) 推拉；pan；cap 说明；src 影片起点秒；fit='contain'。
+    段与段真叠化（前一段不淡出，后一段压上来淡入）；署名小字先出后入，叠化时两行字不重叠。"""
+    its = [(x, {}) if isinstance(x, str) else x for x in items]
+    its = [(n, o) for n, o in its if M.have(n)]
+    if not its or not (t0 - 0.1 <= t <= t1 + 0.1): return
+    n_ = len(its)
+    if bounds:                                   # 按旁白词锚点切换：第 j 段在 bounds[j-1] 处叠化完成一半
+        cuts = [t0] + [b_ - XF / 2 for b_ in bounds] + [t1]
+        ds = [cuts[j + 1] - cuts[j] + (XF if j < n_ - 1 else 0) for j in range(n_)]
+    else:
+        tot = t1 - t0 + XF * (n_ - 1)
+        wts = [o.get('w', 1.0) for _, o in its]
+        ds = [tot * w_ / sum(wts) for w_ in wts]
+        # 影片段不许超出可用时长（超出会被放慢）：多出来的时间匀给照片段
+        cap_ = [M.USABLE[nm][1] - o.get('src', M.USABLE[nm][0]) - 0.1 if not nm.startswith('c_') and nm in M.USABLE else 1e9 for nm, o in its]
+        extra = sum(max(d - c, 0) for d, c in zip(ds, cap_))
+        ph = [j for j, (nm, _) in enumerate(its) if nm.startswith('c_')]
+        if extra > 0 and ph:
+            ds = [min(d, c) for d, c in zip(ds, cap_)]
+            pw = sum(wts[j] for j in ph)
+            for j in ph: ds[j] += extra * wts[j] / pw
+    s0 = t0
+    for j, ((nm, o), d) in enumerate(zip(its, ds)):
+        s1 = s0 + d; last = j == n_ - 1
+        if s0 - 0.05 <= t <= s1 + 0.05:
+            isv = not nm.startswith('c_')
+            fc = o.get('focus', (0.5, 0.5))
+            if isv:
+                st = o.get('src', M.USABLE.get(nm, (0, 0))[0])
+                if os.environ.get('LOOPLOG') and st + d > M.USABLE.get(nm, (0, 1e9))[1] + 0.05:
+                    open(os.environ['LOOPLOG'], 'a').write(f'vseq {nm} needs {st + d:.1f}s > {M.USABLE[nm][1]:.1f}s at {s0:.1f}\n')
+                z0, z1 = o.get('z', (1.0, 1.04))
+            else:
+                st = 0.0
+                z0, z1 = o.get('z', (1.0, 1.03) if (nm in PORTRAIT or o.get('fit') == 'contain') else (1.02, 1.12))
+            fit = o.get('fit', 'contain' if nm in PORTRAIT else 'cover')
+            M.frame(cv, nm, t, s0, s1, cy=WCY, w=1000, h=WH, z0=z0, z1=z1, focus=fc, pan=o.get('pan', (0, 0, 0, 0)), a=a,
+                    fi=0.4 if j == 0 else XF, fo=0.4 if last else XF, src_t0=st, speed=1.0, credit=False, hold=not last, fit=fit)
+            # 署名：入场在叠化后半段淡入，退场在叠化前半段淡出
+            ka = eo((t - s0 - (XF * 0.5 if j else 0.0)) / (XF * 0.5 if j else 0.4))
+            kb = 1.0 if last else 1 - eo((t - (s1 - XF)) / (XF * 0.5))
+            if last: kb = 1 - eo((t - (s1 - 0.4)) / 0.4)
+            kc = a * min(ka, kb)
+            if kc > 0.004:
+                txt, fs = M.fit_credit(o.get('cap', capof(nm)), M.credit_text(nm))
+                cv.text(txt, W / 2, WCY + WH / 2 + 30, fs, 'sans_light', col=(0.62, 0.60, 0.58), a=kc * 0.9)
+        s0 = s1 - XF
 
 
 def recap(cv, t, t0, t1, clip, label, a=1.0):
@@ -322,7 +378,7 @@ def shot_hook(cv, t):
     t0, t1 = win2('h1')
     a = A(t, t0 + 0.3, t1, 0.5, 0.4)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_wafer_ff', 'fc_die'], a)
+        vseq(cv, t, t0, t1, ['c_fab12a_b', 'c_wafer_ff'], a)
         k = appear(t, 'h1', '二零二二年三季度', lead=0.2)
         if k > 0: chip(cv, '2022 年三季度 · 伯克希尔买入', W / 2, 910, 30, a * k, col=GOLD)
         k2 = appear(t, 'h1', '六千万份', lead=0.15)
@@ -335,7 +391,7 @@ def shot_hook(cv, t):
     t0, t1 = win2('h2')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['fc_probe', 'c_wafer_b'], a)
+        vseq(cv, t, t0, t1, [('ny_floor', dict(src=60.0))], a)
         ks = [1.0, appear(t, 'h2', '到年底'), appear(t, 'h2', '一股不剩')]
         holding_bars(cv, t, a, ks, y0=980)
         k = appear(t, 'h2', '百分之八十六', lead=0.15)
@@ -347,7 +403,7 @@ def shot_hook(cv, t):
     t0, t1 = win2('h3')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_buffett_2010', 'c_obama_buffett'], a, focus=(0.5, 0.35))
+        vseq(cv, t, t0, t1, [('c_buffett_2010', dict(focus=(0.5, 0.35)))], a)
         k = appear(t, 'h3', '卖完之后')
         if k > 0: cv.text('卖完之后，他反倒大大夸了它一番', W / 2, 890, 38, 'serif_black', col=CREAM, a=a * k)
         qcard(cv, 'qbest', t, WT('h3', '这是世界上') - 0.3, t1, cy=1170, en=26, cn=36, a=a, typing=1.4, w=960)
@@ -355,7 +411,7 @@ def shot_hook(cv, t):
     t0, t1 = win2('h4')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab18', 'fc_furnace'], a)
+        vseq(cv, t, t0, t1, ['c_fab18', 'c_tsmc_rd'], a)
         k = appear(t, 'h4', '一直留到今天')
         if k > 0: chip(cv, '假如一直没卖 · 按 2026 年 11 月底股价', W / 2, 910, 28, a * k, col=GOLD)
         t219 = WT('h4', '两百一十九亿')
@@ -368,7 +424,7 @@ def shot_hook(cv, t):
     t0, t1 = S('h5') - 0.45, CH['title'][0] + 0.2
     a = A(t, t0, t1, 0.4, 0.25)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab18_fields', 'c_fab14b', 'fc_grow'], a)
+        vseq(cv, t, t0, t1, ['c_fab18_fields', 'c_fab14b'], a)
         big_q(cv, t, '生意这么好，连巴菲特都说没人比得上', 1000, WT('h5', '生意这么好'), 40, a, col=CREAM)
         big_q(cv, t, '为什么这么快就离场？', 1110, WT('h5', '伯克希尔为什么'), 64, a)
         k = appear(t, 'h5', '是卖飞了')
@@ -398,7 +454,7 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1a')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['ny_ticker', 'cx_floor'], a)
+        vseq(cv, t, t0, t1, [('c_sec_hq', dict(focus=(0.5, 0.42))), ('ny_ticker', dict(src=6.0))], a)
         k = appear(t, 'c1a', '每个季度')
         if k > 0: chip(cv, '13F：每个季度向美国证监会报告持股', W / 2, 910, 28, a * k, col=GOLD)
         doc_page(cv, t, WT('c1a', '二零二二年九月底') - 0.3, t1, 'FORM 13F · BERKSHIRE HATHAWAY · PERIOD 09-30-2022',
@@ -411,7 +467,7 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1b')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['ny_floor'], a)
+        vseq(cv, t, t0, t1, [('ny_floor', dict(src=20.0))], a)
         holding_bars(cv, t, a, [1.0, appear(t, 'c1b', '十二月底'), appear(t, 'c1b', '第二年三月底')], y0=960)
         k = appear(t, 'c1b', '已经没有它了')
         if k > 0: cv.text('报告里已经没有它了', W / 2, 1360, 38, 'serif_black', col=RED_X, a=a * k)
@@ -420,7 +476,7 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1c')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['cx_floor'], a)
+        vseq(cv, t, t0, t1, [('ny_ticker', dict(src=17.0, focus=(0.72, 0.5)))], a)
         big_q(cv, t, '这笔买卖是赚是亏？', 990, WT('c1c', '这笔买卖'), 56, a, col=CREAM)
         for j, (s_, w_) in enumerate((('买卖价格：未公开', '没有公布'), ('季度报告：只给季末数字', '只给季末'))):
             kk = appear(t, 'c1c', w_)
@@ -431,7 +487,7 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1d')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_buffett_ku', 'c_buffett_2010'], a, focus=(0.5, 0.35))
+        vseq(cv, t, t0, t1, [('c_tokyo', dict(focus=(0.6, 0.32))), ('c_buffett_ku', dict(focus=(0.5, 0.35)))], a)
         chip(cv, '2023 年 4 月 · 东京 · 日经采访', W / 2, 910, 30, a * appear(t, 'c1d', '二零二三年四月'), col=GOLD)
         k = appear(t, 'c1d', '地缘政治')
         if k > 0: cv.text('地缘政治的紧张', W / 2, 1060, 54, 'serif_black', col=CREAM, a=a * k)
@@ -444,7 +500,7 @@ def shot_ch1(cv, t):
     t0, t1 = S('c1e') - 0.45, CHE('ch1')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_obama_buffett', 'c_buffett_2010'], a, focus=(0.6, 0.4))
+        vseq(cv, t, t0, t1, [('c_bh2025', dict(z=(1.02, 1.30), focus=(0.55, 0.45), pan=(0, 0, 0.10, -0.06)))], a)
         k = appear(t, 'c1e', '几周后')
         if k > 0: chip(cv, '2023 年 5 月 6 日 · 伯克希尔股东会', W / 2, 910, 30, a * k, col=GOLD)
         qcard(cv, 'qlocation', t, WT('c1e', '我不喜欢') - 0.2, t1, cy=1120, en=40, cn=52, a=a, typing=0.7, w=900)
@@ -458,8 +514,7 @@ def shot_ch2(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         tz = WT('c2a', '张忠谋')
-        if t < tz + 0.5: vis(cv, t, t0, tz + 0.5, ['fc_lab'], a)
-        if t >= tz: vis(cv, t, tz, t1, ['c_morris_mit', 'c_morris', 'fc_lab'], a, focus=(0.5, 0.35))
+        vseq(cv, t, t0, t1, ['c_fab12a', 'v_morris13', ('c_morris', dict(focus=(0.5, 0.35)))], a, bounds=[tz, WT('c2a', '最初的大股东')])
         k = appear(t, 'c2a', '一九八七年', lead=0.2)
         if k > 0: cv.text('1987', W / 2, 950, 90, 'oswald', col=GOLD_L, a=a * k, glow=0.12)
         k2 = appear(t, 'c2a', '张忠谋')
@@ -474,7 +529,7 @@ def shot_ch2(cv, t):
     t0, t1 = win2('c2b')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['fc_line', 'fc_assembly'], a)
+        vseq(cv, t, t0, t1, ['v_st_fab', 'c_hsinchu_fab'], a, bounds=[WT('c2b', '台积电反过来')])
         tr = WT('c2b', '台积电反过来')
         kr = eo((t - tr + 0.2) / 0.5)
         k = appear(t, 'c2b', '那时候')
@@ -493,7 +548,7 @@ def shot_ch2(cv, t):
     t0, t1 = win2('c2c')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab12a', 'c_fab6', 'fc_micro'], a)
+        vseq(cv, t, t0, t1, ['c_fab6', 'c_hsinchu_tower'], a)
         k = appear(t, 'c2c', '永远不和客户竞争')
         if k > 0: cv.text('永远不和客户竞争', W / 2, 930, 54, 'serif_black', gold=True, a=a * k, glow=0.15)
         doc_page(cv, t, WT('c2c', '近四十年来') - 0.4, t1, 'TSMC · 2025 ANNUAL REPORT',
@@ -505,8 +560,7 @@ def shot_ch2(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         tw = WT('c2d', '二零一八年')
-        if t < tw + 0.5: vis(cv, t, t0, tw + 0.5, ['ny_floor'], a)
-        if t >= tw: vis(cv, t, tw, t1, ['c_morris', 'c_fab12a'], a, focus=(0.5, 0.35))
+        vseq(cv, t, t0, t1, ['c_twse', ('c_morris', dict(focus=(0.5, 0.35))), ('c_wei_itri', dict(focus=(0.5, 0.35)))], a, bounds=[tw, WT('c2d', '魏哲家')])
         y = 1080
         cv.line((140, y), (140 + 800 * eo((t - t0) / 1.2), y), GOLD_D, a * 0.7, 3)
         for j, (yr, lb, w_) in enumerate((('1994', '在台湾上市', '一九九四年'), ('2018', '张忠谋退休 · 魏哲家任 CEO', '二零一八年'),
@@ -522,7 +576,7 @@ def shot_ch2(cv, t):
     t0, t1 = S('c2e') - 0.45, CHE('ch2')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_wafer12', 'c_wafer_ff', 'fc_die'], a)
+        vseq(cv, t, t0, t1, ['c_tsmc_rd_night', 'c_wafer12'], a)
         k = appear(t, 'c2e', '二纳米', lead=0.15)
         if k > 0:
             cv.text('2 纳米', W / 2, 1050, 130, 'sans_bold', gold=True, a=a * k, glow=0.25, scale=1.15 - 0.15 * k)
@@ -536,7 +590,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3a')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab14b', 'c_fab18'], a)
+        vseq(cv, t, t0, t1, ['c_fab14b', 'c_tsmc_rd'], a)
         k = appear(t, 'c3a', '不必自己建厂')
         if k > 0: cv.text('设计芯片的公司，不必自己建厂', W / 2, 930, 40, 'serif_black', col=CREAM, a=a * k)
         tc = WT('c3a', '苹果')
@@ -554,7 +608,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3b')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab21', 'c_fab18'], a)
+        vseq(cv, t, t0, t1, ['c_biden_az', 'c_fab21'], a, bounds=[WT('c3b', '亚利桑那')])
         chip(cv, '2025 年 2 月 · 苹果宣布', W / 2, 910, 30, a * appear(t, 'c3b', '二零二五年'), col=GOLD)
         doc_page(cv, t, WT('c3b', '苹果宣布') - 0.2, t1, 'APPLE NEWSROOM · FEB 24, 2025',
                  ['… produce advanced silicon in TSMC’s Fab 21', 'facility in Arizona. Apple is the largest customer', 'at this state-of-the-art facility …'],
@@ -564,7 +618,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3c')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['fc_die', 'fc_handle'], a)
+        vseq(cv, t, t0, t1, ['v_ibm_wafer', 'c_wafer_ff'], a)
         k = appear(t, 'c3c', '它卖的是晶圆')
         if k > 0:
             wafer(cv, 300, 1130, 170, a * k, t, lit=eexp((t - WT('c3c', '几十到上千颗')) / 1.6), spin=0.0)
@@ -578,7 +632,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3d')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_cleanroom', 'c_cleanroom2', 'fc_furnace'], a)
+        vseq(cv, t, t0, t1, [('v_ibm_foup', dict(w=0.75)), 'c_cleanroom'], a)
         chip(cv, '2025 年', W / 2, 910, 30, a * appear(t, 'c3d', '二零二五年'), col=GOLD)
         items = [('305', '种工艺', '三百零五'), ('534', '家客户', '五百三十四'), ('12,682', '种产品', '一万二千六百八十二'), ('≈1500 万片', '12 英寸晶圆', '一千五百万片')]
         for j, (v, u, w_) in enumerate(items):
@@ -592,7 +646,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3e')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab18', 'c_ap2', 'fc_line'], a)
+        vseq(cv, t, t0, t1, ['c_ap2', 'c_fab18'], a)
         k = appear(t, 'c3e', '钱从哪来')
         if k > 0: cv.text('钱从哪来？', W / 2, 910, 44, 'serif_black', col=CREAM, a=a * k)
         k1 = appear(t, 'c3e', '按用途')
@@ -605,7 +659,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3f')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab_trucks', 'c_fab14b'], a)
+        vseq(cv, t, t0, t1, ['c_fab_trucks', 'c_fab14b'], a)
         k = appear(t, 'c3f', '客户也很集中')
         if k > 0: chip(cv, '2025 年 · 客户集中度', W / 2, 910, 30, a * k, col=GOLD)
         compare_bars(cv, t, a, [('最大的一家客户', 19, '19%', GOLD_D, WT('c3f', '最大的一家') - 0.2),
@@ -617,7 +671,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3g')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_wafer_c', 'c_wafer12', 'fc_die'], a)
+        vseq(cv, t, t0, t1, ['c_taichung', 'c_wafer_c'], a)
         k = appear(t, 'c3g', '有多赚钱')
         if k > 0: cv.text('这门生意有多赚钱？', W / 2, 910, 42, 'serif_black', col=CREAM, a=a * k)
         money(cv, t, WT('c3g', '一千二百二十四亿'), '$1224 亿', 280, 1040, 64, a, sub='2025 年营收')
@@ -632,7 +686,7 @@ def shot_ch3(cv, t):
     t0, t1 = S('c3h') - 0.45, CHE('ch3')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['fc_grow', 'c_fab21'], a)
+        vseq(cv, t, t0, t1, ['c_biden_tour', 'c_tsmc_rd_night'], a, bounds=[WT('c3h', '研发')])
         k = appear(t, 'c3h', '代价是')
         if k > 0: cv.text('代价：不停地砸钱', W / 2, 910, 42, 'serif_black', col=CREAM, a=a * k)
         compare_bars(cv, t, a, [('2025 年资本开支', 409, '$409 亿', GOLD_D, WT('c3h', '四百零九亿') - 0.2),
@@ -649,7 +703,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4a')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab18_fields', 'c_fab18'], a)
+        vseq(cv, t, t0, t1, ['c_tsmc_rd', 'c_fab18'], a)
         big_q(cv, t, '对手为什么抢不走？', 930, WT('c4a', '对手为什么'), 50, a, col=CREAM)
         tk = WT('c4a', '技术领先')
         keyword_row(cv, t, a, ['技术领先', '制造卓越', '客户信任'], 1080, [appear(t, 'c4a', '技术领先'), appear(t, 'c4a', '制造卓越'), appear(t, 'c4a', '客户信任')], size=40, gap=320)
@@ -660,7 +714,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4b')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab14b', 'c_fab6'], a)
+        vseq(cv, t, t0, t1, ['c_fab14b', 'c_fab6'], a)
         chip(cv, '第一关 · 优势是真的吗', W / 2, 910, 30, a * appear(t, 'c4b', '第一关'), col=GOLD)
         compare_bars(cv, t, a, [('台积电', 72.5, '72.5%', GOLD, WT('c4b', '百分之七十二点五') - 0.2),
                                 ('三星（第二名）', 5.9, '5.9%', GREY, WT('c4b', '百分之五点九') - 0.2)], y0=1080, dy=150, vmax=80)
@@ -671,7 +725,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4c')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_wafer_ff', 'fc_furnace2'], a)
+        vseq(cv, t, t0, t1, [('v_ibm_fab', dict(w=0.5)), 'c_wafer_ff'], a)
         k = appear(t, 'c4c', '越来越多')
         if k > 0: cv.text('它赚的钱，越来越多来自最先进的工艺', W / 2, 920, 36, 'serif_black', col=CREAM, a=a * k)
         parts = [('2 纳米', 8, GOLD_L), ('3 纳米', 33, GOLD), ('5 纳米', 28, GOLD_D), ('7 纳米', 10, C(190, 150, 80)), ('其他', 21, GREY)]
@@ -685,7 +739,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4d')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['fc_grow', 'c_fab21'], a)
+        vseq(cv, t, t0, t1, ['c_fab21', 'c_fab18_fields'], a)
         chip(cv, '第二关 · 第一道坎：钱', W / 2, 910, 30, a * appear(t, 'c4d', '第一道坎'), col=GOLD)
         k = appear(t, 'c4d', '每往前走一代')
         if k > 0:
@@ -702,7 +756,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4e')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['fc_lab', 'fc_handle'], a)
+        vseq(cv, t, t0, t1, ['v_ibm_fab2', 'c_cleanroom2'], a)
         k = appear(t, 'c4e', '跟不起的')
         if k > 0: cv.text('跟不起的，只能退出', W / 2, 920, 44, 'serif_black', col=CREAM, a=a * k)
         news_card(cv, W / 2, 1060, 940, '2018-08-27 · 格芯（GlobalFoundries）', ['7 纳米研发：无限期搁置', '“on hold indefinitely”'], a * appear(t, 'c4e', '格芯'), col=RED_X)
@@ -712,7 +766,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4f')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_intel_fab', 'fc_probe'], a)
+        vseq(cv, t, t0, t1, ['c_intel_fab'], a)
         chip(cv, '第二道坎：经验和良率', W / 2, 910, 30, a * appear(t, 'c4f', '第二道坎'), col=GOLD)
         k = appear(t, 'c4f', '有钱也不一定')
         if k > 0: cv.text('有钱，也不一定追得上', W / 2, 1020, 46, 'serif_black', col=CREAM, a=a * k)
@@ -725,7 +779,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4g')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_cleanroom2', 'c_cleanroom', 'fc_handle'], a)
+        vseq(cv, t, t0, t1, [('v_st_clean', dict(w=0.5)), ('c_fab12a', dict(w=1.5))], a)
         chip(cv, '第三道坎：信任和转换成本', W / 2, 910, 30, a * appear(t, 'c4g', '第三道坎'), col=GOLD)
         k = appear(t, 'c4g', '不做自己的芯片')
         if k > 0:
@@ -739,7 +793,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4h')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_wafer_c', 'fc_polish'], a)
+        vseq(cv, t, t0, t1, [('v_st_fab', dict(src=4.0, w=0.6)), 'c_wafer_c'], a)
         k = appear(t, 'c4h', '搬家不容易')
         if k > 0: cv.text('芯片照着某一家的工艺设计，搬家不容易', W / 2, 910, 34, 'sans_bold', col=CREAM, a=a * k)
         qcard(cv, 'qport', t, WT('c4h', '高通') - 0.3, t1, cy=1150, en=28, cn=36, a=a, typing=1.2, w=960)
@@ -747,7 +801,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4i')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_ap2', 'c_fab18'], a)
+        vseq(cv, t, t0, t1, ['c_tsmc_rd_night', 'c_ap2'], a)
         tc = WT('c4i', '当然')
         kc = eo((t - tc + 0.2) / 0.5)
         labels = ['设计软件', '芯片模块', '设计服务', '云服务', '封装伙伴']
@@ -761,7 +815,7 @@ def shot_ch4(cv, t):
     t0, t1 = S('c4j') - 0.45, CHE('ch4')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab6', 'c_fab18_fields', 'c_fab14b'], a)
+        vseq(cv, t, t0, t1, ['c_fab6', 'c_hsinchu_fab'], a)
         tq = WT('c4j', '问题是')
         kq = eo((t - tq + 0.2) / 0.4)
         dn = appear(t, 'c4j', '两关都过了', d=0.35)
@@ -775,7 +829,7 @@ def shot_ch5(cv, t):
     t0, t1 = win2('c5a')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab14b', 'c_fab18'], a)
+        vseq(cv, t, t0, t1, ['c_fab14b', 'c_taiwan_modis'], a)
         k = appear(t, 'c5a', '在位置')
         if k > 0: cv.text('问题不在生意，在位置', W / 2, 920, 46, 'serif_black', gold=True, a=a * k, glow=0.12)
         tw = WT('c5a', '六座')
@@ -791,7 +845,7 @@ def shot_ch5(cv, t):
     t0, t1 = win2('c5b')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_fab12a', 'ny_ticker'], a)
+        vseq(cv, t, t0, t1, ['c_twse'], a)
         doc_page(cv, t, t0 + 0.2, t1, 'TSMC · FORM 20-F (2025) · RISK FACTORS',
                  ['… the financial markets have viewed certain past', 'developments in relations between the R.O.C. and', 'the P.R.C. as occasions to depress general market',
                   'prices of the securities of R.O.C. companies,', 'including our own.'],
@@ -801,14 +855,14 @@ def shot_ch5(cv, t):
     t0, t1 = win2('c5c')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_buffett_2010', 'c_obama_buffett'], a, focus=(0.5, 0.35))
+        vseq(cv, t, t0, t1, ['c_bh2025_stage'], a)
         chip(cv, '2023 年股东会', W / 2, 910, 28, a * appear(t, 'c5c', '二零二三年'), col=GOLD)
         qcard(cv, 'qusa', t, WT('c5c', '人才出色') - 0.3, t1, cy=1160, en=30, cn=40, a=a, typing=1.0, w=940)
     # c5d：对投在日本的资本更踏实
     t0, t1 = win2('c5d')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_buffett_ku', 'c_buffett_2010'], a, focus=(0.5, 0.35))
+        vseq(cv, t, t0, t1, [('c_buffett_ku', dict(focus=(0.5, 0.35)))], a)
         qcard(cv, 'qjapan', t, t0 + 0.2, t1, cy=1130, en=30, cn=40, a=a, typing=1.1, w=940)
         source(cv, '伯克希尔 2023 年股东大会', a, y=1462)
     # c5e：回顾日本商社
@@ -828,9 +882,9 @@ def shot_ch5(cv, t):
     if a > 0:
         ta = WT('c5f', '我们讲苹果时')
         tb = WT('c5f', '台积电也一样')
-        if t < ta + 0.5: vis(cv, t, t0, ta + 0.5, ['c_fab_trucks', 'c_fab18'], a)
+        if t < ta + 0.5: vseq(cv, t, t0, ta + 0.5, ['c_fab18'], a)
         if ta - 0.45 <= t < tb + 0.5: recap(cv, t, ta - 0.45, tb + 0.5, 's1_apple', '苹果', a=a)
-        if t >= tb: vis(cv, t, tb, t1, ['c_fab18', 'c_fab14b'], a)
+        if t >= tb: vseq(cv, t, tb, t1, ['c_hsinchu_tower'], a)
         k = appear(t, 'c5f', '护城河挡得住')
         kb = eo((t - ta + 0.2) / 0.4)
         if k > 0 and kb < 1:
@@ -848,9 +902,8 @@ def shot_ch5(cv, t):
     if a > 0:
         tb = WT('c5g', '不过')
         tk = WT('c5g', '熊本')
-        if t < tk + 0.5: vis(cv, t, t0, tk + 0.5, ['c_fab21', 'fc_handle'], a)
-        if tk <= t < tb + 0.5: vis(cv, t, tk, tb + 0.5, ['c_jasm', 'fc_handle'], a)
-        if t >= tb: vis(cv, t, tb, t1, ['c_fab12a', 'c_fab18', 'fc_furnace2'], a)
+        t25 = WT('c5g', '二零二五年')
+        vseq(cv, t, t0, t1, ['c_fab21', 'c_jasm', 'v_wei_wh', 'c_fab12a_b'], a, bounds=[tk, t25, tb])
         k = appear(t, 'c5g', '也在分散')
         if k > 0: cv.text('台积电自己也在分散', W / 2, 905, 36, 'serif_black', col=CREAM, a=a * k)
         sites = [('hsinchu', 1.0, GOLD_L), ('taichung', 1.0, GOLD_L), ('tainan', 1.0, GOLD_L), ('kaohsiung', 1.0, GOLD_L),
@@ -876,7 +929,7 @@ def shot_ch6(cv, t):
     t0, t1 = win2('c6a')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['ny_floor', 'ny_ticker'], a)
+        vseq(cv, t, t0, t1, [('ny_floor', dict(src=62.0))], a)
         k = appear(t, 'c6a', '卖飞了吗')
         if k > 0: cv.text('卖飞了吗？', W / 2, 900, 44, 'serif_black', col=CREAM, a=a * k)
         price_line(cv, t, t0 + 0.4, a, y0=960, y1=1260, dur=2.6,
@@ -888,7 +941,7 @@ def shot_ch6(cv, t):
     t0, t1 = win2('c6b')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['cx_floor'], a)
+        vseq(cv, t, t0, t1, ['c_taiwan_modis'], a)
         k = appear(t, 'c6b', '要看当时知道什么')
         if k > 0: cv.text('判断一个决定，要看当时知道什么', W / 2, 990, 42, 'serif_black', col=CREAM, a=a * k)
         k2 = appear(t, 'c6b', '没有发生')
@@ -900,8 +953,7 @@ def shot_ch6(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         tt = WT('c6c', '台积电一年')
-        if t < tt + 0.5: vis(cv, t, t0, tt + 0.5, ['c_fab18', 'fc_furnace'], a)
-        if t >= tt: vis(cv, t, tt, t1, ['c_fab14b', 'c_fab18'], a)
+        vseq(cv, t, t0, t1, ['c_bnsf_coal', 'c_bnsf_bridge', 'c_fab14b'], a, bounds=[WT('c6c', '可以接受'), tt])
         k = appear(t, 'c6c', '放在一起看')
         if k > 0:
             rows = [('', 'BNSF', '台积电'), ('地点', '美国', '台湾'), ('回报', '“可以接受”', '一年赚回三成多'), ('伯克希尔', '买下全部 · 十几年', '最多九个月')]
@@ -920,7 +972,7 @@ def shot_ch6(cv, t):
     t0, t1 = S('c6d') - 0.45, CHE('ch6')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_buffett_2010', 'c_obama_buffett'], a, focus=(0.5, 0.35))
+        vseq(cv, t, t0, t1, [('c_buffett_2010', dict(focus=(0.5, 0.35)))], a)
         k = appear(t, 'c6d', '护城河有多宽')
         if k > 0: cv.text('不只看护城河有多宽', W / 2, 1020, 44, 'serif_black', col=CREAM, a=a * k)
         k2 = appear(t, 'c6d', '放心地拿上几十年')
@@ -938,10 +990,10 @@ def shot_ch7(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         cur = 2 if t >= S('c7d') - 0.2 else 1 if t >= S('c7c') - 0.2 else 0 if t >= S('c7b') - 0.2 else -1
-        nm = {-1: ['c_wafer_b', 'c_fab18_fields'], 0: ['c_taiwan_modis', 'c_fab14b'], 1: ['c_buffett_2010', 'c_obama_buffett'], 2: ['fc_furnace2', 'ny_floor']}[cur]
+        nm = {-1: ['c_wafer_b'], 0: ['c_taiwan_modis'], 1: ['c_bh2025_stage'], 2: [('ny_floor', dict(src=40.0))]}[cur]
         ta = {-1: t0, 0: S('c7b') - 0.45, 1: S('c7c') - 0.45, 2: S('c7d') - 0.45}[cur]
         tb = {-1: S('c7b') + 0.1, 0: S('c7c') + 0.1, 1: S('c7d') + 0.1, 2: t1}[cur]
-        vis(cv, t, ta, tb, nm, a, focus=(0.5, 0.35) if cur == 1 else None)
+        vseq(cv, t, ta, tb, nm, a)
         k = appear(t, 'c7a', '三件事')
         if k > 0: cv.text('从台积电这笔买卖里，带走三件事', W / 2, 890, 38, 'serif_black', gold=True, a=a * k)
         item_list(cv, t, a, LESSONS, [appear(t, 'c7b', '第一'), appear(t, 'c7c', '第二'), appear(t, 'c7d', '第三')], cur, y0=1000, dy=130)
@@ -949,7 +1001,7 @@ def shot_ch7(cv, t):
     t0, t1 = S('c7e') - 0.45, S('p1') + 0.1
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['c_wafer12', 'c_wafer_ff'], a)
+        vseq(cv, t, t0, t1, ['c_wafer12'], a)
         k = appear(t, 'c7e', '再好的公司')
         if k > 0: cv.text('再好的公司，', W / 2, 1040, 66, 'serif_black', col=CREAM, a=a * k)
         k2 = appear(t, 'c7e', '能放心拿住')
@@ -958,7 +1010,7 @@ def shot_ch7(cv, t):
     t0, t1 = win2('p1')
     a = A(t, t0, t1)
     if a > 0:
-        vis(cv, t, t0, t1, ['cx_floor', 'ny_floor'], a)
+        vseq(cv, t, t0, t1, ['c_blades'], a)
         k = appear(t, 'p1', '卖得快')
         if k > 0: cv.text('台积电：卖得快', W / 2, 890, 36, 'serif_black', col=CREAM, a=a * k)
         k2 = appear(t, 'p1', '承认买贵了')
@@ -968,7 +1020,7 @@ def shot_ch7(cv, t):
     t0, t1 = S('p2') - 0.45, CH['end'][0] + 0.4
     a = A(t, t0, t1, 0.4, 0.2)
     if a > 0:
-        vis(cv, t, t0, t1, ['fc_assembly', 'fc_line'], a)
+        vseq(cv, t, t0, t1, ['c_blade_wax'], a)
         k = appear(t, 'p2', '下一期', lead=0.2)
         if k > 0:
             chip(cv, '下期', W / 2, 905, 34, a * k, col=GOLD_L)

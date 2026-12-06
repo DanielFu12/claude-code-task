@@ -99,7 +99,7 @@ if __name__ == '__main__':
         w = np.clip((t_all - a + 1.5) / 3.0, 0, 1) * np.clip((b + 1.5 - t_all) / 3.0, 0, 1)
         gdb += w * d; wsum += w
     mus *= (10 ** (gdb / np.maximum(wsum, 1e-3) / 20))[:, None]
-    mus *= 10 ** ((-20.0 - meter.integrated_loudness(mus)) / 20)
+    mus *= 10 ** ((-23.0 - meter.integrated_loudness(mus)) / 20)          # 2026-12-06 用户反馈配乐偏大：整体调低 3 dB（原 −20）
     # ---- 闪避（最后一步）：人声活动 → 提前 0.15 s、保持 0.9 s、起 80 ms / 放 550 ms
     hop = 240; rate = SR / hop; n = N // hop
     act = (np.abs((voice + sot)[:n * hop]).reshape(-1, hop).max(1) > 10 ** (-42 / 20)).astype(np.float32)
