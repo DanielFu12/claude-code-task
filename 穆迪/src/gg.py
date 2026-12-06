@@ -62,7 +62,7 @@ def recap(cv, t, t0, t1, clip, label, a=1.0):
     chip(cv, '回顾 · ' + label, 90, 300, 28, al * k, col=GOLD_L, anchor='l')
 
 
-def gate_tag(cv, n, a, y=880):
+def gate_tag(cv, n, a, y=900):
     if a <= 0.004: return
     g, txt, en = GATES[n - 1]
     chip(cv, f'{g}：{txt}', W / 2, y, 30, a, col=GOLD_L)
@@ -552,7 +552,7 @@ def shot_ch3(cv, t):
     if a > 0:
         n, cap = ph(['c_nyse_floor'], 'ny_floor', '纽约证券交易所交易大厅（Carol M. Highsmith 摄）', '纽约证券交易所交易大厅（资料片）')
         window(cv, t, t0, t1, [n], cap, a)
-        gate_tag(cv, 1, a * appear(t, 'c3b', '第一关'), y=880)
+        gate_tag(cv, 1, a * appear(t, 'c3b', '第一关'), y=900)
         k = appear(t, 'c3b', '一共十家')
         if k > 0:
             for j in range(10):
@@ -574,7 +574,7 @@ def shot_ch3(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['ny_floor'], cy=WCY, h=WH, a=a, cap='纽约证券交易所交易大厅（资料片）')
-        gate_tag(cv, 1, a, y=880)
+        gate_tag(cv, 1, a, y=900)
         k = appear(t, 'c3c', '无穷大', lead=0.25)
         if k > 0:
             cv.text('∞', W / 2, 1040, 200, 'serif_black', gold=True, a=a * k, glow=0.25, scale=1.2 - 0.2 * k)
@@ -586,7 +586,7 @@ def shot_ch3(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['cx_floor'], cy=WCY, h=WH, a=a, cap='交易所交易大厅（1941 年影片）')
-        gate_tag(cv, 2, a * appear(t, 'c3d', '第二关'), y=880)
+        gate_tag(cv, 2, a * appear(t, 'c3d', '第二关'), y=900)
         k = appear(t, 'c3d', '付钱的是')
         if k > 0:
             flow_box(cv, 220, 1090, '发债公司', a * k, col=RED_X, sub='付钱', w=250)
@@ -603,7 +603,7 @@ def shot_ch3(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['cx_board'], cy=WCY, h=WH, a=a, cap='交易所报价（1941 年影片）')
-        gate_tag(cv, 2, a, y=880)
+        gate_tag(cv, 2, a, y=900)
         doc_page(cv, t, t0 + 0.2, t1, 'SEC OFFICE OF CREDIT RATINGS · STAFF REPORT · JAN 2025',
                  ['It is common for these types of contracts and', 'guidelines to require the use of ratings of', 'specified NRSROs … many of these guidelines refer to',
                   'the ratings from the large NRSROs by name.'], cy=1080, w=960, size=27, hl='by name', hl_t=WT('c3e', '点名') - 0.2, a=a)
@@ -615,7 +615,7 @@ def shot_ch3(cv, t):
     a = A(t, t0, t1, 0.4, 0.3)
     if a > 0:
         seq(cv, t, t0, t1, ['ny_floor'], cy=WCY, h=WH, a=a, cap='纽约证券交易所交易大厅（资料片）')
-        gate_tag(cv, 2, a, y=880)
+        gate_tag(cv, 2, a, y=900)
         qcard(cv, 'qbarrier', t, t0 + 0.2, t1, cy=1100, en=34, cn=42, a=a, typing=1.0, w=920)
         source(cv, 'SEC《NRSRO 年度报告》（2025 年 1 月）', a, y=1462)
     # c3g：降一半价换不来信任；大家都认它；监管帮了大忙
@@ -726,7 +726,7 @@ def shot_ch4(cv, t):
                         marks=[('2007-02', 'high', '$76', WT('c4f', '七十六美元')), ('2009-03', 'low', '$15.6', WT('c4f', '十五点六美元'))], dur=2.4)
         k2 = appear(t, 'c4f', '八成', lead=0.2)
         if k2 > 0: cv.text('−80%', 840, 960, 80, 'oswald', col=RED_X, a=a * k2, glow=0.15, scale=1.2 - 0.2 * k2)
-        chip(cv, '2007 年夏起：大批下调评级', W / 2, 880, 26, a * appear(t, 'c4f', '大批下调') * (1 - k), col=CREAM)
+        chip(cv, '2007 年夏起：大批下调评级', W / 2, 900, 26, a * appear(t, 'c4f', '大批下调') * (1 - k), col=CREAM)
         source(cv, 'MCO 股价月线（雅虎财经，按拆股调整）', a, y=1462)
     # c4g：多德-弗兰克；和解承认关键事实
     t0, t1 = S('c4g') - 0.45, CHE('ch4')
@@ -784,7 +784,7 @@ def shot_ch5(cv, t):
               x0=200, x1=880, base=1300, hmax=260, fmt=lambda v: f'{v:.1f}%', size=36, lab=26)
         k = appear(t, 'c5c', '大局没变')
         if k > 0: cv.text('在追，可大局没变', W / 2, 940, 48, 'serif_black', col=CREAM, a=a * k)
-        chip(cv, '中型评级机构的收入份额', W / 2, 880, 26, a * appear(t, 'c5c', '中型'), col=NAVY * 1.4)
+        chip(cv, '中型评级机构的收入份额', W / 2, 900, 26, a * appear(t, 'c5c', '中型'), col=NAVY * 1.4)
         source(cv, 'SEC《NRSRO 年度报告》（2025 年 1 月）', a, y=1462)
     # c5d：回顾可口可乐：护城河被攻破
     t0, t1 = win2('c5d')
