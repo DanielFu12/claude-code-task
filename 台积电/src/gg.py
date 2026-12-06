@@ -339,7 +339,7 @@ def shot_hook(cv, t):
         ks = [1.0, appear(t, 'h2', '到年底'), appear(t, 'h2', '一股不剩')]
         holding_bars(cv, t, a, ks, y0=980)
         k = appear(t, 'h2', '百分之八十六', lead=0.15)
-        if k > 0: cv.text('−86%', 860, 1056, 34, 'sans_bold', col=RED_X, a=a * k, anchor='r')
+        if k > 0: cv.text('−86%', 860, 1046, 34, 'sans_bold', col=RED_X, a=a * k, anchor='r')
         k3 = appear(t, 'h2', '最多九个月')
         if k3 > 0: cv.text('从买入到清仓：最多九个月', W / 2, 1370, 40, 'serif_black', gold=True, a=a * k3)
         source(cv, '伯克希尔 13F 持仓报告（2022 年四季度、2023 年一季度）', a, y=1462)
@@ -971,7 +971,7 @@ def shot_ch7(cv, t):
         vis(cv, t, t0, t1, ['fc_assembly', 'fc_line'], a)
         k = appear(t, 'p2', '下一期', lead=0.2)
         if k > 0:
-            chip(cv, '下期', W / 2, 890, 34, a * k, col=GOLD_L)
+            chip(cv, '下期', W / 2, 905, 34, a * k, col=GOLD_L)
             cv.text('精密铸件', W / 2, 1010, 120, 'serif_black', gold=True, a=a * appear(t, 'p2', '精密铸件', lead=0.2), glow=0.25)
             cv.text('PRECISION CASTPARTS', W / 2, 1110, 30, 'corm_med', col=GOLD, a=a * appear(t, 'p2', '精密铸件'), track=0.3)
         k2 = appear(t, 'p2', '同行里最好的公司')

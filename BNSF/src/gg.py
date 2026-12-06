@@ -600,7 +600,7 @@ def shot_ch3(cv, t):
             ku2 = appear(t, 'c3d', '联合太平洋')
             cv.line((100, 1035), (150, 1035), SILVER, a * ku2, 4); cv.text('联合太平洋', 165, 1035, 26, 'sans_bold', col=CREAM, a=a * ku2, anchor='l')
             k3 = appear(t, 'c3d', '主要只有一家')
-            if k3 > 0: cv.text('西部的铁路对手，主要只有一家', W / 2, 1390, 36, 'serif_black', gold=True, a=a * k3)
+            if k3 > 0: cv.text('西部的铁路对手，主要只有一家', W / 2, 1368, 36, 'serif_black', gold=True, a=a * k3)
             map_note(cv, a * ku, y=1425)
         source(cv, '伯克希尔 2023 年致股东信；伯克希尔 2025 年 10-K', a, y=1462)
     # c3e：两关都过了；回报为什么只是一般？
@@ -964,7 +964,7 @@ def shot_ch7(cv, t):
         vis(cv, t, t0, t1, ['ny_floor'], a)
         k = appear(t, 'p2', '下一期', lead=0.2)
         if k > 0:
-            chip(cv, '下期', W / 2, 890, 34, a * k, col=GOLD_L)
+            chip(cv, '下期', W / 2, 905, 34, a * k, col=GOLD_L)
             cv.text('台积电', W / 2, 1010, 120, 'serif_black', gold=True, a=a * appear(t, 'p2', '台积电', lead=0.2), glow=0.25)
             cv.text('TSMC', W / 2, 1110, 34, 'corm_med', col=GOLD, a=a * appear(t, 'p2', '台积电'), track=0.4)
         k2 = appear(t, 'p2', '护城河这么宽')

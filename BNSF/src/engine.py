@@ -209,13 +209,14 @@ def _xf_block_gate(t):
     if _XB['t'] != t or not _XB['blocks']: return 1.0
     cur = {(b[0], b[1]) for b in _XB['blocks']}
     pool = _XB['blocks'] + [b for b in _XB['prev'] if (b[0], b[1]) not in cur]     # 本帧后面才登记的镜头，用上一帧的状态
-    f = sys._getframe(3)
-    while f is not None and not f.f_code.co_filename.endswith('gg.py'): f = f.f_back
-    if f is None: return 1.0
-    fn, ln = f.f_code.co_name, f.f_lineno
+    f = sys._getframe(1)
     mine = None
-    for b in _XB['blocks']:
-        if b[0] == fn and b[1] <= ln and (mine is None or b[1] > mine[1]): mine = b
+    while f is not None and mine is None:          # 由内向外找 gg.py 里第一个登记过镜头的函数（辅助画图函数本身没有镜头）
+        if f.f_code.co_filename.endswith('gg.py'):
+            fn, ln = f.f_code.co_name, f.f_lineno
+            for b in _XB['blocks']:
+                if b[0] == fn and b[1] <= ln and (mine is None or b[1] > mine[1]): mine = b
+        f = f.f_back
     if mine is None or mine[2] == 'full': return 1.0
     if mine[2] == 'out':      # 淡出中：比它晚开始的镜头一出现就让位
         others = [b[3] for b in pool if b[4] > mine[4] + 0.05 and b[2] != 'out']
@@ -397,6 +398,7 @@ class Canvas:
         self.fillpoly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], col, a, glow)
 
     def rrect(self, x0, y0, x1, y1, r, col, a=1.0, fill=True, th=2, glow=0.0):
+        if a > 0.004 and (x1 - x0) * (y1 - y0) < 700 * 400: a = a * _xf_block_gate(self.t)      # 标签框跟着所在镜头先出后进，不和下一个镜头的框叠成双框
         pts = []
         for cx, cy, s in ((x1 - r, y0 + r, -math.pi / 2), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, math.pi / 2), (x0 + r, y0 + r, math.pi)):
             for k in range(10):

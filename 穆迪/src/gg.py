@@ -93,7 +93,7 @@ def rating_ladder(cv, t, a, ks, x=W / 2, y0=930, dy=62, show_line=0.0):
         k = ks[min(j, len(ks) - 1)] if isinstance(ks, (list, tuple)) else ks
         k = eo(cl((k * 7 - j) / 1.0)) if not isinstance(ks, (list, tuple)) else k
         if k <= 0: continue
-        y = y0 + j * dy + (40 if not inv else 0)
+        y = y0 + j * dy + (70 if not inv else 0)
         w = 520 - j * 46
         col = GOLD if inv else RED_X * 0.85
         cv.rrect(x - w / 2, y - 24, x + w / 2, y + 24, 10, col * 0.22, a * k)
@@ -848,7 +848,7 @@ def shot_ch5(cv, t):
     if a > 0:
         n, cap = ph(['c_7wtc'], 'ny_floor', '纽约世贸中心七号楼：穆迪总部所在', '纽约证券交易所交易大厅（资料片）')
         window(cv, t, t0, t1, [n], cap, a)
-        chip(cv, '2025 年底 · 这部分持股', W / 2, 890, 28, a * appear(t, 'c5i', '二零二五年底'), col=GOLD)
+        chip(cv, '2025 年底 · 这部分持股', W / 2, 905, 28, a * appear(t, 'c5i', '二零二五年底'), col=GOLD)
         vbars(cv, t, [('成本', 2.48, WT('c5i', '成本'), GREY, None), ('市值', 126.03, WT('c5i', '一百二十六亿'), GOLD, None)], a,
               x0=250, x1=830, base=1330, hmax=340, fmt=lambda v: f'${v:,.2f} 亿' if v < 10 else f'${v:,.0f} 亿', size=40, lab=28)
         k = appear(t, 'c5i', '五十一倍', lead=0.2)
@@ -930,16 +930,16 @@ def shot_ch7(cv, t):
             seq(cv, t, t0, tl + 0.3, ['rr_loco'], cy=WCY, h=WH, a=a, cap='蒸汽机车牵引货车（1898 年影片）')
         if n and t >= tl - 0.45:
             photo_win(cv, n, t, tl - 0.45, t1, cy=WCY, h=WH, a=a, cap='约翰·穆迪 1904 年著作中的美国铁路集团图')
-        chip(cv, '下期线索', W / 2, 890, 30, a * appear(t, 'p1', '线索'), col=GOLD_L)
+        chip(cv, '下期线索', W / 2, 905, 30, a * appear(t, 'p1', '线索'), col=GOLD_L)
         k = appear(t, 'p1', '铁路债券')
         if k > 0:
-            cv.text('1909', 260, 1010, 80, 'oswald', col=GOLD_L, a=a * k)
-            cv.text('穆迪最早打分的：铁路债券', 260, 1090, 26, 'sans_bold', col=CREAM, a=a * k)
+            cv.text('1909', 260, 990, 80, 'oswald', col=GOLD_L, a=a * k)
+            cv.text('穆迪最早打分的：铁路债券', 260, 1066, 26, 'sans_bold', col=CREAM, a=a * k)
         k2 = appear(t, 'p1', '二零零九年')
         if k2 > 0:
-            cv.text('2009', 820, 1010, 80, 'oswald', col=GOLD_L, a=a * k2)
-            cv.text('卖掉一部分穆迪', 820, 1090, 26, 'sans_bold', col=CREAM, a=a * k2)
-            cv.text('为买下一家铁路公司筹钱', 820, 1135, 24, 'sans_light', col=GOLD_L, a=a * appear(t, 'p1', '铁路公司'))
+            cv.text('2009', 820, 990, 80, 'oswald', col=GOLD_L, a=a * k2)
+            cv.text('卖掉一部分穆迪', 820, 1066, 26, 'sans_bold', col=CREAM, a=a * k2)
+            cv.text('为买下一家铁路公司筹钱', 820, 1104, 24, 'sans_light', col=GOLD_L, a=a * appear(t, 'p1', '铁路公司'))
         qcard(cv, 'qsales', t, WT('p1', '铁路公司') - 0.1, t1, cy=1290, en=24, cn=30, a=a, typing=0.8, w=900)
         source(cv, '伯克希尔 2009 年致股东信', a, y=1462)
     # p2：下期预告 BNSF
@@ -949,7 +949,7 @@ def shot_ch7(cv, t):
         seq(cv, t, t0, t1, ['rr_station', 'rr_elev'], cy=WCY, h=WH, a=a, cap='火车进站（1897 年影片）· 纽约高架铁路（1903 年影片）')
         k = appear(t, 'p2', '下一期', lead=0.2)
         if k > 0:
-            chip(cv, '下期', W / 2, 890, 34, a * k, col=GOLD_L)
+            chip(cv, '下期', W / 2, 905, 34, a * k, col=GOLD_L)
             cv.text('BNSF', W / 2, 1010, 130, 'oswald', col=GOLD_L, a=a * appear(t, 'p2', 'B N S F', lead=0.2), glow=0.25)
             cv.text('伯灵顿北方圣太菲铁路', W / 2, 1110, 34, 'sans_med', col=CREAM, a=a * appear(t, 'p2', 'B N S F'))
         k2 = appear(t, 'p2', '护城河最宽')

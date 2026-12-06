@@ -59,7 +59,15 @@ def record(part, nparts):
                 REC.append(dict(k='i', b=[round(x0), round(y0), round(x0 + a.shape[1]), round(y0 + a.shape[0])], a=round(am, 3), c=caller()))
         return orig_over(self, rgb, a, x0, y0)
 
-    Canvas.text, Canvas.over = text, over
+    orig_rrect = Canvas.rrect
+
+    def rrect(self, x0, y0, x1, y1, r, col, a=1.0, *args, **kw):
+        ga = a * engine._xf_block_gate(self.t) if (x1 - x0) * (y1 - y0) < 700 * 400 else a
+        if ga > 0.3 and not state['in_text'] and (x1 - x0) * (y1 - y0) < 700 * 400:      # 标签框、卡片边（不含大面板）
+            REC.append(dict(k='b', s='[框]', b=[round(x0), round(y0), round(x1), round(y1)], a=round(float(ga), 3), c=caller()))
+        return orig_rrect(self, x0, y0, x1, y1, r, col, a, *args, **kw)
+
+    Canvas.text, Canvas.over, Canvas.rrect = text, over, rrect
     import media as M
     orig_frame = M.frame
 
@@ -192,6 +200,27 @@ def report():
     if empty:
         for a, b in spans(empty):
             if b - a + 1 / FPS_A >= 0.5: out.append(f'  {a:7.2f}–{b:7.2f}s')
+    # ⑫ 标签框/卡片边：被别的文字压住（文字既不在框内，又和框相交），或两个框互相压住
+    bx = {}
+    def within(t, b, pad=4): return t[0] >= b[0] - pad and t[1] >= b[1] - pad and t[2] <= b[2] + pad and t[3] <= b[3] + pad
+    for f in frames:
+        bs = [r for r in f['r'] if r['k'] == 'b' and r['a'] > 0.3]
+        ts = [r for r in f['r'] if r['k'] == 't' and r['a'] > 0.3 and kind(r['c']) not in SKIP_CALLERS]
+        for B in bs:
+            for T in ts:
+                if within(T['b'], B['b']) or within(B['b'], T['b']): continue
+                if inter(T['b'], B['b'], 0) > 0.08 * area(T['b']):
+                    bx.setdefault((T['s'][:24], '[框]', T['c'], B['c']), []).append(f['t'])
+        for i in range(len(bs)):
+            for j in range(i + 1, len(bs)):
+                A, B = bs[i], bs[j]
+                if within(A['b'], B['b']) or within(B['b'], A['b']): continue
+                if inter(A['b'], B['b'], 0) > 0.04 * min(area(A['b']), area(B['b'])):
+                    bx.setdefault(('[框]', '[框]', A['c'], B['c']), []).append(f['t'])
+    out.append('\n⑫ 竖版：标签框/卡片被文字或别的框压住')
+    for k, v in sorted(bx.items(), key=lambda kv: min(kv[1])):
+        for a, b in spans(v):
+            out.append(f'  {a:7.2f}–{b:7.2f}s  「{k[0]}」 × 「{k[1]}」   [{k[2]} | {k[3]}]')
     landscape_report(frames, spans, out)
     errs = [(f['t'], r['s']) for f in frames for r in f['r'] if r['k'] == 'err']
     if errs: out.append('\n错误：' + repr(errs[:5]))
@@ -233,7 +262,7 @@ def _inside(b, B, m=0):
 
 
 def landscape_report(frames, spans, out):
-    ov, cut, dup, lost, hud, offv = {}, {}, {}, {}, {}, {}
+    ov, cut, dup, lost, hud, offv, icut = {}, {}, {}, {}, {}, {}, {}
     for f in frames:
         L = [r for r in f['r'] if r['k'] == 'L']
         wc = L[0]['wc'] if L else 0.0
@@ -266,6 +295,21 @@ def landscape_report(frames, spans, out):
                 if ic == 2: mapped.append((r, _map(b, CB), r['a'] * a_card)); shown = True
                 elif ic == 1: cut.setdefault((r['s'][:30], r['c']), []).append(f['t'])
                 else: lost.setdefault((r['s'][:30], r['c']), []).append(f['t'])
+        if a_split > 0.3:
+            for r in f['r']:
+                if r['k'] == 'b' and r['a'] > 0.3 and kind(r['c']) not in SKIP_CALLERS | OVERLAY:
+                    if _inside(r['b'], LB, 0) == 1 or _inside(r['b'], RB, 0) == 1:
+                        cut.setdefault(('[框]', r['c']), []).append(f['t'])
+        if a_split > 0.3:                                  # 画面（照片、视频窗）跨过切块边：横版里会被切成两截
+            for r in f['r']:
+                if r['k'] != 'i' or r['a'] < 0.3 or 'underlay' in r['c']: continue
+                b = r['b']
+                if b[2] - b[0] >= 1070 and b[3] - b[1] >= 1500: continue          # 全屏氛围底
+                for B in (LB, RB):
+                    if min(b[2], B['x1']) - max(b[0], B['x0']) <= 6: continue
+                    for e in (B['y0'], B['y1']):
+                        if b[1] < e - 8 and b[3] > e + 8 and min(b[3], B['y1']) - max(b[1], B['y0']) > 8:
+                            icut.setdefault(('[画面]', r['c']), []).append(f['t'])
         for i in range(len(mapped)):
             ra, ba, aa = mapped[i]
             if aa > 0.3 and inter(ba, HUD_BOX, 0) > 0: hud.setdefault((ra['s'][:30], ra['c']), []).append(f['t'])
@@ -287,6 +331,7 @@ def landscape_report(frames, spans, out):
     dump('⑨ 横版：文字不在任何一块里（横版里看不到）', lost)
     dump('⑩ 横版：文字压到右上角角标', hud)
     dump('⑪ 竖版：文字贴边或出界（离左右边 < 24px）', offv)
+    dump('⑬ 横版：画面跨过切块边（被切成两截）', icut)
 
 
 if __name__ == '__main__':
