@@ -1,8 +1,8 @@
-"""第二期《巴菲特与苹果》的全部数字（截至 2026-11-02 收盘）。
+"""第二期《巴菲特与苹果》的全部数字（截至 2026-12-04 收盘）。
 
 数据：
   - 苹果日线（含股息、拆股事件）：Yahoo Finance，data/aapl_daily.json；标普 500 全收益 ^SP500TR：data/sp500tr_daily.json
-  - 伯克希尔 13F（2016Q1–2026Q2，逐季持股，已按 2020 年 1 拆 4 调整）：research/13f_apple.json（SEC EDGAR）
+  - 伯克希尔 13F（2016Q1–2026Q3，逐季持股，已按 2020 年 1 拆 4 调整）：research/13f_apple.json（SEC EDGAR）
   - 伯克希尔致股东信持仓表（成本、市值）：research/letters_apple.md
 口径说明：
   - 13F 只给季末持股，季度内的买卖价格未知 → 按该季度日均收盘价估算买卖金额（标注为“估算”）；
@@ -11,7 +11,7 @@
 """
 import json, os, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
-ASOF = dt.date(2026, 11, 2)
+ASOF = dt.date(2026, 12, 4)
 
 
 def series(f):
@@ -87,6 +87,17 @@ def main():
     for d, cf in flows:
         if cf < 0: spv += -cf * at(sp, ASOF) / at(sp, d)
     out['sp500_same_buys'] = spv
+    # 年化回报（内部收益率）：每季买入 / 卖出按季末计，股息按除息日计，期末持仓按 ASOF 收盘价计
+    def irr(cfs):
+        lo, hi = -0.9, 3.0
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            v = sum(c / (1 + mid) ** ((d - ASOF).days / 365.25) for d, c in cfs)
+            lo, hi = (mid, hi) if v > 0 else (lo, mid)
+        return mid
+    cf_aapl = [(d, c) for d, c in flows] + [(d, a * shares_on(d)) for d, a in divs if d >= dt.date(2016, 4, 1)] + [(ASOF, now_sh * close)]
+    cf_sp = [(d, c) for d, c in flows if c < 0] + [(ASOF, spv)]
+    out['irr_aapl'] = irr(cf_aapl); out['irr_sp500_same_buys'] = irr(cf_sp)
     # ---- 估值：买入时 vs 卖出时（13F 隐含价 / 年报 EPS）
     fund = f13['apple_fundamentals']
     out['pe'] = dict(buy_2016=f13.get('apple_derived', {}), )
@@ -107,6 +118,6 @@ def main():
 if __name__ == '__main__':
     o = main()
     for k in ['close', 'ath', 'peak', 'shares_now', 'est_buys', 'est_sells', 'sells_since_2023', 'cum_dividends_est', 'value_now',
-              'value_if_held_peak', 'value_if_held_915m', 'total_value_est', 'total_multiple_est', 'sp500_same_buys', 'pe_points']:
+              'value_if_held_peak', 'value_if_held_915m', 'total_value_est', 'total_multiple_est', 'sp500_same_buys', 'irr_aapl', 'irr_sp500_same_buys', 'pe_points']:
         v = o[k]
         print(k, (f'{v/1e9:,.1f}B' if isinstance(v, float) and v > 1e6 else v))
