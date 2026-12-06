@@ -65,11 +65,12 @@ def shot_ch1(cv, t):
     if a > 0:
         t0 = S('s10') - 0.3; p = t - t0
         with at(cv, (120, 340, 960, 1180), LB):                         # 横版：地球在左栏，人物与结论在右栏
-            globe(cv, t, CX, 760, 400, rot=1.05 + p * 0.12, a=a, arcs=eio((p - 0.8) / 4.5))
+            globe(cv, t, CX, HV(810, 760), HV(360, 400), rot=1.05 + p * 0.12, a=a, arcs=eio((p - 0.8) / 4.5))   # 竖版：地球下移缩小，飞线不碰上方文字
         blk = at(cv, (100, 200, 1000, 420), (1000, 250, 1840, 470), s=1, ax=0); blk.__enter__()
-        cv.text('1981', 110, 260, 90, 'oswald', col=GOLD, a=a, anchor='l')
-        cv.text('郭思达（Roberto Goizueta）出任 CEO', 112, 340, 32, 'sans_med', col=CREAM, a=a * eo((p - 0.3) / 0.6), anchor='l')
-        cv.text('与唐·基奥（Don Keough）搭档，重新聚焦主业', 112, 390, 28, 'sans_light', col=GREY, a=a * eo((p - 0.6) / 0.6), anchor='l')
+        dy = HV(-50, 0)
+        cv.text('1981', 110, 260 + dy, 90, 'oswald', col=GOLD, a=a, anchor='l')
+        cv.text('郭思达（Roberto Goizueta）出任 CEO', 112, 340 + dy, 32, 'sans_med', col=CREAM, a=a * eo((p - 0.3) / 0.6), anchor='l')
+        cv.text('与唐·基奥（Don Keough）搭档，重新聚焦主业', 112, 390 + dy, 28, 'sans_light', col=GREY, a=a * eo((p - 0.6) / 0.6), anchor='l')
         blk.__exit__(None, None, None)
         k = eo((p - 2.5) / 0.6)
         with at(cv, (0, 1210, 1080, 1290), (990, 580, 1840, 660), s=1):

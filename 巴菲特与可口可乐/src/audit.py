@@ -1,6 +1,7 @@
 """全片版式审查（不出图，原生横版与竖版各审一遍）：按每秒 4 帧运行渲染逻辑，记录每段文字、每张画面、每个标签框在屏幕上的外框，
 自动找出：① 文字与文字重叠；② 文字压在照片上；③ 停留太短、读不完就消失的文字；④ 文字出界或贴边；
-⑤ 文字压到右上角角标；⑥ 正文文字闯进出处行 / 字幕带；⑦ 标签框被文字压住、两个框互相压住；⑧ 字号过小。
+⑤ 文字压到右上角角标；⑥ 正文文字闯进出处行 / 字幕带；⑦ 标签框被文字压住、两个框互相压住；⑧ 字号过小；
+⑨ 线条（图表曲线、坐标轴、连线）从文字中间穿过或贴着字走；⑩ 交叉淡化时文字给别的文字或图形让位的记录（核对没有镜头中途闪字）。
 镜头交叉淡化的那 0.5 秒也照常抽样（透明度 > 0.3 的文字都算）。
 
 ORIENT=h python3 src/audit.py WORK record 0 4     # 第 0 片（共 4 片）→ WORK/audit_h/rec_0.jsonl
@@ -40,6 +41,36 @@ def record(part, nparts):
             REC.append(dict(k='b', b=[round(X0), round(Y0), round(X1), round(Y1)], a=round(float(a), 3), c=caller()))
         return orig_rrect(self, x0, y0, x1, y1, r, col, a, *args, **kw)
     Canvas.rrect = rrect
+    # 线条与折线（图表曲线、坐标轴、连线、删除线）：记录屏幕坐标，查“线从字中间穿过”；圆角框的描边不算
+    orig_poly, orig_line = Canvas.poly, Canvas.line
+    busy = [0]
+
+    def rrect2(self, *a_, **kw):
+        busy[0] += 1
+        try: return rrect(self, *a_, **kw)
+        finally: busy[0] -= 1
+    Canvas.rrect = rrect2
+
+    def rec_line(self, pts, a):
+        if busy[0] or a <= 0.3 or len(pts) < 2: return
+        s_, tx, ty = self.T
+        P = np.asarray(pts, np.float64) * s_ + (tx, ty)
+        seg = np.hypot(*np.diff(P, axis=0).T); keep = [0]
+        acc = 0.0
+        for i, d in enumerate(seg, 1):                  # 抽稀：相邻点至少隔 6 像素
+            acc += d
+            if acc >= 6 or i == len(P) - 1: keep.append(i); acc = 0.0
+        REC.append(dict(k='l', p=np.round(P[keep]).astype(int).tolist(), a=round(float(a), 3), c=caller()))
+
+    def poly(self, pts, col, a=1.0, th=2, closed=False):
+        P = list(pts) + ([pts[0]] if closed and len(pts) else [])
+        rec_line(self, P, a)
+        return orig_poly(self, pts, col, a, th, closed)
+
+    def line(self, p0, p1, col, a=1.0, th=2):
+        rec_line(self, [p0, p1], a)
+        return orig_line(self, p0, p1, col, a, th)
+    Canvas.poly, Canvas.line = poly, line
     import film, common
     film.finish = lambda cv, i, **kw: None
     film.background = lambda t: np.zeros((H, W, 3), np.float32)          # 着色器不影响排版：审查时跳过
@@ -79,19 +110,33 @@ def report():
     for p in glob.glob(os.path.join(OUTD, 'rec_*.jsonl')):
         for ln in open(p): frames.append(json.loads(ln))
     frames.sort(key=lambda f: f['t'])
-    D = {k: {} for k in 'ov img out hud band box small'.split()}
+    D = {k: {} for k in 'ov img out hud band box small line'.split()}
     band_y = 900 if HZ else 1378                  # 出处行与字幕带的上沿
     vis = {}; SAMPLE = {}
     for f in frames:
         ts = [r for r in f['r'] if r['k'] == 't' and r['a'] > 0.3 and kind(r['c']) not in SKIP]
         ims = [r for r in f['r'] if r['k'] == 'i' and r['a'] > 0.3 and kind(r['c']) not in ('quote_card', '_quote_card')]
         bs = [r for r in f['r'] if r['k'] == 'b' and r['a'] > 0.3 and kind(r['c']) not in SKIP]
+        ls = [r for r in f['r'] if r['k'] == 'l']
+        for A in ts:                                    # 线从文字中间穿过或贴着字走（文字外框外扩 4 像素，再把线按 2 像素加密）
+            if kind(A['c']) in OVERLAY: continue
+            x0, y0, x1, y1 = A['b'][0] - 4, A['b'][1] - 4, A['b'][2] + 4, A['b'][3] + 4
+            if x1 <= x0 or y1 <= y0: continue
+            for L in ls:
+                P = np.asarray(L['p'], float)
+                if P[:, 0].max() < x0 or P[:, 0].min() > x1 or P[:, 1].max() < y0 or P[:, 1].min() > y1: continue
+                d = np.diff(P, axis=0); n = np.maximum(1, (np.hypot(d[:, 0], d[:, 1]) / 2).astype(int))
+                Q = np.concatenate([P[i] + d[i] * np.linspace(0, 1, n[i], endpoint=False)[:, None] for i in range(len(d))] + [P[-1:]])
+                inside = (Q[:, 0] > x0) & (Q[:, 0] < x1) & (Q[:, 1] > y0) & (Q[:, 1] < y1)
+                if inside.sum() >= 4:
+                    D['line'].setdefault((A['s'][:30], A['c'], L['c']), []).append(f['t'])
         for i in range(len(ts)):
             A = ts[i]
             for j in range(i + 1, len(ts)):
                 B = ts[j]
                 if A['s'] == B['s'] and inter(A['b'], B['b'], 0) > 0.5 * min(area(A['b']), area(B['b'])): continue
-                if inter(A['b'], B['b']) > 0.04 * min(area(A['b']), area(B['b'])):
+                ox = min(A['b'][2], B['b'][2]) - max(A['b'][0], B['b'][0]); oy = min(A['b'][3], B['b'][3]) - max(A['b'][1], B['b'][1])
+                if inter(A['b'], B['b']) > 0.04 * min(area(A['b']), area(B['b'])) or (ox >= 3 and oy >= 6):   # 小比例但实打实的压字也算
                     D['ov'].setdefault((A['s'][:24], B['s'][:24], A['c'], B['c']), []).append(f['t'])
             b = A['b']; kA = kind(A['c'])
             if b[0] < 24 or b[2] > W - 24 or b[1] < 10 or b[3] > H - 8:
@@ -147,6 +192,14 @@ def report():
     dump('⑥ 正文文字闯进出处行 / 字幕带', D['band'])
     dump('⑦ 标签框被文字压住 / 两个框互相压住', D['box'], True)
     dump('⑧ 字号过小', D['small'])
+    dump('⑨ 线条从文字中间穿过（图表曲线、坐标轴、连线）', D['line'])
+    dd = {}
+    for f in frames:
+        for r in f['r']:
+            if r['k'] == 'd': dd.setdefault(r['s'][:30], []).append(f['t'])
+    out.append('\n⑩ 交叉淡化让位（本应完全可见的文字被压暗到 < 0.9；逐条确认都发生在镜头交接处）')
+    for s_, v in sorted(dd.items(), key=lambda kv: min(kv[1])):
+        for a_, b_ in spans(v): out.append(f'  {a_:7.2f}–{b_:7.2f}s  「{s_}」')
     errs = [(f['t'], r['s']) for f in frames for r in f['r'] if r['k'] == 'err']
     if errs: out.append('\n错误：' + repr(errs[:5]))
     open(os.path.join(OUTD, 'report.txt'), 'w').write('\n'.join(out) + '\n')

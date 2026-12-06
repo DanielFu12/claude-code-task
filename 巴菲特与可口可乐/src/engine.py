@@ -246,7 +246,9 @@ class Canvas:
         if self.dodge is not None:                  # 每段文字按调用顺序编号；预演算出的避让系数作用在透明度上
             k = self._ti; self._ti += 1
             m = self.dodge.get(k)
-            if m is not None and m[0] == s: a = a * m[1]
+            if m is not None and m[0] == s:
+                if self.REC is not None and m[1] < 0.9 and a > 0.3: self.REC.append(dict(k='d', s=s, a=round(float(a), 3), m=round(float(m[1]), 3)))
+                a = a * m[1]
         if a <= 0.004 or not s: return 0
         if self.T != (1.0, 0.0, 0.0):              # 版块缩小时说明小字不低于 18px（原本就更小的除外）
             x, y = self.P(x, y); size = max(size * self.T[0], min(size, 18))
@@ -423,6 +425,7 @@ class DryCanvas(Canvas):
             _DRYBUF['img'] = np.zeros((H, W, 3), np.float32); _DRYBUF['U'] = np.zeros((H, W, 3), np.uint8)
         self.t = t; self.img = _DRYBUF['img']; self.glow = _DRYBUF['img']; self.U = _DRYBUF['U']; self.post = []
         self.T = (1.0, 0.0, 0.0); self.dodge = None; self._ti = 0; self.boxes = []; self._occ = {}
+        self.gfx = []; self._gocc = {}                  # 图形（曲线、坐标轴、照片、瓶子、色块）：交叉淡化时文字也给它们让位
 
     def text(self, s, x, y, size, fnt='sans_med', col=WHITE, a=1.0, anchor='m', track=0.0, glow=0.0,
              gold=False, shadow=0.0, mode='over', reveal=None, blur=0.0, scale=1.0):
@@ -445,13 +448,64 @@ class DryCanvas(Canvas):
 
     def _nop(self, *a, **k): return None
     over = add = _glow = img_mul = _over = _add = _glow_raw = _imul = dim = fill = _nop
-    line = poly = circle = arc = fillpoly = rect = rrect = glow_dot = splat = _nop
+    circle = glow_dot = splat = _nop
+
+    def _g(self, kind, data, a, depth=2):
+        f1 = sys._getframe(depth); f2 = f1.f_back
+        site = (f1.f_code.co_filename, f1.f_lineno, f2.f_lineno if f2 else 0)
+        n = self._gocc.get(site, 0); self._gocc[site] = n + 1
+        if a > 0.004: self.gfx.append((kind, float(a), data, site + (n,)))
+
+    def mark(self, box, a):
+        """照片、瓶子等不经 line/poly 绘制的大图形：登记屏幕外框"""
+        x0, y0 = self.P(box[0], box[1]); x1, y1 = self.P(box[2], box[3])
+        self._g('b', (x0, y0, x1, y1), a)
+
+    def line(self, p0, p1, col, a=1.0, th=2):
+        s_, tx, ty = self.T
+        self._g('p', np.asarray([p0, p1], np.float64) * s_ + (tx, ty), a)
+
+    def poly(self, pts, col, a=1.0, th=2, closed=False):
+        if len(pts) < 2: return
+        s_, tx, ty = self.T
+        P = np.asarray(pts, np.float64) * s_ + (tx, ty)
+        if closed: P = np.vstack([P, P[:1]])
+        self._g('p', P, a, 2 if sys._getframe(1).f_code.co_name != 'arc' else 3)
+
+    def arc(self, c, r, a0, a1, col, a=1.0, th=2, n=96):
+        ts = np.linspace(a0, a1, n)
+        self.poly(np.stack([c[0] + r * np.cos(ts), c[1] + r * np.sin(ts)], 1), col, a, th)
+
+    def fillpoly(self, pts, col, a=1.0, glow=0.0):
+        P = np.asarray(pts, np.float64)
+        self._g('b', (*self.P(*P.min(0)), *self.P(*P.max(0))), a, 2 if sys._getframe(1).f_code.co_name not in ('rect',) else 3)
+
+    def rect(self, x0, y0, x1, y1, col, a=1.0, glow=0.0):
+        self.fillpoly([(x0, y0), (x1, y1)], col, a)
+
+    def rrect(self, x0, y0, x1, y1, r, col, a=1.0, fill=True, th=2, glow=0.0):
+        self._g('b', (*self.P(x0, y0), *self.P(x1, y1)), a * (1.0 if fill else 0.6))
 
     def image(self, rgb, x, y, w, h=None, a=1.0, alpha=None, anchor='m'):
         ih, iw = rgb.shape[:2]; return w * ih / iw if h is None else h
 
 
-def dodge_plan(boxes, nxt, soft=0.3):
+def _hits(tb, kind, data, pad=4):
+    """文字外框（外扩 pad）是否碰到图形：色块 / 照片按外框，曲线按加密后的折线点"""
+    x0, y0, x1, y1 = tb[0] - pad, tb[1] - pad, tb[2] + pad, tb[3] + pad
+    if kind == 'b':
+        return min(x1, data[2]) > max(x0, data[0]) and min(y1, data[3]) > max(y0, data[1])
+    P = data
+    if P[:, 0].max() < x0 or P[:, 0].min() > x1 or P[:, 1].max() < y0 or P[:, 1].min() > y1: return False
+    d = np.diff(P, axis=0); L = np.hypot(d[:, 0], d[:, 1])
+    for i in range(len(d)):
+        n = max(1, int(L[i] / 3))
+        q = P[i] + d[i] * (np.arange(n + 1)[:, None] / n)
+        if ((q[:, 0] > x0) & (q[:, 0] < x1) & (q[:, 1] > y0) & (q[:, 1] < y1)).sum() >= 2: return True
+    return False
+
+
+def dodge_plan(boxes, nxt, soft=0.3, gfx=(), gnxt=()):
     """交叉淡化时的文字让位：两段不同的文字外框相交，其中一段正在淡出（下一帧更暗）、另一段没在淡出——
     淡出的一段随着新文字亮到 soft 迅速让到 0，新文字等旧文字让开后才显出来（先出后入，绝不叠字）。
     两段都稳定可见的重叠不处理（那是排版错误，由 audit.py 报出）"""
@@ -475,6 +529,17 @@ def dodge_plan(boxes, nxt, soft=0.3):
             mo = eio(1 - a_n / soft)
             put(ko, so, mo)
             put(kn, sn, eio(1 - ao * mo / soft))
+    # 文字与图形：新文字压到正在淡出的图形上 → 等图形淡到 soft 以下再显出；正在淡出的文字被新出现的图形压到 → 提前让开
+    if gfx:
+        gn = {g[3]: g[1] for g in gnxt}
+        for kind, ag, data, cg in gfx:
+            if ag < 0.15: continue                   # 很淡的底图（如 0.13 的背景照片）不挡字
+            fg = gn.get(cg, 0.0) < ag - 1e-4
+            for kt, st, at_, bt, ct in boxes:
+                if at_ < 0.02: continue
+                ft = an.get(ct, 0.0) < at_ - 1e-4
+                if fg == ft or not _hits(bt, kind, data): continue
+                put(kt, st, eio(1 - ag / soft))
     return mult
 
 
