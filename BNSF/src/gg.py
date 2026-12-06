@@ -594,7 +594,7 @@ def shot_ch3(cv, t):
             k2 = appear(t, 'c3d', '几十年')
             if k2 > 0: cv.text('再加几十年', W / 2, 1250, 48, 'serif_black', col=CREAM, a=a * k2 * (1 - ku))
         if ku > 0:
-            us_map(cv, t, a * ku, cx=W / 2 + 260, cy=1150, sc=22.0, bnsf=1.0, up=eexp((t - WT('c3d', '联合太平洋')) / 1.5))
+            us_map(cv, t, a * ku, cx=W / 2 + 260, cy=1170, sc=19.5, bnsf=1.0, up=eexp((t - WT('c3d', '联合太平洋')) / 1.5))
             cv.rrect(80, 960, 380, 1060, 10, (0.06, 0.06, 0.08), a * ku * 0.85)
             cv.line((100, 990), (150, 990), GOLD, a * ku, 5); cv.text('BNSF', 165, 990, 26, 'sans_bold', col=GOLD_L, a=a * ku, anchor='l')
             ku2 = appear(t, 'c3d', '联合太平洋')

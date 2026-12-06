@@ -67,7 +67,14 @@ def record(part, nparts):
             REC.append(dict(k='b', s='[框]', b=[round(x0), round(y0), round(x1), round(y1)], a=round(float(ga), 3), c=caller()))
         return orig_rrect(self, x0, y0, x1, y1, r, col, a, *args, **kw)
 
-    Canvas.text, Canvas.over, Canvas.rrect = text, over, rrect
+    orig_line = Canvas.line
+
+    def line(self, p0, p1, col, a=1.0, th=2):
+        if a > 0.3 and not state['in_text']:
+            REC.append(dict(k='ln', p=[round(p0[0]), round(p0[1]), round(p1[0]), round(p1[1])], th=th, a=round(float(a), 3), c=caller()))
+        return orig_line(self, p0, p1, col, a, th)
+
+    Canvas.text, Canvas.over, Canvas.rrect, Canvas.line = text, over, rrect, line
     import media as M
     orig_frame = M.frame
 
@@ -217,7 +224,21 @@ def report():
                 if within(A['b'], B['b']) or within(B['b'], A['b']): continue
                 if inter(A['b'], B['b'], 0) > 0.04 * min(area(A['b']), area(B['b'])):
                     bx.setdefault(('[框]', '[框]', A['c'], B['c']), []).append(f['t'])
-    out.append('\n⑫ 竖版：标签框/卡片被文字或别的框压住')
+    # 线条画在已画好的文字或标签框上面（地图线、箭头、连线压字）
+    for f in frames:
+        seen = []
+        for r in f['r']:
+            if r['k'] in ('t', 'b') and r['a'] > 0.3 and kind(r['c']) not in SKIP_CALLERS: seen.append(r)
+            elif r['k'] == 'ln' and r['a'] > 0.3 and seen:
+                x0, y0, x1, y1 = r['p']; pad = r['th'] / 2
+                for T in seen:
+                    b = T['b']; bb = (b[0] + 2 - pad, b[1] + 2 - pad, b[2] - 2 + pad, b[3] - 2 + pad)
+                    hit = False
+                    for u in np.linspace(0, 1, 24):
+                        px, py = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+                        if bb[0] <= px <= bb[2] and bb[1] <= py <= bb[3]: hit = True; break
+                    if hit: bx.setdefault((T['s'][:24], '[线]', T['c'], r['c']), []).append(f['t'])
+    out.append('\n⑫ 竖版：标签框/卡片被文字或别的框压住；线条画在文字或标签框上面')
     for k, v in sorted(bx.items(), key=lambda kv: min(kv[1])):
         for a, b in spans(v):
             out.append(f'  {a:7.2f}–{b:7.2f}s  「{k[0]}」 × 「{k[1]}」   [{k[2]} | {k[3]}]')
