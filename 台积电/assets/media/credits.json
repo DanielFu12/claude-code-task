@@ -176,5 +176,166 @@
   "license": "Public domain",
   "use": "台湾卫星图（NASA）",
   "date": "15 December 2002"
+ },
+ "c_bh2025": {
+  "file": "Berkshire Hathaway Annual Meeting 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg",
+  "artist": "Good-investing",
+  "license": "CC0",
+  "use": "伯克希尔股东会现场（2025 年）",
+  "date": "2025-05-03 08:10:04"
+ },
+ "c_bh2025_stage": {
+  "file": "Berkshire Hathaway Annual Meeting 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg",
+  "artist": "Good-investing",
+  "license": "CC0",
+  "use": "伯克希尔股东会现场（2025 年）",
+  "date": "2025-05-03 08:10:04",
+  "note": "裁切自原图"
+ },
+ "c_wei_trump": {
+  "file": "TSMC CC Wei and Trump 2025.png",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_CC_Wei_and_Trump_2025.png",
+  "artist": "White House",
+  "license": "Public domain",
+  "use": "魏哲家在白宫宣布对美投资（2025-03-03）",
+  "date": "2025-03-03"
+ },
+ "c_wei_hand": {
+  "file": "The White House - 54370584657.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_White_House_-_54370584657.jpg",
+  "artist": "The White House",
+  "license": "Public domain",
+  "use": "魏哲家与特朗普握手（白宫，2025-03-03）",
+  "date": "2025-03-03 14:43:03"
+ },
+ "c_biden_az": {
+  "file": "Joe Biden at the TSMC Semiconductor Plant in Phoenix (P20221206AS-0794).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Joe_Biden_at_the_TSMC_Semiconductor_Plant_in_Phoenix_%28P20221206AS-0794%29.jpg",
+  "artist": "The White House",
+  "license": "Public domain",
+  "use": "台积电亚利桑那工厂（2022-12-06，白宫官方照片）",
+  "date": "2022-12-06 15:47"
+ },
+ "c_twse": {
+  "file": "Market data on display at Taiwan Stock Exchange 20210208.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Market_data_on_display_at_Taiwan_Stock_Exchange_20210208.jpg",
+  "artist": "中華民國總統府",
+  "license": "CC BY 2.0",
+  "use": "台湾证券交易所的行情屏幕",
+  "date": "2021-02-08 10:54:06"
+ },
+ "c_tsmc_rd": {
+  "file": "TSMC Global R＆D Center.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center.jpg",
+  "artist": "曾 成訓",
+  "license": "CC BY 2.0",
+  "use": "台积电全球研发中心（新竹）",
+  "date": "2023-08-14 18:54:18"
+ },
+ "c_fab12a_b": {
+  "file": "TSMC Fab 12A 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab_12A_02.jpg",
+  "artist": "曾 成訓",
+  "license": "CC BY 2.0",
+  "use": "台积电新竹总部与 12A 厂",
+  "date": "2015-09-03 18:40:38"
+ },
+ "c_hsinchu_fab": {
+  "file": "TSMC fabs in Hsinchu 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_fabs_in_Hsinchu_01.jpg",
+  "artist": "曾 成訓",
+  "license": "CC BY 2.0",
+  "use": "新竹科学园区里的台积电厂房",
+  "date": "2000-01-02 10:56:33"
+ },
+ "c_tsmc_rd_night": {
+  "file": "TSMC Global R＆D Center at night.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center_at_night.jpg",
+  "artist": "曾 成訓",
+  "license": "CC BY 2.0",
+  "use": "夜间的台积电全球研发中心（新竹）",
+  "date": "2023-08-14 19:03:00"
+ },
+ "c_hsinchu_tower": {
+  "file": "TSMC fabs in Hsinchu 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_fabs_in_Hsinchu_02.jpg",
+  "artist": "曾 成訓",
+  "license": "CC BY 2.0",
+  "use": "夜里的台积电新竹厂区",
+  "date": "2014-11-28 18:39:32"
+ },
+ "c_wei_itri": {
+  "file": "10.27 總統出席「第9屆工業技術研究院院士授證典禮」 (50536154856).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:10.27_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E7%AC%AC9%E5%B1%86%E5%B7%A5%E6%A5%AD%E6%8A%80%E8%A1%93%E7%A0%94%E7%A9%B6%E9%99%A2%E9%99%A2%E5%A3%AB%E6%8E%88%E8%AD%89%E5%85%B8%E7%A6%AE%E3%80%8D_%2850536154856%29.jpg",
+  "artist": "總統府",
+  "license": "CC BY 2.0",
+  "use": "魏哲家（2020 年）",
+  "date": "2020-10-27 15:03"
+ },
+ "c_taichung": {
+  "file": "TSMC factory in Taichung's Central Taiwan Science Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_factory_in_Taichung%27s_Central_Taiwan_Science_Park.jpg",
+  "artist": "Briáxis F. Mendes (孟必思)",
+  "license": "CC BY-SA 4.0",
+  "use": "台积电台中厂区（中部科学园区）",
+  "date": "2020-06-25"
+ },
+ "c_blades": {
+  "file": "CAST TURBINE BLADES - NARA - 17470242.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:CAST_TURBINE_BLADES_-_NARA_-_17470242.jpg",
+  "artist": "美国国家档案馆",
+  "license": "Public domain",
+  "use": "精密铸造的涡轮叶片（1979 年，美国国家档案馆）",
+  "date": "12 March 1979date QS:P571,+1979-03-12T00"
+ },
+ "c_blade_wax": {
+  "file": "Turbine blade with wax pattern.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Turbine_blade_with_wax_pattern.jpg",
+  "artist": "Olivier Cleynen",
+  "license": "CC BY-SA 3.0",
+  "use": "涡轮叶片与铸造它用的蜡模",
+  "date": "2011-04-23"
+ },
+ "c_biden_tour": {
+  "file": "P20221206AS-0874 (52651359370).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:P20221206AS-0874_%2852651359370%29.jpg",
+  "artist": "The White House",
+  "license": "Public domain",
+  "use": "台积电亚利桑那工厂工地（2022-12-06，白宫官方照片）",
+  "date": "2022-12-06 15:50"
+ },
+ "c_bnsf_coal": {
+  "file": "BNSF train at Sheep Mountain - Montana - 2013-07-07.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BNSF_train_at_Sheep_Mountain_-_Montana_-_2013-07-07.jpg",
+  "artist": "Tim Evanson",
+  "license": "CC BY-SA 2.0",
+  "use": "BNSF 列车经过蒙大拿州（2013）",
+  "date": "7 July 2013"
+ },
+ "c_bnsf_bridge": {
+  "file": "BNSF Railway train passing over the Canyon Diablo Railroad Bridge - August 2016.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BNSF_Railway_train_passing_over_the_Canyon_Diablo_Railroad_Bridge_-_August_2016.jpg",
+  "artist": "Bill Morrow",
+  "license": "CC BY 2.0",
+  "use": "BNSF 列车通过亚利桑那州暗黑峡谷铁路桥（2016）",
+  "date": "7 August 2016, 13:31:42"
+ },
+ "c_sec_hq": {
+  "file": "U.S. Securities and Exchange Commission headquarters.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:U.S._Securities_and_Exchange_Commission_headquarters.JPG",
+  "artist": "AgnosticPreachersKid",
+  "license": "CC BY-SA 3.0",
+  "use": "美国证监会总部（华盛顿）",
+  "date": "2009-10-13"
+ },
+ "c_tokyo": {
+  "file": "Nikkei Inc. headquarters (2014.05.03) 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nikkei_Inc._headquarters_%282014.05.03%29_1.jpg",
+  "artist": "Lombroso",
+  "license": "CC BY-SA 3.0",
+  "use": "日经总部大楼（东京）",
+  "date": "2014-05-03 11:15:22"
  }
 }

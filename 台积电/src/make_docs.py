@@ -51,12 +51,14 @@ w('- 份额：TrendForce 2026-09-09，2026 年二季度前十大晶圆代工厂�
 w('- 股价：台积电 ADR 月末收盘价（雅虎财经，未按分红调整，`assets/media/tsm_monthly.csv`）；2022-09-30 收盘 68.56 美元，2026-11-30 收盘 365.37 美元。')
 w('- 示意画面（持股条、晶圆示意、环形图、厂区位置地图、生态环）均为示意；客户只写名字，自绘图形不使用任何公司的商标。')
 w('\n## 影像素材\n')
-for k, v in IA.items():
+_SRC = ''.join(open(os.path.join(ROOT, 'src', f_)).read() for f_ in ('gg.py', 'gg_base.py', 'common.py', 'media.py'))
+USED = lambda k: f"'{k}'" in _SRC                      # 只列成片里实际用到的素材
+for k, v in [(k, v) for k, v in IA.items() if USED(k)]:
     w(f'- `{k}`：{v["source"]}（片源起点 {v["start"]}s，{v["dur"]}s）{("—— " + v["note"]) if v.get("note") else ""}，{v["ia"]}')
-w('\n影像只取画面、不用原声，画面上逐镜署名；回顾片段 `s1_apple`、`s1_japan` 取自本系列《十年苹果》《东京下注》成片（只取画面，画面标「回顾 · 某期」）。1960 年代仙童半导体资料片不取带公司招牌的镜头。照片：')
-for k, v in CR.items():
+w('\n影像只取画面、不用原声，画面上逐镜署名；回顾片段 `s1_apple`、`s1_japan` 取自本系列《十年苹果》《东京下注》成片（只取画面，画面标「回顾 · 某期」）。新闻与资料影像（非凡新闻、首相官邸、白宫、意法半导体、IBM 研究院）均取自维基共享资源、授权见上表；新闻影像裁掉台标和字幕，意法半导体、IBM 的厂内画面在画面署名里标明是谁家的工厂，不当作台积电工厂。照片：')
+for k, v in [(k, v) for k, v in CR.items() if USED(k)]:
     w(f'- `{k}`：{v.get("title") or v.get("file")}，{v.get("artist", "")}，{v.get("license", "")}，{v["page"]}')
-w('\n照片来自维基共享资源（逐张核对授权，作者与协议见上表；`src/fetch_commons.py` 逐张间隔下载原图）。')
+w('\n照片来自维基共享资源（逐张核对授权，作者与协议见上表；`src/fetch_commons.py`、`src/fetch_commons2.py` 下载；第二批因原图限流，取维基共享资源的标准缩略图与转码视频）。')
 w('\n## 声音\n')
 w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色 multi_male_liufei2_v3_uranus_bigtts），每章一条录完（段内不拼接），另逐句合成参考音频只用于对齐；拉平音高漂移、逐句 DTW 切句（`src/tts_take.py`、`src/voice_build.py`）。'
   '对齐校验全部通过；第五章、第七章录音整体偏高（比开场高 1.3、2.3 个半音），用 `src/pitch_level.py` 按章平移（−0.90、−1.90 个半音，不改共振峰与时长）；有声语速 4.8–6.0 字/秒。逐句中文识别（`src/check_vo.py`）最低相似度 0.92，差异为同音字（它/他、飞/非等）。')
