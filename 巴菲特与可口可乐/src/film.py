@@ -29,12 +29,12 @@ def shots(cv, t):
 
 def render(i):
     t = i / FPS
-    dc = DryCanvas(t); shots(dc, t)                # 预演：量出本帧与下一帧的所有文字，交叉淡化时互相压住的先出后入
-    dn = DryCanvas(t + 1 / FPS); shots(dn, t + 1 / FPS)
+    # 预演：量出本帧与下一帧的所有文字与图形（含章节卡），交叉淡化时互相压住的先出后入
+    dc = DryCanvas(t); shots(dc, t); chapter_card(dc, t)
+    dn = DryCanvas(t + 1 / FPS); shots(dn, t + 1 / FPS); chapter_card(dn, t + 1 / FPS)
     cv = Canvas(t, background(t))
-    cv.dodge = dodge_plan(dc.boxes, dn.boxes)
+    cv.dodge = dodge_plan(dc.boxes, dn.boxes, gfx=dc.gfx, gnxt=dn.gfx)
     shots(cv, t)
-    cv.dodge = None
     # 镜头呼吸：极缓的推拉与漂移，让静态排版也有摄影机的生命感（字幕/角标不受影响）
     z = 1.012 + 0.012 * math.sin(t * 0.37)
     dx, dy = 6 * math.sin(t * 0.23), 8 * math.sin(t * 0.29 + 1)
@@ -42,7 +42,8 @@ def render(i):
     cv.img = cv2.warpAffine(cv.img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     cv.glow = cv2.warpAffine(cv.glow, M, (W, H), flags=cv2.INTER_LINEAR)
     if cv.U.any(): cv.U = cv2.warpAffine(cv.U, M, (W, H), flags=cv2.INTER_LINEAR)
-    chapter_card(cv, t)
+    chapter_card(cv, t)                            # 章节卡不随镜头呼吸；文字编号接着镜头往下排，避让系数照常生效
+    cv.dodge = None
     fade = 1.0
     if t > TOTAL - 1.8: fade = eio((TOTAL - t) / 1.8)          # 整体淡出（含角标）
     if t < 0.4: fade = eio(t / 0.4)

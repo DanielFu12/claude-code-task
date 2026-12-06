@@ -52,7 +52,7 @@ def shot_ch5(cv, t):
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         p = t - t0
-        x0, x1, y0, y1 = 120, 960, 560, 1080
+        x0, x1, y0, y1 = 120, 820, 560, 1080                       # 右侧留出标签位置
         blk = at(cv, (100, 480, 1000, 1140), LB); blk.__enter__()       # 横版：示意图在左栏，两句结论在右栏
         xs = np.linspace(x0, x1, 400)
         u = (xs - x0) / (x1 - x0)
@@ -62,9 +62,9 @@ def shot_ch5(cv, t):
         cv.poly(np.stack([xs[:n], price[:n]], 1), GREY, a * 0.8, 2)
         cv.poly(np.stack([xs[:n], val[:n]], 1), GOLD, a, 5)
         if n > 380:
-            cv.text('内在价值', xs[-1], val[-1] - 50, 34, 'sans_bold', col=GOLD, a=a, anchor='r')
-            cv.text('股价', xs[-1], price[-1] + 60, 28, 'sans_med', col=GREY, a=a, anchor='r')
-        cv.text('示意图', x0, y1 + 40, 20, 'sans_light', col=DIM, a=a, anchor='l')
+            cv.text('内在价值', xs[-1] + 26, val[-1] - 24, 34, 'sans_bold', col=GOLD, a=a, anchor='l')
+            cv.text('股价', xs[-1] + 26, val[-1] + 26, 28, 'sans_med', col=GREY, a=a, anchor='l')
+        cv.text('示意图', x1, y1 + 40, 20, 'sans_light', col=DIM, a=a, anchor='r')
         blk.__exit__(None, None, None)
         with at(cv, (180, 290, 900, 370), (990, 380, 1840, 460)):
             cv.text('长期持有本身并不创造价值', CX, 330, 56, 'serif_black', col=CREAM, a=a * eo(p / 0.5))

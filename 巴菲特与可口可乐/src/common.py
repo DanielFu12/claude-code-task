@@ -172,7 +172,8 @@ def photo(cv, name, t, t0, t1, cx, cy, w, h, z0=1.05, z1=1.18, pan=(0, 0, 0, 0),
             return photo(cv, name, t, t0, t1, cx, cy, w * k, h * k, z0, z1, pan, mode, caption, a, fi, fo, frame, focus)
     al = env(t, t0, t1, fi, fo) * a
     if al <= 0.004: return
-    if cv.dry:                          # 预演（只量文字）：照片本身不画
+    if cv.dry:                          # 预演（只量文字）：照片本身不画，只登记外框
+        cv.mark((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), al)
         if caption: cv.text(caption, cx, cy + h / 2 + 30, 22, 'sans_light', col=GREY, a=al * 0.9)
         return
     im = asset(name)
@@ -205,7 +206,7 @@ def chip(cv, s, x, y, size=30, a=1.0, col=GOLD, fill=(0.08, 0.06, 0.05), fnt='sa
     tw, th = text_size(s, fnt, size)
     pad = size * 0.6
     if anchor == 'l': x = x + tw / 2 + pad
-    cv.rrect(x - tw / 2 - pad, y - size * 0.85, x + tw / 2 + pad, y + size * 0.85, size * 0.85, fill, a * 0.85)
+    cv.rrect(x - tw / 2 - pad, y - size * 0.85, x + tw / 2 + pad, y + size * 0.85, size * 0.85, fill, a * 0.97)   # 近乎不透明：下面的连线不透出来
     cv.rrect(x - tw / 2 - pad, y - size * 0.85, x + tw / 2 + pad, y + size * 0.85, size * 0.85, col, a * 0.6, fill=False, th=2)
     cv.text(s, x, y, size, fnt, col=col, a=a)
 
@@ -675,7 +676,12 @@ def shot_hook(cv, t):
 # ------------------------------------------------------------------ 标题
 def bottle_layer(cv, t, a=1.0, rot=0.0, fill=0.8, camd=7.6, camy=1.25, shift=(0.0, 0.0), ex=1.0, bub=1.0,
                  ripple=0.0, floorr=1.0, gold=1.0):
-    if a <= 0.004 or cv.dry: return
+    if a <= 0.004: return
+    if cv.dry:                          # 预演：登记瓶身大致外框（横版瓶子按 shift.x 左移）
+        bx = (W / 2 + shift[0] * H) if HZ else CX
+        with screen(cv):
+            cv.mark(HV((bx - 210, 380, bx + 210, 1200), (bx - 120, 170, bx + 120, 910)), a)
+        return
     b = sh('BOTTLE')(t=t, rot=rot, camy=camy, camd=camd, fill=fill, glass_a=1.0, key=(1.0, 0.95, 0.9), ex=ex,
                      bub=bub, shift=shift, tilt=0.0, gold=gold, ripple=ripple, floorr=floorr)
     al = b[..., 3:4] * a

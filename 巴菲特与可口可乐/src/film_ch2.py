@@ -184,8 +184,8 @@ def scenes(cv, t):
         k2 = eo((p - tr) / 0.5)
         rx = x0 + 0.13 * (x1 - x0); ry = y1 - (y1 - y0) * (0.08 + 0.92 * (0.06 / 0.13) ** 0.85)
         cv.glow_dot((rx, ry), 14, RED, a * k2)
-        cv.text('追赶者', rx + 30, ry - 10, 36, 'serif_black', col=RED, a=a * k2, anchor='l')
-        cv.text('销量小 · 每一份都更贵', rx + 30, ry + 40, 24, 'sans_light', col=CREAM, a=a * k2, anchor='l')
+        cv.text('追赶者', rx + 44, ry - 16, 36, 'serif_black', col=RED, a=a * k2, anchor='l')
+        cv.text('销量小 · 每一份都更贵', rx + 44, ry + 34, 24, 'sans_light', col=CREAM, a=a * k2, anchor='l')
         cv.text('示意图', x1, y0 - 50, 20, 'sans_light', col=DIM, a=a, anchor='r')
         blk.__exit__(None, None, None)
         if HZ:
@@ -281,7 +281,7 @@ def _three_forces(cv, t, a):
         p0, p1 = np.array(N[u]), np.array(N[v])
         d = (p1 - p0) / np.linalg.norm(p1 - p0)
         q0, q1 = p0 + d * (R + 8), p1 - d * (R + 8)
-        cv.line(q0, q1, (0.3, 0.27, 0.25), a * (1 - kd) * 0.6, 2)
+        cv.line(q0, q1, (0.3, 0.27, 0.25), a * 0.6, 2)            # 底线常亮，合奏阶段金线从其上画过
         if kd > 0:
             cv.line(q0, q0 + (q1 - q0) * kd, GOLD, a, 3)
             for j in range(4):
@@ -334,7 +334,7 @@ def _three_forces(cv, t, a):
         lit = (t - tc) / 2.2 * ppl
         for n_, idx in enumerate(order):
             x = c[0] + math.cos(ang[idx]) * rad[idx]; y = c[1] + math.sin(ang[idx]) * rad[idx] * 0.75
-            if x > VW - 30 or y > 1120: continue
+            if x > VW - 30 or y > 1120 or (abs(x - CX) < 190 and 690 < y < 850): continue   # 不进中央“多因素合奏效应”标签区
             on = cl(lit - n_)
             col = TEAL * (0.4 + 0.6 * on) if on > 0 else (0.25, 0.25, 0.27)
             cv.glow_dot((x, y - 7), 4.5, col, a * (0.5 + 0.5 * on) * (1 - 0.6 * kd))

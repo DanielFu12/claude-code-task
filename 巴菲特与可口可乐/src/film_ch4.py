@@ -80,7 +80,7 @@ def shot_ch4(cv, t):
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
         p = t - t0
-        x0, x1, y0, y1 = 140, 960, 480, 1180
+        x0, x1, y0, y1 = 140, HV(790, 960), 480, 1180              # 右侧留出终点标签的位置
         ky, kv = tr_series(KO_Y, KO_A, PEAK98)
         sy, sv = tr_series(SP_Y, SP_V, PEAK98)
         rev = eio((p - 0.3) / 3.2)
@@ -94,9 +94,9 @@ def shot_ch4(cv, t):
             pts = np.stack([xs[:n:st], ys[:n:st]], 1)
             cv.poly(pts, colr, a, 3)
             if rev > 0.97:
-                # 标普标签在线上方；可口可乐标签放到红线下方的空白处（不压线）
-                cv.text(f'×{fin:.1f}', xs[-1] - 6, ys[-1] + (-42 if colr is GREY else 190), 52, 'sans_bold', col=colr if colr is not GREY else WHITE, a=a, anchor='r', shadow=0.7)
-                cv.text(lab, xs[-1] - 6, ys[-1] + (-100 if colr is GREY else 248), 26, 'sans_med', col=colr, a=a, anchor='r', shadow=0.7)
+                # 终点标签放在线的右侧空白处：数字与终点齐平，说明在下（两条线都不压字）
+                cv.text(f'×{fin:.1f}', xs[-1] + 22, ys[-1] - 4, 52, 'sans_bold', col=colr if colr is not GREY else WHITE, a=a, anchor='l', shadow=0.7)
+                cv.text(lab, xs[-1] + 24, ys[-1] + 44, 26, 'sans_med', col=colr, a=a, anchor='l', shadow=0.7)
         cv.line((x0, y1 - (0 - lo) / (hi - lo) * (y1 - y0)), (x1, y1 - (0 - lo) / (hi - lo) * (y1 - y0)), DIM, a * 0.6, 1)
         blk.__exit__(None, None, None)
         with at(cv, (200, 290, 880, 450), (1280, 420, 1840, 580)):
@@ -126,8 +126,8 @@ def shot_ch4(cv, t):
         blk.__exit__(None, None, None)
         blk = at(cv, (190, 320, 1000, 520), (1000, 300, 1840, 500), ax=0); blk.__enter__()
         cv.text(counter(0, 64, t, t0 + 0.1, 2.0, lambda v: f'{v:.0f}'), 200, 420, 200, 'sans_bold', gold=True, a=a, anchor='l', glow=0.25)
-        cv.text('连续 64 年提高股息', 420, 430, 44, 'sans_med', col=CREAM, a=a, anchor='l')
-        cv.text('2026 年：每股 $2.12', 420, 490, 30, 'sans_light', col=GREY, a=a, anchor='l')
+        cv.text('连续 64 年提高股息', 470, 430, 44, 'sans_med', col=CREAM, a=a, anchor='l')
+        cv.text('2026 年：每股 $2.12', 470, 490, 30, 'sans_light', col=GREY, a=a, anchor='l')
         blk.__exit__(None, None, None)
         k = eo((p - 2.6) / 0.5)
         with at(cv, (0, 1170, 1080, 1230), (990, 600, 1840, 660), s=1):
