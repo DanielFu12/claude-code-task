@@ -3623,6 +3623,23 @@
    "change_split_adjusted": 0,
    "change_pct": 0.0,
    "action": "unchanged"
+  },
+  {
+   "quarter": "2026Q3",
+   "period": "2026-09-30",
+   "filing_date": "2026-11-16",
+   "accession": "0001193125-26-463399",
+   "form": "13F-HR",
+   "info_table_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml",
+   "index_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm",
+   "shares_reported": 227917808,
+   "split_adjusted_shares": 227917808,
+   "value_reported": 75901188420,
+   "value_unit": "USD",
+   "value_usd": 75901188420,
+   "implied_price_reported": 333.02,
+   "implied_price_split_adjusted": 333.02,
+   "note": "2026-12-06 补录：苹果占 13F 总市值 $304.2B 的 25.0%，仍为第一大持仓"
   }
  ],
  "berkshire_13f_amendments_checked": [

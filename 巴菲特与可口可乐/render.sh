@@ -18,13 +18,16 @@ for O in ${ONLY:-v h}; do
 done
 fi
 NAME="38年一股未卖_巴菲特与可口可乐"
-for V in "" "_h"; do
+for O in ${ONLY:-v h}; do
+  V=$([ "$O" = h ] && echo _h || echo "")
   printf "file '%s'\n" $(for k in $(seq 0 $((P-1))); do echo "$PWD/$WORK/seg$k$V.mp4"; done) > $WORK/list$V.txt
   ffmpeg -loglevel error -y -f concat -safe 0 -i $WORK/list$V.txt -i $WORK/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$WORK/master$V.mp4"
 done
 # 成片：x264 CRF 17 + slow（画面不加颗粒、不降噪，字边锐利）
-ffmpeg -loglevel error -y -i "$WORK/master.mp4" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "${NAME}_竖版.mp4"
-ffmpeg -loglevel error -y -i "$WORK/master_h.mp4" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "${NAME}_横版.mp4"
-ls -la "${NAME}_竖版.mp4" "${NAME}_横版.mp4"
+for O in ${ONLY:-v h}; do
+  V=$([ "$O" = h ] && echo _h || echo ""); L=$([ "$O" = h ] && echo 横版 || echo 竖版)
+  ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "${NAME}_$L.mp4"
+  ls -la "${NAME}_$L.mp4"
+done
 [ -s $WORK/loop.log ] && { echo "素材不够、循环重放的镜头："; sort -u $WORK/loop.log; }
 echo done; [ -s $WORK/slow.log ] && { echo "慢放镜头："; sort -u $WORK/slow.log; } || echo "无低于 0.62 倍的慢放镜头"
