@@ -490,7 +490,7 @@ class DryCanvas(Canvas):
         ih, iw = rgb.shape[:2]; return w * ih / iw if h is None else h
 
 
-def _hits(tb, kind, data, pad=4):
+def _hits(tb, kind, data, pad=12):
     """文字外框（外扩 pad）是否碰到图形：色块 / 照片按外框，曲线按加密后的折线点"""
     x0, y0, x1, y1 = tb[0] - pad, tb[1] - pad, tb[2] + pad, tb[3] + pad
     if kind == 'b':
@@ -539,7 +539,7 @@ def dodge_plan(boxes, nxt, soft=0.3, gfx=(), gnxt=()):
                 if at_ < 0.02: continue
                 ft = an.get(ct, 0.0) < at_ - 1e-4
                 if fg == ft or not _hits(bt, kind, data): continue
-                put(kt, st, eio(1 - ag / soft))
+                put(kt, st, eio(1 - ag / (soft * 0.5)))     # 对图形更严：图形淡到 0.15 以下字才出，字先退到图形 0.15 之前
     return mult
 
 
