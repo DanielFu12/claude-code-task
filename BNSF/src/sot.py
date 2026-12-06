@@ -230,7 +230,7 @@ def sot_layer(cv, t):
         captions(cv, seg, t, c0, al)
         so = SOTS[sid]
         src = f'原声 · {so.get("srcname", SOT_SRC)}' + (f'（片中 {so["ts"]}）' if so.get('ts') else '')
-        source(cv, src, al, y=1640)
+        source(cv, src, al, y=1462)          # 与其他镜头的出处同一位置（横版落在右块里）
 
 
 FIRST_SUPER = {'railroad'}  # 第一次出现出人名条

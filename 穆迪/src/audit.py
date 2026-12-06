@@ -31,7 +31,15 @@ def record(part, nparts):
 
     def text(self, s, x, y, size, fnt='sans_med', col=None, a=1.0, anchor='m', track=0.0, glow=0.0, gold=False, shadow=0.0,
              mode='over', reveal=None, blur=0.0, scale=1.0):
-        if a > 0.05 and s:
+        state['in_text'] += 1
+        self.last_alpha = None
+        try:
+            col = engine.WHITE if col is None else col
+            ret = orig_text(self, s, x, y, size, fnt, col, a, anchor, track, glow, gold, shadow, mode, reveal, blur, scale)
+        finally:
+            state['in_text'] -= 1
+        ea = self.last_alpha if self.last_alpha is not None else 0.0          # 引擎交叉淡化修正后的实际透明度
+        if ea > 0.05 and s:
             fsz = int(size * scale) if scale != 1 else int(size)
             m, base, w, h = text_mask(s, fnt, fsz, track)
             asc, _ = font(fnt, fsz).getmetrics()
@@ -41,13 +49,8 @@ def record(part, nparts):
             if len(xs):
                 vis = 1.0 if reveal is None else float(min(max(reveal, 0), 1))
                 REC.append(dict(k='t', s=s, b=[round(x0 + xs.min()), round(y0 + ys.min()), round(x0 + xs.max()), round(y0 + ys.max())],
-                                a=round(float(a) * vis, 3), sz=int(size), c=caller()))
-        state['in_text'] += 1
-        try:
-            col = engine.WHITE if col is None else col
-            return orig_text(self, s, x, y, size, fnt, col, a, anchor, track, glow, gold, shadow, mode, reveal, blur, scale)
-        finally:
-            state['in_text'] -= 1
+                                a=round(float(ea) * vis, 3), sz=int(size), c=caller()))
+        return ret
 
     def over(self, rgb, a, x0, y0):
         if not state['in_text'] and np.ndim(rgb) == 3 and a.shape[0] >= 140 and a.shape[1] >= 200:
@@ -70,13 +73,15 @@ def record(part, nparts):
     import gg; gg.M.frame = frame
     import film
     film.finish = lambda cv, i, **kw: None
+    film.landscape = lambda snap, t, i, fade: REC.append(dict(k='L', wc=round(float(film._card_w(t)), 3)))
     N = film.NFRAMES
     idx = list(range(0, N, 30 // FPS_A))
     mine = idx[part::nparts]
     out = open(os.path.join(OUTD, f'rec_{part}.jsonl'), 'w')
     for i in mine:
-        REC.clear()
         try:
+            if i > 0: film.render(i - 1, warm=True)          # 先空跑上一帧（渲染逻辑要它），记录只取本帧
+            REC.clear()
             film.render(i)
         except Exception as e:
             REC.append(dict(k='err', s=repr(e)))
@@ -110,7 +115,7 @@ def report():
     ov, onimg = {}, {}
     for f in frames:
         ts = [r for r in f['r'] if r['k'] == 't' and r['a'] > 0.3 and kind(r['c']) not in SKIP_CALLERS]
-        ims = [r for r in f['r'] if r['k'] == 'i' and r['a'] > 0.3]
+        ims = [r for r in f['r'] if r['k'] == 'i' and r['a'] > 0.3 and 'underlay' not in r['c'] and r['c'].split(':')[1] != 'quote_card']
         for i in range(len(ts)):
             for j in range(i + 1, len(ts)):
                 A, B = ts[i], ts[j]
@@ -187,10 +192,101 @@ def report():
     if empty:
         for a, b in spans(empty):
             if b - a + 1 / FPS_A >= 0.5: out.append(f'  {a:7.2f}–{b:7.2f}s')
+    landscape_report(frames, spans, out)
     errs = [(f['t'], r['s']) for f in frames for r in f['r'] if r['k'] == 'err']
     if errs: out.append('\n错误：' + repr(errs[:5]))
     open(os.path.join(OUTD, 'report.txt'), 'w').write('\n'.join(out) + '\n')
     print('\n'.join(out))
+
+
+# ------------------------------------------------------------------ 横版（按 film.landscape 的切块规则映射）
+def _film_blocks():
+    """从本期 film.py 读出横版切块参数（L 画窗块、R 解读块、C 中央卡块），与渲染保持一致"""
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'film.py')).read()
+    g = lambda pat: [float(x) for x in re.search(pat, src).groups()]
+    l = g(r"L = _block\(v, (\d+), (\d+), ([\d.]+)\)"); r = g(r"R = _block\(v, (\d+), (\d+), ([\d.]+), (\d+), (\d+)\)")
+    c = g(r"C_ = _block\(v, (\d+), (\d+), ([\d.]+)\)")
+    LB = dict(y0=l[0], y1=l[1], x0=0, x1=1080, sc=l[2], X=20, Y=176, mt=40, mb=4 if 'fb=3' in src else 40)
+    RB = dict(y0=r[0], y1=r[1], x0=r[3], x1=r[4], sc=r[2], mt=9 if 'ft=8' in src else 40, mb=40)
+    RB['X'] = 1920 - int((RB['x1'] - RB['x0']) * RB['sc']) - 20
+    RB['Y'] = 176 + (int((LB['y1'] - LB['y0']) * LB['sc']) - int((RB['y1'] - RB['y0']) * RB['sc'])) // 2
+    CB = dict(y0=c[0], y1=c[1], x0=0, x1=1080, sc=c[2], Y=70, mt=40, mb=40); CB['X'] = (1920 - int(1080 * CB['sc'])) // 2
+    return LB, RB, CB
+
+
+LB, RB, CB = _film_blocks()
+HUD_BOX = [1600, 18, 1900, 110]
+OVERLAY = {'subtitles', 'nav', 'follow_pill'}
+
+
+def _map(b, B):
+    return [B['X'] + (b[0] - B['x0']) * B['sc'], B['Y'] + (b[1] - B['y0']) * B['sc'], B['X'] + (b[2] - B['x0']) * B['sc'], B['Y'] + (b[3] - B['y0']) * B['sc']]
+
+
+def _inside(b, B, m=0):
+    """完全在块里且离各边大于羽化宽度 → 2；部分在或压在羽化边 → 1；不在 → 0（左右羽化 40px × 缩放后仍明显，按 m 判断）"""
+    ix = min(b[2], B['x1']) - max(b[0], B['x0']); iy = min(b[3], B['y1']) - max(b[1], B['y0'])
+    if ix <= 0 or iy <= 0: return 0
+    if b[0] >= B['x0'] + m and b[2] <= B['x1'] - m and b[1] >= B['y0'] + B['mt'] * 0.6 and b[3] <= B['y1'] - B['mb'] * 0.6: return 2
+    return 1
+
+
+def landscape_report(frames, spans, out):
+    ov, cut, dup, lost, hud, offv = {}, {}, {}, {}, {}, {}
+    for f in frames:
+        L = [r for r in f['r'] if r['k'] == 'L']
+        wc = L[0]['wc'] if L else 0.0
+        a_split = min(max(1 - 2 * wc, 0), 1); a_card = min(max(2 * wc - 1, 0), 1)
+        ts = [r for r in f['r'] if r['k'] == 't' and r['a'] > 0.3 and kind(r['c']) not in SKIP_CALLERS - {'nav'}]
+        mapped = []
+        subs = [r for r in ts if kind(r['c']) == 'subtitles']
+        if subs:                                           # 字幕：竖版 y 1450–1720 一带 → 横版底部居中
+            x0s = min(r['b'][0] for r in subs) - 40; x1s = max(r['b'][2] for r in subs) + 40
+            y0s = min(r['b'][1] for r in subs) - 20; y1s = max(r['b'][3] for r in subs) + 20
+            X0 = (1920 - (x1s - x0s)) / 2; Y0 = 1040 - (y1s - y0s)
+            for r in subs:
+                b = r['b']; mapped.append((r, [X0 + b[0] - x0s, Y0 + b[1] - y0s, X0 + b[2] - x0s, Y0 + b[3] - y0s], r['a']))
+        for r in ts:
+            b, c = r['b'], kind(r['c'])
+            if b[0] < 24 or b[2] > 1056: offv.setdefault((r['s'][:30], r['c']), []).append(f['t'])
+            if c in OVERLAY:
+                if c == 'nav': mapped.append((r, [30 + b[0] * 0.95, 38 + (b[1] - 150) * 0.95, 30 + b[2] * 0.95, 38 + (b[3] - 150) * 0.95], r['a']))
+                continue
+            shown = False
+            if a_split > 0.3:
+                il, ir = _inside(b, LB, 14), _inside(b, RB, 14)
+                if il == 2: mapped.append((r, _map(b, LB), r['a'] * a_split)); shown = True
+                if ir == 2: mapped.append((r, _map(b, RB), r['a'] * a_split)); shown = True
+                if il == 2 and ir == 2: dup.setdefault((r['s'][:30], r['c']), []).append(f['t'])
+                if il == 1 or ir == 1: cut.setdefault((r['s'][:30], r['c']), []).append(f['t'])     # 有一截落进某块（即使另一块里完整，也会在横版留下残片）
+                if il == 0 and ir == 0: lost.setdefault((r['s'][:30], r['c']), []).append(f['t'])
+            if a_card > 0.3:
+                ic = _inside(b, CB, 14)
+                if ic == 2: mapped.append((r, _map(b, CB), r['a'] * a_card)); shown = True
+                elif ic == 1: cut.setdefault((r['s'][:30], r['c']), []).append(f['t'])
+                else: lost.setdefault((r['s'][:30], r['c']), []).append(f['t'])
+        for i in range(len(mapped)):
+            ra, ba, aa = mapped[i]
+            if aa > 0.3 and inter(ba, HUD_BOX, 0) > 0: hud.setdefault((ra['s'][:30], ra['c']), []).append(f['t'])
+            for j in range(i + 1, len(mapped)):
+                rb, bb, ab = mapped[j]
+                if aa < 0.3 or ab < 0.3: continue
+                if ra['s'] == rb['s'] and inter(ba, bb, 0) > 0.5 * min(area(ba), area(bb)): continue
+                if inter(ba, bb) > 0.04 * min(area(ba), area(bb)):
+                    ov.setdefault((ra['s'][:24], rb['s'][:24], ra['c'], rb['c']), []).append(f['t'])
+    def dump(title, d, two=False):
+        out.append('\n' + title)
+        for k, v in sorted(d.items(), key=lambda kv: min(kv[1])):
+            for a, b in spans(v):
+                if two: out.append(f'  {a:7.2f}–{b:7.2f}s  「{k[0]}」 × 「{k[1]}」   [{k[2]} | {k[3]}]')
+                else: out.append(f'  {a:7.2f}–{b:7.2f}s  「{k[0]}」   [{k[1]}]')
+    dump('⑥ 横版：文字与文字重叠', ov, True)
+    dump('⑦ 横版：文字被切块边缘截断或压在羽化边上', cut)
+    dump('⑧ 横版：同一行字在左右两块各出现一次', dup)
+    dump('⑨ 横版：文字不在任何一块里（横版里看不到）', lost)
+    dump('⑩ 横版：文字压到右上角角标', hud)
+    dump('⑪ 竖版：文字贴边或出界（离左右边 < 24px）', offv)
 
 
 if __name__ == '__main__':

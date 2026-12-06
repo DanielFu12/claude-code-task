@@ -153,6 +153,110 @@ def grad_rgb(h, stops):
 
 
 # ------------------------------------------------------------------ 画布
+# -------------------------------------------- 文字交叉淡化：不叠影（2026-12-06）
+# 镜头之间交叉淡化时，同一位置的新旧文字会同时半透明出现（重影）。这里按"上一帧"的文字布局解决：
+#   · 两段不同的文字框重叠、且至少一段正在淡入/淡出 → 弱的一方不画，强的一方随两者透明度之差淡出（先出后进）；
+#   · 同一句话（同字、框基本重合）两个镜头各画一次 → 只画一份，透明度取两者之和；
+#   · 两段都完全显示的重叠不在这里遮掩（那是排版错误，交给 src/audit.py 报出来改版面）。
+# 字幕、导航、品牌字等自带时序的元素不参与。
+XF_SKIP = {'subtitles', 'nav', 'follow_pill', 'chapter_label', 'brand_title', 'gold_line_text', 'sub_backing'}
+_XF = dict(t=None, cur=[], rule={})
+_BOX = {}
+
+
+def _xf_caller():
+    f = sys._getframe(2)
+    while f is not None and f.f_code.co_filename.endswith('engine.py'): f = f.f_back
+    return (f.f_code.co_name, f.f_lineno) if f is not None else ('?', 0)
+
+
+def _xf_resolve(cur):
+    rule = {}
+    n = len(cur)
+    for i in range(n):
+        ki, bi, ai, si = cur[i]
+        for j in range(i + 1, n):
+            kj, bj, aj, sj = cur[j]
+            if ki == kj: continue
+            ix = min(bi[2], bj[2]) - max(bi[0], bj[0]) + 4; iy = min(bi[3], bj[3]) - max(bi[1], bj[1]) + 4
+            if ix <= 0 or iy <= 0: continue
+            ar = min((bi[2] - bi[0]) * (bi[3] - bi[1]), (bj[2] - bj[0]) * (bj[3] - bj[1]))
+            if ix * iy <= 0.04 * max(ar, 1): continue
+            if ai >= 0.98 and aj >= 0.98: continue
+            same = si == sj and ix * iy > 0.5 * max(ar, 1)
+            for k, a_other, idx_self, idx_other in ((ki, aj, i, j), (kj, ai, j, i)):
+                r = rule.setdefault(k, [0.0, False, 0.0, False])      # [不同文字的最强对手, -, 同句对手透明度, 同句时是否让位]
+                if same:
+                    if a_other > r[2]: r[2] = a_other; r[3] = (a_other, -idx_other) > ((ai if k == ki else aj), -idx_self)
+                else:
+                    r[0] = max(r[0], a_other)
+    return rule
+
+
+_XB = dict(t=None, blocks=[], prev=[])
+
+
+def xf_block(t, t0, t1, fi, fo, e):
+    """镜头包络登记（gg.A 调用）：本帧有哪些镜头在淡入、哪些在淡出；之后画的文字按调用位置归到最近的镜头"""
+    if _XB['t'] != t: _XB['t'] = t; _XB['prev'] = _XB['blocks']; _XB['blocks'] = []
+    f = sys._getframe(2)
+    ph = 'in' if (t < t0 + fi and e < 0.999) else 'out' if (t > t1 - fo and e < 0.999) else 'full'
+    _XB['blocks'].append((f.f_code.co_name, f.f_lineno, ph, e, t0))
+
+
+def _xf_block_gate(t):
+    """文字所在镜头正在和另一个镜头交叉淡化 → 先出后进：只在自己的包络强过对方时显示"""
+    if _XB['t'] != t or not _XB['blocks']: return 1.0
+    cur = {(b[0], b[1]) for b in _XB['blocks']}
+    pool = _XB['blocks'] + [b for b in _XB['prev'] if (b[0], b[1]) not in cur]     # 本帧后面才登记的镜头，用上一帧的状态
+    f = sys._getframe(3)
+    while f is not None and not f.f_code.co_filename.endswith('gg.py'): f = f.f_back
+    if f is None: return 1.0
+    fn, ln = f.f_code.co_name, f.f_lineno
+    mine = None
+    for b in _XB['blocks']:
+        if b[0] == fn and b[1] <= ln and (mine is None or b[1] > mine[1]): mine = b
+    if mine is None or mine[2] == 'full': return 1.0
+    if mine[2] == 'out':      # 淡出中：比它晚开始的镜头一出现就让位
+        others = [b[3] for b in pool if b[4] > mine[4] + 0.05 and b[2] != 'out']
+    else:                     # 淡入中：等比它早开始、正在淡出的镜头先退
+        others = [b[3] for b in pool if b[4] < mine[4] - 0.05 and b[2] == 'out']
+    if not others: return 1.0
+    d = (mine[3] - max(others)) / 0.3
+    return 0.0 if d <= 0 else 1.0 if d >= 1 else d * d * (3 - 2 * d)
+
+
+def _xf_alpha(cv, s, x, y, fsz, fnt, track, anchor, a, m, base, w):
+    t = cv.t
+    if _XF['t'] != t:
+        _XF['rule'] = _xf_resolve(_XF['cur']); _XF['cur'] = []; _XF['t'] = t
+    fn, ln = _xf_caller()
+    if fn in XF_SKIP: return a
+    a = a * _xf_block_gate(t)
+    if a <= 0.004: return 0.0
+    kb = (s, fnt, fsz, track)
+    if kb not in _BOX:
+        ys, xs = np.nonzero(m > 0.15)
+        _BOX[kb] = (xs.min(), ys.min(), xs.max(), ys.max()) if len(xs) else None
+    bb = _BOX[kb]
+    if bb is None: return a
+    ascn, _ = font(fnt, fsz).getmetrics()
+    x0 = x - w / 2 if anchor == 'm' else (x if anchor == 'l' else x - w)
+    y0 = y - (base - ascn * 0.40)
+    key = (s, fn, ln)
+    _XF['cur'].append((key, (x0 + bb[0], y0 + bb[1], x0 + bb[2], y0 + bb[3]), a, s))
+    r = _XF['rule'].get(key)
+    if r is None: return a
+    if r[2] > 0:                                    # 同一句话：只画一份
+        if r[3]: return 0.0
+        a = min(1.0, a + r[2])
+    if r[0] > 0:                                    # 不同文字：先出后进
+        d = (a - r[0]) / 0.35
+        d = 0.0 if d <= 0 else 1.0 if d >= 1 else d * d * (3 - 2 * d)
+        a = a * d
+    return a
+
+
 class Canvas:
     """一帧画面。img: 底图（线性 RGB）；glow: 需要辉光的加色层"""
 
@@ -201,6 +305,9 @@ class Canvas:
         reveal=(0..1) 从左到右擦除显现；blur>0 做柔焦入场"""
         if a <= 0.004 or not s: return 0
         m, base, w, h = text_mask(s, fnt, int(size * scale) if scale != 1 else int(size), track)
+        a = _xf_alpha(self, s, x, y, int(size * scale) if scale != 1 else int(size), fnt, track, anchor, a, m, base, w)
+        self.last_alpha = a
+        if a <= 0.004: return w
         if reveal is not None:
             r = cl(reveal)
             if r <= 0: return w

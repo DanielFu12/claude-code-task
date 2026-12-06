@@ -242,9 +242,20 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
     cv.over(fr, np.full((int(h), int(w)), al, np.float32), x0, y0)
     if border: cv.rrect(x0 - 1, y0 - 1, x0 + w + 1, y0 + h + 1, 2, GOLD_D, al * 0.5, fill=False, th=2)
     if credit:
-        txt = (cap + ' · ' if cap else '') + credit_text(name)
-        cv.text(txt, W / 2, y0 + h + 30, 19, 'sans_light', col=(0.62, 0.60, 0.58), a=al_c * 0.9)
+        txt, fs = fit_credit(cap, credit_text(name))
+        cv.text(txt, W / 2, y0 + h + 30, fs, 'sans_light', col=(0.62, 0.60, 0.58), a=al_c * 0.9)
     return al_c
+
+
+def fit_credit(cap, cr, maxw=960, size=19):
+    """画窗署名一行写完、不出画（横版切块也不裁）：逐级去掉括注，最后才缩字号；作者与授权始终保留"""
+    import re
+    from engine import text_size
+    strip = lambda x: re.sub(r'\s*（[^（）]*）', '', x) if x else x
+    j = lambda c, r: (c + ' · ' if c else '') + r
+    for txt in (j(cap, cr), j(cap, strip(cr)), j(strip(cap), strip(cr))):
+        if text_size(txt, 'sans_light', size)[0] <= maxw: return txt, size
+    return txt, max(15, int(size * maxw / text_size(txt, 'sans_light', size)[0]))
 
 
 def credit_line(cv, name, a, cap=None, y=1700):
