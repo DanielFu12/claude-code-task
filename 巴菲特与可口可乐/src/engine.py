@@ -523,7 +523,7 @@ def dodge_plan(boxes, nxt, soft=0.3, gfx=(), gnxt=()):
             if si == sj and abs(bi[0] - bj[0]) < 3 and abs(bi[1] - bj[1]) < 3: continue     # 同一段字重画（阴影、辉光层）
             fj = an.get(cj, 0.0) < aj - 1e-4
             if fi == fj: continue
-            ix = min(bi[2], bj[2]) - max(bi[0], bj[0]) + 4; iy = min(bi[3], bj[3]) - max(bi[1], bj[1]) + 4
+            ix = min(bi[2], bj[2]) - max(bi[0], bj[0]) + 24; iy = min(bi[3], bj[3]) - max(bi[1], bj[1]) + 24   # 贴得很近（< 24px）也算：交接时上下两行会被读成一句
             if ix <= 0 or iy <= 0: continue
             (ko, so, ao), (kn, sn, a_n) = ((ki, si, ai), (kj, sj, aj)) if fi else ((kj, sj, aj), (ki, si, ai))
             mo = eio(1 - a_n / soft)
