@@ -503,17 +503,17 @@ def shot_ch2(cv, t):
     if a > 0:
         vis(cv, t, t0, t1, ['c_bnsf_coal', 'c_bnsf_im2', 'g_diesel'], a)
         ta = WT('c2d', '巴菲特把铁路')
-        ka = eo((t - ta + 0.3) / 0.5)
+        ka_o = eo((t - ta + 0.45) / 0.35); ka = eo((t - ta + 0.05) / 0.4)      # 先出后进：旧图淡完，地图再淡入，不叠影
         k = appear(t, 'c2d', '百分之十五', lead=0.15)
-        if k > 0 and ka < 1:
+        if k > 0 and ka_o < 1:
             p_ = 0.15 * eexp((t - WT('c2d', '百分之十五') + 0.15) / 0.9)
             cx_, cy_ = 300, 1120
-            cv.arc((cx_, cy_), 120, -math.pi / 2, 1.5 * math.pi, DIM, a * k * (1 - ka), th=26)
-            cv.arc((cx_, cy_), 120, -math.pi / 2, -math.pi / 2 + 2 * math.pi * max(p_, 0.01), GOLD, a * k * (1 - ka), th=26)
-            cv.text('约 15%', cx_, cy_, 52, 'sans_bold', col=GOLD_L, a=a * k * (1 - ka))
-            cv.text('美国城际货运（吨英里）', 720, 1070, 32, 'sans_med', col=CREAM, a=a * k * (1 - ka))
-            cv.text('比任何一家承运商都多', 720, 1140, 40, 'serif_black', gold=True, a=a * appear(t, 'c2d', '比任何一家') * (1 - ka))
-            cv.text('铁路、卡车、管道、驳船、飞机都算在内', 720, 1200, 22, 'sans_light', col=GREY, a=a * k * (1 - ka))
+            cv.arc((cx_, cy_), 120, -math.pi / 2, 1.5 * math.pi, DIM, a * k * (1 - ka_o), th=26)
+            cv.arc((cx_, cy_), 120, -math.pi / 2, -math.pi / 2 + 2 * math.pi * max(p_, 0.01), GOLD, a * k * (1 - ka_o), th=26)
+            cv.text('约 15%', cx_, cy_, 52, 'sans_bold', col=GOLD_L, a=a * k * (1 - ka_o))
+            cv.text('美国城际货运（吨英里）', 720, 1070, 32, 'sans_med', col=CREAM, a=a * k * (1 - ka_o))
+            cv.text('比任何一家承运商都多', 720, 1140, 40, 'serif_black', gold=True, a=a * appear(t, 'c2d', '比任何一家') * (1 - ka_o))
+            cv.text('铁路、卡车、管道、驳船、飞机都算在内', 720, 1200, 22, 'sans_light', col=GREY, a=a * k * (1 - ka_o))
         if ka > 0:
             us_map(cv, t, a * ka, cy=1110, sc=17.0, bnsf=1.0, pulse=True)
             kk = appear(t, 'c2d', '最大的动脉')
@@ -586,13 +586,13 @@ def shot_ch3(cv, t):
         tu = WT('c3d', '而在美国西部')
         if t < tu + 0.5: vis(cv, t, t0, tu + 0.5, ['g_ties'], a)
         if t >= tu: vis(cv, t, tu, t1, ['c_up_train', 'c_up_train2', 'g_tower'], a)
-        ku = eo((t - tu + 0.3) / 0.5)
+        ku_o = eo((t - tu + 0.45) / 0.35); ku = eo((t - tu + 0.05) / 0.4)      # 先出后进：旧图淡完，地图再淡入，不叠影
         k = appear(t, 'c3d', '第二关')
         if k > 0: chip(cv, '第二关 · 对手能不能复制', W / 2, 910, 30, a * k, col=GOLD)
-        if ku < 1:
-            money(cv, t, WT('c3d', '五千亿'), '$5000 亿+', W / 2, 1060, 110, a * (1 - ku), sub='重建它的资产（巴菲特估计）')
+        if ku_o < 1:
+            money(cv, t, WT('c3d', '五千亿'), '$5000 亿+', W / 2, 1060, 110, a * (1 - ku_o), sub='重建它的资产（巴菲特估计）')
             k2 = appear(t, 'c3d', '几十年')
-            if k2 > 0: cv.text('再加几十年', W / 2, 1250, 48, 'serif_black', col=CREAM, a=a * k2 * (1 - ku))
+            if k2 > 0: cv.text('再加几十年', W / 2, 1250, 48, 'serif_black', col=CREAM, a=a * k2 * (1 - ku_o))
         if ku > 0:
             us_map(cv, t, a * ku, cx=W / 2 + 260, cy=1170, sc=19.5, bnsf=1.0, up=eexp((t - WT('c3d', '联合太平洋')) / 1.5))
             cv.rrect(80, 960, 380, 1060, 10, (0.06, 0.06, 0.08), a * ku * 0.85)

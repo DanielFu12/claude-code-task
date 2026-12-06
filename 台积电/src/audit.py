@@ -228,7 +228,7 @@ def report():
     for f in frames:
         seen = []
         for r in f['r']:
-            if r['k'] in ('t', 'b') and r['a'] > 0.3 and kind(r['c']) not in SKIP_CALLERS: seen.append(r)
+            if r['k'] == 't' and r['a'] > 0.3 and kind(r['c']) not in SKIP_CALLERS: seen.append(r)      # 框里的分隔线、勾叉是框的内容，只查线压字
             elif r['k'] == 'ln' and r['a'] > 0.3 and seen:
                 x0, y0, x1, y1 = r['p']; pad = r['th'] / 2
                 for T in seen:
