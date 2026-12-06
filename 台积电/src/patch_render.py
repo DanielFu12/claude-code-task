@@ -6,6 +6,12 @@ WORK = sys.argv[1]
 FPS, P = 30, 4
 N = int(round(json.load(open(os.path.join(WORK, 'timeline.json')))['total'] * FPS)); STEP = (N + P - 1) // P
 rngs = sorted((int(float(a) * FPS), int(float(b) * FPS)) for a, b in (r.split('-') for r in sys.argv[2:]))
+_cut = []                                      # 跨分段边界的改动段，在边界处自动拆开
+for a, b in rngs:
+    for k in range(P):
+        x, y = max(a, k * STEP), min(b, (k + 1) * STEP)
+        if x < y: _cut.append((x, y))
+rngs = _cut
 jobs = []; cmds = []
 for i, (a, b) in enumerate(rngs):
     sub = [(a + (b - a) * j // 4, a + (b - a) * (j + 1) // 4) for j in range(4)]
