@@ -605,8 +605,9 @@ def sc_take(cv, t):
     prem_nav(cv, 2, a, done=(0, 1))
     if t < T('c6') - 0.2:
         x5 = 1 - ease(lin(t, T('c5') - 0.5, T('c5') - 0.1))
-        oq = ease(lin(t, WT('c1', '能不能用钱买到') - 0.3, WT('c1', '能不能用钱买到') + 0.2)) * (1 - ease(lin(t, T('c2') - 0.3, T('c2'))))
-        big(cv, '品牌，能不能用钱买到？', W / 2, CY, 64, a=oq, color=WHITE, glow=0.2)
+        oq = ease(lin(t, WT('c1', '能不能从零造一个品牌') - 0.3, WT('c1', '能不能从零造一个品牌') + 0.2)) * (1 - ease(lin(t, T('c2') - 0.3, T('c2'))))
+        big(cv, '对手肯砸钱，', W / 2, CY - 60, 60, a=oq, color=WHITE, glow=0.2)
+        big(cv, '能不能从零造一个品牌？', W / 2, CY + 50, 60, a=oq, color=WHITE, glow=0.2)
         o2 = ease(lin(t, T('c2') - 0.2, T('c2') + 0.3)) * x5
         big(cv, '恒大冰泉', W / 2, 400, 80, a=o2, color=(0.55, 0.78, 0.98), glow=0.3)
         label(cv, '2013 年 11 月：恒大足球拿下亚冠，第二天上市', W / 2, 500, 30, WHITE, o2, 'sans_bold')
@@ -622,10 +623,24 @@ def sc_take(cv, t):
         chip(cv, '上市时一瓶四五元　·　常见瓶装水两元', W / 2, 1150, o4, GOLD, 30)
         label(cv, '2016 年，连同粮油、乳业一起卖掉', W / 2, 1240, 30, WHITE, o4 * ease(lin(t, HIT['eg_sold'] - 0.5, HIT['eg_sold'] + 0.2)), 'sans_bold')
         source(cv, '恒大 2014 年全年业绩发布会（界面新闻）；2016-09-28 公告；售价据报道', o2, y=1330)
-        o5 = ease(lin(t, T('c5') - 0.2, T('c5') + 0.3))
-        big(cv, '钱能买来知名度，', W / 2, 640, 62, a=o5, color=WHITE, glow=0.2)
-        big(cv, '买不来习惯', W / 2, 780, 86, a=ease(lin(t, HIT['habit'] - 0.4, HIT['habit'] + 0.2)), grad=GOLDG, glow=0.6)
-        label(cv, '顾客一次又一次伸手去拿的习惯', W / 2, 900, 32, GREY, o5, 'sans_bold')
+        xb = ease(lin(t, T('c5b') - 0.5, T('c5b') - 0.1))
+        o5 = ease(lin(t, T('c5') - 0.2, T('c5') + 0.3)) * (1 - xb)
+        label(cv, '亏钱的原因不止一个', W / 2, 420, 34, GREY, o5, 'sans_bold')
+        label(cv, '比如价钱比常见的瓶装水贵出一倍多', W / 2, 480, 32, GREY, o5, 'sans_med')
+        o5m = ease(lin(t, WT('c5', '钱能买来知名度') - 0.3, WT('c5', '钱能买来知名度') + 0.2)) * (1 - xb)
+        big(cv, '钱能买来知名度，', W / 2, 640, 62, a=o5m, color=WHITE, glow=0.2)
+        big(cv, '买不来习惯', W / 2, 780, 86, a=ease(lin(t, HIT['habit'] - 0.4, HIT['habit'] + 0.2)) * (1 - xb), grad=GOLDG, glow=0.6)
+        label(cv, '顾客一次又一次伸手去拿的习惯', W / 2, 900, 32, GREY, o5m, 'sans_bold')
+        ob = xb * ease(lin(t, T('c5b') - 0.2, T('c5b') + 0.3))
+        if ob > 0.003:
+            big(cv, '反过来看', W / 2, 420, 44, a=ob, color=GREY, glow=0.1)
+            big(cv, '这正是老牌子的护城河', W / 2, 540, 58, a=ob, grad=GOLDG, glow=0.5)
+            oh = ease(lin(t, WT('c5b', '顾客的习惯') - 0.3, WT('c5b', '顾客的习惯') + 0.2)) * ob
+            card(cv, 120, 650, 960, 790, mix(GOLD, INK, 0.86), 0.92 * oh, GOLD, glow=0.3)
+            label(cv, '顾客的习惯，早就攒在它们那里', W / 2, 720, 36, WHITE, oh, 'sans_black')
+            oc = ease(lin(t, HIT['oldmoat'] - 0.6, HIT['oldmoat'] + 0.1)) * ob
+            card(cv, 120, 850, 960, 990, mix(RED, INK, 0.86), 0.92 * oc, RED, glow=0.3)
+            label(cv, '对手砸下 55.4 亿元，也没能抢走', W / 2, 920, 36, (1.0, 0.70, 0.62), oc, 'sans_black')
         return
     if t < T('c8') - 0.2:
         o6 = ease(lin(t, T('c6') - 0.2, T('c6') + 0.3)); x7 = 1 - ease(lin(t, T('c7') - 0.4, T('c7')))
