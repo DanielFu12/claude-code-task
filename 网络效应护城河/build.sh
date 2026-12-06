@@ -7,7 +7,7 @@ cd "$(dirname "$0")"; WORK=work; mkdir -p $WORK
 python3 src/get_fonts.py
 # Wikimedia Commons 图片：从文件页取作者 / 许可，按页面列出的标准缩略图尺寸下载（原图常被限流；有缓存）
 tr '\n' '\0' < src/media_list.txt | xargs -0 python3 src/fetch_embedded.py
-LCAP=4 WIN=25 python3 src/tts_single.py $WORK 12   # 整篇一次合成（无接缝）12 条候选（不完整的跳过），按“修正后残余”选最平的一条，残余漂移逐句 ≤2 半音修正（有缓存）
+LCAP=4 WIN=25 python3 src/tts_single.py $WORK 6   # 整篇一次合成（无接缝），一条一条合成、达标即停（最多 6 条）；时间戳不完整用 DTW 补，不重合成；出干声试听 work/旁白试听.mp3（有缓存）
 python3 src/voice_qc_single.py $WORK   # 旁白一致性验收：60 秒窗音高、斜率、响度、谐噪比
 python3 src/timeline.py $WORK
 python3 ../视频脚本/export_script.py . 06 "为什么人越多，产品反而越有价值？｜网络效应"   # 定稿脚本单独存档：视频脚本/06_*.md

@@ -19,7 +19,7 @@ from timeline import CHAPTERS
 from tts import synth
 from detrend import consensus_f0
 
-WORK = sys.argv[1]; NC = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+WORK = sys.argv[1]; NC = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 3
 VO = os.path.join(WORK, 'vo'); CK = os.path.join(WORK, 'vo_chunks'); os.makedirs(VO, exist_ok=True); os.makedirs(CK, exist_ok=True)
 SR = 48000
 TXT = {l[0]: l[1] for l in LINES}; SUB = {l[0]: (l[2] or l[1]) for l in LINES}
@@ -163,6 +163,17 @@ def split_lines(y, sr, words, lids, fix=True):
         out[lid] = (seg, dict(dur=len(seg) / sr, speech=(a - s0, b - s0), text=TXT[lid], sub=SUB[lid],
                               chars=[(c, round(x - s0, 3), round(z - s0, 3)) for c, x, z in cs]))
     return out
+
+
+def leak(y, sr, speech0):
+    """切句检查：句首字之前若有“一截声音 + ≥0.1 秒静音”，就是上一句的尾巴被切了过来（第 03 期 07:02 的“值”）。
+    门槛（第 10 期起）：那截声音要高于 −40 dB 且比这段停顿的底噪高 ≥10 dB（真尾巴实测 −36～−34 dB，底噪起伏只有 −45 dB 上下），静音指 ≤ 底噪 + 3 dB。
+    固定门槛（−40 / −44 dB）在响度拉平把底噪抬高几 dB 后会误报（第 08 期回放 o6）。"""
+    h = int(0.01 * sr); seg = y[int(0.012 * sr):int(max(0.02, speech0 - 0.08) * sr)]
+    d = np.array([20 * np.log10(np.sqrt(np.mean(seg[p:p + h] ** 2)) + 1e-9) for p in range(0, len(seg) - h, h)])
+    if len(d) <= 12: return False
+    floor = np.percentile(d, 10)
+    return bool(d[:4].max() > max(-40.0, floor + 10) and (d <= floor + 3).sum() >= 10)
 
 
 if __name__ == '__main__':
