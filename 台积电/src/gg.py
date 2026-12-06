@@ -21,7 +21,10 @@ SILVER = C(190, 198, 212)
 NS_C = C(120, 160, 230)
 
 
-def A(t, t0, t1, fi=0.4, fo=0.4): return env(t, t0, t1, fi, fo)
+def A(t, t0, t1, fi=0.4, fo=0.4):
+    e = env(t, t0, t1, fi, fo)
+    if e > 0: xf_block(t, t0, t1, fi, fo, e)       # 登记镜头包络：交叉淡化时文字先出后进（engine._xf_block_gate）
+    return e
 
 
 def CHE(cid):
@@ -327,7 +330,7 @@ def shot_hook(cv, t):
             cv.text(counter(0, 6000, t, WT('h1', '六千万份') - 0.15, 0.9, lambda v: f'约 {v:.0f} 万份'), W / 2, 1040, 76, 'sans_bold', col=GOLD_L, a=a * k2, glow=0.12)
             cv.text('台积电在美国上市的股票（存托凭证）', W / 2, 1120, 28, 'sans_med', col=CREAM, a=a * k2)
         money(cv, t, WT('h1', '四十一亿'), '≈ $41 亿', W / 2, 1230, 72, a, sub='按 2022 年 9 月底股价')
-        source(cv, '伯克希尔 13F 持股报告（2022-09-30：台积电 ADR 60,060,880 份，市值约 41.2 亿美元）', a, y=1462)
+        source(cv, '伯克希尔 13F 持仓报告（2022-09-30）', a, y=1462)
     # h2：到年底卖掉 86%；一股不剩；最多九个月
     t0, t1 = win2('h2')
     a = A(t, t0, t1)
@@ -336,10 +339,10 @@ def shot_hook(cv, t):
         ks = [1.0, appear(t, 'h2', '到年底'), appear(t, 'h2', '一股不剩')]
         holding_bars(cv, t, a, ks, y0=980)
         k = appear(t, 'h2', '百分之八十六', lead=0.15)
-        if k > 0: cv.text('−86%', 860, 1056, 34, 'sans_bold', col=RED_X, a=a * k, anchor='r')
+        if k > 0: cv.text('−86%', 860, 1046, 34, 'sans_bold', col=RED_X, a=a * k, anchor='r')
         k3 = appear(t, 'h2', '最多九个月')
         if k3 > 0: cv.text('从买入到清仓：最多九个月', W / 2, 1370, 40, 'serif_black', gold=True, a=a * k3)
-        source(cv, '伯克希尔 13F（2022-12-31：8,292,724 份；2023-03-31：无）；13F 只给季末数字，买卖日期不详', a, y=1462)
+        source(cv, '伯克希尔 13F 持仓报告（2022 年四季度、2023 年一季度）', a, y=1462)
     # h3：卖完反倒大夸一番
     t0, t1 = win2('h3')
     a = A(t, t0, t1)
@@ -360,7 +363,7 @@ def shot_hook(cv, t):
                                 ('2026 年 11 月底（假如没卖）', 219.4, '≈ $219 亿', GOLD, t219 - 0.15)], y0=1060, dy=140, vmax=219.4)
         k2 = appear(t, 'h4', '五倍多')
         if k2 > 0: cv.text('五倍多', 870, 1330, 56, 'serif_black', gold=True, a=a * k2, anchor='r', glow=0.15)
-        source(cv, '本片推算：60,060,880 份 × 2026-11-30 收盘价 365.37 美元 ≈ 219.4 亿美元；只按股价，不含分红和税（雅虎财经）', a, y=1462)
+        source(cv, '雅虎财经（2026-11-30 收盘价）；金额为本片推算，未计分红和税', a, y=1462)
     # h5：为什么这么快离场？
     t0, t1 = S('h5') - 0.45, CH['title'][0] + 0.2
     a = A(t, t0, t1, 0.4, 0.25)
@@ -403,7 +406,7 @@ def shot_ch1(cv, t):
                  cy=1080, w=940, size=27, hl='60,060,880', hl_t=WT('c1a', '六千零六万份') - 0.2, a=a)
         k2 = appear(t, 'c1a', '可以理解成')
         if k2 > 0: cv.text('存托凭证 ≈ 台积电在美国上市的股票（1 份对应 5 股台股）', W / 2, 1290, 26, 'sans_med', col=CREAM, a=a * k2)
-        source(cv, '伯克希尔 13F-HR，期末 2022-09-30（2022-11-14 提交），信息表 5 行合计 60,060,880 份、市值 4,117,774 千美元', a, y=1462)
+        source(cv, '伯克希尔 13F 持仓报告（2022-09-30）', a, y=1462)
     # c1b：12 月底 829 万份；3 月底没有了
     t0, t1 = win2('c1b')
     a = A(t, t0, t1)
@@ -412,7 +415,7 @@ def shot_ch1(cv, t):
         holding_bars(cv, t, a, [1.0, appear(t, 'c1b', '十二月底'), appear(t, 'c1b', '第二年三月底')], y0=960)
         k = appear(t, 'c1b', '已经没有它了')
         if k > 0: cv.text('报告里已经没有它了', W / 2, 1360, 38, 'serif_black', col=RED_X, a=a * k)
-        source(cv, '伯克希尔 13F-HR：2022-12-31（8,292,724 份，减少 86.2%）；2023-03-31（无台积电）', a, y=1462)
+        source(cv, '伯克希尔 13F 持仓报告（2022 年四季度、2023 年一季度）', a, y=1462)
     # c1c：赚是亏？外界算不出
     t0, t1 = win2('c1c')
     a = A(t, t0, t1)
@@ -436,7 +439,7 @@ def shot_ch1(cv, t):
         if k2 > 0:
             cv.text('“a consideration”', W / 2, 1170, 52, 'corm_med', col=GOLD_L, a=a * k2)
             cv.text('卖出时的一个考虑因素', W / 2, 1240, 32, 'sans_med', col=CREAM, a=a * k2)
-        source(cv, '日经采访（2023-04-11，东京），Fortune 2023-04-12 转引', a, y=1462)
+        source(cv, '日经专访（2023-04-11）', a, y=1462)
     # c1e：我不喜欢它的位置
     t0, t1 = S('c1e') - 0.45, CHE('ch1')
     a = A(t, t0, t1)
@@ -445,7 +448,7 @@ def shot_ch1(cv, t):
         k = appear(t, 'c1e', '几周后')
         if k > 0: chip(cv, '2023 年 5 月 6 日 · 伯克希尔股东会', W / 2, 910, 30, a * k, col=GOLD)
         qcard(cv, 'qlocation', t, WT('c1e', '我不喜欢') - 0.2, t1, cy=1120, en=40, cn=52, a=a, typing=0.7, w=900)
-        source(cv, '伯克希尔 2023 年股东会上午场（CNBC 巴菲特档案逐字稿第 26 节）', a, y=1462)
+        source(cv, '伯克希尔 2023 年股东大会', a, y=1462)
 
 
 # ======================================================================== 第二章：台积电从哪来
@@ -466,7 +469,7 @@ def shot_ch2(cv, t):
             chip(cv, '台湾当局的开发基金', W / 2 - 200, 1190, 32, a * k3, col=GOLD_L)
             chip(cv, '荷兰飞利浦', W / 2 + 220, 1190, 32, a * appear(t, 'c2a', '飞利浦'), col=GOLD_L)
             cv.text('最初的大股东', W / 2, 1270, 24, 'sans_light', col=GREY, a=a * k3)
-        source(cv, '台积电官网公司简介（“Established in 1987 by Dr. Morris Chang”）；创立出资方：TechInsights、chiphistory.org（二手资料）', a, y=1462)
+        source(cv, '台积电官网公司简介；TechInsights', a, y=1462)
     # c2b：纯代工
     t0, t1 = win2('c2b')
     a = A(t, t0, t1)
@@ -485,7 +488,7 @@ def shot_ch2(cv, t):
             if k2 > 0: cv.text('“纯代工” · 台积电开创', W / 2, 1250, 52, 'serif_black', gold=True, a=a * k2, glow=0.15)
             k3 = appear(t, 'c2b', '自有品牌')
             if k3 > 0: cv.text('不设计、不卖任何自有品牌的芯片', W / 2, 1330, 28, 'sans_med', col=CREAM, a=a * k3)
-        source(cv, '台积电 2025 年年报（“pioneered the pure-play foundry business model”）；“那时候大多自己建厂”为本片解释；画面为 1960 年代芯片厂资料片', a, y=1462)
+        source(cv, '台积电 2025 年年报', a, y=1462)
     # c2c：永远不和客户竞争
     t0, t1 = win2('c2c')
     a = A(t, t0, t1)
@@ -496,7 +499,7 @@ def shot_ch2(cv, t):
         doc_page(cv, t, WT('c2c', '近四十年来') - 0.4, t1, 'TSMC · 2025 ANNUAL REPORT',
                  ['… a commitment TSMC made when it opened for business', 'in 1987 to never compete with its customers.'],
                  cy=1130, w=920, size=28, hl='never compete with its customers', hl_t=WT('c2c', '一颗芯片') - 0.6, a=a)
-        source(cv, '台积电 2025 年年报 2.2.4（“has never designed, manufactured or marketed any integrated circuits … under its own name”）', a, y=1462)
+        source(cv, '台积电 2025 年年报', a, y=1462)
     # c2d：1994 上市；2018 交班；2024
     t0, t1 = win2('c2d')
     a = A(t, t0, t1)
@@ -514,7 +517,7 @@ def shot_ch2(cv, t):
             cv.glow_dot((x, y), 10, GOLD_L, a * kk)
             cv.text(yr, x, y - 60, 48, 'oswald', col=GOLD_L, a=a * kk)
             cv.text(lb, x, y + 54, 24, 'sans_med', col=CREAM, a=a * kk)
-        source(cv, '台积电投资人关系（1994 年上市）；台积电新闻稿 2017-10-02；台积电官网高管介绍', a, y=1462)
+        source(cv, '台积电投资人关系；台积电新闻稿（2017-10-02）', a, y=1462)
     # c2e：2 纳米 2025 年四季度量产
     t0, t1 = S('c2e') - 0.45, CHE('ch2')
     a = A(t, t0, t1)
@@ -524,7 +527,7 @@ def shot_ch2(cv, t):
         if k > 0:
             cv.text('2 纳米', W / 2, 1050, 130, 'sans_bold', gold=True, a=a * k, glow=0.25, scale=1.15 - 0.15 * k)
             cv.text('2025 年四季度 · 大规模量产', W / 2, 1180, 36, 'sans_med', col=CREAM, a=a * appear(t, 'c2e', '大规模量产'))
-        source(cv, '台积电 2025 年年报致股东信（“Our 2-nanometer technology successfully entered high volume manufacturing in 4Q’25”）', a, y=1462)
+        source(cv, '台积电 2025 年年报', a, y=1462)
 
 
 # ======================================================================== 第三章：它怎么赚钱
@@ -546,7 +549,7 @@ def shot_ch3(cv, t):
             cv.text(nm, x, 1110, 32, 'sans_bold', col=CREAM, a=a * kk)
         k2 = appear(t, 'c3a', '都是它的客户')
         if k2 > 0: cv.text('都是台积电的客户', W / 2, 1240, 40, 'serif_black', gold=True, a=a * k2)
-        source(cv, '台积电新闻稿 2025-03-04（客户包括 Apple、NVIDIA、AMD、Broadcom、Qualcomm）；只写名字，不用商标', a, y=1462)
+        source(cv, '台积电新闻稿（2025-03-04）', a, y=1462)
     # c3b：苹果在亚利桑那
     t0, t1 = win2('c3b')
     a = A(t, t0, t1)
@@ -556,7 +559,7 @@ def shot_ch3(cv, t):
         doc_page(cv, t, WT('c3b', '苹果宣布') - 0.2, t1, 'APPLE NEWSROOM · FEB 24, 2025',
                  ['… produce advanced silicon in TSMC’s Fab 21', 'facility in Arizona. Apple is the largest customer', 'at this state-of-the-art facility …'],
                  cy=1130, w=940, size=27, hl='Apple is the largest customer', hl_t=WT('c3b', '最大的客户') - 0.3, a=a)
-        source(cv, 'Apple Newsroom 2025-02-24', a, y=1462)
+        source(cv, 'Apple Newsroom（2025-02-24）', a, y=1462)
     # c3c：卖的是晶圆
     t0, t1 = win2('c3c')
     a = A(t, t0, t1)
@@ -571,7 +574,6 @@ def shot_ch3(cv, t):
             y = 1020 + j * 110
             cv.text(f'0{j + 1}', 560, y, 30, 'oswald', col=GOLD, a=a * kk)
             cv.text(s_, 610, y, 32, 'sans_bold', col=CREAM, a=a * kk, anchor='l')
-        source(cv, '本片解释（台积电财报中的“wafer revenue”）；一片晶圆能做几十到上千颗芯片，取决于芯片大小', a, y=1462)
     # c3d：305 种工艺、534 家客户、12,682 种产品、1500 万片
     t0, t1 = win2('c3d')
     a = A(t, t0, t1)
@@ -585,7 +587,7 @@ def shot_ch3(cv, t):
             x = 290 + (j % 2) * 500; y = 1040 + (j // 2) * 190
             cv.text(v, x, y, 68, 'sans_bold', col=GOLD_L, a=a * kk, glow=0.1)
             cv.text(u, x, y + 66, 26, 'sans_med', col=CREAM, a=a * kk)
-        source(cv, '台积电 2025 年年报（305 种工艺、534 家客户、12,682 种产品；出货 1500 万片 12 英寸约当晶圆）', a, y=1462)
+        source(cv, '台积电 2025 年年报', a, y=1462)
     # c3e：收入结构
     t0, t1 = win2('c3e')
     a = A(t, t0, t1)
@@ -598,7 +600,7 @@ def shot_ch3(cv, t):
         if k1 > 0: cv.text('手机 29%', 290, 1365, 24, 'sans_med', col=GOLD_D, a=a * appear(t, 'c3e', '手机芯片'))
         k2 = appear(t, 'c3e', '按客户总部')
         ring(cv, 790, 1140, 140, [('北美', 75, GOLD), ('其他', 25, DIM)], a, k2, label='75%', sub='客户总部在北美')
-        source(cv, '台积电 2025 年年报 2.2.4（按平台：HPC 58%、智能手机 29%；按客户总部所在地：北美 75%）', a, y=1462)
+        source(cv, '台积电 2025 年年报', a, y=1462)
     # c3f：客户集中
     t0, t1 = win2('c3f')
     a = A(t, t0, t1)
@@ -610,7 +612,7 @@ def shot_ch3(cv, t):
                                 ('前十大客户合计', 78, '78%', GOLD, WT('c3f', '前十大') - 0.2)], y0=1060, dy=140, vmax=100)
         k2 = appear(t, 'c3f', '前十大')
         if k2 > 0: cv.text('年报不点名客户', W / 2, 1360, 24, 'sans_light', col=GREY, a=a * k2)
-        source(cv, '台积电 2025 年 Form 20-F 风险因素（最大客户 19%，前十大客户 78%）', a, y=1462)
+        source(cv, '台积电 2025 年 20-F 年报', a, y=1462)
     # c3g：营收、毛利率、ROE
     t0, t1 = win2('c3g')
     a = A(t, t0, t1)
@@ -625,7 +627,7 @@ def shot_ch3(cv, t):
         if k3 > 0:
             cv.text('股东每投 100 元，一年赚回约 35 元', W / 2, 1300, 40, 'serif_black', gold=True, a=a * k3, glow=0.15)
             cv.text('ROE 35.4%', W / 2, 1360, 26, 'sans_med', col=CREAM, a=a * k3)
-        source(cv, '台积电 2025 年年报（营收 1224.2 亿美元、毛利率 59.9%）；4Q25 业绩会（ROE 35.4%）', a, y=1462)
+        source(cv, '台积电 2025 年年报；台积电 2025 年四季度业绩会', a, y=1462)
     # c3h：资本开支
     t0, t1 = S('c3h') - 0.45, CHE('ch3')
     a = A(t, t0, t1)
@@ -638,7 +640,7 @@ def shot_ch3(cv, t):
                                 ('过去五年研发', 300, '$300 亿', GREY, WT('c3h', '三百亿') - 0.2)], y0=1020, dy=105, vmax=1670)
         k2 = appear(t, 'c3h', '财务长')
         if k2 > 0: cv.text('“We are in a very capital-intensive business.”', W / 2, 1360, 26, 'corm_med', col=GOLD_L, a=a * k2)
-        source(cv, '台积电 4Q25 业绩会（2026-01-15，CFO 黄仁昭：2025 年资本开支 409 亿美元；五年资本开支 1670 亿、研发 300 亿美元）', a, y=1462)
+        source(cv, '台积电 2025 年四季度业绩会', a, y=1462)
 
 
 # ======================================================================== 第四章：护城河
@@ -653,7 +655,7 @@ def shot_ch4(cv, t):
         keyword_row(cv, t, a, ['技术领先', '制造卓越', '客户信任'], 1080, [appear(t, 'c4a', '技术领先'), appear(t, 'c4a', '制造卓越'), appear(t, 'c4a', '客户信任')], size=40, gap=320)
         k = appear(t, 'c4a', '还是过两关')
         if k > 0: cv.text('两关：优势是真的吗？对手能复制吗？', W / 2, 1220, 34, 'sans_bold', col=GOLD_L, a=a * k)
-        source(cv, '台积电 2025 年年报 2.2.4（“technology leadership, manufacturing excellence, and customer trust”）；两关为本片分析框架', a, y=1462)
+        source(cv, '台积电 2025 年年报', a, y=1462)
     # c4b：72.5% vs 5.9%
     t0, t1 = win2('c4b')
     a = A(t, t0, t1)
@@ -664,7 +666,7 @@ def shot_ch4(cv, t):
                                 ('三星（第二名）', 5.9, '5.9%', GREY, WT('c4b', '百分之五点九') - 0.2)], y0=1080, dy=150, vmax=80)
         k = appear(t, 'c4b', '前十大')
         if k > 0: cv.text('2026 年二季度 · 全球前十大晶圆代工厂收入份额', W / 2, 1360, 24, 'sans_light', col=GREY, a=a * k)
-        source(cv, 'TrendForce 2026-09-09（2026 年二季度前十大晶圆代工厂收入：台积电 72.5%、三星 5.9%）', a, y=1462)
+        source(cv, 'TrendForce（2026-09-09）', a, y=1462)
     # c4c：79% 来自 7 纳米及更先进；毛利率 66.4%
     t0, t1 = win2('c4c')
     a = A(t, t0, t1)
@@ -678,7 +680,7 @@ def shot_ch4(cv, t):
         if k2 > 0: cv.text('7 纳米及更先进：79%', W / 2, 1260, 44, 'sans_bold', gold=True, a=a * k2, glow=0.12)
         k3 = appear(t, 'c4c', '百分之六十六点四')
         if k3 > 0: cv.text('当季毛利率 66.4%', W / 2, 1340, 30, 'sans_med', col=CREAM, a=a * k3)
-        source(cv, '台积电 3Q26 业绩新闻稿（2026-10-15：2 纳米 8%、3 纳米 33%、5 纳米 28%、7 纳米 10%；毛利率 66.4%）', a, y=1462)
+        source(cv, '台积电 2026 年三季度业绩公告', a, y=1462)
     # c4d：第一道坎：钱
     t0, t1 = win2('c4d')
     a = A(t, t0, t1)
@@ -695,7 +697,7 @@ def shot_ch4(cv, t):
                 cv.text(nm, x, 1285, 22, 'sans_med', col=CREAM, a=a * kk)
             cv.text('每千片月产能的建厂投资（示意）', 370, 990, 22, 'sans_light', col=GREY, a=a * k)
         money(cv, t, WT('c4d', '五百二十亿'), '$520–560 亿', 780, 1100, 56, a, sub='2026 年资本预算')
-        source(cv, '台积电 4Q25 业绩会（“the CapEx dollar required to build 1k wafer-per-month capacity of N2 is substantially higher than … N3”）；4Q25 业绩新闻稿（2026 年资本预算）', a, y=1462)
+        source(cv, '台积电 2025 年四季度业绩会', a, y=1462)
     # c4e：格芯退出；AMD 转投
     t0, t1 = win2('c4e')
     a = A(t, t0, t1)
@@ -705,7 +707,7 @@ def shot_ch4(cv, t):
         if k > 0: cv.text('跟不起的，只能退出', W / 2, 920, 44, 'serif_black', col=CREAM, a=a * k)
         news_card(cv, W / 2, 1060, 940, '2018-08-27 · 格芯（GlobalFoundries）', ['7 纳米研发：无限期搁置', '“on hold indefinitely”'], a * appear(t, 'c4e', '格芯'), col=RED_X)
         news_card(cv, W / 2, 1250, 940, '同一天 · AMD', ['7 纳米产品：主要交给台积电', '“focus the breadth of our 7nm product portfolio on TSMC”'], a * appear(t, 'c4e', '同一天'), col=GOLD)
-        source(cv, '格芯新闻稿 2018-08-27；AMD 博客 2018-08-27（Mark Papermaster）', a, y=1462)
+        source(cv, '格芯新闻稿、AMD 博客（2018-08-27）', a, y=1462)
     # c4f：第二道坎：经验和良率；英特尔
     t0, t1 = win2('c4f')
     a = A(t, t0, t1)
@@ -718,7 +720,7 @@ def shot_ch4(cv, t):
         if k2 > 0:
             cv.text(counter(0, 103, t, WT('c4f', '一百零三亿') - 0.15, 0.8, lambda v: f'−${v:.0f} 亿'), W / 2, 1170, 96, 'sans_bold', col=RED_X, a=a * k2, glow=0.15)
             cv.text('英特尔代工业务 · 2025 年经营亏损', W / 2, 1270, 30, 'sans_med', col=CREAM, a=a * k2)
-        source(cv, '英特尔 2025 年年报（Intel Foundry 经营亏损 103.18 亿美元）', a, y=1462)
+        source(cv, '英特尔 2025 年年报', a, y=1462)
     # c4g：第三道坎：信任
     t0, t1 = win2('c4g')
     a = A(t, t0, t1)
@@ -732,7 +734,7 @@ def shot_ch4(cv, t):
             flow_box(cv, 800, 1110, '台积电', a * appear(t, 'c4g', '交给它'), col=GOLD, w=240, sub='不做自己的芯片')
         k2 = appear(t, 'c4g', '不用担心')
         if k2 > 0: cv.text('不用担心被拿去和自己竞争', W / 2, 1270, 40, 'serif_black', gold=True, a=a * k2)
-        source(cv, '台积电 2025 年年报 2.2.4（不与客户竞争的承诺）；本片解读', a, y=1462)
+        source(cv, '台积电 2025 年年报', a, y=1462)
     # c4h：高通高管：搬家不是小事
     t0, t1 = win2('c4h')
     a = A(t, t0, t1)
@@ -754,7 +756,7 @@ def shot_ch4(cv, t):
         if kc > 0:
             cv.rrect(110, 1300, 970, 1400, 14, (0.07, 0.07, 0.09), a * kc * 0.92)
             cv.text('客户也在想办法：希望设计能自由搬到任何一家工厂', W / 2, 1350, 28, 'sans_bold', col=GOLD_L, a=a * kc)
-        source(cv, '台积电 2025 年年报 2.2.4（开放创新平台与“大联盟”）；SEMI 博客 2026-04-20（“fully portable to any kind of manufacturing process or foundry”）', a, y=1462)
+        source(cv, '台积电 2025 年年报；SEMI（2026-04-20）', a, y=1462)
     # c4j：两关都过了；为什么还要走？
     t0, t1 = S('c4j') - 0.45, CHE('ch4')
     a = A(t, t0, t1)
@@ -784,7 +786,7 @@ def shot_ch5(cv, t):
             cv.text('6 座', 760, 1090, 90, 'sans_bold', col=GOLD_L, a=a * k2, glow=0.12)
             cv.text('12 英寸超大晶圆厂', 760, 1180, 30, 'sans_med', col=CREAM, a=a * k2)
             cv.text('全在台湾', 760, 1250, 44, 'serif_black', col=RED_X, a=a * appear(t, 'c5a', '全都在台湾'))
-        source(cv, '台积电官网公司简介（“six 12-inch wafer GIGAFAB® fabs … – all in Taiwan”）；厂区位置为示意', a, y=1462)
+        source(cv, '台积电官网公司简介', a, y=1462)
     # c5b：20-F 风险因素
     t0, t1 = win2('c5b')
     a = A(t, t0, t1)
@@ -794,7 +796,7 @@ def shot_ch5(cv, t):
                  ['… the financial markets have viewed certain past', 'developments in relations between the R.O.C. and', 'the P.R.C. as occasions to depress general market',
                   'prices of the securities of R.O.C. companies,', 'including our own.'],
                  cy=1120, w=940, size=27, hl='including our own.', hl_t=WT('c5b', '包括它自己的') - 0.3, a=a)
-        source(cv, '台积电 2025 年 Form 20-F 风险因素', a, y=1462)
+        source(cv, '台积电 2025 年 20-F 年报', a, y=1462)
     # c5c：宁愿在美国找到
     t0, t1 = win2('c5c')
     a = A(t, t0, t1)
@@ -808,7 +810,7 @@ def shot_ch5(cv, t):
     if a > 0:
         vis(cv, t, t0, t1, ['c_buffett_ku', 'c_buffett_2010'], a, focus=(0.5, 0.35))
         qcard(cv, 'qjapan', t, t0 + 0.2, t1, cy=1130, en=30, cn=40, a=a, typing=1.1, w=940)
-        source(cv, '伯克希尔 2023 年股东会上午场（CNBC 巴菲特档案逐字稿第 26 节）', a, y=1462)
+        source(cv, '伯克希尔 2023 年股东大会', a, y=1462)
     # c5e：回顾日本商社
     t0, t1 = win2('c5e')
     a = A(t, t0, t1)
@@ -819,7 +821,7 @@ def shot_ch5(cv, t):
             money(cv, t, WT('c5e', '一百五十四亿'), '$154 亿', 290, 1080, 72, a, col=CREAM, sub='前后投入')
             arrow(cv, (430, 1080), (600, 1080), a * appear(t, 'c5e', '市值涨到'), col=GOLD)
             money(cv, t, WT('c5e', '三百五十四亿'), '$354 亿', 790, 1080, 80, a, sub='2025 年底市值')
-        source(cv, '回顾 · 本系列《东京下注》（伯克希尔 2025 年年报）', a, y=1462)
+        source(cv, '伯克希尔 2025 年年报', a, y=1462)
     # c5f：揭晓；回顾苹果
     t0, t1 = win2('c5f')
     a = A(t, t0, t1)
@@ -840,7 +842,6 @@ def shot_ch5(cv, t):
             if kt > 0:
                 cv.text('放心不下的，不是这家公司', W / 2, 1150, 44, 'serif_black', col=CREAM, a=a * kt)
                 cv.text('而是它所在的位置', W / 2, 1240, 60, 'serif_black', gold=True, a=a * appear(t, 'c5f', '而是它所在的位置'), glow=0.2)
-        source(cv, '本片解读；回顾 · 本系列《十年苹果》（卖掉的，是对价格、税和仓位的判断）', a, y=1462)
     # c5g：台积电在分散；2 纳米仍在新竹、高雄
     t0, t1 = S('c5g') - 0.45, CHE('ch5')
     a = A(t, t0, t1)
@@ -866,7 +867,7 @@ def shot_ch5(cv, t):
         if k2 > 0: cv.text('美国总投资（预计）$1650 亿', W / 2, 1330, 32, 'sans_bold', col=GOLD_L, a=a * k2 * (1 - eo((t - tb + 0.2) / 0.4) * 0.5))
         k3 = appear(t, 'c5g', '最先进的二纳米')
         if k3 > 0: chip(cv, '最先进的 2 纳米工厂：仍在新竹、高雄建设', W / 2, 1390, 30, a * k3, col=RED_X)
-        source(cv, '台积电 2025 年年报（亚利桑那、熊本第一座厂 2024 年底量产；2 纳米厂在新竹、高雄）；台积电新闻稿 2025-03-04；地图为位置示意', a, y=1462)
+        source(cv, '台积电 2025 年年报；台积电新闻稿（2025-03-04）', a, y=1462)
 
 
 # ======================================================================== 第六章：卖飞了吗
@@ -882,7 +883,7 @@ def shot_ch6(cv, t):
                    marks=[('2022-09', '买入季末', GOLD_L, t0 + 1.2), ('2023-03', '清仓', RED_X, t0 + 1.6), ('2026-11', '$365', GOLD_L, t0 + 2.6)])
         k2 = appear(t, 'c6a', '两百一十九亿', lead=0.15)
         if k2 > 0: cv.text('那 6000 万份 ≈ $219 亿（本片推算）', W / 2, 1360, 34, 'sans_bold', gold=True, a=a * k2)
-        source(cv, '台积电 ADR 月末收盘价（雅虎财经，未按分红调整）；本片推算：60,060,880 份 × 365.37 美元', a, y=1462)
+        source(cv, '雅虎财经（台积电 ADR 月末收盘价，未按分红调整）', a, y=1462)
     # c6b：结果 ≠ 判断
     t0, t1 = win2('c6b')
     a = A(t, t0, t1)
@@ -914,7 +915,7 @@ def shot_ch6(cv, t):
                 cv.text(c1, 470, y, 34 if j else 40, 'sans_bold', col=CREAM if j else GOLD_L, a=a * kk)
                 cv.text(c2, 820, y, 34 if j else 40, 'sans_bold', col=(GOLD_L if j != 3 else RED_X) if j else GOLD_L, a=a * (k2 if j >= 2 else kk))
                 if j: cv.line((110, y - 52), (970, y - 52), DIM, a * kk * 0.6, 1)
-        source(cv, '伯克希尔 2023 年信（BNSF：“an acceptable return on its purchase price”）；台积电 4Q25 业绩会（2025 年 ROE 35.4%）', a, y=1462)
+        source(cv, '伯克希尔 2023 年致股东信；台积电 2025 年四季度业绩会', a, y=1462)
     # c6d：能不能放心拿几十年
     t0, t1 = S('c6d') - 0.45, CHE('ch6')
     a = A(t, t0, t1)
@@ -944,7 +945,6 @@ def shot_ch7(cv, t):
         k = appear(t, 'c7a', '三件事')
         if k > 0: cv.text('从台积电这笔买卖里，带走三件事', W / 2, 890, 38, 'serif_black', gold=True, a=a * k)
         item_list(cv, t, a, LESSONS, [appear(t, 'c7b', '第一'), appear(t, 'c7c', '第二'), appear(t, 'c7d', '第三')], cur, y0=1000, dy=130)
-        source(cv, '本片总结', a, y=1462)
     # c7e：结语
     t0, t1 = S('c7e') - 0.45, S('p1') + 0.1
     a = A(t, t0, t1)
@@ -971,11 +971,11 @@ def shot_ch7(cv, t):
         vis(cv, t, t0, t1, ['fc_assembly', 'fc_line'], a)
         k = appear(t, 'p2', '下一期', lead=0.2)
         if k > 0:
-            chip(cv, '下期', W / 2, 890, 34, a * k, col=GOLD_L)
+            chip(cv, '下期', W / 2, 905, 34, a * k, col=GOLD_L)
             cv.text('精密铸件', W / 2, 1010, 120, 'serif_black', gold=True, a=a * appear(t, 'p2', '精密铸件', lead=0.2), glow=0.25)
             cv.text('PRECISION CASTPARTS', W / 2, 1110, 30, 'corm_med', col=GOLD, a=a * appear(t, 'p2', '精密铸件'), track=0.3)
         k2 = appear(t, 'p2', '同行里最好的公司')
         if k2 > 0: cv.text('同行里最好的公司，为什么也会买贵？', W / 2, 1230, 36, 'serif_black', col=CREAM, a=a * k2)
         k4 = eo((t - E('p2') - 0.2) / 0.5)
         if k4 > 0: cv.text(END_L, W / 2, END_Y, END_SZ, 'serif_black', gold=True, a=a * k4, glow=0.15)
-        source(cv, '伯克希尔 2020 年致股东信（“a fine company – the best in its business”）', a * 0.7 * (1 - k4), y=1462)
+        source(cv, '伯克希尔 2020 年致股东信', a * 0.7 * (1 - k4), y=1462)

@@ -19,7 +19,10 @@ RED_X = C(225, 70, 60)
 NAVY = C(70, 110, 190)
 
 
-def A(t, t0, t1, fi=0.4, fo=0.4): return env(t, t0, t1, fi, fo)
+def A(t, t0, t1, fi=0.4, fo=0.4):
+    e = env(t, t0, t1, fi, fo)
+    if e > 0: xf_block(t, t0, t1, fi, fo, e)       # 登记镜头包络：交叉淡化时文字先出后进（engine._xf_block_gate）
+    return e
 
 
 def CHE(cid):
@@ -59,7 +62,7 @@ def recap(cv, t, t0, t1, clip, label, a=1.0):
     chip(cv, '回顾 · ' + label, 90, 300, 28, al * k, col=GOLD_L, anchor='l')
 
 
-def gate_tag(cv, n, a, y=880):
+def gate_tag(cv, n, a, y=900):
     if a <= 0.004: return
     g, txt, en = GATES[n - 1]
     chip(cv, f'{g}：{txt}', W / 2, y, 30, a, col=GOLD_L)
@@ -90,7 +93,7 @@ def rating_ladder(cv, t, a, ks, x=W / 2, y0=930, dy=62, show_line=0.0):
         k = ks[min(j, len(ks) - 1)] if isinstance(ks, (list, tuple)) else ks
         k = eo(cl((k * 7 - j) / 1.0)) if not isinstance(ks, (list, tuple)) else k
         if k <= 0: continue
-        y = y0 + j * dy + (40 if not inv else 0)
+        y = y0 + j * dy + (70 if not inv else 0)
         w = 520 - j * 46
         col = GOLD if inv else RED_X * 0.85
         cv.rrect(x - w / 2, y - 24, x + w / 2, y + 24, 10, col * 0.22, a * k)
@@ -213,7 +216,7 @@ def shot_hook(cv, t):
         if k2 > 0: cv.text('每个工作日，30 个三A', W / 2, 1290, 44, 'serif_black', col=CREAM, a=a * k2)
         k3 = appear(t, 'h1', '同一家')
         if k3 > 0: chip(cv, '打分的，是同一家公司', W / 2, 1380, 32, a * k3, col=GOLD_L)
-        source(cv, 'FCIC 最终报告“结论”第 xxv 页（“In 2006 alone, Moody’s put its triple-A stamp of approval on 30 mortgage-related securities every working day.”）', a, y=1462)
+        source(cv, 'FCIC 最终报告（2011）', a, y=1462)
     # h2：房价崩盘；83% 最终被下调
     t0, t1 = win2('h2')
     a = A(t, t0, t1)
@@ -226,7 +229,7 @@ def shot_hook(cv, t):
         if k > 0:
             cv.text(counter(0, 83, t, WT('h2', '百分之八十三') - 0.15, 0.8, lambda v: f'{v:.0f}%'), W / 2, 1060, 190, 'oswald', col=RED_X, a=a * k, glow=0.15, scale=1.15 - 0.15 * k)
             cv.text('2006 年评为三A的房贷证券，最终被下调', W / 2, 1210, 34, 'sans_med', col=CREAM, a=a * k)
-        source(cv, 'FCIC 最终报告“结论”第 xxv 页（“83% of the mortgage securities rated triple-A that year ultimately were downgraded”）', a, y=1462)
+        source(cv, 'FCIC 最终报告（2011）', a, y=1462)
     # h3：关键齿轮；2017 年 8.64 亿美元和解
     t0, t1 = win2('h3')
     a = A(t, t0, t1)
@@ -244,7 +247,7 @@ def shot_hook(cv, t):
             money(cv, t, WT('h3', '八点六四亿'), '近 $8.64 亿', W / 2, 1050, 120, a, sub='和解金额')
             for j, s_ in enumerate(['美国司法部', '21 个州', '华盛顿特区']):
                 chip(cv, s_, W / 2 - 300 + j * 300, 1240, 32, a * eo((t - WT('h3', '美国司法部') - j * 0.25) / 0.35), col=CREAM)
-        source(cv, 'FCIC 最终报告“结论”（“essential cogs in the wheel of financial destruction”）；美国司法部新闻稿 17-070（2017-01-13）', a, y=1462)
+        source(cv, 'FCIC 最终报告（2011）；美国司法部（2017-01-13）', a, y=1462)
     # h4：生意也该完了？
     t0, t1 = win2('h4')
     a = A(t, t0, t1)
@@ -269,7 +272,7 @@ def shot_hook(cv, t):
                 gbar(cv, x0, y - 50, x0 + (x1 - x0) * 0.636 * e, y + 50, GOLD, a, horizontal=True, glow=0.2, sheen_t=t - WT('h5', '六十四美元'))
                 cv.text(counter(0, 63.6, t, WT('h5', '六十四美元') - 0.2, 0.9, lambda v: f'${v:.1f}'), x0 + (x1 - x0) * 0.636 * e / 2, y, 52, 'sans_bold', col=INK, a=a * e)
                 cv.text('调整后营业利润', x0 + (x1 - x0) * 0.318, y + 82, 28, 'sans_med', col=GOLD_L, a=a * e)
-        source(cv, '穆迪 2025 年全年业绩新闻稿（2026-02-18；MIS 调整后营业利润率 63.6%）', a, y=1462)
+        source(cv, '穆迪 2025 年业绩公告（2026-02-18）', a, y=1462)
     # h6：成本 2.48 亿 → 126 亿；阿贝尔第一封股东信点了名
     t0, t1 = win2('h6')
     a = A(t, t0, t1)
@@ -286,7 +289,7 @@ def shot_hook(cv, t):
                  ['A large portion of our portfolio is concentrated in', 'a small number of American companies such as Apple,',
                   'American Express, Coca-Cola, and Moody’s – businesses', 'we understand well … and expect will compound over decades.'],
                  cy=1120, w=960, size=27, hl='Moody’s', hl_t=WT('h6', '点了名') - 0.2, a=a)
-        source(cv, '伯克希尔 2025 年年报持股表（成本 248、市值 12,603，百万美元）；2025 年致股东信第 15 页（署名 Gregory E. Abel）', a, y=1462)
+        source(cv, '伯克希尔 2025 年年报；2025 年致股东信', a, y=1462)
     # h7：这家公司叫穆迪；凭什么？
     t0, t1 = S('h7') - 0.45, CH['title'][0] + 0.2
     a = A(t, t0, t1, 0.4, 0.25)
@@ -337,7 +340,7 @@ def shot_ch1(cv, t):
         if k2 > 0:
             cv.text(counter(0, 1300, t, WT('c1a', '一千三百') - 0.1, 0.8, lambda v: f'近 {v:,.0f} 只铁路债券'), W / 2, 1230, 46, 'sans_bold', col=GOLD_L, a=a * k2)
             cv.text('第一次用字母等级打分', W / 2, 1300, 30, 'sans_med', col=CREAM, a=a * appear(t, 'c1a', '字母等级'))
-        source(cv, 'Imperial College Business School；Wilson（2011）Financial History Review；NBER 工作论文（1909 年 4 月，近 1300 只铁路债券）', a, y=1462)
+        source(cv, 'Wilson（2011），Financial History Review；NBER 工作论文', a, y=1462)
     # c1b：铁路是最大的发债人；一个字母省了功夫
     t0, t1 = win2('c1b')
     a = A(t, t0, t1)
@@ -358,7 +361,6 @@ def shot_ch1(cv, t):
             cv.circle((780, 1110), 90, GOLD, a * k3, 4)
             cv.text('A', 780, 1110, 110, 'serif_black', gold=True, a=a * k3, glow=0.2, scale=1.2 - 0.2 * k3)
             cv.text('一个字母，省了功夫', 780, 1240, 28, 'sans_med', col=GOLD_L, a=a * k3)
-        source(cv, '同上（铁路是当时主要发债人）；“省了功夫”为本片解读', a, y=1462)
     # c1c：评级阶梯
     t0, t1 = win2('c1c')
     a = A(t, t0, t1)
@@ -366,8 +368,8 @@ def shot_ch1(cv, t):
         seq(cv, t, t0, t1, ['bond_cert'], cy=WCY, h=WH, a=a, cap='债券凭证（1941 年影片）')
         k = eo((t - WT('c1c', '字母越分越细') + 0.1) / 1.6)
         rating_ladder(cv, t, a, k, y0=950, dy=58, show_line=appear(t, 'c1c', '投机级'))
-        chip(cv, '标普 · 惠誉', W / 2, 875, 26, a * appear(t, 'c1c', '标普'), col=CREAM)
-        source(cv, 'Poor’s 1916 年、Fitch 1924 年开始出售评级；评级符号为示意（括号内为穆迪写法）', a, y=1462)
+        chip(cv, '标普 · 惠誉', W / 2, 900, 26, a * appear(t, 'c1c', '标普'), col=CREAM)
+        source(cv, 'Lawrence J. White《评级机构简史》', a, y=1462)
     # c1d：投资人付费 → 发行人付费
     t0, t1 = win2('c1d')
     a = A(t, t0, t1)
@@ -387,7 +389,7 @@ def shot_ch1(cv, t):
             if kf > 0:
                 cv.glow_dot((250, 1080), 120, RED_X, a * math.exp(-max(t - tf, 0) * 3) * 0.6)
                 cv.text('付钱的人变了', W / 2, 1250, 40, 'serif_black', col=RED_X, a=a * kf)
-        source(cv, 'Lawrence J. White，Mercatus 政策简报《A Brief History of Credit Rating Agencies》；White 2009 年参议院证词', a, y=1462)
+        source(cv, 'Lawrence J. White《评级机构简史》', a, y=1462)
     # c1e：1975 年 NRSRO
     t0, t1 = win2('c1e')
     a = A(t, t0, t1)
@@ -398,7 +400,7 @@ def shot_ch1(cv, t):
         chip(cv, '美国证监会：“全国认可的统计评级组织”（NRSRO）', W / 2, 1120, 30, a * appear(t, 'c1e', '全国认可'), col=CREAM)
         k2 = appear(t, 'c1e', '直接引用')
         if k2 > 0: cv.text('监管规则，开始直接引用它们的评级', W / 2, 1230, 38, 'serif_black', gold=True, a=a * k2)
-        source(cv, '同上（1975 年 SEC 券商净资本规则引入 NRSRO，原有三家直接获认可）', a, y=1462)
+        source(cv, 'Lawrence J. White《评级机构简史》', a, y=1462)
     # c1f：两块生意
     t0, t1 = win2('c1f')
     a = A(t, t0, t1)
@@ -408,9 +410,9 @@ def shot_ch1(cv, t):
         chip(cv, '2025 年对外收入', W / 2, 900, 28, a * appear(t, 'c1f', '两块生意'), col=GOLD)
         hbar(cv, t, [('评级', 41.19, WT('c1f', '一块是评级'), GOLD), ('数据与分析', 35.99, WT('c1f', '另一块'), NAVY)], a,
              x0=320, x1=820, y0=1010, dy=130, vmax=45, fmt=lambda v: f'${v:.0f} 亿', size=44, lab=34)
-        k = appear(t, 'c1f', '订阅收入')
+        k = appear(t, 'c1f', '订阅收入', lead=0.8)
         if k > 0: chip(cv, '数据与分析：96% 是订阅等经常性收入', W / 2, 1260, 28, a * k, col=CREAM)
-        source(cv, '穆迪 2025 年全年业绩新闻稿（MIS 对外营收 41.19 亿美元，MA 对外营收 35.99 亿美元，MA 经常性收入 96%）', a, y=1462)
+        source(cv, '穆迪 2025 年业绩公告（2026-02-18）', a, y=1462)
     # c1g：三分之二来自新债首次评级
     t0, t1 = S('c1g') - 0.45, CHE('ch1')
     a = A(t, t0, t1)
@@ -422,7 +424,7 @@ def shot_ch1(cv, t):
                       label='2025 年评级收入', total_txt='')
         k2 = appear(t, 'c1g', '发债多的')
         if k2 > 0: cv.text('发债多的年份，赚得多；发债少，就少', W / 2, 1250, 36, 'serif_black', col=CREAM, a=a * k2)
-        source(cv, '穆迪 2025 年全年业绩新闻稿表 6（MIS 交易性收入占 67%）', a, y=1462)
+        source(cv, '穆迪 2025 年业绩公告（2026-02-18）', a, y=1462)
 
 
 # ======================================================================== 第二章：他看中了什么
@@ -439,7 +441,7 @@ def shot_ch2(cv, t):
             chip(cv, '2000 年初', W / 2 + 170, 1100, 40, a * appear(t, 'c2a', '二零零零年初'), col=GOLD_L)
         k2 = appear(t, 'c2a', '邓白氏')
         if k2 > 0: cv.text('买入邓白氏公司（Dun & Bradstreet）', W / 2, 1220, 40, 'serif_black', gold=True, a=a * k2)
-        source(cv, 'FCIC 访谈巴菲特录音（2010-05-26）：“in 1999 and in February of 2000 you invested in Dun and Bradstreet.” “That’s correct.”', a, y=1462)
+        source(cv, 'FCIC 访谈巴菲特录音（2010-05-26）', a, y=1462)
     # c2b：2000-09-30 拆分，原公司改名穆迪，约 15%
     t0, t1 = win2('c2b')
     a = A(t, t0, t1)
@@ -455,7 +457,7 @@ def shot_ch2(cv, t):
             flow_box(cv, 780, 1210, '穆迪', a * ks * appear(t, 'c2b', '改名叫穆迪'), col=GOLD, sub='原来的公司改名')
         k = appear(t, 'c2b', '百分之十五')
         if k > 0: chip(cv, '伯克希尔：约 15%', 780, 1320, 32, a * k, col=GOLD_L)
-        source(cv, '邓白氏 2000 年 10-K405（2000-09-30 完成分拆，原公司更名为 Moody’s Corporation）；伯克希尔 2008 年信（“We purchased 15% of Moody’s”）', a, y=1462)
+        source(cv, '邓白氏 2000 年年报；伯克希尔 2008 年致股东信', a, y=1462)
     # c2c：尽职调查？没有团队、自己分析、没见过任何人
     t0, t1 = win2('c2c')
     a = A(t, t0, t1)
@@ -469,7 +471,7 @@ def shot_ch2(cv, t):
         for j, (s, w) in enumerate((('没有团队', '没有团队'), ('分析都自己做', '分析都是'), ('没见过任何人', '也没见过'))):
             kk = appear(t, 'c2c', w)
             if kk > 0: chip(cv, s, W / 2 - 320 + j * 320, 1150 + 14 * (1 - kk), 38, a * kk, col=GOLD_L)
-        source(cv, 'FCIC 访谈巴菲特录音（“There is no staff. I make all the investment decisions and I do all my own analysis … I never met with anybody.”）', a, y=1462)
+        source(cv, 'FCIC 访谈巴菲特录音（2010-05-26）', a, y=1462)
     # c2d：引出原声（定价权）
     t0, t1 = S('c2d') - 0.45, S('c2d') + SEG['c2d']['dur'] + 0.6
     a = A(t, t0, t1, 0.4, 0.3)
@@ -488,7 +490,6 @@ def shot_ch2(cv, t):
             cv.text('定价权', W / 2 - 200, 1060, 64, 'serif_black', gold=True, a=a * k)
             arrow(cv, (W / 2 - 80, 1060), (W / 2 + 40, 1060), a * appear(t, 'c2e', '来自'), col=GOLD)
             cv.text('顾客的喜爱', W / 2 + 190, 1060, 56, 'serif_black', col=CREAM, a=a * appear(t, 'c2e', '顾客的喜爱'))
-        source(cv, '本系列《一盒糖的学费》（喜诗糖果）', a, y=1462)
     # c2f：从两边看：股东 + 顾客
     t0, t1 = S('c2f') - 0.45, S('c2f') + SEG['c2f']['dur'] + 0.6
     a = A(t, t0, t1, 0.4, 0.3)
@@ -505,7 +506,7 @@ def shot_ch2(cv, t):
             arrow(cv, (W / 2 - 80, 1110), (400, 1110), a * k2, col=GOLD); arrow(cv, (W / 2 + 80, 1110), (660, 1110), a * appear(t, 'c2f', '也要找'), col=RED_X)
         k3 = appear(t, 'c2f', '两边看')
         if k3 > 0: cv.text('从两边看', W / 2, 1260, 40, 'sans_bold', col=GOLD_L, a=a * k3)
-        source(cv, 'FCIC 访谈巴菲特录音（“we’re a customer of Moody’s too so I see this from both sides”）', a, y=1462)
+        source(cv, 'FCIC 访谈巴菲特录音（2010-05-26）', a, y=1462)
     # c2g：不情愿，却离不开；非凡的生意不需要很好的管理
     t0, t1 = win2('c2g')
     a = A(t, t0, t1)
@@ -521,7 +522,7 @@ def shot_ch2(cv, t):
             cv.text('却离不开', W / 2 + 160, 1040, 70, 'serif_black', gold=True, a=a * appear(t, 'c2g', '离不开') * (1 - kq), glow=0.15)
             big_q(cv, t, '管理层要紧吗？', 1170, WT('c2g', '管理层要紧吗'), 48, a * (1 - kq), col=CREAM)
         qcard(cv, 'qmgmt', t, tq - 0.2, t1, cy=1110, en=34, cn=44, a=a, typing=1.0, w=920)
-        source(cv, 'FCIC 访谈巴菲特录音（“I’m not making any reference to Moody’s management, I didn’t know them”；“the extraordinary business does not require good management”）', a, y=1462)
+        source(cv, 'FCIC 访谈巴菲特录音（2010-05-26）', a, y=1462)
     # c2h：没进过办公室、没打过电话、没要过董事席位
     t0, t1 = S('c2h') - 0.45, CHE('ch2')
     a = A(t, t0, t1)
@@ -533,7 +534,7 @@ def shot_ch2(cv, t):
             y = 990 + j * 110
             cv.text(s, W / 2 + 40, y, 48, 'serif_black', col=CREAM, a=a * kk)
             cross(cv, W / 2 - text_size(s, 'serif_black', 48)[0] / 2 - 20, y, 22, a * eo((t - WT('c2h', w) - 0.15) / 0.25), th=7)
-        source(cv, 'FCIC 访谈巴菲特录音（“I’d never been in Moody’s offices. I don’t think I’ve ever initiated a call to them.”；董事席位：“No, I have no interest in it.”）', a, y=1462)
+        source(cv, 'FCIC 访谈巴菲特录音（2010-05-26）', a, y=1462)
 
 
 # ======================================================================== 第三章：护城河
@@ -545,14 +546,13 @@ def shot_ch3(cv, t):
         seq(cv, t, t0, t1, ['ny_floor2'], cy=WCY, h=WH, a=a, cap='纽约证券交易所交易大厅（资料片）')
         big_q(cv, t, '顾客离不开，算不算护城河？', 920, WT('c3a', '顾客离不开'), 48, a, col=CREAM)
         two_gates(cv, t, a, [appear(t, 'c3a', '第一'), appear(t, 'c3a', '第二')], y=1130)
-        source(cv, '本片分析框架（与第一季、内布拉斯加家具城一期相同的两关标准）', a, y=1462)
     # c3b：第一关：10 家，三家占 94% / 92%
     t0, t1 = win2('c3b')
     a = A(t, t0, t1)
     if a > 0:
         n, cap = ph(['c_nyse_floor'], 'ny_floor', '纽约证券交易所交易大厅（Carol M. Highsmith 摄）', '纽约证券交易所交易大厅（资料片）')
         window(cv, t, t0, t1, [n], cap, a)
-        gate_tag(cv, 1, a * appear(t, 'c3b', '第一关'), y=880)
+        gate_tag(cv, 1, a * appear(t, 'c3b', '第一关'), y=900)
         k = appear(t, 'c3b', '一共十家')
         if k > 0:
             for j in range(10):
@@ -568,25 +568,25 @@ def shot_ch3(cv, t):
         k3 = appear(t, 'c3b', '收入')
         if k3 > 0:
             stack_bar(cv, t, WT('c3b', '收入') - 0.1, a * k3, 1300, [('三家大机构', 91.9, GOLD), ('其余', 8.1, GREY)], label='收入（2023 财年）', total_txt='92%')
-        source(cv, 'SEC 评级办公室 NRSRO 年度报告（2025 年 1 月）Chart 1、Chart 3（截至 2023-12-31）、Chart 12（2023 财年）', a, y=1462)
+        source(cv, 'SEC《NRSRO 年度报告》（2025 年 1 月）', a, y=1462)
     # c3c：赚钱的本事：几乎是无穷大
     t0, t1 = win2('c3c')
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['ny_floor'], cy=WCY, h=WH, a=a, cap='纽约证券交易所交易大厅（资料片）')
-        gate_tag(cv, 1, a, y=880)
+        gate_tag(cv, 1, a, y=900)
         k = appear(t, 'c3c', '无穷大', lead=0.25)
         if k > 0:
             cv.text('∞', W / 2, 1040, 200, 'serif_black', gold=True, a=a * k, glow=0.25, scale=1.2 - 0.2 * k)
             cv.text('“huge returns on tangible assets, almost infinite”', W / 2, 1190, 30, 'corm_med', col=CREAM, a=a * k)
             cv.text('有形资产回报，几乎是无穷大', W / 2, 1250, 36, 'sans_bold', col=GOLD_L, a=a * k)
-        source(cv, 'FCIC 访谈巴菲特录音（“huge returns on tangible assets, almost infinite”）', a, y=1462)
+        source(cv, 'FCIC 访谈巴菲特录音（2010-05-26）', a, y=1462)
     # c3d：第二关：付钱的是发债公司，说了算的是买债的人
     t0, t1 = win2('c3d')
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['cx_floor'], cy=WCY, h=WH, a=a, cap='交易所交易大厅（1941 年影片）')
-        gate_tag(cv, 2, a * appear(t, 'c3d', '第二关'), y=880)
+        gate_tag(cv, 2, a * appear(t, 'c3d', '第二关'), y=900)
         k = appear(t, 'c3d', '付钱的是')
         if k > 0:
             flow_box(cv, 220, 1090, '发债公司', a * k, col=RED_X, sub='付钱', w=250)
@@ -597,27 +597,27 @@ def shot_ch3(cv, t):
             flow_box(cv, 860, 1090, '买债的人', a * k2, col=GOLD_L, sub='说了算', w=250)
             arrow(cv, (630, 1090), (730, 1090), a * k2, col=GOLD)
             cv.text('谁付钱 ≠ 谁说了算', W / 2, 1240, 46, 'serif_black', gold=True, a=a * k2, glow=0.12)
-        source(cv, '本片解读（依据 SEC 评级办公室 2025 年报告第 35 页“investor acceptance”一段）', a, y=1462)
+        source(cv, 'SEC《NRSRO 年度报告》（2025 年 1 月）', a, y=1462)
     # c3e：投资规定、指数规则点名要这三家
     t0, t1 = win2('c3e')
     a = A(t, t0, t1)
     if a > 0:
         seq(cv, t, t0, t1, ['cx_board'], cy=WCY, h=WH, a=a, cap='交易所报价（1941 年影片）')
-        gate_tag(cv, 2, a, y=880)
+        gate_tag(cv, 2, a, y=900)
         doc_page(cv, t, t0 + 0.2, t1, 'SEC OFFICE OF CREDIT RATINGS · STAFF REPORT · JAN 2025',
                  ['It is common for these types of contracts and', 'guidelines to require the use of ratings of', 'specified NRSROs … many of these guidelines refer to',
                   'the ratings from the large NRSROs by name.'], cy=1080, w=960, size=27, hl='by name', hl_t=WT('c3e', '点名') - 0.2, a=a)
-        k = appear(t, 'c3e', '不好卖')
+        k = appear(t, 'c3e', '找别家')
         if k > 0: cv.text('找别家打分，债就不好卖', W / 2, 1320, 40, 'serif_black', col=RED_X, a=a * k)
-        source(cv, 'SEC 评级办公室 NRSRO 年度报告（2025 年 1 月）第 35–36 页（投资指引、指数入选规则）', a, y=1462)
+        source(cv, 'SEC《NRSRO 年度报告》（2025 年 1 月）', a, y=1462)
     # c3f：SEC 承认进入壁垒；引出原声
     t0, t1 = S('c3f') - 0.45, S('c3f') + SEG['c3f']['dur'] + 0.6
     a = A(t, t0, t1, 0.4, 0.3)
     if a > 0:
         seq(cv, t, t0, t1, ['ny_floor'], cy=WCY, h=WH, a=a, cap='纽约证券交易所交易大厅（资料片）')
-        gate_tag(cv, 2, a, y=880)
+        gate_tag(cv, 2, a, y=900)
         qcard(cv, 'qbarrier', t, t0 + 0.2, t1, cy=1100, en=34, cn=42, a=a, typing=1.0, w=920)
-        source(cv, 'SEC 评级办公室 NRSRO 年度报告（2025 年 1 月）第 35 页', a, y=1462)
+        source(cv, 'SEC《NRSRO 年度报告》（2025 年 1 月）', a, y=1462)
     # c3g：降一半价换不来信任；大家都认它；监管帮了大忙
     t0, t1 = S('c3g') - 0.45, CHE('ch3')
     a = A(t, t0, t1)
@@ -635,7 +635,7 @@ def shot_ch3(cv, t):
             cv.text('护城河 ≠ 一纸牌照', W / 2, 990, 44, 'sans_bold', col=GREY, a=a * kk)
             cv.text('几十年攒下的“大家都认它”', W / 2, 1100, 58, 'serif_black', gold=True, a=a * appear(t, 'c3g', '大家都认它'), glow=0.2)
             chip(cv, '巴菲特：监管拿它们当标准，帮了大忙', W / 2, 1240, 30, a * appear(t, 'c3g', '监管拿'), col=CREAM)
-        source(cv, '本片解读；FCIC 访谈巴菲特录音（“it’s assisted by the fact that the two of them became the standard for regulators”）', a, y=1462)
+        source(cv, 'FCIC 访谈巴菲特录音（2010-05-26）', a, y=1462)
 
 
 # ======================================================================== 第四章：关键齿轮
@@ -647,7 +647,7 @@ def shot_ch4(cv, t):
         n, cap = ph(['c_foreclosure2', 'c_foreclosure'], 'cx_quote', '止赎房屋（金融危机期间）', '交易所报价板（1941 年影片）')
         window(cv, t, t0, t1, [n], cap, a)
         big_q(cv, t, '“大家都认它”', 1000, WT('c4a', '大家都认它'), 56, a, col=CREAM)
-        big_q(cv, t, '差点让它栽了大跟头', 1110, WT('c4a', '大跟头'), 60, a, col=RED_X)
+        big_q(cv, t, '差点让它栽了大跟头', 1110, WT('c4a', '差点'), 60, a, col=RED_X)
     # c4b：房贷 → 打包证券 → 评级 → 好卖
     t0, t1 = win2('c4b')
     a = A(t, t0, t1)
@@ -672,7 +672,7 @@ def shot_ch4(cv, t):
             cv.text('三A', 830, 1060, 44, 'sans_bold', col=GOLD_L, a=a * appear(t, 'c4b', '拿到三A'), glow=0.2)
         k4 = appear(t, 'c4b', '才好卖')
         if k4 > 0: cv.text('拿到三A，才好卖', W / 2, 1260, 44, 'serif_black', gold=True, a=a * k4)
-        source(cv, 'FCIC 最终报告“结论”（“could not have been marketed and sold without their seal of approval”）；流程为示意', a, y=1462)
+        source(cv, 'FCIC 最终报告（2011）', a, y=1462)
     # c4c：2000–2007 年近 4.5 万只三A，对比 2010 年初只有 6 家公司拿到三A
     t0, t1 = win2('c4c')
     a = A(t, t0, t1)
@@ -689,7 +689,7 @@ def shot_ch4(cv, t):
             cv.text('6', 790, 1010, 150, 'oswald', col=RED_X, a=a * k2, glow=0.15, scale=1.25 - 0.25 * k2)
             cv.text('家美国私营公司拿到三A', 790, 1100, 30, 'sans_med', col=CREAM, a=a * k2)
             cv.text('2010 年初', 790, 1145, 24, 'sans_light', col=GREY, a=a * k2)
-        source(cv, 'FCIC 最终报告“结论”第 xxv 页（“nearly 45,000 mortgage-related securities as triple-A … six private-sector companies … in early 2010”）', a, y=1462)
+        source(cv, 'FCIC 最终报告（2011）', a, y=1462)
     # c4d：委员会列出的原因
     t0, t1 = win2('c4d')
     a = A(t, t0, t1)
@@ -704,7 +704,7 @@ def shot_ch4(cv, t):
             cv.rrect(x - 220, y - 50, x + 220, y + 50, 14, (0.10, 0.05, 0.05), a * kk * 0.9)
             cv.rrect(x - 220, y - 50, x + 220, y + 50, 14, RED_X, a * kk * 0.8, fill=False, th=2)
             cv.text(s, x, y, 34, 'sans_bold', col=CREAM, a=a * kk)
-        source(cv, 'FCIC 最终报告“结论”（“the flawed computer models, the pressure from financial firms that paid for the ratings, the relentless drive for market share … the absence of meaningful public oversight”）', a, y=1462)
+        source(cv, 'FCIC 最终报告（2011）', a, y=1462)
     # c4e：巴菲特：同一个错觉（引出原声）
     t0, t1 = S('c4e') - 0.45, S('c4e') + SEG['c4e']['dur'] + 0.6
     a = A(t, t0, t1, 0.4, 0.3)
@@ -726,8 +726,8 @@ def shot_ch4(cv, t):
                         marks=[('2007-02', 'high', '$76', WT('c4f', '七十六美元')), ('2009-03', 'low', '$15.6', WT('c4f', '十五点六美元'))], dur=2.4)
         k2 = appear(t, 'c4f', '八成', lead=0.2)
         if k2 > 0: cv.text('−80%', 840, 960, 80, 'oswald', col=RED_X, a=a * k2, glow=0.15, scale=1.2 - 0.2 * k2)
-        chip(cv, '2007 年夏起：大批下调评级', W / 2, 880, 26, a * appear(t, 'c4f', '大批下调') * (1 - k), col=CREAM)
-        source(cv, '雅虎财经 MCO 月线（按拆股调整；2007-02 最高 76.09，2009-03 最低 15.57）；FCIC 访谈（2007 年 7 月起大批下调）', a, y=1462)
+        chip(cv, '2007 年夏起：大批下调评级', W / 2, 900, 26, a * appear(t, 'c4f', '大批下调') * (1 - k), col=CREAM)
+        source(cv, 'MCO 股价月线（雅虎财经，按拆股调整）', a, y=1462)
     # c4g：多德-弗兰克；和解承认关键事实
     t0, t1 = S('c4g') - 0.45, CHE('ch4')
     a = A(t, t0, t1)
@@ -744,7 +744,7 @@ def shot_ch4(cv, t):
             cv.text('2017', 820, 1000, 80, 'oswald', col=GOLD_L, a=a * k2)
             cv.text('近 8.64 亿美元和解', 820, 1080, 26, 'sans_bold', col=CREAM, a=a * k2)
             cv.text('穆迪承认了关键事实', 820, 1125, 22, 'sans_light', col=GREY, a=a * appear(t, 'c4g', '承认'))
-        source(cv, '多德-弗兰克法案第 939A 条；美国司法部新闻稿 17-070（“a Statement of Facts in which Moody’s acknowledges key aspects of its conduct”）', a, y=1462)
+        source(cv, '多德-弗兰克法案第 939A 条；美国司法部（2017-01-13）', a, y=1462)
 
 
 # ======================================================================== 第五章：信誉崩了，生意还在
@@ -770,10 +770,10 @@ def shot_ch5(cv, t):
         if k > 0: cv.text('没有。', W / 2, 920, 64, 'serif_black', gold=True, a=a * k, glow=0.2)
         tb = WT('c5b', '三家大机构')
         vbars(cv, t, [(y, v, tb + 0.15 * j, GOLD if y in ('2020', '2023') else GOLD * 0.6, None) for j, (y, v) in enumerate(BIG3)], a * appear(t, 'c5b', '三家大机构'),
-              x0=200, x1=880, base=1340, hmax=300, fmt=lambda v: f'{v:.1f}%', size=36, lab=26)
+              x0=200, x1=880, base=1340, hmax=240, fmt=lambda v: f'{v:.1f}%', size=36, lab=26)
         k2 = appear(t, 'c5b', '两个百分点')
         if k2 > 0: chip(cv, '三家大机构的收入份额 · 只降了约 2 个百分点', W / 2, 1010, 26, a * k2, col=CREAM)
-        source(cv, 'SEC 评级办公室 NRSRO 年度报告（2025 年 1 月）Chart 12（Large NRSROs 收入份额）', a, y=1462)
+        source(cv, 'SEC《NRSRO 年度报告》（2025 年 1 月）', a, y=1462)
     # c5c：中型机构 5.1% → 6.7%
     t0, t1 = win2('c5c')
     a = A(t, t0, t1)
@@ -784,8 +784,8 @@ def shot_ch5(cv, t):
               x0=200, x1=880, base=1300, hmax=260, fmt=lambda v: f'{v:.1f}%', size=36, lab=26)
         k = appear(t, 'c5c', '大局没变')
         if k > 0: cv.text('在追，可大局没变', W / 2, 940, 48, 'serif_black', col=CREAM, a=a * k)
-        chip(cv, '中型评级机构的收入份额', W / 2, 880, 26, a * appear(t, 'c5c', '中型'), col=NAVY * 1.4)
-        source(cv, 'SEC 评级办公室 NRSRO 年度报告（2025 年 1 月）Chart 12（Medium NRSROs 收入份额）', a, y=1462)
+        chip(cv, '中型评级机构的收入份额', W / 2, 900, 26, a * appear(t, 'c5c', '中型'), col=NAVY * 1.4)
+        source(cv, 'SEC《NRSRO 年度报告》（2025 年 1 月）', a, y=1462)
     # c5d：回顾可口可乐：护城河被攻破
     t0, t1 = win2('c5d')
     a = A(t, t0, t1)
@@ -795,7 +795,6 @@ def shot_ch5(cv, t):
         if k > 0:
             cv.text('信誉：被攻破了', W / 2, 1020, 52, 'serif_black', col=RED_X, a=a * k)
             cv.text('护城河：还在', W / 2, 1140, 64, 'serif_black', gold=True, a=a * appear(t, 'c5d', '护城河却还在'), glow=0.2)
-        source(cv, '本系列《38年一股未卖》（可口可乐）；本片解读', a, y=1462)
     # c5e：2009 年卖出一部分
     t0, t1 = win2('c5e')
     a = A(t, t0, t1)
@@ -809,7 +808,7 @@ def shot_ch5(cv, t):
         if k2 > 0:
             flow_box(cv, 790, 1100, '年底', a * k2, col=GOLD, sub='为一笔大收购筹钱', w=360, h=110)
             cv.text('?', 790, 1210, 56, 'serif_black', col=GOLD_L, a=a * k2)
-        source(cv, '伯克希尔 2009 年信（“In 2009, our largest sales were in ConocoPhillips, Moody’s …”）', a, y=1462)
+        source(cv, '伯克希尔 2009 年致股东信', a, y=1462)
     # c5f：引出原声（没卖的错）
     t0, t1 = S('c5f') - 0.45, S('c5f') + SEG['c5f']['dur'] + 0.6
     a = A(t, t0, t1, 0.4, 0.3)
@@ -826,8 +825,8 @@ def shot_ch5(cv, t):
         if k > 0: cv.text('错在：涨到很高时没卖', W / 2, 920, 44, 'serif_black', col=CREAM, a=a * k)
         tb = WT('c5g', '到二零一三年')
         vbars(cv, t, [('2007 年底', 4800, tb - 0.4, GOLD * 0.6, '占 19.1%'), ('2013 年底', 2467, tb + 0.3, GOLD, '占 11.5%'), ('2025 年底', 2467, WT('c5g', '一股没动'), GOLD_L, '占 13.9%')],
-              a * appear(t, 'c5g', '到二零一三年', lead=0.5), x0=200, x1=880, base=1340, hmax=300, fmt=lambda v: f'{v:,.0f} 万股', size=32, lab=26)
-        source(cv, '伯克希尔 2007、2013 年信持股表；2025 年年报持股表（24,669,778 股，13.9%）', a, y=1462)
+              a * appear(t, 'c5g', '到二零一三年', lead=0.5), x0=200, x1=880, base=1340, hmax=230, fmt=lambda v: f'{v:,.0f} 万股', size=32, lab=26)
+        source(cv, '伯克希尔 2007、2013 年致股东信；2025 年年报', a, y=1462)
     # c5h：回购替股东增持：11.5% → 13.9%（回顾苹果）
     t0, t1 = win2('c5h')
     a = A(t, t0, t1)
@@ -842,21 +841,21 @@ def shot_ch5(cv, t):
             gauge(cv, 330, 1110, 120, lerp(0.115, 0.139, eexp((t - WT('c5h', '百分之十三点九') + 0.2) / 0.9)), a * k, label='伯克希尔持股比例', fmt='{:.1f}%', size=50)
             cv.text('没花一分钱', 780, 1050, 52, 'serif_black', gold=True, a=a * appear(t, 'c5h', '没花一分钱'))
             cv.text('2013 年 11.5% → 2025 年 13.9%', 780, 1140, 30, 'sans_med', col=CREAM, a=a * appear(t, 'c5h', '百分之十三点九'))
-        source(cv, '伯克希尔 2013 年信持股表（11.5%）；2025 年年报持股表（13.9%）；本系列《十年苹果》（苹果）', a, y=1462)
+        source(cv, '伯克希尔 2013 年致股东信；2025 年年报', a, y=1462)
     # c5i：成本 2.48 亿，市值 126 亿，约 51 倍；分红 9300 万
     t0, t1 = S('c5i') - 0.45, CHE('ch5')
     a = A(t, t0, t1)
     if a > 0:
         n, cap = ph(['c_7wtc'], 'ny_floor', '纽约世贸中心七号楼：穆迪总部所在', '纽约证券交易所交易大厅（资料片）')
         window(cv, t, t0, t1, [n], cap, a)
-        chip(cv, '2025 年底 · 这部分持股', W / 2, 890, 28, a * appear(t, 'c5i', '二零二五年底'), col=GOLD)
+        chip(cv, '2025 年底 · 这部分持股', W / 2, 905, 28, a * appear(t, 'c5i', '二零二五年底'), col=GOLD)
         vbars(cv, t, [('成本', 2.48, WT('c5i', '成本'), GREY, None), ('市值', 126.03, WT('c5i', '一百二十六亿'), GOLD, None)], a,
               x0=250, x1=830, base=1330, hmax=340, fmt=lambda v: f'${v:,.2f} 亿' if v < 10 else f'${v:,.0f} 亿', size=40, lab=28)
         k = appear(t, 'c5i', '五十一倍', lead=0.2)
         if k > 0: cv.text('≈51×', 850, 990, 80, 'oswald', col=GOLD_L, a=a * k, glow=0.2, scale=1.2 - 0.2 * k)
         k2 = appear(t, 'c5i', '分红')
         if k2 > 0: chip(cv, '2025 年分红：$9300 万', 300, 990, 30, a * k2, col=CREAM)
-        source(cv, '伯克希尔 2025 年年报持股表（成本 248、市值 12,603、分红 93，百万美元）；51 倍为本片推算（不含已卖出部分与历年分红）', a, y=1462)
+        source(cv, '伯克希尔 2025 年年报（51 倍为本片推算）', a, y=1462)
 
 
 # ======================================================================== 第六章：还能好多久
@@ -883,9 +882,7 @@ def shot_ch6(cv, t):
             n, cap = ph(['c_7wtc'], 'ny_floor', '纽约世贸中心七号楼：穆迪总部所在', '纽约证券交易所交易大厅（资料片）')
             window(cv, t, S('c6d') - 0.45, t1, [n], cap, a)
         item_list(cv, t, a, RISKS, ks, cur, col=RED_X * 1.1)
-    src = {0: 'FCIC 最终报告“结论”（付费方施压）；发行人付费模式至今未变（SEC 评级办公室 2025 年报告）',
-           1: '穆迪 2025 年全年业绩新闻稿（MIS 交易性收入占 67%；MA 经常性收入占 96%）；周期影响为本片解读',
-           2: 'FCIC 访谈巴菲特录音（“It’s a natural duopoly to some extent, now that may get changed”）；SEC 2025 年报告 Chart 12'}.get(cur, '本片过渡')
+    src = {0: 'FCIC 最终报告（2011）；SEC《NRSRO 年度报告》（2025 年 1 月）', 1: '穆迪 2025 年业绩公告（2026-02-18）', 2: 'FCIC 访谈巴菲特录音（2010-05-26）；SEC《NRSRO 年度报告》（2025 年 1 月）'}.get(cur, '')
     source(cv, src, a, y=1462)
 
 
@@ -911,8 +908,6 @@ def shot_ch7(cv, t):
         k = appear(t, 'c7a', '三件事')
         if k > 0: cv.text('从穆迪身上，带走三件事', W / 2, 890, 40, 'serif_black', gold=True, a=a * k)
         item_list(cv, t, a, LESSONS, [appear(t, 'c7b', '第一'), appear(t, 'c7c', '第二'), appear(t, 'c7d', '第三')], cur, y0=1000, dy=130)
-        source(cv, {0: '本系列 · 喜诗糖果；FCIC 访谈“unwilling customer”（本片解读）', 1: 'SEC 2025 年报告 Chart 12；多德-弗兰克法案第 939A 条（本片解读）',
-                    2: 'MCO 月线；FCIC 访谈；伯克希尔 2025 年年报持股表（本片解读）'}.get(cur, '本片总结'), a, y=1462)
     # c7e：结语
     t0, t1 = S('c7e') - 0.45, S('p1') + 0.1
     a = A(t, t0, t1)
@@ -935,18 +930,18 @@ def shot_ch7(cv, t):
             seq(cv, t, t0, tl + 0.3, ['rr_loco'], cy=WCY, h=WH, a=a, cap='蒸汽机车牵引货车（1898 年影片）')
         if n and t >= tl - 0.45:
             photo_win(cv, n, t, tl - 0.45, t1, cy=WCY, h=WH, a=a, cap='约翰·穆迪 1904 年著作中的美国铁路集团图')
-        chip(cv, '下期线索', W / 2, 890, 30, a * appear(t, 'p1', '线索'), col=GOLD_L)
+        chip(cv, '下期线索', W / 2, 905, 30, a * appear(t, 'p1', '线索'), col=GOLD_L)
         k = appear(t, 'p1', '铁路债券')
         if k > 0:
-            cv.text('1909', 260, 1010, 80, 'oswald', col=GOLD_L, a=a * k)
-            cv.text('穆迪最早打分的：铁路债券', 260, 1090, 26, 'sans_bold', col=CREAM, a=a * k)
+            cv.text('1909', 260, 990, 80, 'oswald', col=GOLD_L, a=a * k)
+            cv.text('穆迪最早打分的：铁路债券', 260, 1066, 26, 'sans_bold', col=CREAM, a=a * k)
         k2 = appear(t, 'p1', '二零零九年')
         if k2 > 0:
-            cv.text('2009', 820, 1010, 80, 'oswald', col=GOLD_L, a=a * k2)
-            cv.text('卖掉一部分穆迪', 820, 1090, 26, 'sans_bold', col=CREAM, a=a * k2)
-            cv.text('为买下一家铁路公司筹钱', 820, 1135, 24, 'sans_light', col=GOLD_L, a=a * appear(t, 'p1', '铁路公司'))
+            cv.text('2009', 820, 990, 80, 'oswald', col=GOLD_L, a=a * k2)
+            cv.text('卖掉一部分穆迪', 820, 1066, 26, 'sans_bold', col=CREAM, a=a * k2)
+            cv.text('为买下一家铁路公司筹钱', 820, 1104, 24, 'sans_light', col=GOLD_L, a=a * appear(t, 'p1', '铁路公司'))
         qcard(cv, 'qsales', t, WT('p1', '铁路公司') - 0.1, t1, cy=1290, en=24, cn=30, a=a, typing=0.8, w=900)
-        source(cv, '1909 年铁路债券评级（Imperial College 等）；伯克希尔 2009 年信（“in anticipation of our BNSF purchase”）', a, y=1462)
+        source(cv, '伯克希尔 2009 年致股东信', a, y=1462)
     # p2：下期预告 BNSF
     t0, t1 = S('p2') - 0.45, CH['end'][0] + 0.4
     a = A(t, t0, t1, 0.4, 0.2)
@@ -954,7 +949,7 @@ def shot_ch7(cv, t):
         seq(cv, t, t0, t1, ['rr_station', 'rr_elev'], cy=WCY, h=WH, a=a, cap='火车进站（1897 年影片）· 纽约高架铁路（1903 年影片）')
         k = appear(t, 'p2', '下一期', lead=0.2)
         if k > 0:
-            chip(cv, '下期', W / 2, 890, 34, a * k, col=GOLD_L)
+            chip(cv, '下期', W / 2, 905, 34, a * k, col=GOLD_L)
             cv.text('BNSF', W / 2, 1010, 130, 'oswald', col=GOLD_L, a=a * appear(t, 'p2', 'B N S F', lead=0.2), glow=0.25)
             cv.text('伯灵顿北方圣太菲铁路', W / 2, 1110, 34, 'sans_med', col=CREAM, a=a * appear(t, 'p2', 'B N S F'))
         k2 = appear(t, 'p2', '护城河最宽')
@@ -963,4 +958,3 @@ def shot_ch7(cv, t):
         if k3 > 0: cv.text('为什么说，买下它是全押美国经济的未来？', W / 2, 1300, 34, 'serif_black', gold=True, a=a * k3)
         k4 = eo((t - E('p2') - 0.2) / 0.5)              # 落版字：片尾接住它，化作粒子汇成 logo（common.shot_end）
         if k4 > 0: cv.text(END_L, W / 2, END_Y, END_SZ, 'serif_black', gold=True, a=a * k4, glow=0.15)
-        source(cv, '第二季片单（docs/第二季规划.md）', a * 0.7 * (1 - k4), y=1462)

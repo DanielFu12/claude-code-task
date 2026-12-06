@@ -40,7 +40,7 @@ def _feather_mask(w, h):
 
 # v4 取景：中景，保留扶手椅、台灯与房间（原片只取字幕条以上的 1920×752；整幅高度全部入画，不再放大成大头像）。
 # 每段原声一种机位运动，避免机械重复：push 推近、pull 拉远、drift 横移；幅度都很小（≤5%）。
-WIN_W, WIN_H, WIN_CY = 1000, 640, 600
+WIN_W, WIN_H, WIN_CY = 1000, 560, 560          # 画窗 280–840（取景角标到 854）：横版按 y 866 切块，整窗留在左块里，不被切成两截
 WINS = {'blumkins': (1000, 440)}               # 1994 股东会录像：宽画幅，巴菲特（左）与芒格（右）都在画里
 FOCUS = {'good': 0.55, 'attacks': 0.55, 'blumkins': 0.5}
 MOVE = {'good': ('push', 0.0), 'attacks': ('drift', 0.03), 'blumkins': ('pull', 0.0)}
@@ -89,7 +89,7 @@ def audio_card(cv, sid, t, c0, ln, al):
     """纯录音的原声（FCIC 访谈录音没有画面）：同年的照片缓慢推近 + 大号声纹 + “录音”字样；不配假口型"""
     nm = AUDIO_PHOTO.get(sid)
     if not (nm and M.have(nm)): nm = next((x for x in ('c_buffett_2010', 'c_obama_buffett') if M.have(x)), None)
-    w, h = WIN_W, 560; x0, y0 = (W - w) // 2, WIN_CY - 40 - h // 2
+    w, h = WIN_W, 560; x0, y0 = (W - w) // 2, 280
     if nm:
         src = M.img(nm)
         b = M.grade(_bg(src), 0.1, 0.9) * 0.28
@@ -109,7 +109,7 @@ def audio_card(cv, sid, t, c0, ln, al):
         hh = 6 + 70 * v
         xx = 120 + j * 14
         cv.rect(xx, yc - hh / 2, xx + 8, yc + hh / 2, GOLD_L if j > 50 else GOLD * 0.75, al * (0.25 + 0.75 * j / 59))
-    cv.text('录音 · FCIC 工作人员访谈（2010-05-26，奥马哈）', W / 2, y0 + h + 40, 22, 'sans_med', col=CREAM, a=al * 0.85)
+    cv.text('录音 · FCIC 工作人员访谈（2010-05-26，奥马哈）', W / 2, y0 + h + 48, 22, 'sans_med', col=CREAM, a=al * 0.85)
 
 
 def footage(cv, sid, t, c0, ln, al):
@@ -199,8 +199,8 @@ def captions(cv, seg, t, c0, al):
         k = env(t, s0, s1, 0.18, 0.18 if not last else 0.4)
         if k <= 0.004: continue
         rise = 14 * (1 - eo((t - s0) / 0.35))
-        en_l = wrap('“' + en + '”' if (j == 0 and len(ph) == 1) else en, 'corm_med', 44, 960)
-        cn_l = wrap_nice(cn, 'serif_semi', 54, 960)
+        en_l = wrap('“' + en + '”' if (j == 0 and len(ph) == 1) else en, 'corm_med', 44, 900)
+        cn_l = wrap_nice(cn, 'serif_semi', 54, 900)
         n_en, n_cn = len(en_l), len(cn_l)
         top = 1150 + rise
         hh = n_en * 50 + n_cn * 74 + 60
@@ -230,7 +230,7 @@ def sot_layer(cv, t):
         captions(cv, seg, t, c0, al)
         so = SOTS[sid]
         src = f'原声 · {so.get("srcname", SOT_SRC)}' + (f'（片中 {so["ts"]}）' if so.get('ts') else '')
-        source(cv, src, al, y=1640)
+        source(cv, src, al, y=1462)          # 与其他镜头的出处同一位置（横版落在右块里）
 
 
 FIRST_SUPER = {'railroad'}  # 第一次出现出人名条

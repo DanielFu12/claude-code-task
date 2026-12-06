@@ -1,0 +1,163 @@
+① 文字与文字重叠（透明度都 > 0.3）
+
+② 文字压在影像/照片上（不含字幕与原声字幕）
+   164.03– 164.03s  「他只看一样：这门生意的经济特性」   [gg.py:shot_ch2:482 on sot.py:audio_card:96]
+   164.03– 183.63s  「录音 · FCIC 工作人员访谈（2010-05-26，奥马」   [sot.py:audio_card:112 on sot.py:audio_card:96]
+   198.33– 213.03s  「录音 · FCIC 工作人员访谈（2010-05-26，奥马」   [sot.py:audio_card:112 on sot.py:audio_card:96]
+   281.87– 306.37s  「录音 · FCIC 工作人员访谈（2010-05-26，奥马」   [sot.py:audio_card:112 on sot.py:audio_card:96]
+   362.13– 379.63s  「录音 · FCIC 工作人员访谈（2010-05-26，奥马」   [sot.py:audio_card:112 on sot.py:audio_card:96]
+   446.60– 451.73s  「录音 · FCIC 工作人员访谈（2010-05-26，奥马」   [sot.py:audio_card:112 on sot.py:audio_card:96]
+   164.03– 183.63s  「原声 · FCIC 工作人员访谈巴菲特录音 · 2010-0」   [common.py:source:144 on sot.py:audio_card:96]
+   198.33– 213.03s  「原声 · FCIC 工作人员访谈巴菲特录音 · 2010-0」   [common.py:source:144 on sot.py:audio_card:96]
+   281.87– 306.37s  「原声 · FCIC 工作人员访谈巴菲特录音 · 2010-0」   [common.py:source:144 on sot.py:audio_card:96]
+   362.13– 379.63s  「原声 · FCIC 工作人员访谈巴菲特录音 · 2010-0」   [common.py:source:144 on sot.py:audio_card:96]
+   446.60– 451.73s  「原声 · FCIC 工作人员访谈巴菲特录音 · 2010-0」   [common.py:source:144 on sot.py:audio_card:96]
+   184.33– 189.00s  「回顾 · 喜诗糖果」   [common.py:chip:134 on media.py:frame:242]
+   525.00– 531.07s  「回顾 · 喜诗糖果」   [common.py:chip:134 on media.py:frame:242]
+   198.10– 198.10s  「股东」   [gg.py:flow_box:114 on sot.py:audio_card:96]
+   198.10– 198.10s  「顾客」   [gg.py:flow_box:114 on sot.py:audio_card:96]
+   198.10– 198.10s  「发债要找穆迪评级」   [gg.py:flow_box:115 on sot.py:audio_card:96]
+   198.10– 198.10s  「伯克希尔」   [gg.py:shot_ch2:505 on sot.py:audio_card:96]
+   198.10– 198.10s  「从两边看」   [gg.py:shot_ch2:508 on sot.py:audio_card:96]
+   281.63– 281.63s  「第二关：对手长期学不会」   [common.py:chip:134 on sot.py:audio_card:96]
+   281.63– 281.63s  「资料：SEC《NRSRO 年度报告》（2025 年 1 月）」   [common.py:source:144 on sot.py:audio_card:96]
+   362.13– 362.13s  「当时仍是穆迪的大股东」   [common.py:chip:134 on sot.py:audio_card:96]
+   362.13– 362.13s  「掉进同一个错觉的，不只是它们」   [gg_base.py:big_q:159 on sot.py:audio_card:96]
+   423.50– 432.60s  「回顾 · 可口可乐」   [common.py:chip:134 on media.py:frame:242]
+   446.60– 446.60s  「2010 年 5 月 · 对危机调查委员会」   [common.py:chip:134 on sot.py:audio_card:96]
+   469.47– 472.73s  「回顾 · 苹果」   [common.py:chip:134 on media.py:frame:242]
+
+③ 停留太短的文字（完全可见的时长 < 读完所需）
+     8.40s  可见 1.18s < 需 2.00s  「打分的，是同一家公司」  [common.py:chip:134]
+    13.30s  可见 0.25s < 需 1.01s  「71%」  [gg.py:shot_hook:230]
+    13.30s  可见 2.58s < 需 3.10s  「2006 年评为三A的房贷证券，最终被下调」  [gg.py:shot_hook:231]
+    13.53s  可见 0.25s < 需 1.01s  「81%」  [gg.py:shot_hook:230]
+    32.20s  可见 1.42s < 需 1.67s  「生意也该完了？」  [gg_base.py:big_q:158]
+    39.20s  可见 0.25s < 需 1.07s  「$51.5」  [gg.py:shot_hook:273]
+    39.43s  可见 0.25s < 需 1.07s  「$61.6」  [gg.py:shot_hook:273]
+    39.67s  可见 0.25s < 需 1.07s  「$63.3」  [gg.py:shot_hook:273]
+    46.43s  可见 0.72s < 需 1.45s  「$126 亿」  [gg_base.py:money:170]
+    46.43s  可见 0.72s < 需 1.78s  「2025 年底市值」  [gg_base.py:money:172]
+    62.30s  可见 1.42s < 需 1.45s  「打分的生意」  [common.py:chapter_card:479]
+    62.53s  可见 1.18s < 需 1.50s  「THE RATING BUSINESS」  [common.py:chapter_card:482]
+    70.93s  可见 0.25s < 需 1.89s  「近 965 只铁路债券」  [gg.py:shot_ch1:341]
+    71.17s  可见 0.25s < 需 2.11s  「近 1,256 只铁路债券」  [gg.py:shot_ch1:341]
+    71.40s  可见 0.25s < 需 2.11s  「近 1,294 只铁路债券」  [gg.py:shot_ch1:341]
+    71.63s  可见 1.42s < 需 2.11s  「近 1,300 只铁路债券」  [gg.py:shot_ch1:341]
+   109.67s  可见 2.12s < 需 2.66s  「监管规则，开始直接引用它们的评级」  [gg.py:shot_ch1:402]
+   122.27s  可见 1.65s < 需 2.88s  「数据与分析：96% 是订阅等经常性收入」  [common.py:chip:134]
+   132.30s  可见 1.42s < 需 1.56s  「他看中了什么」  [common.py:chapter_card:479]
+   132.53s  可见 1.18s < 需 1.22s  「WHAT HE SAW」  [common.py:chapter_card:482]
+   138.60s  可见 1.65s < 需 3.20s  「买入邓白氏公司（Dun & Bradstreet）」  [gg.py:shot_ch2:443]
+   148.87s  可见 1.42s < 需 1.89s  「伯克希尔：约 15%」  [common.py:chip:134]
+   159.37s  可见 1.42s < 需 1.56s  「没见过任何人」  [common.py:chip:134]
+   162.40s  可见 1.88s < 需 2.55s  「他只看一样：这门生意的经济特性」  [gg.py:shot_ch2:482]
+   164.97s  可见 2.58s < 需 3.20s  「WARREN BUFFETT · 时任伯克希尔·哈撒韦董事长」  [sot.py:name_super:187]
+   197.17s  可见 1.18s < 需 1.34s  「从两边看」  [gg.py:shot_ch2:508]
+   216.53s  可见 1.42s < 需 1.67s  「管理层要紧吗？」  [gg_base.py:big_q:159]
+   227.50s  可见 1.42s < 需 1.89s  「没要过一个董事席位」  [gg.py:shot_ch2:535]
+   249.90s  可见 1.88s < 需 2.00s  「收入（2023 财年）」  [gg.py:stack_bar:129]
+   256.67s  可见 1.65s < 需 2.33s  「有形资产回报，几乎是无穷大」  [gg.py:shot_ch3:582]
+   256.67s  可见 1.65s < 需 2.44s  「“huge returns on tangible asse」  [gg.py:shot_ch3:581]
+   318.03s  可见 2.58s < 需 2.77s  「巴菲特：监管拿它们当标准，帮了大忙」  [common.py:chip:134]
+   321.30s  可见 1.18s < 需 1.35s  「ESSENTIAL COGS」  [common.py:chapter_card:482]
+   324.33s  可见 1.42s < 需 1.89s  「差点让它栽了大跟头」  [gg_base.py:big_q:159]
+   334.37s  可见 1.65s < 需 1.78s  「拿到三A，才好卖」  [gg.py:shot_ch4:674]
+   338.80s  可见 0.25s < 需 1.11s  「38,494」  [gg.py:shot_ch4:683]
+   339.03s  可见 0.25s < 需 1.11s  「43,709」  [gg.py:shot_ch4:683]
+   339.27s  可见 0.25s < 需 1.11s  「44,744」  [gg.py:shot_ch4:683]
+   344.63s  可见 1.42s < 需 1.56s  「2010 年初」  [gg.py:shot_ch4:691]
+   344.87s  可见 1.18s < 需 2.11s  「家美国私营公司拿到三A」  [gg.py:shot_ch4:690]
+   360.03s  可见 2.35s < 需 2.44s  「掉进同一个错觉的，不只是它们」  [gg_base.py:big_q:159]
+   382.67s  可见 1.42s < 需 2.44s  「2007 年夏起：大批下调评级」  [common.py:chip:134]
+   401.33s  可见 1.65s < 需 1.89s  「穆迪承认了关键事实」  [gg.py:shot_ch4:746]
+   403.43s  可见 1.42s < 需 1.89s  「信誉崩了，生意还在」  [common.py:chapter_card:479]
+   403.67s  可见 1.18s < 需 1.29s  「THE MOAT HELD」  [common.py:chapter_card:482]
+   407.87s  可见 0.72s < 需 1.56s  「顾客跑了吗？」  [gg_base.py:big_q:158]
+   409.27s  可见 0.25s < 需 1.07s  「50.4%」  [gg_base.py:vbars:145]
+   409.27s  可见 0.25s < 需 1.07s  「77.3%」  [gg_base.py:vbars:145]
+   409.50s  可见 0.25s < 需 1.07s  「27.7%」  [gg_base.py:vbars:145]
+   409.50s  可见 0.25s < 需 1.07s  「66.4%」  [gg_base.py:vbars:145]
+   409.50s  可见 0.25s < 需 1.07s  「83.4%」  [gg_base.py:vbars:145]
+   409.50s  可见 0.25s < 需 1.07s  「90.2%」  [gg_base.py:vbars:145]
+   409.73s  可见 0.25s < 需 1.07s  「77.2%」  [gg_base.py:vbars:145]
+   409.73s  可见 0.25s < 需 1.07s  「85.4%」  [gg_base.py:vbars:145]
+   409.73s  可见 0.25s < 需 1.07s  「90.9%」  [gg_base.py:vbars:145]
+   409.73s  可见 0.25s < 需 1.07s  「93.2%」  [gg_base.py:vbars:145]
+   409.97s  可见 0.25s < 需 1.07s  「88.5%」  [gg_base.py:vbars:145]
+   409.97s  可见 0.25s < 需 1.07s  「89.8%」  [gg_base.py:vbars:145]
+   409.97s  可见 0.25s < 需 1.07s  「92.7%」  [gg_base.py:vbars:145]
+   415.80s  可见 1.18s < 需 3.10s  「三家大机构的收入份额 · 只降了约 2 个百分点」  [common.py:chip:134]
+   417.20s  可见 0.25s < 需 1.04s  「2.2%」  [gg_base.py:vbars:145]
+   417.20s  可见 0.25s < 需 1.04s  「3.9%」  [gg_base.py:vbars:145]
+   417.43s  可见 0.25s < 需 1.04s  「4.7%」  [gg_base.py:vbars:145]
+   417.43s  可见 0.25s < 需 1.04s  「4.8%」  [gg_base.py:vbars:145]
+   417.67s  可见 0.25s < 需 1.04s  「5.0%」  [gg_base.py:vbars:145]
+   417.67s  可见 0.25s < 需 1.04s  「5.3%」  [gg_base.py:vbars:145]
+   417.67s  可见 0.25s < 需 1.04s  「5.4%」  [gg_base.py:vbars:145]
+   417.67s  可见 0.25s < 需 1.04s  「6.7%」  [gg_base.py:vbars:145]
+   417.90s  可见 0.25s < 需 1.04s  「6.4%」  [gg_base.py:vbars:145]
+   417.90s  可见 0.25s < 需 1.04s  「7.2%」  [gg_base.py:vbars:145]
+   418.13s  可见 0.25s < 需 1.04s  「6.6%」  [gg_base.py:vbars:145]
+   421.87s  可见 1.65s < 需 1.78s  「在追，可大局没变」  [gg.py:shot_ch5:786]
+   445.20s  可见 1.42s < 需 2.66s  「2010 年 5 月 · 对危机调查委员会」  [common.py:chip:134]
+   455.23s  可见 0.25s < 需 1.67s  「3,669 万股」  [gg_base.py:vbars:145]
+   455.47s  可见 0.25s < 需 1.67s  「4,540 万股」  [gg_base.py:vbars:145]
+   455.70s  可见 0.25s < 需 1.67s  「4,740 万股」  [gg_base.py:vbars:145]
+   455.93s  可见 0.25s < 需 1.67s  「1,885 万股」  [gg_base.py:vbars:145]
+   456.17s  可见 0.25s < 需 1.67s  「2,333 万股」  [gg_base.py:vbars:145]
+   456.40s  可见 0.25s < 需 1.67s  「2,436 万股」  [gg_base.py:vbars:145]
+   459.20s  可见 0.25s < 需 1.45s  「939 万股」  [gg_base.py:vbars:145]
+   459.20s  可见 1.18s < 需 1.56s  「2025 年底」  [gg_base.py:vbars:149]
+   459.20s  可见 1.18s < 需 1.56s  「占 13.9%」  [gg_base.py:vbars:150]
+   459.43s  可见 0.25s < 需 1.67s  「2,116 万股」  [gg_base.py:vbars:145]
+   459.67s  可见 0.25s < 需 1.67s  「2,386 万股」  [gg_base.py:vbars:145]
+   459.90s  可见 0.25s < 需 1.67s  「2,448 万股」  [gg_base.py:vbars:145]
+   467.83s  可见 0.25s < 需 1.07s  「13.5%」  [gg_base.py:gauge:494]
+   468.07s  可见 0.25s < 需 1.07s  「13.8%」  [gg_base.py:gauge:494]
+   474.83s  可见 0.25s < 需 1.56s  「$1.50 亿」  [gg_base.py:vbars:145]
+   475.07s  可见 0.25s < 需 1.56s  「$2.25 亿」  [gg_base.py:vbars:145]
+   475.30s  可见 0.25s < 需 1.56s  「$2.43 亿」  [gg_base.py:vbars:145]
+   476.47s  可见 0.25s < 需 1.34s  「$80 亿」  [gg_base.py:vbars:145]
+   476.70s  可见 0.25s < 需 1.45s  「$116 亿」  [gg_base.py:vbars:145]
+   476.93s  可见 0.25s < 需 1.45s  「$124 亿」  [gg_base.py:vbars:145]
+   483.23s  可见 1.42s < 需 1.45s  「还能好多久」  [common.py:chapter_card:479]
+   483.47s  可见 1.18s < 需 1.29s  「WHAT TO WATCH」  [common.py:chapter_card:482]
+   487.67s  可见 1.42s < 需 1.78s  「有三件事，要盯住」  [gg.py:shot_ch6:875]
+   521.03s  可见 1.18s < 需 1.39s  「WHAT TO TAKE AWAY」  [common.py:chapter_card:482]
+   551.60s  可见 2.12s < 需 2.55s  「护城河，建在“没得选”三个字上」  [common.py:chip:134]
+   561.87s  可见 0.72s < 需 2.11s  「为买下一家铁路公司筹钱」  [gg.py:shot_ch7:942]
+   575.17s  可见 0.95s < 需 1.67s  「下期 · BNSF」  [common.py:shot_end:600]
+
+④ 影像镜头完全可见 < 1.5s
+   148.87s  1.42s  cx_board
+
+⑤ 画面空档（内容区无文字、无影像、无动画文字）≥ 0.5s
+     0.00–   0.70s
+   576.33– 577.27s
+
+⑫ 竖版：标签框/卡片被文字或别的框压住；线条画在文字或标签框上面
+    62.07–  62.07s  「不情愿的」 × 「[线]」   [gg.py:shot_title:321 | common.py:chapter_card:481]
+    76.53–  80.50s  「[框]」 × 「[框]」   [gg.py:shot_ch1:355 | gg.py:shot_ch1:355]
+   311.27– 312.20s  「信任」 × 「[线]」   [gg.py:shot_ch3:632 | gg.py:cross:51]
+
+⑥ 横版：文字与文字重叠
+
+⑦ 横版：文字被切块边缘截断或压在羽化边上
+
+⑧ 横版：同一行字在左右两块各出现一次
+
+⑨ 横版：文字不在任何一块里（横版里看不到）
+
+⑩ 横版：文字压到右上角角标
+
+⑪ 竖版：文字贴边或出界（离左右边 < 24px）
+
+⑬ 横版：画面跨过切块边（被切成两截）
+
+—— 人工复核说明（2026-12-06）——
+⑫ 76.53–80.50s 「一摞账本」：五张账页刻意错位叠放，属设计。
+⑫ 311.27–312.20s 「信任」上的红叉：表示“降价换不来信任”，属设计。
+⑫ 62.07s 片名淡出与章节卡淡入交叠的单帧，属正常转场。
+② 原声段落：录音标签与出处压在原声卡暗色底板上；回顾角标压在回顾画面上，属设计。
+③ 计数动画的中间值、章节卡与短标签，均有同句旁白，不影响理解。

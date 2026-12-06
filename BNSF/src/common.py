@@ -135,7 +135,10 @@ def chip(cv, s, x, y, size=30, a=1.0, col=GOLD, fill=(0.08, 0.06, 0.05), fnt='sa
 
 
 def source(cv, s, a=1.0, y=1392):
-    if a <= 0.004: return
+    """画面出处：只写观众需要的资料名（机构、文献、年份），一行；内部文件、制作备注、英文原句一律不上屏（完整出处见 docs/SOURCES.md）"""
+    if a <= 0.004 or not s: return
+    if not s.startswith(('原声', '资料', '注')): s = '资料：' + s
+    assert not any(k in s for k in ('docs/', '.md', '本片解读', '本片解释', '本片分析', '同上', '片单', '本片过渡', '本片总结', '“')), s
     lines = split_balanced(s, 'sans_med', 24, 980)
     for i, l in enumerate(lines):
         cv.text(l, W / 2, y + (i - (len(lines) - 1) / 2) * 33, 24, 'sans_med', col=(0.70, 0.68, 0.65), a=a * 0.95)
@@ -637,7 +640,6 @@ def shot_end(cv, t):
         fa = eo((t - hit - 1.9) / 0.7)
         if fa > 0:
             gold_line_text(cv, t, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', W / 2, 1300, 36, fa, hit + 2.7)
-            cv.text('配乐：Kevin MacLeod（incompetech.com）· CC BY 4.0', W / 2, 1380, 22, 'sans_light', col=GREY, a=fa * 0.9)
 
 
 _gt = {}

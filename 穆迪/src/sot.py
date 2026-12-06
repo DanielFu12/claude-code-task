@@ -109,7 +109,7 @@ def audio_card(cv, sid, t, c0, ln, al):
         hh = 6 + 70 * v
         xx = 120 + j * 14
         cv.rect(xx, yc - hh / 2, xx + 8, yc + hh / 2, GOLD_L if j > 50 else GOLD * 0.75, al * (0.25 + 0.75 * j / 59))
-    cv.text('录音 · FCIC 工作人员访谈（2010-05-26，奥马哈）', W / 2, y0 + h + 40, 22, 'sans_med', col=CREAM, a=al * 0.85)
+    cv.text('录音 · FCIC 工作人员访谈（2010-05-26，奥马哈）', W / 2, y0 + h + 48, 22, 'sans_med', col=CREAM, a=al * 0.85)
 
 
 def footage(cv, sid, t, c0, ln, al):
@@ -230,7 +230,7 @@ def sot_layer(cv, t):
         captions(cv, seg, t, c0, al)
         so = SOTS[sid]
         src = f'原声 · {so.get("srcname", SOT_SRC)}' + (f'（片中 {so["ts"]}）' if so.get('ts') else '')
-        source(cv, src, al, y=1640)
+        source(cv, src, al, y=1462)          # 与其他镜头的出处同一位置（横版落在右块里）
 
 
 FIRST_SUPER = {'pricing'}  # 第一次出现出人名条
