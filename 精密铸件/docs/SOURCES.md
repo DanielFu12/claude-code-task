@@ -248,9 +248,9 @@
 - `c_facemill`：Carbide tipped face mill (3).jpg，Sevela.p，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Carbide_tipped_face_mill_%283%29.jpg
 - `c_mills`：MillingCuttersWithCuttingInserts.jpg，Julius Schroeder，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:MillingCuttersWithCuttingInserts.jpg
 - `c_cnc_sparks`：Sparks fly at metal tech 150623-F-CB366-093.jpg，Senior Airman David Owsianka，Public domain，https://commons.wikimedia.org/wiki/File:Sparks_fly_at_metal_tech_150623-F-CB366-093.jpg
-- `c_tefen`：Tefen0034.JPG，דב פייגין, פסל ישראלי, נולד ברוסיה, 1907，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Tefen0034.JPG
+- `c_tefen`：Tefen0034.JPG，Yair Talmor，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Tefen0034.JPG
 - `c_blades`：CAST TURBINE BLADES - NARA - 17470242.jpg，美国国家档案馆，Public domain，https://commons.wikimedia.org/wiki/File:CAST_TURBINE_BLADES_-_NARA_-_17470242.jpg
-- `c_wg_1909`：Wyman-Gordon (1909 view), Worcester, MA.jpg，，Public domain，https://commons.wikimedia.org/wiki/File:Wyman-Gordon_%281909_view%29%2C_Worcester%2C_MA.jpg
+- `c_wg_1909`：Wyman-Gordon (1909 view), Worcester, MA.jpg，作者不详，Public domain，https://commons.wikimedia.org/wiki/File:Wyman-Gordon_%281909_view%29%2C_Worcester%2C_MA.jpg
 - `c_sunvalley_inn`：Challenger Inn, ( Sun Valley Inn ), Idaho. Kodachrome by Chalmers Butterfield.jpg，Sba2 at English Wikipedia，CC BY 2.5，https://commons.wikimedia.org/wiki/File:Challenger_Inn%2C_%28_Sun_Valley_Inn_%29%2C_Idaho._Kodachrome_by_Chalmers_Butterfield.jpg
 
 照片与视频来自维基共享资源与美国政府公有领域资料（逐张核对授权，作者与协议见上表；`src/fetch_commons2.py` 下载，原图限流时取标准缩略图与转码视频）。
