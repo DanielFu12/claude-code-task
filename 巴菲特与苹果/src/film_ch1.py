@@ -15,7 +15,7 @@ def shot_ch1(cv, t):
         with winbox(cv):
             M.full(cv, 'x_bwb_desk', t, t0, t1, focus=(0.55, 0.45), a=a, src_t0=1.0, speed=1.0, cap='巴菲特在奥马哈的办公室')
         with lowbox(cv, 880, 1420):
-            tw = WT('c1a', '能力圈')
+            tw = WT('c1a', '他叫作')
             headline(cv, '能力圈', 935, a, 90, k=eo((t - tw + 0.1) / 0.5))
             cv.text('CIRCLE OF COMPETENCE', CX, 1000, 24, 'corm', col=GOLD, a=a * eo((t - tw) / 0.6), track=0.3, shadow=0.8)
             R = 170 * eo((p - 0.8) / 1.2)
@@ -99,10 +99,10 @@ def shot_ch1(cv, t):
             k2 = eo((t - WT('c1e', '只比') + 0.1) / 0.5)
             cv.text('第二名 $620,000', CX - 70, 1195, 34, 'sans_light', col=GREY, a=a * k2)
             cv.text('+$100', CX + 200, 1195, 34, 'sans_bold', col=GOLD, a=a * k2)
-            k3 = eo((t - WT('c1e', '快即是慢') + 0.1) / 0.5)
+            k3 = eo((t - WT('c1e', '账户名') + 0.1) / 0.5); k4 = eo((t - WT('c1e', '快即是慢') + 0.1) / 0.5)
             if k3 > 0:
                 chip(cv, '竞拍账户：fastisslow', CX - 170, 1320, 28, a * k3, col=GOLD)
-                cv.text('快即是慢', CX + 230, 1320, 56, 'serif_black', gold=True, a=a * k3, glow=0.2)
+                cv.text('快即是慢', CX + 230, 1320, 56, 'serif_black', gold=True, a=a * k4, glow=0.2)
         source(cv, '资料：美联社（2006-06-23）', a)
     # ---- c1f：段永平，步步高的创始人；想当面道一声谢
     t0, t1 = win('c1f')
@@ -126,7 +126,7 @@ def shot_ch1(cv, t):
             k = eo((t - WT('c1g', '钱太多') + 0.1) / 0.6)
             cv.text('钱太多，', CX, 1045, 68, 'serif_black', col=CREAM, a=a * k, shadow=0.8)
             cv.text('又找不到好的投资对象，', CX, 1140, 52, 'serif_semi', col=CREAM, a=a * eo((t - WT('c1g', '又找不到') + 0.1) / 0.6), shadow=0.8)
-            cv.text('该怎么办？', CX, 1245, 68, 'serif_black', gold=True, a=a * eo((t - WT('c1g', '该怎么办') + 0.1) / 0.5), glow=0.25, shadow=0.8)
+            cv.text('该怎么办？', CX, 1245, 68, 'serif_black', gold=True, a=a * eo((t - WT('c1g', '该怎么办') + 0.25) / 0.5), glow=0.25, shadow=0.8)
         source(cv, '资料：美联社（2006-06-23）', a)
     # ---- c1h：2011 年初，段永平开始买入苹果：想通了两点
     t0, t1 = win('c1h')
@@ -216,7 +216,7 @@ def shot_ch1(cv, t):
             vseq(cv, t, [('v_dq_sign', t0, dict(src_t0=2.0, cap='冰雪皇后招牌')),
                          ('dairy_queen', tsun + 2.5, dict(z0=1.06, z1=1.16, cap='冰雪皇后门店（伯克希尔旗下）'))], t0, t1, a=a)
         with lowbox(cv, 900, 1100):
-            k = env(t, t0 + 0.3, tsun + 0.1, 0.5, 0.4)
+            k = env(t, t0 + 0.3, tsun + 0.5, 0.5, 0.4)
             cv.text('不只是财报', CX, 960, 56, 'serif_black', col=CREAM, a=a * k, shadow=0.8)
             cv.text('还有身边的小事', CX, 1050, 56, 'serif_black', gold=True, a=a * k * eo((t - WT('c1l', '还有') + 0.1) / 0.5), glow=0.2, shadow=0.8)
         quote_card(cv, 'q2017dq', t, tsun + 0.2, t1, cy=1170, en_size=28, cn_size=34, a=a, hz=(1415, 510, 840))
@@ -228,7 +228,7 @@ def shot_ch1(cv, t):
         with winbox(cv):
             M.full(cv, 'nfm_kc', t, t0, t1, a=a, cap='内布拉斯加家具城（伯克希尔旗下）')
         with lowbox(cv, 900, 1100):
-            k = env(t, WT('c1m', '定价') - 0.1, tq + 0.1, 0.5, 0.4)
+            k = env(t, WT('c1m', '店里卖') - 0.1, tq + 0.5, 0.5, 0.4)
             cv.text('卖苹果产品', CX, 960, 48, 'serif_semi', col=CREAM, a=a * k, shadow=0.8)
             cv.text('定价低到自己不赚钱', CX, 1050, 56, 'serif_black', gold=True, a=a * k, glow=0.2, shadow=0.8)
         quote_card(cv, 'q2024nfm', t, tq - 0.1, t1, cy=1150, en_size=30, cn_size=36, a=a, hz=(1415, 510, 840))
@@ -240,9 +240,9 @@ def shot_ch1(cv, t):
         with winbox(cv):
             M.full(cv, 'x_bwbi_b', t, t0, t1, z0=1.0, z1=1.06, a=a)
         with lowbox(cv, 900, 1180):
-            k = env(t, t0 + 0.3, tps + 0.1, 0.5, 0.4)
+            k = env(t, t0 + 0.3, tps + 0.5, 0.5, 0.4)
             cv.text('零散的观察，日积月累', CX, 980, 50, 'serif_semi', col=CREAM, a=a * k, shadow=0.8)
-            cv.text('在某一刻凝结成行动', CX, 1080, 56, 'serif_black', gold=True, a=a * k * eo((t - WT('c1n', '凝结') + 0.1) / 0.5), glow=0.2, shadow=0.8)
+            cv.text('在某一刻凝结成行动', CX, 1080, 56, 'serif_black', gold=True, a=a * k * eo((t - WT('c1n', '会在某一刻') + 0.1) / 0.5), glow=0.2, shadow=0.8)
         quote_card(cv, 'q2024am', t, tps - 0.2, tba - 0.15, cy=1180, en_size=30, cn_size=36, a=a, hz=(1415, 510, 840))
         with lowbox(cv, 1040, 1380):
             k = env(t, tba - 0.05, t1, 0.35, 0.4)
@@ -264,9 +264,9 @@ def shot_ch1(cv, t):
             k = eo((t - WT('c1p', '10亿股') + 0.1) / 0.5)
             cv.text('> 10 亿股', CX, 1250, 80, 'sans_bold', gold=True, a=a * k, glow=0.25)
             k2 = eo((t - WT('c1p', '360亿') + 0.1) / 0.5)
-            cv.text('成本 ≈ $360亿', CX - 200, 1370, 40, 'sans_med', col=CREAM, a=a * k2)
+            cv.text('成本 ≈ $360亿', CX - 200, 1340, 40, 'sans_med', col=CREAM, a=a * k2)
             k3 = eo((t - WT('c1p', '第一大持仓') + 0.1) / 0.5)
-            chip(cv, '第一大持仓', CX + 220, 1370, 34, a * k3, col=GOLD)
+            chip(cv, '第一大持仓', CX + 220, 1340, 34, a * k3, col=GOLD)
         source(cv, '资料：伯克希尔 2020 年致股东信；伯克希尔 13F', a)
     # ---- c1q：2018 年，段永平专程见巴菲特：比可口可乐还要好 —— “I got it”
     t0, t1 = win('c1q')
@@ -278,8 +278,8 @@ def shot_ch1(cv, t):
             cv.text('2018 · 奥马哈', CX, 955, 64, 'sans_bold', col=GOLD, a=a * eo((t - t0 - 0.4) / 0.6), shadow=0.8)
         quote_card(cv, 'qduan2018', t, WT('c1q', '我觉得') - 0.4, t1, cy=1150, cn_size=40, a=a, hz=(1415, 450, 840))
         with at(cv, (40, 1330, 1040, 1430), (990, 700, 1840, 840)):
-            k = eo((t - WT('c1q', 'I got it') + 0.05) / 0.4)
-            cv.text('巴菲特：“I got it.” 我明白', CX, 1380, 54, 'serif_semi', col=GOLD_L, a=a * k, glow=0.2, shadow=0.8)
+            k = eo((t - WT('c1q', '巴菲特回了') + 0.05) / 0.4)
+            cv.text('巴菲特：“I got it.” 我明白', CX, 1345, 54, 'serif_semi', col=GOLD_L, a=a * k, glow=0.2, shadow=0.8)
         source(cv, '资料：段永平浙江大学讲座（2025-01-05）', a)
     # ---- c1r：那时巴菲特已经买了两年；“他买苹果，跟我没关系”
     t0, t1 = win('c1r')
@@ -290,10 +290,10 @@ def shot_ch1(cv, t):
             cv.text('2016', 260, 760, 90, 'oswald', col=GOLD, a=a)
             cv.text('巴菲特开始买入', 260, 860, 32, 'sans_light', col=CREAM, a=a)
             L = 380 * eio(p / 1.0)
-            cv.line((360, 760), (360 + L, 760), GOLD_D, a, 3)
+            cv.line((360, 760), (360 + L * 0.84, 760), GOLD_D, a, 3)     # 停在“2018”左侧，线不碰字
             cv.text('2018', 820, 760, 90, 'oswald', col=CREAM, a=a * eo((p - 0.8) / 0.4))
             cv.text('段永平登门', 820, 860, 32, 'sans_light', col=CREAM, a=a * eo((p - 0.8) / 0.4))
-            k = eo((t - WT('c1r', '跟我没关系') + 0.1) / 0.5)
+            k = eo((t - WT('c1r', '段永平后来说') + 0.1) / 0.5)
             cv.text('“他买苹果，跟我没关系。”', CX, 1080, 58, 'serif_semi', col=GOLD_L, a=a * k, shadow=0.6)
             cv.text('—— 段永平', CX + 260, 1170, 30, 'sans_light', col=GREY, a=a * k)
         source(cv, '资料：段永平浙江大学讲座（2025-01-05）', a)

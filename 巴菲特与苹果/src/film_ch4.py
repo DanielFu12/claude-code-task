@@ -29,7 +29,7 @@ def shot_ch4(cv, t):
         for yr in range(2016, 2027, 2): cv.text(str(yr), ax_x(yr + 0.5, x0, x1), y1 + 30, 20, 'oswald', col=DIM, a=a)
         k1 = eo((t - WT('c4b', '14倍') + 0.1) / 0.4)
         cv.glow_dot(pts[0], 14, GOLD, a * k1)
-        cv.text('大举买入时 ≈ 14 倍', pts[0][0] + 10, pts[0][1] + 55, 32, 'sans_bold', col=GOLD_L, a=a * k1, anchor='l')
+        cv.text('大举买入时 ≈ 14 倍', pts[0][0] + 10, pts[0][1] + 100, 32, 'sans_bold', col=GOLD_L, a=a * k1, anchor='l')   # 落在 10 倍网格线下方，不压线
         k2 = eio((t - WT('c4b', '30倍') + 0.9) / 1.0)
         if k2 > 0:
             q = (lerp(pts[0][0], pts[1][0], k2), lerp(pts[0][1], pts[1][1], k2))
@@ -49,7 +49,7 @@ def shot_ch4(cv, t):
         with at(cv, (100, 340, 980, 1300), (380, 135, 1540, 885)):
             cv.text('第二 · 税', 140, 400, 56, 'serif_black', gold=True, a=a, anchor='l', shadow=0.8)
             cv.text('美国联邦企业所得税率', CX, 490, 32, 'sans_light', col=CREAM, a=a, shadow=0.8)
-            bars(cv, [('过去最高', 52, GREY * 0.7, WT('c4c', '52%') - 0.2), ('不久前', 35, GREY * 0.85, WT('c4c', '35%') - 0.2),
+            bars(cv, [('过去最高', 52, GREY * 0.7, WT('c4c', '过去') - 0.1), ('不久前', 35, GREY * 0.85, WT('c4c', '35%') - 0.2),
                       ('现在', 21, GOLD, WT('c4c', '21%') - 0.2)], t, t0, a, x0=160, x1=920, base=1230, hmax=560,
                  fmt=lambda v: f'{v:.0f}%', label_size=30)
         source(cv, '资料：伯克希尔 2024 年股东大会', a)
@@ -94,7 +94,7 @@ def shot_ch4(cv, t):
             if k > 0.002: cv.arc((CX, 790), 250, -math.pi / 2, -math.pi / 2 + 2 * math.pi * 0.49 * k, RED, a, 40)
             cv.text('近一半', CX, 790, 80, 'serif_black', col=CREAM, a=a * k)
             cv.text('一只股票，占了股票投资的', CX, 1110, 34, 'sans_light', col=GREY, a=a * k)
-            k2 = eo((t - WT('c4f', '风险') + 0.1) / 0.5)
+            k2 = eo((t - WT('c4f', '再好的生意') + 0.1) / 0.5)
             cv.text('再好的生意，这样的集中度也是风险', CX, 1220, 42, 'serif_semi', col=GOLD_L, a=a * k2)
     # ---- c4g：“苹果仍会是我们最大的投资”——后来也确实如此
     t0, t1 = win('c4g')
@@ -104,7 +104,7 @@ def shot_ch4(cv, t):
             M.full(cv, 'x_park_ring4', t, t0, t1, a=a, speed=1.0, cap='Apple Park 航拍')
         quote_card(cv, 'q2024c', t, t0 + 0.1, t1, cy=1060, en_size=36, cn_size=42, a=a, hz=(1415, 420, 840))
         with at(cv, (40, 1250, 1040, 1400), (990, 640, 1840, 800)):
-            k = eo((t - WT('c4g', '后来') + 0.1) / 0.5)
+            k = eo((t - WT('c4g', '后来') + 0.7) / 0.5)
             if k > 0:
                 cv.rrect(140, 1265, 940, 1385, 16, (0.05, 0.05, 0.06), a * k * 0.9)
                 cv.text('此后各期持仓报告：苹果始终是第一大持仓', CX, 1325, 32, 'sans_med', col=GOLD_L, a=a * k)
@@ -115,7 +115,7 @@ def shot_ch4(cv, t):
     if a > 0:
         p = t - t0
         tw = WT('c4h', '2023年')
-        kq = env(t, t0, tw + 0.1, 0.3, 0.35)
+        kq = env(t, t0, tw + 0.1, 0.3, 0.25)
         with at(cv, (40, 700, 1040, 1000), (0, 300, 1920, 700), s=1):
             headline(cv, '卖错了吗？', 850, a * kq, 120)
         ka = a * eo((t - tw + 0.1) / 0.5)
@@ -131,14 +131,14 @@ def shot_ch4(cv, t):
         cv.line((xa, yy), (xb, yy), GOLD, a * k, 3)
         k2 = eo((t - WT('c4h', '346美元') + 0.1) / 0.5)
         yn = ax_y(CLOSE, y0, y1, lo, hi)
-        with at(cv, (40, 1190, 1040, 1430), (1180, 260, 1860, 760)):
-            cv.text('卖出约 6.9 亿股 · 估算均价 ≈ $195', CX, 1220, 36, 'sans_bold', col=GOLD, a=a * k)
-            cv.text('2026-12-04 收盘 $346', CX, 1285, 36, 'sans_bold', col=CREAM, a=a * k2)
+        with at(cv, (40, 1170, 1040, 1390), (1150, 250, 1880, 750), s=1.15):   # 横版：右栏放大，注释不至于太小
+            cv.text('卖出约 6.9 亿股 · 估算均价 ≈ $195', CX, 1200, 36, 'sans_bold', col=GOLD, a=a * k)
+            cv.text('2026-12-04 收盘 $346', CX, 1252, 36, 'sans_bold', col=CREAM, a=a * k2)
             k3 = eo((t - WT('c4i', '1040亿') + 0.2) / 0.6)
             if k3 > 0:
-                cv.text('多值 ≈ $1040亿', CX, 1355, 60, 'serif_black', col=(1.0, 0.5, 0.45), a=a * k3, glow=0.2)
+                cv.text('多值 ≈ $1040亿', CX, 1308, 54, 'serif_black', col=(1.0, 0.5, 0.45), a=a * k3, glow=0.2)
             k4 = eo((t - WT('c4i', '不过') + 0.1) / 0.5)
-            cv.text('税前、只看股价的账面差额；未计卖出所得买国债的利息', CX, 1412, 24, 'sans_light', col=GREY, a=a * k4)
+            cv.text('税前、只看股价的账面差额；未计卖出所得买国债的利息', CX, 1362, 22, 'sans_light', col=GREY, a=a * k4)
         k3 = eo((t - WT('c4i', '1040亿') + 0.2) / 0.6)
         if k3 > 0:
             cv.rect(x1 - 26, yn, x1 - 8, yy, RED, a * k3 * 0.8)
@@ -157,7 +157,7 @@ def shot_ch4(cv, t):
             cv.text('市盈率', 780, 640, 40, 'sans_light', col=GREY, a=a * k2)
             cv.text('30 → 38.5', 780, 770, 84, 'sans_bold', gold=True, a=a * k2, glow=0.25)
             cv.text('2024 年二季度 → 2026-12-04', 780, 885, 28, 'sans_light', col=GREY, a=a * k2)
-            k3 = eo((t - WT('c4j', '谁也无法确知') + 0.1) / 0.5)
+            k3 = eo((t - WT('c4j', '而这两件事') + 0.1) / 0.5)
             cv.text('这两件事，在他卖出的那一刻，谁也无法确知', CX, 1120, 44, 'serif_semi', col=CREAM, a=a * k3)
         source(cv, '资料：苹果 2023、2026 财年年报（市盈率为本片推算）', a)
     # ---- c4k：卖出出于价格、税、现金和仓位，而不是对生意的否定
