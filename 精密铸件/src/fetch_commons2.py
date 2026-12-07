@@ -259,11 +259,11 @@ def videos():
             who = _AU[fn].get('artist') or who; lic = _AU[fn].get('license') or lic
         m[name] = dict(source=f'{who} · {lic} · Wikimedia Commons', title=title, ia='https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(fn.replace(' ', '_')),
                        start=t0, dur=d, note=note)
-    # 回顾片段：取自本系列《巴菲特与可口可乐》横版成片（只取画面；裁掉角标、出处行与被切断的数字）
+    # 回顾片段：取自本系列《巴菲特与可口可乐》横版成片（只取画面；裁掉角标、出处行与被切断的数字；s1_ko98 取 16:9 图表区，止于原片转场前）
     m['s1_ko88'] = dict(source='本系列《巴菲特与可口可乐》成片', title='1988 年的可口可乐：净资产收益率与市盈率', ia='本系列成片（横版 65.5 s 起）',
                         start=65.5, dur=5.5, note='回顾 · 可口可乐：1988 年买入时')
     m['s1_ko98'] = dict(source='本系列《巴菲特与可口可乐》成片', title='1998 年市盈率 47 倍之后的股价', ia='本系列成片（横版 209 s 起）',
-                        start=209.0, dur=9.5, note='回顾 · 可口可乐：1998 年之后')
+                        start=209.0, dur=8.3, note='回顾 · 可口可乐：1998 年之后')
     json.dump(m, open(p, 'w'), ensure_ascii=False, indent=1)
 
 
