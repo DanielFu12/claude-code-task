@@ -218,6 +218,14 @@
 - `c_bnsf_bridge`：BNSF Railway train passing over the Canyon Diablo Railroad Bridge - August 2016.jpg，Bill Morrow，CC BY 2.0，https://commons.wikimedia.org/wiki/File:BNSF_Railway_train_passing_over_the_Canyon_Diablo_Railroad_Bridge_-_August_2016.jpg
 - `c_sec_hq`：U.S. Securities and Exchange Commission headquarters.JPG，AgnosticPreachersKid，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:U.S._Securities_and_Exchange_Commission_headquarters.JPG
 - `c_tokyo`：Nikkei Inc. headquarters (2014.05.03) 1.jpg，Lombroso，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Nikkei_Inc._headquarters_%282014.05.03%29_1.jpg
+- `c_fab5`：TSMC Fab5.JPG，Peellden，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab5.JPG
+- `c_fab_hsinchu`：Tsmc factory hsinchu.JPG，Arusanov，Public domain，https://commons.wikimedia.org/wiki/File:Tsmc_factory_hsinchu.JPG
+- `c_fab3`：TSMC Fab3 2023-01-05.jpg，T Gordon Cheng，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:TSMC_Fab3_2023-01-05.jpg
+- `c_fab22`：TSMC fab 22 under construction Kaohsiung, Nanzih District, Taiwan Apr 13, 2024 05-44-42 PM.jpeg，Thingreenline4546，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:TSMC_fab_22_under_construction_Kaohsiung%2C_Nanzih_District%2C_Taiwan_Apr_13%2C_2024_05-44-42_PM.jpeg
+- `c_fab12b`：Building of Taiwan Semiconductor Manufacturing Fab 12B at night.jpg，曾 成訓，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Building_of_Taiwan_Semiconductor_Manufacturing_Fab_12B_at_night.jpg
+- `c_morris_fab15`：104年11月25日 「節能減碳之旅」－馬英九總統訪視「台積公司中科15廠」 (22685574194).jpg，總統府，CC BY 2.0，https://commons.wikimedia.org/wiki/File:104%E5%B9%B411%E6%9C%8825%E6%97%A5_%E3%80%8C%E7%AF%80%E8%83%BD%E6%B8%9B%E7%A2%B3%E4%B9%8B%E6%97%85%E3%80%8D%EF%BC%8D%E9%A6%AC%E8%8B%B1%E4%B9%9D%E7%B8%BD%E7%B5%B1%E8%A8%AA%E8%A6%96%E3%80%8C%E5%8F%B0%E7%A9%8D%E5%85%AC%E5%8F%B8%E4%B8%AD%E7%A7%9115%E5%BB%A0%E3%80%8D_%2822685574194%29.jpg
+- `c_tsmc_na`：TSMC North America.jpg，Richard Masoner / Cyclelicious，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:TSMC_North_America.jpg
+- `c_morris_2021`：Morris Chang 2021APEC.jpg，總統府，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Morris_Chang_2021APEC.jpg
 
 照片来自维基共享资源（逐张核对授权，作者与协议见上表；`src/fetch_commons.py`、`src/fetch_commons2.py` 下载；第二批因原图限流，取维基共享资源的标准缩略图与转码视频）。
 

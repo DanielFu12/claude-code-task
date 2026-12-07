@@ -514,7 +514,7 @@ def shot_ch2(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         tz = WT('c2a', '张忠谋')
-        vseq(cv, t, t0, t1, ['c_fab12a', 'v_morris13', ('c_morris', dict(focus=(0.5, 0.35)))], a, bounds=[tz, WT('c2a', '最初的大股东')])
+        vseq(cv, t, t0, t1, ['c_fab5', 'v_morris13', ('c_morris', dict(focus=(0.5, 0.35)))], a, bounds=[tz, WT('c2a', '最初的大股东')])
         k = appear(t, 'c2a', '一九八七年', lead=0.2)
         if k > 0: cv.text('1987', W / 2, 950, 90, 'oswald', col=GOLD_L, a=a * k, glow=0.12)
         k2 = appear(t, 'c2a', '张忠谋')
@@ -548,7 +548,7 @@ def shot_ch2(cv, t):
     t0, t1 = win2('c2c')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, ['c_fab6', 'c_hsinchu_tower'], a)
+        vseq(cv, t, t0, t1, ['c_fab_hsinchu', 'c_fab3'], a)
         k = appear(t, 'c2c', '永远不和客户竞争')
         if k > 0: cv.text('永远不和客户竞争', W / 2, 930, 54, 'serif_black', gold=True, a=a * k, glow=0.15)
         doc_page(cv, t, WT('c2c', '近四十年来') - 0.4, t1, 'TSMC · 2025 ANNUAL REPORT',
@@ -560,7 +560,7 @@ def shot_ch2(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         tw = WT('c2d', '二零一八年')
-        vseq(cv, t, t0, t1, ['c_twse', ('c_morris', dict(focus=(0.5, 0.35))), ('c_wei_itri', dict(focus=(0.5, 0.35)))], a, bounds=[tw, WT('c2d', '魏哲家')])
+        vseq(cv, t, t0, t1, ['c_twse', ('c_morris_2021', dict(focus=(0.5, 0.4))), ('c_wei_itri', dict(focus=(0.5, 0.35)))], a, bounds=[tw, WT('c2d', '魏哲家')])
         y = 1080
         cv.line((140, y), (140 + 800 * eo((t - t0) / 1.2), y), GOLD_D, a * 0.7, 3)
         for j, (yr, lb, w_) in enumerate((('1994', '在台湾上市', '一九九四年'), ('2018', '张忠谋退休 · 魏哲家任 CEO', '二零一八年'),
@@ -646,7 +646,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3e')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, ['c_ap2', 'c_fab18'], a)
+        vseq(cv, t, t0, t1, ['c_ap2', 'c_tsmc_na'], a, bounds=[WT('c3e', '按客户总部')])
         k = appear(t, 'c3e', '钱从哪来')
         if k > 0: cv.text('钱从哪来？', W / 2, 910, 44, 'serif_black', col=CREAM, a=a * k)
         k1 = appear(t, 'c3e', '按用途')
@@ -703,7 +703,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4a')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, ['c_tsmc_rd', 'c_fab18'], a)
+        vseq(cv, t, t0, t1, [('c_morris_fab15', dict(focus=(0.45, 0.62))), 'c_tsmc_rd'], a, bounds=[WT('c4a', '台积电自己')])
         big_q(cv, t, '对手为什么抢不走？', 930, WT('c4a', '对手为什么'), 50, a, col=CREAM)
         tk = WT('c4a', '技术领先')
         keyword_row(cv, t, a, ['技术领先', '制造卓越', '客户信任'], 1080, [appear(t, 'c4a', '技术领先'), appear(t, 'c4a', '制造卓越'), appear(t, 'c4a', '客户信任')], size=40, gap=320)
@@ -801,7 +801,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4i')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, ['c_tsmc_rd_night', 'c_ap2'], a)
+        vseq(cv, t, t0, t1, ['c_fab12b', 'c_ap2'], a)
         tc = WT('c4i', '当然')
         kc = eo((t - tc + 0.2) / 0.5)
         labels = ['设计软件', '芯片模块', '设计服务', '云服务', '封装伙伴']
@@ -903,7 +903,7 @@ def shot_ch5(cv, t):
         tb = WT('c5g', '不过')
         tk = WT('c5g', '熊本')
         t25 = WT('c5g', '二零二五年')
-        vseq(cv, t, t0, t1, ['c_fab21', 'c_jasm', 'v_wei_wh', 'c_fab12a_b'], a, bounds=[tk, t25, tb])
+        vseq(cv, t, t0, t1, ['c_fab21', 'c_jasm', 'v_wei_wh', 'c_fab22'], a, bounds=[tk, t25, tb])
         k = appear(t, 'c5g', '也在分散')
         if k > 0: cv.text('台积电自己也在分散', W / 2, 905, 36, 'serif_black', col=CREAM, a=a * k)
         sites = [('hsinchu', 1.0, GOLD_L), ('taichung', 1.0, GOLD_L), ('tainan', 1.0, GOLD_L), ('kaohsiung', 1.0, GOLD_L),

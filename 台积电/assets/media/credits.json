@@ -337,5 +337,69 @@
   "license": "CC BY-SA 3.0",
   "use": "日经总部大楼（东京）",
   "date": "2014-05-03 11:15:22"
+ },
+ "c_fab5": {
+  "file": "TSMC Fab5.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab5.JPG",
+  "artist": "Peellden",
+  "license": "CC BY-SA 3.0",
+  "use": "台积电新竹 5 厂",
+  "date": "2010-09-05"
+ },
+ "c_fab_hsinchu": {
+  "file": "Tsmc factory hsinchu.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Tsmc_factory_hsinchu.JPG",
+  "artist": "Arusanov",
+  "license": "Public domain",
+  "use": "新竹科学园区里的台积电厂房（2009）",
+  "date": "2009-07-20"
+ },
+ "c_fab3": {
+  "file": "TSMC Fab3 2023-01-05.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_Fab3_2023-01-05.jpg",
+  "artist": "T Gordon Cheng",
+  "license": "CC BY-SA 4.0",
+  "use": "台积电新竹 3 厂",
+  "date": "2023-01-05 16:03:30"
+ },
+ "c_fab22": {
+  "file": "TSMC fab 22 under construction Kaohsiung, Nanzih District, Taiwan Apr 13, 2024 05-44-42 PM.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_fab_22_under_construction_Kaohsiung%2C_Nanzih_District%2C_Taiwan_Apr_13%2C_2024_05-44-42_PM.jpeg",
+  "artist": "Thingreenline4546",
+  "license": "CC BY-SA 4.0",
+  "use": "台积电高雄 22 厂工地（2024-04）",
+  "date": "2024-04-13 17:44:42"
+ },
+ "c_fab12b": {
+  "file": "Building of Taiwan Semiconductor Manufacturing Fab 12B at night.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Building_of_Taiwan_Semiconductor_Manufacturing_Fab_12B_at_night.jpg",
+  "artist": "曾 成訓",
+  "license": "CC BY 2.0",
+  "use": "台积电新竹 12B 厂",
+  "date": "2015-07-02 19:11:13"
+ },
+ "c_morris_fab15": {
+  "file": "104年11月25日 「節能減碳之旅」－馬英九總統訪視「台積公司中科15廠」 (22685574194).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:104%E5%B9%B411%E6%9C%8825%E6%97%A5_%E3%80%8C%E7%AF%80%E8%83%BD%E6%B8%9B%E7%A2%B3%E4%B9%8B%E6%97%85%E3%80%8D%EF%BC%8D%E9%A6%AC%E8%8B%B1%E4%B9%9D%E7%B8%BD%E7%B5%B1%E8%A8%AA%E8%A6%96%E3%80%8C%E5%8F%B0%E7%A9%8D%E5%85%AC%E5%8F%B8%E4%B8%AD%E7%A7%9115%E5%BB%A0%E3%80%8D_%2822685574194%29.jpg",
+  "artist": "總統府",
+  "license": "CC BY 2.0",
+  "use": "张忠谋在台积电台中 15 厂（2015）",
+  "date": "2015-11-25 10:52"
+ },
+ "c_tsmc_na": {
+  "file": "TSMC North America.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TSMC_North_America.jpg",
+  "artist": "Richard Masoner / Cyclelicious",
+  "license": "CC BY-SA 2.0",
+  "use": "台积电北美子公司（2015）",
+  "date": "2015-07-29 09:46:35"
+ },
+ "c_morris_2021": {
+  "file": "Morris Chang 2021APEC.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Morris_Chang_2021APEC.jpg",
+  "artist": "總統府",
+  "license": "CC BY 2.0",
+  "use": "张忠谋（2021）",
+  "date": "2021-07-16"
  }
 }
