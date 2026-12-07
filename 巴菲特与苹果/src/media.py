@@ -1,9 +1,7 @@
 """真实影像素材：照片（Ken Burns 推拉）与视频片段（逐帧解码），全部来自 Wikimedia Commons 的公有领域 / CC 授权素材，
 作者与授权写在 assets/media/credits.json，画面上以小字署名，片尾与 SOURCES.md 汇总。
 
-两种构图：
-  full  —— 满幅（9:16 裁切，焦点可调），上下压暗，给字幕和图表留出可读性；
-  frame —— 横幅照片放在画面中部的“窗口”里，背后是同一张照片的虚化放大版（竖屏纪录片常用的处理）。
+构图：frame —— 16:9 画窗（竖版在上方，横版在左栏），full 是它的简写。
 """
 import os, json, math
 import numpy as np, cv2
@@ -140,78 +138,62 @@ def source_frame(name, t, t0, src_t0=0.0, speed=1.0):
     return img(name), False
 
 
-# 有人物的横版镜头：保留完整 16:9 画面放在中部（背后虚化铺底），不裁成竖屏满幅——否则人脸会被放大到占满画面
-WIN_CY = 560          # 统一画窗：上方 1000×562（y 279–841），下方留给动画解读与字幕
+# 有人物的镜头：保留完整 16:9 画面，不裁切
+WIN_CY = 560          # 统一画窗：竖版上方 1000×562（y 279–841），下方留给动画与文字；横版放进左栏
 PEOPLE = ('x_bwb', 'x_jobs', 'x_cook', 'x_i6s_store', 'x_i6s_unbox', 'x_iphones_wall')
 
 
-def full(cv, name, t, t0, t1, z0=1.04, z1=1.14, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0, fi=0.6, fo=0.6,
-         shade=(0.45, 0.62), dark=0.0, warm=0.0, sat=1.0, src_t0=0.0, speed=1.0, credit=True, cap=None, bw=False, sweep=True):
-    """满幅照片/视频，带缓慢推拉；shade=(顶部压暗, 底部压暗)；dark 额外整体压暗（叠图表时用）"""
-    if True:                                     # v5：所有影像一律放进上方画窗（不再整屏铺满或虚化铺底）
-        fc = (0.5, 0.5) if name.startswith(PEOPLE) else focus
-        return frame(cv, name, t, t0, t1, cy=WIN_CY, w=1000, h=562, z0=1.0, z1=1.05, focus=fc, a=a, fi=fi, fo=fo,
-                     src_t0=src_t0, speed=speed, credit=credit, cap=cap)
+def full(cv, name, t, t0, t1, z0=1.0, z1=1.05, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0, fi=0.6, fo=0.6,
+         src_t0=0.0, speed=1.0, credit=True, cap=None, **_):
+    """影像一律放进画窗（竖版上方 1000×562；横版由调用处的 at() 放进左栏）"""
+    fc = (0.5, 0.5) if name.startswith(PEOPLE) else focus
+    return frame(cv, name, t, t0, t1, cy=WIN_CY, w=1000, h=562, z0=z0, z1=z1, focus=fc, pan=pan, a=a, fi=fi, fo=fo,
+                 src_t0=src_t0, speed=speed, credit=credit, cap=cap)
+
+
+SLOW = os.environ.get('SLOWLOG')
+
+
+def frame(cv, name, t, t0, t1, cy=WIN_CY, w=1000, h=562, z0=1.0, z1=1.05, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0,
+          fi=0.6, fo=0.6, warm=0.25, sat=0.85, src_t0=0.0, speed=1.0, credit=True, cap=None, border=True, bw=False, cx=None):
+    """画窗：清晰的画面放在窗口里，带投影与细金框，下方小字署名。
+    横版版块里（cv.T 非单位变换）按屏幕尺寸直接裁切，不二次缩放；预演画布只登记外框与署名"""
+    cx = CX if cx is None else cx
+    if cv.T != (1.0, 0.0, 0.0):
+        (cx, cy), k = cv.P(cx, cy), cv.T[0]
+        old = cv.T; cv.T = (1.0, 0.0, 0.0)
+        try:
+            return frame(cv, name, t, t0, t1, cy, w * k, h * k, z0, z1, focus, pan, a, fi, fo, warm, sat, src_t0, speed,
+                         credit, cap, border, bw, cx)
+        finally: cv.T = old
     al = env(t, t0, t1, fi, fo) * a
     if al <= 0.004: return 0.0
     r = resolve(name)
     if r != name: name, cap = r, None
-    src_t0, speed = fit_speed(name, src_t0, speed, t1 - t0)
-    src, isv = source_frame(name, t, t0, src_t0, speed)
+    w, h = int(round(w)), int(round(h))
+    x0, y0 = cx - w / 2, cy - h / 2
+    txt = (cap + ' · ' if cap else '') + credit_text(name) if credit else ''
+    csz = 19 if not HZ else 18
+    if cv.dry:
+        cv.mark((x0, y0, x0 + w, y0 + h), al)
+        if txt: cv.text(txt, cx, y0 + h + 28, csz, 'sans_light', col=(0.62, 0.60, 0.58), a=al * 0.9)
+        return al
+    src_t0_, speed_ = fit_speed(name, src_t0, speed, t1 - t0)
+    if SLOW and os.path.exists(os.path.join(CLIPDIR, name + '.mp4')) and speed_ < 0.62 and al > 0.5:
+        with open(SLOW, 'a') as f: f.write(f'{name} {t0:.1f}-{t1:.1f} speed {speed_:.2f}\n')
+    src, isv = source_frame(name, t, t0, src_t0_, speed_)
     if src is None: return 0.0
     p = eio((t - t0) / max(t1 - t0, 1e-3))
-    z = lerp(z0, z1, p)
-    fr = _crop(src, W, H, z, focus[0], focus[1], lerp(pan[0], pan[2], p), lerp(pan[1], pan[3], p))
-    if bw: g = fr @ np.array([0.3, 0.59, 0.11], np.float32); fr = np.repeat(g[..., None], 3, 2)
-    fr = grade(fr, warm, sat) * _shade(H, shade[0], shade[1], dark * 0.75)
-    cv.over(fr, np.full((H, W), al, np.float32), 0, 0)
-    if sweep:
-        import fx
-        fx.sweep(cv, t, t0 - 0.05, 0.75, a=0.45 * a)
-    if credit: credit_line(cv, name, al, cap)
-    return al
-
-
-def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0,
-          fi=0.6, fo=0.6, warm=0.25, sat=0.85, src_t0=0.0, speed=1.0, bg=False, credit=True, cap=None, border=True, bw=False):
-    """窗口构图：清晰的画面放在中部，背后同一画面虚化放大并压暗"""
-    al = env(t, t0, t1, fi, fo) * a
-    if al <= 0.004: return 0.0
-    r = resolve(name)
-    if r != name: name, cap = r, None
-    src_t0, speed = fit_speed(name, src_t0, speed, t1 - t0)
-    src, isv = source_frame(name, t, t0, src_t0, speed)
-    if src is None: return 0.0
-    p = eio((t - t0) / max(t1 - t0, 1e-3))
-    if bg:
-        small = _crop(src, W // 8, H // 8, 1.15, focus[0], focus[1])
-        b = cv2.resize(cv2.GaussianBlur(small, (0, 0), 3.0), (W, H), interpolation=cv2.INTER_LINEAR)
-        b = grade(b, warm, 1.0) * 0.38
-        cv.over(b, np.full((H, W), al, np.float32), 0, 0)
     z = lerp(z0, z1, p)
     fr = _crop(src, w, h, z, focus[0], focus[1], lerp(pan[0], pan[2], p), lerp(pan[1], pan[3], p))
     if bw: g = fr @ np.array([0.3, 0.59, 0.11], np.float32); fr = np.repeat(g[..., None], 3, 2)
     fr = grade(fr, warm, sat)
-    x0, y0 = W / 2 - w / 2, cy - h / 2
-    # 柔和投影
-    sh = np.zeros((int(h) + 80, int(w) + 80), np.float32); sh[40:-40, 40:-40] = 1
+    sh = np.zeros((h + 80, w + 80), np.float32); sh[40:-40, 40:-40] = 1
     sh = cv2.GaussianBlur(sh, (0, 0), 18) * 0.6 * al
     cv.img_mul(1 - sh, x0 - 40, y0 - 28)
-    cv.over(fr, np.full((int(h), int(w)), al, np.float32), x0, y0)
+    cv.over(fr, np.full((h, w), al, np.float32), x0, y0)
     if border: cv.rrect(x0 - 1, y0 - 1, x0 + w + 1, y0 + h + 1, 2, GOLD_D, al * 0.5, fill=False, th=2)
-    if credit:
-        txt = (cap + ' · ' if cap else '') + credit_text(name)
-        cv.text(txt, W / 2, y0 + h + 30, 19, 'sans_light', col=(0.62, 0.60, 0.58), a=al * 0.9)
+    if txt: cv.text(txt, cx, y0 + h + 28, csz, 'sans_light', col=(0.62, 0.60, 0.58), a=al * 0.9)
     return al
 
 
-def credit_line(cv, name, a, cap=None, y=1700):
-    """满幅画面的署名：右下角极小字（避开字幕区，字幕在 1530 附近）"""
-    txt = (cap + ' · ' if cap else '') + credit_text(name)
-    if txt: cv.text(txt, W - 40, y + 40, 18, 'sans_light', col=(0.66, 0.64, 0.62), a=a * 0.85, anchor='r', shadow=0.8)
-
-
-def split2(cv, names, t, t0, t1, caps=(None, None), a=1.0, cy=(560, 1130), h=520, **kw):
-    """上下两幅对照"""
-    for n, c, y in zip(names, caps, cy):
-        frame(cv, n, t, t0, t1, cy=y, w=1000, h=h, bg=False, cap=c, a=a, **kw)

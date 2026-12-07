@@ -124,7 +124,7 @@ FONTS = {k: os.path.join(FONT_DIR, k + '.ttf') for k in
 def font(name, size): return ImageFont.truetype(FONTS[name], int(size))
 
 
-@lru_cache(4096)
+@lru_cache(768)          # 4096 会把数字滚动、缩放动画的字模全留着，单进程涨到 4 GB 以上
 def text_mask(s, fnt, size, track=0.0):
     """整行文字 → (mask float32, 基线偏移)。track = 字距（相对字号）"""
     f = font(fnt, size)

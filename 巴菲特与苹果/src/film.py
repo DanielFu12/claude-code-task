@@ -1,9 +1,9 @@
-"""《38年，一股未卖——巴菲特与可口可乐》渲染入口。
+"""《十年苹果——巴菲特为什么卖掉了大半》渲染入口（第二版，2026-12-07：原生横竖两版引擎）。
 
 python3 src/film.py WORK frame 12.5s,40s out_#.jpg   # 渲染单帧（调试；# 替换为时间）
 python3 src/film.py WORK chunk 0 900 seg0.mp4         # 渲染帧区间
 ORIENT=h python3 src/film.py ...                       # 横版：原生 1920×1080 画布，镜头逐块重新摆位（见 common.at）
-第四版（2026-12-06）：横版不再从竖版成品帧切块拼贴，而是单独进程原生渲染；两版共用旁白、配乐、时间线与绘图构件。
+两版共用旁白、配乐、时间线与绘图构件；横版单独进程原生渲染。
 """
 import sys, os, subprocess, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

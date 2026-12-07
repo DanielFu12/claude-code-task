@@ -272,7 +272,7 @@ QUOTES = {
     'q2024tax': ('To be precise, Berkshire last year made four payments to the IRS that totaled $26.8 billion.',
                  '确切地说，伯克希尔去年向美国国税局缴了四笔税，合计 268 亿美元。', 'Warren Buffett · 2024 Chairman\'s Letter'),
     'q2025': ('I\'m somewhat embarrassed to say that Tim Cook has made Berkshire a lot more money than I\'ve ever made Berkshire Hathaway.',
-              '说来有点惭愧：蒂姆·库克为伯克希尔赚的钱，比我自己赚的多得多。', 'Warren Buffett · Annual Meeting, May 3, 2025'),
+              '说来有点惭愧，蒂姆·库克为伯克希尔赚的钱，比我为伯克希尔赚的还要多得多。', 'Warren Buffett · Annual Meeting, May 3, 2025'),
     'q2004': ('I talked when I should have walked.', '我只是说了，却没有做。', 'Warren Buffett · 2004 Chairman\'s Letter'),
 }
 

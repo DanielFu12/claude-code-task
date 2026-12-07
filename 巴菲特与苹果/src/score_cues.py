@@ -8,7 +8,7 @@
   · 不循环：同一首曲子的同一段不重复使用；每个 cue 都取曲子里有发展的段落（引子、推进、高潮），按能量曲线排；
   · 输出 WORK/music/score_raw.wav（48 kHz 立体声，−18 LUFS）与 beats.json（重拍时刻给画面用）。
 python3 src/score_cues.py WORK [起-止秒]      # 可只渲染一段（做小样）
-《38年，一股未卖——巴菲特与可口可乐》第二版（按第二季标准重做，取代 Lyria 生成配乐）曲目与卡点见 plan()。
+《十年苹果——巴菲特为什么卖掉了大半》第二版（按第二季标准重做，取代第一版 Lyria 生成配乐）曲目与卡点见 plan()。
 每个 cue 的响度先按曲段自身积分响度对齐到 −20 LUFS，再加 db（能量曲线的相对起伏），不同曲子之间不会忽大忽小。
 """
 import os, sys, json, subprocess
@@ -27,14 +27,17 @@ CH = TL['chapters']
 _SAY = {l[0]: _spoken(l) for l in LINES}
 
 TRACKS = {   # 简称: (文件名, 作者, 授权, 链接)
-    'impact': ('Impact Prelude.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
-    'armies': ('Five Armies.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
-    'inspired': ('Inspired.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
-    'rising': ('Rising Game.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
-    'chasm': ('Crossing the Chasm.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
-    'dark': ('Dark Times.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
-    'undaunted': ('Undaunted.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'move': ('Movement Proposition.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
     'cleansoul': ('Clean Soul.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'armies': ('Five Armies.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'floating': ('Floating Cities.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'shiny': ('Shiny Tech.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'plans': ('Plans in Motion.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'heroic': ('Heroic Age.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'decisions': ('Decisions.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'deliberate': ('Deliberate Thought.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'unans': ('Unanswered Questions.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
+    'hope': ('Eternal Hope.mp3', 'Kevin MacLeod', 'CC BY 4.0', 'https://incompetech.com'),
 }
 URL = 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/'      # 曲源：python3 src/score_cues.py WORK --fetch
 
@@ -97,51 +100,58 @@ def cue2(name, Ta, Tb, a1, a2, **kw):
 def plan():
     title = CH['title'][0]; ch = lambda k: CH[k][0]; logo = TL['logo']
     G = 0.42                                              # 重拍前的静默（抽空再重拍）
-    # ======== 开场（第三版）：Impact Prelude 急促加压，“一百美元”落在 5.3 s 的进入；“巴菲特安详离世”前收住，
-    #   这一句下只留 Clean Soul 开头的钢琴（很轻）；“他留下的投资里”从 Impact Prelude 29.3 s 的进入重新起势；
-    #   “为什么？”之后整段静默 → 片名落在 Five Armies 14.2 s 的齐奏
-    t100 = WT('s01', '一百美元'); twhy = WT('s05', '为什么')
-    cue('impact', 0.2, S('s02') - 0.2, (t100, 5.3), fi=0.4, fo=0.9, db=-1.0, hit=True)
-    cue('cleansoul', S('s02') - 0.5, S('s03') + 0.4, (S('s02') - 0.5, 0.5), fi=1.0, fo=0.8, db=-9.0)
-    cue('impact', S('s03') - 0.1, twhy + 0.45, (S('s03') - 0.1, 29.3), fi=0.6, fo=0.35, db=-2.0)
+    # ======== 开场：Movement Proposition 的脉冲直接起势（“创下历史新高”）；巴菲特去世的公告一句收住，只留 Clean Soul 开头的钢琴；
+    #   “最新的持仓报告”从 Movement Proposition 94 s 起的低处重新蓄力，116.2 s 的全奏落在“假如一股不卖”；“卖错了吗？”之后静默 → 片名落在 Five Armies 14.2 s 的齐奏
+    tif = WT('h4', '假如'); twrong = WT('h6', '卖错了吗')
+    cue('move', 0.2, S('h2') - 0.25, (S('h1') - 0.15, 2.0), fi=0.6, fo=0.9, db=-2.0, hit=True)
+    cue('cleansoul', S('h2') - 0.5, S('h3') + 0.4, (S('h2') - 0.5, 0.5), fi=1.0, fo=0.8, db=-9.0)
+    cue('move', S('h3') - 0.3, tif - G, (tif, 116.2), fi=0.8, fo=0.10, db=-3.0)
+    cue('move', tif - 0.02, twrong + 0.9, (tif, 116.2), fi=0.01, fo=0.5, db=-0.5, hit=True)
     cue('armies', title - 0.02, ch('ch1') + 0.7, (title, 14.2), fi=0.01, fo=1.0, db=2.0, hit=True)
-    # ======== 第一章 迟到52年的买入：Inspired（温暖、怀旧的钢琴与弦乐）。童年 → 引语 → 数字，三档逐级抬起
-    I0 = (ch('ch1'), 2.0)
-    cue('inspired', ch('ch1') - 0.02, S('s09') + 0.2, I0, fi=0.3, fo=0.4, db=-4.0, hit=True)
-    cue('inspired', S('s09') - 0.2, S('s11') + 0.2, I0, fi=0.4, fo=0.4, db=-1.5)
-    cue('inspired', S('s11') - 0.2, ch('ch2') + 0.3, I0, fi=0.4, fo=1.0, db=0.5)
-    # ======== 第二章 一瓶糖水的护城河：Rising Game（一路加厚的渐强）。七要素逐条推进，“多因素合奏效应”落在 64 s 的全奏
-    tlol = WT('s17d', '多因素合奏效应')
-    #   七要素逐条点亮，配乐也一级一级抬（每条要素换一档）；高潮之后按句子起伏：装瓶伙伴收、糖浆点题、护城河收束
-    R = (tlol, 64.0)
-    steps = [(ch('ch2') - 0.02, S('s16'), -3.0), (S('s16'), S('s17a'), -5.5), (S('s17a'), S('s17b'), -4.0),
-             (S('s17b'), S('s17c'), -2.5), (S('s17c'), tlol - G, -1.0)]
-    for k_, (a_, b_, d_) in enumerate(steps):
-        cue('rising', a_ - 0.2 if k_ else a_, b_ + (0.2 if k_ < len(steps) - 1 else 0), R, fi=0.3 if k_ else 0.3, fo=0.3 if k_ < len(steps) - 1 else 0.10, db=d_, hit=(k_ == 0))
-    post = [(tlol - 0.02, S('s19'), 1.5), (S('s19'), S('s20'), -3.0), (S('s20'), S('s22'), 0.5), (S('s22'), S('s23'), -3.5), (S('s23'), ch('ch3') + 0.3, -0.5)]
-    for k_, (a_, b_, d_) in enumerate(post):
-        cue('rising', a_ - (0.2 if k_ else 0), b_ + 0.2, R, fi=0.01 if k_ == 0 else 0.3, fo=0.3 if k_ < len(post) - 1 else 1.0, db=d_, hit=(k_ == 0))
-    # ======== 第三章 38年复利账本：Crossing the Chasm（宏大、复利般推进）。“398 亿”前抽空 → 133.9 s 的全曲最大进入（全片最高潮）；
-    #   随后用 6 秒慢慢退下，交给第四章
-    t398 = WT('s28', '398')
-    cue('chasm', ch('ch3') - 0.02, t398 - G, (t398, 133.9), fi=0.3, fo=0.10, db=-1.5, hit=True)
-    cue('chasm', t398 - 0.02, ch('ch4') + 0.3, (t398, 133.9), fi=0.01, fo=6.0, db=2.0, hit=True)
-    # ======== 第四章 他为什么不卖：Dark Times（低沉、破碎：泡沫与机会成本）；“那他为什么还不卖？”之后抽空，
-    #   “因为生意没有变坏”换 Undaunted，坚定地回来（80.9 s 的进入）
-    tok = WT('s40', '因为生意没有变坏')
-    cue('dark', ch('ch4') - 0.02, tok - G, (ch('ch4'), 23.6), fi=0.3, fo=0.10, db=-2.0, hit=True)
-    cue('undaunted', tok - 0.02, ch('ch5') + 0.3, (tok, 80.9), fi=0.01, fo=1.0, db=0.5, hit=True)
-    # ======== 第五章 真正可以复制的：Clean Soul（钢琴的反思）。反过来想 → 逐条警示较轻；主题句“伟大企业”落在 73.7 s 的大进入；
-    #   “时间，是优秀企业的朋友”与下期预告退成铺底；片尾 logo 落在 Five Armies 27.0 s 的齐奏（与片名首尾呼应）
-    tgreat = WT('s47', '伟大企业')
-    C0 = (tgreat, 73.7)
-    cue('cleansoul', ch('ch5') - 0.02, S('s46') + 0.2, C0, fi=0.3, fo=0.4, db=-3.0, hit=True)
-    cue('cleansoul', S('s46') - 0.2, tgreat - G, C0, fi=0.4, fo=0.10, db=-0.5)
-    cue('cleansoul', tgreat - 0.02, S('s49') + 0.2, C0, fi=0.01, fo=0.6, db=2.0, hit=True)
-    cue('cleansoul', S('s49') - 0.2, S('tease') + 0.3, C0, fi=0.6, fo=1.2, db=-4.0)          # “如今他走了”：收下来
-    cue('cleansoul', S('tease') - 0.4, logo - G, C0, fi=0.6, fo=0.10, db=-8.0)
+    # ======== 第一章 看懂一部手机：段永平一线用 Floating Cities（明亮、好奇）；伯克希尔买入起换 Shiny Tech（科技感、逐级推进），
+    #   “苹果，成了它的第一大持仓”前抽空，落在 Shiny Tech 125.2 s 的全曲高点；段永平晚餐与“翻盖手机退役”随高点后的回落收住
+    #   能量自检（docs/配乐能量曲线.png）发现两段 20 秒平直：段永平登场到拍下午餐抬一档、讲回晚餐前回落；
+    #   “被看淡”与冰雪皇后、家具城两件小事退一档、“大举买入”抬一档，“统觉团”起再推回去（同一锚点，交叉淡化，曲子不断）
+    F0 = (ch('ch1'), 2.25)
+    cue('floating', ch('ch1') - 0.02, S('c1d') + 0.2, F0, fi=0.4, fo=1.0, db=-3.5, hit=True)
+    cue('floating', S('c1d') - 0.8, S('c1g') + 0.4, F0, fi=1.0, fo=1.2, db=-0.5)
+    cue('floating', S('c1g') - 0.8, S('c1j') - 0.3, F0, fi=1.2, fo=1.2, db=-3.0)
+    tfirst = WT('c1p', '苹果，成了')
+    S0 = (S('c1j') - 0.2, 5.97)
+    cue('shiny', S('c1j') - 0.5, S('c1o') + 0.3, S0, fi=0.5, fo=1.0, db=-2.0, hit=True)
+    cue('shiny', S('c1o') - 0.7, S('c1k') + 0.3, S0, fi=1.0, fo=1.0, db=-5.0)         # “正被市场看淡”
+    cue('shiny', S('c1k') - 0.7, S('c1l') + 0.3, S0, fi=1.0, fo=1.0, db=-0.5)         # “亲自出手，大举买入”
+    cue('shiny', S('c1l') - 0.7, S('c1n') + 0.3, S0, fi=1.0, fo=1.2, db=-5.0)         # 冰雪皇后、家具城两件小事
+    cue('shiny', S('c1n') - 0.9, tfirst - G, S0, fi=1.2, fo=0.10, db=-1.5)
+    cue('shiny', tfirst - 0.02, ch('ch2') + 0.3, (tfirst, 125.2), fi=0.01, fo=1.0, db=0.5, hit=True)
+    # ======== 第二章 买的是生意：Plans in Motion（稳步推进的弦乐脉动）。前半（三大生意、最好的生意）较轻；
+    #   股息与透视盈余抬一档；“回购还有一个效果”再抬一档
+    P0 = (ch('ch2'), 1.79)
+    cue('plans', ch('ch2') - 0.02, S('c2f') + 0.2, P0, fi=0.05, fo=0.4, db=-3.5, hit=True)
+    cue('plans', S('c2f') - 0.2, S('c2k') + 0.2, P0, fi=0.4, fo=0.4, db=-1.5)
+    cue('plans', S('c2k') - 0.2, ch('ch3') + 0.3, P0, fi=0.4, fo=1.0, db=0.0)
+    # ======== 第三章 十年账本：Heroic Age 开篇（市值近半）；“真正的减持来了”换 Decisions 的急促弦乐；
+    #   “算算总账”回到 Heroic Age 的低谷蓄力，52.5 s 的全奏落在“合计约 2320 亿美元”（全片最高潮），年化对比随之推进
+    tsum = WT('c3h', '合计')
+    cue('heroic', ch('ch3') - 0.02, S('c3d') - 0.25, (ch('ch3'), 4.0), fi=0.05, fo=0.6, db=-2.0, hit=True)
+    cue('decisions', S('c3d') - 0.35, S('c3g') - 0.2, (S('c3d') - 0.35, 2.0), fi=0.2, fo=0.6, db=-3.5)
+    cue('heroic', S('c3g') - 0.4, tsum - G, (tsum, 52.5), fi=0.6, fo=0.10, db=-3.0)
+    cue('heroic', tsum - 0.02, ch('ch4') + 0.3, (tsum, 52.5), fi=0.01, fo=5.0, db=1.5, hit=True)
+    # ======== 第四章 他为什么卖：Deliberate Thought（沉思）；“那么，卖错了吗？”之后用 Unanswered Questions 41–44 s 的空拍抽空，
+    #   45.2 s 的进入落在“2023 年第四季度以来卖出的……”
+    twr = WT('c4h', '二零二三年')
+    cue('deliberate', ch('ch4') - 0.02, S('c4h') - 0.3, (ch('ch4'), 1.0), fi=0.3, fo=0.6, db=-3.0, hit=True)
+    cue('unans', S('c4h') - 0.3, ch('ch5') + 0.3, (twr, 45.2), fi=0.3, fo=1.0, db=-2.0, hit=True)
+    # ======== 第五章 卖与不卖：Eternal Hope 的钢琴独奏铺底（可口可乐回顾、段永平、库克）；82.7 s 弦乐全奏进入落在
+    #   “这十年，留下了四条朴素的道理”；主题句之后收下来，“如今，他走了”只留很轻的铺底；片尾 logo 落在 Five Armies 27.0 s 的齐奏（与片名首尾呼应）
+    tten = WT('c5f', '这十年')
+    H0 = (tten, 82.7)
+    cue('hope', ch('ch5') - 0.02, tten - G, H0, fi=0.4, fo=0.10, db=-1.0, hit=True)
+    cue('hope', tten - 0.02, S('c5m') + 0.2, H0, fi=0.01, fo=0.8, db=1.0, hit=True)
+    cue('hope', S('c5m') - 0.2, S('tease') + 0.3, H0, fi=0.6, fo=1.2, db=-6.0)
+    cue('hope', S('tease') - 0.4, logo - G, H0, fi=0.6, fo=0.10, db=-8.0)
     cue('armies', logo - 0.02, TL['total'] + 0.5, (logo, 27.0), fi=0.01, fo=3.0, db=1.0, hit=True)
-    HITS.extend([round(x, 3) for x in (t100, tlol, t398, tok, tgreat, logo)])
+    HITS.extend([round(x, 3) for x in (tif, tfirst, tsum, twr, tten, logo)])
 
 
 def render(t_from=0.0, t_to=None):

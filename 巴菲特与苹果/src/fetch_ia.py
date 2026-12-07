@@ -41,7 +41,8 @@ def grab(name):
     url = f"https://{md['d1']}{md['dir']}/" + urllib.parse.quote(fn)
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(t0), '-i', url, '-t', str(d), '-an', '-r', '30',
                         '-vf', "scale='if(gt(iw,ih),-2,1440)':'if(gt(iw,ih),1440,-2)':flags=lanczos", '-c:v', 'libx264', '-preset', 'fast',
-                        '-crf', '15', '-g', '30', '-pix_fmt', 'yuv420p', out], capture_output=True, text=True, timeout=1800)
+                        '-crf', '15', '-g', '30', '-pix_fmt', 'yuv420p', out], capture_output=True, text=True, timeout=1800,
+                       env={**os.environ, 'http_proxy': os.environ.get('https_proxy', os.environ.get('HTTPS_PROXY', ''))})   # ffmpeg 只认小写 http_proxy（经代理走 CONNECT）
     return name, ('ok' if r.returncode == 0 else 'FAIL ' + r.stderr[-200:])
 
 
