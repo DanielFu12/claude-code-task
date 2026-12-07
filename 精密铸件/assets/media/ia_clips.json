@@ -1,0 +1,170 @@
+{
+ "v_sculpt_wax": {
+  "source": "美国国家美术馆 · 公有领域 · Wikimedia Commons",
+  "title": "《The Process of Sculpture: From Clay to Bronze》",
+  "ia": "https://commons.wikimedia.org/wiki/File:The_Process_of_Sculpture-_From_Clay_to_Bronze.webm",
+  "start": 417.0,
+  "dur": 6.0,
+  "note": "失蜡法演示：往模具里浇蜡，做出蜡的模样（美国国家美术馆）"
+ },
+ "v_sculpt_shell": {
+  "source": "美国国家美术馆 · 公有领域 · Wikimedia Commons",
+  "title": "《The Process of Sculpture: From Clay to Bronze》",
+  "ia": "https://commons.wikimedia.org/wiki/File:The_Process_of_Sculpture-_From_Clay_to_Bronze.webm",
+  "start": 570.3,
+  "dur": 6.0,
+  "note": "失蜡法演示：蜡模蘸陶瓷浆，裹上型壳（美国国家美术馆）"
+ },
+ "v_sculpt_burn": {
+  "source": "美国国家美术馆 · 公有领域 · Wikimedia Commons",
+  "title": "《The Process of Sculpture: From Clay to Bronze》",
+  "ia": "https://commons.wikimedia.org/wiki/File:The_Process_of_Sculpture-_From_Clay_to_Bronze.webm",
+  "start": 590.8,
+  "dur": 4.4,
+  "note": "失蜡法演示：型壳进炉，把蜡熔掉（美国国家美术馆）"
+ },
+ "v_sculpt_pour": {
+  "source": "美国国家美术馆 · 公有领域 · Wikimedia Commons",
+  "title": "《The Process of Sculpture: From Clay to Bronze》",
+  "ia": "https://commons.wikimedia.org/wiki/File:The_Process_of_Sculpture-_From_Clay_to_Bronze.webm",
+  "start": 623.6,
+  "dur": 7.6,
+  "note": "失蜡法演示：往空壳里浇进熔化的铜（美国国家美术馆）"
+ },
+ "v_pan_craft": {
+  "source": "Rainer Halama · CC BY-SA 4.0 · Wikimedia Commons",
+  "title": "《Panchaloha》（印度失蜡铸造）",
+  "ia": "https://commons.wikimedia.org/wiki/File:Panchaloha.webm",
+  "start": 54.0,
+  "dur": 12.0,
+  "note": "印度传统失蜡铸造作坊：手工修整蜡模"
+ },
+ "v_qtr_a350": {
+  "source": "Bruce89 · CC BY-SA 4.0 · Wikimedia Commons",
+  "title": "《EGPH Qatar A350 take off》",
+  "ia": "https://commons.wikimedia.org/wiki/File:EGPH_Qatar_A350_take_off.webm",
+  "start": 13.5,
+  "dur": 11.0,
+  "note": "空客 A350 起飞（爱丁堡机场）"
+ },
+ "v_a350k": {
+  "source": "Matti Blume · CC BY-SA 4.0 · Wikimedia Commons",
+  "title": "《Airbus A350-1000, Paris Air Show 2019》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Airbus_A350-1000%2C_Paris_Air_Show_2019_%28VID_20190618_143944%29.webm",
+  "start": 1.6,
+  "dur": 8.0,
+  "note": "空客 A350-1000 降落（2019 年巴黎航展）"
+ },
+ "v_jetblue": {
+  "source": "4300streetcar · CC BY 4.0 · Wikimedia Commons",
+  "title": "《JetBlue A220 take off Boston》（2025-07）",
+  "ia": "https://commons.wikimedia.org/wiki/File:JetBlue_Airbus_A220_N3194J_take_off_Boston_July_2025.webm",
+  "start": 0.5,
+  "dur": 21.0,
+  "note": "夜间的波士顿机场（2025 年）"
+ },
+ "v_pdx737": {
+  "source": "PDX Aviation - HD(ish) Plane Spotting · CC BY 3.0 · Wikimedia Commons",
+  "title": "《737-900ER Takeoff Portland Airport》",
+  "ia": "https://commons.wikimedia.org/wiki/File:United_Airlines_N69826_737-900ER_Takeoff_Portland_Airport_%28PDX%29.webm",
+  "start": 37.0,
+  "dur": 12.5,
+  "note": "波音 737 起飞（波特兰机场）"
+ },
+ "v_f110": {
+  "source": "美国空军国民警卫队 · 公有领域 · Wikimedia Commons",
+  "title": "《F110 发动机试车》",
+  "ia": "https://commons.wikimedia.org/wiki/File:General_Electric_F110-GE-100_-_177th_Fighter_Wing_gas_turbine_engine_testing.ogv",
+  "start": 88.0,
+  "dur": 14.0,
+  "note": "发动机试车（美国空军国民警卫队试车间）"
+ },
+ "v_kunsan_mill": {
+  "source": "美国空军 · 公有领域 · Wikimedia Commons",
+  "title": "《Aircraft Metal Technology》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
+  "start": 15.2,
+  "dur": 5.6,
+  "note": "铣床加工金属（美国空军群山基地车间）"
+ },
+ "v_cnc": {
+  "source": "EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons",
+  "title": "《CNC-Fräsen Aluminium》",
+  "ia": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
+  "start": 25.0,
+  "dur": 12.0,
+  "note": "数控铣床加工铝件（德国 EGU-Metall 车间）"
+ },
+ "v_cnc2": {
+  "source": "EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons",
+  "title": "《CNC-Fräsen Aluminium》",
+  "ia": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
+  "start": 143.0,
+  "dur": 10.0,
+  "note": "数控铣床加工铝件（德国 EGU-Metall 车间）"
+ },
+ "v_haneda": {
+  "source": "Tokyo Big Bird · CC BY 4.0 · Wikimedia Commons",
+  "title": "《Takeoffs and landings at Haneda Airport》",
+  "ia": "https://commons.wikimedia.org/wiki/File:20_MINUTES_OF_SMOOTH_TAKEOFFS_and_LANDINGS_at_Haneda_Airport_%28HND-RJTT%29.webm",
+  "start": 1080.0,
+  "dur": 10.0,
+  "note": "东京羽田机场的起降"
+ },
+ "v_omaha": {
+  "source": "MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons",
+  "title": "《Flying over Omaha》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
+  "start": 160.0,
+  "dur": 12.0,
+  "note": "奥马哈市中心航拍"
+ },
+ "v_omaha2": {
+  "source": "MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons",
+  "title": "《Flying over Omaha》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
+  "start": 196.0,
+  "dur": 10.0,
+  "note": "奥马哈市中心航拍"
+ },
+ "v_kunsan_lathe": {
+  "source": "美国空军 · 公有领域 · Wikimedia Commons",
+  "title": "《Aircraft Metal Technology》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
+  "start": 21.2,
+  "dur": 8.6,
+  "note": "车床加工金属（美国空军群山基地车间）"
+ },
+ "s1_ko88": {
+  "source": "本系列《巴菲特与可口可乐》成片",
+  "title": "1988 年的可口可乐：净资产收益率与市盈率",
+  "ia": "本系列成片（横版 65.5 s 起）",
+  "start": 65.5,
+  "dur": 5.5,
+  "note": "回顾 · 可口可乐：1988 年买入时"
+ },
+ "s1_ko98": {
+  "source": "本系列《巴菲特与可口可乐》成片",
+  "title": "1998 年市盈率 47 倍之后的股价",
+  "ia": "本系列成片（横版 209 s 起）",
+  "start": 209.0,
+  "dur": 9.5,
+  "note": "回顾 · 可口可乐：1998 年之后"
+ },
+ "v_hel": {
+  "source": "Timo Newton-Syms · CC BY-SA 2.0 · Wikimedia Commons",
+  "title": "《Helsinki-Vantaa Airport》（疫情期间）",
+  "ia": "https://commons.wikimedia.org/wiki/File:Helsinki-Vantaa_Airport.webm",
+  "start": 0.4,
+  "dur": 8.6,
+  "note": "疫情期间几乎空无一人的赫尔辛基机场"
+ },
+ "v_haneda_n": {
+  "source": "Tokyo Big Bird · CC BY 4.0 · Wikimedia Commons",
+  "title": "《Night plane spotting at Haneda Airport》（2026）",
+  "ia": "https://commons.wikimedia.org/wiki/File:20_MINS_IN_Amazing_Night_Plane_Spotting_at_HANEDA_AIRPORT_%28HND-RJTT%29_2026.webm",
+  "start": 842.0,
+  "dur": 10.0,
+  "note": "夜间的东京羽田机场"
+ }
+}
