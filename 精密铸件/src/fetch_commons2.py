@@ -99,7 +99,7 @@ PHOTOS = {
     'c_tefen': ('Tefen0034.JPG', '以色列特芬工业园', None),
 }
 
-ARTIST = {'c_blades': '美国国家档案馆', 'c_sunvalley_nara': '美国国家档案馆', 'c_facemill': 'Sevela.p', 'c_hpt_blades': 'Donald Huebler（NASA）', 'c_single_crystal': 'Jack Darginsky（NASA）', 'c_mills': 'Julius Schroeder', 'c_sunvalley_inn': 'Chalmers Butterfield', 'c_wg_1909': '作者不详'}
+ARTIST = {'c_blades': '美国国家档案馆', 'c_sunvalley_nara': '美国国家档案馆', 'c_facemill': 'Sevela.p', 'c_hpt_blades': 'Donald Huebler（NASA）', 'c_single_crystal': 'Jack Darginsky（NASA）', 'c_mills': 'Julius Schroeder', 'c_sunvalley_inn': 'Chalmers Butterfield', 'c_wg_1909': '作者不详', 'c_tefen': 'Yair Talmor'}
 
 # 前几期已入库、授权清楚的照片：直接复用（文件与署名照抄）
 REUSE = {

@@ -24,6 +24,9 @@ SILVER = C(190, 198, 212)
 NS_C = C(120, 160, 230)
 
 
+QL_Y = 862 if HZ else 905          # 引语卡上方的小标签：横版引语卡按屏幕字号排，卡更高，标签上移免得被卡边切到
+
+
 def WIN(cv):
     """画窗版块：竖版不变；横版放进左栏"""
     return at(cv, WIN_V, WIN_H)
@@ -587,11 +590,11 @@ def shot_hook(cv, t):
     if a > 0:
         vseq(cv, t, t0, t1, [('c_buffett_ku', dict(focus=(0.5, 0.35)))], a)
         k = appear(t, 'h5', '可在同一封信里')
-        if k > 0: cv.text('同一封信里', VW / 2, 905, 34, 'sans_med', col=CREAM, a=a * k)
+        if k > 0: cv.text('同一封信里', VW / 2, QL_Y, 34, 'sans_med', col=CREAM, a=a * k)
         qcard(cv, 'qfine', t, WT('h5', '我们买到的') - 0.3, t1, cy=1130, en=30, cn=40, a=a, typing=1.0)
         source(cv, '资料：伯克希尔 2020 年致股东信', a, y=1462)
     # h6：公司是好的，钱却付多了；他错在哪？买贵了是不是就等于买错了？
-    t0, t1 = S('h6') - 0.45, CH['title'][0] + 0.2
+    t0, t1 = S('h6') - 0.45, CH['title'][0] + 0.02     # 片名画窗在另一处出现：h6 画窗在片名重拍前退完，两窗不叠
     a = A(t, t0, t1, 0.4, 0.25)
     if a > 0:
         vseq(cv, t, t0, t1, ['c_blades', 'c_pour'], a, bounds=[WT('h6', '一向最看重')])
@@ -703,7 +706,7 @@ def shot_ch2(cv, t):
     if a > 0:
         vseq(cv, t, t0, t1, ['c_ti_bar', ('c_ti_products', dict(focus=(0.5, 0.5)))], a, bounds=[WT('c2a', '他能把')])
         k = appear(t, 'c2a', '收购完成一个月后')
-        if k > 0: cv.text('2015 年致股东信 · 写多尼根', VW / 2, 905, 30, 'sans_med', col=CREAM, a=a * k)
+        if k > 0: cv.text('2015 年致股东信 · 写多尼根', VW / 2, QL_Y, 30, 'sans_med', col=CREAM, a=a * k)
         qcard(cv, 'qdavinci', t, WT('c2a', '他能把') - 0.3, t1, cy=1130, en=28, cn=36, a=a, typing=1.4)
     # c2b：熔模铸造四步；六千多年
     t0, t1 = win2('c2b')
@@ -1055,7 +1058,7 @@ def shot_ch5(cv, t):
     if a > 0:
         vseq(cv, t, t0, t1, [('c_buffett_2010', dict(focus=(0.5, 0.35)))], a)
         k = appear(t, 'c5e', '第二年二月')
-        if k > 0: cv.text('2021 年 2 月 · 2020 年致股东信', VW / 2, 905, 30, 'sans_med', col=CREAM, a=a * k)
+        if k > 0: cv.text('2021 年 2 月 · 2020 年致股东信', VW / 2, QL_Y, 30, 'sans_med', col=CREAM, a=a * k)
         qcard(cv, 'qmisled', t, WT('c5e', '没有人') - 0.3, t1, cy=1130, en=28, cn=34, a=a, typing=1.6)
     # c5f：判断对了什么、错在哪；“这一次犯得很大”
     t0, t1 = win2('c5f')
@@ -1178,7 +1181,7 @@ def shot_ch7(cv, t):
         vseq(cv, t, t0, t1, [('c_ti_bar', dict(focus=(0.5, 0.5))), ('c_facemill', dict(focus=(0.5, 0.5))), ('c_inserts', dict(focus=(0.5, 0.5)))], a,
              bounds=[WT('p1', '另一位'), WT('p1', '来自以色列')])
         k = appear(t, 'p1', '在二零一五年', lead=0.3)
-        if k > 0: cv.text('2015 年致股东信', VW / 2, 905, 30, 'sans_med', col=CREAM, a=a * k)
+        if k > 0: cv.text('2015 年致股东信', VW / 2, QL_Y, 30, 'sans_med', col=CREAM, a=a * k)
         qcard(cv, 'qdavinci2', t, WT('p1', '各自') - 0.3, WT('p1', '另一位') + 0.2, cy=1040, en=30, cn=38, a=a, typing=0.8)
         k2 = appear(t, 'p1', '另一位')
         if k2 > 0:
@@ -1198,7 +1201,7 @@ def shot_ch7(cv, t):
     t0, t1 = S('p3') - 0.45, CH['end'][0] + 0.4
     a = A(t, t0, t1, 0.4, 0.01)
     if a > 0:
-        vseq(cv, t, t0, CH['end'][0] + 0.2, ['v_cnc2', ('c_tefen', dict(cap='以色列特芬工业园（伊斯卡总部所在地）')), ('c_cnc_sparks', dict(focus=(0.5, 0.5)))], a,
+        vseq(cv, t, t0, CH['end'][0] + 0.2, ['v_cnc2', ('c_tefen', dict(cap='以色列特芬工业园的雕塑公园（伊斯卡总部所在地）')), ('c_cnc_sparks', dict(focus=(0.5, 0.5)))], a,
              bounds=[WT('p3', '同样是'), WT('p3', '巴菲特第一次')])
         k = appear(t, 'p3', '同样是')
         if k > 0: cv.text('同样是工业里的精密活儿', VW / 2, 930, 34, 'sans_med', col=CREAM, a=a * k)

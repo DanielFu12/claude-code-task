@@ -79,8 +79,13 @@ def record(part, nparts):
     film.background = lambda t: np.zeros((H, W, 3), np.float32)          # 着色器不影响排版：审查时跳过
     common.sh = lambda name: (lambda **u: np.zeros((H, W, 4), np.float32))
     idx = list(range(0, film.NFRAMES, 30 // FPS_A))
-    out = open(os.path.join(OUTD, f'rec_{part}.jsonl'), 'w')
+    fn = os.path.join(OUTD, f'rec_{part}.jsonl')
+    done = set()
+    if os.environ.get('RESUME') and os.path.exists(fn):        # RESUME=1：接着上次中断处记录（进程被内存回收时用）
+        done = {round(json.loads(l)['t'] * 30) for l in open(fn) if l.strip()}
+    out = open(fn, 'a' if done else 'w')
     for i in idx[part::nparts]:
+        if i in done: continue
         try:
             if i > 0: film.render(i - 1)            # 先渲上一帧（镜头包络与背景登记），记录只取本帧
             REC.clear()
