@@ -275,11 +275,11 @@ def shot_ch1(cv, t):
         with winbox(cv):
             M.full(cv, 'v_omaha_drone', t, t0, t1, a=a, src_t0=40.0, cap='奥马哈航拍')
         with at(cv, (40, 900, 1040, 1010), (990, 150, 1840, 260)):
-            cv.text('2018 · 奥马哈', CX, 955, 64, 'sans_bold', col=GOLD, a=a * eo((t - t0 - 0.4) / 0.6), shadow=0.8)
+            cv.text('2018 · 奥马哈', CX, 955, 64, 'sans_bold', col=GOLD, a=a * env(t, t0 + 0.4, S('c1r') - 0.3, 0.6, 0.35), shadow=0.8)   # 交接前先收，不被让位后又闪回
         quote_card(cv, 'qduan2018', t, WT('c1q', '我觉得') - 0.4, t1, cy=1150, cn_size=40, a=a, hz=(1415, 450, 840))
         with at(cv, (40, 1330, 1040, 1430), (990, 700, 1840, 840)):
             k = eo((t - WT('c1q', '巴菲特回了') + 0.05) / 0.4)
-            cv.text('巴菲特：“I got it.” 我明白', CX, 1345, 54, 'serif_semi', col=GOLD_L, a=a * k, glow=0.2, shadow=0.8)
+            cv.text('巴菲特：“I got it.” 我明白', CX, 1335, 54, 'serif_semi', col=GOLD_L, a=a * k * env(t, t0, S('c1r') - 0.3, 0.1, 0.35), glow=0.2, shadow=0.8)
         source(cv, '资料：段永平浙江大学讲座（2025-01-05）', a)
     # ---- c1r：那时巴菲特已经买了两年；“他买苹果，跟我没关系”
     t0, t1 = win('c1r')

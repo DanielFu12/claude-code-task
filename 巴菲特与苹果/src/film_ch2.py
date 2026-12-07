@@ -123,7 +123,7 @@ def shot_ch2(cv, t):
                 if gone and kx > 0:
                     cv.line((cx - 24, cy - 24), (cx + 24, cy + 24), RED, a * kx, 4); cv.line((cx - 24, cy + 24), (cx + 24, cy - 24), RED, a * kx, 4)
             cv.text('再注销掉', 175 + 8 * 81, 1010, 30, 'sans_med', col=(1.0, 0.5, 0.45), a=a * kx)
-            kh = eo((t - WT('c2g', '这就是回购') + 0.25) / 0.5)
+            kh = eo((t - WT('c2g', '这就是回购') + 0.45) / 0.5)
             headline(cv, '这就是回购', 1170, a, 84, k=kh)
     # ---- c2h：2016–2026 财年回购约 8000 亿美元，流通股减少约三成
     t0, t1 = win('c2h')
@@ -147,7 +147,7 @@ def shot_ch2(cv, t):
             cv.text('流通股数', pts[0][0] + 10, pts[0][1] - 36, 26, 'sans_light', col=(1.0, 0.5, 0.45), a=a, anchor='l')
             k = eo((t - WT('c2h', '8000亿') + 0.1) / 0.5)
             cv.text('回购合计 ≈ $8000亿', CX, 1280, 66, 'serif_black', gold=True, a=a * k, glow=0.25)
-            k2 = eo((t - WT('c2h', '流通在外') + 0.1) / 0.5)
+            k2 = eo((t - WT('c2h', '8000亿') - 0.3) / 0.5)
             cv.text('期末流通股：213 亿股 → 145 亿股（约 −32%）', CX, 1347, 32, 'sans_med', col=(1.0, 0.5, 0.45), a=a * k2)
         source(cv, '资料：苹果 2016–2026 财年年报', a)
     # ---- c2i：仅 2021 年一年：股数约 −3% → 伯克希尔持股比例 5.39% → 5.55%

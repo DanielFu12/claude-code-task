@@ -847,7 +847,7 @@ def shot_hook(cv, t):
                 cv.rrect(cx - 28, cy - 28, cx + 28, cy + 28, 8, col * (0.9 - 0.65 * k), a * (1 - 0.55 * k))
         with at(cv, (40, 1240, 1040, 1420), RB):
             cv.text('卖出约 3/4', CX, 1262, 40, 'sans_med', col=(1.0, 0.5, 0.45), a=a * eo((p - tq) / 0.5))
-            k3 = eo((t - WT('h4', '1340亿') + 0.2) / 0.5)
+            k3 = eo((t - WT('h4', '1340亿') + 0.3) / 0.5)
             if k3 > 0:
                 cv.text('套现 ≈ $1340亿', CX, 1332, 72, 'serif_black', gold=True, a=a * k3, glow=0.3)
         source(cv, '资料：伯克希尔 13F；套现金额按各季度减持股数 × 季度日均价估算（税前）', a)
@@ -863,7 +863,7 @@ def shot_hook(cv, t):
             if k > 0:
                 v = counter(1340, 3170, t, tv0, tv - tv0 + 0.4, lambda v: f'${v:,.0f}亿')
                 cv.text(v, CX, 800, 200, 'sans_bold', gold=True, a=a * k, glow=0.35, scale=0.94 + 0.06 * k)
-            cv.text('9.16 亿股 × $345.87（2026-12-04 收盘）', CX, 1000, 30, 'sans_light', col=GREY, a=a * eo((t - tv0 - 0.4) / 0.5))
+            cv.text('9.16 亿股 × $345.87（2026-12-04 收盘）', CX, 1000, 30, 'sans_light', col=GREY, a=a * eo((t - tv0 + 0.1) / 0.5))
     # ---- h6：“他为什么要卖？卖错了吗？”
     t0, t1 = S('h6') - 0.25, CH['title'][0] + 0.1
     a = env(t, t0, t1, 0.5, 0.15)

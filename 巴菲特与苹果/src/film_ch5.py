@@ -55,7 +55,7 @@ def shot_ch5(cv, t):
             cv.text('2024 · 苹果', CX, 950, 44, 'sans_med', col=CREAM, a=a, shadow=0.8)
             cv.text('市盈率接近 30 倍', CX, 1060, 64, 'serif_black', col=CREAM, a=a * eo((t - WT('c5c', '30倍') + 0.1) / 0.5), shadow=0.8)
             cv.text('占股票投资近一半', CX, 1150, 44, 'serif_semi', col=CREAM, a=a * eo((t - WT('c5c', '近一半') + 0.1) / 0.5), shadow=0.8)
-            k = eo((t - WT('c5c', '他卖了') + 0.2) / 0.4)
+            k = eo((t - WT('c5c', '他卖了') + 0.35) / 0.4)
             cv.text('这一次，他卖了', CX, 1290, 84, 'serif_black', gold=True, a=a * k, glow=0.35, shadow=0.8, scale=1.08 - 0.08 * k)
     # ---- c5d：段永平也在减持（H&H：约 6400 万股 → 约 2100 万股）
     t0, t1 = win('c5d')
@@ -66,7 +66,7 @@ def shot_ch5(cv, t):
             cv.text('H&H 持有的苹果（外界普遍认为由段永平管理）', CX, 460, 26, 'sans_light', col=GREY, a=a * eo((t - WT('c5d', '外界') + 0.1) / 0.5))
             duo(cv, t, ('2024 年 6 月底', HH_SH[0] / 1e4, '约6400万股', WT('c5d', '2024年') - 0.2),
                 ('2026 年 9 月底', HH_SH[1] / 1e4, '约2100万股', WT('c5d', '2026年') - 0.2), a, base=1180, hmax=520, right_col=(1.0, 0.5, 0.45))
-            k = eo((t - WT('c5d', '三分之二') + 0.1) / 0.5)
+            k = eo((t - WT('c5d', '少了') + 0.1) / 0.5)
             cv.text('少了约三分之二', CX, 1300, 52, 'serif_black', col=(1.0, 0.5, 0.45), a=a * k, glow=0.2)
         source(cv, '资料：H&H International 13F 持仓报告（2024-06-30、2026-09-30）', a)
     # ---- c5d2：“水果”已经比较成熟了；卖出的钱买了美国短期国债
