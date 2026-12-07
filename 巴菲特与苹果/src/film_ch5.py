@@ -42,7 +42,7 @@ def shot_ch5(cv, t):
             kq = env(t, t0, tl + 0.1, 0.4, 0.35)
             cv.text('1998 · 可口可乐', CX, 960, 44, 'sans_med', col=CREAM, a=a * kq, shadow=0.8)
             cv.text('市盈率 ≈ 47 倍', CX, 1080, 76, 'serif_black', col=(1.0, 0.5, 0.45), a=a * kq * eo((t - WT('c5b', '47倍') + 0.1) / 0.5), shadow=0.8)
-            cv.text('价格跑到了价值前面，却没有卖', CX, 1190, 40, 'serif_semi', col=CREAM, a=a * kq * eo((t - WT('c5b', '没有卖') + 0.1) / 0.5), shadow=0.8)
+            cv.text('价格跑到了价值前面，却没有卖', CX, 1190, 40, 'serif_semi', col=CREAM, a=a * kq * eo((t - WT('c5b', '价格跑到') + 0.1) / 0.5), shadow=0.8)
         quote_card(cv, 'q2004', t, tl - 0.2, t1, cy=1130, en_size=38, cn_size=44, a=a, hz=(1415, 510, 840))
         source(cv, '资料：可口可乐 1998 年报；伯克希尔 2004 年致股东信', a)
     # ---- c5c：2024 年苹果：近 30 倍、近一半仓位 → 这一次，他卖了
@@ -55,7 +55,7 @@ def shot_ch5(cv, t):
             cv.text('2024 · 苹果', CX, 950, 44, 'sans_med', col=CREAM, a=a, shadow=0.8)
             cv.text('市盈率接近 30 倍', CX, 1060, 64, 'serif_black', col=CREAM, a=a * eo((t - WT('c5c', '30倍') + 0.1) / 0.5), shadow=0.8)
             cv.text('占股票投资近一半', CX, 1150, 44, 'serif_semi', col=CREAM, a=a * eo((t - WT('c5c', '近一半') + 0.1) / 0.5), shadow=0.8)
-            k = eo((t - WT('c5c', '他卖了') + 0.05) / 0.4)
+            k = eo((t - WT('c5c', '他卖了') + 0.35) / 0.4)
             cv.text('这一次，他卖了', CX, 1290, 84, 'serif_black', gold=True, a=a * k, glow=0.35, shadow=0.8, scale=1.08 - 0.08 * k)
     # ---- c5d：段永平也在减持（H&H：约 6400 万股 → 约 2100 万股）
     t0, t1 = win('c5d')
@@ -66,7 +66,7 @@ def shot_ch5(cv, t):
             cv.text('H&H 持有的苹果（外界普遍认为由段永平管理）', CX, 460, 26, 'sans_light', col=GREY, a=a * eo((t - WT('c5d', '外界') + 0.1) / 0.5))
             duo(cv, t, ('2024 年 6 月底', HH_SH[0] / 1e4, '约6400万股', WT('c5d', '2024年') - 0.2),
                 ('2026 年 9 月底', HH_SH[1] / 1e4, '约2100万股', WT('c5d', '2026年') - 0.2), a, base=1180, hmax=520, right_col=(1.0, 0.5, 0.45))
-            k = eo((t - WT('c5d', '三分之二') + 0.1) / 0.5)
+            k = eo((t - WT('c5d', '少了') + 0.3) / 0.5)
             cv.text('少了约三分之二', CX, 1300, 52, 'serif_black', col=(1.0, 0.5, 0.45), a=a * k, glow=0.2)
         source(cv, '资料：H&H International 13F 持仓报告（2024-06-30、2026-09-30）', a)
     # ---- c5d2：“水果”已经比较成熟了；卖出的钱买了美国短期国债
@@ -79,7 +79,7 @@ def shot_ch5(cv, t):
             cv.text('2026 年 7 月 · 段永平', CX, 950, 34, 'sans_light', col=GREY, a=a, shadow=0.8)
             k = eo((t - WT('c5d2', '水果') + 0.1) / 0.5)
             cv.text('“水果”已经比较成熟了', CX, 1070, 72, 'serif_black', gold=True, a=a * k, glow=0.3, shadow=0.8)
-            k2 = eo((t - WT('c5d2', '短期国债') + 0.1) / 0.5)
+            k2 = eo((t - WT('c5d2', '卖出的钱') + 0.1) / 0.5)
             chip(cv, '卖出的钱 → 美国短期国债', CX, 1220, 34, a * k2, col=GOLD)
         source(cv, '资料：澎湃新闻（2026-07-23）', a)
     # ---- c5e：2025 年最后一次以 CEO 身份主持股东大会：库克为伯克希尔赚的钱，比他还多
@@ -144,6 +144,6 @@ def shot_ch5(cv, t):
             cv.text('1930 – 2026', CX, 1160, 52, 'oswald', col=GOLD_L, a=a * eo((t - t0 - 0.6) / 0.8), track=0.12)
             k = eo((t - WT('c5m', '他大举买下') + 0.1) / 0.6)
             cv.text('他大举买下的苹果', CX, 1250, 44, 'serif_semi', col=CREAM, a=a * k)
-            k2 = eo((t - WT('c5m', '第一大持仓') + 0.1) / 0.6)
+            k2 = eo((t - WT('c5m', '截至') + 0.1) / 0.6)
             cv.text('截至 2026 年 9 月底，仍是伯克希尔第一大持仓', CX, 1340, 34, 'sans_med', col=GOLD_L, a=a * k2)
         source(cv, '资料：伯克希尔公告（2026-12-01）；伯克希尔 13F（截至 2026-09-30）', a)

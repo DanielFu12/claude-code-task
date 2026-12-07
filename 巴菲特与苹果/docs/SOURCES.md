@@ -97,28 +97,28 @@
 | 首次出现 | 原文 | 中文 | 出处 |
 |---|---|---|---|
 | 1:27.4 | “I learned a lot from Warren Buffett and his philosophy.” | 我从巴菲特和他的理念中学到了很多。 | 美联社（AP）报道，2006 年（段永平拍得与巴菲特共进午餐） |
+| 1:41.4 | （中文原话） | “苹果确实做到了我想做的事情，2011年1月的时候我就是想通了这点才开始买苹果的。” | 段永平网络问答，2024-09-12，收录于《大道：段永平投资问答录》 |
+| 2:36.9 | “When I take a dozen kids, as I do on Sundays out to Dairy Queen they're all holding their Apple, they barely can talk to me except if I'm ordering ice cream or something like that.” | 周日我带十几个孩子去冰雪皇后，他们个个拿着苹果，除了我给他们点冰淇淋的时候，几乎顾不上跟我说话。 | [CNBC Squawk Box 访谈，2017-02-27](https://www.cnbc.com/id/104681222?view=story) |
+| 2:50.7 | “if we didn't have it, people left the store and went to Best Buy or someplace.” | 如果我们缺货，顾客就离开，去百思买或者别的店。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
+| 3:01.2 | “But I think the psychologists call this apperceptive mass… big action in the case of Apple.” | 我想心理学家管这叫“统觉团”……在苹果上，是一次大行动。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
 | 3:23.3 | （中文原话） | “我觉得苹果的生意模式，是比可口可乐要好的。” | 段永平浙江大学讲座，2025-01-05（回忆 2018 年与巴菲特的晚餐） |
 | 3:41.7 | “My flip phone is permanently gone.” | 我的翻盖手机，永远退役了。 | [CNBC Squawk Box 访谈，2020-02-24](https://www.cnbc.com/2020/02/24/warren-buffett-says-he-finally-has-an-iphone.html) |
 | 3:54.2 | “I don't think of Apple as a stock. I think of it as our third business.” | 我不把苹果当成一只股票，我把它当成我们的第三大生意。 | [CNBC Squawk Box 访谈，2020-02-24](https://www.cnbc.com/2020/02/24/warren-buffett-says-apple-is-probably-the-best-business-i-know-in-the-world.html) |
+| 4:02.4 | “It's probably the best business I know in the world.” | 这可能是我所知道的，世界上最好的生意。 | [CNBC Squawk Box 访谈，2020-02-24](https://www.cnbc.com/2020/02/24/warren-buffett-says-apple-is-probably-the-best-business-i-know-in-the-world.html) |
 | 4:06.8 | “And if they had to give up a second car or give up their iPhone, they'd give up their second car.” | 如果让他们在第二辆车和 iPhone 之间放弃一个，他们会放弃第二辆车。 | [伯克希尔 2023 年股东大会（2023-05-06）](https://steadycompounding.com/transcript/brk-2023/) |
 | 5:02.3 | “We spent no Berkshire funds to gain our accretion. Apple's repurchases did the job.” | 我们没有花伯克希尔一分钱，苹果的回购替我们做到了。 | [2021 年致股东信](https://www.berkshirehathaway.com/letters/2021ltr.pdf) |
 | 5:51.5 | “having heard me say that, it was a dumb decision.” | （2020 年卖出一部分）听我这么说，那是个愚蠢的决定。 | [伯克希尔 2023 年股东大会（2023-05-06）](https://steadycompounding.com/transcript/brk-2023/) |
+| 7:54.5 | “But I don't mind at all, under current conditions, building the cash position.” | 在当前情况下，我一点也不介意增加现金。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
+| 8:18.3 | “we will have Apple as our largest investment.” | 苹果仍会是我们最大的投资。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
+| 9:20.9 | “I talked when I should have walked.” | 我只是说了，却没有做。 | [2004 年致股东信](https://www.berkshirehathaway.com/letters/2004ltr.pdf) |
 | 10:07.6 | “I'm somewhat embarrassed to say that Tim Cook has made Berkshire a lot more money than I've ever made Berkshire Hathaway.” | 说来有点惭愧，蒂姆·库克为伯克希尔赚的钱，比我为伯克希尔赚的还要多得多。 | [伯克希尔 2025 年股东大会（2025-05-03）](https://buffett.cnbc.com/video/2025/05/05/tim-cook-has-made-berkshire-a-lot-more-money-than-i-have.html) |
-| — | “I talked when I should have walked.” | 我只是说了，却没有做。 | [2004 年致股东信](https://www.berkshirehathaway.com/letters/2004ltr.pdf) |
 | — | “Apple strikes me as having quite a sticky product and an enormously useful product to people that use it, not that I do” | 在我看来，苹果的产品很有黏性，对使用它的人非常有用——虽然我自己不用。 | [CNBC Squawk Box 访谈，2017-02-27](https://fortune.com/2017/02/27/warren-buffett-apple-shares) |
-| — | “When I take a dozen kids, as I do on Sundays out to Dairy Queen they're all holding their Apple, they barely can talk to me except if I'm ordering ice cream or something like that.” | 周日我带十几个孩子去冰雪皇后，他们个个拿着苹果，除了我给他们点冰淇淋的时候，几乎顾不上跟我说话。 | [CNBC Squawk Box 访谈，2017-02-27](https://www.cnbc.com/id/104681222?view=story) |
 | — | “I love the idea of having our 5 percent, or whatever it may be, grow to 6 or 7 percent without us laying out a dime.” | 我很喜欢这样：我们的 5% 不花一分钱，就涨到 6% 或 7%。 | [伯克希尔 2018 年股东大会（2018-05-05）](https://buffett.cnbc.com/video/2018/05/05/warren-buffett-supports-apples-stock-buyback-program.html) |
-| — | “It's probably the best business I know in the world.” | 这可能是我所知道的，世界上最好的生意。 | [CNBC Squawk Box 访谈，2020-02-24](https://www.cnbc.com/2020/02/24/warren-buffett-says-apple-is-probably-the-best-business-i-know-in-the-world.html) |
 | — | “It just happens to be a better business than any we own” | 它恰好比我们拥有的任何生意都更好。 | [伯克希尔 2023 年股东大会（2023-05-06）](https://steadycompounding.com/transcript/brk-2023/) |
 | — | “And we are paying a 21% federal rate on the gains we're taking in Apple.” | 我们在苹果上实现的收益，要缴 21% 的联邦税。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://buffett.cnbc.com/video/2024/05/06/buffett-prospect-of-higher-tax-rate-in-the-future-made-sale-of-apple-shares-more-attractive-now.html) |
-| — | “But I think the psychologists call this apperceptive mass… big action in the case of Apple.” | 我想心理学家管这叫“统觉团”……在苹果上，是一次大行动。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
-| — | “But I don't mind at all, under current conditions, building the cash position.” | 在当前情况下，我一点也不介意增加现金。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
-| — | “we will have Apple as our largest investment.” | 苹果仍会是我们最大的投资。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
 | — | “it's one of the great products, maybe the greatest product of all time.” | 它是伟大的产品之一，也许是有史以来最伟大的产品。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
-| — | “if we didn't have it, people left the store and went to Best Buy or someplace.” | 如果我们缺货，顾客就离开，去百思买或者别的店。 | [伯克希尔 2024 年股东大会（2024-05-04）](https://steadycompounding.com/transcript/brk-2024/) |
 | — | “To be precise, Berkshire last year made four payments to the IRS that totaled $26.8 billion.” | 确切地说，伯克希尔去年向美国国税局缴了四笔税，合计 268 亿美元。 | [2024 年致股东信](https://www.berkshirehathaway.com/letters/2024ltr.pdf) |
 | — | “I wanted to find a chance to say thanks to him.” | 我只是想找个机会，当面谢谢他。 | 美联社（AP）报道，2006 年（段永平拍得与巴菲特共进午餐） |
-| — | （中文原话） | “苹果确实做到了我想做的事情，2011年1月的时候我就是想通了这点才开始买苹果的。” | 段永平网络问答，2024-09-12，收录于《大道：段永平投资问答录》 |
 
 - 片中没有使用任何巴菲特或段永平的原声，也没有任何 AI 模仿的人声；原话只以屏幕引语卡呈现。更完整的核实记录见 `research/meeting_quotes.md`、`research/letters_apple.md`、`research/stories.md`。
 
@@ -285,7 +285,7 @@
 
 - 授权音乐按旁白剪辑、卡点；先做了开场约 90 秒的小样（配旁白）发给用户确认方向。曲目全部出自 **Kevin MacLeod（incompetech.com），授权 CC BY 4.0**（可商用，需署名；片尾已署名）：《Five Armies》、《Clean Soul》、《Decisions》、《Deliberate Thought》、《Floating Cities》、《Heroic Age》、《Eternal Hope》、《Movement Proposition》、《Plans in Motion》、《Shiny Tech》、《Unanswered Questions》。
 - 能量曲线：开场心跳式加压，“巴菲特去世”处抽空只留铺底 → “假如一股不卖”重拍 → 片名全奏 → 第一章从怀旧到科技感、“苹果成了第一大持仓”落地 → 第二章生意逻辑分三级抬升 → 第三章英雄式推进、减持段落转入紧张、“合计 2320 亿”重拍 → 第四章沉思、“卖错了吗”转入悬疑 → 第五章“这十年”重拍后转为希望、“如今，他走了”与下期预告退成铺底 → 片尾 logo 与片名首尾呼应。同一首曲子的同一段不重复使用；引语卡下只留铺底；旁白时配乐闪避，说话时旁白比配乐高约 11 LU，只有大重拍短暂放开。
-- 自检：`docs/配乐能量曲线.png`（2 秒窗口能量，红线为卡点）；母带 −14 LUFS、峰值 −1 dBFS（`src/audio_mix.py`）。
+- 自检：`docs/配乐能量曲线.png`（2 秒窗口能量，红线为卡点）；母带 −14 LUFS、峰值 −1 dBFS（`src/audio_mix.py`）。平直段检查（连续 20 秒起伏 < 2 dB）只有 2:37–2:58 一处：冰雪皇后、家具城两张引语卡接连出现，按规则只留铺底，属刻意压低；其余段落都有起伏。
 
 **配乐分段表**
 
@@ -296,8 +296,14 @@
 | 0:14.7–0:33.1 | Movement Proposition | 97.5–115.8 s | +0.0% |
 | 0:33.5–0:40.4 | Movement Proposition | 116.2–123.1 s | +0.0% |
 | 0:41.1–0:46.0 | Five Armies | 14.2–19.1 s | +0.0% |
-| 0:45.3–1:58.0 | Floating Cities | 2.2–75.0 s | +0.0% |
-| 1:57.8–3:19.5 | Shiny Tech | 5.7–87.3 s | +0.0% |
+| 0:45.3–1:11.7 | Floating Cities | 2.2–28.6 s | +0.0% |
+| 1:10.7–1:36.2 | Floating Cities | 27.6–53.2 s | +0.0% |
+| 1:35.0–1:58.0 | Floating Cities | 52.0–75.0 s | +0.0% |
+| 1:57.8–2:16.1 | Shiny Tech | 5.7–23.9 s | +0.0% |
+| 2:15.1–2:26.2 | Shiny Tech | 22.9–34.1 s | +0.0% |
+| 2:25.2–2:37.2 | Shiny Tech | 33.1–45.0 s | +0.0% |
+| 2:36.2–3:01.5 | Shiny Tech | 44.0–69.3 s | +0.0% |
+| 3:00.3–3:19.5 | Shiny Tech | 68.1–87.3 s | +0.0% |
 | 3:19.9–3:48.4 | Shiny Tech | 125.2–153.7 s | +0.0% |
 | 3:48.1–4:25.6 | Plans in Motion | 1.8–39.3 s | +0.0% |
 | 4:25.2–5:19.0 | Plans in Motion | 38.9–92.7 s | +0.0% |
@@ -318,11 +324,11 @@
 
 | 时间 | 落点 |
 |---|---|
-| 0:01.0 |  |
+| 0:01.0 | 开场动机起势（“创下历史新高”） |
 | 0:33.5 | “假如一股不卖” |
 | 0:41.1 | 片名 |
 | 0:45.3 | 第一章章节卡 |
-| 1:58.1 |  |
+| 1:58.1 | “五年后，伯克希尔第一次买入苹果” |
 | 3:19.9 | “苹果，成了伯克希尔第一大持仓” |
 | 3:48.1 | 第二章章节卡 |
 | 5:37.0 | 第三章章节卡 |

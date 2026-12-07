@@ -520,7 +520,7 @@ def chapter_card(cv, t):
         cv.text(title, W / 2, 900 + dy, 78, 'serif_black', gold=True, a=a, reveal=eo(p / 0.7), glow=0.25)
         L = 300 * eo(p / 0.8)
         cv.line((W / 2 - L, 990 + dy), (W / 2 + L, 990 + dy), GOLD_D, a * 0.8, 2)
-        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - 0.3) / 0.6), track=0.35)
+        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - 0.2) / 0.5), track=0.35)
         cv.text('第' + '一二三四五'[int(cid[2]) - 1] + '章', W / 2, 812 + dy, 30, 'sans_light', col=CREAM, a=a * 0.8, track=0.5)
 
 
@@ -689,6 +689,7 @@ def bars(cv, items, t, t0, a, x0=140, x1=940, base=1250, hmax=640, fmt=None, sta
 def duo(cv, t, left, right, a, title=None, y_title=430, base=1250, hmax=640, right_col=None):
     """两根柱子的对比（取代旧版三维柱）：left/right = (标签, 数值, 显示文本, 出现时刻)"""
     if a <= 0.004: return
+    if right_col is not None: right_col = np.asarray(right_col, np.float32)
     if title: cv.text(title, CX, y_title, 40, 'sans_med', col=CREAM, a=a, shadow=0.8)
     vmax = max(left[1], right[1])
     for (lab, v, txt, ts), cx, col in ((left, CX - 220, GOLD * 0.8), (right, CX + 220, right_col if right_col is not None else GOLD)):
@@ -745,7 +746,9 @@ def print_photo(cv, name, t, t0, t1, cx, cy, h, a=1.0, tilt=0.0, cap=None):
     x0, y0 = cx - D / 2, cy - D / 2
     sh_ = cv2.GaussianBlur(alp, (0, 0), 16) * 0.65 * al
     cv.img_mul(1 - sh_, x0 + 8, y0 + 18)
-    cv.over(rgb, alp * al, x0, y0)
+    ys, xs = np.nonzero(alp > 0.004)                       # 旋转画布按照片实际范围裁切（版式审查按这个外框算）
+    ya, yb, xa, xb = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    cv.over(rgb[ya:yb, xa:xb], alp[ya:yb, xa:xb] * al, x0 + xa, y0 + ya)
     cv.text(txt, cx, cy + ch * s / 2 + 42, 20, 'sans_light', col=(0.66, 0.64, 0.6), a=al * 0.95)
 
 
@@ -770,7 +773,7 @@ def shot_hook(cv, t):
         cx0, cx1, cy0, cy1 = HV((130, 990, 640, 1220), (150, 1150, 250, 800))
         kx, ky = HV((130, 300), (150, 170))
         chx, chy = HV((250, 420), (1530, 780))
-        px, yd, yp, yn, ym = HV((CX + 130, 380, 490, 600, 1340), (1530, 300, 410, 510, 640))
+        px, yd, yp, yn, ym = HV((CX + 130, 380, 490, 600, 1305), (1530, 300, 410, 510, 640))
         r = aapl_chart(cv, t, cx0, cx1, cy0, cy1, reveal=0.02 + 0.98 * p, a=a, col=CREAM, y_to=2026.95)
         cv.text('AAPL', kx, ky, 40, 'oswald', col=CREAM, a=a, anchor='l', track=0.1)
         cv.text('APPLE INC. · NASDAQ', kx + 110, ky + 2, 22, 'corm', col=GREY, a=a, anchor='l', track=0.12)
@@ -843,10 +846,10 @@ def shot_hook(cv, t):
                 col = GOLD if not sold else lerp(GOLD, RED, min(k * 2, 1))
                 cv.rrect(cx - 28, cy - 28, cx + 28, cy + 28, 8, col * (0.9 - 0.65 * k), a * (1 - 0.55 * k))
         with at(cv, (40, 1240, 1040, 1420), RB):
-            cv.text('卖出约 3/4', CX, 1270, 44, 'sans_med', col=(1.0, 0.5, 0.45), a=a * eo((p - tq) / 0.5))
-            k3 = eo((t - WT('h4', '1340亿') + 0.1) / 0.5)
+            cv.text('卖出约 3/4', CX, 1262, 40, 'sans_med', col=(1.0, 0.5, 0.45), a=a * eo((p - tq) / 0.5))
+            k3 = eo((t - WT('h4', '1340亿') + 0.3) / 0.5)
             if k3 > 0:
-                cv.text('套现 ≈ $1340亿', CX, 1370, 84, 'serif_black', gold=True, a=a * k3, glow=0.3)
+                cv.text('套现 ≈ $1340亿', CX, 1332, 72, 'serif_black', gold=True, a=a * k3, glow=0.3)
         source(cv, '资料：伯克希尔 13F；套现金额按各季度减持股数 × 季度日均价估算（税前）', a)
     # ---- h4 后半：假如一股不卖 → 如今约 3170 亿
     t0, t1 = t_if - 0.15, S('h6') + 0.1
@@ -860,7 +863,7 @@ def shot_hook(cv, t):
             if k > 0:
                 v = counter(1340, 3170, t, tv0, tv - tv0 + 0.4, lambda v: f'${v:,.0f}亿')
                 cv.text(v, CX, 800, 200, 'sans_bold', gold=True, a=a * k, glow=0.35, scale=0.94 + 0.06 * k)
-            cv.text('9.16 亿股 × $345.87（2026-12-04 收盘）', CX, 1000, 30, 'sans_light', col=GREY, a=a * eo((t - tv - 0.6) / 0.5))
+            cv.text('9.16 亿股 × $345.87（2026-12-04 收盘）', CX, 1000, 30, 'sans_light', col=GREY, a=a * eo((t - tv0 + 0.1) / 0.5))
     # ---- h6：“他为什么要卖？卖错了吗？”
     t0, t1 = S('h6') - 0.25, CH['title'][0] + 0.1
     a = env(t, t0, t1, 0.5, 0.15)
@@ -975,7 +978,7 @@ def _shot_end(cv, t, t0, hit):
     if ka > 0.004:
         chip(cv, '下期预告', CX, 615, 26, ka, col=GOLD)
         cv.text(TEASE_L1, CX, TEASE_Y1, 76, 'serif_black', gold=True, a=ka, shadow=0.6, glow=0.12)
-        k2 = eo((t - WT('tease', '巴菲特为什么') + 0.1) / 0.5)
+        k2 = eo((t - WT('tease', '巴菲特为什么') + 0.3) / 0.5)
         cv.text(TEASE_L2, CX, TEASE_Y2, 54, 'serif_semi', col=CREAM, a=ka * k2, shadow=0.6)
     tx, ty, sx, sy, col, delay, swirl = end_particles()
     if t >= t_dis - 0.1:
