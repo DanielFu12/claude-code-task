@@ -35,7 +35,10 @@ def grab(name):
         fn = max((f for f in md['files'] if f['name'].endswith('.mp4')), key=lambda f: int(f.get('height') or 0))['name']
     out = os.path.join(OUT, name + '.mp4')
     if os.path.exists(out) and os.path.getsize(out) > 100000: return name, 'cached'
-    url = f'https://archive.org/download/{ident}/' + urllib.parse.quote(fn)
+    # 直连条目所在的存储节点（archive.org/download 会随机重定向到别的镜像，网络白名单只放行固定节点）
+    import json as _j, urllib.request as _u
+    md = _j.load(_u.urlopen(f'https://archive.org/metadata/{ident}', timeout=60))
+    url = f"https://{md['d1']}{md['dir']}/" + urllib.parse.quote(fn)
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(t0), '-i', url, '-t', str(d), '-an', '-r', '30',
                         '-vf', "scale='if(gt(iw,ih),-2,1440)':'if(gt(iw,ih),1440,-2)':flags=lanczos", '-c:v', 'libx264', '-preset', 'fast',
                         '-crf', '15', '-g', '30', '-pix_fmt', 'yuv420p', out], capture_output=True, text=True, timeout=1800)
@@ -45,5 +48,5 @@ def grab(name):
 if __name__ == '__main__':
     meta = {k: dict(source=SRC[v[0]][2], ia='https://archive.org/details/' + SRC[v[0]][0], start=v[1], dur=v[2]) for k, v in CLIPS.items()}
     json.dump(meta, open(os.path.join(ROOT, 'assets', 'media', 'ia_clips.json'), 'w'), ensure_ascii=False, indent=1)
-    with cf.ThreadPoolExecutor(4) as ex:
+    with cf.ThreadPoolExecutor(2) as ex:
         for name, st in ex.map(grab, CLIPS): print(name, st, flush=True)

@@ -21,7 +21,7 @@ from script import VO_LINES as LINES, spoken as _spoken   # 含片尾预告一�
 import tts_take as T
 
 SR, FS, HOP = 48000, 16000, 320            # 合成采样率；特征采样率与帧移（20 ms）
-STRETCH = {'hook': 1.03, 'ch3': 1.06, 'ch4': 1.04}   # 苹果：开场与数字密集的第三、四章用 PSOLA 略放慢（不改音高）
+STRETCH = {'hook': 1.03, 'ch1': 1.04, 'ch2': 1.08, 'ch3': 1.06, 'ch4': 1.04, 'ch5': 1.02, 'c4e': 1.0}   # 苹果：按章用 PSOLA 略放慢（不改音高），各章有声语速拉到约 5.4–5.7 字/秒；c4e 放慢后出现叠音（“增加现金”“准备带去”），保持原速
 PUN = re.compile(r'[\s，。、：；？！“”‘’《》（）—…·,.;:?!"\'()\-]')
 
 
