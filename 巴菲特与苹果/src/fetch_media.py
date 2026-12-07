@@ -49,7 +49,7 @@ WANT = {
     'munger': ('File:Charlie Munger.jpg', 'img'),
     'infinite_loop': ('Apple Campus One Infinite Loop Sign.jpg', 'img'),
     'v_omaha_drone': ('Flying over Omaha, NE, USA - HD Photography Drone.webm', 'vid'),
-    'v_dundee_drone': ('Memorial Park, Dundee ~AERIAL DRONE 4K Video.webm', 'vid'),
+    'v_dundee_drone': ('Nebraska OMAHA, Memorial Park, Dundee ~AERIAL DRONE 4K Video.webm', 'vid'),
     'v_dq_sign': ('Rotating Dairy Queen sign.webm', 'vid'),
     'v_apple_park': ('Apple Park 1 2018-12-23.webm', 'vid'),
     'v_cars_night': ('Cars driving at night.webm', 'vid'),
