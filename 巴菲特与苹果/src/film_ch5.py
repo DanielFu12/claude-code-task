@@ -10,6 +10,15 @@ def recap_chip(cv, a, y=HV(200, 190)):
         chip(cv, '回顾 · 可口可乐', W / 2, y if not HZ else 190, 28, a, col=GOLD)
 
 
+def fseq(cv, t, items, t0, t1, a, xf=0.5, **kw):
+    """同 common.vseq，但画窗位置由调用处给定（cx/cy/w/h）：多段素材按接近原速串接，相邻两段叠化 xf 秒"""
+    for k, (name, ts, o) in enumerate(items):
+        a0 = t0 if k == 0 else ts - xf / 2
+        a1 = t1 if k == len(items) - 1 else items[k + 1][1] + xf / 2
+        if not (a0 - 0.05 <= t <= a1 + 0.05): continue
+        M.frame(cv, name, t, a0, a1, a=a, fi=(0.6 if k == 0 else xf), fo=(xf if k < len(items) - 1 else 0.5), **kw, **o)
+
+
 def shot_ch5(cv, t):
     # ---- c5a：可口可乐 38 年一股未卖；苹果不到十年卖掉四分之三以上
     t0, t1 = win('c5a')
@@ -18,14 +27,16 @@ def shot_ch5(cv, t):
         recap_chip(cv, a * eo((t - t0 - 0.2) / 0.5), y=200)
         k1 = eo((t - WT('c5a', '可口可乐') + 0.1) / 0.5)
         k2 = eo((t - WT('c5a', '苹果') + 0.1) / 0.5)
+        ko = [('x_bwb_ko_shelf', t0, dict(cap='可口可乐（资料画面）')),             # 老画面里的可乐货架 → 巴菲特举起樱桃可乐（“他持有38年”）
+              ('x_bwb_cherrycoke', WT('c5a', '他持有') - 0.2, dict(cap='巴菲特与樱桃可乐'))]
         if HZ:
             with screen(cv):
-                M.frame(cv, 'x_bwb_cherrycoke', t, t0, t1, cx=505, cy=480, w=820, h=461, a=a, speed=1.0, cap='巴菲特与樱桃可乐')
+                fseq(cv, t, ko, t0, t1, a, cx=505, cy=480, w=820, h=461)
                 M.frame(cv, 'x_iphones_wall', t, WT('c5a', '苹果') - 0.4, t1, cx=1415, cy=480, w=820, h=461, a=a, cap='iPhone')
                 cv.text('可口可乐 · 38 年 · 一股未卖', 505, 800, 46, 'serif_black', gold=True, a=a * k1, glow=0.2, shadow=0.9)
                 cv.text('苹果 · 不到十年 · 卖掉 3/4 以上', 1415, 800, 46, 'serif_black', col=CREAM, a=a * k2, shadow=0.9)
         else:
-            M.frame(cv, 'x_bwb_cherrycoke', t, t0, t1, cy=480, w=760, h=428, a=a, speed=1.0, cap='巴菲特与樱桃可乐')
+            fseq(cv, t, ko, t0, t1, a, cy=480, w=760, h=428)
             cv.text('可口可乐 · 38 年 · 一股未卖', CX, 760, 52, 'serif_black', gold=True, a=a * k1, glow=0.2, shadow=0.9)
             M.frame(cv, 'x_iphones_wall', t, WT('c5a', '苹果') - 0.4, t1, cy=1030, w=760, h=428, a=a, cap='iPhone')
             cv.text('苹果 · 不到十年 · 卖掉 3/4 以上', CX, 1320, 52, 'serif_black', col=CREAM, a=a * k2, shadow=0.9)
@@ -37,7 +48,9 @@ def shot_ch5(cv, t):
         tl = WT('c5b', '后来')
         recap_chip(cv, a, y=200)
         with winbox(cv):
-            M.full(cv, 'x_bwb_cokestore', t, t0, t1, a=a, speed=1.0, cap='巴菲特在可口可乐店（资料画面）')
+            vseq(cv, t, [('x_bwb_ko_fountain', t0, dict(cap='巴菲特与可口可乐')),               # 接一杯可乐、喝一口（“1998年…47倍”）
+                         ('x_bwb_ko_bottle', WT('c5b', '价格跑到'), dict(cap='可口可乐')),        # “价格跑到了价值前面”
+                         ('coke_bottles', tl - 0.3, dict(z0=1.0, z1=1.08))], t0, t1, a=a)        # 引语卡时的照片
         with lowbox(cv, 900, 1300):
             kq = env(t, t0, tl + 0.1, 0.4, 0.35)
             cv.text('1998 · 可口可乐', CX, 960, 44, 'sans_med', col=CREAM, a=a * kq, shadow=0.8)
