@@ -9,3 +9,4 @@ research/raw/*.htm
 *.mp4
 配乐小样*.m4a
 deliver/
+!assets/recap/*.mp4
