@@ -793,7 +793,7 @@ def shot_ch3(cv, t):
         big_q(cv, t, '护城河有多宽？', 930, WT('c3a', '护城河'), 50, a)
         two_gates(cv, t, a, [appear(t, 'c3a', '优势是不是'), appear(t, 'c3a', '对手能不能')], y=1170)
     # c3b：第一关：多数主要市场第一或第二；《航空周刊》：两家主导，都在提价
-    t0, t1 = win2('c3b')
+    t0, t1 = win2('c3b', post=-0.6)         # 末句“两家都在提价”在句尾才出：镜头在下一句前的停顿里多留 0.5 s，读得完
     a = A(t, t0, t1)
     if a > 0:
         vseq(cv, t, t0, t1, ['c_blades', ('c_rot_blades', dict(focus=(0.5, 0.5)))], a, bounds=[WT('c3b', '航空周刊')])
@@ -817,7 +817,7 @@ def shot_ch3(cv, t):
         if k > 0: cv.text('1999 年 · 精密铸件收购怀曼-戈登', VW / 2, 962, 30, 'sans_med', col=CREAM, a=a * k)
         k4 = eo((t - WT('c3c', '全世界只有') + 0.1) / 0.5) * 2 if t > WT('c3c', '全世界只有') - 0.1 else 0
         if k4 > 0: cv.text('钛合金航空结构铸件 · 全世界有能力的供应商', VW / 2, 1012, 28, 'sans_med', col=GREY, a=a * min(1, k4))
-        suppliers(cv, t, a, k4, appear(t, 'c3c', '这两家'), appear(t, 'c3c', '必须卖掉'), y=1205)
+        suppliers(cv, t, a, k4, appear(t, 'c3c', '精密铸件和'), appear(t, 'c3c', '必须卖掉'), y=1205)
         source(cv, '资料：美国联邦贸易委员会同意令（1999）', a, y=1462)
     # c3d：新来者要过的坎
     t0, t1 = win2('c3d')
@@ -914,7 +914,7 @@ def shot_ch4(cv, t):
         vseq(cv, t, t0, t1, [('c_buffett_ku', dict(focus=(0.5, 0.35)))], a)
         big_q(cv, t, '错在价格', 930, WT('c4a', '错在价格'), 60, a)
         qcard(cv, 'qfair', t, WT('c4a', '巴菲特') - 0.2, t1, cy=1170, en=28, cn=36, a=a, typing=1.6)
-    # c4b：327 亿 ≈ 2015 财年净利润的 21 倍；伯克希尔付过的最高倍数
+    # c4b：327 亿 ≈ 2015 财年净利润的 21 倍（本片推算）；巴菲特说的“高于以往任何一笔收购”是 EBITDA 倍数（委托书原话）
     t0, t1 = win2('c4b')
     a = A(t, t0, t1)
     if a > 0:
@@ -926,7 +926,7 @@ def shot_ch4(cv, t):
             cv.text('$327 亿 ÷ $15.3 亿', VW / 2, 990, 52, 'sans_bold', col=CREAM, a=a * k)
             money(cv, t, WT('c4b', '二十一倍'), '≈ 21 倍', VW / 2, 1110, 110, a, sub='2015 财年净利润的倍数（本片推算）')
         k2 = appear(t, 'c4b', '开头说过')
-        if k2 > 0: chip(cv, '伯克希尔付过的最高倍数', VW / 2, 1330, 34, a * k2, col=RED_X)
+        if k2 > 0: chip(cv, '按 EBITDA 算：高于以往任何一笔收购', VW / 2, 1330, 30, a * k2, col=RED_X)
         source(cv, '资料：精密铸件 2015 财年年报；精密铸件并购委托书（2015）', a, y=1462)
     # c4c：回顾 · 可口可乐：1988 年市盈率约 15 倍，净资产收益率 34.7%
     t0, t1 = win2('c4c')

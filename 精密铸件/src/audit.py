@@ -83,6 +83,11 @@ def record(part, nparts):
     done = set()
     if os.environ.get('RESUME') and os.path.exists(fn):        # RESUME=1：接着上次中断处记录（进程被内存回收时用）
         done = {round(json.loads(l)['t'] * 30) for l in open(fn) if l.strip()}
+    if os.environ.get('RANGE') and os.path.exists(fn):         # RANGE=a-b（秒）：只重审这一段，其余记录保留
+        r0, r1 = (float(x) for x in os.environ['RANGE'].split('-'))
+        keep = [l for l in open(fn) if l.strip() and not (r0 <= json.loads(l)['t'] <= r1)]
+        open(fn, 'w').write(''.join(keep))
+        done = {i for i in idx if not (r0 <= i / 30 <= r1)}
     out = open(fn, 'a' if done else 'w')
     for i in idx[part::nparts]:
         if i in done: continue
