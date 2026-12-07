@@ -12,7 +12,7 @@ rm -f $WORK/slow.log $WORK/loop.log
 for O in ${ONLY:-v h}; do
   SUF=$([ "$O" = h ] && echo _h || echo "")
   for k in $(seq 0 $((P-1))); do
-    ORIENT=$O python3 src/film.py $WORK chunk $((k*STEP)) $(((k+1)*STEP)) $WORK/seg$k$SUF.mp4 > $WORK/render$k$SUF.log 2>&1 &
+    SLOWLOG=$PWD/$WORK/slow.log ORIENT=$O python3 src/film.py $WORK chunk $((k*STEP)) $(((k+1)*STEP)) $WORK/seg$k$SUF.mp4 > $WORK/render$k$SUF.log 2>&1 &
   done
   wait
 done
