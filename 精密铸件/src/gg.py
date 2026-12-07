@@ -793,7 +793,7 @@ def shot_ch3(cv, t):
         big_q(cv, t, '护城河有多宽？', 930, WT('c3a', '护城河'), 50, a)
         two_gates(cv, t, a, [appear(t, 'c3a', '优势是不是'), appear(t, 'c3a', '对手能不能')], y=1170)
     # c3b：第一关：多数主要市场第一或第二；《航空周刊》：两家主导，都在提价
-    t0, t1 = win2('c3b', post=-0.6)         # 末句“两家都在提价”在句尾才出：镜头在下一句前的停顿里多留 0.5 s，读得完
+    t0, t1 = win2('c3b')
     a = A(t, t0, t1)
     if a > 0:
         vseq(cv, t, t0, t1, ['c_blades', ('c_rot_blades', dict(focus=(0.5, 0.5)))], a, bounds=[WT('c3b', '航空周刊')])
@@ -804,7 +804,7 @@ def shot_ch3(cv, t):
             cv.text('多数主要市场：排第一或第二', VW / 2, 1000, 40, 'sans_bold', col=GOLD_L, a=a * k * (1 - 0.6 * kw))
         if kw > 0:
             news_card(cv, VW / 2, 1170, 900, '《航空周刊》· 2020', ['航空铸件：两家公司主导', '豪梅特 · 精密铸件'], a * kw)
-            k2 = appear(t, 'c3b', '都在提价')
+            k2 = appear(t, 'c3b', '都在提价', lead=0.4)   # 句尾才出，提前 0.3 s，镜头退场前读得完
             if k2 > 0: cv.text('两家都在提价', VW / 2, 1320, 40, 'serif_black', gold=True, a=a * k2)
         source(cv, '资料：精密铸件 2015 财年年报；《航空周刊》（2020）', a, y=1462)
     # c3c：第二关：1999 年 FTC；全世界 4 家；剥离 2 座铸造厂
