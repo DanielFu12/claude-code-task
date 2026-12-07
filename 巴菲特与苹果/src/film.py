@@ -1,9 +1,11 @@
-"""《十年苹果——巴菲特为什么卖掉了大半》渲染入口。
+"""《十年苹果——巴菲特为什么卖掉了大半》渲染入口（第二版，2026-12-07：原生横竖两版引擎）。
 
 python3 src/film.py WORK frame 12.5s,40s out_#.jpg   # 渲染单帧（调试；# 替换为时间）
 python3 src/film.py WORK chunk 0 900 seg0.mp4         # 渲染帧区间
+ORIENT=h python3 src/film.py ...                       # 横版：原生 1920×1080 画布，镜头逐块重新摆位（见 common.at）
+两版共用旁白、配乐、时间线与绘图构件；横版单独进程原生渲染。
 """
-import sys, os, subprocess, math
+import sys, os, subprocess, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *          # noqa
 # ------------------------------------------------------------------ 章节镜头（见 film_ch*.py）
@@ -12,12 +14,9 @@ from film_ch2 import shot_ch2
 from film_ch3 import shot_ch3
 from film_ch4 import shot_ch4
 from film_ch5 import shot_ch5
-from hook2 import shot_hook          # 开场 v2（三维镜头与光效）
 
 
-def render(i):
-    t = i / FPS
-    cv = Canvas(t, background(t))
+def shots(cv, t):
     if t < CH['title'][0] + 0.1: shot_hook(cv, t)
     if CH['title'][0] - 0.1 <= t < CH['ch1'][0] + 0.8: shot_title(cv, t)
     if CH['ch1'][0] <= t < CH['ch2'][0] + 0.8: shot_ch1(cv, t)
@@ -26,9 +25,16 @@ def render(i):
     if CH['ch4'][0] <= t < CH['ch5'][0] + 0.8: shot_ch4(cv, t)
     if CH['ch5'][0] <= t < CH['end'][0] + 0.8: shot_ch5(cv, t)
     if t >= CH['end'][0] - 0.6: shot_end(cv, t)
-    if CH['ch1'][0] <= t < CH['end'][0]:
-        import fx
-        fx.dust(cv, t, 0.35, seed=9)
+
+
+def render(i):
+    t = i / FPS
+    # 预演：量出本帧与下一帧的所有文字与图形（含章节卡），交叉淡化时互相压住的先出后入
+    dc = DryCanvas(t); shots(dc, t); chapter_card(dc, t)
+    dn = DryCanvas(t + 1 / FPS); shots(dn, t + 1 / FPS); chapter_card(dn, t + 1 / FPS)
+    cv = Canvas(t, background(t))
+    cv.dodge = dodge_plan(dc.boxes, dn.boxes, gfx=dc.gfx, gnxt=dn.gfx)
+    shots(cv, t)
     # 镜头呼吸：极缓的推拉与漂移，让静态排版也有摄影机的生命感（字幕/角标不受影响）
     z = 1.012 + 0.012 * math.sin(t * 0.37)
     dx, dy = 6 * math.sin(t * 0.23), 8 * math.sin(t * 0.29 + 1)
@@ -36,14 +42,13 @@ def render(i):
     cv.img = cv2.warpAffine(cv.img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     cv.glow = cv2.warpAffine(cv.glow, M, (W, H), flags=cv2.INTER_LINEAR)
     if cv.U.any(): cv.U = cv2.warpAffine(cv.U, M, (W, H), flags=cv2.INTER_LINEAR)
-    chapter_card(cv, t)
-    nav(cv, t)
-    takeaway(cv, t)
-    follow_pill(cv, t)
-    subtitles(cv, t)
+    chapter_card(cv, t)                            # 章节卡不随镜头呼吸；文字编号接着镜头往下排，避让系数照常生效
+    cv.dodge = None
     fade = 1.0
     if t > TOTAL - 1.8: fade = eio((TOTAL - t) / 1.8)          # 整体淡出（含角标）
     if t < 0.4: fade = eio(t / 0.4)
+    chapter_label(cv, t)
+    subtitles(cv, t)
     return finish(cv, i, bloom_k=1.0, fade=fade)
 
 
@@ -58,10 +63,10 @@ if __name__ == '__main__':
     elif mode == 'chunk':
         a, b, path = int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
         b = min(b, NFRAMES)
-        p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                              '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
-                              '-crf', '14', '-pix_fmt', 'yuv420p', path], stdin=subprocess.PIPE)
+        pv = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
+                               '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'fast',
+                               '-crf', '15', '-pix_fmt', 'yuv420p', '-threads', '1', path], stdin=subprocess.PIPE)
         for i in range(a, b):
-            p.stdin.write(render(i).tobytes())
+            pv.stdin.write(render(i).tobytes())
             if (i - a) % 150 == 0: print(path, i, flush=True)
-        p.stdin.close(); p.wait()
+        pv.stdin.close(); pv.wait()

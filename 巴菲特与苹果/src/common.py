@@ -1,5 +1,8 @@
-"""分镜公用部分：数据、资源、通用构件（照片、原文卡、字幕、章节卡、背景）、开场、标题与片尾。
+import re
+"""《十年苹果》分镜公用部分：数据、资源、通用构件（照片、原文卡、字幕、章节卡、背景）、开场、标题与片尾。
 所有镜头的起止都挂在旁白句子（work/timeline.json）上，改稿后自动对齐。
+第二版（2026-12-07）：换成可口可乐一期的原生横竖两版引擎——镜头代码用竖版设计坐标（宽 1080）书写，
+横版用 at() 把画窗、动画、文字逐块摆进 1920×1080 的左栏 / 右栏 / 整块；字幕、出处、章节卡、原文卡在屏幕坐标里单独排版。
 """
 import sys, os, json, math, subprocess, datetime as dt
 import numpy as np, cv2
@@ -26,19 +29,23 @@ def S(i): return SEG[i]['start']
 def E(i): return SEG[i]['start'] + SEG[i]['dur']
 
 
-_SAY = {l[0]: (l[3] or l[2]) for l in LINES}; _SAY['tease'] = TEASE[1]
+from script import spoken as _spoken, VO_LINES as _VO
+_SAY = {l[0]: _spoken(l) for l in _VO}
 _TXT = {l[0]: l[2] for l in LINES}; _TXT['tease'] = TEASE[0]
 
 
 def WT(i, sub):
-    """句内某个词开始发声的时刻：有强制对齐数据（ct）时精确到字，否则按字数比例估算"""
+    """句内某个词开始发声的时刻：有逐字时间（ct，朗读文本的字符下标）时精确到字，否则按字数比例估算。
+    第二版：朗读文本里的数字已转成汉字读法（cnnum.to_reading），词锚点写阿拉伯数字时自动换成读法再找"""
+    from cnnum import to_reading
     for src, exact in ((_SAY[i], True), (_TXT[i], False)):
-        k = src.find(sub)
-        if k < 0: continue
-        if exact and SEG[i].get('ct'):
-            for idx, tt in SEG[i]['ct']:
-                if idx >= k: return S(i) + tt
-        return S(i) + SEG[i]['dur'] * k / max(len(src), 1)
+        for s_ in (sub, to_reading(sub)):
+            k = src.find(s_)
+            if k < 0: continue
+            if exact and SEG[i].get('ct'):
+                for idx, tt in SEG[i]['ct']:
+                    if idx >= k: return S(i) + tt
+            return S(i) + SEG[i]['dur'] * k / max(len(src), 1)
     raise KeyError(f'{sub} not in {i}')
 
 
@@ -54,10 +61,14 @@ def beat_pulse(t, decay=7.0):
 
 
 # ------------------------------------------------------------------ 数据
+ASOF = dt.date(2026, 12, 4)       # 股价截至 2026-12-04 收盘；持仓截至 2026-09-30 的 13F（与 data/calc.py 一致）
+
+
 def _yahoo(name):
     d = json.load(open(os.path.join(ROOT, 'data', name)))['chart']['result'][0]
     c = d['indicators']['quote'][0]['close']
-    return [(dt.datetime.fromtimestamp(ts, dt.UTC).date(), v) for ts, v in zip(d['timestamp'], c) if v]
+    return [(dt.datetime.fromtimestamp(ts, dt.UTC).date(), v) for ts, v in zip(d['timestamp'], c)
+            if v and dt.datetime.fromtimestamp(ts, dt.UTC).date() <= ASOF]
 
 
 def yearf(d): return d.year + (d.timetuple().tm_yday - 0.5) / 366
@@ -67,8 +78,9 @@ AAPL = _yahoo('aapl_daily.json')
 AA_Y = np.array([yearf(r[0]) for r in AAPL]); AA_P = np.array([r[1] for r in AAPL])
 SP = _yahoo('sp500tr_daily.json')
 SP_Y = np.array([yearf(r[0]) for r in SP]); SP_V = np.array([r[1] for r in SP])
-HOLD = [(yearf(dt.date.fromisoformat(d)), sh) for d, sh in CALC['holdings']]      # 伯克希尔逐季持股（13F，拆股调整）
+HOLD = [(yearf(dt.date.fromisoformat(d)), sh_) for d, sh_ in CALC['holdings']]     # 伯克希尔逐季持股（13F，拆股调整）
 CLOSE = CALC['close']; ATH = CALC['ath']
+Y_ATH = yearf(dt.date.fromisoformat(ATH['date']))
 
 
 def aa_at(y):
@@ -86,8 +98,7 @@ def asset(name):
     return _cache[name]
 
 
-CREDITS = json.load(open(os.path.join(ROOT, 'assets', 'archive', 'credits.json'))) \
-    if os.path.exists(os.path.join(ROOT, 'assets', 'archive', 'credits.json')) else {}
+
 
 _sh = {}
 def sh(name):
@@ -100,6 +111,53 @@ def logo(px):
     k = ('logo', px)
     if k not in _cache: _cache[k] = load_logo(px)
     return _cache[k]
+
+
+# ------------------------------------------------------------------ 横版版块（原生 1920×1080）
+# 镜头代码一律用竖版“设计坐标”（宽 1080）书写；横版时用 at() 把某一组元素（一块 vbox）缩放后放进屏幕上的 hbox，
+# 每个镜头逐块设计摆位。字幕、出处、章节卡、章节标签、原文卡在屏幕坐标里按横版单独排版（screen()）。
+from contextlib import contextmanager
+I3 = (1.0, 0.0, 0.0)
+LB = (80, 135, 930, 885)          # 横版左栏
+RB = (990, 135, 1840, 885)        # 横版右栏
+FB = (80, 135, 1840, 885)         # 横版整块内容区（出处 y≈922，字幕 y≈1005）
+VWIN = (40, 262, 1040, 896)       # 竖版画窗（1000×562，cy=560）连同下方署名；横版放进左栏
+WIN_CY = 560
+
+
+def winbox(cv, hbox=LB):
+    """画窗（影像）：竖版在上方，横版在左栏"""
+    return at(cv, VWIN, hbox)
+
+
+def lowbox(cv, y0=900, y1=1420, hbox=RB, s=None, ay=0.5):
+    """画窗下方的动画 / 文字：竖版在 y0–y1，横版在右栏"""
+    return at(cv, (40, y0, 1040, y1), hbox, s=s, ay=ay)
+
+
+def HV(v, h): return h if HZ else v
+
+
+@contextmanager
+def at(cv, vbox, hbox=None, s=None, ax=0.5, ay=0.5):
+    """横版：设计坐标里的 vbox 按比例 s（默认适配且不放大）放进屏幕 hbox，ax/ay 为对齐（0 左/上，0.5 居中，1 右/下）；竖版不变"""
+    if not HZ or hbox is None:
+        yield; return
+    old = cv.T
+    vx0, vy0, vx1, vy1 = vbox; hx0, hy0, hx1, hy1 = hbox
+    k = s if s is not None else min((hx1 - hx0) / (vx1 - vx0), (hy1 - hy0) / (vy1 - vy0), 1.0)
+    tx = hx0 + ((hx1 - hx0) - k * (vx1 - vx0)) * ax - k * vx0
+    ty = hy0 + ((hy1 - hy0) - k * (vy1 - vy0)) * ay - k * vy0
+    cv.T = (k, tx, ty)
+    try: yield
+    finally: cv.T = old
+
+
+@contextmanager
+def screen(cv):
+    old = cv.T; cv.T = I3
+    try: yield
+    finally: cv.T = old
 
 
 # ------------------------------------------------------------------ 通用构件
@@ -120,8 +178,16 @@ def tone(img, mode='sepia', k=1.0):
 def photo(cv, name, t, t0, t1, cx, cy, w, h, z0=1.05, z1=1.18, pan=(0, 0, 0, 0), mode='sepia', caption=None,
           a=1.0, fi=0.6, fo=0.6, frame=True, focus=None):
     """Ken Burns 历史照片：裁切到 w×h，缓慢推近；带细框、暗角与说明文字"""
+    if cv.T != I3:                      # 横版版块里：按屏幕尺寸直接裁切，照片不二次缩放
+        (cx, cy), k = cv.P(cx, cy), cv.T[0]
+        with screen(cv):
+            return photo(cv, name, t, t0, t1, cx, cy, w * k, h * k, z0, z1, pan, mode, caption, a, fi, fo, frame, focus)
     al = env(t, t0, t1, fi, fo) * a
     if al <= 0.004: return
+    if cv.dry:                          # 预演（只量文字）：照片本身不画，只登记外框
+        cv.mark((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), al)
+        if caption: cv.text(caption, cx, cy + h / 2 + 30, 22, 'sans_light', col=GREY, a=al * 0.9)
+        return
     im = asset(name)
     ih, iw = im.shape[:2]
     p = eio((t - t0) / max(t1 - t0, 1e-3))
@@ -152,16 +218,28 @@ def chip(cv, s, x, y, size=30, a=1.0, col=GOLD, fill=(0.08, 0.06, 0.05), fnt='sa
     tw, th = text_size(s, fnt, size)
     pad = size * 0.6
     if anchor == 'l': x = x + tw / 2 + pad
-    cv.rrect(x - tw / 2 - pad, y - size * 0.85, x + tw / 2 + pad, y + size * 0.85, size * 0.85, fill, a * 0.85)
+    cv.rrect(x - tw / 2 - pad, y - size * 0.85, x + tw / 2 + pad, y + size * 0.85, size * 0.85, fill, a * 0.97)   # 近乎不透明：下面的连线不透出来
     cv.rrect(x - tw / 2 - pad, y - size * 0.85, x + tw / 2 + pad, y + size * 0.85, size * 0.85, col, a * 0.6, fill=False, th=2)
     cv.text(s, x, y, size, fnt, col=col, a=a)
 
 
-def source(cv, s, a=1.0, y=1392):
+_BAN = ('docs/', '.md', '.py', 'research/', 'data/', '本片解读', '本片分析', '本片总结', '本片过渡', '本片观点', '同上', '规划', '片单', 'calc')
+
+
+def source(cv, s, a=1.0, y=1450):
+    assert not any(b in s for b in _BAN), f'出处行只写给观众看的资料名：{s}'
     if a <= 0.004: return
-    lines = split_balanced(s, 'sans_light', 24, 980)
-    for i, l in enumerate(lines):
-        cv.text(l, W / 2, y + (i - (len(lines) - 1) / 2) * 32, 24, 'sans_light', col=(0.55, 0.53, 0.52), a=a * 0.95)
+    with screen(cv):
+        if HZ:                          # 横版：字幕上方一行写完；实在太长的口径说明才分两行（y 896 / 922）
+            if text_size(s, 'sans_light', 22)[0] <= 1720:
+                cv.text(s, W / 2, 922, 22, 'sans_light', col=(0.55, 0.53, 0.52), a=a * 0.95)
+            else:
+                for i, l in enumerate(split_balanced(s, 'sans_light', 20, 1720)[:2]):
+                    cv.text(l, W / 2, 896 + 26 * i, 20, 'sans_light', col=(0.55, 0.53, 0.52), a=a * 0.95)
+            return
+        lines = split_balanced(s, 'sans_light', 24, 980)
+        for i, l in enumerate(lines):
+            cv.text(l, W / 2, y + (i - (len(lines) - 1) / 2) * 32, 24, 'sans_light', col=(0.55, 0.53, 0.52), a=a * 0.95)
 
 
 def wrap(s, fnt, size, maxw):
@@ -191,6 +269,7 @@ def wrap_cn(s, fnt, size, maxw):
 
 def clear_glow(cv, x0, y0, x1, y1, a=1.0):
     """在文字区域压掉高光与辉光，保证文字不被光斑吞掉"""
+    (x0, y0), (x1, y1) = cv.P(x0, y0), cv.P(x1, y1)
     X0, Y0, X1, Y1 = int(max(x0, 0)), int(max(y0, 0)), int(min(x1, W)), int(min(y1, H))
     if X1 <= X0 or Y1 <= Y0 or a <= 0.004: return
     reg = cv.img[Y0:Y1, X0:X1]
@@ -199,16 +278,25 @@ def clear_glow(cv, x0, y0, x1, y1, a=1.0):
     cv.U[Y0:Y1, X0:X1] = (cv.U[Y0:Y1, X0:X1] * (1 - a)).astype(np.uint8)
 
 
-def quote_card(cv, key, t, t0, t1, cy=860, en_size=36, cn_size=42, hl=None, a=1.0, typing=1.6, w=900):
-    """大师原文卡：英文原句（打字机字体，逐字显现）+ 中文翻译 + 出处"""
+def quote_card(cv, key, t, t0, t1, cy=860, en_size=36, cn_size=42, hl=None, a=1.0, typing=1.6, w=900, hz=None):
+    """大师原文卡：英文原句（打字机字体，逐字显现）+ 中文翻译 + 出处。
+    横版在屏幕坐标里排：hz=(cx, cy, w)，默认居中、宽 1400"""
     al = env(t, t0, t1, 0.5, 0.5) * a
     if al <= 0.004: return
+    if HZ:
+        cxh, cy, w = hz or (W / 2, 500, 1400)
+        with screen(cv):
+            return _quote_card(cv, key, t, t0, al, cxh, cy, en_size, cn_size, typing, w)
+    return _quote_card(cv, key, t, t0, al, W / 2, cy, en_size, cn_size, typing, w)
+
+
+def _quote_card(cv, key, t, t0, al, cx, cy, en_size, cn_size, typing, w):
     en, cn, who = QUOTES[key]
     en_lines = wrap('“' + en + '”', 'typewriter', en_size, w - 90) if en else []
     cn_lines = wrap_nice(cn, 'serif_semi', cn_size, w - 110)
     lh_en, lh_cn = en_size * 1.42, cn_size * 1.5
     hgt = len(en_lines) * lh_en + len(cn_lines) * lh_cn + 190
-    x0, x1 = W / 2 - w / 2, W / 2 + w / 2
+    x0, x1 = cx - w / 2, cx + w / 2
     y0 = cy - hgt / 2
     lift = (1 - eo((t - t0) / 0.7)) * 30
     y0 += lift
@@ -231,8 +319,6 @@ def quote_card(cv, key, t, t0, t1, cy=860, en_size=36, cn_size=42, hl=None, a=1.
         r = cl((shown - cnt) / max(len(l), 1)); cnt += len(l)
         if r > 0:
             cv.text(l, x0 + 50, y, en_size, 'typewriter', col=CREAM, a=al * 0.97, anchor='l', reveal=r, shadow=0.6)
-            if hl and hl in l and r >= 1:
-                pass
         y += lh_en
     y += 24
     ca = al * eo((t - t0 - 0.3 - (typing * 0.6 if en else 0)) / 0.8)
@@ -309,75 +395,102 @@ def sub_backing(cv, x0, y0, x1, y1, a, target=0.30, feather=30):
     cv.glow[Y0:Y1, X0:X1] *= f
 
 
-import re as _re
-_PUNCT = '，。；：？！'
-_chunks = {}
+_SUBC = {}
 
 
-def _split(s):
-    """按标点切成短语（保留语义完整的最小单位），过短的并入下一段"""
-    parts = [x for x in _re.split('([' + _PUNCT + '])', s)]
-    out, cur = [], ''
-    for x in parts:
-        if not x: continue
-        if x in _PUNCT:
-            cur += x if x in '？！' else ''
-            out.append(cur); cur = ''
-        else: cur += x
-    if cur: out.append(cur)
-    merged = []
-    for x in out:
-        if merged and len(merged[-1].strip('“”')) < 5: merged[-1] += x
-        else: merged.append(x)
-    return [m for m in merged if m.strip()]
-
-
-def sub_chunks(seg):
-    """一句旁白 → [(短语, 起, 止)]：用强制对齐的逐字时刻，短语在读到它时出现"""
-    i = seg['id']
-    if i in _chunks: return _chunks[i]
+def _seg_time(i, disp_pos, lo_sp):
+    """字幕块起点：显示文本第 disp_pos 个字 → 朗读文本里的位置 → 逐字时间；找不到就按字数比例估算"""
+    from cnnum import to_reading
     txt, say = _TXT[i], _SAY[i]
-    tc, sc = _split(txt), _split(say)
-    t0, dur = seg['start'], seg['dur']
-    ct = seg.get('ct') or []
-    def at(k):
-        for idx, tt in ct:
-            if idx >= k: return t0 + tt
-        return t0 + dur * k / max(len(say), 1)
-    starts = []
-    if len(tc) == len(sc):
-        pos = 0
-        for c in sc:
-            k = say.find(c.rstrip('？！')[:2], pos); k = pos if k < 0 else k
-            starts.append(at(k)); pos = k + len(c)
-    else:
-        n = sum(len(c) for c in tc); acc = 0
-        for c in tc: starts.append(t0 + dur * acc / n); acc += len(c)
-    ends = starts[1:] + [t0 + dur]
-    _chunks[i] = list(zip(tc, starts, ends))
-    return _chunks[i]
+    for n in (6, 5, 4, 3, 2):
+        frag = re.sub(r'[，。、：；！？“”‘’（）《》—…\s]', '', txt[disp_pos:disp_pos + n + 3])[:n]
+        if len(frag) < 2: continue
+        for f_ in (frag, to_reading(frag)):
+            k = say.find(f_, lo_sp)
+            if k < 0: continue
+            ct = SEG[i].get('ct')
+            if ct:
+                for idx, tt in ct:
+                    if idx >= k: return S(i) + tt, k
+            return S(i) + SEG[i]['dur'] * k / max(len(say), 1), k
+    return S(i) + SEG[i]['dur'] * disp_pos / max(len(txt), 1), lo_sp
+
+
+def sub_chunks(i, txt):
+    """一句旁白按标点切成几屏字幕：竖版每屏最多两行，横版每屏一行；每屏至少约 1.3 秒"""
+    key = (i, HZ)
+    if key in _SUBC: return _SUBC[key]
+    size = 44
+    maxw = 1600 if HZ else 920
+    maxl = 1 if HZ else 2
+    fits = lambda x: len(split_balanced(x, 'sans_med', size, maxw)) <= maxl
+    if fits(txt) and (HZ or len(txt) <= 26):
+        _SUBC[key] = [(0, txt)]; return _SUBC[key]
+    parts = re.findall(r'[^，。；：？！]*[，。；：？！]?', txt)
+    parts = [p_ for p_ in parts if p_]
+    # 在分句边界上切：块数最少，且各块字数尽量均匀（避免最后剩一小截一闪而过）
+    n = len(parts); L = len(txt)
+    ok = [[j == i_ + 1 or fits(''.join(parts[i_:j])) for j in range(n + 1)] for i_ in range(n + 1)]
+    best = None
+    for kc in range(1, n + 1):
+        tgt = L / kc
+        INF = float('inf'); dp = [[INF] * (n + 1) for _ in range(kc + 1)]; bk = [[0] * (n + 1) for _ in range(kc + 1)]
+        dp[0][0] = 0
+        for c in range(1, kc + 1):
+            for j in range(1, n + 1):
+                for i_ in range(j):
+                    if dp[c - 1][i_] == INF or not ok[i_][j]: continue
+                    v = dp[c - 1][i_] + (len(''.join(parts[i_:j])) - tgt) ** 2
+                    if v < dp[c][j]: dp[c][j], bk[c][j] = v, i_
+        if dp[kc][n] < INF:
+            cuts, j = [], n
+            for c in range(kc, 0, -1): cuts.append((bk[c][j], j)); j = bk[c][j]
+            best = cuts[::-1]; break
+    chunks = []
+    for i_, j in best:
+        chunks.append((len(''.join(parts[:i_])), ''.join(parts[i_:j])))
+    # 起点时间，太短的块并入前一块
+    out, lo = [], 0
+    for cp, c in chunks:
+        tt, lo = _seg_time(i, cp, lo)
+        out.append([cp, c, tt])
+    out[0][2] = S(i)
+    merged = []
+    for cp, c, tt in out:
+        if merged and tt - merged[-1][2] < 1.3 and fits(merged[-1][1] + c):
+            merged[-1][1] += c; continue
+        merged.append([cp, c, tt])
+    _SUBC[key] = [(m[2], m[1]) for m in merged]
+    return _SUBC[key]
 
 
 def subtitles(cv, t):
-    """逐段字幕：同一时刻只显示正在读的那一个短语（淡入 + 轻微上浮），读完换下一段"""
-    for s in TL['segs']:
-        if s['id'] == 'tease': continue
-        if not (s['start'] - 0.2 <= t <= s['start'] + s['dur'] + 0.4): continue
-        ch = sub_chunks(s)
-        for k, (txt, a0, a1) in enumerate(ch):
-            last = k == len(ch) - 1
-            # 前一段完全淡出后，后一段才淡入（不叠影）；句末一段多停 0.25s（句间间隔 ≥0.35s）
-            a = env(t, a0 - (0.06 if k == 0 else 0.0), a1 + (0.25 if last else 0.0), 0.14, 0.25 if last else 0.12)
+    segs = TL['segs']
+    for k_, s in enumerate(segs):
+        if s['id'] == 'tease': continue                 # 预告在片尾卡上单独排版
+        end = s['start'] + s['dur'] + 0.2
+        if k_ + 1 < len(segs): end = min(end, segs[k_ + 1]['start'] - 0.1)   # 句子首尾相接，下一条出现前 0.1 s 收掉，不叠字幕
+        if t < s['start'] - 0.06 or t > end + 0.01: continue
+        txt = s['text'].replace('——', '—')
+        ch = sub_chunks(s['id'], txt)
+        for j, (c0, ctext) in enumerate(ch):
+            c1 = ch[j + 1][0] - 0.08 if j + 1 < len(ch) else end
+            a = env(t, (c0 - 0.05) if j == 0 else c0, c1, 0.12 if j == 0 else 0.08, 0.18 if j + 1 == len(ch) else 0.08)
             if a <= 0.004: continue
-            rise = 10 * (1 - eo((t - a0) / 0.25))
-            size = 50
-            lines = split_balanced(txt, 'sans_med', size, 940) if text_size(txt, 'sans_med', size)[0] > 940 else [txt]
+            if HZ:                          # 横版：底部一行（最宽 1600），单个分句放不下才两行
+                size, yc = 44, 1003
+                lines = split_balanced(ctext, 'sans_med', size, 1600)
+                if len(lines) > 1: size, yc = 40, 1000; lines = split_balanced(ctext, 'sans_med', size, 1640)
+            else:
+                size, yc = 44, 1530
+                lines = split_balanced(ctext, 'sans_med', size, 920)
+                if len(lines) > 2: size = 40; lines = split_balanced(ctext, 'sans_med', size, 960)
             n = len(lines)
             tw = max(text_size(l, 'sans_med', size)[0] for l in lines)
-            yc = 1555 + 35 * (n - 1) + rise                      # 两行时第一行保持原位、第二行向下，避开上方出处行
-            sub_backing(cv, W / 2 - tw / 2 - 50, yc - n * size * 0.75 - 30, W / 2 + tw / 2 + 50, yc + n * size * 0.75 + 30, a)
-            for j, l in enumerate(lines):
-                cv.text(l, W / 2, yc + (j - (n - 1) / 2) * size * 1.4, size, 'sans_med', col=(0.98, 0.97, 0.94), a=a, shadow=0.9)
+            sub_backing(cv, W / 2 - tw / 2 - 50, yc - n * size * 0.71 - 34, W / 2 + tw / 2 + 50, yc + n * size * 0.71 + 34, a)
+            for i_, l in enumerate(lines):
+                y = yc + (i_ - (n - 1) / 2) * size * 1.42
+                cv.text(l, W / 2, y, size, 'sans_med', col=(0.97, 0.96, 0.93), a=a, shadow=0.85)
 
 
 def chapter_label(cv, t):
@@ -392,50 +505,6 @@ def chapter_label(cv, t):
             cv.text(title, 110, 64, 26, 'sans_med', col=CREAM, a=a * 0.85, anchor='l')
 
 
-NAV = ['看懂苹果', '买的是生意', '十年账本', '为什么卖', '卖与不卖']
-TAKE = {'tk_ch1': ('01', '能力圈', '看得懂，才下重注', '巴菲特等了几十年，直到从身边的消费者身上看懂了苹果'),
-        'tk_ch2': ('02', '买的是生意', '回购与透视盈余', '没发下来的利润，也在替股东赚钱；每股收益比净利润涨得更快'),
-        'tk_ch3': ('03', '时间与复利', '十年，约 5.6 倍', '同样的钱买标普 500 年化约 15%，苹果年化约 29%'),
-        'tk_ch4': ('04', '价格、税与仓位', '好生意，也有不划算的价格', '卖出的是对价格和仓位的判断，不是对生意的否定')}
-
-
-def nav(cv, t):
-    """顶部章节导航：五段进度条，当前章节高亮并随时间填充"""
-    if t < CH['ch1'][0] + 0.3 or t > CH['end'][0]: return
-    a = env(t, CH['ch1'][0] + 0.3, CH['end'][0], 0.6, 0.6)
-    x0, x1, y = 70, 1010, 196
-    sw = (x1 - x0) / 5; gap = 12
-    for i, nm in enumerate(NAV):
-        cid = f'ch{i + 1}'; a0, a1 = CH[cid]
-        xa = x0 + i * sw + gap / 2; xb = x0 + (i + 1) * sw - gap / 2
-        cv.rect(xa, y - 2, xb, y + 2, (0.3, 0.3, 0.33), a * 0.8)
-        f = cl((t - a0) / max(a1 - a0, 1)) if t >= a0 else 0
-        if f > 0: cv.rect(xa, y - 2, xa + (xb - xa) * f, y + 2, GOLD if a0 <= t < a1 else GOLD_D, a, glow=0.3 if a0 <= t < a1 else 0)
-        cur = a0 <= t < a1
-        cv.text(f'0{i + 1} {nm}', (xa + xb) / 2, y + 30, 22 if cur else 20, 'sans_med' if cur else 'sans_light',
-                col=CREAM if cur else (0.55, 0.55, 0.58), a=a)
-
-
-def takeaway(cv, t):
-    """每章结尾的“本章要点”：巴菲特理念卡"""
-    for k, (num, title, key, desc) in TAKE.items():
-        if k not in CH: continue
-        t0, t1 = CH[k]
-        a = env(t, t0 - 0.15, t1 + 0.1, 0.35, 0.4)
-        if a <= 0.004: continue
-        p = t - t0
-        cv.dim(1 - 0.95 * a); cv.glow *= (1 - 0.95 * a); cv.U = (cv.U * (1 - 0.95 * a)).astype(np.uint8)
-        cv.rrect(90, 640, 990, 1260, 28, (0.05, 0.045, 0.04), a)
-        cv.rrect(90, 640, 990, 1260, 28, GOLD, a * 0.7, fill=False, th=2, glow=0.2)
-        chip(cv, '本章要点 · 巴菲特理念 ' + num, W / 2, 720, 28, a, col=GOLD)
-        cv.text(title, W / 2, 850, 84, 'serif_black', gold=True, a=a * eo(p / 0.5), glow=0.3, scale=1.06 - 0.06 * eo(p / 0.5))
-        L = 260 * eo((p - 0.3) / 0.6)
-        cv.line((W / 2 - L, 940), (W / 2 + L, 940), GOLD_D, a, 2)
-        cv.text(key, W / 2, 1020, 50, 'serif_semi', col=CREAM, a=a * eo((p - 0.5) / 0.5))
-        for j, ln in enumerate(split_balanced(desc, 'sans_light', 30, 780)):
-            cv.text(ln, W / 2, 1120 + j * 46, 30, 'sans_light', col=(0.75, 0.74, 0.72), a=a * eo((p - 0.9) / 0.5))
-
-
 def chapter_card(cv, t):
     for cid, title, en in CHAPTERS:
         if title is None: continue
@@ -446,12 +515,13 @@ def chapter_card(cv, t):
         num = '0' + str(int(cid[2]))
         cv.dim(1 - 0.9 * a)
         sc = 1 + 0.04 * p
-        cv.text(num, W / 2, 640, int(260 * sc), 'oswald', col=GOLD, a=a * 0.16, mode='add')
-        cv.text(title, W / 2, 900, 78, 'serif_black', gold=True, a=a, reveal=eo(p / 0.7), glow=0.25)
+        dy = -360 if HZ else 0          # 横版：整组上移到画面正中（y 150–700）
+        cv.text(num, W / 2, 640 + dy, int(260 * sc), 'oswald', col=GOLD, a=a * 0.16, mode='add')
+        cv.text(title, W / 2, 900 + dy, 78, 'serif_black', gold=True, a=a, reveal=eo(p / 0.7), glow=0.25)
         L = 300 * eo(p / 0.8)
-        cv.line((W / 2 - L, 990), (W / 2 + L, 990), GOLD_D, a * 0.8, 2)
-        cv.text(en, W / 2, 1040, 28, 'corm', col=GOLD, a=a * eo((p - 0.3) / 0.6), track=0.35)
-        cv.text('第' + '一二三四五'[int(cid[2]) - 1] + '章', W / 2, 812, 30, 'sans_light', col=CREAM, a=a * 0.8, track=0.5)
+        cv.line((W / 2 - L, 990 + dy), (W / 2 + L, 990 + dy), GOLD_D, a * 0.8, 2)
+        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - 0.3) / 0.6), track=0.35)
+        cv.text('第' + '一二三四五'[int(cid[2]) - 1] + '章', W / 2, 812 + dy, 30, 'sans_light', col=CREAM, a=a * 0.8, track=0.5)
 
 
 # ------------------------------------------------------------------ 背景
@@ -500,9 +570,10 @@ def cube(cv, x, y, s, a, col=GOLD, depth=0.45):
     cv.poly(front + [front[0]], GOLD_L, a * 0.7, 1); cv.poly(top, GOLD_L, a * 0.6, 1)
 
 
+
 # ------------------------------------------------------------------ 图表：苹果股价（拆股调整，对数坐标）
-def aapl_chart(cv, t, x0, x1, y0, y1, y_from=2016.0, y_to=2026.9, reveal=1.0, a=1.0, col=None, lw=3,
-               show_axis=True, tip=True, lo=18.0, hi=420.0, ticks=(25, 50, 100, 200, 400)):
+def aapl_chart(cv, t, x0, x1, y0, y1, y_from=2016.0, y_to=2026.95, reveal=1.0, a=1.0, col=None, lw=3,
+               show_axis=True, tip=True, lo=18.0, hi=480.0, ticks=(25, 50, 100, 200, 400), step_yr=2):
     if a <= 0.004: return None
     m = (AA_Y >= y_from) & (AA_Y <= y_to)
     Y, P = AA_Y[m], AA_P[m]
@@ -512,7 +583,7 @@ def aapl_chart(cv, t, x0, x1, y0, y1, y_from=2016.0, y_to=2026.9, reveal=1.0, a=
     step = max(1, n // 900)
     pts = np.vstack([np.stack([xs[:n:step], ys[:n:step]], 1), [xs[n - 1], ys[n - 1]]])
     if show_axis:
-        for yr in range(int(math.ceil(y_from)), int(y_to) + 1, 2):
+        for yr in range(int(math.ceil(y_from)), int(y_to) + 1, step_yr):
             xx = x0 + (yr - y_from) / (y_to - y_from) * (x1 - x0)
             cv.line((xx, y1 + 6), (xx, y1 + 16), DIM, a * 0.8, 1)
             cv.text(str(yr), xx, y1 + 38, 20, 'oswald', col=DIM, a=a * 0.9)
@@ -528,141 +599,279 @@ def aapl_chart(cv, t, x0, x1, y0, y1, y_from=2016.0, y_to=2026.9, reveal=1.0, a=
     return pts[-1], (xs, ys)
 
 
-def ax_y(v, y0, y1, lo=18.0, hi=420.0):
+def ax_y(v, y0, y1, lo=18.0, hi=480.0):
     return y1 - (math.log(v) - math.log(lo)) / (math.log(hi) - math.log(lo)) * (y1 - y0)
 
 
-def ax_x(yr, x0, x1, y_from=2016.0, y_to=2026.9):
+def ax_x(yr, x0, x1, y_from=2016.0, y_to=2026.95):
     return x0 + (yr - y_from) / (y_to - y_from) * (x1 - x0)
 
 
-def holdings_chart(cv, t, x0, x1, y0, y1, reveal=1.0, a=1.0, hl=None, y_from=2016.0, y_to=2026.9, vmax=1.1e9):
+def holdings_chart(cv, t, x0, x1, y0, y1, reveal=1.0, a=1.0, hl=None, y_from=2016.0, y_to=2026.95, vmax=1.1e9):
     """伯克希尔逐季持股（亿股）柱状图"""
     if a <= 0.004: return
     bw = (x1 - x0) / ((y_to - y_from) * 4) * 0.72
     n = len(HOLD)
+    for v in (2e8, 5e8, 1e9):
+        yy = y1 - (y1 - y0) * v / vmax
+        cv.line((x0, yy), (x1, yy), (0.2, 0.2, 0.22), a * 0.5, 1)
+        cv.text(f'{v / 1e8:.0f}亿股', x0 - 10, yy, 18, 'sans_light', col=DIM, a=a * 0.8, anchor='r')
     for k, (yy, sh_) in enumerate(HOLD):
         if k / n > reveal: break
         x = ax_x(yy, x0, x1, y_from, y_to)
         h = (y1 - y0) * sh_ / vmax
         col = GOLD * 0.75 if not (hl and hl(yy)) else RED
         cv.rect(x - bw / 2, y1 - h, x + bw / 2, y1, col, a * 0.9)
-    for v in (2e8, 5e8, 1e9):
-        yy = y1 - (y1 - y0) * v / vmax
-        cv.line((x0, yy), (x1, yy), (0.2, 0.2, 0.22), a * 0.5, 1)
-        cv.text(f'{v / 1e8:.0f}亿股', x0 - 10, yy, 18, 'sans_light', col=DIM, a=a * 0.8, anchor='r')
-    for yr in range(2016, 2027, 2):
-        cv.text(str(yr), ax_x(yr + 0.5, x0, x1, y_from, y_to), y1 + 30, 20, 'oswald', col=DIM, a=a * 0.9)
+    for yr in range(2016, int(y_to) + 1, 2 if y_to - y_from > 5 else 1):
+        if yr + 0.5 <= y_to: cv.text(str(yr), ax_x(yr + 0.5, x0, x1, y_from, y_to), y1 + 30, 20, 'oswald', col=DIM, a=a * 0.9)
+
+
+def donut(cv, cx, cy, R, frac, a, col=GOLD, th=40, label=None, lsize=96):
+    cv.arc((cx, cy), R, -math.pi / 2, 3 * math.pi / 2, (0.2, 0.2, 0.22), a, th)
+    if frac > 0.002: cv.arc((cx, cy), R, -math.pi / 2, -math.pi / 2 + 2 * math.pi * frac, col, a, th)
+    if label: cv.text(label, cx, cy, lsize, 'sans_bold', gold=True, a=a, glow=0.25)
+
+
+# ------------------------------------------------------------------ 分镜辅助
+ORDER = [s['id'] for s in TL['segs']]
+def nxt(i): return ORDER[ORDER.index(i) + 1] if ORDER.index(i) + 1 < len(ORDER) else None
+
+
+def win(i, j=None, pre=0.3, post=0.12):
+    """镜头从句子 i 发声前 pre 秒开始，到句子 j（缺省为下一句）发声后 post 秒结束"""
+    j = j or nxt(i)
+    t1 = S(j) + post if j else E(i) + 1.0
+    return S(i) - pre, t1
+
+
+def vseq(cv, t, items, t0, t1, a=1.0, xf=0.5):
+    """多段素材按接近原速串接进同一个画窗（不把一个镜头拉慢撑满一整句）：
+    items = [(素材名, 起始时刻, 其他参数 dict)]，相邻两段叠化 xf 秒"""
+    import media as M
+    for k, (name, ts, o) in enumerate(items):
+        a0 = t0 if k == 0 else ts - xf / 2
+        a1 = t1 if k == len(items) - 1 else items[k + 1][1] + xf / 2
+        if not (a0 - 0.05 <= t <= a1 + 0.05): continue
+        M.full(cv, name, t, a0, a1, a=a, fi=(0.6 if k == 0 else xf), fo=(xf if k < len(items) - 1 else 0.5), **o)
+
+
+def big_num(cv, t, tw, txt, y, size=170, a=1.0, sub=None, sub_size=32, col=None, dur=0.45, x=None):
+    x = CX if x is None else x
+    k = eo((t - tw + 0.1) / dur)
+    if k <= 0: return
+    if col is None: cv.text(txt, x, y, size, 'sans_bold', gold=True, a=a * k, glow=0.3, scale=1.06 - 0.06 * k, shadow=0.7)
+    else: cv.text(txt, x, y, size, 'sans_bold', col=col, a=a * k, glow=0.2, scale=1.06 - 0.06 * k, shadow=0.7)
+    if sub: cv.text(sub, x, y + size * 0.62 + 10, sub_size, 'sans_light', col=CREAM, a=a * eo((t - tw - 0.4) / 0.5), shadow=0.7)
+
+
+def headline(cv, txt, y, a, size=64, gold=True, col=None, k=1.0, x=None):
+    x = CX if x is None else x
+    if a * k <= 0.004: return
+    if gold: cv.text(txt, x, y, size, 'serif_black', gold=True, a=a * k, glow=0.25, shadow=0.8)
+    else: cv.text(txt, x, y, size, 'serif_black', col=col or CREAM, a=a * k, shadow=0.8)
+
+
+def bars(cv, items, t, t0, a, x0=140, x1=940, base=1250, hmax=640, fmt=None, stagger=0.9, dur=1.2, label_size=28, num_size=44):
+    """简单柱状对比：items = [(标签, 数值, 颜色, 出现时刻或 None)]"""
+    vmax = max(v for _, v, _, _ in items)
+    n = len(items); bw = (x1 - x0) / n * 0.55
+    for k, (lab, v, col, tk) in enumerate(items):
+        ts = t0 + k * stagger if tk is None else tk
+        e = eexp((t - ts) / dur)
+        if e <= 0: continue
+        cx = x0 + (x1 - x0) * (k + 0.5) / n
+        h = hmax * v / vmax * e
+        cv.rect(cx - bw / 2, base - h, cx + bw / 2, base, col, a * 0.92, glow=0.12)
+        cv.text(fmt(v * e) if fmt else f'{v * e:,.0f}', cx, base - h - num_size, num_size, 'sans_bold', col=CREAM, a=a * min(e * 2, 1), shadow=0.6)
+        cv.text(lab, cx, base + 40, label_size, 'sans_light', col=GREY, a=a * min(e * 2, 1))
+
+
+def duo(cv, t, left, right, a, title=None, y_title=430, base=1250, hmax=640, right_col=None):
+    """两根柱子的对比（取代旧版三维柱）：left/right = (标签, 数值, 显示文本, 出现时刻)"""
+    if a <= 0.004: return
+    if title: cv.text(title, CX, y_title, 40, 'sans_med', col=CREAM, a=a, shadow=0.8)
+    vmax = max(left[1], right[1])
+    for (lab, v, txt, ts), cx, col in ((left, CX - 220, GOLD * 0.8), (right, CX + 220, right_col if right_col is not None else GOLD)):
+        e = eexp((t - ts) / 1.2)
+        if e <= 0: continue
+        h = hmax * v / vmax * e
+        cv.rect(cx - 110, base - h, cx + 110, base, col * 0.85, a * 0.95, glow=0.15)
+        cv.rect(cx - 110, base - h, cx - 96, base, col, a * 0.9)
+        k = eo((t - ts - 0.5) / 0.5)
+        if right_col is not None and cx > CX:
+            cv.text(txt, cx, base - h - 60, 72, 'sans_bold', col=right_col, a=a * k, glow=0.25, shadow=0.8)
+        else:
+            cv.text(txt, cx, base - h - 60, 72, 'sans_bold', gold=True, a=a * k, glow=0.3, shadow=0.8)
+        cv.text(lab, cx, base + 44, 32, 'sans_med', col=CREAM, a=a * min(1, e * 2), shadow=0.8)
+
+
+# ------------------------------------------------------------------ 冲印照片：小尺寸的新闻老照片做成带白边的相片（轻微倾斜、缓慢推近、投影）
+_prints = {}
+def print_photo(cv, name, t, t0, t1, cx, cy, h, a=1.0, tilt=0.0, cap=None):
+    import media as M
+    al = env(t, t0, t1, 0.5, 0.4) * a
+    if al <= 0.004: return
+    if cv.T != I3:
+        (cx, cy), k = cv.P(cx, cy), cv.T[0]
+        with screen(cv):
+            return print_photo(cv, name, t, t0, t1, cx, cy, int(h * k), a, tilt, cap)
+    key = (name, h)
+    if key not in _prints:
+        src = M.img(name)
+        if src is None: _prints[key] = None
+        else:
+            w = int(round(src.shape[1] * h / src.shape[0]))
+            im = cv2.resize(src, (w, h), interpolation=cv2.INTER_LANCZOS4)
+            im = np.clip(im + 0.55 * (im - cv2.GaussianBlur(im, (0, 0), 1.6)), 0, 1)          # 放大后轻度锐化
+            im = np.clip((im - 0.5) * 1.05 + 0.5, 0, 1)
+            b = 16
+            card = np.ones((h + 2 * b, w + 2 * b, 3), np.float32) * np.float32([0.94, 0.92, 0.87])
+            card[b:b + h, b:b + w] = im
+            _prints[key] = card
+    card = _prints[key]
+    if card is None: return
+    p = eio((t - t0) / max(t1 - t0, 1e-3))
+    s = lerp(1.0, 1.04, p) * (0.97 + 0.03 * eo((t - t0) / 0.6))
+    ch, cw = card.shape[:2]
+    txt = ((cap + ' · ') if cap else '') + M.credit_text(name)
+    if cv.dry:
+        cv.mark((cx - cw * s / 2, cy - ch * s / 2, cx + cw * s / 2, cy + ch * s / 2), al)
+        cv.text(txt, cx, cy + ch * s / 2 + 42, 20, 'sans_light', col=(0.66, 0.64, 0.6), a=al * 0.95)
+        return
+    D = int(math.hypot(ch, cw) * 1.1) + 40
+    Mx = cv2.getRotationMatrix2D((cw / 2, ch / 2), tilt, s); Mx[0, 2] += D / 2 - cw / 2; Mx[1, 2] += D / 2 - ch / 2
+    rgb = cv2.warpAffine(card, Mx, (D, D), flags=cv2.INTER_LINEAR)
+    alp = cv2.warpAffine(np.ones((ch, cw), np.float32), Mx, (D, D), flags=cv2.INTER_LINEAR)
+    x0, y0 = cx - D / 2, cy - D / 2
+    sh_ = cv2.GaussianBlur(alp, (0, 0), 16) * 0.65 * al
+    cv.img_mul(1 - sh_, x0 + 8, y0 + 18)
+    cv.over(rgb, alp * al, x0, y0)
+    cv.text(txt, cx, cy + ch * s / 2 + 42, 20, 'sans_light', col=(0.66, 0.64, 0.6), a=al * 0.95)
 
 
 # ------------------------------------------------------------------ 镜头：开场
 def shot_hook(cv, t):
     import media as M
     # ---- 0 → h1：黑场中的金线心跳
-    a0 = env(t, 0, S('h1') + 0.6, 0.0, 0.5)
+    a0 = env(t, 0, S('h1') + 0.4, 0.0, 0.4)
     if a0 > 0:
+      with at(cv, (0, 760, 1080, 1160), (0, 340, 1920, 740), s=1):
         L = 420 * eo(t / 1.1)
         hb = math.exp(-max(t - 0.25, 0) * 6) * (t >= 0.25)
-        cv.line((W / 2 - L, 960), (W / 2 + L, 960), GOLD, a0 * (0.5 + 0.5 * hb), 2)
-        cv.glow_dot((W / 2, 960), 30 + 40 * hb, GOLD, a0 * 0.6)
-    # ---- h1：2026 年秋，股价一再刷新纪录（Apple Park 航拍 + 十年股价曲线）
-    t0, t1 = S('h1') - 0.3, S('h2') + 0.2
+        cv.line((CX - L, 960), (CX + L, 960), GOLD, a0 * (0.5 + 0.5 * hb), 2)
+        cv.glow_dot((CX, 960), 30 + 40 * hb, GOLD, a0 * 0.6)
+    # ---- h1：“2026年11月27日，苹果收盘创下历史新高，市值约5.2万亿美元。” 十年股价一路走到历史新高
+    t0, t1 = S('h1') - 0.25, S('h2') + 0.05
+    a = env(t, t0, t1, 0.35, 0.5)
+    if a > 0:
+        t_ath = WT('h1', '历史新高')
+        p = eio5((t - t0) / (t_ath + 0.25 - t0))
+        # 横版：股价线占左侧 2/3，右栏放日期、收盘价与市值；竖版：线在中部，价格在上方，市值在下方
+        cx0, cx1, cy0, cy1 = HV((130, 990, 640, 1220), (150, 1150, 250, 800))
+        kx, ky = HV((130, 300), (150, 170))
+        chx, chy = HV((250, 420), (1530, 780))
+        px, yd, yp, yn, ym = HV((CX + 130, 380, 490, 600, 1340), (1530, 300, 410, 510, 640))
+        r = aapl_chart(cv, t, cx0, cx1, cy0, cy1, reveal=0.02 + 0.98 * p, a=a, col=CREAM, y_to=2026.95)
+        cv.text('AAPL', kx, ky, 40, 'oswald', col=CREAM, a=a, anchor='l', track=0.1)
+        cv.text('APPLE INC. · NASDAQ', kx + 110, ky + 2, 22, 'corm', col=GREY, a=a, anchor='l', track=0.12)
+        ath = env(t, t_ath, t1, 0.18, 0.4)
+        flash = math.exp(-max(t - t_ath, 0) * 3.5) * (t >= t_ath)
+        if ath > 0:
+            chip(cv, '历史新高', chx, chy, 40, ath, col=GOLD)
+            if r:
+                cv.glow_dot(r[0], 50 + 70 * flash, GOLD, ath * (0.35 + 0.45 * flash))
+        kp = eo((t - S('h1') + 0.1) / 0.5)
+        if kp > 0:
+            cv.text('2026.11.27', px, yd, 48, 'oswald', col=GOLD_L, a=a * kp, track=0.08)
+            kq = eo((t - t_ath + 0.2) / 0.4)
+            cv.text('$358.54', px, yp, 140, 'sans_bold', gold=True, a=a * kq, glow=0.35, scale=1.1 - 0.1 * kq)
+            cv.text('收盘价 · 历史最高收盘', px, yn, 26, 'sans_light', col=GREY, a=a * kq)
+        km = eo((t - WT('h1', '市值') + 0.1) / 0.5)
+        if km > 0:
+            cv.text('市值 ≈ $5.2 万亿', px if HZ else CX, ym, 72, 'serif_black', gold=True, a=a * km, glow=0.3, scale=1.05 - 0.05 * km)
+        source(cv, '数据：Yahoo Finance 日线（拆股调整）；市值按苹果 2026 财年末流通股数推算', a * 0.9)
+    # ---- h2：“四天后，12月1日，伯克希尔宣布：沃伦·巴菲特安详离世，享年96岁。” 黑白照片缓慢推近，画面安静
+    t0, t1 = S('h2') - 0.05, S('h3') + 0.2
     a = env(t, t0, t1, 0.6, 0.5)
     if a > 0:
-        M.full(cv, 'apple_park_aerial', t, t0, t1, z0=1.25, z1=1.4, focus=(0.5, 0.5), dark=0.55, a=a, cap='Apple Park 航拍')
-        tr = WT('h1', '市值')
-        p = eio5((t - t0) / (tr - t0))
-        r = aapl_chart(cv, t, 130, 990, 520, 1180, reveal=0.02 + 0.98 * p, a=a, col=CREAM)
-        cv.text('AAPL', 130, 330, 44, 'oswald', col=CREAM, a=a, anchor='l', track=0.1)
-        cv.text('APPLE INC. · NASDAQ · 2016–2026', 250, 333, 22, 'corm', col=GREY, a=a, anchor='l', track=0.12)
-        # 2026 年的历次收盘新高：点亮
-        recs = [y for y, pp, prev in zip(AA_Y[1:], AA_P[1:], np.maximum.accumulate(AA_P)[:-1]) if y >= 2026 and pp > prev]
-        if r:
-            xs, ys = r[1]
-            for y in recs:
-                if y <= 2016 + (2026.9 - 2016) * (0.02 + 0.98 * p):
-                    cv.glow_dot((ax_x(y, 130, 990), ax_y(aa_at(y), 520, 1180)), 7, GOLD, a * 0.7)
-        k = eo((t - tr + 0.2) / 0.5)
-        if k > 0:
-            chip(cv, '2026 年 25 次收盘新高', 330, 440, 30, a * k, col=GOLD)
-            cv.text('$348.91', 760, 440, 64, 'sans_bold', gold=True, a=a * k, glow=0.3)
-            cv.text('2026.10.29 收盘', 760, 492, 20, 'sans_light', col=GREY, a=a * k)
-        k2 = eo((t - WT('h1', '五万亿') + 0.1) / 0.5)
-        if k2 > 0:
-            cv.text('市值 ≈ $5 万亿', W / 2, 1300, 76, 'serif_black', gold=True, a=a * k2, glow=0.3, scale=1.05 - 0.05 * k2)
-        source(cv, '数据：Yahoo Finance 日线（拆股调整）；市值 = 收盘价 × 2026 财年末股数 145.3 亿', a * 0.9, y=1462)
-    # ---- h2：盛宴里最著名的股东（伯克希尔股东大会现场）
-    t0, t1 = S('h2') - 0.2, S('h3') + 0.1
-    a = env(t, t0, t1, 0.5, 0.4)
-    if a > 0:
-        M.full(cv, 'brk_meeting_2025', t, t0, t1, z0=1.3, z1=1.42, focus=(0.5, 0.45), dark=0.15, a=a, cap='伯克希尔股东大会 · 2025')
-        cv.text('BERKSHIRE HATHAWAY', W / 2, 380, 46, 'oswald', col=GOLD_L, a=a * eo((t - t0 - 0.6) / 0.8), track=0.12, shadow=0.8)
-    # ---- h3：10 亿股 → 2.28 亿股
+        p = t - t0
+        with at(cv, (160, 190, 920, 1090), LB):
+            photo(cv, 'buffett_2015', t, t0, t1, CX, 640, 760, 900, z0=1.02, z1=1.10, mode='bw', fi=0.8, fo=0.5, focus=(0.5, 0.35))
+        with at(cv, (40, 1110, 1040, 1350), RB):
+            cv.text('沃伦·巴菲特', CX, 1160, 64, 'serif_black', col=CREAM, a=a * eo((p - 0.6) / 0.8))
+            cv.text('1930 – 2026', CX, 1250, 56, 'oswald', col=GOLD_L, a=a * eo((p - 1.0) / 0.8), track=0.12)
+            cv.text('2026 年 12 月 1 日 · 伯克希尔公告：安详离世，享年 96 岁', CX, 1325, 28, 'sans_light', col=GREY, a=a * eo((p - 1.6) / 0.8))
+        source(cv, '资料：伯克希尔公告（2026-12-01）· 照片：美国国际贸易管理局（2015，公有领域）', a)
+    # ---- h3：最新持仓 2.28 亿股（仍是第一大）；最多时超过 10 亿股
     t0, t1 = S('h3') - 0.15, S('h4') + 0.1
     a = env(t, t0, t1, 0.35, 0.35)
     if a > 0:
-        p = t - t0
-        base = 1260
-        k1 = eexp(p / 1.2)
-        h1_ = 700 * 1.0099 * k1
-        cv.rect(230, base - h1_, 430, base, GOLD * 0.7, a, glow=0.15)
-        cv.text('10.1亿股', 330, base - h1_ - 50, 46, 'sans_bold', col=CREAM, a=a * k1)
-        cv.text('2018 年峰值', 330, base + 40, 26, 'sans_light', col=GREY, a=a)
-        tk = WT('h3', '如今') - t0
-        k2 = eexp((p - tk) / 0.9)
-        if k2 > 0:
-            h2_ = 700 * 0.2279 * k2
-            cv.rect(650, base - h2_, 850, base, RED, a, glow=0.15)
-            cv.text('2.28亿股', 750, base - h2_ - 50, 46, 'sans_bold', col=CREAM, a=a * k2)
-            cv.text('2026 年 6 月', 750, base + 40, 26, 'sans_light', col=GREY, a=a * k2)
-        cv.text('伯克希尔持有的苹果股票', W / 2, 400, 36, 'sans_med', col=CREAM, a=a)
-        source(cv, '数据：伯克希尔 13F 持仓报告（按 2020 年 1 拆 4 调整）', a, y=1462)
-    # ---- h4：9.16 亿股中卖掉约四分之三，套现约 1340 亿美元
-    t0, t1 = S('h4') - 0.15, S('h5') + 0.1
-    a = env(t, t0, t1, 0.35, 0.35)
+        with at(cv, (60, 360, 1020, 1340), (330, 135, 1590, 885)):
+            cv.text('伯克希尔持有的苹果股票', CX, 420, 40, 'sans_med', col=CREAM, a=a)
+            base = 1230
+            t_now = min(WT('h3', '2.28亿股') - 0.3, S('h3') + 0.5)
+            k2 = eexp((t - t_now) / 0.9)
+            if k2 > 0:
+                h2_ = 700 * 0.2279 * k2
+                cv.rect(640, base - h2_, 860, base, GOLD, a, glow=0.15)
+                cv.text('2.28亿股', 750, base - h2_ - 50, 50, 'sans_bold', col=CREAM, a=a * k2)
+                cv.text('2026 年 9 月底', 750, base + 40, 28, 'sans_light', col=GREY, a=a * k2)
+                chip(cv, '仍是第一大持仓', 750, base + 100, 28, a * eo((t - WT('h3', '第一大') + 0.1) / 0.5), col=GOLD)
+            t_pk = WT('h3', '最多的时候') - 0.2
+            k1 = eexp((t - t_pk) / 1.0)
+            if k1 > 0:
+                h1_ = 700 * 1.0099 * k1
+                cv.rect(220, base - h1_, 440, base, GOLD * 0.55, a, glow=0.1)
+                cv.text('超过 10 亿股', 330, base - h1_ - 50, 50, 'sans_bold', col=CREAM, a=a * k1)
+                cv.text('2018 年 9 月底 · 最多时', 330, base + 40, 28, 'sans_light', col=GREY, a=a * k1)
+        source(cv, '资料：伯克希尔 13F 持仓报告（按 2020 年 1 拆 4 调整）', a)
+    # ---- h4 前半：2023 年 9 月底 9.16 亿股 → 卖掉约四分之三，套现约 1340 亿美元
+    t_if = WT('h4', '假如')
+    t0, t1 = S('h4') - 0.15, t_if + 0.1
+    a = env(t, t0, t1, 0.35, 0.3)
     if a > 0:
         p = t - t0
-        cv.text('2023 年秋 · 9.16 亿股', W / 2, 360, 40, 'sans_med', col=CREAM, a=a)
         tq = WT('h4', '四分之三') - t0
         rng = np.random.default_rng(4)
         order = rng.permutation(100)
-        for i in range(100):
-            cx = 190 + (i % 10) * 78; cy = 520 + (i // 10) * 78
-            sold = order[i] < 75
-            k = eo((p - tq - order[i] * 0.012) / 0.5) if sold else 0
-            col = GOLD if not sold else lerp(GOLD, RED, min(k * 2, 1))
-            cv.rrect(cx - 28, cy - 28 - 60 * k * 0, cx + 28, cy + 28, 8, col * (0.9 - 0.65 * k), a * (1 - 0.55 * k))
-        k3 = eo((t - WT('h4', '一千三百四十亿') + 0.1) / 0.5)
-        if k3 > 0:
-            cv.text('套现 ≈ $1340亿', W / 2, 1360, 84, 'serif_black', gold=True, a=a * k3, glow=0.3)
-        cv.text('卖出约 3/4', W / 2, 1270, 40, 'sans_med', col=RED, a=a * eo((p - tq) / 0.5))
-        source(cv, '估算：各季度减持股数 × 当季日均收盘价（税前）', a, y=1462)
-    shot_hook_tail(cv, t)
-
-
-def shot_hook_tail(cv, t):
-    import media as M
-    # ---- h5：若一股不卖，今天值约 3100 亿美元
-    t0, t1 = WT('h4', '假如') - 0.15, S('h6') + 0.1
+        with at(cv, (150, 300, 930, 1240), LB):
+            cv.text('2023 年 9 月底 · 约 9.16 亿股', CX, 360, 40, 'sans_med', col=CREAM, a=a)
+            for i in range(100):
+                cx = 190 + (i % 10) * 78; cy = 500 + (i // 10) * 78
+                sold = order[i] < 75
+                k = eo((p - tq - order[i] * 0.012) / 0.5) if sold else 0
+                col = GOLD if not sold else lerp(GOLD, RED, min(k * 2, 1))
+                cv.rrect(cx - 28, cy - 28, cx + 28, cy + 28, 8, col * (0.9 - 0.65 * k), a * (1 - 0.55 * k))
+        with at(cv, (40, 1240, 1040, 1420), RB):
+            cv.text('卖出约 3/4', CX, 1270, 44, 'sans_med', col=(1.0, 0.5, 0.45), a=a * eo((p - tq) / 0.5))
+            k3 = eo((t - WT('h4', '1340亿') + 0.1) / 0.5)
+            if k3 > 0:
+                cv.text('套现 ≈ $1340亿', CX, 1370, 84, 'serif_black', gold=True, a=a * k3, glow=0.3)
+        source(cv, '资料：伯克希尔 13F；套现金额按各季度减持股数 × 季度日均价估算（税前）', a)
+    # ---- h4 后半：假如一股不卖 → 如今约 3170 亿
+    t0, t1 = t_if - 0.15, S('h6') + 0.1
     a = env(t, t0, t1, 0.35, 0.35)
     if a > 0:
         p = t - t0
-        cv.text('假如一股不卖', W / 2, 560, 44, 'sans_med', col=CREAM, a=a)
-        k = eo((t - WT('h4', '三千一百亿') + 0.1) / 0.4)
-        if k > 0:
-            v = counter(1340, 3100, t, WT('h4', '三千一百亿') - 0.1, 1.0, lambda v: f'${v:,.0f}亿')
-            cv.text(v, W / 2, 800, 200, 'sans_bold', gold=True, a=a * k, glow=0.35, scale=0.94 + 0.06 * k)
-        cv.text('9.16亿股 × $338.32（2026.11.02 收盘）', W / 2, 990, 30, 'sans_light', col=GREY, a=a * eo((p - 1.0) / 0.5))
-    # ---- h6：他是沃伦·巴菲特
-    t0, t1 = S('h6') - 0.2, CH['title'][0] + 0.1
-    a = env(t, t0, t1, 0.6, 0.15)
+        with at(cv, (40, 480, 1040, 1060), (0, 190, 1920, 860), s=1):
+            cv.text('假如一股不卖', CX, 560, 48, 'sans_med', col=CREAM, a=a)
+            tv = WT('h4', '3170亿'); tv0 = WT('h4', '这些股票')
+            k = eo((t - tv0 + 0.1) / 0.4)
+            if k > 0:
+                v = counter(1340, 3170, t, tv0, tv - tv0 + 0.4, lambda v: f'${v:,.0f}亿')
+                cv.text(v, CX, 800, 200, 'sans_bold', gold=True, a=a * k, glow=0.35, scale=0.94 + 0.06 * k)
+            cv.text('9.16 亿股 × $345.87（2026-12-04 收盘）', CX, 1000, 30, 'sans_light', col=GREY, a=a * eo((t - tv - 0.6) / 0.5))
+    # ---- h6：“他为什么要卖？卖错了吗？”
+    t0, t1 = S('h6') - 0.25, CH['title'][0] + 0.1
+    a = env(t, t0, t1, 0.5, 0.15)
     if a > 0:
-        M.full(cv, 'x_bwbi_a', t, t0, t1, z0=1.0, z1=1.08, focus=(0.42, 0.45), dark=0.05, a=a)
-        k = eo((t - WT('h6', '沃伦') + 0.1) / 0.7)
-        cv.text('WARREN BUFFETT', W / 2, 950, 60, 'corm', col=GOLD_L, a=a * k, track=0.2, shadow=0.8)
-        k2 = eo((t - WT('h6', '卖错了吗') + 0.1) / 0.6)
-        if k2 > 0:
-            cv.text('他卖错了吗？', W / 2, 1120, 96, 'serif_black', gold=True, a=a * k2, shadow=0.8, glow=0.3)
+        with winbox(cv):
+            M.frame(cv, 'x_bwbi_a', t, t0, t1, z0=1.0, z1=1.06, a=a, fi=0.5, fo=0.15, credit=False)
+        with lowbox(cv, 900, 1300):
+            k = eo((t - WT('h6', '为什么') + 0.1) / 0.5)
+            cv.text('他为什么要卖？', CX, 1010, 80, 'serif_black', col=CREAM, a=a * k, shadow=0.8)
+            k2 = eo((t - WT('h6', '卖错了吗') + 0.1) / 0.5)
+            cv.text('卖错了吗？', CX, 1170, 110, 'serif_black', gold=True, a=a * k2, shadow=0.8, glow=0.3, scale=1.06 - 0.06 * k2)
         sink = eio((t - E('h6') - 0.2) / 1.0)
         if sink > 0: cv.dim(1 - 0.4 * sink)
 
@@ -672,6 +881,8 @@ _alog = {}
 def apple_logo(cv, t, cx, cy, hgt, a, sweep_t0=0.0, scale=1.0):
     if a <= 0.004: return
     h = int(hgt * scale)
+    if cv.dry:
+        cv.mark((cx - h * 0.42, cy - h / 2, cx + h * 0.42, cy + h / 2), a); return
     if h not in _alog:
         m = cv2.imread(os.path.join(ROOT, 'assets', 'media', 'apple_logo_alpha.png'), 0).astype(np.float32) / 255
         w = int(m.shape[1] * h / m.shape[0]); m = cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA)
@@ -694,30 +905,23 @@ def apple_logo(cv, t, cx, cy, hgt, a, sweep_t0=0.0, scale=1.0):
     cv._glow(col, m * a * 0.15, x0, y0)
 
 
-# ------------------------------------------------------------------ 标题：玻璃苹果（旧版，已停用）
-def apple_layer(cv, t, a=1.0, rot=0.0, camd=6.2, camy=1.5, shift=(0.0, 0.0), ex=1.0, fillk=0.6):
-    if a <= 0.004: return
-    b = sh('APPLE')(t=t, rot=rot, camd=camd, camy=camy, shift=shift, ex=ex, tint=(0.85, 0.18, 0.14), glass_a=1.0,
-                    floorr=1.0, fillk=fillk)
-    al = b[..., 3:4] * a
-    cv.img = cv.img * (1 - al) + b[..., :3] * a
-    cv.glow += np.clip(b[..., :3] * a - 0.55, 0, None) * 0.8
-
-
 def shot_title(cv, t):
     t0, t1 = CH['title'][0], CH['ch1'][0] + 0.6
     a = env(t, t0, t1, 0.02, 0.6)
     if a <= 0: return
     p = t - t0
     flash = math.exp(-p * 5.0)
-    apple_logo(cv, t, W / 2, 740, 560, a * eo(p / 0.35), sweep_t0=t0 + 0.45, scale=1.06 - 0.06 * eo(p / 0.8))
-    R = 60 + p * 900
-    cv.circle((W / 2, 760), R, GOLD, a * math.exp(-p * 2.2) * 0.8, 3)
-    cv.glow_dot((W / 2, 760), 220, GOLD, a * flash * 0.9)
-    k = eo((p - 0.15) / 0.6)
-    cv.text('十年苹果', W / 2, 1260, 170, 'serif_black', gold=True, a=a * k, glow=0.3, scale=1.08 - 0.08 * k)
-    cv.text('巴菲特为什么卖掉了大半', W / 2, 1430, 60, 'serif_semi', col=CREAM, a=a * eo((p - 0.5) / 0.6))
-    cv.text('TEN YEARS OF APPLE', W / 2, 1530, 26, 'corm', col=GOLD, a=a * eo((p - 1.0) / 0.6), track=0.35)
+    lc, lh = HV(((CX, 740), 560), ((520, 520), 520))       # 横版：logo 在左，片名在右栏
+    with screen(cv):
+        apple_logo(cv, t, lc[0], lc[1], lh, a * eo(p / 0.35), sweep_t0=t0 + 0.45, scale=1.06 - 0.06 * eo(p / 0.8))
+        R = 60 + p * 900
+        cv.circle(lc, R, GOLD, a * math.exp(-p * 2.2) * 0.8, 3)
+        cv.glow_dot(lc, 220 * HV(1, 0.8), GOLD, a * flash * 0.9)
+    with at(cv, (40, 1150, 1040, 1580), (990, 250, 1840, 770)):
+        k = eo((p - 0.15) / 0.6)
+        cv.text('十年苹果', CX, 1260, 170, 'serif_black', gold=True, a=a * k, glow=0.3, scale=1.08 - 0.08 * k)
+        cv.text('巴菲特为什么卖掉了大半', CX, 1430, 60, 'serif_semi', col=CREAM, a=a * eo((p - 0.5) / 0.6))
+        cv.text('TEN YEARS OF APPLE', CX, 1530, 26, 'corm', col=GOLD, a=a * eo((p - 1.0) / 0.6), track=0.35)
 
 
 # ------------------------------------------------------------------ 片尾：粒子汇聚成官方 logo
@@ -741,11 +945,10 @@ def end_particles():
         rng = np.random.default_rng(5)
         n = 2600
         idx = rng.choice(len(xs), n, replace=len(xs) < n)
-        tx = xs[idx] - 150 + W / 2 + rng.normal(0, 0.6, n); ty = ys[idx] - 150 + 760 + rng.normal(0, 0.6, n)
+        tx = xs[idx] - 150 + CX + rng.normal(0, 0.6, n); ty = ys[idx] - 150 + 760 + rng.normal(0, 0.6, n)
         col = rgb[ys[idx], xs[idx]]
-        # 粒子的起点：下期预告的两行文字（文字淡去的同时化作金色粒子）
-        p1 = text_points(TEASE_L1, 'serif_black', 76, W / 2, TEASE_Y1)
-        p2 = text_points(TEASE_L2, 'serif_semi', 54, W / 2, TEASE_Y2)
+        p1 = text_points(TEASE_L1, 'serif_black', 76, CX, TEASE_Y1)
+        p2 = text_points(TEASE_L2, 'serif_semi', 54, CX, TEASE_Y2)
         px = np.concatenate([p1[0], p2[0]]); py = np.concatenate([p1[1], p2[1]])
         k = rng.choice(len(px), n, replace=len(px) < n)
         sx = px[k] + rng.normal(0, 0.8, n); sy = py[k] + rng.normal(0, 0.8, n)
@@ -760,20 +963,20 @@ def shot_end(cv, t):
     t0 = CH['end'][0]
     hit = MP['hits']['logo']
     if t < t0 - 0.6: return
-    cx, cy = W / 2, 760
+    with at(cv, (0, 560, 1080, 1340), (0, 150, 1920, 890), s=0.9):      # 横版：整组居中
+        _shot_end(cv, t, t0, hit)
+
+
+def _shot_end(cv, t, t0, hit):
+    cx, cy = CX, 760
     ts = SEG['tease']['start']
-    t_dis = hit - MP.get('dissolve', 1.5)                  # 文字开始化作粒子
-    # 0) 下期预告（与旁白同步）
-    ka = env(t, ts - 0.05, t_dis + 0.15, 0.6, 0.45)          # 上一镜头在 ts 前已淡出，不叠化
-    if ka > 0.004:                                           # 下期预告的画面：东京丸之内街景
-        import media as M
-        pass
+    t_dis = hit - MP.get('dissolve', 1.5)
+    ka = env(t, ts - 0.05, t_dis + 0.15, 0.6, 0.45)
     if ka > 0.004:
-        chip(cv, '下期预告', W / 2, 615, 26, ka, col=GOLD)
-        cv.text(TEASE_L1, W / 2, TEASE_Y1, 76, 'serif_black', gold=True, a=ka, shadow=0.6, glow=0.12)
+        chip(cv, '下期预告', CX, 615, 26, ka, col=GOLD)
+        cv.text(TEASE_L1, CX, TEASE_Y1, 76, 'serif_black', gold=True, a=ka, shadow=0.6, glow=0.12)
         k2 = eo((t - WT('tease', '巴菲特为什么') + 0.1) / 0.5)
-        cv.text(TEASE_L2, W / 2, TEASE_Y2, 54, 'serif_semi', col=CREAM, a=ka * k2, shadow=0.6)
-    # 1) 预告文字化作粒子，汇聚成官方 logo
+        cv.text(TEASE_L2, CX, TEASE_Y2, 54, 'serif_semi', col=CREAM, a=ka * k2, shadow=0.6)
     tx, ty, sx, sy, col, delay, swirl = end_particles()
     if t >= t_dis - 0.1:
         dur = hit - t_dis
@@ -787,34 +990,32 @@ def shot_end(cv, t):
         pa = eo((t - t_dis + 0.1) / 0.35) * (1 - eo((t - hit) / 0.5)) * 1.1
         if pa > 0.004:
             cv.splat(rx, ry, pcol * 1.4 + 0.15, pa, glow=1.6)
-    # 2) 清晰的原始 logo 居中浮现（重拍）
     la = eo((t - hit + 0.15) / 0.5)
     if la > 0:
-        rgb, al = logo(300)
-        sc = 1 + 0.06 * (1 - eo((t - hit) / 1.2))
-        s = int(300 * sc)
-        rgb2 = cv2.resize(rgb * al[..., None], (s, s), interpolation=cv2.INTER_AREA)
-        al2 = cv2.resize(al, (s, s), interpolation=cv2.INTER_AREA)
-        rgbn = np.where(al2[..., None] > 1e-4, rgb2 / np.maximum(al2[..., None], 1e-4), 0)
-        # 很淡的蓝色光晕（品牌规范）
-        pad = 100                                   # 光晕在加边后的画布上模糊，避免被 logo 方框裁出一圈方形边界
-        halo = cv2.GaussianBlur(np.pad(al2, pad), (0, 0), 30) * 0.35 * la
-        cv.add(np.array([110, 175, 255], np.float32) / 255, halo, cx - s / 2 - pad, cy - s / 2 - pad)
-        cv.over(rgbn, al2 * la, cx - s / 2, cy - s / 2)
-        cv.glow_dot((cx, cy), 200, BLUE, la * math.exp(-max(t - hit, 0) * 2.5) * 0.8)
-    # 3) 金色「巴芒价值」+「BUFFETT · MUNGER」随重拍出现，扫过流光
+        if cv.dry: cv.mark((cx - 160, cy - 160, cx + 160, cy + 160), la)
+        else:
+            rgb, al = logo(300)
+            sc = 1 + 0.06 * (1 - eo((t - hit) / 1.2))
+            s = int(300 * sc)
+            rgb2 = cv2.resize(rgb * al[..., None], (s, s), interpolation=cv2.INTER_AREA)
+            al2 = cv2.resize(al, (s, s), interpolation=cv2.INTER_AREA)
+            rgbn = np.where(al2[..., None] > 1e-4, rgb2 / np.maximum(al2[..., None], 1e-4), 0)
+            pad = 100
+            halo = cv2.GaussianBlur(np.pad(al2, pad), (0, 0), 30) * 0.35 * la
+            cv.add(np.array([110, 175, 255], np.float32) / 255, halo, cx - s / 2 - pad, cy - s / 2 - pad)
+            cv.over(rgbn, al2 * la, cx - s / 2, cy - s / 2)
+            cv.glow_dot((cx, cy), 200, BLUE, la * math.exp(-max(t - hit, 0) * 2.5) * 0.8)
     ta = eo((t - hit - 0.25) / 0.6)
     if ta > 0:
         brand_title(cv, t, ta, hit + 1.0)
-    # 4) 下方一道细金线 → 整句品牌金渐变关注语 → 流光扫过（之后整体连同角标淡出，见 film.py）
     la2 = eo((t - hit - 1.4) / 0.8)
     if la2 > 0:
         Lw = 300 * la2
-        cv.line((W / 2 - Lw, 1238), (W / 2 + Lw, 1238), GOLD_D, la2, 2)
-        cv.glow_dot((W / 2 - Lw, 1238), 6, GOLD_L, la2 * 0.8); cv.glow_dot((W / 2 + Lw, 1238), 6, GOLD_L, la2 * 0.8)
+        cv.line((CX - Lw, 1238), (CX + Lw, 1238), GOLD_D, la2, 2)
+        cv.glow_dot((CX - Lw, 1238), 6, GOLD_L, la2 * 0.8); cv.glow_dot((CX + Lw, 1238), 6, GOLD_L, la2 * 0.8)
         fa = eo((t - hit - 1.9) / 0.7)
         if fa > 0:
-            gold_line_text(cv, t, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', W / 2, 1300, 36, fa, hit + 2.7)
+            gold_line_text(cv, t, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', CX, 1300, 36, fa, hit + 2.7)
 
 
 _gt = {}
@@ -864,7 +1065,7 @@ def brand_title(cv, t, a, shimmer_t0):
         _bt['title'] = (m1, g, m2)
     m1, g, m2 = _bt['title']
     y1 = 1040
-    x1 = W / 2 - m1.shape[1] / 2
+    x1 = CX - m1.shape[1] / 2
     col = np.repeat(g[:, None, :], m1.shape[1], 1)
     # 流光：一次 1.4s 的斜向扫光（与角标流光节奏一致）
     u = (t - shimmer_t0) / BRAND_SPEC['shimmer_dur']
@@ -879,184 +1080,8 @@ def brand_title(cv, t, a, shimmer_t0):
     cv.over(col, m1 * a, x1, y1 - m1.shape[0] / 2)
     cv._glow(col, m1 * a * 0.18, x1, y1 - m1.shape[0] / 2)
     sy = y1 + m1.shape[0] / 2 + 28
-    cv.over(np.array(SUB_GOLD, np.float32) / 255, m2 * a, W / 2 - m2.shape[1] / 2, sy)
+    cv.over(np.array(SUB_GOLD, np.float32) / 255, m2 * a, CX - m2.shape[1] / 2, sy)
 
 
 
 
-# ------------------------------------------------------------------ 点阵地球（Natural Earth 陆地遮罩，公有领域）
-_globe = {}
-def globe_pts():
-    if 'p' not in _globe:
-        m = cv2.imread(os.path.join(ROOT, 'assets', 'geo', 'landmask.png'), 0)
-        n = 26000; i = np.arange(n) + 0.5
-        lat = np.arcsin(1 - 2 * i / n); lon = (np.pi * (1 + 5 ** 0.5) * i) % (2 * np.pi) - np.pi
-        px = ((lon * 180 / np.pi + 180) * 2).astype(int).clip(0, 719); py = ((90 - lat * 180 / np.pi) * 2).astype(int).clip(0, 359)
-        land = m[py, px] > 127
-        _globe['p'] = (lat[land], lon[land])
-    return _globe['p']
-
-
-def sph(lat, lon):
-    return np.stack([np.cos(lat) * np.sin(lon), np.sin(lat), np.cos(lat) * np.cos(lon)], -1)
-
-
-ATL = (math.radians(33.75), math.radians(-84.39))
-CITIES = [(51.5, -0.1), (35.7, 139.7), (19.4, -99.1), (-23.5, -46.6), (28.6, 77.2), (31.2, 121.5), (-33.9, 18.4),
-          (55.8, 37.6), (6.5, 3.4), (-33.9, 151.2), (40.4, -3.7), (1.35, 103.8), (30.0, 31.2), (52.5, 13.4),
-          (13.7, 100.5), (-34.6, -58.4), (24.7, 46.7), (37.6, 127.0), (-6.2, 106.8), (45.5, -73.6)]
-
-
-def globe(cv, t, cx, cy, R, rot, tilt=0.35, a=1.0, arcs=0.0, col=GOLD, land_a=1.0, city_glow=1.0):
-    if a <= 0.004: return
-    lat, lon = globe_pts()
-    def proj(v):
-        x, y, z = v[..., 0], v[..., 1], v[..., 2]
-        c, s = math.cos(rot), math.sin(rot)
-        x, z = x * c + z * s, -x * s + z * c
-        ct, st = math.cos(tilt), math.sin(tilt)
-        y, z = y * ct - z * st, y * st + z * ct
-        return x, y, z
-    x, y, z = proj(sph(lat, lon))
-    front = z > -0.05
-    shade = np.clip(z, 0, 1) ** 0.7
-    cv.splat(cx + x[front] * R, cy - y[front] * R, col, a * land_a * (0.2 + 1.1 * shade[front]), glow=0.7)
-    # 大气辉光与轮廓
-    cv.circle((cx, cy), R, col * 0.6, a * 0.35, 2)
-    cv.glow_dot((cx, cy), R * 0.75, RED_D, a * 0.25)
-    if arcs > 0:
-        a0 = sph(np.array(ATL[0]), np.array(ATL[1]))
-        for k, (la, lo) in enumerate(CITIES):
-            pk = cl((arcs * len(CITIES) - k * 0.85) / 1.6)
-            if pk <= 0: continue
-            b = sph(np.array(math.radians(la)), np.array(math.radians(lo)))
-            om = math.acos(cl(float(np.dot(a0, b)), -1, 1))
-            ts = np.linspace(0, 1, 48)[:, None] * pk
-            pts = (np.sin((1 - ts) * om) * a0 + np.sin(ts * om) * b) / math.sin(om)
-            pts *= (1 + 0.10 * np.sin(np.pi * ts / max(pk, 1e-3)) * om / 2)
-            px, py, pz = proj(pts)
-            vis = pz > -0.1
-            P = np.stack([cx + px * R, cy - py * R], 1)
-            seg = P[vis]
-            if len(seg) > 1: cv.poly(seg, RED, a * 0.9, 2)
-            if pk >= 1 and pz[-1] > 0:
-                cv.glow_dot((cx + px[-1] * R, cy - py[-1] * R), 7, GOLD_L, a * city_glow)
-        ax, ay, az = proj(a0)
-        if az > 0: cv.glow_dot((cx + ax * R, cy - ay * R), 12, RED, a)
-
-
-# ------------------------------------------------------------------ 分镜辅助：按旁白句子取时间窗
-ORDER = [s['id'] for s in TL['segs']]
-def nxt(i): return ORDER[ORDER.index(i) + 1] if ORDER.index(i) + 1 < len(ORDER) else None
-
-
-def win(i, j=None, pre=0.3, post=0.12):
-    """镜头从句子 i 发声前 pre 秒开始，到句子 j（缺省为下一句）发声后 post 秒结束"""
-    j = j or nxt(i)
-    t1 = S(j) + post if j else E(i) + 1.0
-    return S(i) - pre, t1
-
-
-def big_num(cv, t, tw, txt, y, size=170, a=1.0, sub=None, sub_size=32, col=None, dur=0.45):
-    k = eo((t - tw + 0.1) / dur)
-    if k <= 0: return
-    if col is None: cv.text(txt, W / 2, y, size, 'sans_bold', gold=True, a=a * k, glow=0.3, scale=1.06 - 0.06 * k, shadow=0.7)
-    else: cv.text(txt, W / 2, y, size, 'sans_bold', col=col, a=a * k, glow=0.2, scale=1.06 - 0.06 * k, shadow=0.7)
-    if sub: cv.text(sub, W / 2, y + size * 0.62 + 10, sub_size, 'sans_light', col=CREAM, a=a * eo((t - tw - 0.4) / 0.5), shadow=0.7)
-
-
-def headline(cv, txt, y, a, size=64, gold=True, col=None, k=1.0):
-    if a * k <= 0.004: return
-    if gold: cv.text(txt, W / 2, y, size, 'serif_black', gold=True, a=a * k, glow=0.25, shadow=0.8)
-    else: cv.text(txt, W / 2, y, size, 'serif_black', col=col or CREAM, a=a * k, shadow=0.8)
-
-
-def bars(cv, items, t, t0, a, x0=140, x1=940, base=1250, hmax=640, fmt=None, stagger=0.9, dur=1.2, label_size=28):
-    """简单柱状对比：items = [(标签, 数值, 颜色, 出现时刻或 None)]"""
-    vmax = max(v for _, v, _, _ in items)
-    n = len(items); bw = (x1 - x0) / n * 0.55
-    for k, (lab, v, col, tk) in enumerate(items):
-        ts = t0 + k * stagger if tk is None else tk
-        e = eexp((t - ts) / dur)
-        if e <= 0: continue
-        cx = x0 + (x1 - x0) * (k + 0.5) / n
-        h = hmax * v / vmax * e
-        cv.rect(cx - bw / 2, base - h, cx + bw / 2, base, col, a * 0.92, glow=0.12)
-        cv.text(fmt(v * e) if fmt else f'{v * e:,.0f}', cx, base - h - 44, 44, 'sans_bold', col=CREAM, a=a * min(e * 2, 1), shadow=0.6)
-        cv.text(lab, cx, base + 40, label_size, 'sans_light', col=GREY, a=a * min(e * 2, 1))
-
-
-# ------------------------------------------------------------------ 正片中途关注语胶囊条（参考 claude/festive-brown-49d0no 的做法）
-FOLLOW_DUR, FOLLOW_FADE = 4.5, 0.4
-
-
-def _follow_schedule():
-    """在句子说完的时刻浮出：第一章开播 50s 后开始，约每 150s 一次，最多 4 次；避开本章要点卡与章节卡"""
-    ends = sorted(s['start'] + s['dur'] for s in TL['segs'] if s['id'] != 'tease')
-    b0, b1 = CH['ch1'][0] + 50, CH['end'][0] - 25
-    busy = [(v[0] - 1, v[1] + 1) for k, v in CH.items() if k.startswith('tk_')] + \
-           [(CH[c][0] - 1, CH[c][0] + 3) for c in ('ch2', 'ch3', 'ch4', 'ch5')]
-    ok = lambda e: b0 <= e <= b1 and not any(a <= e <= b or a <= e + FOLLOW_DUR <= b for a, b in busy)
-    out = []
-    for e in ends:
-        if ok(e) and (not out or e - out[-1] >= 150): out.append(e)
-    return out[:4]
-
-
-FOLLOWS = _follow_schedule()
-
-
-def follow_pill(cv, t):
-    for t0 in FOLLOWS:
-        if not (t0 <= t < t0 + FOLLOW_DUR): continue
-        last = t0 == FOLLOWS[-1]
-        a = env(t, t0, t0 + FOLLOW_DUR, FOLLOW_FADE, FOLLOW_FADE)
-        dy = 16 * (1 - eo((t - t0) / FOLLOW_FADE))
-        lg = 52
-        t1, t2 = '关注 @巴芒价值', '传承大师智慧，领悟投资真谛'
-        tw = max(text_size(t1, 'sans_med', 32)[0], text_size(t2, 'sans_light', 22)[0] if last else 0)
-        w, h = 22 + lg + 16 + tw + 34, (100 if last else 78)
-        x1 = W - 40; x0 = x1 - w; yc = 1750 + dy
-        cv.rrect(x0, yc - h / 2, x1, yc + h / 2, h / 2, (0.03, 0.035, 0.06), a * 0.78)
-        cv.rrect(x0, yc - h / 2, x1, yc + h / 2, h / 2, GOLD_D, a * 0.55, fill=False, th=2)
-        rgb, al = logo(lg)
-        cv.over(rgb, al * a, x0 + 22, yc - lg / 2)
-        tx = x0 + 22 + lg + 16
-        if last:
-            cv.text(t1, tx, yc - 16, 32, 'sans_med', col=WHITE, a=a, anchor='l')
-            cv.text(t2, tx, yc + 22, 22, 'sans_light', col=GOLD_L, a=a, anchor='l')
-        else:
-            cv.text(t1, tx, yc, 32, 'sans_med', col=WHITE, a=a, anchor='l')
-
-
-# ------------------------------------------------------------------ 冲印照片：小尺寸的新闻老照片不硬撑满画窗，做成带白边的相片（轻微倾斜、缓慢推近、投影）
-_prints = {}
-def print_photo(cv, name, t, t0, t1, cx, cy, h, a=1.0, tilt=0.0, cap=None):
-    import media as M
-    al = env(t, t0, t1, 0.5, 0.4) * a
-    if al <= 0.004: return
-    if name not in _prints:
-        src = M.img(name)
-        if src is None: _prints[name] = None; return
-        w = int(round(src.shape[1] * h / src.shape[0]))
-        im = cv2.resize(src, (w, h), interpolation=cv2.INTER_LANCZOS4)
-        im = np.clip(im + 0.55 * (im - cv2.GaussianBlur(im, (0, 0), 1.6)), 0, 1)          # 放大后轻度锐化
-        im = np.clip((im - 0.5) * 1.05 + 0.5, 0, 1)
-        b = 16
-        card = np.ones((h + 2 * b, w + 2 * b, 3), np.float32) * np.float32([0.94, 0.92, 0.87])
-        card[b:b + h, b:b + w] = im
-        _prints[name] = card
-    card = _prints[name]
-    if card is None: return
-    p = eio((t - t0) / max(t1 - t0, 1e-3))
-    s = lerp(1.0, 1.04, p) * (0.97 + 0.03 * eo((t - t0) / 0.6))
-    ch, cw = card.shape[:2]; D = int(math.hypot(ch, cw) * 1.1) + 40
-    Mx = cv2.getRotationMatrix2D((cw / 2, ch / 2), tilt, s); Mx[0, 2] += D / 2 - cw / 2; Mx[1, 2] += D / 2 - ch / 2
-    rgb = cv2.warpAffine(card, Mx, (D, D), flags=cv2.INTER_LINEAR)
-    alp = cv2.warpAffine(np.ones((ch, cw), np.float32), Mx, (D, D), flags=cv2.INTER_LINEAR)
-    x0, y0 = cx - D / 2, cy - D / 2
-    sh = cv2.GaussianBlur(alp, (0, 0), 16) * 0.65 * al
-    cv.img_mul(1 - sh, x0 + 8, y0 + 18)
-    cv.over(rgb, alp * al, x0, y0)
-    txt = ((cap + ' · ') if cap else '') + M.credit_text(name)
-    cv.text(txt, cx, cy + ch * s / 2 + 42, 22, 'sans_light', col=(0.66, 0.64, 0.6), a=al * 0.95)

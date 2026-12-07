@@ -272,6 +272,20 @@ QUOTES = {
     'q2024tax': ('To be precise, Berkshire last year made four payments to the IRS that totaled $26.8 billion.',
                  '确切地说，伯克希尔去年向美国国税局缴了四笔税，合计 268 亿美元。', 'Warren Buffett · 2024 Chairman\'s Letter'),
     'q2025': ('I\'m somewhat embarrassed to say that Tim Cook has made Berkshire a lot more money than I\'ve ever made Berkshire Hathaway.',
-              '说来有点惭愧：蒂姆·库克为伯克希尔赚的钱，比我自己赚的多得多。', 'Warren Buffett · Annual Meeting, May 3, 2025'),
+              '说来有点惭愧，蒂姆·库克为伯克希尔赚的钱，比我为伯克希尔赚的还要多得多。', 'Warren Buffett · Annual Meeting, May 3, 2025'),
     'q2004': ('I talked when I should have walked.', '我只是说了，却没有做。', 'Warren Buffett · 2004 Chairman\'s Letter'),
 }
+
+
+# ---------------------------------------------------------------- 第二版（按第二季标准重做旁白）
+# 朗读文本：say 为 None 时由 cnnum.to_reading 把数字转成汉字读法；旁白按章一次合成（src/tts_take.py），片尾预告并入第五章那一条录音（VO_LINES）。
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from cnnum import to_reading as _to_reading
+
+
+def spoken(l):
+    return l[3] or _to_reading(l[2])
+
+
+VO_LINES = LINES + [('tease', 'ch5', TEASE[0], TEASE[1], '', TEASE[2])]

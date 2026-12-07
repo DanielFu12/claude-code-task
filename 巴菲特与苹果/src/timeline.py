@@ -1,24 +1,30 @@
-"""根据旁白排出全片时间线：work/timeline.json
+"""根据旁白排出全片时间线：work/timeline.json（第二版，docs/旁白一致性与自然衔接.md 第二节 5）
 
-旁白按段落整段录制（src/tts_passage.py），src/voice_build.py 对齐后切成逐句；这里：
-  · 同一段落内：句与句之间保留原录音里的自然停顿（真人换气），不变速、不压停顿；
-  · 段落之间、章节卡前后、钩子“为什么？”之后、“但这条路，并不平坦”之前：留出整段空气；
-  · 配乐反过来按这里给出的叙事节点逐帧对位（src/score.py），旁白不再为音乐让步。
+旁白按章一次合成（src/tts_take.py），src/voice_build.py 在停顿正中切成逐句；这里：
+  · 段内首尾相接：t_next = t + dur + 原录音里的自然间隔（vo.json 的 gap），不插停顿——放回去就是原来那一条录音；
+  · 只在“本来就该停”的地方留白：“卖错了吗？”之后、片名、章节卡；
+  · 少数关键句之后加“讲故事的停顿”（STORY），比整体放慢更有效；
+  · 配乐按这里给出的叙事节点剪辑卡点（src/score_cues.py），旁白不为音乐让步。
 """
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from script import LINES, TEASE
 
 HOOK_START = 1.2           # 开场心跳后第一句
-AFTER_HOOK = 0.6           # “为什么？”之后的空气（随后标题重拍）
-TITLE_HOLD = 3.0           # 标题段落（含重拍）
+AFTER_HOOK = 1.2           # “卖错了吗？”之后的空气（随后标题重拍）
+TITLE_HOLD = 4.2           # 标题段落（含重拍）
 PRE_CARD = 0.7             # 章节最后一句之后、下一章节卡之前
 CHAPTER_CARD = 2.0         # 章节卡
-CARD_EXTRA = {'ch4': 0.3}  # 章节卡之后再多留的空气
-PASSAGE_GAP = 0.55          # 同一章节内两个段落之间
-GAP_MIN, GAP_MAX = 0.35, 0.7   # 段内自然停顿的上下限（极端值才修正）
-GAP_EXTRA = {'c1d': 0.25, 'c4k': 0.3, 'c5f': 0.15, 'c5j': 0.35, 'c5k': 0.2}   # 转折与主题句前后多留一点
-TAKEAWAY = 3.2            # 第一至四章结尾的“本章要点”卡
+CARD_EXTRA = {}            # 章节卡之后再多留的空气
+# 讲故事的停顿：揭晓、转折、数字落地、引语之后（其余句子首尾相接，保留录音里的自然换气）
+STORY = {'h1': 0.5, 'h2': 1.0, 'h3': 0.4, 'h4': 0.6,
+         'c1a': 0.3, 'c1b': 0.4, 'c1c': 0.6, 'c1d': 0.6, 'c1e': 0.4, 'c1g': 0.5, 'c1h': 0.4, 'c1i': 0.6, 'c1j': 0.3, 'c1o': 0.3,
+         'c1k': 0.6, 'c1l': 0.3, 'c1m': 0.3, 'c1n': 0.7, 'c1p': 0.7, 'c1q': 0.4, 'c1r': 0.6, 'c1s': 0.6,
+         'c2a': 0.3, 'c2b': 0.4, 'c2c': 0.6, 'c2d': 0.6, 'c2e': 0.4, 'c2f': 0.6, 'c2j': 0.4, 'c2g': 0.3, 'c2h': 0.4, 'c2i': 0.6, 'c2k': 0.6,
+         'c3a': 0.4, 'c3b': 0.5, 'c3c': 0.6, 'c3d': 0.4, 'c3e': 0.6, 'c3f': 0.5, 'c3g': 0.4, 'c3h': 0.9, 'c3i': 0.8,
+         'c4a': 0.4, 'c4b': 0.6, 'c4c': 0.4, 'c4d': 0.5, 'c4e': 0.5, 'c4f': 0.6, 'c4g': 0.6, 'c4h': 0.5, 'c4i': 0.6, 'c4j': 0.6, 'c4k': 0.8,
+         'c5a': 0.4, 'c5b': 0.6, 'c5c': 0.8, 'c5d': 0.4, 'c5d2': 0.5, 'c5e': 0.8, 'c5f': 0.4, 'c5g': 0.3, 'c5h': 0.3, 'c5i': 0.3, 'c5j': 0.6,
+         'c5k': 0.6, 'c5l': 0.9}
 END_GAP = 0.9              # 最后一句之后 → 片尾卡
 TEASE_LEAD, DISSOLVE, POST_LOGO = 0.8, 1.5, 5.8   # 片尾：预告 → 文字化作粒子汇聚成 logo → 品牌字/关注语 → 淡出
 
@@ -37,18 +43,13 @@ def build(work, quiet=False):
                     t += AFTER_HOOK
                     chapters['title'] = [t, t + TITLE_HOLD]; t += TITLE_HOLD
                 else:
-                    t += 0.5; chapters['tk_' + cur] = [t, t + TAKEAWAY]; t += TAKEAWAY
                     t += PRE_CARD
             chapters[ch] = [0 if ch == 'hook' else t, None]
             if ch != 'hook': t += CHAPTER_CARD + CARD_EXTRA.get(ch, 0)
             cur = ch
         elif segs:
             prev = segs[-1]; pm = vo[prev['id']]
-            same = pm['passage'].split(':')[0] == vo[lid]['passage'].split(':')[0]
-            if not same: gap = PASSAGE_GAP
-            elif pm['gap'] is None: gap = 0.55                  # 退回逐句录音时的句间停顿
-            else: gap = min(max(pm['gap'], GAP_MIN), GAP_MAX)
-            t = prev['start'] + prev['dur'] + gap + GAP_EXTRA.get(prev['id'], 0)
+            t = prev['start'] + prev['dur'] + pm['gap'] + STORY.get(prev['id'], 0)
         m = vo[lid]
         segs.append(dict(id=lid, ch=ch, text=l[2], start=round(t, 3), dur=m['dur'], ct=m['ct']))
     last = segs[-1]
@@ -56,7 +57,6 @@ def build(work, quiet=False):
     order = ['hook', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5']
     for a, b in zip(order, order[1:]):
         chapters[a][1] = chapters['title'][0] if a == 'hook' else chapters[b][0]
-    chapters = {k: v for k, v in chapters.items()}
     chapters['ch5'][1] = E
     tm = vo['tease']
     ts = E + TEASE_LEAD

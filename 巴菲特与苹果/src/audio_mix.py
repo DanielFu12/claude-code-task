@@ -1,261 +1,139 @@
-"""混音：配乐剪辑 + 低频声音设计 + 旁白 + 自动闪避（ducking）→ work/mix.wav
+"""混音（docs/旁白一致性与自然衔接.md 第二节 6）：旁白（WORK/vo/<id>.wav）按时间线落位 + 原创配乐（WORK/music/score_raw.wav）→ WORK/mix.wav
+同时输出 WORK/audio_feats.json（节拍、每帧配乐能量），供画面里的光效呼吸与节拍脉冲使用。
 
-声音设计原则（按需求）：
-  · 转场只用 sub drop / 低频冲击 / 低频脉冲，能量集中在 200Hz 以下；
-  · 不使用白噪声、沙沙声、高频 whoosh 和上升音；配乐整体做高频柔化，
-    对配乐里少量的上扬/镲片过渡段（用频谱检测出来）再额外低通；
-  · 有旁白时配乐压低，无旁白时音乐抬起。
-同时输出 work/audio_feats.json（节拍、能量包络），给画面做卡点。
+  · 旁白：每句切片的“发声起点”（vo.json 的 lead）对准时间线上的 start；段内切片首尾相接，就是原来那一条录音；
+    整条旁白过 70 Hz 高通、2.2:1 轻压缩、很淡的同一个小房间短混响（RT60 约 0.6 s，湿声 0.1）、−64 dBFS 粉噪底，
+    句间与插入的留白不是数字静音；
+  · 配乐：保留配乐自身的起伏（各章只做 ±3 dB 内的宽松校平），闪避放在最后一步（压缩之后）：人声时全频 −12 dB、人声频段（700 Hz–4 kHz）再 −5 dB；
+    提前 0.15 s 开始压，保持 0.9 s（句间短停顿不放开），起 80 ms、放 550 ms；重拍前后不闪避，句中点题只半闪避；
+  · 母带：线性增益到 −14 LUFS + 峰值限制（−1.0 dBFS），不用动态 loudnorm。
+  · 巴菲特原声：单独一轨，80 Hz 高通，不压缩、不加混响，响度对齐旁白；原声下配乐再压 5 dB。
+python3 src/audio_mix.py WORK
 """
-import sys, os, json, subprocess
+import sys, os, json
 import numpy as np, soundfile as sf
-from scipy import signal
-import pyloudnorm as pyln
+from scipy.signal import butter, sosfilt, fftconvolve
 
-SR = 48000
-
-
-def load(path):
-    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
-                         capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+SR = 48000; FPS = 30
+WORK = sys.argv[1] if len(sys.argv) > 1 else 'work'
+TL = json.load(open(os.path.join(WORK, 'timeline.json')))
+VO = json.load(open(os.path.join(WORK, 'vo', 'vo.json')))
+BEATS = json.load(open(os.path.join(WORK, 'music', 'beats.json')))
+N = int((TL['total'] + 0.5) * SR)
 
 
-def sos_lp(fc, order=4): return signal.butter(order, fc, 'low', fs=SR, output='sos')
-def sos_hp(fc, order=2): return signal.butter(order, fc, 'high', fs=SR, output='sos')
+def smooth(env, att, rel, rate):
+    """单极点包络跟随（攻 / 释时间常数，秒；rate 为包络采样率）"""
+    out = np.empty_like(env); a = np.exp(-1 / (att * rate)); r = np.exp(-1 / (rel * rate)); y = 0.0
+    for k, x in enumerate(env):
+        c = a if x > y else r
+        y = c * y + (1 - c) * x; out[k] = y
+    return out
 
 
-def shelf_soften(x):
-    """高频柔化：8kHz 以上约 -6dB，16kHz 低通"""
-    hi = signal.sosfiltfilt(sos_hp(7000, 2), x, axis=0)
-    y = x - 0.5 * hi
-    return signal.sosfiltfilt(sos_lp(15000, 4), y, axis=0)
+def compress(x, ratio=2.2, thr_db=-24.0, att=0.01, rel=0.15):
+    """前馈 RMS 压缩（10 ms 包络）"""
+    hop = 480; n = len(x) // hop * hop
+    e = np.sqrt(np.mean(x[:n].reshape(-1, hop) ** 2, 1)) + 1e-9
+    db = 20 * np.log10(e)
+    gr = np.where(db > thr_db, (db - thr_db) * (1 - 1 / ratio), 0.0)
+    gr = smooth(gr, att, rel, SR / hop)
+    g = np.repeat(10 ** (-gr / 20), hop); g = np.pad(g, (0, len(x) - len(g)), mode='edge')
+    return x * g
 
 
-def tame_risers(x, thr=2.2):
-    """检测“高频能量突然高于本地基线”的片段（上扬/镲片/whoosh），在这些片段里叠加 3kHz 低通"""
-    hop = 1024
-    hi = signal.sosfiltfilt(sos_hp(4000, 4), x.mean(1))
-    e = np.sqrt(np.convolve(hi ** 2, np.ones(hop) / hop, 'same'))[::hop]
-    base = signal.medfilt(e, 61) + 1e-6
-    mask = (e / base > thr).astype(np.float32)
-    mask = np.convolve(mask, np.ones(9) / 9, 'same').clip(0, 1)        # 平滑过渡
-    m = np.interp(np.arange(len(x)), np.arange(len(mask)) * hop, mask)[:, None]
-    low = signal.sosfiltfilt(sos_lp(3000, 4), x, axis=0)
-    return x * (1 - m) + low * m, float(mask.mean())
-
-
-def peaking(f0, gain_db, q=1.0):
-    """RBJ 峰值均衡（返回 sos）"""
-    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; al = np.sin(w) / (2 * q)
-    b = [1 + al * A, -2 * np.cos(w), 1 - al * A]; a = [1 + al / A, -2 * np.cos(w), 1 - al / A]
-    return signal.tf2sos(np.array(b) / a[0], np.array(a) / a[0])
-
-
-def lp_windows(x, wins, fc=2500):
-    """在指定时间窗内把配乐低通（去掉原曲里的上扬/镲片过渡），窗口两端 0.4s 渐变"""
-    low = signal.sosfiltfilt(sos_lp(fc, 4), x, axis=0)
-    m = np.zeros(len(x), np.float32)
-    t = np.arange(len(x)) / SR
-    for a, b in wins:
-        m = np.maximum(m, np.clip(np.minimum((t - a) / 0.4 + 1, (b - t) / 0.4 + 1), 0, 1))
-    return x * (1 - m[:, None]) + low * m[:, None]
-
-
-def deess(v, thr_db=-32, ratio=4.0, rel_db=-12):
-    """去齿音（分频）：5kHz 以上频段超过绝对阈值时压缩；并且齿音段不得高于同一时刻全频能量的 rel_db"""
-    hi = signal.sosfiltfilt(sos_hp(5000, 4), v)
-    e = env_follow(hi, 0.002, 0.06)
-    full = env_follow(v, 0.002, 0.06)
-    thr = 10 ** (thr_db / 20) * np.abs(v).max()
-    g = np.where(e > thr, (thr / np.maximum(e, 1e-9)) ** (1 - 1 / ratio), 1.0)
-    lim = 10 ** (rel_db / 20) * full
-    g = np.minimum(g, np.where(e > lim, lim / np.maximum(e, 1e-9), 1.0))
-    return v - hi + hi * g
-
-
-def env_follow(v, att=0.06, rel=0.45):
-    """旁白包络（用于闪避）"""
-    a = np.abs(v)
-    blk = 480
-    e = np.sqrt(np.convolve(a ** 2, np.ones(blk) / blk, 'same'))[::blk]
-    out = np.zeros_like(e); g = 0.0
-    ka, kr = np.exp(-blk / (SR * att)), np.exp(-blk / (SR * rel))
-    for i, s in enumerate(e):
-        k = ka if s > g else kr
-        g = k * g + (1 - k) * s
-        out[i] = g
-    return np.interp(np.arange(len(v)), np.arange(len(out)) * blk, out)
-
-
-# ------------------------------------------------------------------ 低频声音设计（全部合成，原创）
-def sub_drop(dur=2.2, f0=72, f1=26, amp=0.9):
-    t = np.arange(int(dur * SR)) / SR
-    f = f1 + (f0 - f1) * np.exp(-t * 2.6)
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    y = np.sin(ph) * np.exp(-t * 1.25) * amp
-    y += 0.25 * np.tanh(3 * np.sin(ph)) * np.exp(-t * 3.0) * amp      # 一点谐波让小音箱也听得到
-    a = np.minimum(t / 0.008, 1)
-    return signal.sosfilt(sos_lp(180, 4), y * a)
-
-
-def impact(dur=3.5, amp=1.0, seed=1):
-    """低频冲击：sub 正弦 + 低通后的隆隆声（只保留 <160Hz，不是白噪声的嘶嘶声）"""
+def room(x, rt60=0.6, wet=0.1, seed=3):
     rng = np.random.default_rng(seed)
-    t = np.arange(int(dur * SR)) / SR
-    body = np.sin(2 * np.pi * (38 + 30 * np.exp(-t * 9)) * t) * np.exp(-t * 1.6)
-    rumble = signal.sosfilt(sos_lp(160, 6), rng.standard_normal(len(t))) * np.exp(-t * 1.1) * 2.2
-    click = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 28) * 0.6
-    y = (body + rumble + click) * amp
-    return np.tanh(1.4 * y) / 1.4
-
-
-def heartbeat(amp=0.55):
-    t = np.arange(int(0.9 * SR)) / SR
-    def thump(t0, a):
-        tt = np.clip(t - t0, 0, None)
-        return np.sin(2 * np.pi * (48 + 25 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 13) * a * (t >= t0)
-    return signal.sosfilt(sos_lp(140, 4), thump(0, 1.0) + thump(0.24, 0.7)) * amp
-
-
-def low_pulse(amp=0.35):
-    t = np.arange(int(0.6 * SR)) / SR
-    return np.sin(2 * np.pi * (52 + 20 * np.exp(-t * 25)) * t) * np.exp(-t * 9) * amp
-
-
-def drone(dur, f=36.7, amp=0.18):
-    t = np.arange(int(dur * SR)) / SR
-    y = (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.5 * t + 0.4) + 0.3 * np.sin(2 * np.pi * f * 2 * t))
-    lfo = 0.75 + 0.25 * np.sin(2 * np.pi * 0.17 * t)
-    fade = np.minimum(np.minimum(t / 1.5, (dur - t) / 2.0), 1).clip(0, 1)
-    return signal.sosfilt(sos_lp(150, 4), y * lfo * fade) * amp
-
-
-def place(buf, clip, t, gain=1.0):
-    i = int(round(t * SR))
-    if i >= len(buf): return
-    c = clip if clip.ndim == 2 else np.stack([clip, clip], 1)
-    n = min(len(c), len(buf) - i)
-    if i < 0: c = c[-i:]; n = min(len(c), len(buf)); i = 0
-    buf[i:i + n] += c[:n] * gain
-
-
-def room(v, wet_db=-19.0, rt60=0.55, seed=11):
-    """很轻的房间混响：合成的短指数衰减脉冲响应（先 HP/LP 再卷积），让旁白在句尾不是“数字静音”，并与配乐粘合"""
-    rng = np.random.default_rng(seed)
-    n = int(rt60 * 1.2 * SR); t = np.arange(n) / SR
-    ir = rng.standard_normal(n) * np.exp(-6.9 * t / rt60)
-    ir = signal.sosfilt(sos_lp(4500, 2), signal.sosfilt(sos_hp(250, 2), ir))
-    ir[:int(0.018 * SR)] = 0                                        # 18ms 预延迟
+    n = int(rt60 * SR); tt = np.arange(n) / SR
+    ir = rng.standard_normal(n).astype(np.float32) * np.exp(-6.9 * tt / rt60)
+    ir = sosfilt(butter(1, 4500, 'lowpass', fs=SR, output='sos'), ir); ir[:int(0.012 * SR)] = 0
     ir /= np.sqrt((ir ** 2).sum())
-    wet = signal.fftconvolve(v, ir)[:len(v)]
-    return v + wet * 10 ** (wet_db / 20)
+    return x * (1 - wet) + fftconvolve(x, ir)[:len(x)] * wet * 3.0
 
 
-def main(work):
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import score
-    tl = json.load(open(os.path.join(work, 'timeline.json')))
-    N = int((tl['total'] + 0.5) * SR)
-    meter = pyln.Meter(SR)
-    seg = {s['id']: s for s in tl['segs']}
-    node = score.Nodes(tl)
-
-    # ------------------------------------------------ 配乐：按叙事节点逐帧对位（src/score.py）
-    mus, hits, rep = score.build(work, tl, N)
-    for r in rep: print(r)
-    # 只做轻微的高频控制：7.5kHz 以上约 -3.5dB；原曲里偶发的高频突刺（镲片/上升音）再自动低通
-    hi = signal.sosfiltfilt(sos_hp(7500, 2), mus, axis=0)
-    mus = mus - 0.33 * hi
-    mus, frac = tame_risers(mus, thr=4.0)                         # 只处理极端的高频突刺（v6 素材本身没有上升音/镲片）
-    print('riser-tamed fraction %.3f' % frac)
-
-    # ------------------------------------------------ 旁白：整段录音切出的句子，按发声时刻放置（保留原有换气与停顿）
-    vo = np.zeros((N, 2), np.float32)
-    vmeta = json.load(open(os.path.join(work, 'vo', 'vo.json'))) if os.path.exists(os.path.join(work, 'vo', 'vo.json')) else {}
-    for s in tl['segs']:
-        y, _ = sf.read(os.path.join(work, 'vo', s['id'] + '.wav'), dtype='float32')
-        if y.ndim == 2: y = y.mean(1)
-        y = signal.sosfilt(sos_hp(80, 2), y)
-        y = signal.sosfilt(peaking(210, -1.5, 1.0), y)
-        y = signal.sosfilt(peaking(3200, 1.5, 0.9), y)
-        y = deess(y)
-        lead = vmeta.get(s['id'], {}).get('lead', 0.0)
-        place(vo, np.stack([y, y], 1), s['start'] - lead)
-    vl = meter.integrated_loudness(vo[vo.any(1)] if vo.any() else vo)
-    vo *= 10 ** ((-17.0 - vl) / 20)
-    env = env_follow(vo.mean(1), 0.01, 0.25)                         # 轻压缩，让句尾不掉
-    thr = np.percentile(env[env > 1e-4], 70)
-    vo *= np.where(env > thr, (thr / np.maximum(env, 1e-9)) ** 0.3, 1.0)[:, None]
-    vo = np.stack([room(vo[:, 0]), room(vo[:, 1], seed=12)], 1).astype(np.float32)
-
-    # ------------------------------------------------ 闪避：说话时配乐 -7dB，平滑进出（0.6s），句间短停顿不回弹；
-    # 只有最重的高潮处让音乐稍微抬头，避免忽大忽小
-    act = np.zeros(N, np.float32)
-    for s in tl['segs']:
-        a = int((s['start'] - 0.25) * SR); b = int((s['start'] + s['dur'] + 0.6) * SR)
-        act[max(a, 0):b] = 1
-    k = int(0.6 * SR); win = np.hanning(2 * k + 1); win /= win.sum()
-    on = np.convolve(act, win, 'same').clip(0, 1)
-    duck_db = -5.5 * on
-    tt = np.arange(N) / SR
-    for h, w, _ in hits:
-        if w >= 1.0:
-            m = np.clip(np.minimum((tt - h + 0.3) / 0.3, (h + 2.5 - tt) / 1.5), 0, 1)
-            duck_db = duck_db * (1 - 0.3 * m)
-    ml = meter.integrated_loudness(mus[mus.any(1)])
-    mus *= 10 ** ((-17.5 - ml) / 20)
-    band = signal.sosfiltfilt(signal.butter(2, [700, 3200], 'band', fs=SR, output='sos'), mus, axis=0)
-    mus = mus - band * (1 - 10 ** (-4.5 / 20)) * on[:, None]         # 人声频段（700Hz–3.2kHz）再让 4.5dB，避免铜管/弦乐中频压字
-    mus *= (10 ** (duck_db / 20))[:, None]
-    mg = 10 ** (duck_db / 20)
-    # 片尾整体淡出
-    end_t = tl['total']; tail = int(2.5 * SR); e = min(int(end_t * SR), N)
-    mus[e - tail:e] *= (np.cos(np.linspace(0, np.pi / 2, tail)) ** 2)[:, None]; mus[e:] = 0
-
-    # ------------------------------------------------ 低频冲击：只在配乐自身的高潮处轻轻托底（不另起炉灶）
-    sfx = np.zeros((N, 2), np.float32)
-    for h, w, sid in hits:
-        place(sfx, impact(3.2, 0.55 * w, int(h * 10) % 97), h)
-        place(sfx, sub_drop(2.4, 70, 26, 0.5 * w), h)
-    for k, v in tl['chapters'].items():
-        if k.startswith('tk_'):
-            place(sfx, impact(2.8, 0.5, 13), v[0]); place(sfx, sub_drop(2.2, 66, 26, 0.45), v[0])
-    wt = lambda i, sub: score.word_time(seg[i], sub)
-    for t0, a in ((wt('h2', '十亿股'), 0.3), (wt('h4', '四分之三'), 0.3), (wt('h4', '三千一百亿'), 0.4),
-                  (wt('c1p', '十亿股'), 0.3), (wt('c4i', '一千亿'), 0.3)):    # 开场与关键数字：极轻的低频心跳托底
-        place(sfx, low_pulse(a), t0)
-    sfx = signal.sosfilt(sos_lp(220, 4), sfx, axis=0)
-    sfx = signal.sosfilt(sos_hp(28, 4), sfx, axis=0)
-    sl = meter.integrated_loudness(sfx[sfx.any(1)])
-    sfx *= 10 ** ((-22.0 - sl) / 20)
-
-    mix = mus + vo + sfx
-    L = meter.integrated_loudness(mix)
-    mix *= 10 ** ((-14.0 - L) / 20)
-    peak = 0.89
-    mix = np.where(np.abs(mix) > peak * 0.8, np.sign(mix) * (peak * 0.8 + (peak * 0.2) * np.tanh((np.abs(mix) - peak * 0.8) / (peak * 0.2))), mix)
-    sf.write(os.path.join(work, 'mix.wav'), mix.astype(np.float32), SR, subtype='PCM_24')
-    for nm, b in (('music', mus), ('vo', vo), ('sfx', sfx)):
-        sf.write(os.path.join(work, f'stem_{nm}.wav'), b.astype(np.float32), SR, subtype='PCM_16')
-    json.dump(dict(hits=hits), open(os.path.join(work, 'score_hits.json'), 'w'))
-    print('mix LUFS', round(meter.integrated_loudness(mix), 2), 'peak', float(np.abs(mix).max()))
-
-    # ------------------------------------------------ 画面卡点用的音频特征
-    import librosa
-    m = librosa.resample(mus.mean(1), orig_sr=SR, target_sr=22050)
-    on_env = librosa.onset.onset_strength(y=m, sr=22050, hop_length=256)
-    tempo, beats = librosa.beat.beat_track(onset_envelope=on_env, sr=22050, hop_length=256)
-    bt = librosa.frames_to_time(beats, sr=22050, hop_length=256)
-    rms = librosa.feature.rms(y=m, hop_length=735)[0]                  # 30 fps
-    full = librosa.feature.rms(y=librosa.resample((mus / np.maximum(mg[:, None], 1e-3)).mean(1), orig_sr=SR, target_sr=22050), hop_length=735)[0]
-    feats = dict(beats=[round(float(b), 3) for b in bt], tempo=float(np.atleast_1d(tempo)[0]),
-                 energy=[round(float(v), 4) for v in (full / full.max())],
-                 onset=[round(float(v), 3) for v in np.interp(np.arange(len(rms)) * 735 / 22050,
-                                                             librosa.times_like(on_env, sr=22050, hop_length=256),
-                                                             on_env / on_env.max())])
-    json.dump(feats, open(os.path.join(work, 'audio_feats.json'), 'w'))
+def pink(n, db, seed=5):
+    rng = np.random.default_rng(seed)
+    f = np.fft.rfft(rng.standard_normal(n)); k = np.arange(len(f)); k[0] = 1
+    p = np.fft.irfft(f / np.sqrt(k), n).astype(np.float32)
+    return p / np.sqrt(np.mean(p ** 2)) * 10 ** (db / 20)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    import pyloudnorm as pyln
+    meter = pyln.Meter(SR)
+    voice = np.zeros(N, np.float32); sot = np.zeros(N, np.float32); sotm = np.zeros(N, np.float32)
+    sot_parts = []
+    for s in TL['segs']:
+        if s.get('kind') == 'sot':                          # 巴菲特原声：不进旁白的压缩与房间混响（它本来就是真实录音），单独一轨
+            y, sr = sf.read(os.path.join(WORK, 'sot', s['id'][4:] + '.wav'), dtype='float32')
+            y = sosfilt(butter(2, 80, 'highpass', fs=SR, output='sos'), y).astype(np.float32)    # 80 Hz 高通：去低频嗡声
+            p = int(round((s['start'] - s['lead']) * SR)); sot_parts.append((p, y)); continue
+        y, sr = sf.read(os.path.join(WORK, 'vo', s['id'] + '.wav'), dtype='float32')
+        if y.ndim > 1: y = y.mean(1)
+        p = int(round((s['start'] - VO[s['id']]['lead']) * SR))
+        e = min(p + len(y), N); voice[max(p, 0):e] += y[max(-p, 0):e - p]
+    active = np.abs(voice) > 1e-5
+    voice = sosfilt(butter(2, 70, 'highpass', fs=SR, output='sos'), voice).astype(np.float32)
+    voice = compress(voice).astype(np.float32)
+    voice = room(voice).astype(np.float32)
+    voice += pink(N, -64.0) * (np.convolve(active, np.ones(SR // 4), 'same') > 0)     # 只在旁白段落里垫噪底（片头片尾保持干净）
+    # 原声响度对齐旁白（按旁白有声部分的积分响度），各段单独对齐；原声里的停顿保持原样
+    vact = np.abs(voice) > 10 ** (-35 / 20)
+    lv_ = meter.integrated_loudness(np.stack([voice, voice], 1)[vact][:SR * 300])
+    for p, y in sot_parts:
+        y = y * 10 ** ((lv_ - 2.0 - meter.integrated_loudness(np.stack([y, y], 1))) / 20)
+        e = min(p + len(y), N); sot[p:e] += y[:e - p]; sotm[p:e] = 1.0
+    # ---- 配乐：按章节校平
+    mus, sr = sf.read(os.path.join(WORK, 'music', 'score_raw.wav'), dtype='float32')
+    if mus.ndim == 1: mus = np.stack([mus, mus], 1)
+    mus = np.pad(mus, ((0, max(N - len(mus), 0)), (0, 0)))[:N]
+    # v3：配乐本身已按故事写好了起伏（score.py），这里不再按章节校平，只把各章拉到一个宽松的范围里（±3 dB 以内）
+    TARGET = {}
+    keys = [k for k in TL['chapters'] if not k.startswith('tk_')]
+    spans = sorted((TL['chapters'][k][0], TL['chapters'][k][1], k) for k in keys)
+    t_all = np.arange(N) / SR; gdb = np.zeros(N, np.float32); wsum = np.zeros(N, np.float32)
+    for a, b, k in spans:
+        seg = mus[int(a * SR):int(min(b, N / SR) * SR)]
+        if len(seg) < SR * 3: continue
+        d = float(np.clip(TARGET.get(k, -20.5) - meter.integrated_loudness(seg), -3, 3))
+        w = np.clip((t_all - a + 1.5) / 3.0, 0, 1) * np.clip((b + 1.5 - t_all) / 3.0, 0, 1)
+        gdb += w * d; wsum += w
+    mus *= (10 ** (gdb / np.maximum(wsum, 1e-3) / 20))[:, None]
+    mus *= 10 ** ((-20.0 - meter.integrated_loudness(mus)) / 20)
+    # ---- 闪避（最后一步）：人声活动 → 提前 0.15 s、保持 0.9 s、起 80 ms / 放 550 ms
+    hop = 240; rate = SR / hop; n = N // hop
+    act = (np.abs((voice + sot)[:n * hop]).reshape(-1, hop).max(1) > 10 ** (-42 / 20)).astype(np.float32)
+    from scipy.ndimage import maximum_filter1d
+    look = int(0.15 * rate); hold = int(0.9 * rate)
+    act = np.roll(act, -look); act = maximum_filter1d(act, hold, origin=-(hold // 2))
+    act = smooth(act, 0.08, 0.55, rate)
+    tt = np.arange(n) / rate
+    # v3：只有大重拍短暂放开闪避（重拍前后约 0.35 s，冲一下就收回）；落在字上的轻点不放开，旁白始终在上面
+    for h in BEATS['hits']:
+        act *= 1 - 0.6 * np.exp(-((tt - h - 0.1) / 0.35) ** 8)
+    sm = smooth(sotm[:n * hop].reshape(-1, hop).max(1), 0.3, 0.8, rate)
+    full_db = -11.0 * act - 4.0 * np.clip(sm * 1.2, 0, 1); band_db = -3.0 * act          # v4：说话时中频少压一点，配乐不发闷     # v3：配乐更饱满，人声下多压一些；原声下再低 4 dB
+    gf = np.interp(np.arange(N), np.arange(n) * hop, 10 ** (full_db / 20)).astype(np.float32)
+    gb = np.interp(np.arange(N), np.arange(n) * hop, 10 ** (band_db / 20)).astype(np.float32)
+    sos_b = butter(2, [700, 4000], 'bandpass', fs=SR, output='sos')
+    band = sosfilt(sos_b, mus, axis=0).astype(np.float32)
+    mus_d = (mus + band * (gb - 1)[:, None]) * gf[:, None]
+    np.save(os.path.join(WORK, 'music', 'leveled_gain.npy'), gf[::480])
+    mix = mus_d * 0.9 + voice[:, None] + sot[:, None]
+    # ---- 母带：线性增益到 −14 LUFS，峰值限制 −1.0 dBFS（软膝）
+    mix *= 10 ** ((-14.0 - meter.integrated_loudness(mix)) / 20)
+    lim = 10 ** (-1.0 / 20); kn = lim * 0.85
+    mix = np.where(np.abs(mix) > kn, np.sign(mix) * (kn + (lim - kn) * np.tanh((np.abs(mix) - kn) / (lim - kn))), mix)
+    sf.write(os.path.join(WORK, 'mix.wav'), mix.astype(np.float32), SR, subtype='PCM_24')
+    # 画面用的配乐能量（每帧，0..1）
+    m = mus_d.mean(1); hp = SR // FPS
+    rms = np.sqrt(np.convolve(m ** 2, np.ones(hp) / hp, 'same'))[::hp]
+    e = rms / (np.percentile(rms, 98) + 1e-9)
+    json.dump(dict(beats=BEATS['beats'], energy=np.clip(e, 0, 1).round(3).tolist(), hits=BEATS['hits']),
+              open(os.path.join(WORK, 'audio_feats.json'), 'w'))
+    # 自检：说话时旁白比配乐高多少
+    vm = np.abs(voice) > 10 ** (-35 / 20)
+    lv = meter.integrated_loudness(np.stack([voice, voice], 1)[vm[:len(voice)]][:SR * 300]) if vm.sum() > SR else 0
+    lm = meter.integrated_loudness((mus_d * 0.9)[vm][:SR * 300]) if vm.sum() > SR else 0
+    print('mix', round(meter.integrated_loudness(mix), 2), 'LUFS', 'peak', round(20 * np.log10(np.abs(mix).max()), 2), 'dBFS',
+          '| 说话时 旁白 − 配乐 ≈ %.1f LU' % (lv - lm))
