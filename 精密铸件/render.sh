@@ -3,7 +3,7 @@
 # → 竖版、横版两条成片（第二季第一期起不再出预览版；2026-12-06 起横版不再从竖版切块）
 # ONLY=v / ONLY=h：只渲染其中一版
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")"; mkdir -p deliver
 WORK=${WORK:-work}
 N=$(python3 -c "import json;print(int(round(json.load(open('$WORK/timeline.json'))['total']*30)))")
 P=${P:-4}; STEP=$(( (N + P - 1) / P ))
@@ -26,8 +26,8 @@ done
 # 成片：x264 CRF 17 + slow（画面不加颗粒、不降噪，字边锐利）
 for O in ${ONLY:-v h}; do
   V=$([ "$O" = h ] && echo _h || echo ""); L=$([ "$O" = h ] && echo 横版 || echo 竖版)
-  ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "${NAME}_$L.mp4"
-  ls -la "${NAME}_$L.mp4"
+  ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "deliver/${NAME}_$L.mp4"
+  ls -la "deliver/${NAME}_$L.mp4"
 done
 [ -s $WORK/loop.log ] && { echo "素材不够、循环重放的镜头："; sort -u $WORK/loop.log; }
 echo done; [ -s $WORK/slow.log ] && { echo "慢放镜头："; sort -u $WORK/slow.log; } || echo "无低于 0.62 倍的慢放镜头"

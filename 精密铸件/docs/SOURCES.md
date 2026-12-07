@@ -187,7 +187,7 @@
 - `v_omaha`：MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons（片源起点 160.0s，12.0s）—— 奥马哈市中心航拍，https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm
 - `v_omaha2`：MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons（片源起点 196.0s，10.0s）—— 奥马哈市中心航拍，https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm
 - `s1_ko88`：本系列《巴菲特与可口可乐》成片（片源起点 65.5s，5.5s）—— 回顾 · 可口可乐：1988 年买入时，本系列成片（横版 65.5 s 起）
-- `s1_ko98`：本系列《巴菲特与可口可乐》成片（片源起点 209.0s，9.5s）—— 回顾 · 可口可乐：1998 年之后，本系列成片（横版 209 s 起）
+- `s1_ko98`：本系列《巴菲特与可口可乐》成片（片源起点 209.0s，8.3s）—— 回顾 · 可口可乐：1998 年之后，本系列成片（横版 209 s 起）
 - `v_hel`：Timo Newton-Syms · CC BY-SA 2.0 · Wikimedia Commons（片源起点 0.4s，8.6s）—— 疫情期间几乎空无一人的赫尔辛基机场，https://commons.wikimedia.org/wiki/File:Helsinki-Vantaa_Airport.webm
 - `v_haneda_n`：Tokyo Big Bird · CC BY 4.0 · Wikimedia Commons（片源起点 842.0s，10.0s）—— 夜间的东京羽田机场，https://commons.wikimedia.org/wiki/File:20_MINS_IN_Amazing_Night_Plane_Spotting_at_HANEDA_AIRPORT_%28HND-RJTT%29_2026.webm
 
