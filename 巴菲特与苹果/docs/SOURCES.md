@@ -261,6 +261,9 @@
 - `x_jobs_council` — The Genius Design of Apple Park（Polyphonic / Nebula, 2023）（https://archive.org/details/youtube-VbeM8Lf7s5A，原片 148s 起 18s）
 - `x_bwb_cherrycoke` — Becoming Warren Buffett（HBO, 2017）片段（https://archive.org/details/youtube-pKWN0YFf_14，原片 166s 起 7s）
 - `x_bwb_cokestore` — Becoming Warren Buffett（HBO, 2017）片段（https://archive.org/details/youtube-pKWN0YFf_14，原片 190s 起 6s）
+- `x_bwb_ko_shelf` — Becoming Warren Buffett（HBO, 2017）片段（https://archive.org/details/youtube-pKWN0YFf_14，原片 162.8s 起 3.6s）
+- `x_bwb_ko_bottle` — Becoming Warren Buffett（HBO, 2017）片段（https://archive.org/details/youtube-pKWN0YFf_14，原片 171.2s 起 2.1s）
+- `x_bwb_ko_fountain` — Becoming Warren Buffett（HBO, 2017）片段（https://archive.org/details/youtube-pKWN0YFf_14，原片 187.85s 起 5.4s）
 - `x_bwb_walk` — Becoming Warren Buffett（HBO, 2017）片段（https://archive.org/details/youtube-pKWN0YFf_14，原片 184s 起 6s）
 - `x_bwb_desk` — Becoming Warren Buffett（HBO, 2017）片段（https://archive.org/details/youtube-pKWN0YFf_14，原片 262s 起 12s）
 - `x_bwb_office` — Becoming Warren Buffett（HBO, 2017）片段（https://archive.org/details/youtube-pKWN0YFf_14，原片 310s 起 12s）

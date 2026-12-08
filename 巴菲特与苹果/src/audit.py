@@ -6,6 +6,7 @@
 
 ORIENT=h python3 src/audit.py WORK record 0 4     # 第 0 片（共 4 片）→ WORK/audit_h/rec_0.jsonl
 ORIENT=h python3 src/audit.py WORK report         # 汇总 → WORK/audit_h/report.txt（竖版不设 ORIENT，目录 audit_v）
+AUDIT_RANGE=548,578 ORIENT=h python3 src/audit.py WORK record 0 1   # 局部复审某段（替换旧记录里同一时段）
 """
 import sys, os, json, inspect
 import numpy as np
@@ -77,7 +78,15 @@ def record(part, nparts):
     common.sh = lambda name: (lambda **u: np.zeros((H, W, 4), np.float32))
     for m in ('film_ch2', 'film_ch5'): getattr(film, 'shot_ch' + m[-1]).__globals__['sh'] = common.sh
     idx = list(range(0, film.NFRAMES, 30 // FPS_A))
-    out = open(os.path.join(OUTD, f'rec_{part}.jsonl'), 'w')
+    rng = os.environ.get('AUDIT_RANGE')                 # 局部复审：AUDIT_RANGE=548,578 只重录这段，替换旧记录里同一时段
+    if rng:
+        ra, rb = map(float, rng.split(','))
+        idx = [i for i in idx if ra <= i / 30 <= rb]
+        for p in os.listdir(OUTD):                      # 只清旧的整片记录；并行的各片局部记录（rec_r*）互不相碰
+            if p.startswith('rec_') and p.endswith('.jsonl') and not p.startswith('rec_r'):
+                keep = [ln for ln in open(os.path.join(OUTD, p)) if not ra <= json.loads(ln)['t'] <= rb]
+                open(os.path.join(OUTD, p), 'w').writelines(keep)
+    out = open(os.path.join(OUTD, f'rec_{"r" if rng else ""}{part}.jsonl'), 'w')
     for i in idx[part::nparts]:
         REC.clear()
         try: film.render(i)

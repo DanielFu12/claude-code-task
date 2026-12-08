@@ -115,10 +115,10 @@ def shot_ch4(cv, t):
     if a > 0:
         p = t - t0
         tw = WT('c4h', '2023年')
-        kq = env(t, t0 - 0.1, tw + 0.15, 0.2, 0.2)
+        kq = env(t, t0 - 0.1, tw + 0.3, 0.2, 0.15)
         with at(cv, (40, 700, 1040, 1000), (0, 300, 1920, 700), s=1):
-            headline(cv, '卖错了吗？', 850, a * kq, 120)
-        ka = a * eo((t - tw + 0.1) / 0.5)
+            headline(cv, '卖错了吗？', 850, env(t, t0, t1, 0.2, 0.4) * kq, 120)   # 标题 0.2 秒淡入：图表在“2023年”升起前读完
+        ka = a * eo((t - tw - 0.25) / 0.5)          # 图表在标题淡出后再起（先出后入）
         x0, x1, y0, y1 = HV((150, 960, 560, 1130), (170, 1130, 250, 790))
         yf, yt, lo, hi = 2023.5, 2026.95, 120, 420
         aapl_chart(cv, t, x0, x1, y0, y1, y_from=yf, y_to=yt, reveal=eio((t - tw) / 2.0), a=ka, lo=lo, hi=hi,
