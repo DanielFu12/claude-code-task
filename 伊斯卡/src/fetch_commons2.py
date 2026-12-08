@@ -87,7 +87,7 @@ PHOTOS = {
     'c_m_imtex': ('IMTEX 2025 (Bangalore International Exhibition Centre) 77.jpg', '机床展上的刀具（印度 IMTEX，2025）', None),
 }
 
-ARTIST = {'c_p_eitan': 'Shlomo Shoham', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
+ARTIST = {'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
 
 # 前几期已入库、授权清楚的照片：直接复用（文件与署名照抄）
 REUSE = {
