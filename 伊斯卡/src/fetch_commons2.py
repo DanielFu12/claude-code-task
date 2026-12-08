@@ -89,7 +89,7 @@ PHOTOS = {
     'c_m_imtex': ('IMTEX 2025 (Bangalore International Exhibition Centre) 77.jpg', '机床展上的刀具（印度 IMTEX，2025）', None),
 }
 
-ARTIST = {'c_g_daegu': 'Thorfinn Stainforth', 'c_g_haifa1930': 'Matson Collection', 'c_g_iwaki_ts3': 'Løken', 'c_f_lehman_ts': 'David Shankbone', 'c_t_wolf_hunan': 'M123', 'c_t_lathe_tool': 'Glenn McKechnie', 'c_t_tungsten': 'Alchemist-hp', 'c_w_ks_after': 'Lior Golgher', 'c_w_haifa_car': 'Jokeofanarticle', 'c_g_nahariya42': 'Survey of Palestine', 'c_g_kfarvradim': 'PikiWiki Israel', 'c_w_kv_house': 'PikiWiki Israel', 'c_w_kv_house2': 'PikiWiki Israel', 'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
+ARTIST = {'c_t_ins1': 'Pavel Sevela', 'c_t_ins2': 'Pavel Sevela', 'c_t_ins3': 'Pavel Sevela', 'c_t_ins4': 'Pavel Sevela', 'c_g_daegu': 'Thorfinn Stainforth', 'c_g_haifa1930': 'Matson Collection', 'c_g_iwaki_ts3': 'Løken', 'c_f_lehman_ts': 'David Shankbone', 'c_t_wolf_hunan': 'M123', 'c_t_lathe_tool': 'Glenn McKechnie', 'c_t_tungsten': 'Alchemist-hp', 'c_w_ks_after': 'Lior Golgher', 'c_w_haifa_car': 'Jokeofanarticle', 'c_g_nahariya42': 'Survey of Palestine', 'c_g_kfarvradim': 'PikiWiki Israel', 'c_w_kv_house': 'PikiWiki Israel', 'c_w_kv_house2': 'PikiWiki Israel', 'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
 
 # 前几期已入库、授权清楚的照片：直接复用（文件与署名照抄）
 REUSE = {
