@@ -457,5 +457,29 @@
   "license": "CC BY-SA 3.0",
   "use": "大连港",
   "date": ""
+ },
+ "c_g_tungaloy": {
+  "file": "Tungaloy hq.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Tungaloy_hq.JPG",
+  "artist": "Altomarina",
+  "license": "CC BY-SA 3.0",
+  "use": "泰珂洛总部（福岛县磐城市，2011-12）",
+  "date": "2011-12-31 10:51"
+ },
+ "c_g_iwaki_ts2": {
+  "file": "Devastation after tsunami in Iwaki.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Devastation_after_tsunami_in_Iwaki.jpg",
+  "artist": "ryuki_a_g",
+  "license": "CC BY 2.1 jp",
+  "use": "海啸过后的磐城（2011）",
+  "date": "Taken on 31 March 2011"
+ },
+ "c_w_ks_bldg": {
+  "file": "Damaged building in Kiryat Shmona (218528569).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Damaged_building_in_Kiryat_Shmona_%28218528569%29.jpg",
+  "artist": "David Lisbona from Haifa, Israel",
+  "license": "CC BY 2.0",
+  "use": "基里亚特·谢莫纳被火箭弹击中的建筑（2006）",
+  "date": "2006-08-15 17:48"
  }
 }
