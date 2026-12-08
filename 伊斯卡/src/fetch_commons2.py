@@ -127,7 +127,7 @@ def api(params):
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
                 return json.loads(r.read())
         except Exception:
-            time.sleep(5 * (k + 1))
+            time.sleep(min(30 * 2 ** k, 600))          # API 也会限流（429）：指数退避
     raise RuntimeError(url)
 
 
@@ -177,10 +177,14 @@ def photos():
                 w0 = ii['width']
                 std = [b for b in (3840, 1920, 1280, 960, 500, 330) if b < w0]
                 if std:                                  # 只取标准尺寸档的缩略图（非标准尺寸会被 429）
-                    d = api(dict(action='query', titles='File:' + fn, prop='imageinfo', iiprop='url', iiurlwidth=max(std)))
+                    try: d = api(dict(action='query', titles='File:' + fn, prop='imageinfo', iiprop='url', iiurlwidth=max(std)))
+                    except Exception as e: print('MISS', name, fn, e, flush=True); continue
                     u = list(d['query']['pages'].values())[0]['imageinfo'][0]['thumburl']
                 else: u = ii['url']                      # 原图本身就很小：直接取原图
-                raw[fn] = os.path.join(MDIR, '_dl_' + name); curl(u, raw[fn]); time.sleep(10)
+                raw[fn] = os.path.join(MDIR, '_dl_' + name)
+                try: curl(u, raw[fn])
+                except Exception as e: print('MISS', name, fn, e, flush=True); raw.pop(fn); continue
+                time.sleep(20)
         im = ImageOps.exif_transpose(Image.open(raw[fn])).convert('RGB')
         if crop:
             W0, H0 = im.size; im = im.crop((int(crop[0] * W0), int(crop[1] * H0), int(crop[2] * W0), int(crop[3] * H0)))
