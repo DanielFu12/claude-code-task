@@ -2,17 +2,17 @@
 
 python3 src/film.py WORK frame 12.5s,40s out_#.jpg   # 渲染单帧（调试；# 替换为时间）
 python3 src/film.py WORK chunk 0 900 seg0.mp4         # 渲染帧区间
+ORIENT=h python3 src/film.py ...                       # 横版：原生 1920×1080 画布，镜头逐块重新摆位（见 common.at，2026-12-08 起）
+竖版成片保留 2026-11-10 的原片；横版与它共用旁白、配乐（取自原竖版音轨）、时间线与绘图构件，单独原生渲染。
 """
 import sys, os, subprocess, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *          # noqa
-# ------------------------------------------------------------------ 章节镜头（见 film_ch*.py）
+# ------------------------------------------------------------------ 章节镜头
 from jp import shot_hook, shot_title, shot_ch1, shot_ch2, shot_ch3, shot_ch4, shot_ch5, shot_ch6   # 第三期全部镜头
 
 
-def render(i):
-    t = i / FPS
-    cv = Canvas(t, background(t))
+def shots(cv, t):
     if t < CH['title'][0] + 0.1: shot_hook(cv, t)
     if CH['title'][0] - 0.1 <= t < CH['ch1'][0] + 0.8: shot_title(cv, t)
     if CH['ch1'][0] <= t < CH['ch2'][0] + 0.8: shot_ch1(cv, t)
@@ -22,6 +22,22 @@ def render(i):
     if CH['ch5'][0] <= t < CH['ch6'][0] + 0.8: shot_ch5(cv, t)
     if CH['ch6'][0] <= t < CH['end'][0] + 0.8: shot_ch6(cv, t)
     if t >= CH['end'][0] - 0.6: shot_end(cv, t)
+    cv.T = I3                      # 横版：镜头里 place() 设的版块变换不带到章节卡、字幕上
+
+
+def cards(cv, t):
+    chapter_card(cv, t)
+    takeaway(cv, t)
+
+
+def render(i):
+    t = i / FPS
+    cv = Canvas(t, background(t))
+    if HZ:          # 横版：预演本帧与下一帧的所有文字与图形（含章节卡、要点卡），交叉淡化时互相压住的先出后入
+        dc = DryCanvas(t); shots(dc, t); cards(dc, t)
+        dn = DryCanvas(t + 1 / FPS); shots(dn, t + 1 / FPS); cards(dn, t + 1 / FPS)
+        cv.dodge = dodge_plan(dc.boxes, dn.boxes, gfx=dc.gfx, gnxt=dn.gfx)
+    shots(cv, t)
     if CH['ch1'][0] <= t < CH['end'][0]:
         import fx
         fx.dust(cv, t, 0.35, seed=9)
@@ -32,9 +48,9 @@ def render(i):
     cv.img = cv2.warpAffine(cv.img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     cv.glow = cv2.warpAffine(cv.glow, M, (W, H), flags=cv2.INTER_LINEAR)
     if cv.U.any(): cv.U = cv2.warpAffine(cv.U, M, (W, H), flags=cv2.INTER_LINEAR)
-    chapter_card(cv, t)
+    cards(cv, t)                                   # 章节卡、要点卡不随镜头呼吸；文字编号接着镜头往下排，避让系数照常生效
+    cv.dodge = None
     nav(cv, t)
-    takeaway(cv, t)
     follow_pill(cv, t)
     subtitles(cv, t)
     fade = 1.0
@@ -55,8 +71,8 @@ if __name__ == '__main__':
         a, b, path = int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
         b = min(b, NFRAMES)
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
-                              '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium',
-                              '-crf', '14', '-pix_fmt', 'yuv420p', path], stdin=subprocess.PIPE)
+                              '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'fast',
+                              '-crf', '15', '-pix_fmt', 'yuv420p', '-threads', '1', path], stdin=subprocess.PIPE)
         for i in range(a, b):
             p.stdin.write(render(i).tobytes())
             if (i - a) % 150 == 0: print(path, i, flush=True)

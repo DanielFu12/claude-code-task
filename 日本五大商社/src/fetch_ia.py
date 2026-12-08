@@ -27,6 +27,12 @@ CLIPS = {   # 名称: (片源, 起点秒, 时长)
 }
 
 
+# ffmpeg 只认 http_proxy：环境里只设了 HTTPS_PROXY 时（经代理出网），把它传给 ffmpeg
+_ENV = dict(os.environ)
+if not _ENV.get('http_proxy') and (_ENV.get('HTTPS_PROXY') or _ENV.get('https_proxy')):
+    _ENV['http_proxy'] = _ENV.get('HTTPS_PROXY') or _ENV.get('https_proxy')
+
+
 def grab(name):
     src, t0, d = CLIPS[name]
     ident, fn, _ = SRC[src]
@@ -39,7 +45,7 @@ def grab(name):
     url = f'https://archive.org/download/{ident}/' + urllib.parse.quote(fn)
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(t0), '-i', url, '-t', str(d), '-an', '-r', '30',
                         '-vf', "scale='if(gt(iw,ih),-2,1440)':'if(gt(iw,ih),1440,-2)':flags=lanczos", '-c:v', 'libx264', '-preset', 'fast',
-                        '-crf', '15', '-g', '30', '-pix_fmt', 'yuv420p', out], capture_output=True, text=True, timeout=1800)
+                        '-crf', '15', '-g', '30', '-pix_fmt', 'yuv420p', out], capture_output=True, text=True, timeout=1800, env=_ENV)
     return name, ('ok' if r.returncode == 0 else 'FAIL ' + r.stderr[-200:])
 
 
