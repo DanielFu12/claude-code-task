@@ -3,48 +3,80 @@
   "source": "EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons",
   "title": "《CNC-Fräsen Aluminium》",
   "ia": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
-  "start": 25.0,
-  "dur": 12.0,
-  "note": "数控铣床加工铝件（德国 EGU-Metall 车间）"
+  "start": 20.0,
+  "dur": 9.0,
+  "note": "数控铣床加工铝件"
  },
  "v_cnc2": {
   "source": "EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons",
   "title": "《CNC-Fräsen Aluminium》",
   "ia": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
-  "start": 143.0,
-  "dur": 10.0,
-  "note": "数控铣床加工铝件（德国 EGU-Metall 车间）"
+  "start": 33.0,
+  "dur": 9.0,
+  "note": "数控铣床加工铝件"
  },
  "v_kunsan_mill": {
   "source": "美国空军 · 公有领域 · Wikimedia Commons",
   "title": "《Aircraft Metal Technology》",
   "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
-  "start": 15.2,
-  "dur": 5.6,
-  "note": "铣床加工金属（美国空军群山基地车间）"
+  "start": 5.5,
+  "dur": 4.3,
+  "note": "铣床加工"
  },
  "v_kunsan_lathe": {
   "source": "美国空军 · 公有领域 · Wikimedia Commons",
   "title": "《Aircraft Metal Technology》",
   "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
-  "start": 21.2,
-  "dur": 8.6,
-  "note": "车床加工金属（美国空军群山基地车间）"
+  "start": 21.0,
+  "dur": 8.0,
+  "note": "车床加工"
  },
  "v_omaha": {
   "source": "MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons",
   "title": "《Flying over Omaha》",
   "ia": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
-  "start": 160.0,
-  "dur": 12.0,
+  "start": 154.0,
+  "dur": 9.0,
   "note": "奥马哈市中心航拍"
  },
  "v_omaha2": {
   "source": "MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons",
   "title": "《Flying over Omaha》",
   "ia": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
-  "start": 196.0,
-  "dur": 10.0,
+  "start": 126.0,
+  "dur": 9.0,
   "note": "奥马哈市中心航拍"
+ },
+ "v_lathe": {
+  "source": "Vandurit inserti · CC BY 3.0 · Wikimedia Commons",
+  "title": "《CNC lathe》",
+  "ia": "https://commons.wikimedia.org/wiki/File:CNC_lathe.webm",
+  "start": 0.0,
+  "dur": 8.3,
+  "note": "数控车床上，刀片车削工件"
+ },
+ "v_noaa_ts": {
+  "source": "美国国家海洋和大气管理局（NOAA） · 公有领域 · Wikimedia Commons",
+  "title": "《Remembering 2011’s Tohoku Earthquake and Tsunami》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Remembering_2011%E2%80%99s_Tohoku_Earthquake_and_Tsunami_%28NESDIS_2021-03-11_684_Tsunami-Spin%29.webm",
+  "start": 0.0,
+  "dur": 11.4,
+  "note": "2011 年东日本大地震海啸的波高模拟（NOAA）"
+ },
+ "v_imtex": {
+  "source": "Gpkp · CC BY-SA 4.0 · Wikimedia Commons",
+  "title": "《IMTEX 2025》",
+  "ia": "https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm",
+  "start": 0.0,
+  "dur": 10.4,
+  "note": "印度班加罗尔国际机床展上的数控车床（2025）"
+ },
+ "v_nicer": {
+  "source": "美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons",
+  "title": "《Machining NICER’s Patches》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm",
+  "start": 99.5,
+  "dur": 5.0,
+  "note": "机械师在数控机床前操作"
  }
 }

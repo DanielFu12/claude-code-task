@@ -37,7 +37,7 @@ PHOTOS = {
     'c_p_eitan': ('Eitan Wertheimer (cropped).jpg', '埃坦·韦特海默', None),
     'c_p_stef77': ('Stef Wertheimer, 1977 cropped.jpg', '斯特夫·韦特海默（1977）', None),
     'c_p_stef_k': ('Stef Wertheimer (00360251).jpg', '斯特夫·韦特海默（以色列议会照片，1977）', None),
-    'c_p_stef11': ('Stef Wertheimer at Kfar Zeitim 2013.jpg', '斯特夫·韦特海默（2013）', None),
+    'c_p_stef11': ('Stef Wertheimer at Kfar Zeitim 2013.jpg', '斯特夫·韦特海默', None),
     # ---- 地点
     'c_g_nahariya42': ('1516-26-Nahariya-1942.jpg', '纳哈里亚（1942）', None),
     'c_g_nahariya62': ('15-26-Nahariya-1962.jpg', '纳哈里亚（1962）', None),
@@ -55,6 +55,8 @@ PHOTOS = {
     'c_g_iwaki_ts3': ('Tsunamiruins near Iwaki.jpg', '海啸过后的磐城（2011）', None),
     'c_g_omaha_snow': ('Snow in Omaha 1-26-2021 (2) (50899264938).jpg', '冬天的奥马哈', None),
     # ---- 2006 年战争
+    'c_g_kippenheim': ('Kippenheim Synagoge 927.jpg', '基彭海姆的犹太会堂旧址（斯特夫出生的德国小镇）', None),
+    'c_g_haifa1930': ('Air films (1937). Haifa Harbour, gen(eral) view LOC matpc.17059.jpg', '英国托管时期的海法港（1937）', None),
     'c_w_ks_hole': ('Katyusha hole in Kiryat Shmona street (218529585).jpg', '火箭弹落在以色列北部基里亚特·谢莫纳的街上（2006）', None),
     'c_w_ks_bldg': ('Damaged building in Kiryat Shmona (218528569).jpg', '基里亚特·谢莫纳被火箭弹击中的建筑（2006）', None),
     'c_w_ks_mall': ('Roof of mall damaged by Katyusha (218530594).jpg', '基里亚特·谢莫纳被火箭弹击中的商场屋顶（2006）', None),
@@ -62,7 +64,7 @@ PHOTOS = {
     'c_w_kv_house2': ('113152 katyusha hit a house in kfar-veradim PikiWiki Israel.jpg', '火箭弹击中特芬旁克法尔弗拉迪姆的民宅（2006）', None),
     'c_w_haifa_car': ('Haifa car damaged by shrapnel July 17 2006.jpg', '海法被弹片击中的汽车（2006-07-17）', None),
     'c_w_haifa_last': ('Final day of the war sees Katyusha rockets in Haifa.jpg', '战争最后一天，海法遭火箭弹袭击（2006）', None),
-    'c_w_ks_after': ('Qiryat Shmona after the 2006 Lebanon War.jpg', '战后的基里亚特·谢莫纳（2006）', None),
+    'c_w_ks_after': ('Qiryat Shmona after the 2006 Lebanon War.jpg', '战后的基里亚特·谢莫纳（2006）', (0, 0, 1, 0.86)),
     # ---- 2008 年危机
     'c_f_lehman': ('Lehman Brothers-NYC-20080915.jpg', '雷曼兄弟纽约总部（2008-09-15）', None),
     'c_f_lehman_ts': ('Lehman Brothers Times Square by David Shankbone.jpg', '时报广场的雷曼兄弟大楼（2008-09）', None),
@@ -87,7 +89,7 @@ PHOTOS = {
     'c_m_imtex': ('IMTEX 2025 (Bangalore International Exhibition Centre) 77.jpg', '机床展上的刀具（印度 IMTEX，2025）', None),
 }
 
-ARTIST = {'c_g_nahariya42': 'Survey of Palestine', 'c_g_kfarvradim': 'PikiWiki Israel', 'c_w_kv_house': 'PikiWiki Israel', 'c_w_kv_house2': 'PikiWiki Israel', 'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
+ARTIST = {'c_t_ins1': 'Pavel Sevela', 'c_t_ins2': 'Pavel Sevela', 'c_t_ins3': 'Pavel Sevela', 'c_t_ins4': 'Pavel Sevela', 'c_g_daegu': 'Thorfinn Stainforth', 'c_g_haifa1930': 'Matson Collection', 'c_g_iwaki_ts3': 'Løken', 'c_f_lehman_ts': 'David Shankbone', 'c_t_wolf_hunan': 'M123', 'c_t_lathe_tool': 'Glenn McKechnie', 'c_t_tungsten': 'Alchemist-hp', 'c_w_ks_after': 'Lior Golgher', 'c_w_haifa_car': 'Jokeofanarticle', 'c_g_nahariya42': 'Survey of Palestine', 'c_g_kfarvradim': 'PikiWiki Israel', 'c_w_kv_house': 'PikiWiki Israel', 'c_w_kv_house2': 'PikiWiki Israel', 'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
 
 # 前几期已入库、授权清楚的照片：直接复用（文件与署名照抄）
 REUSE = {
@@ -110,12 +112,22 @@ VSRC = {
     'noaa_ts': ('Remembering 2011’s Tohoku Earthquake and Tsunami (NESDIS 2021-03-11 684 Tsunami-Spin).webm', '美国国家海洋和大气管理局（NOAA）', '公有领域', '《Remembering 2011’s Tohoku Earthquake and Tsunami》', False),
     'kitaib': ('Tsunami 20110311 Kita-Ibaraki Japan.ogv', 'Wikimedia Commons 用户', 'CC BY 3.0', '《Tsunami 20110311 Kita-Ibaraki Japan》', False),
     'dalian': ('Dalian Liaoning, China.webm', 'Wikimedia Commons 用户', '', '《Dalian Liaoning, China》', False),
-    'cnc': ('EGU-Metall CNC-Fräsen Aluminium.webm', 'EGU-Metall', 'CC BY-SA 3.0', '《CNC-Fräsen Aluminium》', True),
+    'cnc': ('EGU-Metall CNC-Fräsen Aluminium.webm', 'EGU-Metall', 'CC BY-SA 3.0', '《CNC-Fräsen Aluminium》', False),
     'kunsan': ('Aircraft Metal Technology Kunsan (971264).webm', '美国空军', '公有领域', '《Aircraft Metal Technology》', False),
-    'omaha_fly': ('Flying over Omaha HD Photography Drone.webm', 'Wikimedia Commons 用户', 'CC BY 3.0', '《Flying over Omaha》', True),
+    'omaha_fly': ('Flying over Omaha HD Photography Drone.webm', 'Wikimedia Commons 用户', 'CC BY 3.0', '《Flying over Omaha》', False),
 }
 # 名称: (片源, 起点秒, 时长, 画面说明, 裁切)。审片后填写
 CLIPS = {
+    'v_lathe': ('vlathe', 0.0, 8.3, '数控车床上，刀片车削工件', None),
+    'v_cnc': ('cnc', 20.0, 9.0, '数控铣床加工铝件', None),
+    'v_cnc2': ('cnc', 33.0, 9.0, '数控铣床加工铝件', None),
+    'v_kunsan_lathe': ('kunsan', 21.0, 8.0, '车床加工', (0.0, 0.0, 0.84, 0.84)),
+    'v_kunsan_mill': ('kunsan', 5.5, 4.3, '铣床加工', (0.0, 0.0, 0.84, 0.84)),
+    'v_noaa_ts': ('noaa_ts', 0.0, 11.4, '2011 年东日本大地震海啸的波高模拟（NOAA）', (0.0, 0.1, 0.86, 0.86)),
+    'v_omaha': ('omaha_fly', 154.0, 9.0, '奥马哈市中心航拍', None),
+    'v_omaha2': ('omaha_fly', 126.0, 9.0, '奥马哈市中心航拍', None),
+    'v_nicer': ('nicer', 99.5, 5.0, '机械师在数控机床前操作', None),
+    'v_imtex': ('imtex', 0.0, 10.4, '印度班加罗尔国际机床展上的数控车床（2025）', None),
 }
 _AU = {}
 
@@ -142,6 +154,27 @@ def info(fn, video=False):
                     page='https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(fn.replace(' ', '_')))
 
 
+def prefetch(fns):
+    out = {}
+    for k in range(0, len(fns), 40):
+        grp = fns[k:k + 40]
+        try:
+            d = api(dict(action='query', titles='|'.join('File:' + f for f in grp), prop='imageinfo',
+                         iiprop='url|size|extmetadata', iiurlwidth=1920))['query']
+        except Exception as e: print('prefetch fail', e, flush=True); continue
+        back = {x['to']: x['from'] for x in d.get('normalized', [])}
+        for pg in d['pages'].values():
+            if 'imageinfo' not in pg: continue
+            t = back.get(pg['title'], pg['title'])[5:]
+            ii = pg['imageinfo'][0]; em = ii.get('extmetadata', {})
+            g = lambda k_: html.unescape(re.sub(r'<[^>]+>', '', em.get(k_, {}).get('value', ''))).strip()
+            out[t] = (ii, dict(license=g('LicenseShortName'), artist=re.sub(r'\s+', ' ', g('Artist')).replace('\u200b', '').strip()[:120],
+                               date=g('DateTimeOriginal')[:40], page='https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(t.replace(' ', '_'))))
+        time.sleep(5)
+    print('prefetch', len(out), '/', len(fns), flush=True)
+    return out
+
+
 def curl(url, dst):
     for k in range(8):
         r = subprocess.run(['curl', '-sL', '-w', '%{http_code}', '-A', UA['User-Agent'], '-o', dst + '.part', url], capture_output=True, text=True)
@@ -165,10 +198,12 @@ def photos():
     for v_ in credits.values(): v_['artist'] = re.sub(r'^w:', '', v_.get('artist', ''))
     json.dump(credits, open(cp, 'w'), ensure_ascii=False, indent=1)
     raw = {}
+    todo = [fn for name, (fn, use, crop) in PHOTOS.items() if not (os.path.exists(os.path.join(MDIR, name + '.jpg')) and name in credits)]
+    pre = prefetch(todo)                             # 一次请求取齐元数据和 1920 档缩略图地址（逐张查 API 会被限流）
     for name, (fn, use, crop) in PHOTOS.items():
         out = os.path.join(MDIR, name + '.jpg')
         if os.path.exists(out) and name in credits: continue
-        try: ii, meta = info(fn)
+        try: ii, meta = pre[fn] if fn in pre else info(fn)
         except Exception as e: print('MISS', name, fn, e, flush=True); continue
         if not any(k in meta['license'].lower() for k in OK): print('SKIP license', name, meta['license']); continue
         if fn not in raw:
@@ -176,16 +211,17 @@ def photos():
             if os.path.exists(loc): raw[fn] = loc
             else:
                 w0 = ii['width']
-                std = [b for b in (3840, 1920, 1280, 960, 500, 330) if b < w0]
+                if ii.get('thumburl'): std = []
+                else: std = [b for b in (3840, 1920, 1280, 960, 500, 330) if b < w0]
                 if std:                                  # 只取标准尺寸档的缩略图（非标准尺寸会被 429）
                     try: d = api(dict(action='query', titles='File:' + fn, prop='imageinfo', iiprop='url', iiurlwidth=max(std)))
                     except Exception as e: print('MISS', name, fn, e, flush=True); continue
                     u = list(d['query']['pages'].values())[0]['imageinfo'][0]['thumburl']
-                else: u = ii['url']                      # 原图本身就很小：直接取原图
+                else: u = ii.get('thumburl') or ii['url']   # 批量预取到的 1920 档（原图更小时即原图）
                 raw[fn] = os.path.join(MDIR, '_dl_' + name)
                 try: curl(u, raw[fn])
                 except Exception as e: print('MISS', name, fn, e, flush=True); raw.pop(fn); continue
-                time.sleep(20)
+                time.sleep(6)
         im = ImageOps.exif_transpose(Image.open(raw[fn])).convert('RGB')
         if crop:
             W0, H0 = im.size; im = im.crop((int(crop[0] * W0), int(crop[1] * H0), int(crop[2] * W0), int(crop[3] * H0)))
@@ -228,6 +264,8 @@ def videos():
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y'] + (['-user_agent', UA['User-Agent']] if remote else []) + ['-ss', str(t0), '-i', inp, '-t', str(d), '-an',
                             '-r', '30', '-vf', vf, '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', out], check=True)
             print('cut', name, flush=True)
+        if who == 'Wikimedia Commons 用户' and name in m and 'Wikimedia Commons 用户' not in m[name]['source']:
+            who, lic = m[name]['source'].split(' · ')[:2]      # 已经查到的真实作者不再覆盖
         if who == 'Wikimedia Commons 用户':           # 署名写真实作者
             if fn not in _AU:
                 try: _AU[fn] = info(fn, video=True)[1]

@@ -375,13 +375,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Stef_Wertheimer_at_Kfar_Zeitim_2013.jpg",
   "artist": "Haivri",
   "license": "CC BY-SA 4.0",
-  "use": "斯特夫·韦特海默（2011）",
+  "use": "斯特夫·韦特海默",
   "date": "2011-06-29"
  },
  "c_g_nahariya42": {
   "file": "1516-26-Nahariya-1942.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:1516-26-Nahariya-1942.jpg",
-  "artist": "w:Survey of Palestine",
+  "artist": "Survey of Palestine",
   "license": "Public domain",
   "use": "纳哈里亚（1942）",
   "date": "1930s-1950s"
@@ -389,7 +389,7 @@
  "c_g_nahariya62": {
   "file": "15-26-Nahariya-1962.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:15-26-Nahariya-1962.jpg",
-  "artist": "w:Survey of Palestine",
+  "artist": "Survey of Palestine",
   "license": "Public domain",
   "use": "纳哈里亚（1962）",
   "date": "1930s-1950s"
@@ -397,7 +397,7 @@
  "c_g_nahariya": {
   "file": "Areal view of Nahariya.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Areal_view_of_Nahariya.jpg",
-  "artist": "אסף.צ",
+  "artist": "Asaf.Z",
   "license": "Public domain",
   "use": "纳哈里亚",
   "date": "2006-10-26"
@@ -413,7 +413,7 @@
  "c_g_kfarvradim": {
   "file": "144020 kfar vradim landscapes PikiWiki Israel.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:144020_kfar_vradim_landscapes_PikiWiki_Israel.jpg",
-  "artist": "Unknown",
+  "artist": "PikiWiki Israel",
   "license": "CC BY 2.5",
   "use": "特芬旁的克法尔弗拉迪姆",
   "date": "3.3.2026"
@@ -421,7 +421,7 @@
  "c_g_daegu": {
   "file": "Daegu from Migliore.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Daegu_from_Migliore.jpg",
-  "artist": "",
+  "artist": "Thorfinn Stainforth",
   "license": "CC BY-SA 3.0",
   "use": "韩国大邱",
   "date": ""
@@ -457,5 +457,238 @@
   "license": "CC BY-SA 3.0",
   "use": "大连港",
   "date": ""
+ },
+ "c_g_tungaloy": {
+  "file": "Tungaloy hq.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Tungaloy_hq.JPG",
+  "artist": "Altomarina",
+  "license": "CC BY-SA 3.0",
+  "use": "泰珂洛总部（福岛县磐城市，2011-12）",
+  "date": "2011-12-31 10:51"
+ },
+ "c_g_iwaki_ts2": {
+  "file": "Devastation after tsunami in Iwaki.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Devastation_after_tsunami_in_Iwaki.jpg",
+  "artist": "ryuki_a_g",
+  "license": "CC BY 2.1 jp",
+  "use": "海啸过后的磐城（2011）",
+  "date": "Taken on 31 March 2011"
+ },
+ "c_w_ks_bldg": {
+  "file": "Damaged building in Kiryat Shmona (218528569).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Damaged_building_in_Kiryat_Shmona_%28218528569%29.jpg",
+  "artist": "David Lisbona from Haifa, Israel",
+  "license": "CC BY 2.0",
+  "use": "基里亚特·谢莫纳被火箭弹击中的建筑（2006）",
+  "date": "2006-08-15 17:48"
+ },
+ "c_g_iwaki_ts": {
+  "file": "2011 Tōhoku earthquake and tsunami damage Iwaki, Fukushima 1.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:2011_T%C5%8Dhoku_earthquake_and_tsunami_damage_Iwaki%2C_Fukushima_1.JPG",
+  "artist": "Cp9asngf",
+  "license": "CC BY-SA 3.0",
+  "use": "海啸过后的磐城（2011）",
+  "date": "Taken on 25 June 2011 12:26:39"
+ },
+ "c_g_omaha_snow": {
+  "file": "Snow in Omaha 1-26-2021 (2) (50899264938).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Snow_in_Omaha_1-26-2021_%282%29_%2850899264938%29.jpg",
+  "artist": "Larry Koester",
+  "license": "CC BY 2.0",
+  "use": "冬天的奥马哈",
+  "date": "1 February 2021, 16:50"
+ },
+ "c_w_ks_mall": {
+  "file": "Roof of mall damaged by Katyusha (218530594).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Roof_of_mall_damaged_by_Katyusha_%28218530594%29.jpg",
+  "artist": "David Lisbona from Haifa, Israel",
+  "license": "CC BY 2.0",
+  "use": "基里亚特·谢莫纳被火箭弹击中的商场屋顶（2006）",
+  "date": "15 August 2006, 17:51"
+ },
+ "c_w_kv_house": {
+  "file": "113151 katyusha hit a house in kfar-veradim PikiWiki Israel.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:113151_katyusha_hit_a_house_in_kfar-veradim_PikiWiki_Israel.jpg",
+  "artist": "PikiWiki Israel",
+  "license": "CC BY 2.5",
+  "use": "火箭弹击中特芬旁克法尔弗拉迪姆的民宅（2006）",
+  "date": "יולי 2006"
+ },
+ "c_w_kv_house2": {
+  "file": "113152 katyusha hit a house in kfar-veradim PikiWiki Israel.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:113152_katyusha_hit_a_house_in_kfar-veradim_PikiWiki_Israel.jpg",
+  "artist": "PikiWiki Israel",
+  "license": "CC BY 2.5",
+  "use": "火箭弹击中特芬旁克法尔弗拉迪姆的民宅（2006）",
+  "date": "יולי 2006"
+ },
+ "c_w_haifa_last": {
+  "file": "Final day of the war sees Katyusha rockets in Haifa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Final_day_of_the_war_sees_Katyusha_rockets_in_Haifa.jpg",
+  "artist": "tomer.gabel",
+  "license": "CC BY-SA 2.0",
+  "use": "战争最后一天，海法遭火箭弹袭击（2006）",
+  "date": "12 August 2006"
+ },
+ "c_t_wolf_cn": {
+  "file": "Wolframite, quartz, arsénopyrite, calcite, pyrite (Chine).JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Wolframite%2C_quartz%2C_ars%C3%A9nopyrite%2C_calcite%2C_pyrite_%28Chine%29.JPG",
+  "artist": "Parent Géry",
+  "license": "CC BY-SA 3.0",
+  "use": "黑钨矿（中国）",
+  "date": "12 March 2011"
+ },
+ "c_t_ins1": {
+  "file": "Cutting inserts (1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cutting_inserts_%281%29.jpg",
+  "artist": "Pavel Sevela",
+  "license": "CC BY-SA 3.0",
+  "use": "可换刀片",
+  "date": "3 August 2007, 01:10:31"
+ },
+ "c_t_ins2": {
+  "file": "Cutting inserts (2).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cutting_inserts_%282%29.jpg",
+  "artist": "Pavel Sevela",
+  "license": "CC BY-SA 3.0",
+  "use": "可换刀片",
+  "date": "3 August 2007, 01:10:45"
+ },
+ "c_t_ins3": {
+  "file": "Cutting inserts (3).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cutting_inserts_%283%29.jpg",
+  "artist": "Pavel Sevela",
+  "license": "CC BY-SA 3.0",
+  "use": "可换刀片",
+  "date": "3 August 2007, 01:11:34"
+ },
+ "c_t_ins4": {
+  "file": "Cutting inserts (4).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cutting_inserts_%284%29.jpg",
+  "artist": "Pavel Sevela",
+  "license": "CC BY-SA 3.0",
+  "use": "可换刀片",
+  "date": "3 August 2007, 01:12:04"
+ },
+ "c_t_wsp": {
+  "file": "Wendeschneidplatte.Wolframcarbid.P1149516.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wendeschneidplatte.Wolframcarbid.P1149516.jpg",
+  "artist": "Bautsch",
+  "license": "CC0",
+  "use": "硬质合金刀片",
+  "date": "9 July 2022, 13:07:47"
+ },
+ "c_t_tooling": {
+  "file": "Tooling system.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tooling_system.jpg",
+  "artist": "Canelatools",
+  "license": "CC BY-SA 3.0",
+  "use": "刀杆与刀片",
+  "date": "24 January 2013"
+ },
+ "c_t_makino": {
+  "file": "Makino Titanium-Cutting.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Makino_Titanium-Cutting.jpg",
+  "artist": "Andreas Walbert",
+  "license": "CC BY-SA 3.0",
+  "use": "加工中心切削钛合金",
+  "date": "30 October 2015"
+ },
+ "c_g_iwaki_ts3": {
+  "file": "Tsunamiruins near Iwaki.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tsunamiruins_near_Iwaki.jpg",
+  "artist": "Løken",
+  "license": "CC BY-SA 3.0",
+  "use": "海啸过后的磐城（2011）",
+  "date": "Taken on 27 March 2012 14:19:37"
+ },
+ "c_w_haifa_car": {
+  "file": "Haifa car damaged by shrapnel July 17 2006.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Haifa_car_damaged_by_shrapnel_July_17_2006.jpg",
+  "artist": "Jokeofanarticle",
+  "license": "Public domain",
+  "use": "海法被弹片击中的汽车（2006-07-17）",
+  "date": "17 July 2006"
+ },
+ "c_w_ks_after": {
+  "file": "Qiryat Shmona after the 2006 Lebanon War.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Qiryat_Shmona_after_the_2006_Lebanon_War.jpg",
+  "artist": "Lior Golgher",
+  "license": "CC BY-SA 3.0",
+  "use": "战后的基里亚特·谢莫纳（2006）",
+  "date": "19 August 2006",
+  "note": "裁切自原图"
+ },
+ "c_f_lehman_ts": {
+  "file": "Lehman Brothers Times Square by David Shankbone.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lehman_Brothers_Times_Square_by_David_Shankbone.jpg",
+  "artist": "David Shankbone",
+  "license": "CC BY-SA 3.0",
+  "use": "时报广场的雷曼兄弟大楼（2008-09）",
+  "date": "Taken on 12 August 2007"
+ },
+ "c_t_wolf_hunan": {
+  "file": "Wolframite Hunan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wolframite_Hunan.jpg",
+  "artist": "M123",
+  "license": "CC BY-SA 3.0",
+  "use": "黑钨矿（中国湖南）",
+  "date": "15 August 2003"
+ },
+ "c_t_tungsten": {
+  "file": "Wolfram evaporated crystals and 1cm3 cube.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wolfram_evaporated_crystals_and_1cm3_cube.jpg",
+  "artist": "Alchemist-hp",
+  "license": "FAL",
+  "use": "金属钨",
+  "date": "24 May 2010"
+ },
+ "c_t_lathe_tool": {
+  "file": "LatheCarbideTippedTool.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:LatheCarbideTippedTool.jpg",
+  "artist": "Glenn McKechnie",
+  "license": "CC BY-SA 2.0",
+  "use": "车刀上的硬质合金刀片",
+  "date": ""
+ },
+ "c_t_tools001": {
+  "file": "Cutting tools001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cutting_tools001.jpg",
+  "artist": "Solaris2006",
+  "license": "CC BY 3.0",
+  "use": "各种切削刀具",
+  "date": "12 September 2007"
+ },
+ "c_t_vhm": {
+  "file": "VHM-WSP-F-R.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:VHM-WSP-F-R.jpg",
+  "artist": "Raizy",
+  "license": "CC BY-SA 3.0",
+  "use": "硬质合金刀片",
+  "date": "14 March 2007"
+ },
+ "c_g_kippenheim": {
+  "file": "Kippenheim Synagoge 927.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kippenheim_Synagoge_927.jpg",
+  "artist": "GFreihalter",
+  "license": "CC BY-SA 4.0",
+  "use": "基彭海姆的犹太会堂旧址（斯特夫出生的德国小镇）",
+  "date": "28 August 2021"
+ },
+ "c_g_haifa1930": {
+  "file": "Air films (1937). Haifa Harbour, gen(eral) view LOC matpc.17059.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Air_films_%281937%29._Haifa_Harbour%2C_gen%28eral%29_view_LOC_matpc.17059.jpg",
+  "artist": "Matson Collection",
+  "license": "Public domain",
+  "use": "英国托管时期的海法港（1937）",
+  "date": "1937"
+ },
+ "c_w_ks_hole": {
+  "file": "Katyusha hole in Kiryat Shmona street (218529585).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Katyusha_hole_in_Kiryat_Shmona_street_%28218529585%29.jpg",
+  "artist": "David Lisbona from Haifa, Israel",
+  "license": "CC BY 2.0",
+  "use": "火箭弹落在以色列北部基里亚特·谢莫纳的街上（2006）",
+  "date": "15 August 2006, 18:29"
  }
 }
