@@ -1329,7 +1329,7 @@ def shot_ch6(cv, t):
     t0, t1 = win2('c6e')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_p_eitan', dict(cap='埃坦·韦特海默')), ('c_p_stef11', dict(focus=(0.86, 0.42), z=(1.45, 1.55), cap='斯特夫·韦特海默（右二，2013）')), ('c_i_tef_shop', dict(focus=(0.5, 0.5)))], a,
+        vseq(cv, t, t0, t1, [('c_p_eitan', dict(cap='埃坦·韦特海默')), ('c_p_stef11', dict(focus=(0.86, 0.42), z=(1.45, 1.55), cap='斯特夫·韦特海默（右二）')), ('c_i_tef_shop', dict(focus=(0.5, 0.5)))], a,
              bounds=[WT('c6e', '这正是'), WT('c6e', '一家在以色列')])
         k = appear(t, 'c6e', '二零一三年', lead=0.3)
         if k > 0: chip(cv, '2013 年 · 埃坦', VW / 2, 925, 28, a * k, col=GOLD)

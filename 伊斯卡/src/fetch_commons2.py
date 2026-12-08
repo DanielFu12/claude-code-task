@@ -37,7 +37,7 @@ PHOTOS = {
     'c_p_eitan': ('Eitan Wertheimer (cropped).jpg', '埃坦·韦特海默', None),
     'c_p_stef77': ('Stef Wertheimer, 1977 cropped.jpg', '斯特夫·韦特海默（1977）', None),
     'c_p_stef_k': ('Stef Wertheimer (00360251).jpg', '斯特夫·韦特海默（以色列议会照片，1977）', None),
-    'c_p_stef11': ('Stef Wertheimer at Kfar Zeitim 2013.jpg', '斯特夫·韦特海默（2013）', None),
+    'c_p_stef11': ('Stef Wertheimer at Kfar Zeitim 2013.jpg', '斯特夫·韦特海默', None),
     # ---- 地点
     'c_g_nahariya42': ('1516-26-Nahariya-1942.jpg', '纳哈里亚（1942）', None),
     'c_g_nahariya62': ('15-26-Nahariya-1962.jpg', '纳哈里亚（1962）', None),
