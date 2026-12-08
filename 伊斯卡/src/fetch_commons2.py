@@ -55,6 +55,8 @@ PHOTOS = {
     'c_g_iwaki_ts3': ('Tsunamiruins near Iwaki.jpg', '海啸过后的磐城（2011）', None),
     'c_g_omaha_snow': ('Snow in Omaha 1-26-2021 (2) (50899264938).jpg', '冬天的奥马哈', None),
     # ---- 2006 年战争
+    'c_g_kippenheim': ('Kippenheim Synagoge 927.jpg', '基彭海姆的犹太会堂旧址（斯特夫出生的德国小镇）', None),
+    'c_g_haifa1930': ('Air films (1937). Haifa Harbour, gen(eral) view LOC matpc.17059.jpg', '英国托管时期的海法港（1937）', None),
     'c_w_ks_hole': ('Katyusha hole in Kiryat Shmona street (218529585).jpg', '火箭弹落在以色列北部基里亚特·谢莫纳的街上（2006）', None),
     'c_w_ks_bldg': ('Damaged building in Kiryat Shmona (218528569).jpg', '基里亚特·谢莫纳被火箭弹击中的建筑（2006）', None),
     'c_w_ks_mall': ('Roof of mall damaged by Katyusha (218530594).jpg', '基里亚特·谢莫纳被火箭弹击中的商场屋顶（2006）', None),
@@ -62,7 +64,7 @@ PHOTOS = {
     'c_w_kv_house2': ('113152 katyusha hit a house in kfar-veradim PikiWiki Israel.jpg', '火箭弹击中特芬旁克法尔弗拉迪姆的民宅（2006）', None),
     'c_w_haifa_car': ('Haifa car damaged by shrapnel July 17 2006.jpg', '海法被弹片击中的汽车（2006-07-17）', None),
     'c_w_haifa_last': ('Final day of the war sees Katyusha rockets in Haifa.jpg', '战争最后一天，海法遭火箭弹袭击（2006）', None),
-    'c_w_ks_after': ('Qiryat Shmona after the 2006 Lebanon War.jpg', '战后的基里亚特·谢莫纳（2006）', None),
+    'c_w_ks_after': ('Qiryat Shmona after the 2006 Lebanon War.jpg', '战后的基里亚特·谢莫纳（2006）', (0, 0, 1, 0.86)),
     # ---- 2008 年危机
     'c_f_lehman': ('Lehman Brothers-NYC-20080915.jpg', '雷曼兄弟纽约总部（2008-09-15）', None),
     'c_f_lehman_ts': ('Lehman Brothers Times Square by David Shankbone.jpg', '时报广场的雷曼兄弟大楼（2008-09）', None),
@@ -87,7 +89,7 @@ PHOTOS = {
     'c_m_imtex': ('IMTEX 2025 (Bangalore International Exhibition Centre) 77.jpg', '机床展上的刀具（印度 IMTEX，2025）', None),
 }
 
-ARTIST = {'c_g_nahariya42': 'Survey of Palestine', 'c_g_kfarvradim': 'PikiWiki Israel', 'c_w_kv_house': 'PikiWiki Israel', 'c_w_kv_house2': 'PikiWiki Israel', 'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
+ARTIST = {'c_g_daegu': 'Thorfinn Stainforth', 'c_g_haifa1930': 'Matson Collection', 'c_g_iwaki_ts3': 'Løken', 'c_f_lehman_ts': 'David Shankbone', 'c_t_wolf_hunan': 'M123', 'c_t_lathe_tool': 'Glenn McKechnie', 'c_t_tungsten': 'Alchemist-hp', 'c_w_ks_after': 'Lior Golgher', 'c_w_haifa_car': 'Jokeofanarticle', 'c_g_nahariya42': 'Survey of Palestine', 'c_g_kfarvradim': 'PikiWiki Israel', 'c_w_kv_house': 'PikiWiki Israel', 'c_w_kv_house2': 'PikiWiki Israel', 'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
 
 # 前几期已入库、授权清楚的照片：直接复用（文件与署名照抄）
 REUSE = {
@@ -110,12 +112,22 @@ VSRC = {
     'noaa_ts': ('Remembering 2011’s Tohoku Earthquake and Tsunami (NESDIS 2021-03-11 684 Tsunami-Spin).webm', '美国国家海洋和大气管理局（NOAA）', '公有领域', '《Remembering 2011’s Tohoku Earthquake and Tsunami》', False),
     'kitaib': ('Tsunami 20110311 Kita-Ibaraki Japan.ogv', 'Wikimedia Commons 用户', 'CC BY 3.0', '《Tsunami 20110311 Kita-Ibaraki Japan》', False),
     'dalian': ('Dalian Liaoning, China.webm', 'Wikimedia Commons 用户', '', '《Dalian Liaoning, China》', False),
-    'cnc': ('EGU-Metall CNC-Fräsen Aluminium.webm', 'EGU-Metall', 'CC BY-SA 3.0', '《CNC-Fräsen Aluminium》', True),
+    'cnc': ('EGU-Metall CNC-Fräsen Aluminium.webm', 'EGU-Metall', 'CC BY-SA 3.0', '《CNC-Fräsen Aluminium》', False),
     'kunsan': ('Aircraft Metal Technology Kunsan (971264).webm', '美国空军', '公有领域', '《Aircraft Metal Technology》', False),
-    'omaha_fly': ('Flying over Omaha HD Photography Drone.webm', 'Wikimedia Commons 用户', 'CC BY 3.0', '《Flying over Omaha》', True),
+    'omaha_fly': ('Flying over Omaha HD Photography Drone.webm', 'Wikimedia Commons 用户', 'CC BY 3.0', '《Flying over Omaha》', False),
 }
 # 名称: (片源, 起点秒, 时长, 画面说明, 裁切)。审片后填写
 CLIPS = {
+    'v_lathe': ('vlathe', 0.0, 8.3, '数控车床上，刀片车削工件', None),
+    'v_cnc': ('cnc', 20.0, 9.0, '数控铣床加工铝件', None),
+    'v_cnc2': ('cnc', 33.0, 9.0, '数控铣床加工铝件', None),
+    'v_kunsan_lathe': ('kunsan', 21.0, 8.0, '车床加工', (0.0, 0.0, 0.84, 0.84)),
+    'v_kunsan_mill': ('kunsan', 5.5, 4.3, '铣床加工', (0.0, 0.0, 0.84, 0.84)),
+    'v_noaa_ts': ('noaa_ts', 0.0, 11.4, '2011 年东日本大地震海啸的波高模拟（NOAA）', (0.0, 0.1, 0.86, 0.86)),
+    'v_omaha': ('omaha_fly', 154.0, 9.0, '奥马哈市中心航拍', None),
+    'v_omaha2': ('omaha_fly', 126.0, 9.0, '奥马哈市中心航拍', None),
+    'v_nicer': ('nicer', 99.5, 5.0, '机械师在数控机床前操作', None),
+    'v_imtex': ('imtex', 0.0, 10.4, '印度班加罗尔国际机床展上的数控车床（2025）', None),
 }
 _AU = {}
 

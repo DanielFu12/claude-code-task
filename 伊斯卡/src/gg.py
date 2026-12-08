@@ -705,7 +705,7 @@ def shot_ch2(cv, t):
     t0, t1 = win2('c2a')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_p_stef77', dict(cap='斯特夫·韦特海默（1977）')), ('c_g_kippenheim', dict(focus=(0.5, 0.5))),
+        vseq(cv, t, t0, t1, [('c_p_stef77', dict(cap='斯特夫·韦特海默（1977）')), ('c_g_kippenheim', dict(focus=(0.5, 0.3))),
                              ('c_g_haifa1930', dict(focus=(0.5, 0.5)))], a, bounds=[WT('c2a', '一九二六年'), WT('c2a', '一九三七年')])
         k = appear(t, 'c2a', '父亲斯特夫')
         if k > 0: node(cv, VW / 2, 950, '斯特夫·韦特海默', a * k, sub='埃坦的父亲 · 伊斯卡创始人', size=40)
@@ -839,7 +839,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3a')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_t_ins1', dict(focus=(0.5, 0.5))), ('c_i_iscar_hand', dict(focus=(0.56, 0.62), z=(1.5, 1.62), cap='伊斯卡的刀片（特芬，2011）'))], a, bounds=[WT('c3a', '凭什么')])
+        vseq(cv, t, t0, t1, [('c_t_ins4', dict(focus=(0.5, 0.5))), ('c_i_iscar_hand', dict(focus=(0.56, 0.62), z=(1.5, 1.62), cap='伊斯卡的刀片（特芬，2011）'))], a, bounds=[WT('c3a', '凭什么')])
         big_q(cv, t, '小小的刀片', 990, S('c3a'), 56, a, col=CREAM)
         big_q(cv, t, '凭什么做成一门大生意？', 1100, WT('c3a', '凭什么'), 54, a)
         k = appear(t, 'c3a', '先看客户')
@@ -911,7 +911,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3f')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_t_ins2', dict(focus=(0.5, 0.5))), ('c_i_iscar_hand', dict(focus=(0.22, 0.9), z=(1.25, 1.35), cap='伊斯卡的刀具（特芬，2011）')), ('c_i_tef_cnc2', dict(focus=(0.4, 0.45))),
+        vseq(cv, t, t0, t1, [('c_t_tools001', dict(focus=(0.5, 0.5))), ('c_i_iscar_hand', dict(focus=(0.22, 0.9), z=(1.25, 1.35), cap='伊斯卡的刀具（特芬，2011）')), ('c_i_tef_cnc2', dict(focus=(0.4, 0.45))),
                              ('c_i_iscar_insp', dict(focus=(0.5, 0.4)))], a,
              bounds=[WT('c3f', '每条产品线'), WT('c3f', '二是工程师'), WT('c3f', '配的是')])
         for j, (ttl, sub, ts, ts2) in enumerate([('刀片本身', '每条产品线几百种，为客户的效率而设计', WT('c3f', '一是刀片'), WT('c3f', '每条产品线')),
@@ -961,7 +961,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3i')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_i_tef_shop', dict(focus=(0.3, 0.5), cap='特芬的机加工车间（2011）')), ('c_g_taegutec', dict(focus=(0.5, 0.5)))], a,
+        vseq(cv, t, t0, t1, [('c_i_iscar_mach2', dict(focus=(0.5, 0.45), cap='伊斯卡特芬厂区里的设备（2011）')), ('c_g_taegutec', dict(focus=(0.5, 0.5)))], a,
              bounds=[WT('c3i', '二零一一年')])
         T = WT('c3i', '百分之一百五十九')
         ko, kn = swap(t, WT('c3i', '二零一一年'))
@@ -982,8 +982,9 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3j')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_m_imtex', dict(focus=(0.5, 0.5), cap='印度班加罗尔国际机床展（行业展会，示意）')), 'v_kunsan_lathe', ('c_t_tungsten', dict(focus=(0.5, 0.5)))], a,
-             bounds=[WT('c3j', '机床和原料'), WT('c3j', '可在同一场')])
+        vseq(cv, t, t0, t1, ['v_imtex', 'v_kunsan_lathe', ('c_t_tungsten', dict(focus=(0.5, 0.5))),
+                             ('c_i_iscar_mach', dict(focus=(0.3, 0.45), cap='伊斯卡在特芬的厂区（2011）'))], a,
+             bounds=[WT('c3j', '机床和原料'), WT('c3j', '在市场上'), WT('c3j', '可在同一场')])
         k = appear(t, 'c3j', '第二关', lead=0.3)
         if k > 0: chip(cv, '第二关 · 对手学得来吗', VW / 2, 915, 28, a * k, col=GOLD)
         ko, kn = swap(t, WT('c3j', '可在同一场'))
@@ -1021,7 +1022,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3l')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_t_ins4', dict(focus=(0.5, 0.5))), ('c_i_tef_cnc2', dict(focus=(0.3, 0.5)))], a, bounds=[WT('c3l', '遍布各地')])
+        vseq(cv, t, t0, t1, [('c_t_vhm', dict(focus=(0.5, 0.5))), ('c_i_tef_cnc2', dict(focus=(0.3, 0.5)))], a, bounds=[WT('c3l', '遍布各地')])
         rows = [('几百种刀片背后的研发', WT('c3l', '几百种')), ('遍布各地的工程师队伍', WT('c3l', '遍布各地'))]
         for j, (s_, ts) in enumerate(rows):
             kk = eo((t - ts + 0.1) / 0.45)
@@ -1040,7 +1041,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3m')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_i_tef_cnc', dict(focus=(0.35, 0.5), cap='特芬的数控加工车间（2011）'))], a)
+        vseq(cv, t, t0, t1, ['v_nicer', ('c_i_tef_cnc', dict(focus=(0.35, 0.5), cap='特芬的数控加工车间（2011）'))], a, bounds=[WT('c3m', '靠一代代')])
         check_rows(cv, t, a, [('天生的垄断', WT('c3m', '不是天生'), 'no'), ('要不断加固的优势', WT('c3m', '而是一种'), 'ok')], y0=990, dy=110, size=44, x0=200)
         k = appear(t, 'c3m', '一代代')
         if k > 0: cv.text('一代代经理人 · 持续开发新刀具 · 一年年守住', VW / 2, 1300, 30, 'sans_med', col=GOLD_L, a=a * k)
@@ -1130,7 +1131,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4g')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_t_wolf_hunan', dict(focus=(0.5, 0.5))), ('c_t_wolf_cn', dict(focus=(0.5, 0.5))), ('c_g_dalian2', dict(focus=(0.5, 0.5)))], a,
+        vseq(cv, t, t0, t1, [('c_t_wolf_cn', dict(focus=(0.45, 0.4))), ('c_i_tef_cnc', dict(focus=(0.4, 0.5), cap='特芬的数控加工车间（2011）')), ('c_g_dalian2', dict(focus=(0.5, 0.5)))], a,
              bounds=[WT('c4g', '几十年来'), WT('c4g', '现在')])
         X = lambda lo: 120 + (lo - 30) / (125 - 30) * 840
         kc = appear(t, 'c4g', '产自中国')
@@ -1174,7 +1175,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4i')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_i_tef_shop', dict(focus=(0.3, 0.5), cap='特芬的机加工车间（2011）'))], a)
+        vseq(cv, t, t0, t1, [('c_i_iscar_show', dict(focus=(0.5, 0.4), cap='伊斯卡特芬厂区（2011）'))], a)
         qcard(cv, 'qnothing', t, WT('c4i', '什么都挡不住') - 0.2, t1, cy=1100, en=32, cn=44, a=a, typing=1.0)
         tags_row(cv, t, a, [('战争', WT('c4i', '战争'), RED_X), ('衰退', WT('c4i', '衰退'), RED_X), ('竞争对手', WT('c4i', '竞争对手'), RED_X)], 1368, size=30)
         source(cv, '资料：伯克希尔 2009 年致股东信', a, y=1462)

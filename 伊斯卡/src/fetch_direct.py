@@ -50,3 +50,41 @@ if __name__ == '__main__':
     for src, (fn, *_r) in F.VSRC.items():
         if os.path.exists(os.path.join(F.ROOT, 'work', 'src_dl', 'commons', src + '.webm')): continue
         print('video', src, video(fn), flush=True); time.sleep(3)
+
+
+def meta_html(fn):
+    """API 限流时从文件说明页 HTML 里读授权与作者（页面上 licensetpl_short / licensetpl_attr / fileinfotpl_aut 字段）"""
+    import re, html as H
+    url = 'https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(fn.replace(' ', '_'))
+    r = subprocess.run(['curl', '-sL', '-A', UA, url], capture_output=True, text=True)
+    s = r.stdout.replace('&#95;', '_')
+    clean = lambda x: re.sub(r'\s+', ' ', H.unescape(re.sub(r'<[^>]+>', '', x))).replace('​', '').strip()
+    lic = [clean(m) for m in re.findall(r'class="licensetpl_short"[^>]*>(.*?)</span>', s, re.S)]
+    att = [clean(m) for m in re.findall(r'class="licensetpl_attr"[^>]*>(.*?)</div>', s, re.S)]
+    aut = re.search(r'id="fileinfotpl_aut".*?</td>\s*<td[^>]*>(.*?)</td>', s, re.S)
+    dat = re.search(r'id="fileinfotpl_date".*?</td>\s*<td[^>]*>(.*?)</td>', s, re.S)
+    artist = (att[0] if att and att[0] else (clean(aut.group(1)) if aut else ''))[:120]
+    return dict(license=next((l for l in lic if l.startswith(('CC', 'Public'))), next((l for l in lic if l), '')),   # 多重授权时写 CC 那一份
+                artist=artist, date=clean(dat.group(1))[:40] if dat else '', page=url)
+
+
+def fill_credits():
+    import json, re
+    cp = os.path.join(F.MDIR, 'credits.json'); cr = json.load(open(cp))
+    for name, (fn, use, crop) in F.PHOTOS.items():
+        if name in cr or not os.path.exists(os.path.join(F.MDIR, name + '.jpg')): continue
+        m = meta_html(fn); time.sleep(3)
+        m['artist'] = F.ARTIST.get(name) or re.sub(r'^w:', '', m['artist'])
+        cr[name] = dict(file=fn, page=m['page'], artist=m['artist'], license=m['license'], use=use, date=m['date'],
+                        **({'note': '裁切自原图'} if crop else {}))
+        print('meta', name, '|', m['license'], '|', m['artist'][:50], flush=True)
+    json.dump(cr, open(cp, 'w'), ensure_ascii=False, indent=1)
+    ip = os.path.join(F.MDIR, 'ia_clips.json'); ia = json.load(open(ip))
+    for name, (src, *_r) in F.CLIPS.items():
+        fn = F.VSRC[src][0]
+        if name in ia and 'Wikimedia Commons 用户' in ia[name]['source']:
+            m = meta_html(fn); time.sleep(3)
+            if m['artist']:
+                ia[name]['source'] = f"{m['artist']} · {m['license'] or F.VSRC[src][2]} · Wikimedia Commons"
+            print('vmeta', name, '|', ia[name]['source'], flush=True)
+    json.dump(ia, open(ip, 'w'), ensure_ascii=False, indent=1)
