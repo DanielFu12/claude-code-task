@@ -142,6 +142,27 @@ def info(fn, video=False):
                     page='https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(fn.replace(' ', '_')))
 
 
+def prefetch(fns):
+    out = {}
+    for k in range(0, len(fns), 40):
+        grp = fns[k:k + 40]
+        try:
+            d = api(dict(action='query', titles='|'.join('File:' + f for f in grp), prop='imageinfo',
+                         iiprop='url|size|extmetadata', iiurlwidth=1920))['query']
+        except Exception as e: print('prefetch fail', e, flush=True); continue
+        back = {x['to']: x['from'] for x in d.get('normalized', [])}
+        for pg in d['pages'].values():
+            if 'imageinfo' not in pg: continue
+            t = back.get(pg['title'], pg['title'])[5:]
+            ii = pg['imageinfo'][0]; em = ii.get('extmetadata', {})
+            g = lambda k_: html.unescape(re.sub(r'<[^>]+>', '', em.get(k_, {}).get('value', ''))).strip()
+            out[t] = (ii, dict(license=g('LicenseShortName'), artist=re.sub(r'\s+', ' ', g('Artist')).replace('\u200b', '').strip()[:120],
+                               date=g('DateTimeOriginal')[:40], page='https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(t.replace(' ', '_'))))
+        time.sleep(5)
+    print('prefetch', len(out), '/', len(fns), flush=True)
+    return out
+
+
 def curl(url, dst):
     for k in range(8):
         r = subprocess.run(['curl', '-sL', '-w', '%{http_code}', '-A', UA['User-Agent'], '-o', dst + '.part', url], capture_output=True, text=True)
@@ -165,10 +186,12 @@ def photos():
     for v_ in credits.values(): v_['artist'] = re.sub(r'^w:', '', v_.get('artist', ''))
     json.dump(credits, open(cp, 'w'), ensure_ascii=False, indent=1)
     raw = {}
+    todo = [fn for name, (fn, use, crop) in PHOTOS.items() if not (os.path.exists(os.path.join(MDIR, name + '.jpg')) and name in credits)]
+    pre = prefetch(todo)                             # 一次请求取齐元数据和 1920 档缩略图地址（逐张查 API 会被限流）
     for name, (fn, use, crop) in PHOTOS.items():
         out = os.path.join(MDIR, name + '.jpg')
         if os.path.exists(out) and name in credits: continue
-        try: ii, meta = info(fn)
+        try: ii, meta = pre[fn] if fn in pre else info(fn)
         except Exception as e: print('MISS', name, fn, e, flush=True); continue
         if not any(k in meta['license'].lower() for k in OK): print('SKIP license', name, meta['license']); continue
         if fn not in raw:
@@ -176,16 +199,17 @@ def photos():
             if os.path.exists(loc): raw[fn] = loc
             else:
                 w0 = ii['width']
-                std = [b for b in (3840, 1920, 1280, 960, 500, 330) if b < w0]
+                if ii.get('thumburl'): std = []
+                else: std = [b for b in (3840, 1920, 1280, 960, 500, 330) if b < w0]
                 if std:                                  # 只取标准尺寸档的缩略图（非标准尺寸会被 429）
                     try: d = api(dict(action='query', titles='File:' + fn, prop='imageinfo', iiprop='url', iiurlwidth=max(std)))
                     except Exception as e: print('MISS', name, fn, e, flush=True); continue
                     u = list(d['query']['pages'].values())[0]['imageinfo'][0]['thumburl']
-                else: u = ii['url']                      # 原图本身就很小：直接取原图
+                else: u = ii.get('thumburl') or ii['url']   # 批量预取到的 1920 档（原图更小时即原图）
                 raw[fn] = os.path.join(MDIR, '_dl_' + name)
                 try: curl(u, raw[fn])
                 except Exception as e: print('MISS', name, fn, e, flush=True); raw.pop(fn); continue
-                time.sleep(20)
+                time.sleep(6)
         im = ImageOps.exif_transpose(Image.open(raw[fn])).convert('RGB')
         if crop:
             W0, H0 = im.size; im = im.crop((int(crop[0] * W0), int(crop[1] * H0), int(crop[2] * W0), int(crop[3] * H0)))
