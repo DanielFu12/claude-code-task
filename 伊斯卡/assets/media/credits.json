@@ -361,5 +361,29 @@
   "license": "Public domain",
   "use": "数控机床铣削金属",
   "date": "Taken on 23 June 2015"
+ },
+ "c_p_stef_k": {
+  "file": "Stef Wertheimer (00360251).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stef_Wertheimer_%2800360251%29.jpg",
+  "artist": "Knesset photographer",
+  "license": "CC BY-SA 4.0",
+  "use": "斯特夫·韦特海默（以色列议会照片，1977）",
+  "date": "from 13 June 1977 until 20 February 1981"
+ },
+ "c_p_stef11": {
+  "file": "Stef Wertheimer at Kfar Zeitim 2013.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stef_Wertheimer_at_Kfar_Zeitim_2013.jpg",
+  "artist": "Haivri",
+  "license": "CC BY-SA 4.0",
+  "use": "斯特夫·韦特海默（2011）",
+  "date": "2011-06-29"
+ },
+ "c_g_nahariya42": {
+  "file": "1516-26-Nahariya-1942.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1516-26-Nahariya-1942.jpg",
+  "artist": "w:Survey of Palestine",
+  "license": "Public domain",
+  "use": "纳哈里亚（1942）",
+  "date": "1930s-1950s"
  }
 }

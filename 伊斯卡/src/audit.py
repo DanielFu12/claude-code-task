@@ -211,6 +211,20 @@ def report():
     for f in frames:
         for r in f['r']:
             if r['k'] == 'd': dd.setdefault(r['s'][:30], []).append(f['t'])
+    # ⑪ 字体缺字（显示成方框“豆腐块”）：逐字查所用字体的字符表
+    from fontTools.ttLib import TTFont
+    import engine
+    cmaps, miss = {}, {}
+    for f in frames:
+        for r in f['r']:
+            if r['k'] != 't' or 'f' not in r: continue
+            fn = r['f']
+            if fn not in cmaps: cmaps[fn] = set(TTFont(engine.FONTS[fn], fontNumber=0).getBestCmap())
+            bad = sorted({ch for ch in r['s'] if ch.strip() and ord(ch) not in cmaps[fn] and ch not in '\u200b'})
+            if bad: miss.setdefault((r['s'][:30], fn, ''.join(bad), r.get('c', '?')), []).append(f['t'])
+    out.append('\n⑪ 字体缺字（会显示成方框）')
+    for k, v in sorted(miss.items(), key=lambda kv: min(kv[1])):
+        out.append(f'  {min(v):7.2f}s  「{k[0]}」 字体 {k[1]} 缺「{k[2]}」  [{k[3]}]')
     out.append('\n⑩ 交叉淡化让位（本应完全可见的文字被压暗到 < 0.9；逐条确认都发生在镜头交接处）')
     for s_, v in sorted(dd.items(), key=lambda kv: min(kv[1])):
         for a_, b_ in spans(v): out.append(f'  {a_:7.2f}–{b_:7.2f}s  「{s_}」')

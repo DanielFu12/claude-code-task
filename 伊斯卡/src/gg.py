@@ -366,7 +366,7 @@ def levant_map(cv, t, a, cx=540, cy=1120, sc=560, lat0=32.98, lon0=35.25, k_land
                     f0, f1 = i / n, min((i + 1) / n, 1)
                     cv.line((xa + (xb - xa) * f0, ya + (yb - ya) * f0), (xa + (xb - xa) * f1, ya + (yb - ya) * f1), RED_X, a * k_border * 0.9, 3)
     if labels:
-        cv.text('黎巴嫩', *P(33.40, 35.42), 30, 'sans_bold', col=CREAM, a=a * k_land * 0.85)
+        cv.text('黎巴嫩', *P(33.28, 35.33), 30, 'sans_bold', col=CREAM, a=a * k_land * 0.85)
         cv.text('以色列', *P(32.70, 35.42), 30, 'sans_bold', col=CREAM, a=a * k_land * 0.85)
         cv.text('地中海', *P(32.92, 34.82), 26, 'sans_light', col=GREY, a=a * k_land * 0.8)
     if rockets > 0:                                   # 示意：火箭弹落点在以色列北部闪现（不表示真实落点）
@@ -381,7 +381,7 @@ def levant_map(cv, t, a, cx=540, cy=1120, sc=560, lat0=32.98, lon0=35.25, k_land
         if k <= 0: continue
         la, lo = LEV_SITES[nm]; x, y = P(la, lo)
         cv.glow_dot((x, y), 9 + 5 * (col is GOLD_L), GOLD_L if col is None else col, a * k)
-        dx, dy, an = {'r': (20, 0, 'l'), 'l': (-20, 0, 'r'), 'b': (0, 38, 'm'), 't': (0, -36, 'm')}[side]
+        dx, dy, an = {'r': (20, 0, 'l'), 'l': (-20, 0, 'r'), 'b': (0, 38, 'm'), 't': (0, -36, 'm'), 'br': (22, 32, 'l')}[side]
         cv.text(nm, x + dx, y + dy, 30, 'sans_bold', col=GOLD_L if col is None else col, a=a * k, anchor=an, shadow=0.7)
 
 
@@ -544,16 +544,16 @@ def shot_hook(cv, t):
         ktl = appear(t, 'h4', '交易完成', lead=0.3)
         ko, kn = swap(t, WT('h4', '一个多月里'))
         if ktl > 0 and ko > 0:
-            tline(cv, t, a * ko, [('07-05', '交割', WT('h4', '交易完成') - 0.2, GOLD_L), ('07-12', '以色列与黎巴嫩\n真主党开战', WT('h4', '爆发战争') - 0.3, RED_X)],
+            tline(cv, t, a * ko, [('07-05', '交割', WT('h4', '交易完成') - 0.2, GOLD_L), ('07-12', '以色列与黎巴嫩\n真主党开战', WT('h4', '以色列和黎巴嫩') - 0.2, RED_X)],
                   y=1060, x0=170, x1=910)
         kmap = appear(t, 'h4', '一个多月里')
         if kmap > 0:
             km2 = appear(t, 'h4', '伊斯卡的总部')
             levant_map(cv, t, a * kmap, cx=540, cy=1100, sc=520, k_land=1.0, k_border=1.0,
-                       sites=[('特芬', km2, GOLD_L, 'b'), ('纳哈里亚', km2 * 0.8, CREAM, 'l'), ('海法', km2 * 0.8, CREAM, 'l'),
-                              ('基里亚特·谢莫纳', kmap * 0.9, CREAM, 'l')],
+                       sites=[('特芬', km2, GOLD_L, 'b'), ('纳哈里亚', km2 * 0.8, CREAM, 'l'), ('海法', km2 * 0.8, CREAM, 'br'),
+                              ('基里亚特·谢莫纳', kmap * 0.9, CREAM, 'r')],
                        rockets=kmap * (1 - 0.6 * km2), w=920, h=420)
-            k4 = appear(t, 'h4', '四千多枚')
+            k4 = appear(t, 'h4', '一个多月里', lead=-0.3)
             k4o, k4n = swap(t, WT('h4', '伊斯卡的总部'))
             if k4 > 0 and k4o > 0: chip(cv, '一个多月里 · 4,000 多枚火箭弹', VW / 2, 1380, 30, a * k4 * k4o, col=RED_X)
             if k4n > 0: cv.text('特芬：伊斯卡总部，离黎巴嫩边境不远', VW / 2, 1380, 30, 'sans_med', col=CREAM, a=a * k4n)
@@ -634,7 +634,7 @@ def shot_ch1(cv, t):
             chip(cv, '伯克希尔 1983 年致股东信', VW / 2, 1040, 28, a * k, col=GOLD)
             cv.text('不管出价多高', VW / 2, 1130, 44, 'serif_black', col=CREAM, a=a * appear(t, 'c1d', '不管出价'))
             cv.text('都无意卖掉旗下任何一家好企业', VW / 2, 1200, 44, 'serif_black', gold=True, a=a * appear(t, 'c1d', '都无意'))
-        k2 = appear(t, 'c1d', '不会再被转手')
+        k2 = appear(t, 'c1d', '对一个正在')
         if k2 > 0: chip(cv, '对卖家：公司卖出去以后，不会再被转手', VW / 2, 1320, 30, a * k2, col=GOLD_L)
         source(cv, '资料：伯克希尔 1983 年致股东信', a, y=1462)
     # c1e：引语卡：跃然纸上
@@ -691,7 +691,7 @@ def shot_ch1(cv, t):
             cv.text('伯克希尔', 360, 1230, 30, 'sans_bold', col=GOLD_L, a=a * kr, anchor='r')
             k3 = appear(t, 'c1h', '剩下两成')
             if k3 > 0: cv.text('20% 韦特海默家族', 690, 1230, 30, 'sans_bold', col=SILVER, a=a * k3, anchor='l')
-        k4 = appear(t, 'c1h', '宝贵的合伙人')
+        k4 = appear(t, 'c1h', '巴菲特称')
         if k4 > 0: cv.text('“宝贵的合伙人”', VW / 2, 1385, 30, 'sans_med', col=CREAM, a=a * k4)
         source(cv, '资料：伯克希尔新闻稿（2006-05-05）；伯克希尔 2006 年致股东信', a, y=1462)
 
@@ -778,7 +778,7 @@ def shot_ch2(cv, t):
         ko, kn = swap(t, WT('c2f', '巴菲特说'))
         if ko > 0:
             insert_tool(cv, t, a * ko, cx=560, cy=1120, s=0.95, k_holder=1.0, k_insert=1.0, wear=kw, label=False)
-            k2 = appear(t, 'c2f', '用完就得')
+            k2 = appear(t, 'c2f', '会磨损')
             if k2 > 0: cv.text('磨损 → 换新的', VW / 2, 1320, 44, 'serif_black', gold=True, a=a * k2 * ko)
         if kn > 0:
             cv.text('巴菲特说', VW / 2, 950, 30, 'sans_med', col=CREAM, a=a * kn)
@@ -818,7 +818,7 @@ def shot_ch2(cv, t):
                     node(cv, x, 1160, nm, a * kk, size=30, w=250)
             ke = appear(t, 'c2h', '等品牌')
             if ke > 0: cv.text('……', 540, 1240, 30, 'sans_med', col=GREY, a=a * ke)
-        k2 = appear(t, 'c2h', '本片也沿用')
+        k2 = appear(t, 'c2h', '巴菲特早年')
         if k2 > 0: cv.text('本片沿用巴菲特的叫法：伊斯卡', VW / 2, 1340, 30, 'sans_med', col=CREAM, a=a * k2)
         source(cv, '资料：伯克希尔 2025 年年报、2014 年致股东信', a, y=1462)
     # c2i：全球三大跨国硬质合金刀具制造商之一
@@ -828,7 +828,7 @@ def shot_ch2(cv, t):
         vseq(cv, t, t0, t1, [('c_i_iscar_show', dict(focus=(0.5, 0.35)))], a)
         T3 = WT('c2i', '全球三大')
         podium3(cv, t, a, [eo((t - T3 + 0.1 - d) / 0.5) for d in (0.15, 0.0, 0.3)], hl=1, y=1100)
-        k = appear(t, 'c2i', '硬质合金')
+        k = appear(t, 'c2i', '全球三大', lead=-0.4)
         if k > 0: cv.text('全球三大跨国硬质合金刀具制造商之一', VW / 2, 1310, 34, 'sans_bold', col=CREAM, a=a * k)
         source(cv, '资料：伯克希尔 2025 年年报', a, y=1462)
 
@@ -954,7 +954,7 @@ def shot_ch3(cv, t):
             cv.rrect(110, y - 56, 970, y + 56, 14, col, a * kk * 0.7, fill=False, th=2)
             (tick if kind == 'ok' else cross)(cv, 165, y, 16, a * kk, col=col, th=5)
             cv.text(nm, 215, y - 18, 32, 'sans_bold', col=col, a=a * kk, anchor='l')
-            k2 = appear(t, 'c3h', '大半年' if j == 0 else '始终保持')
+            k2 = appear(t, 'c3h', '大半年' if j == 0 else '伊斯卡的业绩', lead=-0.3)
             cv.text(sub, 215, y + 24, 26, 'sans_med', col=CREAM, a=a * kk * k2, anchor='l')
         source(cv, '资料：伯克希尔 2009 年致股东信', a, y=1462)
     # c3i：2010 利润 +159%；2011 独一无二
@@ -971,7 +971,7 @@ def shot_ch3(cv, t):
             if t > T - 0.1:
                 c = counter(0, 159, t, T - 0.1, 0.9, lambda v: f'+{v:.0f}%')
                 cv.text(c, VW / 2, 1110, 150, 'oswald', gold=True, a=a * ko * eo((t - T + 0.1) / 0.3), glow=0.3, shadow=0.8)
-            k2 = appear(t, 'c3i', '远远好过')
+            k2 = appear(t, 'c3i', '巴菲特说')
             if k2 > 0: cv.text('远远好过它的主要对手', VW / 2, 1270, 38, 'sans_bold', col=CREAM, a=a * k2 * ko)
         if kn > 0:
             chip(cv, '2011 年 · 巴菲特', VW / 2, 950, 30, a * kn, col=GOLD)
@@ -1082,7 +1082,7 @@ def shot_ch4(cv, t):
              bounds=[WT('c4c', '九月')])
         tline(cv, t, a, [('08-14', '停火', WT('c4c', '八月十四日') - 0.2, GOLD_L), ('09', '巴菲特、芒格\n和五位同事\n飞到以色列', WT('c4c', '九月') - 0.2, GOLD_L)],
               y=1010, x0=150, x1=930)
-        k = appear(t, 'c4c', '第一次去')
+        k = appear(t, 'c4c', '这是巴菲特第一次', lead=0.2)
         if k > 0: chip(cv, '巴菲特第一次去以色列', VW / 2, 1340, 32, a * k, col=GOLD_L)
         source(cv, '资料：伯克希尔 2006 年致股东信；ISRAEL21c（2006）', a, y=1462)
     # c4d：两句话（巴菲特、芒格）
@@ -1119,7 +1119,7 @@ def shot_ch4(cv, t):
              bounds=[WT('c4f', '韩国大邱'), WT('c4f', '那年年底')])
         I = GEO['israel']; kd, kl = appear(t, 'c4f', '韩国大邱'), appear(t, 'c4f', '中国大连')
         world_flat(cv, t, a * eo((t - S('c4f') + 0.2) / 0.5), x0=60, y0=930, w=960, h=380, lon=(20, 150), lat=(10, 55),
-                   sites=[(I[0], I[1], '以色列', 1.0, GOLD_L, 'b'), (*GEO['daegu'], '大邱', kd, GOLD_L, 'r'), (*GEO['dalian'], '大连', kl, GOLD_L, 'l')],
+                   sites=[(I[0], I[1], '以色列', 1.0, GOLD_L, 'b'), (*GEO['daegu'], '大邱', kd, GOLD_L, 'r'), (*GEO['dalian'], '大连', kl, GOLD_L, 'b')],
                    arcs=[(I, GEO['daegu'], kd, None), (I, GEO['dalian'], kl, None)], step=1.0)
         k1 = appear(t, 'c4f', '二零零七年秋天')
         if k1 > 0: chip(cv, '2007 年秋 · 巴菲特到访大邱', 300, 1360, 26, a * k1, col=GOLD)
@@ -1162,23 +1162,21 @@ def shot_ch4(cv, t):
         ko, kn = swap(t, WT('c4h', '伊斯卡却'))
         k1 = appear(t, 'c4h', '全球经济')
         if k1 > 0 and ko > 0:
-            pts = [(140 + j * 40, 1040 + 60 * math.sin(j * 0.8) * 0.2 + (j > 10) * (j - 10) ** 1.6 * 12) for j in range(21)]
+            pts = [(140 + j * 40, 980 + 60 * math.sin(j * 0.8) * 0.2 + max(0, j - 10) ** 1.5 * 7) for j in range(21)]
             n = max(2, int(21 * min(1, eexp(k1 * 1.2))))
             cv.poly(pts[:n], RED_X, a * ko, 4)
             cv.text('全球经济正在崩塌', VW / 2, 1300, 44, 'serif_black', col=CREAM, a=a * ko * k1)
         if kn > 0:
             cv.text('伊斯卡却在这时出手', VW / 2, 1030, 40, 'serif_black', col=CREAM, a=a * kn)
-            node(cv, VW / 2, 1190, '泰珂洛', a * kn * appear(t, 'c4h', '泰珂洛'), sub='日本的刀具大厂', size=50, w=420)
+            node(cv, VW / 2, 1190, '泰珂洛', a * kn * appear(t, 'c4h', '买下了'), sub='日本的刀具大厂', size=50, w=420)
         source(cv, '资料：伯克希尔 2008 年致股东信', a, y=1462)
     # c4i：引语卡：什么都挡不住伊斯卡
     t0, t1 = win2('c4i')
     a = A(t, t0, t1)
     if a > 0:
         vseq(cv, t, t0, t1, [('c_i_tef_shop', dict(focus=(0.3, 0.5), cap='特芬的机加工车间（2011）'))], a)
-        k = appear(t, 'c4i', '二零零九年的', lead=0.3)
-        if k > 0: cv.text('巴菲特 · 2009 年致股东信', VW / 2, QL_Y, 30, 'sans_med', col=CREAM, a=a * k)
         qcard(cv, 'qnothing', t, WT('c4i', '什么都挡不住') - 0.2, t1, cy=1100, en=32, cn=44, a=a, typing=1.0)
-        tags_row(cv, t, a, [('战争', WT('c4i', '战争'), RED_X), ('衰退', WT('c4i', '衰退'), RED_X), ('竞争对手', WT('c4i', '竞争对手'), RED_X)], 1330, size=30)
+        tags_row(cv, t, a, [('战争', WT('c4i', '战争'), RED_X), ('衰退', WT('c4i', '衰退'), RED_X), ('竞争对手', WT('c4i', '竞争对手'), RED_X)], 1368, size=30)
         source(cv, '资料：伯克希尔 2009 年致股东信', a, y=1462)
     # c4j：2011 年 3 月海啸；泰珂洛损失惨重；销售额仍创新高；11 月巴菲特去磐城
     t0, t1 = win2('c4j')
@@ -1287,9 +1285,9 @@ def shot_ch5(cv, t):
              bounds=[WT('c5f', '员工'), WT('c5f', '这里面')])
         k = appear(t, 'c5f', '第三笔', lead=0.3)
         if k > 0: chip(cv, '第三笔 · 规模', VW / 2, 925, 28, a * k, col=GOLD)
-        vbars(cv, t, [('2005 年（据报道）', 10, WT('c5f', '十亿美元') - 0.2, GOLD * 0.6, '超过 $10 亿'),
-                      ('2025 年', 41, WT('c5f', '四十一亿') - 0.2, GOLD, '约 $41 亿')], a, x0=200, x1=880, base=1250, hmax=260,
-              fmt=lambda v: f'${v:g} 亿', size=40, lab=26)
+        vbars(cv, t, [('2005 年 · 伊斯卡销售额', 10, WT('c5f', '十亿美元') - 0.2, GOLD * 0.6, '据报道，超过'),
+                      ('2025 年 · IMC 收入', 41, WT('c5f', '四十一亿') - 0.2, GOLD, '约')], a, x0=200, x1=880, base=1280, hmax=200,
+              fmt=lambda v: f'${v:.0f} 亿', size=40, lab=26)
         tags_row(cv, t, a, [('员工 14,000+', WT('c5f', '员工'), GOLD_L), ('主要工厂在 11 个国家', WT('c5f', '十一个国家'), GOLD_L)], 1370, size=28)
         source(cv, '资料：Globes（2006-05-07）；伯克希尔 2025 年年报', a, y=1462)
     # c5g：2025 年报：很大一部分在以色列制造；冲突没有造成重大影响
@@ -1311,7 +1309,7 @@ def shot_ch6(cv, t):
     if a > 0:
         vseq(cv, t, t0, t1, [('c_i_tef_view', dict(focus=(0.5, 0.6), cap='从特芬远眺加利利山区（2011）'))], a)
         envelope(cv, VW / 2, 1010, 1.4, a * appear(t, 'c6a', '回到开头'), rot=-0.05)
-        big_q(cv, t, '为什么选了伊斯卡？', 1220, WT('c6a', '为什么选了'), 60, a)
+        big_q(cv, t, '为什么选了伊斯卡？', 1220, WT('c6a', '为什么选了') - 0.3, 60, a)
     # c6b–c6d：三个理由（编号清单）
     t0, t1 = S('c6b') - 0.45, win2('c6d')[1]
     a = A(t, t0, t1)
@@ -1338,7 +1336,7 @@ def shot_ch6(cv, t):
         k1 = appear(t, 'c6e', '巴菲特承诺')
         if k1 > 0 and ko > 0:
             cv.text('巴菲特承诺：只要他在世，', VW / 2, 1080, 40, 'serif_black', col=CREAM, a=a * k1 * ko)
-            cv.text('伊斯卡就不会离开以色列', VW / 2, 1160, 48, 'serif_black', gold=True, a=a * ko * appear(t, 'c6e', '伊斯卡就不会'), glow=0.2)
+            cv.text('伊斯卡就不会离开以色列', VW / 2, 1160, 48, 'serif_black', gold=True, a=a * ko * appear(t, 'c6e', '只要他在世'), glow=0.2)
         if kn > 0:
             cv.text('斯特夫一直的梦想', VW / 2, 1020, 32, 'sans_med', col=CREAM, a=a * kn)
             tags_row(cv, t, a * kn, [('在以色列制造', WT('c6e', '在以色列制造'), GOLD), ('在以色列成长', WT('c6e', '在以色列成长'), GOLD),
@@ -1348,7 +1346,7 @@ def shot_ch6(cv, t):
     t0, t1 = win2('c6f')
     a = A(t, t0, t1)
     if a > 0:
-        ppl = [('c_p_eitan', '埃坦', '写信的人 · 2022 年去世', WT('c6f', '写信的埃坦')), ('c_p_stef11' if M.have('c_p_stef11') else 'c_p_stef77', '斯特夫', '创始人 · 2025 年去世', WT('c6f', '创始人斯特夫')),
+        ppl = [('c_p_eitan', '埃坦', '写信的人 · 2022 年去世', WT('c6f', '写信的埃坦')), ('c_p_stef_k' if M.have('c_p_stef_k') else 'c_p_stef77', '斯特夫', '创始人 · 2025 年去世', WT('c6f', '创始人斯特夫')),
                ('c_buffett_2010', '巴菲特', '读信的人 · 2026 年去世', WT('c6f', '读信的巴菲特'))]
         with WIN(cv):
             for j, (nm, cap, sub, ts) in enumerate(ppl):
@@ -1361,9 +1359,9 @@ def shot_ch6(cv, t):
             for i, ln in enumerate(sub.split(' · ')):
                 cv.text(ln, 220 + j * 320, 1050 + i * 46, 26, 'sans_med', col=GOLD_L if i else GREY, a=a * kk)
         k = appear(t, 'c6f', '终年七十岁')
-        if k > 0: cv.text('70 岁', 220, 1180, 30, 'oswald', col=CREAM, a=a * k)
+        if k > 0: cv.text('70 岁', 220, 1180, 30, 'sans_bold', col=CREAM, a=a * k)
         k = appear(t, 'c6f', '终年九十八岁')
-        if k > 0: cv.text('98 岁', 540, 1180, 30, 'oswald', col=CREAM, a=a * k)
+        if k > 0: cv.text('98 岁', 540, 1180, 30, 'sans_bold', col=CREAM, a=a * k)
         k = appear(t, 'c6f', '十二月一日')
         if k > 0: cv.text('2026-12-01', 860, 1180, 30, 'oswald', col=CREAM, a=a * k)
         source(cv, '资料：《以色列时报》（2022）；Globes（2025）；伯克希尔公告（2026）', a, y=1462)
@@ -1421,5 +1419,5 @@ def shot_ch7(cv, t):
             tags_row(cv, t, a * kn * ko2, [('没有审计', WT('p2', '没有审计'), RED_X), ('没有盘点存货', WT('p2', '也没有盘点'), RED_X)], 1200, size=32)
         if kn2 > 0:
             cv.text(END_L, VW / 2, END_Y, END_SZ, 'serif_black', gold=True, a=a * kn2, glow=0.2)
-            cv.text('宁可和灰熊摔跤，', VW / 2, 1170, 40, 'serif_black', col=CREAM, a=a * kn2 * appear(t, 'p3', '宁可'))
-            cv.text('也不愿和她的家族竞争？', VW / 2, 1240, 40, 'serif_black', col=CREAM, a=a * kn2 * appear(t, 'p3', '也不愿'))
+            cv.text('宁可和灰熊摔跤，', VW / 2, 1290 if HZ else 1170, 40, 'serif_black', col=CREAM, a=a * kn2 * appear(t, 'p3', '宁可'))
+            cv.text('也不愿和她的家族竞争？', VW / 2, 1360 if HZ else 1240, 40, 'serif_black', col=CREAM, a=a * kn2 * appear(t, 'p3', '也不愿'))

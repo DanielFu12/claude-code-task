@@ -369,7 +369,7 @@ class Canvas:
             ys_, xs_ = np.nonzero(m > 0.15)
             if len(xs_):
                 Canvas.REC.append(dict(k='t', s=s, b=[round(x0 + xs_.min()), round(y0 + ys_.min()), round(x0 + xs_.max()), round(y0 + ys_.max())],
-                                       a=round(float(a), 3), sz=int(fsz), c=Canvas.CALLER() if Canvas.CALLER else '?'))
+                                       a=round(float(a), 3), sz=int(fsz), f=fnt, c=Canvas.CALLER() if Canvas.CALLER else '?'))
         if gold:
             g = grad_rgb(m.shape[0], GOLD_STOPS)
             ys, = np.nonzero(m.max(1) > 0.01)

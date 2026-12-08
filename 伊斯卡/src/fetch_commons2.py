@@ -87,7 +87,7 @@ PHOTOS = {
     'c_m_imtex': ('IMTEX 2025 (Bangalore International Exhibition Centre) 77.jpg', '机床展上的刀具（印度 IMTEX，2025）', None),
 }
 
-ARTIST = {'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
+ARTIST = {'c_p_eitan': 'Shlomo Shoham', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
 
 # 前几期已入库、授权清楚的照片：直接复用（文件与署名照抄）
 REUSE = {
@@ -160,6 +160,8 @@ def photos():
         src = os.path.join(ROOT, '..', ep, 'assets', 'media')
         if not os.path.exists(os.path.join(MDIR, name + '.jpg')): shutil.copy(os.path.join(src, name + '.jpg'), MDIR)
         credits[name] = json.load(open(os.path.join(src, 'credits.json')))[name]
+    for n_, ar_ in ARTIST.items():                  # 署名改写（如希伯来文署名转写成拉丁字母，片中字体没有希伯来字母）
+        if n_ in credits: credits[n_]['artist'] = ar_
     json.dump(credits, open(cp, 'w'), ensure_ascii=False, indent=1)
     raw = {}
     for name, (fn, use, crop) in PHOTOS.items():
@@ -173,9 +175,11 @@ def photos():
             if os.path.exists(loc): raw[fn] = loc
             else:
                 w0 = ii['width']
-                d = api(dict(action='query', titles='File:' + fn, prop='imageinfo', iiprop='url',
-                             iiurlwidth=max([b for b in (3840, 1920, 1280, 960, 500) if b < w0] or [w0])))   # 只给标准尺寸档
-                u = list(d['query']['pages'].values())[0]['imageinfo'][0]['thumburl']
+                std = [b for b in (3840, 1920, 1280, 960, 500, 330) if b < w0]
+                if std:                                  # 只取标准尺寸档的缩略图（非标准尺寸会被 429）
+                    d = api(dict(action='query', titles='File:' + fn, prop='imageinfo', iiprop='url', iiurlwidth=max(std)))
+                    u = list(d['query']['pages'].values())[0]['imageinfo'][0]['thumburl']
+                else: u = ii['url']                      # 原图本身就很小：直接取原图
                 raw[fn] = os.path.join(MDIR, '_dl_' + name); curl(u, raw[fn]); time.sleep(10)
         im = ImageOps.exif_transpose(Image.open(raw[fn])).convert('RGB')
         if crop:
