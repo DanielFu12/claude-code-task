@@ -1,0 +1,2 @@
+# 成片分段（每段 < 100MB）作为普通 Git 文件提交，不走 LFS（LFS 额度已用完）
+*.mp4 -filter -diff -merge binary
