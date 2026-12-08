@@ -264,6 +264,8 @@ def videos():
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y'] + (['-user_agent', UA['User-Agent']] if remote else []) + ['-ss', str(t0), '-i', inp, '-t', str(d), '-an',
                             '-r', '30', '-vf', vf, '-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-pix_fmt', 'yuv420p', out], check=True)
             print('cut', name, flush=True)
+        if who == 'Wikimedia Commons 用户' and name in m and 'Wikimedia Commons 用户' not in m[name]['source']:
+            who, lic = m[name]['source'].split(' · ')[:2]      # 已经查到的真实作者不再覆盖
         if who == 'Wikimedia Commons 用户':           # 署名写真实作者
             if fn not in _AU:
                 try: _AU[fn] = info(fn, video=True)[1]
