@@ -1,0 +1,50 @@
+{
+ "v_cnc": {
+  "source": "EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons",
+  "title": "《CNC-Fräsen Aluminium》",
+  "ia": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
+  "start": 25.0,
+  "dur": 12.0,
+  "note": "数控铣床加工铝件（德国 EGU-Metall 车间）"
+ },
+ "v_cnc2": {
+  "source": "EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons",
+  "title": "《CNC-Fräsen Aluminium》",
+  "ia": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
+  "start": 143.0,
+  "dur": 10.0,
+  "note": "数控铣床加工铝件（德国 EGU-Metall 车间）"
+ },
+ "v_kunsan_mill": {
+  "source": "美国空军 · 公有领域 · Wikimedia Commons",
+  "title": "《Aircraft Metal Technology》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
+  "start": 15.2,
+  "dur": 5.6,
+  "note": "铣床加工金属（美国空军群山基地车间）"
+ },
+ "v_kunsan_lathe": {
+  "source": "美国空军 · 公有领域 · Wikimedia Commons",
+  "title": "《Aircraft Metal Technology》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
+  "start": 21.2,
+  "dur": 8.6,
+  "note": "车床加工金属（美国空军群山基地车间）"
+ },
+ "v_omaha": {
+  "source": "MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons",
+  "title": "《Flying over Omaha》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
+  "start": 160.0,
+  "dur": 12.0,
+  "note": "奥马哈市中心航拍"
+ },
+ "v_omaha2": {
+  "source": "MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons",
+  "title": "《Flying over Omaha》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
+  "start": 196.0,
+  "dur": 10.0,
+  "note": "奥马哈市中心航拍"
+ }
+}
