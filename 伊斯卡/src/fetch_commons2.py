@@ -37,7 +37,7 @@ PHOTOS = {
     'c_p_eitan': ('Eitan Wertheimer (cropped).jpg', '埃坦·韦特海默', None),
     'c_p_stef77': ('Stef Wertheimer, 1977 cropped.jpg', '斯特夫·韦特海默（1977）', None),
     'c_p_stef_k': ('Stef Wertheimer (00360251).jpg', '斯特夫·韦特海默（以色列议会照片，1977）', None),
-    'c_p_stef11': ('Stef Wertheimer at Kfar Zeitim 2013.jpg', '斯特夫·韦特海默（2011）', None),
+    'c_p_stef11': ('Stef Wertheimer at Kfar Zeitim 2013.jpg', '斯特夫·韦特海默（2013）', None),
     # ---- 地点
     'c_g_nahariya42': ('1516-26-Nahariya-1942.jpg', '纳哈里亚（1942）', None),
     'c_g_nahariya62': ('15-26-Nahariya-1962.jpg', '纳哈里亚（1962）', None),
@@ -87,7 +87,7 @@ PHOTOS = {
     'c_m_imtex': ('IMTEX 2025 (Bangalore International Exhibition Centre) 77.jpg', '机床展上的刀具（印度 IMTEX，2025）', None),
 }
 
-ARTIST = {'c_g_kfarvradim': 'PikiWiki Israel', 'c_w_kv_house': 'PikiWiki Israel', 'c_w_kv_house2': 'PikiWiki Israel', 'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
+ARTIST = {'c_g_nahariya42': 'Survey of Palestine', 'c_g_kfarvradim': 'PikiWiki Israel', 'c_w_kv_house': 'PikiWiki Israel', 'c_w_kv_house2': 'PikiWiki Israel', 'c_p_eitan': 'Shlomo Shoham', 'c_g_nahariya': 'Asaf.Z', 'c_facemill': 'Sevela.p', 'c_mills': 'Julius Schroeder', 'c_i_tef_park': 'Yair Talmor'}
 
 # 前几期已入库、授权清楚的照片：直接复用（文件与署名照抄）
 REUSE = {
@@ -162,6 +162,7 @@ def photos():
         credits[name] = json.load(open(os.path.join(src, 'credits.json')))[name]
     for n_, ar_ in ARTIST.items():                  # 署名改写（如希伯来文署名转写成拉丁字母，片中字体没有希伯来字母）
         if n_ in credits: credits[n_]['artist'] = ar_
+    for v_ in credits.values(): v_['artist'] = re.sub(r'^w:', '', v_.get('artist', ''))
     json.dump(credits, open(cp, 'w'), ensure_ascii=False, indent=1)
     raw = {}
     for name, (fn, use, crop) in PHOTOS.items():
@@ -189,6 +190,7 @@ def photos():
         if crop:
             W0, H0 = im.size; im = im.crop((int(crop[0] * W0), int(crop[1] * H0), int(crop[2] * W0), int(crop[3] * H0)))
         im.thumbnail((2400, 2400), Image.LANCZOS); im.save(out, quality=92)
+        meta['artist'] = re.sub(r'^w:', '', meta['artist'])     # 维基百科链接前缀
         if name in ARTIST: meta['artist'] = ARTIST[name]
         credits[name] = dict(file=fn, page=meta['page'], artist=meta['artist'], license=meta['license'], use=use, date=meta['date'],
                              **({'note': '裁切自原图'} if crop else {}))

@@ -716,8 +716,8 @@ def shot_ch2(cv, t):
     t0, t1 = win2('c2b')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_g_nahariya42', dict(focus=(0.5, 0.5))), ('c_g_nahariya62', dict(focus=(0.5, 0.5))), ('c_g_nahariya', dict(focus=(0.5, 0.5)))], a,
-             bounds=[WT('c2b', '自家旁边'), WT('c2b', '取名')])
+        vseq(cv, t, t0, t1, [('c_g_nahariya42', dict(fit='contain', cap='纳哈里亚一带地图（1942）')), ('c_g_nahariya', dict(focus=(0.5, 0.5), cap='今天的纳哈里亚'))], a,
+             bounds=[WT('c2b', '自家旁边')])
         k = appear(t, 'c2b', '一九五二年', lead=0.3)
         if k > 0: chip(cv, '1952 年 · 以色列北部 · 纳哈里亚', VW / 2, 930, 30, a * k, col=GOLD)
         ks = appear(t, 'c2b', '一间小棚子')
@@ -1160,7 +1160,7 @@ def shot_ch4(cv, t):
         k = appear(t, 'c4h', '二零零八年十一月', lead=0.3)
         if k > 0: chip(cv, '2008 年 11 月', VW / 2, 925, 30, a * k, col=GOLD)
         ko, kn = swap(t, WT('c4h', '伊斯卡却'))
-        k1 = appear(t, 'c4h', '全球经济')
+        k1 = appear(t, 'c4h', '二零零八年十一月', lead=-0.5)
         if k1 > 0 and ko > 0:
             pts = [(140 + j * 40, 980 + 60 * math.sin(j * 0.8) * 0.2 + max(0, j - 10) ** 1.5 * 7) for j in range(21)]
             n = max(2, int(21 * min(1, eexp(k1 * 1.2))))
@@ -1275,7 +1275,7 @@ def shot_ch5(cv, t):
         vseq(cv, t, t0, t1, [('c_buffett_2010', dict(focus=(0.5, 0.35)))], a)
         k = appear(t, 'c5e', '巴菲特说', lead=0.3)
         if k > 0: cv.text('巴菲特 · 2013 年 5 月 1 日的声明', VW / 2, QL_Y, 30, 'sans_med', col=CREAM, a=a * k)
-        qcard(cv, 'qgrowth', t, WT('c5e', '从我们') - 0.4, t1, cy=1130, en=28, cn=38, a=a, typing=1.4)
+        qcard(cv, 'qgrowth', t, WT('c5e', '从我们') - 0.4, t1, cy=1150, en=26, cn=34, a=a, typing=1.4)
         source(cv, '资料：伯克希尔声明（2013-05-01，路透报道）', a, y=1462)
     # c5f：2005 年 >10 亿 → 2025 年约 41 亿；14,000+ 员工；11 个国家
     t0, t1 = win2('c5f')
@@ -1328,7 +1328,7 @@ def shot_ch6(cv, t):
     t0, t1 = win2('c6e')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_p_eitan', dict(cap='埃坦·韦特海默')), ('c_p_stef11', dict(cap='斯特夫·韦特海默')), ('c_i_tef_shop', dict(focus=(0.5, 0.5)))], a,
+        vseq(cv, t, t0, t1, [('c_p_eitan', dict(cap='埃坦·韦特海默')), ('c_p_stef11', dict(focus=(0.86, 0.42), z=(1.45, 1.55), cap='斯特夫·韦特海默（右二，2013）')), ('c_i_tef_shop', dict(focus=(0.5, 0.5)))], a,
              bounds=[WT('c6e', '这正是'), WT('c6e', '一家在以色列')])
         k = appear(t, 'c6e', '二零一三年', lead=0.3)
         if k > 0: chip(cv, '2013 年 · 埃坦', VW / 2, 925, 28, a * k, col=GOLD)

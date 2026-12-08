@@ -417,5 +417,45 @@
   "license": "CC BY 2.5",
   "use": "特芬旁的克法尔弗拉迪姆",
   "date": "3.3.2026"
+ },
+ "c_g_daegu": {
+  "file": "Daegu from Migliore.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Daegu_from_Migliore.jpg",
+  "artist": "",
+  "license": "CC BY-SA 3.0",
+  "use": "韩国大邱",
+  "date": ""
+ },
+ "c_g_taegutec": {
+  "file": "Ambassador Mark Lippert visits TaeguTec Ltd, the world’s oldest manufacturer of tungsten in Daegu, South Korea. (20074866301).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambassador_Mark_Lippert_visits_TaeguTec_Ltd%2C_the_world%E2%80%99s_oldest_manufacturer_of_tungsten_in_Daegu%2C_South_Korea._%2820074866301%29.jpg",
+  "artist": "US Embassy Seoul",
+  "license": "Public domain",
+  "use": "特固克大邱工厂（2015，美国驻韩使馆）",
+  "date": "2015-07-23 09:05"
+ },
+ "c_g_dalian": {
+  "file": "Dalian Skyline Enhanced.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dalian_Skyline_Enhanced.jpg",
+  "artist": "Michael Saechang",
+  "license": "CC BY-SA 2.0",
+  "use": "中国大连",
+  "date": "Taken on 1 August 2009 07:48:06"
+ },
+ "c_g_dalian2": {
+  "file": "Aerial view of Dalian, China.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Dalian%2C_China.JPG",
+  "artist": "Paul Louis",
+  "license": "CC BY-SA 3.0",
+  "use": "中国大连",
+  "date": "Taken on 12 January 2003"
+ },
+ "c_g_dalian_port": {
+  "file": "Dalian harbour.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Dalian_harbour.JPG",
+  "artist": "Paul Louis",
+  "license": "CC BY-SA 3.0",
+  "use": "大连港",
+  "date": ""
  }
 }
