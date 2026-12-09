@@ -6,12 +6,60 @@
 其余用文件原文页、13F 表格、数据图与示意动画（示意处画面标注“示意”）。不使用谷歌的商标图形。
 """
 import math
+from contextlib import contextmanager
 import numpy as np, cv2
 from common import *          # noqa
 import media as M
 import fx
 
 PAPER = C(236, 228, 210)
+# 横版（ORIENT=h）：影像画窗 1000×562 在左（x 60–1060），右栏 x 1110–1840；原文卡默认进右栏
+WINB = (60, 135, 1060, 885)
+RCX = 1475
+QR = (RCX, 490, 720)
+
+
+def pin(cv, vx, vy, hx, hy, s=1.0):
+    """横版：从这里起，设计坐标点 (vx, vy) 落到屏幕 (hx, hy)，缩放 s（直到下一次 pin / place）；竖版不变"""
+    if HZ: cv.T = (s, hx - s * vx, hy - s * vy)
+
+
+def yfade(cv, y):
+    """横版：设计坐标 y 落到屏幕后，越出内容区（导航之下、出处之上）的部分淡出；竖版为 1"""
+    if not HZ: return 1.0
+    Y = cv.P(0, y)[1]
+    return cl((Y - 140) / 60) * cl((870 - Y) / 60)
+
+
+@contextmanager
+def band_fade(cv, top, bot):
+    """横版：与 clip_band 同一裁切带，把文字和框的透明度也一并压下（被裁掉的标签不再算“可见”）"""
+    if not HZ:
+        yield; return
+    k_, _, ty_ = cv.T
+    a0, a1 = top[0] * k_ + ty_, top[1] * k_ + ty_; b0, b1 = bot[0] * k_ + ty_, bot[1] * k_ + ty_
+
+    def f(y):
+        Y = cv.P(0, y)[1]
+        return min(cl((Y - a0) / (a1 - a0)), cl((b1 - Y) / (b1 - b0))) ** 1.5
+    ot, orr = cv.text, cv.rrect
+
+    def text(s, x, y, size, *a_, **kw):
+        if 'a' in kw: kw['a'] = kw['a'] * f(y)
+        return ot(s, x, y, size, *a_, **kw)
+
+    def rrect(x0, y0, x1, y1, r, col, a=1.0, *a_, **kw):
+        k = min(f(y0), f(y1))
+        if getattr(cv, 'dry', False): k = 1.0 if max(f(y0), f(y1)) > 0.004 else 0.0     # 预演：框滑过裁切带不算“淡出”（否则框里的字会被误让位而闪掉）
+        return orr(x0, y0, x1, y1, r, col, a * k, *a_, **kw)
+    cv.text, cv.rrect = text, rrect
+    try: yield
+    finally: del cv.text, cv.rrect
+
+
+def winb(cv):
+    """横版：影像画窗与其下方的标签进左侧画窗区"""
+    place(cv, VWIN, WINB)
 INKD = C(40, 36, 32)
 BLUE_L = C(150, 195, 255)
 
@@ -48,8 +96,8 @@ def photo_win(cv, name, t, t0, t1, cy=560, w=1000, h=562, focus=(0.5, 0.5), cap=
     return M.frame(cv, name, t, t0, t1, cy=cy, w=w, h=h, z0=z0, z1=z1, focus=focus, a=a, cap=cap, pan=pan)
 
 
-def qcard(cv, key, t, t0, t1, cy=1150, w=960, en=30, cn=36, a=1.0, typing=1.4):
-    quote_card(cv, key, t, t0, t1, cy=cy, en_size=en, cn_size=cn, a=a, typing=typing, w=w)
+def qcard(cv, key, t, t0, t1, cy=1150, w=960, en=30, cn=36, a=1.0, typing=1.4, hz=None):
+    quote_card(cv, key, t, t0, t1, cy=cy, en_size=en, cn_size=cn, a=a, typing=typing, w=w, hz=hz or QR)
 
 
 def doc_page(cv, t, t0, t1, head, lines, cy=760, w=880, size=30, hl=None, hl_t=None, a=1.0, sub=None, font='typewriter'):
@@ -58,7 +106,7 @@ def doc_page(cv, t, t0, t1, head, lines, cy=760, w=880, size=30, hl=None, hl_t=N
     if al <= 0.004: return
     lh = size * 1.45
     hgt = 130 + len(lines) * lh + (40 if sub else 10)
-    x0, y0 = W / 2 - w / 2, cy - hgt / 2 + (1 - eo((t - t0) / 0.7)) * 24
+    x0, y0 = CX - w / 2, cy - hgt / 2 + (1 - eo((t - t0) / 0.7)) * 24
     sh = np.zeros((int(hgt) + 60, int(w) + 60), np.float32); sh[30:-30, 30:-30] = 1
     cv.img_mul(1 - cv2.GaussianBlur(sh, (0, 0), 14) * 0.55 * al, x0 - 30, y0 - 18)
     clear_glow(cv, x0, y0, x0 + w, y0 + hgt, al)
@@ -126,14 +174,14 @@ def search_box(cv, t, t0, t1, cy, text, typ_t, a=1.0, w=820, click_t=None):
     """通用搜索框（示意，不使用任何公司的商标）：逐字键入，光标闪烁，可选“点击”"""
     al = env(t, t0, t1, 0.4, 0.4) * a
     if al <= 0.004: return
-    x0 = W / 2 - w / 2
+    x0 = CX - w / 2
     cv.rrect(x0, cy - 46, x0 + w, cy + 46, 46, C(26, 28, 34), al)
     cv.rrect(x0, cy - 46, x0 + w, cy + 46, 46, GREY, al * 0.7, fill=False, th=2)
     cv.circle((x0 + 58, cy - 4), 15, GREY, al, 3); cv.line((x0 + 69, cy + 8), (x0 + 80, cy + 19), GREY, al, 3)
     n = int(cl((t - typ_t) / 0.18 * 1.0, 0, len(text)))
     s = text[:n]
     cv.text(s, x0 + 104, cy, 40, 'sans_med', col=WHITE, a=al, anchor='l')
-    if (t * 2) % 2 < 1.2:
+    if (t * 2) % 2 < 1.2 and not getattr(cv, 'dry', False):     # 闪烁的光标不参与文字避让预演（否则它每次熄灭，文字都会让位一帧）
         cx = x0 + 108 + text_size(s, 'sans_med', 40)[0] if s else x0 + 104
         cv.line((cx, cy - 24), (cx, cy + 24), WHITE, al * 0.9, 2)
     if click_t is not None:
@@ -198,23 +246,25 @@ def siege(cv, t, cx, cy, s, a, t0):
     if a <= 0.004 or t < t0: return
     R = 330 * s
     for k in range(9):
-        ang = k * 2.4 + 0.3; per = 1.6 + (k % 3) * 0.35
+        ang = k * 2.4 + 0.3 if not HZ else math.radians(-18 + (k % 5) * 72 + (14 if k >= 5 else -14))   # 横版：攻击方向避开五个标签
+        per = 1.6 + (k % 3) * 0.35
         ph = ((t - t0) / per + k * 0.37) % 1.0
         if t - t0 < k * 0.25: continue
         d = lerp(R + 420, R + 8, eio(ph))
         x, y = cx + math.cos(ang) * d, cy + math.sin(ang) * d
         x2, y2 = cx + math.cos(ang) * (d + 90), cy + math.sin(ang) * (d + 90)
         col = RED if k % 2 else GOLD_L
-        cv.line((x2, y2), (x, y), col, a * 0.5 * (1 - ph * 0.4), 3)
-        cv.glow_dot((x, y), 7, col, a * 0.9)
+        yf = min(yfade(cv, y2), yfade(cv, y))
+        cv.line((x2, y2), (x, y), col, a * 0.5 * (1 - ph * 0.4) * yf, 3)
+        cv.glow_dot((x, y), 7, col, a * 0.9 * yfade(cv, y))
         if ph > 0.92: cv.glow_dot((cx + math.cos(ang) * R, cy + math.sin(ang) * R), 30 * (ph - 0.92) / 0.08 + 8, col, a * 0.7)
 
 
-def servers(cv, t, cy, a, rows=4, growth=1.0, seed=3, f=430.0):
+def servers(cv, t, cy, a, rows=4, growth=1.0, seed=3, f=430.0, cx=None):
     """示意：数据中心走廊（透视）——两侧机柜向远处延伸，指示灯闪烁，顶部灯带，镜头缓慢前推；growth 控制机柜铺开的程度"""
     if a <= 0.004: return
     rng = np.random.default_rng(seed)
-    cx = W / 2
+    cx = CX if cx is None else cx
     def P(X, Y, Z): return (cx + X / Z * f, cy - Y / Z * f)
     dolly = (t * 0.6) % 1.5
     nseg = 9; Y0, Y1 = -1.25, 1.55
@@ -313,37 +363,40 @@ def ticket(cv, t, cx, cy, a, price_old=None, price_new=None, strike_t=None, labe
 def big_q(cv, t, txt, y, tw, size=60, a=1.0, col=None):
     k = eo((t - tw + 0.1) / 0.5)
     if k > 0:
-        if col is None: cv.text(txt, W / 2, y + 16 * (1 - k), size, 'serif_black', gold=True, a=a * k, glow=0.2, shadow=0.8)
-        else: cv.text(txt, W / 2, y + 16 * (1 - k), size, 'serif_black', col=col, a=a * k, shadow=0.8)
+        if col is None: cv.text(txt, CX, y + 16 * (1 - k), size, 'serif_black', gold=True, a=a * k, glow=0.2, shadow=0.8)
+        else: cv.text(txt, CX, y + 16 * (1 - k), size, 'serif_black', col=col, a=a * k, shadow=0.8)
 
 
 def note(cv, s, y, a, size=24, col=None):
-    if a > 0.004: cv.text(s, W / 2, y, size, 'sans_light', col=col if col is not None else GREY, a=a)
+    if a > 0.004: cv.text(s, CX, y, size, 'sans_light', col=col if col is not None else GREY, a=a)
 
 
 # ======================================================================== 开场
 def shot_hook(cv, t):
     a0 = env(t, 0, S('h1') + 0.6, 0.0, 0.5)
     if a0 > 0:
+        pin(cv, CX, 960, 960, 510)
         L = 420 * eo(t / 1.1); hb = math.exp(-max(t - 0.25, 0) * 6) * (t >= 0.25)
-        cv.line((W / 2 - L, 960), (W / 2 + L, 960), GOLD, a0 * (0.5 + 0.5 * hb), 2)
-        cv.glow_dot((W / 2, 960), 30 + 40 * hb, GOLD, a0 * 0.6)
+        cv.line((CX - L, 960), (CX + L, 960), GOLD, a0 * (0.5 + 0.5 * hb), 2)
+        cv.glow_dot((CX, 960), 30 + 40 * hb, GOLD, a0 * 0.6)
     # h1：2017 年股东大会，当众认错（环境全景 → 引语卡）
     t0, t1 = win('h1')
     a = env(t, t0, t1, 0.5, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t0 + 2.9, ['e_brk2026'], h=562, cap='伯克希尔股东大会（2026）')
         photo_win(cv, 'brk_meeting_2025', t, t0 + 2.4, t1, cap='伯克希尔股东大会现场（2025 年照片）', focus=(0.5, 0.45), z0=1.0, z1=1.06,
                   pan=(0.02, 0, -0.02, 0))
-        tag(cv, '2017 · 伯克希尔股东大会', t, t0 + 0.4, W / 2, 940, 28, GOLD, a)
+        tag(cv, '2017 · 伯克希尔股东大会', t, t0 + 0.4, CX, 940, 28, GOLD, a)
         qcard(cv, 'qblew', t, WT('h1', '搞砸了') - 0.7, t1, cy=1180, en=46, cn=46)
     # h2：八年后买进 → 第三大持仓 → 最新季报仍在前五
     t0, t1 = win('h2')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         tb = WT('h2', '开始买进')
-        cv.text('伯克希尔前五大股票持仓 · 市值', W / 2, 360, 36, 'sans_med', col=CREAM, a=a)
-        cv.text('SEC 13F · 2026-06-30', W / 2, 410, 24, 'corm', col=GOLD, a=a, track=0.15)
+        pin(cv, CX, 360, 540, 190)
+        cv.text('伯克希尔前五大股票持仓 · 市值', CX, 360, 36, 'sans_med', col=CREAM, a=a)
+        cv.text('SEC 13F · 2026-06-30', CX, 410, 24, 'corm', col=GOLD, a=a, track=0.15)
         tw = WT('h2', '第三大')
         rows = [('苹果', 659.5, t0 + 0.3, None), ('美国运通', 512.8, t0 + 0.5, None), ('谷歌 A+C', 377.6, tw - 0.3, GOLD),
                 ('可口可乐', 325.1, t0 + 0.7, None), ('美国银行', 275.4, t0 + 0.9, None)]
@@ -352,29 +405,33 @@ def shot_hook(cv, t):
         tq = WT('h2', '最新季报')
         # 先让“第一次买进”标签完全淡出，再升起 10-Q 卡片，二者不在同一位置叠印
         ka = 1 - eo((t - (tq - 0.75)) / 0.35)
-        if ka > 0.004: tag(cv, '2025 年三季度 · 第一次买进', t, tb, W / 2, 1180, 26, CREAM, a * ka)
+        pin(cv, CX, 1210, RCX, 500, s=0.9)
+        if ka > 0.004: tag(cv, '2025 年三季度 · 第一次买进', t, tb, CX, 1180, 26, CREAM, a * ka)
         k = eo((t - (tq - 0.3)) / 0.5)
         if k > 0:
             cv.rrect(140, 1130 + 20 * (1 - k), 940, 1290 + 20 * (1 - k), 14, C(30, 26, 22), a * k * 0.95)
             cv.rrect(140, 1130 + 20 * (1 - k), 940, 1290 + 20 * (1 - k), 14, GOLD_D, a * k * 0.6, fill=False, th=2)
             # Cormorant 没有中文字形：英文用 corm，中文另起一段用黑体
-            cv.text('FORM 10-Q · 2026-09-30', W / 2 - 70, 1180 + 20 * (1 - k), 24, 'corm', col=GOLD, a=a * k, track=0.08)
-            cv.text('前五大持仓', W / 2 + 170, 1180 + 20 * (1 - k), 24, 'sans_med', col=GOLD, a=a * k)
-            cv.text('Alphabet · 美国运通 · 苹果 · 美国银行 · 可口可乐', W / 2, 1240 + 20 * (1 - k), 30, 'sans_med', col=CREAM, a=a * k)
+            cv.text('FORM 10-Q · 2026-09-30', CX - 70, 1180 + 20 * (1 - k), 24, 'corm', col=GOLD, a=a * k, track=0.08)
+            cv.text('前五大持仓', CX + 170, 1180 + 20 * (1 - k), 24, 'sans_med', col=GOLD, a=a * k)
+            cv.text('Alphabet · 美国运通 · 苹果 · 美国银行 · 可口可乐', CX, 1240 + 20 * (1 - k), 30, 'sans_med', col=CREAM, a=a * k)
         source(cv, 'SEC 13F 原件（Alphabet A 7,879 万股 + C 2,719 万股，合计 $377.6 亿）；伯克希尔 2026 年三季度 10-Q（按字母顺序）', a, y=1462)
     # h3：引入原声——先给双人全景（采访现场），再切入原声中景
     t0, t1 = S('h3') - 0.3, S('sot_dontlike') - SEG['sot_dontlike']['lead'] + 0.2
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['c_two_e'], h=562)
-        tag(cv, '2026 年 7 月 15 日 · CNBC 专访', t, t0 + 0.3, W / 2, 900, 26, GOLD, a)
-        big_q(cv, t, '他却这么说 ——', 1120, WT('h3', '却说'), 52, a, col=CREAM)
+        tag(cv, '2026 年 7 月 15 日 · CNBC 专访', t, t0 + 0.3, CX, HV(900, 920), 26, GOLD, a)
+        pin(cv, CX, 1120, RCX, 490)
+        big_q(cv, t, '他却这么说 ——', 1120, rd(WT('h3', '却说'), '他却这么说 ——', t1 - 0.65), 52, a, col=CREAM)
     # h4：三个问题 → 2004
     t0, t1 = S('h4') - 0.3, CH['title'][0] + 0.1
     a = env(t, t0, t1, 0.4, 0.2)
     if a > 0:
         qs = [('当年为什么错过？', S('h4'), CREAM), ('二十年后，又为什么决定买入？', WT('h4', '二十年后'), CREAM),
               ('既然买了，为什么仍有保留？', WT('h4', '既然'), None)]
+        pin(cv, CX, 900, 960, 510)
         for j, (q, tq, col) in enumerate(qs):
             k = eo((t - tq + 0.1) / 0.5)
             if k <= 0: continue
@@ -384,7 +441,7 @@ def shot_hook(cv, t):
             if col is None: cv.text(q, 236 + 20 * (1 - k), y, 50, 'serif_black', gold=True, a=a * k, anchor='l', glow=0.2, shadow=0.8)
             else: cv.text(q, 236 + 20 * (1 - k), y, 50, 'serif_semi', col=col, a=a * k, anchor='l', shadow=0.8)
         k = eo((t - WT('h4', '2004') + 0.1) / 0.5)
-        if k > 0: cv.text('2004', W / 2, 1180, 150, 'oswald', col=GOLD, a=a * k * 0.9, glow=0.3)
+        if k > 0: cv.text('2004', CX, 1180, 150, 'oswald', col=GOLD, a=a * k * 0.9, glow=0.3)
 
 
 def shot_title(cv, t):
@@ -393,14 +450,16 @@ def shot_title(cv, t):
     if a <= 0: return
     p = t - t0
     flash = math.exp(-p * 5.0)
-    ticket(cv, t, W / 2, 700, a * eo(p / 0.35), label='补票')
+    pin(cv, CX, 710, 500, 500)
+    ticket(cv, t, CX, 700, a * eo(p / 0.35), label='补票')
     R = 60 + p * 900
-    cv.circle((W / 2, 720), R, GOLD, a * math.exp(-p * 2.2) * 0.8, 3)
-    cv.glow_dot((W / 2, 720), 220, GOLD, a * flash * 0.9)
+    cv.circle((CX, 720), R, GOLD, a * math.exp(-p * 2.2) * 0.8, 3)
+    cv.glow_dot((CX, 720), 220, GOLD, a * flash * 0.9)
     k = eo((p - 0.15) / 0.6)
-    cv.text('二十年后的补票', W / 2, 1100, 120, 'serif_black', gold=True, a=a * k, glow=0.3, scale=1.08 - 0.08 * k)
-    cv.text('巴菲特为什么出手谷歌', W / 2, 1250, 60, 'serif_semi', col=CREAM, a=a * eo((p - 0.5) / 0.6))
-    cv.text('A TICKET TWENTY YEARS LATE', W / 2, 1350, 26, 'corm', col=GOLD, a=a * eo((p - 1.0) / 0.6), track=0.35)
+    pin(cv, CX, 1225, 1360, 500)
+    cv.text('二十年后的补票', CX, 1100, 120, 'serif_black', gold=True, a=a * k, glow=0.3, scale=1.08 - 0.08 * k)
+    cv.text('巴菲特为什么出手谷歌', CX, 1250, 60, 'serif_semi', col=CREAM, a=a * eo((p - 0.5) / 0.6))
+    cv.text('A TICKET TWENTY YEARS LATE', CX, 1350, 26, 'corm', col=GOLD, a=a * eo((p - 1.0) / 0.6), track=0.35)
 
 
 # ======================================================================== 第一章：写给巴菲特的上市信
@@ -408,18 +467,22 @@ def shot_ch1(cv, t):
     t0, t1 = win('c1a', pre=0.1)
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('2004 · 谷歌准备上市', W / 2, 360, 40, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 360, 560, 200)
+        cv.text('2004 · 谷歌准备上市', CX, 360, 40, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 820, 560, 510)
         doc_page(cv, t, t0 + 0.2, t1, 'FORM S-1 · FOUNDERS’ LETTER · 2004',
                  ['2004 FOUNDERS’ IPO LETTER', '', '“An Owner’s Manual” for', 'Google’s Shareholders', '',
                   'Google is not a conventional company.', 'We do not intend to become one.'],
                  cy=820, w=900, size=32, hl='Google is not a conventional company.', hl_t=WT('c1a', '谷歌不是'), a=a)
-        k = eo((t - WT('c1a', '谷歌不是') + 0.2) / 0.5)
-        if k > 0: cv.text('谷歌不是一家传统的公司。', W / 2, 1300, 48, 'serif_semi', col=GOLD_L, a=a * k, shadow=0.7)
+        k = eo((t - rd(WT('c1a', '谷歌不是') - 0.2, '谷歌不是一家传统的公司。', t1 - 0.4)) / 0.5)
+        pin(cv, CX, 1300, RCX, 500)
+        if k > 0: cv.text('谷歌不是一家传统的公司。', CX, 1300, 48, 'serif_semi', col=GOLD_L, a=a * k, shadow=0.7)
         source(cv, '谷歌 2004 年 S-1 招股书 · 创始人信', a, y=1462)
     t0, t1 = win('c1b')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         tm = WT('c1b', '脚注')
+        pin(cv, CX, 820, 960, 480)
         k1 = 1 - eo((t - tm + 0.3) / 0.6)
         if k1 > 0:
             for j, (h, sub, x) in enumerate([('An Owner’s Manual', 'for Google’s Shareholders · 2004', 300),
@@ -429,14 +492,15 @@ def shot_ch1(cv, t):
                 cv.text(h, x, 660, 34, 'playfair', col=INKD, a=a * kk)
                 cv.text(sub, x, 720, 20, 'sans_med', col=INKD * 2, a=a * kk)
                 for r in range(8): cv.line((x - 160, 800 + r * 22), (x + 160 - (r % 3) * 40, 800 + r * 22), INKD * 3, a * kk * 0.5, 2)
-            cv.text('≈', W / 2, 760, 90, 'serif_black', gold=True, a=a * eo((t - t0 - 1.4) / 0.5) * k1)
-            cv.text('几乎同名', W / 2, 1100, 46, 'serif_semi', col=GOLD_L, a=a * eo((t - t0 - 1.6) / 0.5) * k1)
-        qcard(cv, 'qfoot', t, tm - 0.3, t1, cy=820, en=30, cn=36)
+            cv.text('≈', CX, 760, 90, 'serif_black', gold=True, a=a * eo((t - t0 - 1.4) / 0.5) * k1)
+            cv.text('几乎同名', CX, 1100, 46, 'serif_semi', col=GOLD_L, a=a * eo((t - t0 - 1.6) / 0.5) * k1)
+        qcard(cv, 'qfoot', t, tm - 0.3, t1, cy=820, en=30, cn=36, hz=(960, 480, 1100))
         source(cv, '谷歌 2004 年 S-1，创始人信脚注 1；伯克希尔《股东手册》（An Owner’s Manual）', a, y=1462)
     t0, t1 = win('c1c')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('双层股权：创始人握住投票权（示意）', W / 2, 400, 34, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 630, 560, 500)
+        cv.text('双层股权：创始人握住投票权（示意）', CX, 400, 34, 'sans_med', col=CREAM, a=a)
         p = eo((t - t0 - 0.3) / 1.0)
         for j, (lb, share, col) in enumerate([('A 类股（公众）', 0.25, GREY), ('B 类股（创始人与高管）', 0.75, GOLD)]):
             y = 560 + j * 130
@@ -447,6 +511,7 @@ def shot_ch1(cv, t):
     t0, t1 = win('c1d')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         photo_win(cv, 'omaha_river', t, t0, t1, cap='奥马哈', focus=(0.5, 0.55))
         for j, nm in enumerate(['施密特', '佩奇', '布林']):
             tag(cv, nm, t, WT('c1d', nm), 260 + j * 280, 930, 34, GOLD, a)
@@ -454,7 +519,8 @@ def shot_ch1(cv, t):
     t0, t1 = win('c1e')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('GEICO（伯克希尔旗下保险公司）', W / 2, 380, 34, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 630, 560, 480)
+        cv.text('GEICO（伯克希尔旗下保险公司）', CX, 380, 34, 'sans_med', col=CREAM, a=a)
         search_box(cv, t, t0, t1, 520, '车险报价', t0 + 0.4, a)
         for k in range(3):
             y = 660 + k * 70; kk = eo((t - t0 - 1.0 - k * 0.3) / 0.4)
@@ -463,10 +529,11 @@ def shot_ch1(cv, t):
                     col=GOLD_L if k == 0 else GREY, a=a * kk, anchor='l')
         note(cv, '示意画面', 880, a * 0.8, 20)
         qcard(cv, 'qmystery0', t, WT('c1e', '巴菲特说') - 0.4, t1, cy=1150, en=30, cn=36)
-    t0, t1 = S('c1f') - 0.3, CH['tk_ch1'][0]
-    a = env(t, t0, t1, 0.4, 0.3)
+    t0, t1 = S('c1f') - HV(0.3, 0.55), CH['tk_ch1'][0]
+    a = env(t, t0, t1, HV(0.4, 0.25), HV(0.3, 0.2))          # 横版：早进快出，图上说明读得完
     if a > 0:
         p = eo((t - t0) / 2.4)
+        pin(cv, CX, 1030, 560, 530)
         xs = np.linspace(0, p, 60)
         pts = [(140 + 800 * x, 1180 - 460 * x ** 1.7) for x in xs]
         # 曲线下的渐变面积
@@ -477,12 +544,14 @@ def shot_ch1(cv, t):
         hx, hy = pts[-1]
         cv.glow_dot((hx, hy), 14, GOLD_L, a); cv.glow_dot((hx, hy), 40, GOLD, a * 0.5)
         cv.poly([(140, 1180), (140 + 800 * p, 1180)], GREY, a, 4)
-        cv.text('谷歌的生意', hx - 20, hy - 44, 32, 'sans_bold', col=GOLD_L, a=a * p, anchor='r', shadow=0.7)
-        cv.text('伯克希尔的谷歌持仓：0', 940, 1230, 30, 'sans_med', col=GREY, a=a * p, anchor='r')
+        pt = HV(p, eo((t - t0) / 0.6))          # 横版：说明文字先于曲线到位，读得完
+        cv.text('谷歌的生意', hx - 20, hy - 44, 32, 'sans_bold', col=GOLD_L, a=a * pt, anchor='r', shadow=0.7)
+        cv.text('伯克希尔的谷歌持仓：0', 940, 1230, 30, 'sans_med', col=GREY, a=a * pt, anchor='r')
         for yr, x in (('2004', 0.0), ('2017', 1.0)):
             cv.text(yr, 140 + 800 * x, 1280, 26, 'oswald', col=GREY, a=a * p)
         note(cv, '示意', 1330, a * 0.7, 20)
-        big_q(cv, t, '可他，没有买。', 480, S('c1f'), 66, a)
+        pin(cv, CX, 480, RCX, 480)
+        big_q(cv, t, '可他，没有买。', 480, rd(S('c1f'), '可他，没有买。', t1 - 0.3), 66, a)
 
 
 # ======================================================================== 第二章：我搞砸了
@@ -490,12 +559,13 @@ def shot_ch2(cv, t):
     t0, t1 = win('c2a')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        pin(cv, CX, 675, 560, 500)
         search_box(cv, t, t0, t1, 470, '车险', t0 + 0.3, a, click_t=WT('c2a', '随手点一下'))
         tc = WT('c2a', '随手点一下')
         n = int(cl((t - tc) / 0.45, 0, 6))
         if t >= tc:
-            cv.text(f'${10.5 * max(n, 1):,.0f}', W / 2, 720, 130, 'sans_bold', gold=True, a=a, glow=0.3)
-            cv.text(f'点击 × {max(n, 1)}', W / 2, 820, 30, 'sans_light', col=GREY, a=a)
+            cv.text(f'${10.5 * max(n, 1):,.0f}', CX, 720, 130, 'sans_bold', gold=True, a=a, glow=0.3)
+            cv.text(f'点击 × {max(n, 1)}', CX, 820, 30, 'sans_light', col=GREY, a=a)
         note(cv, '示意：每次点击约 10–11 美元（巴菲特 2017 年回忆）', 880, a * 0.8, 22)
         qcard(cv, 'qbucks', t, WT('c2a', '巴菲特回忆') - 0.3, t1, cy=1150, en=28, cn=34)
     t0, t1 = win('c2b')
@@ -503,38 +573,45 @@ def shot_ch2(cv, t):
     if a > 0:
         p = eo((t - t0 - 0.2) / 1.6)
         x0, x1, y0, y1 = 160, 920, 420, 820
+        pin(cv, CX, 640, 560, 500)
         cv.line((x0, y1), (x1, y1), DIM, a, 2); cv.line((x0, y0), (x0, y1), DIM, a, 2)
         xs = np.linspace(0, 1, 60) * p
         cv.poly(np.stack([x0 + xs * (x1 - x0), y1 - (y1 - y0) * xs ** 1.4], 1), GOLD_L, a, 4)
         cv.poly(np.stack([x0 + xs * (x1 - x0), y1 - 10 - 6 * xs], 1), BLUE_L, a, 4)
-        cv.text('广告收入', x1, y0 - 10, 28, 'sans_bold', col=GOLD_L, a=a * p, anchor='r')
+        if HZ: cv.text('广告收入', x1 + 18, y0, 28, 'sans_bold', col=GOLD_L, a=a * p, anchor='l')      # 横版：终点标签放在终点右侧
+        else: cv.text('广告收入', x1, y0 - 10, 28, 'sans_bold', col=GOLD_L, a=a * p, anchor='r')
         cv.text('每多一次广告的成本', x1, y1 - 50, 26, 'sans_med', col=BLUE_L, a=a * p, anchor='r')
         note(cv, '示意 · 这是巴菲特的看法；谷歌实际还要支付流量获取成本', 870, a * 0.8, 22)
         qcard(cv, 'qincr', t, WT('c2b', 'GEICO 付了') - 0.3, t1, cy=1150, en=30, cn=36)
     t0, t1 = win('c2c')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         photo_win(cv, 'buffett_2015', t, t0, t1, focus=(0.5, 0.3), cap='巴菲特 · 2015')
         qcard(cv, 'qblew', t, WT('c2c', '可我搞砸了') - 0.6, t1, cy=1130, en=44, cn=44)
-        tag(cv, '2017 年股东大会', t, t0 + 0.4, W / 2, 945, 26, GOLD, a)
+        tag(cv, '2017 年股东大会', t, t0 + 0.4, CX, 945, 26, GOLD, a)
     t0, t1 = win('c2d')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('查理·芒格', W / 2, 420, 54, 'serif_black', gold=True, a=a)
-        cv.text('CHARLIE MUNGER · 1924–2023', W / 2, 490, 24, 'corm', col=GOLD, a=a, track=0.25)
-        tag(cv, '2017 年股东大会', t, t0 + 0.4, W / 2, 570, 26, GOLD, a)
+        pin(cv, CX, 495, 560, 470)
+        cv.text('查理·芒格', CX, 420, 54, 'serif_black', gold=True, a=a)
+        cv.text('CHARLIE MUNGER · 1924–2023', CX, 490, 24, 'corm', col=GOLD, a=a, track=0.25)
+        tag(cv, '2017 年股东大会', t, t0 + 0.4, CX, 570, 26, GOLD, a)
         qcard(cv, 'qmunger17', t, t0 + 0.3, t1, cy=920, en=32, cn=38)
     t0, t1 = win('c2e')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         tm = WT('c2e', '又过了一年')
-        tag(cv, '2018', t, t0 + 0.2, W / 2, 400, 30, GOLD, a * (1 - eo((t - tm + 0.4) / 0.4)))
-        qcard(cv, 'qwrong', t, t0 + 0.2, tm - 0.1, cy=760, en=40, cn=42)
-        tag(cv, '2019', t, tm, W / 2, 900, 30, GOLD, a)
-        qcard(cv, 'qthumbs', t, tm - 0.1, t1, cy=1160, en=40, cn=42)
+        pin(cv, CX, 400, 520, 190)
+        tag(cv, '2018', t, t0 + 0.2, CX, 400, 30, GOLD, a * (1 - eo((t - tm + 0.4) / 0.4)))
+        qcard(cv, 'qwrong', t, t0 + 0.2, tm - 0.1, cy=760, en=40, cn=42, hz=(520, 520, 860))
+        pin(cv, CX, 900, 1420, 190)
+        tag(cv, '2019', t, tm, CX, 900, 30, GOLD, a)
+        qcard(cv, 'qthumbs', t, tm - 0.1, t1, cy=1160, en=40, cn=42, hz=(1420, 520, 860))
     t0, t1 = S('c2f') - 0.3, CH['tk_ch2'][0]
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
+        pin(cv, CX, 770, 960, 510)
         search_box(cv, t, t0, t1, 760, '', t0, a)
         big_q(cv, t, '看得懂，也认了错', 560, S('c2f'), 54, a, col=CREAM)
         big_q(cv, t, '当年为什么没有出手？', 980, WT('c2f', '原因'), 60, a)
@@ -548,25 +625,35 @@ def shot_ch3(cv, t):
     t0, t1 = win('c3a')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        tag(cv, '2018 年股东大会', t, t0 + 0.2, W / 2, 380, 28, GOLD, a)
+        pin(cv, CX, 425, RCX, 330)
+        tag(cv, '2018 年股东大会', t, t0 + 0.2, CX, 380, 28, GOLD, a)
         tg = WT('c3a', '比尔·盖茨')
         k = eo((t - tg) / 0.8)
-        ka = eo((t - WT('c3a', 'AltaVista') + 0.3) / 0.6)
+        ka = eo((t - rd(WT('c3a', 'AltaVista') - 0.3, '1990 年代 · 他用的搜索引擎', tg, 0.6)) / 0.6)
+        kp = eo((t - rd(tg, '比尔·盖茨：换成这个吧', t1 - 0.4, 0.8)) / 0.8)
         # 浏览器：先是 AltaVista，盖茨的建议之后切到 Google（地址栏文字示意）
         bw_, bh_ = 900, 560
         sl = 60 * (1 - eo((t - t0) / 0.7))
-        browser(cv, t, W / 2, 800 + sl, bw_, bh_, a * (1 - k), 'www.altavista.com', body_a=0.35 + 0.65 * ka)
+        pin(cv, CX, 820, 560, 500)
+        k1, k2 = HV((1 - k, k), (1 - cl(k * 2), cl(k * 2 - 1)))     # 横版：两个浏览器先出后入，不叠在一起
+        browser(cv, t, CX, 800 + sl, bw_, bh_, a * k1, 'www.altavista.com', body_a=0.35 + 0.65 * ka)
         if k > 0:
-            browser(cv, t, W / 2 + 40 * (1 - k), 850, bw_, bh_, a * k, 'www.google.com')
-            cv.rrect(W / 2 - 300, 1170, W / 2 + 300, 1250, 40, C(30, 40, 60), a * k * 0.95)
-            cv.text('比尔·盖茨：换成这个吧', W / 2, 1210, 34, 'sans_med', col=BLUE_L, a=a * k)
-        cv.text('1990 年代 · 他用的搜索引擎', W / 2, 470, 34, 'sans_med', col=CREAM, a=a * ka * (1 - k))
+            browser(cv, t, CX + 40 * (1 - k), 850, bw_, bh_, a * k2, 'www.google.com')
+        kp = HV(k, kp)
+        if kp > 0:
+            pin(cv, CX, 1210, RCX, 520)
+            cv.rrect(CX - 300, 1170, CX + 300, 1250, 40, C(30, 40, 60), a * kp * 0.95)
+            cv.text('比尔·盖茨：换成这个吧', CX, 1210, 34, 'sans_med', col=BLUE_L, a=a * kp)
+        pin(cv, CX, 425, RCX, 330)
+        cv.text('1990 年代 · 他用的搜索引擎', CX, 470, 34, 'sans_med', col=CREAM, a=a * ka * (1 - k))
+        pin(cv, CX, 1300, RCX, 760)
         note(cv, '示意：自绘线框，非真实网页与商标', 1300, a * 0.7, 20)
         source(cv, '2018 年伯克希尔股东大会，CNBC 编辑版文字稿', a, y=1462)
     t0, t1 = win('c3b')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         p = cl((t - t0) / max(WT('c3b', '也正因为') - t0, 0.1))
+        pin(cv, CX, 680, 560, 480)
         vals = [0.9 - 0.5 * p, 0.6 - 0.25 * p, 0.5 - 0.2 * p, 0.7 - 0.1 * p, 0.3 + 0.7 * p]
         for j, (nm, v) in enumerate(zip(ENGINES, vals)):
             y = 440 + j * 80
@@ -583,7 +670,8 @@ def shot_ch3(cv, t):
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         # 示意：行业利润池——竞争者越来越多，每家分到的越来越少，整个池子也在缩小
-        cx, cy, R0 = W / 2, 610, 190
+        cx, cy, R0 = CX, 610, 190
+        pin(cv, CX, 640, 560, 470)
         tn = WT('c3c', '竞争者'); tk = WT('c3c', '谁都赚不到')
         n = 1 + int(4 * cl((t - tn + 0.3) / max(WT('c3c', '四五家') - tn + 0.6, 0.5)))
         shrink = eo((t - tk) / 1.4)
@@ -611,6 +699,7 @@ def shot_ch3(cv, t):
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         p = eo((t - t0) / 0.9); p2 = eo((t - WT('c3d', '确信') + 0.2) / 0.9)
+        pin(cv, CX, 785, 960, 500)
         # 左：今天——清晰、明亮的上升台阶
         cv.rrect(80, 420, 520, 960, 22, C(34, 30, 24), a * p)
         cv.rrect(80, 420, 520, 960, 22, GOLD, a * p * 0.8, fill=False, th=2, glow=0.15)
@@ -627,23 +716,28 @@ def shot_ch3(cv, t):
         for j in range(6):
             pts = [(600 + 360 * x, 880 - 220 * x + (j - 2.5) * 70 * x ** 1.5 + 14 * math.sin(x * 7 + t * 1.2 + j)) for x in np.linspace(0, 1, 30)]
             cv.poly(pts, [GOLD, BLUE_L, GREY, RED, CREAM, GREY][j], a * p2 * (0.75 - 0.08 * j), 3)
-        cv.text('?', 780, 690, 120, 'serif_black', col=GOLD_L, a=a * p2 * 0.45, glow=0.2)
+        cv.text('?', 780, HV(690, 620), HV(120, 90), 'serif_black', col=GOLD_L, a=a * p2 * 0.45, glow=0.2)
         big_q(cv, t, '是两回事', 1130, WT('c3d', '是两回事'), 76, a)
     t0, t1 = win('c3e')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('GOOGL 股价（拆股调整）', W / 2, 380, 34, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 380, RCX, 330)
+        cv.text('GOOGL 股价（拆股调整）', CX, 380, 34, 'sans_med', col=CREAM, a=a)
         items = [('2017-05-05 收盘', 47.51, t0 + 0.5, GREY, '说“我搞砸了”时'),
-                 ('2025 年三季度均价', 209.46, WT('c3e', '209'), GOLD, '伯克希尔第一次买进')]
+                 ('2025 年三季度均价', 209.46, rd(WT('c3e', '209'), '2025 年三季度均价', t1 - 0.4, 0.4), GOLD, '伯克希尔第一次买进')]
+        pin(cv, CX, 870, 560, 500, s=0.85)
         vbars(cv, t, items, a, x0=200, x1=880, base=1220, hmax=640, fmt=lambda v: f'${v:,.1f}' if v < 100 else f'${v:,.0f}', size=52, lab=26)
-        tag(cv, '× 4.4', t, WT('c3e', '四倍多'), W / 2, 560, 44, GOLD, a)
+        pin(cv, CX, 560, RCX, 460)
+        tag(cv, '× 4.4', t, rd(WT('c3e', '四倍多'), '× 4.4', t1 - 0.4, 0.4), CX, 560, 44, GOLD, a)
+        pin(cv, CX, 1320, RCX, 580)
         note(cv, '股价倍数不等于估值倍数，同期利润也在增长', 1320, a * 0.85, 22)
         source(cv, 'Yahoo Finance 日线收盘价（GOOGL，拆股调整）；三季度均价为日均收盘', a, y=1462)
     t0, t1 = S('c3f') - 0.3, CH['tk_ch3'][0]
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
-        ticket(cv, t, W / 2, 800, a, price_old='$47', price_new='$209', strike_t=t0 + 0.8)
-        big_q(cv, t, '可伯克希尔还是买了', 1100, WT('c3f', '还是买了'), 62, a)
+        pin(cv, CX, 950, 960, 500)
+        ticket(cv, t, CX, 800, a, price_old='$47', price_new='$209', strike_t=t0 + 0.8)
+        big_q(cv, t, '可伯克希尔还是买了', 1100, rd(WT('c3f', '还是买了'), '可伯克希尔还是买了', t1 - 0.3), 62, a)
 
 
 # ======================================================================== 第四章：是谁拍的板
@@ -651,13 +745,14 @@ def shot_ch4(cv, t):
     t0, t1 = win('c4a')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('SEC 13F · 2025-09-30 · BERKSHIRE HATHAWAY', W / 2, 380, 26, 'corm', col=GOLD, a=a, track=0.12)
+        pin(cv, CX, 570, 560, 400)
+        cv.text('SEC 13F · 2025-09-30 · BERKSHIRE HATHAWAY', CX, 380, 26, 'corm', col=GOLD, a=a, track=0.12)
         kt = eo((t - t0 - 0.2) / 0.6)
         cv.text('NAME OF ISSUER', 150, 460, 22, 'mono', col=GREY, a=a * kt, anchor='l')
         cv.text('SHARES', 760, 460, 22, 'mono', col=GREY, a=a * kt, anchor='r')
         cv.text('VALUE', 930, 460, 22, 'mono', col=GREY, a=a * kt, anchor='r')
         cv.line((120, 492), (120 + 840 * kt, 492), GOLD_D, a, 2)
-        rows = [('ALPHABET INC CL A', '17,846,142', '$4,338M', WT('c4a', '1785')), ('APPLE INC', '减持', '', WT('c4a', '减持苹果'))]
+        rows = [('ALPHABET INC CL A', '17,846,142', '$4,338M', WT('c4a', '1785')), ('APPLE INC', '减持', '', rd(WT('c4a', '减持苹果'), 'APPLE INC', t1 - 0.4, 0.3))]
         for j, (nm, sh_, v, ts) in enumerate(rows):
             k = eo((t - ts + 0.2) / 0.5)
             k0 = eo((t - t0 - 0.4 - j * 0.15) / 0.5)
@@ -667,24 +762,27 @@ def shot_ch4(cv, t):
                 cv.rrect(120, y - 42, 960, y + 42, 8, GOLD_L if j == 0 else RED, a * k * 0.7, fill=False, th=2, glow=0.25)
                 if 0 < t - ts + 0.2 < 0.9: cv.glow_dot((120 + 840 * eio((t - ts + 0.2) / 0.9), y - 42), 22, GOLD_L, a * 0.8)
             cv.text(nm, 150, y, 30, 'mono', col=GOLD_L if j == 0 else CREAM, a=a * k0 * (0.35 + 0.65 * k), anchor='l')
-            cv.text(sh_, 760, y, 30, 'mono', col=GOLD_L if j == 0 else RED, a=a * k, anchor='r')
+            cv.text(sh_, 760, y, 30, 'mono' if j == 0 else 'sans_bold', col=GOLD_L if j == 0 else RED, a=a * k, anchor='r')     # “减持”是中文，等宽字体里没有这两个字（会显示成方块）
             cv.text(v, 930, y, 26, 'mono', col=GREY, a=a * k, anchor='r')
             if j == 0: tag(cv, 'NEW · 新建仓', t, ts + 0.3, 960, y + 84, 22, GOLD, a, anchor='r')
         tn = WT('c4a', '43')
+        pin(cv, CX, 1060, RCX, 470)
         big_num(cv, t, tn, '≈ $43 亿', 1010, size=110, a=a)
-        cv.text('三季度新买入 · 季末市值', W / 2, 1120, 30, 'sans_light', col=CREAM, a=a * eo((t - tn - 0.3) / 0.5), shadow=0.7)
+        cv.text('三季度新买入 · 季末市值', CX, 1120, 30, 'sans_light', col=CREAM, a=a * eo((t - tn - 0.3) / 0.5), shadow=0.7)
         source(cv, '伯克希尔 2025 年三季度 13F（2025-11-14 提交）', a, y=1462)
     t0, t1 = win('c4b')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('谁做的决定？', W / 2, 400, 60, 'serif_black', gold=True, a=a)
+        pin(cv, CX, 690, 960, 500)
+        cv.text('谁做的决定？', CX, 400, 60, 'serif_black', gold=True, a=a)
         for j, (nm, ts) in enumerate([('巴菲特本人', WT('c4b', '巴菲特本人')), ('接班人阿贝尔', WT('c4b', '阿贝尔')),
                                       ('投资经理', WT('c4b', '投资经理'))]):
-            k = eo((t - ts + 0.15) / 0.4)
+            k = eo((t - rd(ts, nm, t1 - 0.4, 0.25) + 0.15) / 0.4)
             x = 220 + j * 320
             cv.circle((x, 720), 90, GOLD if k > 0.5 else DIM, a, 3)
             cv.circle((x, 690), 32, GREY, a * k, 3); cv.arc((x, 790), 58, math.pi, 2 * math.pi, GREY, a * k, 3)
-            cv.text('?', x, 720, 70, 'serif_black', col=GOLD_L, a=a * k * 0.5)
+            if HZ: cv.text('?', x + 95, 625, 44, 'serif_black', col=GOLD_L, a=a * k * 0.7)     # 横版：问号挂在圆外，不压人形线
+            else: cv.text('?', x, 720, 70, 'serif_black', col=GOLD_L, a=a * k * 0.5)
             cv.text(nm, x, 860, 30, 'sans_med', col=CREAM, a=a * k)
         note(cv, '“这是巴菲特卸任 CEO 前的最后一份持仓报告”', 980, a, 26, col=CREAM)
         source(cv, 'Fortune 2025-11-15：不清楚是巴菲特、阿贝尔还是其他人做的决定', a, y=1462)
@@ -692,21 +790,27 @@ def shot_ch4(cv, t):
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         ti = WT('c4c', '是我发起的')
+        winb(cv)
         seq(cv, t, t0, t1, ['c_two_a', 'c_initiated', 'c_approve'], h=430)
-        tag(cv, '2026 年 7 月 15 日 · CNBC 专访', t, t0 + 0.3, W / 2, 870, 26, GOLD, a)
+        tag(cv, '2026 年 7 月 15 日 · CNBC 专访', t, t0 + 0.3, CX, 870, 26, GOLD, a)
         qcard(cv, 'qinit', t, ti - 0.5, t1, cy=1160, en=34, cn=44, typing=1.0)
         if ti - 0.1 <= t <= ti + 1.2:
-            cv.glow_dot((W / 2, 1160), 420 * eo((t - ti) / 0.3), GOLD, 0.35 * (1 - eo((t - ti - 0.3) / 0.9)) * a)
+            pin(cv, CX, 1160, RCX, 490)
+            cv.glow_dot((CX, 1160), 420 * eo((t - ti) / 0.3), GOLD, 0.35 * (1 - eo((t - ti - 0.3) / 0.9)) * a)
     t0, t1 = win('c4d')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         photo_win(cv, 'buffett_ku', t, t0, t1, focus=(0.55, 0.35), cap='巴菲特 · 2005')
+        pin(cv, CX, 1170, RCX, 470)
         big_num(cv, t, S('c4d') + 0.6, '95 岁', 1060, size=160, a=a, sub='2025 年 · 第一笔谷歌')
         big_q(cv, t, '最后来补这张票的，还是他自己', 1330, WT('c4d', '最后来补'), 44, a, col=CREAM)
     t0, t1 = win('c4e')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['e_abel', 'c_approve', 'e_brk2026'], h=430, cap=None)
+        pin(cv, CX, 1180, RCX, 480)
         kb = 1.0
         for j, (lb, v, ts) in enumerate([('2025-09-30', 1785, t0 + 0.3), ('2026-03-31', 5784, WT('c4e', '继续加仓'))]):
             e = eexp((t - ts) / 1.0)
@@ -720,32 +824,37 @@ def shot_ch4(cv, t):
     t0, t1 = win('c4e2')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['c_approve'], h=470)
         qcard(cv, 'qapprove', t, WT('c4e2', '阿贝尔不赞成') - 0.5, t1, cy=1170, en=30, cn=38)
         source(cv, 'CNBC 专访 2026-07-15', a, y=1462)
     t0, t1 = win('c4f')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['e_abel'], h=470, cap='阿贝尔')
+        pin(cv, CX, 1170, RCX, 480)
         tr = WT('c4f', '一个周日')
         if t >= tr:
             for k in range(3):
                 rr = ((t - tr) * 1.2 + k / 3) % 1
-                cv.circle((W / 2, 1000), 50 + 110 * rr, GOLD, a * (1 - rr) * 0.8, 3)
-            cv.text('周日早上', W / 2, 1000, 34, 'sans_bold', col=CREAM, a=a)
+                cv.circle((CX, 1000), 50 + 110 * rr, GOLD, a * (1 - rr) * 0.8, 3)
+            cv.text('周日早上', CX, 1000, 34, 'sans_bold', col=CREAM, a=a)
         big_num(cv, t, WT('c4f', '100'), '$100 亿？', 1260, size=100, a=a)
-        cv.text('“10 billion and more”', W / 2, 1350, 26, 'corm', col=CREAM, a=a * eo((t - WT('c4f', '100') - 0.4) / 0.5))
+        cv.text('“10 billion and more”', CX, 1350, 26, 'corm', col=CREAM, a=a * eo((t - rd(WT('c4f', '100') + 0.4, '“10 billion and more”', t1 - 0.4)) / 0.5))
         source(cv, '阿贝尔 CNBC 专访 2026-09-02', a, y=1462)
     t0, t1 = win('c4g')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         tm = WT('c4g', '6 月 1 日')
-        qcard(cv, 'qabel65', t, t0 + 0.2, tm - 0.1, cy=760, en=30, cn=36)
+        qcard(cv, 'qabel65', t, t0 + 0.2, tm - 0.1, cy=760, en=30, cn=36, hz=(560, 480, 1000))
+        pin(cv, CX, 700, 560, 470)
         doc_page(cv, t, tm - 0.2, t1, 'ALPHABET · PRESS RELEASE · JUNE 1, 2026',
                  ['Alphabet has reached an agreement to sell', '$10 billion of stock to Berkshire Hathaway Inc.',
                   'in a private placement'], cy=700, w=960, size=30, hl='$10 billion of stock to Berkshire Hathaway Inc.',
                  hl_t=WT('c4g', '出资'), a=a)
-        k = eo((t - WT('c4g', '新发行的股票') + 0.2) / 0.5)
+        k = eo((t - rd(WT('c4g', '新发行的股票') - 0.2, 'A、C 类各 50 亿美元 · 2026 年 6 月 4 日完成', t1 - 0.4)) / 0.5)
+        pin(cv, CX, 1190, RCX, 470, s=0.92)
         if k > 0:
             for j, (cls, sh_, px) in enumerate([('A 类', '1,421 万股', '$351.81'), ('C 类', '1,436 万股', '$348.20')]):
                 y = 1080 + j * 110
@@ -758,7 +867,8 @@ def shot_ch4(cv, t):
     t0, t1 = win('c4g2')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('每股价格对比', W / 2, 420, 40, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 760, 960, 500)
+        cv.text('每股价格对比', CX, 420, 40, 'sans_med', col=CREAM, a=a)
         for j, (cls, pub, brk, d) in enumerate([('A 类', 355.20, 351.81, '−1.0%'), ('C 类', 351.80, 348.20, '−1.0%')]):
             y = 600 + j * 230; k = eo((t - t0 - 0.2 - j * 0.3) / 0.5)
             cv.text(cls, 150, y, 40, 'sans_bold', col=GOLD, a=a * k, anchor='l')
@@ -771,9 +881,10 @@ def shot_ch4(cv, t):
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         base = 1180; sc = 640 / 10598
+        pin(cv, CX, 820, 960, 505, s=0.82)
         segs = [('2026-03-31 持股', 5784, GOLD * 0.55, t0 + 0.2), ('定增', 2857, GOLD, t0 + 0.6), ('市场净买入', 1957, CREAM * 0.8, WT('c4h', '净买进'))]
         y = base
-        cv.text('伯克希尔的谷歌持股 · 2026 年二季度', W / 2, 400, 34, 'sans_med', col=CREAM, a=a)
+        cv.text('伯克希尔的谷歌持股 · 2026 年二季度', CX, 400, 34, 'sans_med', col=CREAM, a=a)
         for lb, v, col, ts in segs:
             e = eexp((t - ts) / 0.9)
             if e <= 0: continue
@@ -789,10 +900,12 @@ def shot_ch4(cv, t):
     t0, t1 = S('c4i') - 0.3, CH['tk_ch4'][0]
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
+        pin(cv, CX, 815, 960, 500)
         big_q(cv, t, '为什么偏偏在这时候出手？', 640, S('c4i'), 60, a)
         p = (t - WT('c4i', '尺子')) / 1.2
         if p > 0: ruler(cv, 140, 940, 900, a, p)
-        if p > 0.5: cv.text('巴菲特和芒格的尺子', W / 2, 990, 34, 'sans_med', col=GOLD_L, a=a * eo(p - 0.5))
+        kr = HV(eo(p - 0.5) if p > 0.5 else 0, eo((t - rd(WT('c4i', '尺子') + 0.6, '巴菲特和芒格的尺子', t1 - 0.3)) / 0.5))
+        if kr > 0: cv.text('巴菲特和芒格的尺子', CX, 990, 34, 'sans_med', col=GOLD_L, a=a * kr)
 
 
 # ======================================================================== 第五章：护城河还在吗
@@ -808,7 +921,7 @@ class Cam:
     """二维摄影机：世界坐标 → 屏幕坐标（缩放 z，注视点 cx, cy 落在屏幕 (W/2, sy)）"""
     def __init__(self, cx, cy, z, sy=830):
         self.cx, self.cy, self.z, self.sy = cx, cy, z, sy
-    def p(self, x, y): return (W / 2 + (x - self.cx) * self.z, self.sy + (y - self.cy) * self.z)
+    def p(self, x, y): return (CX + (x - self.cx) * self.z, self.sy + (y - self.cy) * self.z)
     def s(self, v): return v * self.z
 
 
@@ -883,9 +996,10 @@ def moat_machine(cv, t, cam, a, on, ai=0.0, durable=0.0):
         cv.rrect(X0, Y0, X1, Y1, Sz(48), GOLD_L if durable > 0 else ICE, a * k * 0.85, fill=False, th=3, glow=0.25 + 0.3 * durable)
         mx, my = P(x0 + 52, cy - 4)
         cv.circle((mx, my), Sz(15), ICE, a * k, max(2, int(Sz(3)))); cv.line(P(x0 + 63, cy + 8), P(x0 + 74, cy + 19), ICE, a * k, max(2, int(Sz(3))))
-        ph = (t * 0.32) % 1; qi = int(t * 0.32) % len(QUERIES); q = QUERIES[qi]
-        n = int(cl(ph / 0.45) * len(q))
-        cv.text(q[:n], *P(x0 + 100, cy), int(Sz(36)), 'sans_med', col=WHITE, a=a * k * (1 - eo((ph - 0.85) / 0.15)), anchor='l')
+        rate, ty_, te_ = HV((0.32, 0.45, 0.85), (0.27, 0.36, 0.88))     # 横版：打完字多停一会儿，读得完
+        ph = (t * rate) % 1; qi = int(t * rate) % len(QUERIES); q = QUERIES[qi]
+        n = int(cl(ph / ty_) * len(q))
+        cv.text(q[:n], *P(x0 + 100, cy), int(Sz(36)), 'sans_med', col=WHITE, a=a * k * (1 - eo((ph - te_) / (1 - te_))), anchor='l')
         if ph > 0.55 and ph < 0.62: cv.glow_dot(P(x1 - 60, cy), Sz(30), ICE, a * k * 0.6)
         cv.text('习惯', *P(540, 790), int(Sz(28)), 'sans_bold', col=GOLD_L if durable > 0 else ICE, a=a * k, shadow=0.8)
     # —— 广告竞价
@@ -918,7 +1032,7 @@ def moat_machine(cv, t, cam, a, on, ai=0.0, durable=0.0):
             X0, Y0 = P(bx - 110, yy - 10); X1, Y1 = P(bx - 110 + [190, 160, 120][j], yy + 10)
             cv.rrect(X0, Y0, X1, Y1, Sz(8), [ICE, SKY * 0.8, GREY * 0.7][j], a * k * 0.85)
             cv.text(f'{r + 1}', *P(bx + 120, yy), int(Sz(20)), 'oswald', col=GREY, a=a * k)
-        flow(cv, cam, t, (230, 888), (226, 760), (296, 716), ICE, a * k, n=6, speed=0.5, label='更好的结果', lab_off=(-82, 6),
+        flow(cv, cam, t, (230, 888), (226, 760), (296, 716), ICE, a * k, n=6, speed=0.5, label='更好的结果', lab_off=HV((-82, 6), (-104, 6)),
              lab_u=0.45, grow=eo(k * 1.5 - 0.2))
     # —— 算力底座
     k = on.get('compute', 0)
@@ -934,9 +1048,9 @@ def moat_machine(cv, t, cam, a, on, ai=0.0, durable=0.0):
                 lit = 0.5 + 0.5 * math.sin(t * 3.1 + i * 0.9 + j * 2.1)
                 cv.rect(X0, Y0, X1, Y1, C(40, 70, 110) * (0.6 + 0.6 * lit), a * k * eo(k * 3 - i * 0.12))
                 cv.glow_dot(P(cx_, cy_), Sz(3), ICE, a * k * lit * 0.8)
-        flow(cv, cam, t, (850, 1112), (850, 1200), (790, 1224), GOLD, a * k, n=6, speed=0.5, label='收入再投入', lab_off=(40, -44),
+        flow(cv, cam, t, (850, 1112), (850, 1200), (790, 1224), GOLD, a * k, n=6, speed=0.5, label='收入再投入', lab_off=HV((40, -44), (100, -8)),
              grow=eo(k * 1.5 - 0.1))
-        flow(cv, cam, t, (290, 1224), (226, 1200), (230, 1112), SKY, a * k, n=6, speed=0.5, label='更强的模型', lab_off=(-40, -44),
+        flow(cv, cam, t, (290, 1224), (226, 1200), (230, 1112), SKY, a * k, n=6, speed=0.5, label='更强的模型', lab_off=HV((-40, -44), (-104, -4)),
              grow=eo(k * 1.5 - 0.4))
     # —— AI：双刃剑（入口与搜索框之间多出一个节点）
     if ai > 0:
@@ -957,6 +1071,8 @@ def clip_snap(cv):
 def clip_band(cv, snap, top=(225, 300), bot=(1300, 1350)):
     """只对快照之后画上的内容（机器）做上下柔和裁切：nav 之下、信息条之上，背景不受影响"""
     y = np.arange(H, dtype=np.float32)
+    k_, _, ty_ = cv.T                                 # 横版：上下裁切带随版块变换换算到屏幕行
+    top = (top[0] * k_ + ty_, top[1] * k_ + ty_); bot = (bot[0] * k_ + ty_, bot[1] * k_ + ty_)
     f = np.minimum(np.clip((y - top[0]) / (top[1] - top[0]), 0, 1), np.clip((bot[1] - y) / (bot[1] - bot[0]), 0, 1))
     f = f ** 1.5
     i0, g0, u0 = snap
@@ -980,18 +1096,21 @@ def shot_ch5(cv, t):
     t0, t1 = win('m1')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        pin(cv, CX, 470, RCX, 255, s=0.8)
         doc_page(cv, t, t0, t1, 'BERKSHIRE HATHAWAY · CHAIRMAN’S LETTER · 2007',
                  ['Businesses – The Great, the Good', 'and the Gruesome'], cy=470, w=900, size=36, font='playfair', a=a)
-        castle(cv, t, W / 2, 850, 0.75, a * eo((t - t0 - 0.8) / 0.8))
+        pin(cv, CX, 850, 540, 510, s=0.85)
+        castle(cv, t, CX, 850, 0.75, a * eo((t - t0 - 0.8) / 0.8))
         k = eo((t - WT('m1', '一次又一次')) / 0.5)
-        if k > 0: siege(cv, t, W / 2, 850, 0.75, a * k * 0.7, WT('m1', '一次又一次'))
-        qcard(cv, 'qmoat07', t, WT('m1', '真正伟大') - 0.4, t1, cy=1220, en=28, cn=34)
+        if k > 0: siege(cv, t, CX, 850, 0.75, a * k * 0.7, WT('m1', '一次又一次'))
+        qcard(cv, 'qmoat07', t, WT('m1', '真正伟大') - 0.4, t1, cy=1220, en=28, cn=34, hz=(RCX, 640, 720))
     t0, t1 = win('m2')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        qcard(cv, 'qask', t, t0 + 0.1, t1, cy=820, en=36, cn=40, typing=1.8)
-        k = eo((t - WT('m2', '谷歌') + 0.1) / 0.5)
-        if k > 0: cv.text('Google', W / 2, 1180, 90, 'playfair', col=GOLD_L, a=a * k, glow=0.35)
+        qcard(cv, 'qask', t, t0 + 0.1, t1, cy=820, en=36, cn=40, typing=1.8, hz=(960, 420, 1100))
+        pin(cv, CX, 1180, 960, 770)
+        k = eo((t - rd(WT('m2', '谷歌') - 0.1, 'Google', t1 - 0.4)) / 0.5)
+        if k > 0: cv.text('Google', CX, 1180, 90, 'playfair', col=GOLD_L, a=a * k, glow=0.35)
         source(cv, '伯克希尔 2007 年致股东信', a, y=1462)
     # 护城河机器：m5–m9c 一个连续镜头（m6 时机器退到背景，前景是判决书）
     t0, t1 = S('m5') - 0.4, E('m9c') + 0.6
@@ -1000,27 +1119,34 @@ def shot_ch5(cv, t):
         cam = moat_cam(t)
         on = dict(search=eo((t - S('m5') + 0.2) / 0.8), ads=eo((t - WT('m7', '广告主')) / 1.0),
                   entry=eo((t - WT('m8', '13 款')) / 1.4), tech=eo((t - S('m9')) / 1.0), compute=eo((t - S('m9b')) / 1.0))
-        dm = env(t, S('m6') - 0.2, S('m7') - 0.2, 0.5, 0.6)          # m6：机器压暗退后
+        dm = env(t, S('m6') - 0.2, S('m7') - 0.2 + HV(0, 0.5), 0.5, HV(0.6, 0.5))       # 横版：判决书与手机退场后机器才回来          # m6：机器压暗退后
         ai = eo((t - WT('m9c', '可如果')) / 1.0)
         snap = clip_snap(cv)
-        moat_machine(cv, t, cam, a * (1 - dm), on, ai=ai)
-        clip_band(cv, snap)
-        cv.text('示意', 1020, 1400, 20, 'sans_light', col=GREY, a=a * 0.7, anchor='r')
+        pin(cv, CX, 800, 580, 510, s=0.7)
+        cb = dict(top=HV((225, 300), (265, 330)), bot=HV((1300, 1350), (1290, 1336)))
+        with band_fade(cv, **cb):
+            moat_machine(cv, t, cam, a * (1 - dm), on, ai=ai)
+        clip_band(cv, snap, **cb)
+        with screen(cv):
+            cv.text('示意', *HV((1020, 1400), (1060, 860)), 20, 'sans_light', col=GREY, a=a * 0.7, anchor='r')
+        pin(cv, CX, 1320, RCX, 500)
         # 各段的数字：屏幕坐标，固定在画面下部的信息条里（不随镜头移动，避免与机器重叠）
         def info(ts, te):
             return env(t, ts, te, 0.35, 0.3) * a
-        p1 = info(WT('m5', '份额') - 0.3, S('m6') - 0.1)
+        p1 = info(rd(WT('m5', '份额') - 0.3, '全球搜索份额 · 2026 年 10 月 · 长期在九成上下', S('m6') - 0.4, 0.35), S('m6') - 0.1)
         if p1 > 0:
             big_num(cv, t, WT('m5', '份额'), '≈ 91%', 1250, size=110, a=p1)
-            cv.text('全球搜索份额 · 2026 年 10 月 · 长期在九成上下', W / 2, 1345, 26, 'sans_light', col=CREAM, a=p1, shadow=0.8)
+            cv.text('全球搜索份额 · 2026 年 10 月 · 长期在九成上下', CX, 1345, 26, 'sans_light', col=CREAM, a=p1, shadow=0.8)
             source(cv, 'StatCounter Global Stats（全平台、全球）', p1, y=1462)
         p2 = info(S('m6'), S('m7') - 0.2)
         if p2 > 0:
+            pin(cv, CX, 520, 960, 250)
             doc_page(cv, t, S('m6'), S('m7') - 0.2, 'U.S. v. GOOGLE LLC · D.D.C. · AUG 5, 2024',
                      ['Google is a monopolist, and it has acted', 'as one to maintain its monopoly.'], cy=520, w=960, size=32,
                      hl='Google is a monopolist', hl_t=WT('m6', '垄断者'), a=p2)
             # 示意：手机里的默认搜索位置，谷歌付钱给苹果
             kd = eo((t - WT('m6', '默认搜索') + 0.3) / 0.6) * p2
+            pin(cv, 620, 920, 640, 620)
             if kd > 0:
                 px, py, pw, ph_ = 300, 900, 230, 400
                 cv.rrect(px - pw / 2, py - ph_ / 2, px + pw / 2, py + ph_ / 2, 34, C(18, 22, 30), kd)
@@ -1043,39 +1169,44 @@ def shot_ch5(cv, t):
                     for i in range(6):
                         u = (t * 0.6 + i / 6) % 1
                         cv.glow_dot((lerp(px + 90, 630, u), py - 98 + math.sin(u * math.pi) * -30), 6, GOLD_L, k2 * math.sin(u * math.pi))
-            tag(cv, '2025：法院禁止这类独家协议（谷歌已上诉）', t, WT('m6', '2025'), W / 2, 1210, 28, GOLD, p2)
+            pin(cv, CX, 1210, RCX, 560)
+            tag(cv, '2025：法院禁止这类独家协议（谷歌已上诉）', t, rd(WT('m6', '2025'), '2025：法院禁止这类独家协议（谷歌已上诉）', S('m7') - 0.1, 0.4), CX, 1210, 28, GOLD, p2)
+            pin(cv, CX, 1320, RCX, 500)
             source(cv, 'Mehta 法官 2024-08-05 判决、2025-09-02 补救判决；苹果高管 Eddy Cue 庭审证词', p2, y=1462)
         p3 = info(WT('m7', 'GEICO') - 0.3, S('m8') - 0.1)
         if p3 > 0:
-            tag(cv, '$10–11 / 一次点击 · GEICO（巴菲特 2017 年回忆）', t, WT('m7', 'GEICO'), W / 2, 1390, 26, GOLD_L, p3)
+            tag(cv, '$10–11 / 一次点击 · GEICO（巴菲特 2017 年回忆）', t, WT('m7', 'GEICO'), CX, 1390, 26, GOLD_L, p3)
             source(cv, 'Alphabet 10-K（按点击计费）；Google Ads 帮助文档（广告竞价）；末句为本片解读', p3, y=1462)
         p4 = info(WT('m8', '13 款') - 0.2, S('m9') - 0.1)
         if p4 > 0:
-            tag(cv, '13 款产品 · 各超 10 亿用户', t, WT('m8', '13 款'), W / 2, 1390, 28, SKY, p4)
+            tag(cv, '13 款产品 · 各超 10 亿用户', t, WT('m8', '13 款'), CX, 1390, 28, SKY, p4)
             source(cv, 'Google I/O 2026 主题演讲（皮查伊）', p4, y=1462)
         p5 = info(WT('m9', '2025') - 0.3, S('m9b') - 0.1)
         if p5 > 0:
-            tag(cv, '2025 补救判决：共享部分搜索索引与用户交互数据', t, WT('m9', '2025'), W / 2, 1390, 26, ICE, p5)
+            tag(cv, '2025 补救判决：共享部分搜索索引与用户交互数据', t, WT('m9', '2025'), CX, 1390, 26, ICE, p5)
             source(cv, 'U.S. v. Google 2025-09-02 补救判决（remedies opinion）', p5, y=1462)
         p6 = info(WT('m9b', 'Gemini') - 0.3, S('m9c') - 0.1)
         if p6 > 0:
-            tag(cv, 'Gemini 应用 · 10 亿用户', t, WT('m9b', 'Gemini'), 300, 1390, 26, SKY, p6)
-            tag(cv, '云未履约合同 · $5,608 亿', t, WT('m9b', '5608'), 780, 1390, 26, GOLD_L, p6)
+            tag(cv, 'Gemini 应用 · 10 亿用户', t, rd(WT('m9b', 'Gemini'), 'Gemini 应用 · 10 亿用户', S('m9c') - 0.1, 0.4), *HV((300, 1390), (CX, 1360)), 26, SKY, p6)
+            tag(cv, '云未履约合同 · $5,608 亿', t, rd(WT('m9b', '5608'), '云未履约合同 · $5,608 亿', S('m9c') - 0.1, 0.4), *HV((780, 1390), (CX, 1440)), 26, GOLD_L, p6)
             source(cv, 'Alphabet 2026 年三季度 CEO 致辞；10-Q（Google Cloud remaining performance obligations）', p6, y=1462)
         p7 = info(S('m9c'), E('m9c') + 0.6)
         if p7 > 0:
-            tag(cv, '三季度搜索查询量增速：五年来最高', t, WT('m9c', '三季度'), W / 2, 1390, 26, ICE, p7)
+            tag(cv, '三季度搜索查询量增速：五年来最高', t, WT('m9c', '三季度'), CX, 1390, 26, ICE, p7)
             source(cv, 'Alphabet 2026 年三季度 CEO 致辞；“改写”为本片解读', p7, y=1462)
     t0, t1 = win('m10')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        castle(cv, t, W / 2, 800, 0.85, a, lit=[0, 1, 2, 3, 4], lit_t=[t0 - 2] * 5)
-        siege(cv, t, W / 2, 800, 0.85, a, t0 + 0.6)
-        tag(cv, '2018：会不会有人超过谷歌？', t, t0 + 0.2, W / 2, 1290, 30, CREAM, a)
-        tag(cv, '2026：专访的最后', t, WT('m10', '八年后'), W / 2, 1380, 30, GOLD, a)
+        pin(cv, CX, 800, 560, 500, s=0.85)
+        castle(cv, t, CX, 800, 0.85, a, lit=[0, 1, 2, 3, 4], lit_t=[t0 - 2] * 5)
+        siege(cv, t, CX, 800, 0.85, a, t0 + 0.6)
+        pin(cv, CX, 1335, RCX, 500)
+        tag(cv, '2018：会不会有人超过谷歌？', t, t0 + 0.2, CX, 1290, 30, CREAM, a)
+        tag(cv, '2026：专访的最后', t, WT('m10', '八年后'), CX, 1380, 30, GOLD, a)
     t0, t1 = win('m11')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['c_winner', 'c_quarter'], h=470)
         qcard(cv, 'qwinner', t, t0 + 0.4, t1, cy=1150, en=30, cn=36)
     # m12：原话卡 → 机器全景，标出“守住花钱不多”和“要年年重金投入”的部分
@@ -1083,24 +1214,32 @@ def shot_ch5(cv, t):
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
         tm = WT('m12', '习惯')
-        qcard(cv, 'qrebuilt', t, t0, tm + 0.1, cy=820, en=36, cn=40)
+        qcard(cv, 'qrebuilt', t, t0, tm + 0.1, cy=820, en=36, cn=40, hz=(960, 470, 1100))
         k = eo((t - tm + 0.2) / 0.8)
         if k > 0:
             cam = Cam(560, 840, 0.9, sy=790)
             dur = eo((t - tm) / 0.8)
             snap = clip_snap(cv)
-            moat_machine(cv, t, cam, a * k, dict(search=1, ads=1, entry=1, tech=1, compute=1), durable=dur)
-            clip_band(cv, snap, top=(225, 290), bot=(1290, 1325))
+            pin(cv, CX, 790, 580, 500, s=0.66)
+            cb = dict(top=HV((225, 290), (215, 270)), bot=HV((1290, 1325), (1310, 1350)))
+            with band_fade(cv, **cb):
+                moat_machine(cv, t, cam, a * k, dict(search=1, ads=1, entry=1, tech=1, compute=1), durable=dur)
+            clip_band(cv, snap, **cb)
             kg = eo((t - tm - 0.3) / 0.5)
-            cv.text('守住它们，花钱不多', W / 2, 270 + 0 * kg, 30, 'sans_bold', col=GOLD_L, a=a * k * kg, shadow=0.8)
+            cv.text('守住它们，花钱不多', CX, 270 + 0 * kg, 30, 'sans_bold', col=GOLD_L, a=a * k * kg, shadow=0.8)
             kr = eo((t - WT('m12', '算力') + 0.1) / 0.5)
             if kr > 0:
                 X, Y = cam.p(540, 1345)
                 cv.text('年年重金投入', X, Y + 20, 30, 'sans_bold', col=RED, a=a * kr, glow=0.15, shadow=0.8)
         kq = eo((t - WT('m12', '巴菲特更在意') + 0.1) / 0.5)
-        if kq > 0:
+        if kq > 0 and HZ:
+            place(cv, None)
+            cv.rrect(1110, 400, 1840, 620, 16, C(20, 18, 16), a * kq * 0.92)
+            cv.text('守住这条河要花多少钱？', RCX, 470, 36, 'serif_semi', col=GOLD_L, a=a * kq)
+            cv.text('还能不能一直赚到高回报？', RCX, 550, 36, 'serif_semi', col=GOLD_L, a=a * kq)
+        elif kq > 0:
             cv.rrect(90, 1330, 990, 1420, 16, C(20, 18, 16), a * kq * 0.92)
-            cv.text('守住这条河要花多少钱？还能不能一直赚到高回报？', W / 2, 1375, 32, 'serif_semi', col=GOLD_L, a=a * kq)
+            cv.text('守住这条河要花多少钱？还能不能一直赚到高回报？', CX, 1375, 32, 'serif_semi', col=GOLD_L, a=a * kq)
         source(cv, '伯克希尔 2007 年致股东信；“哪些部分花钱多”为本片解读', a, y=1462)
 
 
@@ -1109,20 +1248,24 @@ def shot_ch6(cv, t):
     t0, t1 = win('c5a')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['c_two_b'], h=470)
-        big_q(cv, t, '谷歌在伯克希尔，分量有多重？', 1150, WT('c5a', '分量'), 50, a)
+        pin(cv, CX, 1150, RCX, 480)
+        big_q(cv, t, '谷歌在伯克希尔，分量有多重？', 1150, rd(WT('c5a', '分量'), '谷歌在伯克希尔，分量有多重？', t1 - 0.4), 50, a)
     t0, t1 = win('c5a2')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['c_two_b', 'c_bnsf'], h=470)
+        pin(cv, CX, 1140, RCX, 480, s=0.8)
         k3 = eo((t - WT('c5a2', '排第三') + 0.2) / 0.5)
         if k3 > 0:
             cv.text('主持人：No.3', 300, 960, 36, 'sans_med', col=GREY, a=a * k3)
             cv.text('巴菲特：No.5–6', 780, 960, 36, 'sans_bold', col=GOLD_L, a=a * eo((t - WT('c5a2', '全部生意') + 0.2) / 0.5))
-            cv.line((W / 2, 925), (W / 2, 995), GOLD_D, a * k3, 2)
+            cv.line((CX, 925), (CX, 995), GOLD_D, a * k3, 2)
         k = eo((t - WT('c5a2', '全部生意') + 0.3) / 0.5)
         if k > 0:
-            cv.text('“所有生意”一起排', W / 2, 1110, 52, 'serif_black', gold=True, a=a * k, glow=0.2)
+            cv.text('“所有生意”一起排', CX, 1110, 52, 'serif_black', gold=True, a=a * k, glow=0.2)
             for j, nm in enumerate(['BNSF 铁路', '能源公司', 'GEICO …', '股票持仓']):
                 tag(cv, nm, t, WT('c5a2', '包括') + j * 0.3, 190 + j * 235, 1240, 28, GOLD if j < 3 else GREY, a * k)
             note(cv, '巴菲特在专访中自己举了伯灵顿北方铁路（BNSF）的例子', 1340, a * k, 22)
@@ -1130,37 +1273,45 @@ def shot_ch6(cv, t):
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         tm = WT('c5b', '美国运通')
+        pin(cv, CX, 790, 960, 510)
         big_q(cv, t, '巴菲特的尺子：资本回报', 470, t0 + 0.2, 52, a)
-        cv.text('资本回报率（巴菲特在专访中的说法）', W / 2, 620, 30, 'sans_med', col=CREAM, a=a * eo((t - tm) / 0.5))
+        cv.text('资本回报率（巴菲特在专访中的说法）', CX, 620, 30, 'sans_med', col=CREAM, a=a * eo((t - tm) / 0.5))
         hbar(cv, t, [('美国运通', 30, tm + 0.2, GOLD), ('多数银行', 13.5, WT('c5b', '普通银行'), GOLD * 0.5)], a,
              x0=330, x1=820, y0=780, dy=150, vmax=34, fmt=lambda v: '30%+' if v >= 30 else '13–14%', size=48, lab=36, hl=0)
-        tag(cv, '风险却不比银行大', t, WT('c5b', '冒的风险'), W / 2, 1110, 32, GOLD, a)
+        tag(cv, '风险却不比银行大', t, WT('c5b', '冒的风险'), CX, 1110, 32, GOLD, a)
         source(cv, 'CNBC 专访 2026-07-15（视频 3:43–4:08）', a, y=1462)
     t0, t1 = win('c5b2')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         photo_win(cv, 'treasury', t, t0, t1, cap='美国财政部大楼', focus=(0.5, 0.5))
         qcard(cv, 'qriskless', t, t0 + 0.2, t1, cy=1150, en=32, cn=40)
     t0, t1 = win('c5c')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        tag(cv, '2007：“Ask Microsoft or Google.”', t, t0 + 0.1, W / 2, 460, 30, GOLD, a)
+        pin(cv, CX, 460, 960, 175)
+        tag(cv, '2007：“Ask Microsoft or Google.”', t, t0 + 0.1, CX, 460, 30, GOLD, a)
+        pin(cv, CX, 925, 960, 500)
         kj = 1 - eo((t - WT('c5c', '如今') + 0.3) / 0.4)
         if kj > 0:
             big_q(cv, t, '不需要大笔资本的榜样', 820, t0 + 0.3, 64, a * kj)
             ruler(cv, 240, 840, 950, a * kj, (t - t0 - 0.5) / 1.0)
             note(cv, '多卖一次广告，几乎不用多花钱', 1030, a * kj * eo((t - t0 - 0.8) / 0.5), 30, col=CREAM)
         g = eo((t - WT('c5c', '砸下去')) / 1.5)
-        servers(cv, t, 900, a * eo((t - WT('c5c', '如今')) / 0.6), rows=3, growth=0.4 + 0.6 * g)
+        place(cv, None)
+        servers(cv, t, HV(900, 520), a * eo((t - WT('c5c', '如今')) / 0.6), rows=3, growth=0.4 + 0.6 * g, f=HV(430, 245), cx=HV(None, 960))
+        pin(cv, CX, 1250, 960, 860)
         note(cv, '示意：数据中心', 1250, a, 22)
     t0, t1 = win('c5d')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('谷歌资本开支（数据中心、芯片、机房）', W / 2, 380, 34, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 380, RCX, 420)
+        cv.text('谷歌资本开支（数据中心、芯片、机房）', CX, 380, 34, 'sans_med', col=CREAM, a=a)
         items = [('2024', 525, t0 + 0.2, GOLD * 0.5, ''), ('2025', 914, WT('c5d', '914'), GOLD * 0.75, ''),
                  ('2026 指引', 2000, WT('c5d', '2000'), GOLD, '$1,950–2,050 亿')]
+        pin(cv, CX, 880, 560, 510, s=0.85)
         vbars(cv, t, items, a, x0=120, x1=780, base=1250, hmax=680, fmt=lambda v: f'${v:,.0f}亿', size=40, lab=26)
-        k = eo((t - WT('c5d', '2027') + 0.1) / 0.5)
+        k = eo((t - rd(WT('c5d', '2027') - 0.1, '“大幅增加”', t1 - 0.4)) / 0.5)
         if k > 0:
             cv.line((880, 1240), (880, 1240 - 640 * k), DIM, a, 6)
             cv.fillpoly([(850, 1240 - 640 * k), (910, 1240 - 640 * k), (880, 1240 - 640 * k - 50)], DIM, a)
@@ -1170,32 +1321,43 @@ def shot_ch6(cv, t):
     t0, t1 = win('c5e')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['c_two_d'], h=470)
+        pin(cv, CX, 1150, RCX, 480)
         big_q(cv, t, '“不碰科技股”的巴菲特', 1080, t0 + 0.3, 54, a)
         big_q(cv, t, '这一次，是怎么回事？', 1220, WT('c5e', '这一次'), 54, a, col=CREAM)
     t0, t1 = win('c5e2')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['c_railroad', 'c_game'], h=470)
         qcard(cv, 'qsoftware', t, t0 + 0.2, t1, cy=1150, en=38, cn=42)
     t0, t1 = win('c5f')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('谷歌云 · 2026 年三季度 vs 一年前', W / 2, 380, 34, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 380, RCX, 420)
+        cv.text('谷歌云 · 2026 年三季度 vs 一年前', CX, 380, 34, 'sans_med', col=CREAM, a=a)
         items = [('收入 25Q3', 151.6, t0 + 0.3, GOLD * 0.5, ''), ('收入 26Q3', 307.1, WT('c5f', '307'), GOLD, '×2'),
                  ('经营利润 25Q3', 35.9, WT('c5f', '36'), BLUE_L * 0.6, ''), ('经营利润 26Q3', 111.2, WT('c5f', '111'), BLUE_L, '')]
+        pin(cv, CX, 880, 580, 510, s=0.85)
         vbars(cv, t, items, a, x0=130, x1=950, base=1250, hmax=700, fmt=lambda v: f'${v:,.0f}亿', size=38, lab=22)
         source(cv, 'Alphabet 2026 年三季度财报（云收入 $15,157M → $30,709M；云经营利润 $3,594M → $11,121M）', a, y=1462)
     t0, t1 = win('c5g')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('自由现金流（季度）', W / 2, 380, 34, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 380, RCX, 380)
+        cv.text('自由现金流（季度）', CX, 380, 34, 'sans_med', col=CREAM, a=a)
         items = [('25Q4', 245.5, t0 + 0.2, GOLD * 0.7, ''), ('26Q1', 101.2, t0 + 0.5, GOLD * 0.7, ''),
                  ('26Q2', -58.6, WT('c5g', '连续两个季度'), RED, ''), ('26Q3', -90.7, WT('c5g', '连续两个季度') + 0.4, RED, '')]
+        pin(cv, CX, 740, 560, 500, s=0.9)
         vbars(cv, t, items, a, x0=150, x1=930, base=860, hmax=380, fmt=lambda v: f'${v:,.0f}亿', size=36, lab=24)
-        k = eo((t - WT('c5g', '没有回购') + 0.1) / 0.5)
-        if k > 0:
-            cv.text('回购：2025 年 $457 亿 → 2026 年前九个月 0', W / 2, 1330, 34, 'sans_bold', col=GOLD_L, a=a * k)
+        k = eo((t - rd(WT('c5g', '没有回购') - 0.1, '回购：2025 年 $457 亿', t1 - 0.4)) / 0.5)
+        if k > 0 and HZ:
+            pin(cv, CX, 1330, RCX, 500)
+            cv.text('回购：2025 年 $457 亿', CX, 1300, 34, 'sans_bold', col=GOLD_L, a=a * k)
+            cv.text('→ 2026 年前九个月 0', CX, 1360, 34, 'sans_bold', col=GOLD_L, a=a * k)
+        elif k > 0:
+            cv.text('回购：2025 年 $457 亿 → 2026 年前九个月 0', CX, 1330, 34, 'sans_bold', col=GOLD_L, a=a * k)
         source(cv, 'Alphabet 2026 年三季度财报与 10-Q（“there were no repurchases”）', a, y=1462)
     t0, t1 = win('c5h')
     a = env(t, t0, t1, 0.4, 0.4)
@@ -1204,7 +1366,8 @@ def shot_ch6(cv, t):
         p = t - t0
         load = eo(p / 2.0)
         ang = 0.16 * load - 0.05 * math.sin(p * 1.4) * cl((t - WT('c5h', '将来')) / 1.0) * math.exp(-0.15 * max(t - WT('c5h', '将来'), 0))
-        cx, cy = W / 2, 640
+        cx, cy = CX, 640
+        pin(cv, CX, 920, 960, 500)
         cv.fillpoly([(cx - 80, 1140), (cx + 80, 1140), (cx + 16, cy + 10), (cx - 16, cy + 10)], C(60, 50, 36), a)
         cv.poly([(cx - 80, 1140), (cx - 16, cy + 10), (cx + 16, cy + 10), (cx + 80, 1140)], GOLD_D, a, 2)
         cv.rect(cx - 160, 1140, cx + 160, 1156, GOLD_D, a)
@@ -1225,14 +1388,16 @@ def shot_ch6(cv, t):
                 cv.rrect(px - 60, yy - 7, px + 60, yy + 7, 7, C(170, 60, 50), a * 0.95)
                 cv.line((px - 56, yy - 6), (px + 56, yy - 6), C(240, 140, 120), a * 0.6, 1)
             if n_coin == 0:
-                cv.text('?', px, py + 150, 80, 'serif_black', col=GREEN, a=a * (0.5 + 0.3 * math.sin(t * 2)), glow=0.2)
-            tx = min(max(px, 230), W - 230)
+                if HZ: cv.text('?', px, py + 118, 64, 'serif_black', col=GREEN, a=a * 0.8, glow=0.2)      # 横版：问号在两根吊绳之间，不闪
+                else: cv.text('?', px, py + 150, 80, 'serif_black', col=GREEN, a=a * (0.5 + 0.3 * math.sin(t * 2)), glow=0.2)
+            tx = min(max(px, 230), VW - 230)
             cv.text(title, tx, py + 300, 36, 'sans_bold', col=col, a=a, shadow=0.7)
             cv.text(sub, tx, py + 346, 22, 'sans_light', col=CREAM, a=a * 0.9)
-        note(cv, '本片解读 · 示意', 1240, a * 0.8, 22)
+        note(cv, HV('本片解读 · 示意', '示意'), 1240, a * 0.8, 22)
     t0, t1 = S('c5j') - 0.3, CH['tk_ch6'][0]
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
+        winb(cv)
         seq(cv, t, t0, t1, ['e_abel'], h=470, cap='阿贝尔')
         qcard(cv, 'qabelai', t, t0 + 0.4, t1, cy=1140, en=28, cn=34)
 
@@ -1242,7 +1407,8 @@ def shot_ch7(cv, t):
     t0, t1 = win('c6a')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('伯克希尔的谷歌持股 · 2026-06-30', W / 2, 380, 34, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 795, 960, 510, s=0.85)
+        cv.text('伯克希尔的谷歌持股 · 2026-06-30', CX, 380, 34, 'sans_med', col=CREAM, a=a)
         base = 1150; sc = 600 / 10598
         e1 = eexp((t - WT('c6a', '在股市上')) / 1.0); e2 = eexp((t - WT('c6a', '定增')) / 1.0)
         h1 = 7741 * sc * e1; h2 = 2857 * sc * e2
@@ -1258,7 +1424,8 @@ def shot_ch7(cv, t):
     t0, t1 = win('c6a2')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('谷歌 2026 年 6 月股权融资计划 · 共 $847.5 亿', W / 2, 350, 32, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 535, 560, 360)
+        cv.text('谷歌 2026 年 6 月股权融资计划 · 共 $847.5 亿', CX, 350, 32, 'sans_med', col=CREAM, a=a)
         blocks = [('公开发行', '普通股 + 强制可转换优先股', 347.5, GOLD * 0.55, t0 + 0.2),
                   ('伯克希尔定增', '$100 亿', 100, GOLD, t0 + 0.6), ('ATM 分批发行（计划）', '主要用于员工股权奖励缴税，不是 AI 融资', 400, DIM, t0 + 1.0)]
         x = 90
@@ -1271,19 +1438,21 @@ def shot_ch7(cv, t):
                     cv.text(sub, x + w / 2, 505, 26, 'sans_bold', col=INK, a=a)
                 else:
                     cv.text(nm, x + w / 2, 505, 26, 'sans_bold', col=CREAM, a=a)
-                    for q, ln in enumerate(split_balanced(sub, 'sans_light', 20, w - 20)):
+                    for q, ln in enumerate(split_balanced(sub, 'sans_light', 20, 900 * v / 847.5 - 20)):     # 按块的最终宽度断行：块还在伸展时不跳行
                         cv.text(ln, x + w / 2, 600 + q * 28, 20, 'sans_light', col=GREY, a=a)
             x += w + 6
         k = eo((t - WT('c6a2', '扩建') + 0.2) / 0.4)
         if k > 0: cv.rrect(90, 440, 90 + 900 * 447.5 / 847.5 + 6, 570, 6, BLUE_L, a * k, fill=False, th=3)
         tag(cv, '用于 AI 基础设施与算力', t, WT('c6a2', '扩建'), 330, 720, 26, BLUE_L, a)
         qcard(cv, 'quse', t, WT('c6a2', '扩建') - 0.3, t1, cy=1000, en=28, cn=34)
+        pin(cv, CX, 1300, 560, 720)
         big_q(cv, t, '也直接为谷歌的 AI 扩张出了钱', 1300, WT('c6a2', '也直接'), 48, a)
         source(cv, 'Alphabet 2026-06-01 融资公告、6-02 定价公告；10-Q（ATM 用途）· 计划额，实际募集以 10-Q 为准', a, y=1462)
     t0, t1 = win('c6b')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('2026 年 10 月 28 日 · 谷歌三季度财报', W / 2, 370, 34, 'sans_med', col=CREAM, a=a)
+        pin(cv, CX, 620, 560, 420)
+        cv.text('2026 年 10 月 28 日 · 谷歌三季度财报', CX, 370, 34, 'sans_med', col=CREAM, a=a)
         rows = [('云业务收入', '+103%', WT('c6b', '云业务'), GREEN), ('搜索收入', '+12%', WT('c6b', '搜索收入'), CREAM),
                 ('净利润', '$350 亿 → $265 亿', WT('c6b', '净利润'), RED)]
         for j, (nm, v, ts, col) in enumerate(rows):
@@ -1295,30 +1464,36 @@ def shot_ch7(cv, t):
             if 0 < t - ts + 0.1 < 0.8: cv.glow_dot((110 + 860 * eio((t - ts + 0.1) / 0.8), y + 52), 20, col, a * 0.7)
         k = eo((t - WT('c6b', '主要是') + 0.1) / 0.4)
         if k > 0: note(cv, '其中：持有的其他公司股权账面亏损约 $87 亿', 850, a * k, 26, col=GOLD_L)
-        k = eo((t - WT('c6b', '第二天') + 0.1) / 0.4)
+        k = eo((t - rd(WT('c6b', '第二天') - 0.1, 'GOOGL · 10-28 → 10-29 收盘 · −12.6%', t1 - 0.4, 0.4)) / 0.4)
+        pin(cv, CX, 1055, RCX, 420)
         if k > 0:
-            cv.text('$324.89 → $283.82', W / 2, 1010, 76, 'sans_bold', col=CREAM, a=a * k, shadow=0.7)
-            cv.text('GOOGL · 10-28 → 10-29 收盘 · −12.6%', W / 2, 1100, 30, 'sans_med', col=RED, a=a * k, glow=0.1)
+            cv.text('$324.89 → $283.82', CX, 1010, 76, 'sans_bold', col=CREAM, a=a * k, shadow=0.7)
+            cv.text('GOOGL · 10-28 → 10-29 收盘 · −12.6%', CX, 1100, 30, 'sans_med', col=RED, a=a * k, glow=0.1)
+        pin(cv, CX, 1200, 560, 770)
         note(cv, '只列事实，不判断哪一项“导致”下跌；公司称搜索增速放慢主要是汇率影响', 1200, a, 22)
         source(cv, 'Alphabet 2026 年三季度财报与电话会；Yahoo Finance 收盘价', a, y=1462)
     t0, t1 = win('c6c')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         items = [('定增价（A 类）', 351.81, t0 + 0.2, GOLD, '2026-06'), ('11-09 收盘（A 类）', 288.15, WT('c6c', '288'), RED, '−18%')]
+        pin(cv, CX, 720, 560, 500)
         vbars(cv, t, items, a, x0=200, x1=880, base=1000, hmax=500, fmt=lambda v: f'${v:,.2f}', size=46, lab=24)
         k = eo((t - WT('c6c', '光是') + 0.1) / 0.5)
+        pin(cv, CX, 1245, RCX, 480)
         if k > 0:
-            cv.text('$100 亿 → 约 $82 亿', W / 2, 1200, 70, 'sans_bold', gold=True, a=a * k, glow=0.2)
-            cv.text('按 A、C 两类股数分别乘以 11-09 收盘价', W / 2, 1290, 26, 'sans_light', col=GREY, a=a * k)
+            cv.text('$100 亿 → 约 $82 亿', CX, 1200, 70, 'sans_bold', gold=True, a=a * k, glow=0.2)
+            cv.text('按 A、C 两类股数分别乘以 11-09 收盘价', CX, 1290, 26, 'sans_light', col=GREY, a=a * k)
         source(cv, 'Alphabet 8-K（A 14,212,035 股、C 14,359,656 股）；Yahoo Finance 11-09 收盘（A $288.15、C $286.01）', a, y=1462)
     # 三件事（c6e–c6h 一个连续镜头）
     t0, t1 = S('c6e') - 0.3, E('c6h') + 0.6
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
-        cv.text('未来十年，盯住三件事', W / 2, 420, 50, 'serif_black', gold=True, a=a)
+        pin(cv, CX, 420, 540, 420)
+        cv.text('未来十年，盯住三件事', CX, 420, 50, 'serif_black', gold=True, a=a)
         items = [('01', '搜索', '搜索广告收入与查询量', 'c6f'), ('02', '云', '云业务收入与经营利润', 'c6g'), ('03', '回报', '资本开支与自由现金流', 'c6h')]
         for j, (num, nm, sub, lid) in enumerate(items):
             y = 640 + j * 230
+            pin(cv, CX, 870, 1440, 510, s=0.92)
             on = eo((t - S(lid) + 0.2) / 0.5)
             cv.rrect(140, y - 90, 940, y + 90, 16, C(28, 26, 24), a * (0.5 + 0.5 * on))
             cv.rrect(140, y - 90, 940, y + 90, 16, GOLD if on > 0.5 else DIM, a * 0.8, fill=False, th=2, glow=0.15 * on)
@@ -1327,21 +1502,68 @@ def shot_ch7(cv, t):
             cv.text(sub, 300, y + 40, 26, 'sans_light', col=GREY, a=a * on, anchor='l')
             icon(cv, ['search', 'cloud', 'cycle'][j], 860, y, 1.15, GOLD_L if on > 0.5 else DIM, a * (0.35 + 0.65 * on))
             if 0 < t - S(lid) + 0.2 < 0.9: fx.sweep(cv, t, S(lid) - 0.2, 0.8, a=0.25 * a)
-        note(cv, '本片解读；“远高于国债的回报”取自巴菲特 2026-07-15 的标准', 1330, a * eo((t - S('c6h')) / 0.5), 22)
+        pin(cv, CX, 1330, 540, 520)
+        note(cv, HV('本片解读；“远高于国债的回报”取自巴菲特 2026-07-15 的标准', '“远高于国债的回报”是巴菲特 2026 年 7 月专访里的标准'),
+             1330, a * eo((t - S('c6h')) / 0.5), 22)
     t0, t1 = win('c6i')
     a = env(t, t0, t1, 0.4, 0.4)
     if a > 0:
         k = eo((t - WT('c6i', '二十年后')) / 1.0)
+        pin(cv, CX, 640, 520, 480)
         doc_page(cv, t, t0, t1, 'FORM S-1 · 2004', ['An Owner’s Manual', 'for Google’s Shareholders'], cy=640, w=760, size=36,
                  font='playfair', a=a * (1 - 0.6 * k))
+        pin(cv, CX, 1060, 1400, 480)
         doc_page(cv, t, WT('c6i', '二十年后') - 0.2, t1, 'SEC 13F · BERKSHIRE HATHAWAY · 2025',
                  ['ALPHABET INC CL A', '17,846,142'], cy=1060, w=760, size=36, font='mono', a=a)
     t0, t1 = S('c6j') - 0.3, CH['end'][0] + 0.5
     a = env(t, t0, t1, 0.4, 0.8)
     if a > 0:
         ks = eo((t - WT('c6j', '只是')) / 1.0)
+        winb(cv)
         photo_win(cv, 'omaha_river', t, t0, t1, cap='奥马哈，隔着密苏里河从 Council Bluffs 拍摄', focus=(0.5, 0.55), a=1 - 0.6 * ks)
-        snap = clip_snap(cv)
-        servers(cv, t, 1060, a * ks, rows=3, growth=1.0, f=380.0)
-        clip_band(cv, snap, top=(860, 900), bot=(1250, 1330))
+        if HZ:                    # 横版：数据中心在右栏，与左侧画窗并排，不需要上下裁切
+            place(cv, None)
+            snap = clip_snap(cv)
+            servers(cv, t, 500, a * ks, rows=3, growth=1.0, f=190.0, cx=RCX)
+            clip_band(cv, snap, top=(140, 180), bot=(840, 880))
+        else:
+            snap = clip_snap(cv)
+            servers(cv, t, 1060, a * ks, rows=3, growth=1.0, f=380.0)
+            clip_band(cv, snap, top=(860, 900), bot=(1250, 1330))
+        pin(cv, CX, 1390, RCX, 820)
         big_q(cv, t, '已经不是当年的谷歌了', 1390, WT('c6j', '已经不是'), 54, a)
+
+
+# 横版出处：只写给观众看的资料名和年份，一行写完（完整出处见 docs/SOURCES.md）
+SRC_H.update({
+    'SEC 13F 原件（Alphabet A 7,879 万股 + C 2,719 万股，合计 $377.6 亿）；伯克希尔 2026 年三季度 10-Q（按字母顺序）': '资料：伯克希尔 13F 持仓报告（2026-06-30）、2026 年三季度 10-Q',
+    '谷歌 2004 年 S-1 招股书 · 创始人信': '资料：谷歌 2004 年 S-1 招股书 · 创始人信',
+    '谷歌 2004 年 S-1，创始人信脚注 1；伯克希尔《股东手册》（An Owner’s Manual）': '资料：谷歌 2004 年 S-1 招股书、伯克希尔《股东手册》',
+    '2018 年伯克希尔股东大会，CNBC 编辑版文字稿': '资料：2018 年伯克希尔股东大会（CNBC 文字稿）',
+    'Yahoo Finance 日线收盘价（GOOGL，拆股调整）；三季度均价为日均收盘': '资料：Yahoo Finance 日线收盘价（拆股调整）',
+    '伯克希尔 2025 年三季度 13F（2025-11-14 提交）': '资料：伯克希尔 2025 年三季度 13F',
+    'Fortune 2025-11-15：不清楚是巴菲特、阿贝尔还是其他人做的决定': '资料：《财富》杂志（2025-11-15）',
+    '13F 2026-03-31（A 5,425 万 + C 359 万股）': '资料：伯克希尔 13F（2026-03-31）',
+    'CNBC 专访 2026-07-15': '资料：CNBC 专访巴菲特（2026-07-15）',
+    '阿贝尔 CNBC 专访 2026-09-02': '资料：CNBC 专访阿贝尔（2026-09-02）',
+    'Alphabet 2026-06-01 公告；8-K / 424B5；阿贝尔 CNBC 专访 2026-09-02': '资料：Alphabet 公告与 8-K（2026-06）、CNBC 专访阿贝尔（2026-09-02）',
+    'Alphabet 2026 年三季度 10-Q（公开发行 A $355.1982、C $351.8018）；本片计算': '资料：Alphabet 2026 年三季度 10-Q（价差为本片推算）',
+    '13F 2026-03-31、06-30（二季度增 4,814 万股 − 定增 2,857 万股 = 1,957 万股，净买入）': '资料：伯克希尔 13F（2026 年一、二季度）；市场净买入为本片推算',
+    '伯克希尔 2007 年致股东信': '资料：伯克希尔 2007 年致股东信',
+    'StatCounter Global Stats（全平台、全球）': '资料：StatCounter Global Stats',
+    'Mehta 法官 2024-08-05 判决、2025-09-02 补救判决；苹果高管 Eddy Cue 庭审证词': '资料：美国诉谷歌案判决（2024、2025）、庭审证词',
+    'Alphabet 10-K（按点击计费）；Google Ads 帮助文档（广告竞价）；末句为本片解读': '资料：Alphabet 年报（10-K）、Google Ads 帮助文档',
+    'Google I/O 2026 主题演讲（皮查伊）': '资料：Google I/O 2026 主题演讲',
+    'U.S. v. Google 2025-09-02 补救判决（remedies opinion）': '资料：美国诉谷歌案补救判决（2025）',
+    'Alphabet 2026 年三季度 CEO 致辞；10-Q（Google Cloud remaining performance obligations）': '资料：Alphabet 2026 年三季度 CEO 致辞、10-Q',
+    'Alphabet 2026 年三季度 CEO 致辞；“改写”为本片解读': '资料：Alphabet 2026 年三季度 CEO 致辞',
+    '伯克希尔 2007 年致股东信；“哪些部分花钱多”为本片解读': '资料：伯克希尔 2007 年致股东信',
+    'CNBC 专访 2026-07-15（视频 3:43–4:08）': '资料：CNBC 专访巴菲特（2026-07-15）',
+    'Alphabet 2025 年报；2026 年指引 7 月上调至 $1,950–2,050 亿，10-28 三季度电话会维持并称 2027 年 “increase significantly”': '资料：Alphabet 2025 年报、2026 年三季度电话会',
+    'Alphabet 2026 年三季度财报（云收入 $15,157M → $30,709M；云经营利润 $3,594M → $11,121M）': '资料：Alphabet 2026 年三季度财报',
+    'Alphabet 2026 年三季度财报与 10-Q（“there were no repurchases”）': '资料：Alphabet 2026 年三季度财报、10-Q',
+    '13F（季末持股，两期之差为“净增”）；Alphabet 8-K / 424B5（定增股数）': '资料：伯克希尔 13F、Alphabet 8-K；市场净买入为本片推算',
+    'Alphabet 2026-06-01 融资公告、6-02 定价公告；10-Q（ATM 用途）· 计划额，实际募集以 10-Q 为准': '资料：Alphabet 融资公告（2026 年 6 月）、10-Q',
+    'Alphabet 2026 年三季度财报与电话会；Yahoo Finance 收盘价': '资料：Alphabet 2026 年三季度财报、Yahoo Finance 收盘价',
+    'Alphabet 8-K（A 14,212,035 股、C 14,359,656 股）；Yahoo Finance 11-09 收盘（A $288.15、C $286.01）': '资料：Alphabet 8-K、Yahoo Finance 收盘价；市值为本片推算',
+})

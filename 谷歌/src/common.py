@@ -506,7 +506,7 @@ def nav(cv, t):
         f = cl((t - a0) / max(a1 - a0, 1)) if t >= a0 else 0
         if f > 0: cv.rect(xa, y - 2, xa + (xb - xa) * f, y + 2, GOLD if a0 <= t < a1 else GOLD_D, a, glow=0.3 if a0 <= t < a1 else 0)
         cur = a0 <= t < a1
-        cv.text(f'0{i + 1} {nm}', (xa + xb) / 2, y + 30, 17 if cur else 15, 'sans_med' if cur else 'sans_light',
+        cv.text(f'0{i + 1} {nm}', (xa + xb) / 2, y + 30, HV(17, 19) if cur else HV(15, 17), 'sans_med' if cur else 'sans_light',
                 col=CREAM if cur else (0.55, 0.55, 0.58), a=a)
 
 
@@ -543,26 +543,27 @@ def _takeaway_card(cv, a, p, num, title, key, desc):
 def chapter_card(cv, t):
     for cid, title, en in CHAPTERS:
         if title is None: continue
-        t0 = CH[cid][0]; t1 = t0 + 2.25
-        a = env(t, t0, t1, 0.2, 0.45)
+        t0 = CH[cid][0]; t1 = t0 + HV(2.25, 2.6)          # 横版：标题读得完（揭示 0.3 秒，多停 0.35 秒；本章第一个镜头相应晚 0.75 秒进，见 win）
+        a = env(t, t0, t1, 0.2, HV(0.45, 0.2))
         if a <= 0.004: continue
         p = (t - t0)
         num = '0' + str(int(cid[2]))
         cv.dim(1 - 0.9 * a)
         sc = 1 + 0.04 * p
-        dy = -360 if HZ else 0          # 横版：整组上移到画面正中（y 150–700）
-        cv.text(num, W / 2, 640 + dy, int(260 * sc), 'oswald', col=GOLD, a=a * 0.16, mode='add')
-        cv.text(title, W / 2, 900 + dy, 78, 'serif_black', gold=True, a=a, reveal=eo(p / 0.7), glow=0.25)
+        # 横版：整组排在内容区（y 110–750）；细环收小，不碰顶部导航，也不压“第X章”
+        yn, yc, yt, yl, ye = HV((640, 812, 900, 990, 1040), (300, 530, 610, 690, 735))
+        cv.text(num, W / 2, yn, int(260 * sc), 'oswald', col=GOLD, a=a * 0.16, mode='add')
+        cv.text(title, W / 2, yt, 78, 'serif_black', gold=True, a=a, reveal=eo(p / HV(0.7, 0.3)), glow=0.25)
         L = 300 * eo(p / 0.8)
-        cv.line((W / 2 - L, 990 + dy), (W / 2 + L, 990 + dy), GOLD_D, a * 0.8, 2)
-        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - HV(0.3, 0.05)) / HV(0.6, 0.35)), track=0.35)
-        cv.text('第' + '一二三四五六七'[int(cid[2]) - 1] + '章', W / 2, 812 + dy, 30, 'sans_light', col=CREAM, a=a * 0.8, track=0.5)
+        cv.line((W / 2 - L, yl), (W / 2 + L, yl), GOLD_D, a * 0.8, 2)
+        cv.text(en, W / 2, ye, 28, 'corm', col=GOLD, a=a * eo((p - HV(0.3, 0.05)) / HV(0.6, 0.35)), track=0.35)
+        cv.text('第' + '一二三四五六七'[int(cid[2]) - 1] + '章', W / 2, yc, 30, 'sans_light', col=CREAM, a=a * 0.8, track=0.5)
         import fx                                     # v3：变形宽银幕光晕横扫标题 + 缓转的细环
         fl = math.exp(-((p - 0.55) / 0.32) ** 2)
-        if fl > 0.02: fx.flare(cv, W / 2 - 380 + p * 520, 900 + dy, a * fl * 0.8, length=760)
+        if fl > 0.02: fx.flare(cv, W / 2 - 380 + p * 520, yt, a * fl * 0.8, length=760)
         for k in range(3):
             ang = p * (0.5 + k * 0.25) * (1 if k % 2 else -1) + k * 2.1
-            cv.arc((W / 2, 640 + dy), 210 + k * 26, ang, ang + 1.6 + 0.4 * k, GOLD if k != 1 else GOLD_D, a * (0.5 - 0.12 * k), 2)
+            cv.arc((W / 2, yn), HV(210 + k * 26, 150 + k * 20), ang, ang + 1.6 + 0.4 * k, GOLD if k != 1 else GOLD_D, a * (0.5 - 0.12 * k), 2)
 
 
 # ------------------------------------------------------------------ 背景
@@ -845,9 +846,14 @@ ORDER = [s['id'] for s in TL['segs']]
 def nxt(i): return ORDER[ORDER.index(i) + 1] if ORDER.index(i) + 1 < len(ORDER) else None
 
 
+CH_FIRST = {min((s for s in TL['segs'] if s['start'] >= CH[c][0]), key=lambda s: s['start'])['id']
+            for c, ttl, _ in CHAPTERS if ttl is not None}
+
+
 def win(i, j=None, pre=0.3, post=-0.2):
     """镜头从句子 i 发声前 pre 秒开始，到句子 j（缺省为下一句）发声前 0.2 秒结束（v4：前后镜头只交叠约 0.1 秒，避免文字叠影）"""
     j = j or nxt(i)
+    if HZ and i in CH_FIRST: pre = min(pre, -0.45)         # 横版：章节卡多停，本章第一个镜头晚进
     t1 = S(j) + post if j else E(i) + 1.0
     return S(i) - pre, t1
 
