@@ -218,5 +218,19 @@
   "artist": "TurnOnTheNight",
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Working_pumpjack_in_Daqing_20240427092054.webm"
+ },
+ "aramco1": {
+  "file": "File:Abqaiq refinary.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Abqaiq_refinary.jpg",
+  "license": "Public domain",
+  "artist": "Arabian American Oil Co. (Aramco)",
+  "date": ""
+ },
+ "chuqui1": {
+  "file": "File:Mina de Chuquicamata, Calama, Chile, 2016-02-01, DD 110-112 PAN.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_110-112_PAN.JPG",
+  "license": "CC BY-SA 4.0",
+  "artist": "Diego Delso",
+  "date": ""
  }
 }
