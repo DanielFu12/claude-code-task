@@ -688,7 +688,7 @@ def shot_hook(cv, t):
     t0, t1 = S('h5') - 0.3, S('h6') + 0.1
     a = A(t, t0, t1, 0.3, 0.3)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_swatch2', dict(cap='地毯样块（约 1960 年宣传片）')), ('cp_room', dict(cap='地毯（约 1960 年宣传片）'))], a,
+        vseq(cv, t, t0, t1, [('cp_swatch2', dict(cap='地毯样块（约 1960 年宣传片）')), ('cp_hall', dict(cap='铺了地毯的门厅（约 1960 年宣传片）'))], a,
              bounds=[WT('h5', '在隔壁')])
         k = appear(t, 'h5', '不到六年', lead=0.15)
         if k > 0: chip(cv, '不到六年', VW / 2, 925, 34, a * k, col=RED_X)
@@ -891,7 +891,7 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1h')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_room', dict(cap='地毯（约 1960 年宣传片）'))], a)
+        vseq(cv, t, t0, t1, [('cp_hall', dict(cap='铺了地毯的门厅（约 1960 年宣传片）'))], a)   # 宣传片里扫地毯的女演员不放在讲 B 太太的句子下
         k4 = appear(t, 'c1h', '赢了')
         if k4 > 0: cv.text('官司全赢', VW / 2, 1000, 96, 'serif_black', gold=True, a=a * k4, glow=0.25, scale=1.1 - 0.1 * k4)
         k5 = appear(t, 'c1h', '一千四百', lead=0.25)
@@ -1582,7 +1582,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4a')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_room', dict(cap='地毯（约 1960 年宣传片）', src=0.0)), ('cp_texture', dict(cap='地毯特写（约 1960 年宣传片）', src=0.0))], a,
+        vseq(cv, t, t0, t1, [('cp_swatch2', dict(cap='地毯样块（约 1960 年宣传片）', src=0.0)), ('cp_texture', dict(cap='地毯特写（约 1960 年宣传片）', src=0.0))], a,
              bounds=[WT('c4a', '为了地毯部')])
         k = appear(t, 'c4a', '一九八九年', lead=0.2)
         if k > 0:
@@ -2086,7 +2086,7 @@ def shot_ch7(cv, t):
     t0, t1 = S('p1') - 0.45, CH['end'][0] + 0.4
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_costco_int2', dict(cap='Costco 卖场')), ('c_bh2025', dict(cap='伯克希尔股东会（2025）')),
+        vseq(cv, t, t0, t1, [('c_costco_int2', dict(cap='Costco 卖场')), ('st_tx_atrium', dict(cap='NFM 得州店卖场（2015）')),
                              ('c_union', dict(cap='华盛顿联合车站')), ('c_union_yard', dict(cap='华盛顿联合车站的铁路站场'))], a,
              bounds=[WT('p1', '另一家'), S('p3'), WT('p3', '敲开了')])
         ko1, kn1 = swap(t, S('p2'))
