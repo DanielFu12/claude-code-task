@@ -479,7 +479,8 @@ def chapter_label(cv, t):
             cv.text(title, 110, 64, 26, 'sans_med', col=CREAM, a=a * 0.85, anchor='l')
 
 
-NAV = ['一封来信', '什么公司', '护城河', '战火危机', '这笔账', '为什么是它', '带走什么']
+NAV = ['五百美元', '低成本', '好价钱', '开到隔壁', '越开越大', '还能好多久', '带走什么']   # 与 script.CHAPTERS 一一对应（长章名缩成导航短名）
+assert len(NAV) == len([c for c in CHAPTERS if c[1]])
 TAKE = {}
 
 

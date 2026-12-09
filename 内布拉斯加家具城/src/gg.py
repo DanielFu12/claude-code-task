@@ -83,6 +83,41 @@ def vis(cv, t, t0, t1, names, a, focus=None, cap=None):
 XF = 0.45      # vseq 段间叠化
 
 
+# 2026-12-09：影片段比可用时长长出太多时（会被放慢到 0.85 倍以下），按约 0.9 倍放完，余下时间顺次接同一片源、同一题材的其他镜头。
+# 制作宪章：不把一个镜头拉慢撑满一整句，用多段素材按接近原速串接。
+COMP = {
+    'tx_promo1': ['st_tx_atrium', 'st_tx_floor', 'st_tx_sofas'], 'tx_promo2': ['st_tx_washers', 'st_tx_pc', 'st_tx_tvwall', 'st_tx_atrium'],
+    'tx_render': ['st_tx_ext'], 'op_flags': ['op_crowd', 'st_tx_ext'],
+    'lv_sofa': ['lv_sofa3', 'lv_sofa2'], 'lv_sale': ['lv_sofa', 'lv_sofa3'], 'lv_sofa2': ['lv_sofa3', 'lv_sofa'], 'lv_sofa3': ['lv_sofa', 'lv_sofa2'],
+    'cp_room': ['cp_hall', 'cp_sweep', 'cp_texture'], 'cp_sweep': ['cp_texture', 'cp_hall'], 'cp_hall': ['cp_texture', 'cp_sweep'],
+    'cp_slipper': ['cp_texture', 'cp_swatch2', 'cp_hall'], 'cp_texture': ['cp_swatch2', 'cp_hall'], 'cp_clean': ['cp_texture', 'cp_sweep', 'cp_hall'],
+    'cp_swatch1': ['cp_swatch3', 'cp_texture', 'cp_yarn'], 'cp_swatch2': ['cp_swatch3', 'cp_yarn'], 'cp_swatch3': ['cp_swatch1', 'cp_yarn', 'cp_texture'],
+    'al_living': ['al_lamps', 'al_bchair'], 'al_chair': ['al_bchair', 'al_lamps'], 'al_dining': ['al_lamps', 'al_bchair'],
+    'al_sideboard': ['al_lamps', 'al_bchair'], 'al_bchair': ['al_lamps', 'al_chair'], 'al_lamps': ['al_bchair', 'al_dining'],
+}
+
+
+def _fill(its, ds):
+    used = {n for n, _ in its}
+    oi, od = [], []
+    for (nm, o), d in zip(its, ds):
+        cap = (M.USABLE[nm][1] - o.get('src', M.USABLE[nm][0]) - 0.05) if nm in M.IA else 1e9
+        if d <= cap / 0.72 + 0.05:                 # 放慢到 0.72 倍以内可以接受（制作宪章底线 0.62）
+            oi.append((nm, o)); od.append(d); continue
+        parts = [[nm, o, cap / 0.9]]; rest = d - cap / 0.9
+        for f in COMP.get(nm, []):
+            if rest <= 0.05 or rest + XF < 1.6: break          # 余量太短：不硬插一闪而过的镜头，略放慢前一段即可
+            if f in used or not M.have(f): continue
+            fc = (M.USABLE[f][1] - M.USABLE[f][0] - 0.05) / 0.9 if f in M.IA else 5.5
+            dd = min(rest + XF, fc)
+            parts.append([f, {'cap': capof(f)}, dd]); used.add(f); rest -= dd - XF
+        if rest > 0.05:                          # 同题材镜头用完：余量匀给照片段；没有照片段就只能放慢（LOOPLOG 会报出来，再逐条处理）
+            ph = [p_ for p_ in parts if p_[0] not in M.IA] or parts[:1]
+            for p_ in ph: p_[2] += rest / len(ph)
+        for f, o_, dd in parts: oi.append((f, o_)); od.append(dd)
+    return oi, od
+
+
 def vseq(cv, t, t0, t1, items, a, bounds=None):
     with WIN(cv): _vseq(cv, t, t0, t1, items, a, bounds)
 
@@ -114,6 +149,7 @@ def _vseq(cv, t, t0, t1, items, a, bounds=None):
             ds = [min(d, c) for d, c in zip(ds, cap_)]
             pw = sum(wts[j] for j in ph)
             for j in ph: ds[j] += extra * wts[j] / pw
+    its, ds = _fill(its, ds); n_ = len(its)
     s0 = t0
     for j, ((nm, o), d) in enumerate(zip(its, ds)):
         s1 = s0 + d; last = j == n_ - 1
@@ -1190,7 +1226,9 @@ def shot_ch2(cv, t):
     t0, t1 = win2('c2i')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('lv_sofa', dict(cap='Levitz 家具广告（1999）')), ('lv_sofa2', dict(cap='Levitz 家具广告（1999）'))], a)
+        vseq(cv, t, t0, t1, [('st_tx_floor', dict(cap='NFM 得州店卖场（2015）')), ('lv_sofa', dict(cap='Levitz 家具广告（1999）')),
+                             ('lv_sale', dict(cap='Levitz 家具广告的促销字卡（1999）', fit='contain'))], a,
+             bounds=[WT('c2i', 'Levitz 比'), WT('c2i', '它的价钱')])
         k0 = appear(t, 'c2i', '先看第一关')
         if k0 > 0: chip(cv, '第一关：优势是真的吗', VW / 2, 925, 30, a * k0, col=GOLD_L)
         k = appear(t, 'c2i', '拿N F M')
@@ -1207,8 +1245,9 @@ def shot_ch2(cv, t):
     t0, t1 = S('c2j') - 0.45, win2('c2k')[1]
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('lv_sofa', dict(cap='Levitz 家具广告（1999）', src=2.0)), ('st_tx_floor', dict(cap='NFM 得州店卖场（2015）'))], a,
-             bounds=[S('c2k')])
+        vseq(cv, t, t0, t1, [('lv_sofa2', dict(cap='Levitz 家具广告（1999）')), ('st_tx_pc', dict(cap='NFM 得州店卖场（2015）')),
+                             ('st_tx_washers', dict(cap='NFM 得州店卖场（2015）'))], a,
+             bounds=[WT('c2j', '只有它'), WT('c2k', 'Levitz 要花')])
         k1 = appear(t, 'c2j', '毛利率', lead=0.3)
         if k1 > 0:
             cv.text('毛利率', 130, 940, 34, 'sans_bold', col=GOLD_L, a=a * k1, anchor='l')
@@ -1224,8 +1263,9 @@ def shot_ch2(cv, t):
     t0, t1 = win2('c2l')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('lv_sofa2', dict(cap='Levitz 家具广告（1999）')), ('lv_sofa', dict(cap='Levitz 家具广告（1999）', src=0.0))], a,
-             bounds=[WT('c2l', '每卖')])
+        vseq(cv, t, t0, t1, [('lv_sofa', dict(cap='Levitz 家具广告（1999）', src=1.4)), ('st_card01', dict(cap='NFM 广告片尾卡：“在这儿，你能买得更便宜”（2001）', fit='contain')),
+                             ('lv_sofa3', dict(cap='Levitz 家具广告（1999）'))], a,
+             bounds=[WT('c2l', '的水平'), WT('c2l', '每卖')])
         k = appear(t, 'c2l', '算一笔账')
         if k > 0: chip(cv, '算一笔账：Levitz 也卖 NFM 的价钱', VW / 2, 925, 30, a * k, col=CREAM)
         k1 = appear(t, 'c2l', '毛利率就只剩')
@@ -1276,7 +1316,7 @@ def shot_ch2(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         vseq(cv, t, t0, t1, [('tx_promo2', dict(cap='NFM 得州店卖场（2015）', src=1.25)), ('op_flags', dict(cap='NFM 得州店开业，布鲁姆金家与员工（2015）')),
-                             ('lv_sofa2', dict(cap='Levitz 家具广告（1999）', src=0.0))], a, bounds=[S('c2o'), S('c2p')])
+                             ('lv_sale', dict(cap='Levitz 家具广告的促销字卡（1999）', fit='contain'))], a, bounds=[S('c2o'), S('c2p')])
         k0 = appear(t, 'c2n', '学不来')
         if k0 > 0: cv.text('学不来，有三个原因', VW / 2, 915, 32, 'sans_med', col=CREAM, a=a * k0)
         ts = [WT(i, '第' + n) for i, n in (('c2n', '一是'), ('c2o', '二是'), ('c2p', '三是'))]

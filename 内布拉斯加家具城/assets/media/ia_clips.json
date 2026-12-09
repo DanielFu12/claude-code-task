@@ -3,7 +3,7 @@
   "source": "得州 The Colony 市政府旅游宣传片（2015，片中 NFM 得州店段落）",
   "ia": "https://archive.org/details/tcoltx-The_Colony_Texas_THE_Lake_THE_Golf_THE_Fun_and_THE_Shopping",
   "start": 274.97,
-  "dur": 3.1,
+  "dur": 3.3,
   "note": "NFM 得州店外景与卖场（2015）"
  },
  "tx_promo2": {
@@ -37,29 +37,29 @@
  "tx_render": {
   "source": "The Colony 市政府电视台节目《Moving America Forward》（2014，NFM 得州店效果图）",
   "ia": "https://archive.org/details/tcoltx-The_Colony_-_Moving_America_Forward",
-  "start": 396.2,
-  "dur": 3.5,
+  "start": 395.4,
+  "dur": 5.4,
   "note": "NFM 得州店效果图（2014）"
  },
  "cp_room": {
   "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
   "ia": "https://archive.org/details/carpet_thats_miles_above",
-  "start": 127.2,
-  "dur": 3.9,
+  "start": 126.4,
+  "dur": 6.1,
   "note": "地毯（约 1960 年宣传片）"
  },
  "cp_sweep": {
   "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
   "ia": "https://archive.org/details/carpet_thats_miles_above",
   "start": 133.6,
-  "dur": 4.2,
+  "dur": 5.8,
   "note": "地毯（约 1960 年宣传片）"
  },
  "cp_slipper": {
   "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
   "ia": "https://archive.org/details/carpet_thats_miles_above",
   "start": 183.4,
-  "dur": 4.6,
+  "dur": 7.0,
   "note": "地毯（约 1960 年宣传片）"
  },
  "al_living": {
@@ -73,14 +73,14 @@
   "source": "《American Look》（1958，Prelinger Archives）",
   "ia": "https://archive.org/details/6383_American_Look_M04199_01_22_19_00",
   "start": 299.0,
-  "dur": 8.5,
+  "dur": 9.8,
   "note": "1950 年代的家具（1958 年影片）"
  },
  "al_chair": {
   "source": "《American Look》（1958，Prelinger Archives）",
   "ia": "https://archive.org/details/6383_American_Look_M04199_01_22_19_00",
   "start": 315.0,
-  "dur": 4.5,
+  "dur": 5.0,
   "note": "1950 年代的家具（1958 年影片）"
  },
  "al_dining": {
@@ -202,7 +202,7 @@
   "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
   "ia": "https://archive.org/details/carpet_thats_miles_above",
   "start": 234.1,
-  "dur": 5.4,
+  "dur": 5.6,
   "note": "擦地毯（约 1960 年宣传片）"
  },
  "cp_swatch1": {
@@ -222,8 +222,50 @@
  "cp_swatch3": {
   "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
   "ia": "https://archive.org/details/carpet_thats_miles_above",
-  "start": 348.95,
-  "dur": 3.5,
+  "start": 346.2,
+  "dur": 7.4,
   "note": "地毯样块（约 1960 年宣传片）"
+ },
+ "cp_hall": {
+  "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
+  "ia": "https://archive.org/details/carpet_thats_miles_above",
+  "start": 212.3,
+  "dur": 2.8,
+  "note": "铺了地毯的门厅（约 1960 年宣传片）"
+ },
+ "cp_yarn": {
+  "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
+  "ia": "https://archive.org/details/carpet_thats_miles_above",
+  "start": 103.0,
+  "dur": 12.5,
+  "note": "地毯纤维（约 1960 年宣传片）"
+ },
+ "al_bchair": {
+  "source": "《American Look》（1958，Prelinger Archives）",
+  "ia": "https://archive.org/details/6383_American_Look_M04199_01_22_19_00",
+  "start": 310.3,
+  "dur": 3.8,
+  "note": "1950 年代的家具（1958 年影片）"
+ },
+ "al_lamps": {
+  "source": "《American Look》（1958，Prelinger Archives）",
+  "ia": "https://archive.org/details/6383_American_Look_M04199_01_22_19_00",
+  "start": 322.4,
+  "dur": 4.4,
+  "note": "1950 年代的灯具（1958 年影片）"
+ },
+ "lv_sofa3": {
+  "source": "Levitz 家具电视广告（1999，VHS Vault 录像）",
+  "ia": "https://archive.org/details/NJY-015_132385-133284",
+  "start": 19.6,
+  "dur": 3.2,
+  "note": "Levitz 家具广告（1999）"
+ },
+ "lv_sale": {
+  "source": "Levitz 家具电视广告（1999，VHS Vault 录像）",
+  "ia": "https://archive.org/details/NJY-015_132385-133284",
+  "start": 10.15,
+  "dur": 2.8,
+  "note": "Levitz 家具广告的促销字卡（1999）"
  }
 }
