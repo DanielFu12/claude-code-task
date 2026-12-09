@@ -416,6 +416,13 @@ def ink_box(s, fnt, size, track=0.0):
     return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
 
 
+def _real(f):
+    """跳过镜头里临时包在 cv.text / cv.rrect 外面的一层（如横版裁切带的透明度包装），让“调用位置”指向真正画它的那一行——
+    否则经包装画出的所有框共用一个位置，靠出现次序区分，某个框不画了就会张冠李戴，被误判为淡出"""
+    while f.f_back is not None and f.f_code.co_name in ('text', 'rrect') and f.f_code.co_filename != __file__: f = f.f_back
+    return f
+
+
 class DryCanvas(Canvas):
     """预演画布：只量出每段文字在屏幕上的着墨外框与透明度，其余绘制全部跳过（用于文字避让）"""
     dry = True
@@ -430,7 +437,7 @@ class DryCanvas(Canvas):
     def text(self, s, x, y, size, fnt='sans_med', col=WHITE, a=1.0, anchor='m', track=0.0, glow=0.0,
              gold=False, shadow=0.0, mode='over', reveal=None, blur=0.0, scale=1.0):
         k = self._ti; self._ti += 1
-        f1 = sys._getframe(1); f2 = f1.f_back
+        f1 = _real(sys._getframe(1)); f2 = f1.f_back
         site = (f1.f_code.co_filename, f1.f_lineno, f2.f_lineno if f2 else 0)
         n = self._occ.get(site, 0); self._occ[site] = n + 1
         if a <= 0.004 or not s: return 0
@@ -451,7 +458,7 @@ class DryCanvas(Canvas):
     circle = glow_dot = splat = _nop
 
     def _g(self, kind, data, a, depth=2):
-        f1 = sys._getframe(depth); f2 = f1.f_back
+        f1 = _real(sys._getframe(depth)); f2 = f1.f_back
         site = (f1.f_code.co_filename, f1.f_lineno, f2.f_lineno if f2 else 0)
         n = self._gocc.get(site, 0); self._gocc[site] = n + 1
         if a > 0.004: self.gfx.append((kind, float(a), data, site + (n,)))
@@ -535,10 +542,13 @@ def dodge_plan(boxes, nxt, soft=0.3, gfx=(), gnxt=()):
         for kind, ag, data, cg in gfx:
             if ag < 0.15: continue                   # 很淡的底图（如 0.13 的背景照片）不挡字
             fg = gn.get(cg, 0.0) < ag - 1e-4
+            rg = gn.get(cg, 0.0) > ag + 1e-4             # 图形正在变亮（新出现）
             for kt, st, at_, bt, ct in boxes:
                 if at_ < 0.02: continue
                 ft = an.get(ct, 0.0) < at_ - 1e-4
                 if fg == ft or not _hits(bt, kind, data): continue
+                if ft and not rg and kind == 'b': continue   # 文字在静止的底框里淡出（如搜索框里换词）：照常淡出，不提前消失；线条照旧让位
+                if not ft and ag - gn.get(cg, 0.0) < 0.01: continue   # 图形只是轻微变淡（呼吸、漂移，每帧 < 0.01）：不算交接，不让位（否则会闪字）
                 put(kt, st, eio(1 - ag / (soft * 0.5)))     # 对图形更严：图形淡到 0.15 以下字才出，字先退到图形 0.15 之前
     return mult
 

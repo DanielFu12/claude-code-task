@@ -9,7 +9,7 @@ ORIENT=h python3 src/audit.py WORK report         # 汇总 → WORK/audit_h/repo
 （本期竖版保留原片，只审横版）
 AUDIT_RANGE=548,578 ORIENT=h python3 src/audit.py WORK record 0 1   # 局部复审某段（替换旧记录里同一时段）
 """
-import sys, os, json, inspect
+import sys, os, json, inspect, re
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 WORK = sys.argv[1]
@@ -175,10 +175,10 @@ def report():
         for r in f['r']:
             if r['k'] != 't' or r['a'] < 0.55 or r['sz'] < 22: continue
             if kind(r['c']) in SKIP | OVERLAY | {'_quote_card', 'quote_card'}: continue
-            key = (r['s'], r['c']) if not any(ch.isdigit() for ch in r['s']) else ('#' + r['c'], r['c'])   # 滚动数字按调用处合并
+            key = (r['s'], r['c']) if not any(ch.isdigit() for ch in r['s']) else ('#' + re.sub(r'[\d][\d,.]*', '#', r['s']), r['c'])   # 滚动数字按调用处 + 去掉数字后的文案合并
             if key in seen: continue
             seen.add(key); vis.setdefault(key, []).append(f['t'])
-            if key[0].startswith('#'): SAMPLE[r['c']] = r['s']
+            if key[0].startswith('#'): SAMPLE[key] = r['s']
     out = []
     def dump(title, d, two=False):
         out.append('\n' + title)
@@ -190,13 +190,19 @@ def report():
     dump('① 文字与文字重叠（透明度都 > 0.3）', D['ov'], True)
     dump('② 文字压在照片上', D['img'])
     rows = []
+    byc = {}
+    for (s, c), v in vis.items(): byc.setdefault(c, []).append((s, v))
+
+    def typing(s, c, a):
+        """逐字键入的中间状态（同一处稍后出现以它开头的更长文字）：只审最终打完的那一句"""
+        return not s.startswith('#') and any(s2 != s and s2.startswith(s) and any(0 <= x - a <= 3 for x in v2) for s2, v2 in byc[c])
     for (s, c), v in vis.items():
-        if s.startswith('#'): s = SAMPLE.get(c, s)
+        if s.startswith('#'): s = SAMPLE.get((s, c), s)
         n = sum(1 for ch in s if ch.strip())
         need = min(0.9 + 0.11 * n if any('一' <= ch <= '鿿' for ch in s) else 0.9 + 0.035 * n, 3.2)
         for a, b in spans(v):
             d = b - a + 1 / FPS_A
-            if d < need: rows.append((a, d, need, s, c))
+            if d < need and not typing(s, c, a): rows.append((a, d, need, s, c))
     out.append('\n③ 停留太短的文字（完全可见的时长 < 读完所需）')
     for a, d, need, s, c in sorted(rows): out.append(f'  {a:7.2f}s  可见 {d:4.2f}s < 需 {need:4.2f}s  「{s[:30]}」  [{c}]')
     dump('④ 文字出界或贴边', D['out'])
