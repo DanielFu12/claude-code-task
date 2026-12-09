@@ -453,7 +453,7 @@ def sc_secret(cv, t):
         label(cv, n, x0 + 30, y, 30, WHITE, o, 'sans_bold', anchor='l')
         check(cv, x1 - 190, y, mk, o, 34)
         label(cv, d, x1 - 150, y, 28, TEAL if mk == '✓' else RED, o, 'sans_black', anchor='l')
-    source(cv, '最高法侵犯商业秘密司法解释（法释〔2020〕7 号）第 14 条：反向工程、自行研发不构成侵权', a * reveal(t, 'p6', '自己研究出来的'))
+    source(cv, '最高法侵犯商业秘密司法解释（法释〔2020〕7 号）第 14 条；反向工程、自行研发不构成侵权', a * reveal(t, 'p6', '自己研究出来的'))
 
 
 def runner(cv, box, t, a, gap, col1=TECH, col2=RIVAL):
