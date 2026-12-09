@@ -89,9 +89,9 @@ COMP = {
     'tx_promo1': ['st_tx_atrium', 'st_tx_floor', 'st_tx_sofas'], 'tx_promo2': ['st_tx_washers', 'st_tx_pc', 'st_tx_tvwall', 'st_tx_atrium'],
     'tx_render': ['st_tx_ext'], 'op_flags': ['op_crowd', 'st_tx_ext'],
     'lv_sofa': ['lv_sofa3', 'lv_sofa2'], 'lv_sale': ['lv_sofa', 'lv_sofa3'], 'lv_sofa2': ['lv_sofa3', 'lv_sofa'], 'lv_sofa3': ['lv_sofa', 'lv_sofa2'],
-    'cp_room': ['cp_hall', 'cp_sweep', 'cp_texture'], 'cp_sweep': ['cp_texture', 'cp_hall'], 'cp_hall': ['cp_texture', 'cp_sweep'],
-    'cp_slipper': ['cp_texture', 'cp_swatch2', 'cp_hall'], 'cp_texture': ['cp_swatch2', 'cp_hall'], 'cp_clean': ['cp_texture', 'cp_sweep', 'cp_hall'],
-    'cp_swatch1': ['cp_swatch3', 'cp_texture', 'cp_yarn'], 'cp_swatch2': ['cp_swatch3', 'cp_yarn'], 'cp_swatch3': ['cp_swatch1', 'cp_yarn', 'cp_texture'],
+    # 地毯宣传片：只用不出现人（手、脚、鞋）的镜头当补位——讲 B 太太的句子下不放片中演员的任何部分
+    'cp_hall': ['cp_texture', 'cp_swatch1', 'cp_swatch3', 'cp_swatch2'], 'cp_texture': ['cp_swatch2', 'cp_hall'],
+    'cp_swatch1': ['cp_swatch3', 'cp_texture', 'cp_hall', 'cp_swatch2'], 'cp_swatch2': ['cp_swatch3', 'cp_texture'], 'cp_swatch3': ['cp_swatch1', 'cp_texture'],
     'al_living': ['al_lamps', 'al_bchair'], 'al_chair': ['al_bchair', 'al_lamps'], 'al_dining': ['al_lamps', 'al_bchair'],
     'al_sideboard': ['al_lamps', 'al_bchair'], 'al_bchair': ['al_lamps', 'al_chair'], 'al_lamps': ['al_bchair', 'al_dining'],
 }
@@ -860,7 +860,7 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1f')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('al_chair', dict(cap='1950 年代的家具（1958 年影片）')), ('cp_sweep', dict(cap='地毯（约 1960 年宣传片）'))], a,
+        vseq(cv, t, t0, t1, [('al_chair', dict(cap='1950 年代的家具（1958 年影片）')), ('al_lamps', dict(cap='1950 年代的灯具（1958 年影片）'))], a,
              bounds=[WT('c1f', '她就')])
         y = 1050
         k1 = appear(t, 'c1f', '坐不住'); k2 = appear(t, 'c1f', '逼着厂商'); k3 = appear(t, 'c1f', '不给她')
@@ -878,7 +878,7 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1g')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_slipper', dict(cap='地毯（约 1960 年宣传片）')), ('cp_swatch3', dict(cap='地毯样块（约 1960 年宣传片）'))], a,
+        vseq(cv, t, t0, t1, [('cp_swatch1', dict(cap='地毯样块（约 1960 年宣传片）', src=0.0)), ('cp_swatch3', dict(cap='地毯样块（约 1960 年宣传片）'))], a,
              bounds=[WT('c1g', '违反了')])
         k = appear(t, 'c1g', '告上法庭')
         if k > 0: chip(cv, '被告上法庭', VW / 2, 925, 34, a * k, col=RED_X)
@@ -1619,7 +1619,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4c')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_sweep', dict(cap='地毯（约 1960 年宣传片）', src=0.0)), ('cp_swatch1', dict(cap='地毯样块（约 1960 年宣传片）', src=0.0))], a,
+        vseq(cv, t, t0, t1, [('cp_swatch3', dict(cap='地毯样块（约 1960 年宣传片）', src=3.0)), ('cp_swatch1', dict(cap='地毯样块（约 1960 年宣传片）', src=0.0))], a,
              bounds=[WT('c4c', '那年第四季度')])
         k = appear(t, 'c4c', '照样')
         if k > 0: cv.text('她走后，家人照样把地毯卖得很好', VW / 2, 925, 34, 'sans_med', col=CREAM, a=a * k)
@@ -1636,7 +1636,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4d')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_slipper', dict(cap='地毯（约 1960 年宣传片）', src=0.0)), ('al_chair', dict(cap='1950 年代的家具（1958 年影片）', src=0.0))], a,
+        vseq(cv, t, t0, t1, [('loc_omaha_signs', dict(cap='奥马哈老城的砖楼（2021）')), ('al_chair', dict(cap='1950 年代的家具（1958 年影片）', src=0.0))], a,
              bounds=[WT('c4d', '巴菲特在信里')])
         k = appear(t, 'c4d', '没回家')
         if k > 0: chip(cv, 'B 太太也没回家养老', VW / 2, 925, 32, a * k, col=CREAM)
@@ -1681,7 +1681,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4g')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_rb_theatre', dict(cap='奥马哈以 B 太太命名的罗丝剧院', alt=('cp_slipper', dict(cap='地毯卖场（约 1960 年宣传片）')))), ('buffett_2015', dict(cap='沃伦·巴菲特（2015）', focus=(0.5, 0.35)))], a, bounds=[WT('c4g', '十年后')])
+        vseq(cv, t, t0, t1, [('doc_proposal1', dict(cap='1983 年收购提议书', fit='contain', focus=(0.5, 0.3))), ('buffett_2015', dict(cap='沃伦·巴菲特（2015）', focus=(0.5, 0.35)))], a, bounds=[WT('c4g', '十年后')])
         Tq = E('c4g') - 0.2
         ko, _ = swap(t, Tq)
         if ko > 0:
@@ -1717,7 +1717,7 @@ def shot_ch4(cv, t):
     t0, t1 = S('c4i') - 0.45, win2('c4j')[1]
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_clean', dict(cap='地毯（约 1960 年宣传片）', src=0.0)), ('al_sideboard', dict(cap='1950 年代的家具（1958 年影片）', src=2.0)),
+        vseq(cv, t, t0, t1, [('cp_hall', dict(cap='铺了地毯的门厅（约 1960 年宣传片）', src=0.0)), ('al_sideboard', dict(cap='1950 年代的家具（1958 年影片）', src=2.0)),
                              ('al_dining', dict(cap='1950 年代的餐桌椅（1958 年影片）', src=0.0))], a,
              bounds=[WT('c4i', '这一回'), S('c4j')])
         Tq = E('c4j') - 0.1
@@ -1755,7 +1755,7 @@ def shot_ch4(cv, t):
     t0, t1 = S('c4l') - 0.45, CHE('ch4')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('c_rb_theatre', dict(cap='奥马哈以 B 太太命名的罗丝剧院', alt=('loc_omaha_e', dict(cap='奥马哈街头（1938）'))))], a)
+        vseq(cv, t, t0, t1, [('c_rb_theatre', dict(cap='奥马哈以 B 太太命名的罗丝剧院', alt=('loc_ru3', dict(cap='俄罗斯帝国的村庄（20 世纪初）'))))], a)
         tline(cv, t, a, [('1893', '出生', S('c4l') - 0.2, GREY), ('1937', '$500 开店', S('c4l'), None),
                          ('1983', '卖给伯克希尔', S('c4l') + 0.2, None), ('103 岁', '一直干到', WT('c4l', '一百零三岁') - 0.1, GOLD_L),
                          ('104 岁', '退休后第二年去世', WT('c4l', '享年'), CREAM)], y=1120, x0=50, x1=1030)

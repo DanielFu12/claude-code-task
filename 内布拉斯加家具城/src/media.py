@@ -21,6 +21,16 @@ for _n in ('st_tx_atrium', 'st_tx_ext', 'st_tx_floor', 'st_tx_tvwall', 'st_tx_pc
 _img = {}
 
 
+# 美国国会图书馆底片 / 照片扫描件的边框（x0, y0, x1, y1，按比例）：黑边按“暗像素占比”逐边测得再多裁 1.2%，
+# 白衬底 + 黑框线、色卡与标尺的几张按网格手工定位。loc_union62 左侧暗部是站台雨棚，属于画面，不裁。
+NEG = {'loc_brandeis': (0.045, 0.042, 0.929, 0.940), 'loc_chanute': (0.054, 0.039, 0.971, 0.935),
+       'loc_loans': (0.038, 0.043, 0.925, 0.951), 'loc_omaha_a': (0.062, 0.075, 0.941, 0.948),
+       'loc_omaha_c': (0.156, 0.046, 0.973, 0.921), 'loc_omaha_d': (0.054, 0.024, 0.967, 0.929),
+       'loc_omaha_e': (0.262, 0.081, 0.961, 0.914), 'loc_omaha1915': (0.05, 0.11, 0.93, 0.80),
+       'loc_purple': (0.175, 0.105, 0.83, 0.95), 'loc_union_hall': (0.05, 0.06, 0.95, 0.93),
+       'loc_sa_furn': (0.03, 0.05, 0.955, 0.95)}
+
+
 def have(name):
     return os.path.exists(os.path.join(MDIR, name + '.jpg')) or os.path.exists(os.path.join(CLIPDIR, name + '.mp4'))
 
@@ -29,6 +39,9 @@ def img(name):
     if name not in _img:
         p = os.path.join(MDIR, name + '.jpg')
         im = cv2.imread(p)
+        if im is not None and name in NEG:            # 底片扫描的黑边、手写底片号、色卡与标尺：裁掉
+            h, w = im.shape[:2]; x0, y0, x1, y1 = NEG[name]
+            im = im[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
         _img[name] = None if im is None else (im[..., ::-1].astype(np.float32) / 255) ** 1.0
     return _img[name]
 

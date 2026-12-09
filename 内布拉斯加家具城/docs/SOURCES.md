@@ -276,9 +276,6 @@
 - `op_flags`：The Colony 市政府电视台：NFM 得州店开业典礼（2015-05-07）（片源起点 58.0s，18.0s）—— NFM 得州店开业典礼（2015-05-07），https://archive.org/details/tcoltx-NFM_of_Texas_Grand_Opening
 - `op_ribbon`：The Colony 市政府电视台：NFM 得州店开业典礼（2015-05-07）（片源起点 1262.0s，16.0s）—— NFM 得州店开业剪彩（2015-05-07），https://archive.org/details/tcoltx-NFM_of_Texas_Grand_Opening
 - `tx_render`：The Colony 市政府电视台节目《Moving America Forward》（2014，NFM 得州店效果图）（片源起点 395.4s，5.4s）—— NFM 得州店效果图（2014），https://archive.org/details/tcoltx-The_Colony_-_Moving_America_Forward
-- `cp_room`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 126.4s，6.1s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
-- `cp_sweep`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 133.6s，5.8s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
-- `cp_slipper`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 183.4s，7.0s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `al_living`：《American Look》（1958，Prelinger Archives）（片源起点 285.5s，10.0s）—— 1950 年代的客厅家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
 - `al_sideboard`：《American Look》（1958，Prelinger Archives）（片源起点 299.0s，9.8s）—— 1950 年代的家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
 - `al_chair`：《American Look》（1958，Prelinger Archives）（片源起点 315.0s，5.0s）—— 1950 年代的家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
@@ -291,19 +288,17 @@
 - `sot_attacks`：CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声（片源起点 676.891s，10.359s）—— If you have a wonderful business, you are going to be subject to attacks. So it’s not a question of whether it was wonderful yesterday. The question is how long is it going to be wonderful?，https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html
 - `cnbc_two1`：CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声（片源起点 137.3s，9.8s）—— CNBC 专访双人景（2026-07-15，无声），https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html
 - `cnbc_two2`：CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声（片源起点 277.7s，8.2s）—— CNBC 专访双人景（2026-07-15，无声），https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html
-- `cp_texture`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 218.1s，4.6s）—— 地毯特写（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
-- `cp_clean`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 234.1s，5.6s）—— 擦地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `cp_texture`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 219.3s，3.4s）—— 地毯特写（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `cp_swatch1`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 339.7s，3.9s）—— 地毯样块（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `cp_swatch2`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 343.8s，5.0s）—— 地毯样块（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `cp_swatch3`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 346.2s，7.4s）—— 地毯样块（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `cp_hall`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 212.3s，2.8s）—— 铺了地毯的门厅（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
-- `cp_yarn`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 103.0s，12.5s）—— 地毯纤维（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `al_bchair`：《American Look》（1958，Prelinger Archives）（片源起点 310.3s，3.8s）—— 1950 年代的家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
 - `al_lamps`：《American Look》（1958，Prelinger Archives）（片源起点 322.4s，4.4s）—— 1950 年代的灯具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
 - `lv_sofa3`：Levitz 家具电视广告（1999，VHS Vault 录像）（片源起点 19.6s，3.2s）—— Levitz 家具广告（1999），https://archive.org/details/NJY-015_132385-133284
 - `lv_sale`：Levitz 家具电视广告（1999，VHS Vault 录像）（片源起点 10.15s，2.8s）—— Levitz 家具广告的促销字卡（1999），https://archive.org/details/NJY-015_132385-133284
 
-影像只取画面、不用原声，画面上逐镜署名。2001 年 WOWT 节目里的 NFM 节日广告只取片尾卡静帧（“You’ll Find It Here For Less”），广告演员不是布鲁姆金家人，片中不用他的镜头；1958 年家具影片和约 1960 年地毯宣传片里的女演员都不放在讲 B 太太的句子下；影片段按接近原速串接（不低于 0.68 倍），一句话长于一个镜头时接同一片源的其他镜头，不靠慢放撑满；得州店画面取自 The Colony 市政府 2015 年旅游宣传片的静帧。照片与文件影像：
+影像只取画面、不用原声，画面上逐镜署名。2001 年 WOWT 节目里的 NFM 节日广告只取片尾卡静帧（“You’ll Find It Here For Less”），广告演员不是布鲁姆金家人，片中不用他的镜头；1958 年家具影片和约 1960 年地毯宣传片里的演员（连同手、脚、鞋的特写）都不放在讲 B 太太的句子下，地毯宣传片只用样块、纹理、门厅这类不出现人的镜头；影片段按接近原速串接（不低于 0.68 倍），一句话长于一个镜头时接同一片源的其他镜头，不靠慢放撑满；得州店画面取自 The Colony 市政府 2015 年旅游宣传片的静帧；美国国会图书馆的底片 / 照片扫描件裁掉黑边、手写底片号、色卡与标尺后使用（`media.NEG`）。照片与文件影像：
 - `buffett_2010`：File:Warren Buffett Wall Street Money Never Sleeps Premiere, New York City, 2010 (55363166973)-corp.jpg，Anthony Quintano，CC BY 4.0，https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_Wall_Street_Money_Never_Sleeps_Premiere%2C_New_York_City%2C_2010_%2855363166973%29-corp.jpg
 - `buffett_2015`：File:Warren Buffett at the 2015 SelectUSA Investment Summit.jpg，USA International Trade Administration，Public domain，https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg
 - `doc_proposal1`：Berkshire Hathaway 2013 Annual Report, p.114，Berkshire Hathaway Inc.，文件影像（引用），https://www.berkshirehathaway.com/2013ar/2013ar.pdf
@@ -321,11 +316,13 @@
 - `loc_purple`：The purple heart，Office of War Information，Public domain，https://www.loc.gov/item/2004673429/
 - `loc_ru1`：Selo Mandryga，Sergei Prokudin-Gorskii，Public domain，https://www.loc.gov/item/2018678812/
 - `loc_ru2`：Selo Chernoe，Sergei Prokudin-Gorskii，Public domain，https://www.loc.gov/item/2018678756/
+- `loc_ru3`：Derevnia Turovo，Sergei Prokudin-Gorskii，Public domain，https://www.loc.gov/item/2018679033/
 - `loc_ks_speedway`：The Kansas Speedway, Kansas City, Kansas，Carol M. Highsmith，Public domain，https://www.loc.gov/item/2021756258/
 - `loc_houston`：Dusk shot of the Houston, Texas, skyline，Carol M. Highsmith，Public domain，https://www.loc.gov/item/2014632689/
 - `loc_slc`：View of downtown Salt Lake City，Carol M. Highsmith，Public domain，https://www.loc.gov/item/2023697517/
 - `loc_sa_furn`：Woman in front of secondhand furniture store, San Antonio, Texas，Russell Lee，Public domain，https://www.loc.gov/item/2017739413/
 - `loc_chanute`：Man who operates small grocery store and secondhand furniture store in his home. Chanute, Kansas，John Vachon，Public domain，https://www.loc.gov/item/2017811310/
+- `loc_omaha_signs`：Old advertising signs on a brick wall, Omaha, Nebraska，Carol M. Highsmith，Public domain，https://www.loc.gov/item/2021757778/
 - `loc_desmoines`：Capitol building, Des Moines, Iowa，Carol M. Highsmith，Public domain，https://www.loc.gov/item/2011633424/
 - `c_nfm_kc`：Nebraska Furniture Mart (KC).jpg，Lectrician2，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Nebraska_Furniture_Mart_%28KC%29.jpg
 - `c_buffett_ku`：Warren Buffett KU Visit.jpg，Mark Hirschey，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg
