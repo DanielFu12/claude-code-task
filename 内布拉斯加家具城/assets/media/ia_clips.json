@@ -9,8 +9,8 @@
  "tx_promo2": {
   "source": "得州 The Colony 市政府旅游宣传片（2015，片中 NFM 得州店段落）",
   "ia": "https://archive.org/details/tcoltx-The_Colony_Texas_THE_Lake_THE_Golf_THE_Fun_and_THE_Shopping",
-  "start": 278.82,
-  "dur": 3.66,
+  "start": 279.35,
+  "dur": 3.13,
   "note": "NFM 得州店卖场（2015）"
  },
  "op_crowd": {
@@ -153,27 +153,6 @@
   "dur": 2.6,
   "note": "NFM 广告片尾：“You’ll Find It Here For Less”（2001）"
  },
- "ad05_carpet": {
-  "source": "堪萨斯 WIBW 电视台 2005-04-12 晚间新闻录像中的 NFM 广告（本地只存 1825–1867 秒一段）",
-  "ia": "https://archive.org/details/wibw-10pm-news-apr-122005wm",
-  "start": 1846.55,
-  "dur": 4.45,
-  "note": "NFM 地毯卖场（2005 年广告）"
- },
- "ad05_mattress": {
-  "source": "堪萨斯 WIBW 电视台 2005-04-12 晚间新闻录像中的 NFM 广告（本地只存 1825–1867 秒一段）",
-  "ia": "https://archive.org/details/wibw-10pm-news-apr-122005wm",
-  "start": 1851.55,
-  "dur": 2.1,
-  "note": "NFM 床垫卖场（2005 年广告）"
- },
- "ad05_card": {
-  "source": "堪萨斯 WIBW 电视台 2005-04-12 晚间新闻录像中的 NFM 广告（本地只存 1825–1867 秒一段）",
-  "ia": "https://archive.org/details/wibw-10pm-news-apr-122005wm",
-  "start": 1858.95,
-  "dur": 2.85,
-  "note": "NFM 广告片尾：“You’ll Find It Here For Less”（2005）"
- },
  "sot_good": {
   "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
   "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
@@ -211,5 +190,40 @@
   "start": 277.7,
   "dur": 8.2,
   "note": "CNBC 专访双人景（2026-07-15，无声）"
+ },
+ "cp_texture": {
+  "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
+  "ia": "https://archive.org/details/carpet_thats_miles_above",
+  "start": 218.1,
+  "dur": 4.6,
+  "note": "地毯特写（约 1960 年宣传片）"
+ },
+ "cp_clean": {
+  "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
+  "ia": "https://archive.org/details/carpet_thats_miles_above",
+  "start": 234.1,
+  "dur": 5.4,
+  "note": "擦地毯（约 1960 年宣传片）"
+ },
+ "cp_swatch1": {
+  "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
+  "ia": "https://archive.org/details/carpet_thats_miles_above",
+  "start": 339.7,
+  "dur": 3.9,
+  "note": "地毯样块（约 1960 年宣传片）"
+ },
+ "cp_swatch2": {
+  "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
+  "ia": "https://archive.org/details/carpet_thats_miles_above",
+  "start": 343.8,
+  "dur": 5.0,
+  "note": "地毯样块（约 1960 年宣传片）"
+ },
+ "cp_swatch3": {
+  "source": "地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）",
+  "ia": "https://archive.org/details/carpet_thats_miles_above",
+  "start": 348.95,
+  "dur": 3.5,
+  "note": "地毯样块（约 1960 年宣传片）"
  }
 }

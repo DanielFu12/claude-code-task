@@ -36,10 +36,16 @@ PART = {'wibw': (1825.0, 42.0)}                      # 只下载原片的一段
 CROP = {'levitz': (0.04, 0.02, 0.96, 0.70),
         'wibw': (0.0, 0.065, 0.88, 0.90),
         'ad01_rugs': (0.0, 0.0, 1.0, 0.63),          # 2001 年地毯部镜头：裁掉下方店员名字条
-        'ad01_card': (0.0, 0.08, 1.0, 0.78)}          # 2001 年片尾卡：裁掉下方的公益活动标志          # 2001 年地毯部镜头：裁掉下方店员名字条            # WIBW 转载件：裁掉右上 “Stolen from 31 Rewind” 水印与右下台标          # 名称或片源: (x0, y0, x1, y1)，按 0..1 比例；缺省为整幅（Levitz 广告：裁掉下方促销字幕）
+        'ad01_card': (0.0, 0.08, 1.0, 0.78)}          # 2001 年片尾卡：裁掉下方的公益活动标志
+# 名称或片源: (x0, y0, x1, y1)，按 0..1 比例；缺省为整幅（Levitz 广告：裁掉下方促销字幕；WIBW 转载件：裁掉 “Stolen from 31 Rewind” 水印与台标）
+# 静帧（第二季重做）：宣传片的快切每个镜头只有 0.6 秒左右，按原速放只能一闪而过；取镜头中间一帧当照片用（缓推），出处同原片。
+STILLS = {   # 名称: (片源, 秒[, 裁切滤镜])；厨房电器区（278.45 s）有醒目的电器品牌标志，不用
+    'st_tx_ext': ('shop', 275.7), 'st_tx_floor': ('shop', 277.6), 'st_tx_tvwall': ('shop', 279.1, 'crop=iw*0.94:ih*0.86:0:ih*0.14'),   # 裁掉顶部的电视品牌标志
+    'st_tx_pc': ('shop', 280.4), 'st_tx_sofas': ('shop', 279.75), 'st_tx_washers': ('shop', 281.0), 'st_tx_atrium': ('shop', 282.1),
+}
 CLIPS = {   # 名称: (片源, 起点秒, 时长, 画面)
     'tx_promo1': ('shop', 274.97, 3.10, 'NFM 得州店外景与卖场（2015）'),
-    'tx_promo2': ('shop', 278.82, 3.66, 'NFM 得州店卖场（2015）'),
+    'tx_promo2': ('shop', 279.35, 3.13, 'NFM 得州店卖场（2015）'),     # 从户外家具区起，避开前面电视墙上的品牌标志
     'op_crowd': ('open', 42.6, 11.0, 'NFM 得州店开业前的员工（2015-05-07）'),
     'op_flags': ('open', 58.0, 18.0, 'NFM 得州店开业典礼（2015-05-07）'),
     'op_ribbon': ('open', 1262.0, 16.0, 'NFM 得州店开业剪彩（2015-05-07）'),
@@ -47,6 +53,11 @@ CLIPS = {   # 名称: (片源, 起点秒, 时长, 画面)
     'cp_room': ('carpet', 127.2, 3.9, '地毯（约 1960 年宣传片）'),
     'cp_sweep': ('carpet', 133.6, 4.2, '地毯（约 1960 年宣传片）'),
     'cp_slipper': ('carpet', 183.4, 4.6, '地毯（约 1960 年宣传片）'),
+    'cp_texture': ('carpet', 218.1, 4.6, '地毯特写（约 1960 年宣传片）'),
+    'cp_clean': ('carpet', 234.1, 5.4, '擦地毯（约 1960 年宣传片）'),
+    'cp_swatch1': ('carpet', 339.7, 3.9, '地毯样块（约 1960 年宣传片）'),
+    'cp_swatch2': ('carpet', 343.8, 5.0, '地毯样块（约 1960 年宣传片）'),
+    'cp_swatch3': ('carpet', 348.95, 3.5, '地毯样块（约 1960 年宣传片）'),
     'al_living': ('look', 285.5, 10.0, '1950 年代的客厅家具（1958 年影片）'),
     'al_sideboard': ('look', 299.0, 8.5, '1950 年代的家具（1958 年影片）'),
     'al_chair': ('look', 315.0, 4.5, '1950 年代的家具（1958 年影片）'),
@@ -105,3 +116,13 @@ if __name__ == '__main__':
     for k, (src, t0, d, note) in CLIPS.items():
         m[k] = dict(source=SRC[src][3], ia='https://archive.org/details/' + SRC[src][0], start=round(t0 + OFFSET.get(src, 0), 2), dur=d, note=note)
     json.dump(m, open(p, 'w'), ensure_ascii=False, indent=1)
+    MD = os.path.join(ROOT, 'assets', 'media')
+    for name, (src, sec, *vf) in STILLS.items():
+        out = os.path.join(MD, name + '.jpg')
+        if not os.path.exists(out):
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(sec), '-i', paths[src], '-frames:v', '1'] + (['-vf', vf[0]] if vf else [])
+                           + ['-q:v', '2', out], check=True)
+    out = os.path.join(MD, 'st_card01.jpg')                     # 2001 年片尾卡 “You’ll Find It Here For Less”（已裁掉公益活动标志）
+    if not os.path.exists(out):
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '2.0', '-i', os.path.join(OUT, 'ad01_card.mp4'), '-frames:v', '1',
+                        '-vf', 'crop=iw:ih*0.84:0:0', '-q:v', '2', out], check=True)
