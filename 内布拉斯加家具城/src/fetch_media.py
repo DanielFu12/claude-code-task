@@ -72,6 +72,8 @@ LOC = {
     'loc_chanute': ('2017811310', None, 'Man who operates small grocery store and secondhand furniture store in his home. Chanute, Kansas', 'John Vachon', '1940', '1940 年堪萨斯州一家开在自家的二手家具店'),
     'loc_omaha_signs': ('2021757778', None, 'Old advertising signs on a brick wall, Omaha, Nebraska', 'Carol M. Highsmith', '2021', '奥马哈老城'),
     'loc_desmoines': ('2011633424', None, 'Capitol building, Des Moines, Iowa', 'Carol M. Highsmith', '1980s', '艾奥瓦州得梅因'),
+    'loc_union62': ('2013651421', None, '[Trains at Union Station, Washington, D.C.]', 'Warren K. Leffler', '1962', '华盛顿联合车站的火车（1962）'),
+    'loc_union_hall': ('2016811813', None, '[Train concourse, Union Station, Washington, D.C.]', 'Detroit Publishing Co.', '约 1905–1915', '华盛顿联合车站的候车大厅（20 世纪初）'),
 }
 
 

@@ -419,5 +419,23 @@
   "license": "CC BY-SA 2.0",
   "use": "股东会周末，奥马哈家具城门外的大帐篷（2008）",
   "date": "2008-05-02 19:47:59"
+ },
+ "loc_union62": {
+  "file": "[Trains at Union Station, Washington, D.C.]",
+  "page": "https://www.loc.gov/item/2013651421/",
+  "artist": "Warren K. Leffler",
+  "license": "Public domain",
+  "credit": "Library of Congress",
+  "date": "1962",
+  "use": "华盛顿联合车站的火车（1962）"
+ },
+ "loc_union_hall": {
+  "file": "[Train concourse, Union Station, Washington, D.C.]",
+  "page": "https://www.loc.gov/item/2016811813/",
+  "artist": "Detroit Publishing Co.",
+  "license": "Public domain",
+  "credit": "Library of Congress",
+  "date": "约 1905–1915",
+  "use": "华盛顿联合车站的候车大厅（20 世纪初）"
  }
 }

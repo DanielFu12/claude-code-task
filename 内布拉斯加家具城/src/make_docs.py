@@ -72,7 +72,7 @@ _SRC = ''.join(open(os.path.join(ROOT, 'src', f_)).read() for f_ in ('gg.py', 'g
 USED = lambda k: f"'{k}'" in _SRC                      # 只列成片里实际用到的素材
 for k, v in [(k, v) for k, v in IA.items() if USED(k)]:
     w(f'- `{k}`：{v["source"]}（片源起点 {v["start"]}s，{v["dur"]}s）{("—— " + v["note"]) if v.get("note") else ""}，{v["ia"]}')
-w('\n影像只取画面、不用原声，画面上逐镜署名。2001 年 WOWT 节目里的 NFM 节日广告只取片尾卡静帧（“You’ll Find It Here For Less”），广告演员不是布鲁姆金家人，片中不用他的镜头；1958 年家具影片中的女演员不放在讲 B 太太的句子下；得州店画面取自 The Colony 市政府 2015 年旅游宣传片的静帧。照片与文件影像：')
+w('\n影像只取画面、不用原声，画面上逐镜署名。2001 年 WOWT 节目里的 NFM 节日广告只取片尾卡静帧（“You’ll Find It Here For Less”），广告演员不是布鲁姆金家人，片中不用他的镜头；1958 年家具影片和约 1960 年地毯宣传片里的女演员都不放在讲 B 太太的句子下；影片段按接近原速串接（不低于 0.68 倍），一句话长于一个镜头时接同一片源的其他镜头，不靠慢放撑满；得州店画面取自 The Colony 市政府 2015 年旅游宣传片的静帧。照片与文件影像：')
 for k, v in [(k, v) for k, v in CR.items() if USED(k)]:
     w(f'- `{k}`：{v.get("title") or v.get("file")}，{v.get("artist", "")}，{v.get("license", "")}，{v["page"]}')
 w('\n照片来自美国国会图书馆与维基共享资源（逐张核对授权，作者与协议见上表；维基共享资源限流时取标准缩略图）。')

@@ -303,7 +303,7 @@
 - `lv_sofa3`：Levitz 家具电视广告（1999，VHS Vault 录像）（片源起点 19.6s，3.2s）—— Levitz 家具广告（1999），https://archive.org/details/NJY-015_132385-133284
 - `lv_sale`：Levitz 家具电视广告（1999，VHS Vault 录像）（片源起点 10.15s，2.8s）—— Levitz 家具广告的促销字卡（1999），https://archive.org/details/NJY-015_132385-133284
 
-影像只取画面、不用原声，画面上逐镜署名。2001 年 WOWT 节目里的 NFM 节日广告只取片尾卡静帧（“You’ll Find It Here For Less”），广告演员不是布鲁姆金家人，片中不用他的镜头；1958 年家具影片中的女演员不放在讲 B 太太的句子下；得州店画面取自 The Colony 市政府 2015 年旅游宣传片的静帧。照片与文件影像：
+影像只取画面、不用原声，画面上逐镜署名。2001 年 WOWT 节目里的 NFM 节日广告只取片尾卡静帧（“You’ll Find It Here For Less”），广告演员不是布鲁姆金家人，片中不用他的镜头；1958 年家具影片和约 1960 年地毯宣传片里的女演员都不放在讲 B 太太的句子下；影片段按接近原速串接（不低于 0.68 倍），一句话长于一个镜头时接同一片源的其他镜头，不靠慢放撑满；得州店画面取自 The Colony 市政府 2015 年旅游宣传片的静帧。照片与文件影像：
 - `buffett_2010`：File:Warren Buffett Wall Street Money Never Sleeps Premiere, New York City, 2010 (55363166973)-corp.jpg，Anthony Quintano，CC BY 4.0，https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_Wall_Street_Money_Never_Sleeps_Premiere%2C_New_York_City%2C_2010_%2855363166973%29-corp.jpg
 - `buffett_2015`：File:Warren Buffett at the 2015 SelectUSA Investment Summit.jpg，USA International Trade Administration，Public domain，https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg
 - `doc_proposal1`：Berkshire Hathaway 2013 Annual Report, p.114，Berkshire Hathaway Inc.，文件影像（引用），https://www.berkshirehathaway.com/2013ar/2013ar.pdf
@@ -332,7 +332,6 @@
 - `c_brk2015`：Kathy Ireland, Warren Buffett and Bill Gates at the 2015 Berkshire Hathaway Shareholders Meeting.jpg，Jon Carrasco，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Kathy_Ireland%2C_Warren_Buffett_and_Bill_Gates_at_the_2015_Berkshire_Hathaway_Shareholders_Meeting.jpg
 - `c_buffett_2010`：Warren Buffett in 2010.jpg，USA White House，Public domain，https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg
 - `c_west_omaha`：Above West Omaha.jpg，Collinulness，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Above_West_Omaha.jpg
-- `c_bh2025`：Berkshire Hathaway Annual Meeting 2025.jpg，Good-investing，CC0，https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
 - `c_bh2025_stage`：Berkshire Hathaway Annual Meeting 2025.jpg，Good-investing，CC0，https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
 - `c_munger`：Charlie Munger.jpg，Nick，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Charlie_Munger.jpg
 - `c_kiewit`：Omaha to Sioux Falls 151.jpg，Ambirchfield1，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Omaha_to_Sioux_Falls_151.jpg
@@ -343,6 +342,8 @@
 - `c_sees_hq`：Sees Candies headquarters.jpg，Coolcaesar at English Wikipedia，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Sees_Candies_headquarters.jpg
 - `c_nfm_tent`：Tent at Nebraska Furniture Mart.jpg，TEDizen，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Tent_at_Nebraska_Furniture_Mart.jpg
 - `c_nfm_tent2`：Tent at Nebraska Furniture Mart - 3516112023.jpg，TEDizen，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Tent_at_Nebraska_Furniture_Mart_-_3516112023.jpg
+- `loc_union62`：[Trains at Union Station, Washington, D.C.]，Warren K. Leffler，Public domain，https://www.loc.gov/item/2013651421/
+- `loc_union_hall`：[Train concourse, Union Station, Washington, D.C.]，Detroit Publishing Co.，Public domain，https://www.loc.gov/item/2016811813/
 
 照片来自美国国会图书馆与维基共享资源（逐张核对授权，作者与协议见上表；维基共享资源限流时取标准缩略图）。
 

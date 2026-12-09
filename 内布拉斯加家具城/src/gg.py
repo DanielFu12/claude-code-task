@@ -2087,8 +2087,9 @@ def shot_ch7(cv, t):
     a = A(t, t0, t1)
     if a > 0:
         vseq(cv, t, t0, t1, [('c_costco_int2', dict(cap='Costco 卖场')), ('st_tx_atrium', dict(cap='NFM 得州店卖场（2015）')),
-                             ('c_union', dict(cap='华盛顿联合车站')), ('c_union_yard', dict(cap='华盛顿联合车站的铁路站场'))], a,
-             bounds=[WT('p1', '另一家'), S('p3'), WT('p3', '敲开了')])
+                             ('loc_union62', dict(cap='华盛顿联合车站的火车（1962）', focus=(0.55, 0.45))),
+                             ('loc_union_hall', dict(cap='华盛顿联合车站的候车大厅（20 世纪初）', focus=(0.5, 0.5)))], a,
+             bounds=[S('p2'), S('p3'), WT('p3', '敲开了')])
         ko1, kn1 = swap(t, S('p2'))
         if ko1 > 0:
             k = appear(t, 'p1', '二零零七年', lead=0.2)
