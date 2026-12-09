@@ -19,7 +19,7 @@ from timeline import CHAPTERS
 from tts import synth
 from detrend import consensus_f0
 
-WORK = sys.argv[1]; NC = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+WORK = sys.argv[1]; NC = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 3
 VO = os.path.join(WORK, 'vo'); CK = os.path.join(WORK, 'vo_chunks'); os.makedirs(VO, exist_ok=True); os.makedirs(CK, exist_ok=True)
 SR = 48000
 TXT = {l[0]: l[1] for l in LINES}; SUB = {l[0]: (l[2] or l[1]) for l in LINES}
@@ -100,7 +100,72 @@ def pitch_shift(y, sr, semis):
 def voiced(ch): return ch not in '，。、：；？！“”·,.:;?! '
 
 
-def split_lines(y, sr, words, lids):
+def fix_tail(y, sr, end, na):
+    """句尾字的时间戳偏短时（第 03 期“觉得值”只标了 0.04 秒），最低点可能落在这个字中间：
+    前半个字留在本句，后半截跑到下一句开头，中间隔着句间留白，听起来像被切断又冒出一截。
+    检查切点到下一句首字之间：如果先有一段声音、再有 ≥0.1 秒静音，这段声音属于本句，切点挪到那段静音中间。"""
+    h = int(0.01 * sr); p0, p1 = int(end * sr), int((na - 0.03) * sr)
+    if p1 - p0 < 15 * h: return end
+    d = np.array([20 * np.log10(np.sqrt(np.mean(y[p:p + h] ** 2)) + 1e-9) for p in range(p0, p1 - h + 1, h)])
+    loud = np.where(d > -40)[0]
+    if not len(loud) or loud[0] > 3: return end              # 切点后面一开始就是静音：原切点没问题
+    quiet = d < -44; runs = []; j = 0
+    while j < len(d):
+        if quiet[j]:
+            k = j
+            while k < len(d) and quiet[k]: k += 1
+            runs.append((j, k)); j = k
+        else: j += 1
+    runs = [(a, b) for a, b in runs if b - a >= 10 and a > loud[0]]
+    if not runs: return end
+    a, b = runs[0]; return (p0 + (a + b) / 2 * h) / sr
+
+
+def ts_suspect(cs_a, cs_b):
+    """两句交界处的逐字时间戳不可信（第 10 期 p7“收得有没有分寸”、第 11 期 v2“还有多远”：句尾几个字被压成 0 秒，
+    下一句首字被拉长到一秒多）。这时切点和 fix_tail 的搜索窗口都靠不住。"""
+    va = [x for x in cs_a if voiced(x[0])][-6:]; vb = [x for x in cs_b if voiced(x[0])][:1]
+    squeezed = sum(1 for c, a, b in va if b - a < 0.03)
+    return squeezed >= 2 or (vb and vb[0][2] - vb[0][1] > 0.6)
+
+
+def fix_tail_wide(y, sr, end, win=0.7, look=1.6):
+    """时间戳不可信时：切点落在声音里，就在其后找真正的句间停顿，切点挪到停顿里最安静的地方。
+    停顿 = 比前面的声音低 ≥15 dB、低于 −36 dB、持续 ≥40 毫秒（第 10 期那处只有 60–80 毫秒、−42 dB）；
+    只考虑在切点后 win 秒内开始的停顿（漏过来的尾巴最多几个字，不能把下一句的正文也挪过来），
+    其中取最长的一段（第 11 期 v2“还有多远”里“多”和“远”之间也有 50 毫秒的小低谷，要跳过它，取后面 0.5 秒的真停顿）。"""
+    h = int(0.01 * sr); p0 = int(end * sr); p1 = min(len(y), int((end + look) * sr))
+    d = np.array([20 * np.log10(np.sqrt(np.mean(y[p:p + h] ** 2)) + 1e-9) for p in range(p0, p1 - h + 1, h)])
+    if len(d) < 10 or d[:4].max() <= -40: return end            # 切点本来就在静音里
+    pk = -99.0; j = 0; gaps = []
+    while j < len(d) and j <= int(win * 100):
+        pk = max(pk, d[j]); thr = min(-36, pk - 15)
+        if d[j] < thr and j > 3:
+            k = j
+            while k < len(d) and d[k] < thr: k += 1
+            if k - j >= 4: gaps.append((k - j, j, k))
+            j = k
+        else: j += 1
+    if not gaps: return end
+    n, a, b = max(gaps)
+    m = a + int(np.argmin(d[a:b])) if n < 20 else (a + b) // 2
+    return (p0 + m * h + h / 2) / sr
+
+
+def reonset(y, sr, cut, span):
+    """切点挪后，下一句首字的时间戳若早于新切点，改成切点后第一处起音（> −35 dB）"""
+    a, b, cs = span
+    if a >= cut: return span
+    h = int(0.01 * sr); p = int(cut * sr); on = cut
+    while p + h < len(y):
+        if 20 * np.log10(np.sqrt(np.mean(y[p:p + h] ** 2)) + 1e-9) > -35: on = p / sr; break
+        p += h
+    cs = [(c, max(x, on), max(z, on)) for c, x, z in cs]
+    vs = [x for x in cs if voiced(x[0])]
+    return (vs[0][1], vs[-1][2], cs)
+
+
+def split_lines(y, sr, words, lids, fix=True):
     """按逐字时间戳把一段录音切成句（与 tts_take.py 相同的方法）"""
     text = ''.join(TXT[i] for i in lids)
     seq = []; off = 0.0; last = 0.0
@@ -131,6 +196,11 @@ def split_lines(y, sr, words, lids):
         if i + 1 < len(lids):
             na = spans[lids[i + 1]][0]; lo, hi = int(b * sr), int(max(b + 0.02, na - 0.03) * sr)
             end = (lo + int(np.argmin(env[lo:hi]))) / sr if hi > lo else (b + na) / 2
+            if fix:
+                if ts_suspect(spans[lid][2], spans[lids[i + 1]][2]):
+                    end = fix_tail_wide(y, sr, end)
+                    spans[lids[i + 1]] = reonset(y, sr, end, spans[lids[i + 1]])
+                else: end = fix_tail(y, sr, end, na)
         else: end = min(len(y) / sr, b + 0.45)
         cuts[lid] = (start, end)
     out = {}; fade = int(0.012 * sr)
@@ -141,6 +211,17 @@ def split_lines(y, sr, words, lids):
         out[lid] = (seg, dict(dur=len(seg) / sr, speech=(a - s0, b - s0), text=TXT[lid], sub=SUB[lid],
                               chars=[(c, round(x - s0, 3), round(z - s0, 3)) for c, x, z in cs]))
     return out
+
+
+def leak(y, sr, speech0):
+    """切句检查：句首字之前若有“一截声音 + ≥0.1 秒静音”，就是上一句的尾巴被切了过来（第 03 期 07:02 的“值”）。
+    门槛（第 10 期起）：那截声音要高于 −40 dB 且比这段停顿的底噪高 ≥10 dB（真尾巴实测 −36～−34 dB，底噪起伏只有 −45 dB 上下），静音指 ≤ 底噪 + 3 dB。
+    固定门槛（−40 / −44 dB）在响度拉平把底噪抬高几 dB 后会误报（第 08 期回放 o6）。"""
+    h = int(0.01 * sr); seg = y[int(0.012 * sr):int(max(0.02, speech0 - 0.08) * sr)]
+    d = np.array([20 * np.log10(np.sqrt(np.mean(seg[p:p + h] ** 2)) + 1e-9) for p in range(0, len(seg) - h, h)])
+    if len(d) <= 12: return False
+    floor = np.percentile(d, 10)
+    return bool(d[:4].max() > max(-40.0, floor + 10) and (d <= floor + 3).sum() >= 10)
 
 
 if __name__ == '__main__':
