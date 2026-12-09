@@ -201,14 +201,15 @@
 
 - `v_cnc`：EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons（片源起点 20.0s，9.0s）—— 数控铣床加工铝件，https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm
 - `v_cnc2`：EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons（片源起点 33.0s，9.0s）—— 数控铣床加工铝件，https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm
-- `v_kunsan_mill`：美国空军 · 公有领域 · Wikimedia Commons（片源起点 5.5s，4.3s）—— 铣床加工，https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm
+- `v_kunsan_mill`：美国空军 · 公有领域 · Wikimedia Commons（片源起点 5.0s，5.6s）—— 铣床加工，https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm
 - `v_kunsan_lathe`：美国空军 · 公有领域 · Wikimedia Commons（片源起点 21.0s，8.0s）—— 车床加工，https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm
 - `v_omaha`：MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons（片源起点 154.0s，9.0s）—— 奥马哈市中心航拍，https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm
 - `v_omaha2`：MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons（片源起点 126.0s，9.0s）—— 奥马哈市中心航拍，https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm
 - `v_lathe`：Vandurit inserti · CC BY 3.0 · Wikimedia Commons（片源起点 0.0s，8.3s）—— 数控车床上，刀片车削工件，https://commons.wikimedia.org/wiki/File:CNC_lathe.webm
 - `v_noaa_ts`：美国国家海洋和大气管理局（NOAA） · 公有领域 · Wikimedia Commons（片源起点 0.0s，11.4s）—— 2011 年东日本大地震海啸的波高模拟（NOAA），https://commons.wikimedia.org/wiki/File:Remembering_2011%E2%80%99s_Tohoku_Earthquake_and_Tsunami_%28NESDIS_2021-03-11_684_Tsunami-Spin%29.webm
 - `v_imtex`：Gpkp · CC BY-SA 4.0 · Wikimedia Commons（片源起点 0.0s，10.4s）—— 印度班加罗尔国际机床展上的数控车床（2025），https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm
-- `v_nicer`：美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons（片源起点 99.5s，5.0s）—— 机械师在数控机床前操作，https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm
+- `v_nicer`：美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons（片源起点 99.4s，5.5s）—— 机械师在数控机床前操作，https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm
+- `v_nicer_mill`：美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons（片源起点 105.3s，10.0s）—— 数控铣床切削，冷却液喷向刀具，https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm
 
 影像只取画面、不用原声，画面上逐镜署名。伊斯卡与特芬的照片来自美国驻以色列使馆 2011 年参观特芬的公开照片（CC BY-SA 2.0）；别家车间、生产线和工厂（德国 EGU-Metall、美国空军车间、NASA 机加工车间、汽车与飞机总装线、GE 发动机等）的画面，都在画面署名里写明，不当作伊斯卡的工厂。照片：
 - `c_buffett_2010`：Warren Buffett in 2010.jpg，USA White House，Public domain，https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg
