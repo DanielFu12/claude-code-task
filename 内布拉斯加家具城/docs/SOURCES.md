@@ -262,7 +262,7 @@
 - 回顾 · Costco：2026 财年 10-K，商品毛利率 11.09%，商品毛利 $329.68 亿、销售和管理费用 $271.90 亿，全球 939 家仓库；热狗套餐 $1.50 自 1985 年起。规模经济分享出自 Nomad 合伙人信（Nick Sleep）。
 - 回顾 · 喜诗糖果：1972 年卖家要价 $3000 万，巴菲特只肯出 $2500 万，卖家让步（2014 年信等）。
 - 风波：1989 年 5 月辞职（95 岁）；过去三年其他部门 +24%、地毯 −17%；第四季度奥马哈地毯份额 67.7% → 75.3%，是第二名的六倍多（1989 年信）；在隔壁自有大楼开新店（1989 年信）；“having been incautious on this point when she was 89”（1992 年信）。1992 年底大楼与土地卖给 NFM，99 岁签竞业禁止（1992 年信）。1993-12-03 满 100 岁；工作到 103 岁，1998-08-09 去世，享年 104 岁。
-- 扩张：R.C. Willey（1995）、Star Furniture（1997）、Jordan’s（1999）；堪萨斯城店 2003 年开业（25 英亩停车场；2003 年信）；2011 年利润创纪录、超过 1983 年十倍（2011 年信）；达拉斯北郊 The Colony 店 2015 年开业，一个屋顶下卖场加仓库 180 万平方英尺（2014 年信）；2016 年股东会一周奥马哈店 $4550 万、平时一周约 $900 万（2016、2014 年信）；2020 年三家店均创纪录（疫情关店六周多，2020 年信）。
+- 扩张：R.C. Willey（1995）、Star Furniture（1997）、Jordan’s（1999）；堪萨斯城店 2003 年开业（25 英亩停车场；2003 年信）；2011 年利润创纪录、超过 1983 年十倍（2011 年信）；达拉斯北郊 The Colony 店 2015 年开业，一个屋顶下卖场加仓库 180 万平方英尺（2013 年信）；2016 年股东会一周奥马哈店 $4550 万、平时一周约 $900 万（2016、2014 年信）；2020 年三家店均创纪录（疫情关店六周多，2020 年信）。
 - 今天：四个零售园区，在各自市场都是最大的家居零售商（2025 年 10-K）；奥斯汀郊外园区预计 2027 年春开业（NFM 官网）；四家 2025 年合计营收约 $33.4 亿（Home News Now 2026-06-22，业界媒体估算）。
 - 风险：伯克希尔家居零售收入 2024 年 −6.4%（销量下降、价格竞争加剧；2024 年 10-K）；2025 年零售板块中除 NFM 外利润持平或下降（2025 年 10-K）。
 - 下期预告：2007 年信举低成本护城河例子点了 Costco 与 GEICO；1951 年 1 月一个星期六，巴菲特到 GEICO 华盛顿总部，一位高管陪他聊了约四个小时（1995 年信）。
@@ -270,37 +270,40 @@
 
 ## 影像素材
 
-- `tx_promo1`：得州 The Colony 市政府旅游宣传片（2015，片中 NFM 得州店段落）（片源起点 274.97s，3.1s）—— NFM 得州店外景与卖场（2015），https://archive.org/details/tcoltx-The_Colony_Texas_THE_Lake_THE_Golf_THE_Fun_and_THE_Shopping
-- `tx_promo2`：得州 The Colony 市政府旅游宣传片（2015，片中 NFM 得州店段落）（片源起点 278.82s，3.66s）—— NFM 得州店卖场（2015），https://archive.org/details/tcoltx-The_Colony_Texas_THE_Lake_THE_Golf_THE_Fun_and_THE_Shopping
+- `tx_promo1`：得州 The Colony 市政府旅游宣传片（2015，片中 NFM 得州店段落）（片源起点 274.97s，3.3s）—— NFM 得州店外景与卖场（2015），https://archive.org/details/tcoltx-The_Colony_Texas_THE_Lake_THE_Golf_THE_Fun_and_THE_Shopping
+- `tx_promo2`：得州 The Colony 市政府旅游宣传片（2015，片中 NFM 得州店段落）（片源起点 279.35s，3.13s）—— NFM 得州店卖场（2015），https://archive.org/details/tcoltx-The_Colony_Texas_THE_Lake_THE_Golf_THE_Fun_and_THE_Shopping
 - `op_crowd`：The Colony 市政府电视台：NFM 得州店开业典礼（2015-05-07）（片源起点 42.6s，11.0s）—— NFM 得州店开业前的员工（2015-05-07），https://archive.org/details/tcoltx-NFM_of_Texas_Grand_Opening
 - `op_flags`：The Colony 市政府电视台：NFM 得州店开业典礼（2015-05-07）（片源起点 58.0s，18.0s）—— NFM 得州店开业典礼（2015-05-07），https://archive.org/details/tcoltx-NFM_of_Texas_Grand_Opening
 - `op_ribbon`：The Colony 市政府电视台：NFM 得州店开业典礼（2015-05-07）（片源起点 1262.0s，16.0s）—— NFM 得州店开业剪彩（2015-05-07），https://archive.org/details/tcoltx-NFM_of_Texas_Grand_Opening
-- `tx_render`：The Colony 市政府电视台节目《Moving America Forward》（2014，NFM 得州店效果图）（片源起点 396.2s，3.5s）—— NFM 得州店效果图（2014），https://archive.org/details/tcoltx-The_Colony_-_Moving_America_Forward
-- `cp_room`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 127.2s，3.9s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
-- `cp_sweep`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 133.6s，4.2s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
-- `cp_slipper`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 183.4s，4.6s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `tx_render`：The Colony 市政府电视台节目《Moving America Forward》（2014，NFM 得州店效果图）（片源起点 395.4s，5.4s）—— NFM 得州店效果图（2014），https://archive.org/details/tcoltx-The_Colony_-_Moving_America_Forward
+- `cp_room`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 126.4s，6.1s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `cp_sweep`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 133.6s，5.8s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `cp_slipper`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 183.4s，7.0s）—— 地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `al_living`：《American Look》（1958，Prelinger Archives）（片源起点 285.5s，10.0s）—— 1950 年代的客厅家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
-- `al_sideboard`：《American Look》（1958，Prelinger Archives）（片源起点 299.0s，8.5s）—— 1950 年代的家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
-- `al_chair`：《American Look》（1958，Prelinger Archives）（片源起点 315.0s，4.5s）—— 1950 年代的家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
+- `al_sideboard`：《American Look》（1958，Prelinger Archives）（片源起点 299.0s，9.8s）—— 1950 年代的家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
+- `al_chair`：《American Look》（1958，Prelinger Archives）（片源起点 315.0s，5.0s）—— 1950 年代的家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
 - `al_dining`：《American Look》（1958，Prelinger Archives）（片源起点 328.5s，6.0s）—— 1950 年代的餐桌椅（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
 - `eu_ship`：公民教育片《Somewhere in Europe》（1921，搬演，Prelinger Archives）（片源起点 247.0s，10.5s）—— 移民船（1921 年教育片，搬演），https://archive.org/details/0963SomewhereInEuropeImmigrationPt1
 - `eu_wait`：公民教育片《Somewhere in Europe》（1921，搬演，Prelinger Archives）（片源起点 288.0s，16.5s）—— 移民（1921 年教育片，搬演），https://archive.org/details/0963SomewhereInEuropeImmigrationPt1
 - `lv_sofa`：Levitz 家具电视广告（1999，VHS Vault 录像）（片源起点 13.0s，4.6s）—— Levitz 家具广告（1999），https://archive.org/details/NJY-015_132385-133284
 - `lv_sofa2`：Levitz 家具电视广告（1999，VHS Vault 录像）（片源起点 17.75s，1.7s）—— Levitz 家具广告（1999），https://archive.org/details/NJY-015_132385-133284
-- `ad01_lamps`：奥马哈 WOWT 电视台 2001-11-27 节目录像中的 NFM 节日广告（片源起点 1215.15s，1.85s）—— NFM 卖场里的灯具区（2001 年广告），https://archive.org/details/youtube-xzhoYUX5kqQ
-- `ad01_tv`：奥马哈 WOWT 电视台 2001-11-27 节目录像中的 NFM 节日广告（片源起点 1219.98s，1.33s）—— NFM 卖场里的电视墙（2001 年广告），https://archive.org/details/youtube-xzhoYUX5kqQ
-- `ad01_rugs`：奥马哈 WOWT 电视台 2001-11-27 节目录像中的 NFM 节日广告（片源起点 1235.27s，4.75s）—— NFM 地毯部（2001 年广告），https://archive.org/details/youtube-xzhoYUX5kqQ
 - `sot_blumkins`：1994 年伯克希尔·哈撒韦股东大会录像 · 原声（片源起点 510.37s，10.632s）—— First of all, from the Nebraska Furniture Mart … Louie, Ron and Irv Blumkin. I’m not sure who’s here, but would you stand, please, any of the Blumkins that are present?，https://archive.org/details/youtube-A2J-_BNkqm8
 - `sot_attacks`：CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声（片源起点 676.891s，10.359s）—— If you have a wonderful business, you are going to be subject to attacks. So it’s not a question of whether it was wonderful yesterday. The question is how long is it going to be wonderful?，https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html
 - `cnbc_two1`：CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声（片源起点 137.3s，9.8s）—— CNBC 专访双人景（2026-07-15，无声），https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html
 - `cnbc_two2`：CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声（片源起点 277.7s，8.2s）—— CNBC 专访双人景（2026-07-15，无声），https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html
 - `cp_texture`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 218.1s，4.6s）—— 地毯特写（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
-- `cp_clean`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 234.1s，5.4s）—— 擦地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `cp_clean`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 234.1s，5.6s）—— 擦地毯（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `cp_swatch1`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 339.7s，3.9s）—— 地毯样块（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
 - `cp_swatch2`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 343.8s，5.0s）—— 地毯样块（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
-- `cp_swatch3`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 348.95s，3.5s）—— 地毯样块（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `cp_swatch3`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 346.2s，7.4s）—— 地毯样块（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `cp_hall`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 212.3s，2.8s）—— 铺了地毯的门厅（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `cp_yarn`：地毯宣传片《The Carpet That’s Miles Above》（约 1960，Prelinger Archives，公有领域）（片源起点 103.0s，12.5s）—— 地毯纤维（约 1960 年宣传片），https://archive.org/details/carpet_thats_miles_above
+- `al_bchair`：《American Look》（1958，Prelinger Archives）（片源起点 310.3s，3.8s）—— 1950 年代的家具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
+- `al_lamps`：《American Look》（1958，Prelinger Archives）（片源起点 322.4s，4.4s）—— 1950 年代的灯具（1958 年影片），https://archive.org/details/6383_American_Look_M04199_01_22_19_00
+- `lv_sofa3`：Levitz 家具电视广告（1999，VHS Vault 录像）（片源起点 19.6s，3.2s）—— Levitz 家具广告（1999），https://archive.org/details/NJY-015_132385-133284
+- `lv_sale`：Levitz 家具电视广告（1999，VHS Vault 录像）（片源起点 10.15s，2.8s）—— Levitz 家具广告的促销字卡（1999），https://archive.org/details/NJY-015_132385-133284
 
-影像只取画面、不用原声，画面上逐镜署名。2001 年 WOWT 节目里的 NFM 节日广告只用于讲门店与广告本身，广告演员不是布鲁姆金家人，不放在讲人物的句子下；得州店画面取自 The Colony 市政府 2015 年旅游宣传片的静帧。照片与文件影像：
+影像只取画面、不用原声，画面上逐镜署名。2001 年 WOWT 节目里的 NFM 节日广告只取片尾卡静帧（“You’ll Find It Here For Less”），广告演员不是布鲁姆金家人，片中不用他的镜头；1958 年家具影片中的女演员不放在讲 B 太太的句子下；得州店画面取自 The Colony 市政府 2015 年旅游宣传片的静帧。照片与文件影像：
 - `buffett_2010`：File:Warren Buffett Wall Street Money Never Sleeps Premiere, New York City, 2010 (55363166973)-corp.jpg，Anthony Quintano，CC BY 4.0，https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_Wall_Street_Money_Never_Sleeps_Premiere%2C_New_York_City%2C_2010_%2855363166973%29-corp.jpg
 - `buffett_2015`：File:Warren Buffett at the 2015 SelectUSA Investment Summit.jpg，USA International Trade Administration，Public domain，https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg
 - `doc_proposal1`：Berkshire Hathaway 2013 Annual Report, p.114，Berkshire Hathaway Inc.，文件影像（引用），https://www.berkshirehathaway.com/2013ar/2013ar.pdf
@@ -339,6 +342,7 @@
 - `c_costco_ext`：Costco Wholesale Club.jpg，Jacob Blanck，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Costco_Wholesale_Club.jpg
 - `c_sees_hq`：Sees Candies headquarters.jpg，Coolcaesar at English Wikipedia，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Sees_Candies_headquarters.jpg
 - `c_nfm_tent`：Tent at Nebraska Furniture Mart.jpg，TEDizen，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Tent_at_Nebraska_Furniture_Mart.jpg
+- `c_nfm_tent2`：Tent at Nebraska Furniture Mart - 3516112023.jpg，TEDizen，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Tent_at_Nebraska_Furniture_Mart_-_3516112023.jpg
 
 照片来自美国国会图书馆与维基共享资源（逐张核对授权，作者与协议见上表；维基共享资源限流时取标准缩略图）。
 
