@@ -23,13 +23,18 @@ for O in ${ONLY:-v h}; do
   printf "file '%s'\n" $(for k in $(seq 0 $((P-1))); do echo "$PWD/$WORK/seg$k$V.mp4"; done) > $WORK/list$V.txt
   ffmpeg -loglevel error -y -f concat -safe 0 -i $WORK/list$V.txt -i $WORK/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$WORK/master$V.mp4"
 done
-# 成片：x264 CRF 17 + slow（画面不加颗粒、不降噪，字边锐利）
+# 成片：x264 slow（画面不加颗粒、不降噪，字边锐利）
 for O in ${ONLY:-v h}; do
   V=$([ "$O" = h ] && echo _h || echo ""); L=$([ "$O" = h ] && echo 横版 || echo 竖版)
-  ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "deliver/${NAME}_$L.mp4"
-  # 发送上限 400 MiB：超出时改用 CRF 18 重编码（肉眼几乎无差别）
-  if [ $(stat -c %s "deliver/${NAME}_$L.mp4") -gt 419430400 ]; then
-    ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "deliver/${NAME}_$L.mp4"
+  # 发送上限 400 MiB：分段母版（CRF 17）本身已超出时，直接按目标体积两遍编码（留 3% 余量）；否则 CRF 17
+  LIM=419430400
+  if [ $(stat -c %s "$WORK/master$V.mp4") -le $LIM ]; then
+    ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "deliver/${NAME}_$L.mp4"
+  else
+    DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$WORK/master$V.mp4")
+    VB=$(python3 -c "print(int($LIM * 0.97 * 8 / $DUR / 1000 - 192))")
+    ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -b:v ${VB}k -preset slow -pix_fmt yuv420p -pass 1 -passlogfile $WORK/x264$V -an -f mp4 /dev/null
+    ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -b:v ${VB}k -preset slow -pix_fmt yuv420p -pass 2 -passlogfile $WORK/x264$V -c:a aac -b:a 192k -movflags +faststart "deliver/${NAME}_$L.mp4"
   fi
   ls -la "deliver/${NAME}_$L.mp4"
 done
