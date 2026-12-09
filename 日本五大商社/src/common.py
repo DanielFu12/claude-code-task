@@ -142,6 +142,14 @@ def place(cv, vbox, hbox=None, s=None, ax=0.5, ay=0.5):
     cv.T = (k, hx0 + ((hx1 - hx0) - k * (vx1 - vx0)) * ax - k * vx0, hy0 + ((hy1 - hy0) - k * (vy1 - vy0)) * ay - k * vy0)
 
 
+def rd(tw, s, t_end, fin=0.5):
+    """横版：揭晓文字最晚在 t_end（开始淡出）前读完——按 audit.py 的阅读时长（中文 0.9 + 0.11 秒/字，上限 3.2 秒）把出现时刻提前；竖版不变"""
+    if not HZ: return tw
+    n = sum(1 for ch in s if ch.strip())
+    need = min(0.9 + 0.11 * n if any('\u4e00' <= ch <= '\u9fff' for ch in s) else 0.9 + 0.035 * n, 3.2)
+    return min(tw, t_end - need - fin - 0.2)
+
+
 @contextmanager
 def screen(cv):
     old = cv.T; cv.T = I3
@@ -507,7 +515,7 @@ def takeaway(cv, t):
     for k, (num, title, key, desc) in TAKE.items():
         if k not in CH: continue
         t0, t1 = CH[k]
-        a = env(t, t0 - 0.15, t1 + 0.1, 0.35, 0.4)
+        a = env(t, t0 - 0.15, t1 + HV(0.1, 0.65), 0.35, 0.4)       # 横版晚收 0.55 秒（章节卡 0.7 秒后才出），读得完
         if a <= 0.004: continue
         p = t - t0
         cv.dim(1 - 0.95 * a); cv.glow *= (1 - 0.95 * a); cv.U = (cv.U * (1 - 0.95 * a)).astype(np.uint8)
@@ -520,12 +528,13 @@ def _takeaway_card(cv, a, p, num, title, key, desc):
         cv.rrect(90, 640, 990, 1260, 28, (0.05, 0.045, 0.04), a)
         cv.rrect(90, 640, 990, 1260, 28, GOLD, a * 0.7, fill=False, th=2, glow=0.2)
         chip(cv, '本章要点 · 巴菲特理念 ' + num, CX, 720, 28, a, col=GOLD)
-        cv.text(title, CX, 850, 84, 'serif_black', gold=True, a=a * eo(p / 0.5), glow=0.3, scale=1.06 - 0.06 * eo(p / 0.5))
+        q = p + HV(0.0, 0.45)
+        cv.text(title, CX, 850, 84, 'serif_black', gold=True, a=a * eo(q / 0.5), glow=0.3, scale=1.06 - 0.06 * eo(p / 0.5))
         L = 260 * eo((p - 0.3) / 0.6)
         cv.line((CX - L, 940), (CX + L, 940), GOLD_D, a, 2)
-        cv.text(key, CX, 1020, 50, 'serif_semi', col=CREAM, a=a * eo((p - 0.5) / 0.5))
+        cv.text(key, CX, 1020, 50, 'serif_semi', col=CREAM, a=a * eo((q - HV(0.5, 0.15)) / HV(0.5, 0.35)))
         for j, ln in enumerate(split_balanced(desc, 'sans_light', 30, 780)):
-            cv.text(ln, CX, 1120 + j * 46, 30, 'sans_light', col=(0.75, 0.74, 0.72), a=a * eo((p - 0.9) / 0.5))
+            cv.text(ln, CX, 1120 + j * 46, 30, 'sans_light', col=(0.75, 0.74, 0.72), a=a * eo((q - HV(0.9, 0.3)) / HV(0.5, 0.35)))
 
 
 def chapter_card(cv, t):
@@ -543,7 +552,7 @@ def chapter_card(cv, t):
         cv.text(title, W / 2, 900 + dy, 78, 'serif_black', gold=True, a=a, reveal=eo(p / 0.7), glow=0.25)
         L = 300 * eo(p / 0.8)
         cv.line((W / 2 - L, 990 + dy), (W / 2 + L, 990 + dy), GOLD_D, a * 0.8, 2)
-        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - 0.3) / 0.6), track=0.35)
+        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - HV(0.3, 0.05)) / HV(0.6, 0.35)), track=0.35)
         cv.text('第' + '一二三四五六'[int(cid[2]) - 1] + '章', W / 2, 812 + dy, 30, 'sans_light', col=CREAM, a=a * 0.8, track=0.5)
 
 
@@ -866,7 +875,7 @@ def shot_end(cv, t):
     if ka > 0.004:
         chip(cv, '下期预告', W / 2, HV(615, 380), 26, ka, col=GOLD)
         cv.text(TEASE_L1, W / 2, TEASE_Y1, 76, 'serif_black', gold=True, a=ka, shadow=0.6, glow=0.12)
-        k2 = eo((t - WT('tease', '巴菲特为什么') + 0.1) / 0.5)
+        k2 = eo((t - WT('tease', '巴菲特为什么') + HV(0.1, 0.3)) / 0.5)
         cv.text(TEASE_L2, W / 2, TEASE_Y2, 54, 'serif_semi', col=CREAM, a=ka * k2, shadow=0.6)
     # 1) 预告文字化作粒子，汇聚成官方 logo
     tx, ty, sx, sy, col, delay, swirl = end_particles()

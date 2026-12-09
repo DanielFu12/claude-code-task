@@ -71,6 +71,9 @@ CROP.update({k: (0.08, 0.08, 1.0, 1.0) for k in ('j_lng_ship', 'j_lng_plant')})
 CROP.update({k: (0.03, 0.05, 0.97, 1.0) for k in ('e_buffett_jp', 'e_logos', 'e_ticker', 'e_lng_port', 'e_lng_tank', 'e_yen_hands', 'e_yen_count', 'e_yen_stack', 'e_meeting')})
 CROP.update({k: (0.16, 0.05, 1.0, 1.0) for k in ('e_office_walk', 'e_office_hall', 'e_meeting2', 'e_factory', 'e_ana', 'e_lisbon', 'e_port', 'e_konbini', 'e_mine_workers', 'e_lng_carrier', 'e_mitsui_ceo', 'e_rhodes')})
 CROP.update({'e_abel': (0.03, 0.05, 0.97, 0.84), 'e_brk2026': (0.03, 0.05, 0.97, 0.84)})
+if HZ:   # 横版（2026-12-08）：这组新闻素材左上的公司名字幕框宽到画面 36%，左下还有事业部字条；只取右侧 63%，彻底裁掉（竖版原片不重做）
+    CROP.update({k: (0.37, 0.05, 1.0, 0.92) for k in ('e_office_walk', 'e_office_hall', 'e_meeting2', 'e_factory', 'e_lisbon', 'e_port', 'e_mine_workers', 'e_lng_carrier', 'e_rhodes')})
+    CROP.update({'e_ana': (0.37, 0.05, 1.0, 0.90), 'e_konbini': (0.37, 0.05, 1.0, 0.84), 'e_mitsui_ceo': (0.35, 0.05, 0.86, 0.84)})
 
 
 IA = json.load(open(os.path.join(MDIR, 'ia_clips.json'))) if os.path.exists(os.path.join(MDIR, 'ia_clips.json')) else {}

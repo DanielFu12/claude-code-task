@@ -88,7 +88,7 @@ def stake_bars(cv, t, a, vals, x0=300, x1=900, y0=980, dy=78, vmax=12.0, line=No
         cv.text(CN5[c], x0 - 24, y, 32, 'sans_med', col=CREAM, a=a, anchor='r')
         cv.rect(x0, y - 15, x1, y + 15, (0.16, 0.15, 0.16), a * 0.8)
         cv.rect(x0, y - 15, X(v), y + 15, GOLD, a * 0.95, glow=0.15)
-        cv.text(f'{v:.1f}%', X(v) + 14, y, 30, 'sans_bold', col=GOLD_L, a=a, anchor='l')
+        cv.text(f'{v:.1f}%', HV(X(v), x1) + 14, y, 30, 'sans_bold', col=GOLD_L, a=a, anchor='l')
     if line is not None:
         xl = X(line)
         yy0, yy1 = y0 - 50, y0 + dy * 4 + 40
@@ -167,9 +167,11 @@ def balance(cv, cx, cy, tilt, a, lw=(None, None), labs=('', ''), cols=(GOLD, GRE
     cv.line(pl, pr, GOLD_L, a, 4)
     cv.glow_dot((cx, cy), 8, GOLD_L, a)
     for p, lab, col in ((pl, labs[0], cols[0]), (pr, labs[1], cols[1])):
-        cv.line(p, (p[0], p[1] + 70), GOLD_D, a * 0.7, 2)
+        if HZ:                                       # 横版：两根斜绳挂到盘沿，数字落在盘里，绳子不穿字
+            cv.line(p, (p[0] - 70, p[1] + 70), GOLD_D, a * 0.7, 2); cv.line(p, (p[0] + 70, p[1] + 70), GOLD_D, a * 0.7, 2)
+        else: cv.line(p, (p[0], p[1] + 70), GOLD_D, a * 0.7, 2)
         cv.arc((p[0], p[1] + 70), 70, 0, math.pi, GOLD_D, a * 0.9, 3)
-        if lab: cv.text(lab, p[0], p[1] + 30, 56, 'sans_bold', col=col, a=a, shadow=0.6)
+        if lab: cv.text(lab, p[0], p[1] + HV(30, 102), HV(56, 48), 'sans_bold', col=col, a=a, shadow=0.6)
     return pl, pr
 
 
@@ -256,7 +258,7 @@ def shot_hook(cv, t):
         ys, vs = SER['n225']
         line_chart(cv, ys, vs, 140, 940, 1190, 1400, 1989.0, 2019.5, 7000, 40000, reveal=eio((t - WT('h3', '日本股市')) / 2.5),
                    a=a * 0.85, col=(0.75, 0.70, 0.68), lw=2, xticks=(1990, 2000, 2010, 2019), glow=0.2)
-        kk = eo((t - WT('h3', '冷落')) / 0.6)
+        kk = eo((t - rd(WT('h3', '冷落'), '日经指数 1989–2019：30 年没回到高点', t1 - 0.35)) / 0.6)
         cv.text('日经指数 1989–2019：30 年没回到高点', CX, 1150, 26, 'sans_light', col=GREY, a=a * kk)
         pos = [(230, 940), (540, 940), (850, 940), (385, 1050), (695, 1050)]
         for j, c in enumerate(ORDER_ALPHA):
@@ -272,7 +274,7 @@ def shot_hook(cv, t):
         place(cv, (90, 280, 990, 1440), (80, 135, 1120, 885))
         fx.bars3d(cv, t, t0, t1, ('买入成本', 154, '$154 亿', tl_ - 0.3), ('2025 年底市值', 354, '$354 亿', tr_ - 0.3), a=a,
                   title='伯克希尔持有的日本五大商社', sub='2025 年底 · 美元', hmax=1.15)
-        k = eo((t - WT('h4', '五倍') + 0.3) / 0.5)
+        k = eo((t - rd(WT('h4', '五倍') - 0.3, '每年分红 ≈ 利息 × 5', t1 - 0.35)) / 0.5)
         place(cv, (170, 1240, 910, 1360), (1140, 135, 1840, 885))
         if k > 0:
             cv.rrect(170, 1240, 910, 1360, 18, (0.03, 0.025, 0.025), a * k * 0.85)
@@ -385,7 +387,8 @@ def shot_ch1(cv, t):
                 qx, qy = X(2024.14), Y(39098.68)
                 cv.line((px, py), (qx, py), RED, a * k2 * 0.8, 2)
                 cv.glow_dot((qx, qy), 14, GOLD, a * k2)
-                cv.text('2024 年 2 月', qx, qy - 60, 28, 'sans_bold', col=GOLD_L, a=a * k2)
+                if HZ: cv.text('2024 年 2 月', qx - 18, py - 50, 28, 'sans_bold', col=GOLD_L, a=a * k2, anchor='r')
+                else: cv.text('2024 年 2 月', qx, qy - 60, 28, 'sans_bold', col=GOLD_L, a=a * k2)
             k3 = eo((t - WT('c1c', '整整三十四年')) / 0.5)
             if k3 > 0:
                 cv.text('34 年', (px + qx) / 2 if k2 > 0 else HV(CX, W / 2), HV(400, 185), 110, 'sans_bold', gold=True, a=a * k3, glow=0.35, shadow=0.7)
@@ -401,7 +404,7 @@ def shot_ch1(cv, t):
     if a > 0:
         place(cv, LOWV, RB)
         M.full(cv, 'v_tokyo', t, t0, t1, a=a, src_t0=6.0, speed=0.7, cap='东京丸之内')
-        k = eo((t - WT('c1e', '综合商社')) / 0.6)
+        k = eo((t - rd(WT('c1e', '综合商社'), 'SOGO SHOSHA', t1 - 0.3)) / 0.6)
         cv.text('综合商社', CX, 1060, 120, 'serif_black', gold=True, a=a * k, glow=0.3, shadow=0.8)
         cv.text('SOGO SHOSHA', CX, 1170, 30, 'corm', col=GOLD, a=a * k, track=0.4)
     # ---- c1f：贸易起家：东京连向全世界
@@ -427,7 +430,12 @@ def shot_ch1(cv, t):
                 ang = -math.pi / 2 + j * 2 * math.pi / 8 + p * 0.05
                 k = eo((p - j * 0.18) / 0.5)
                 x, y = CX + math.cos(ang) * 330 * k, 820 + math.sin(ang) * 330 * k
-                cv.line((CX, 820), (x, y), GOLD_D, a * k * 0.5, 2)
+                if HZ:
+                    ca, sa = math.cos(ang), math.sin(ang)
+                    r0 = min(82 / max(abs(ca), 1e-3), 44 / max(abs(sa), 1e-3)) + 10                       # 从中心“商社”字框外 10px 起
+                    r1 = 330 * k - min(75 / max(abs(ca), 1e-3), 34 / max(abs(sa), 1e-3)) - 10            # 停在标签框边外 10px
+                    if r1 > r0: cv.line((CX + ca * r0, 820 + sa * r0), (CX + ca * r1, 820 + sa * r1), GOLD_D, a * k * 0.5, 2)
+                else: cv.line((CX, 820), (x, y), GOLD_D, a * k * 0.5, 2)
                 cv.rrect(x - 75, y - 34, x + 75, y + 34, 14, (0.06, 0.05, 0.04), a * k)
                 cv.text(s_, x, y, 36, 'sans_med', col=CREAM, a=a * k)
             cv.text('商社', CX, 820, 72, 'serif_black', gold=True, a=a * eo(p / 0.4), glow=0.3)
@@ -540,8 +548,8 @@ def shot_ch2(cv, t):
     if a > 0:
         p = t - t0
         kh = eo((t - S('c2g')) / 0.5)
-        kf = env(t, S('c2f') - 0.2, S('c2g') + 0.2, 0.3, 0.3)
-        place(cv, (40, 700, 1040, 900), RB)
+        kf = env(t, S('c2f') - 0.2, S('c2g') + HV(0.2, -0.3), 0.3, 0.3)
+        place(cv, (40, 700, 1040, 900), (80, 380, 1840, 640))       # 横版：这一句画面只有这行字，居中；影像进来前先退场
         if kf > 0:
             cv.text('看准了', CX - 170, 800, 80, 'serif_black', gold=True, a=a * kf, glow=0.25)
             cv.text('≠', CX, 800, 80, 'sans_bold', col=RED, a=a * kf)
@@ -551,7 +559,7 @@ def shot_ch2(cv, t):
             M.full(cv, 'j_night_crossing', t, S('c2g') - 0.3, WT('c2h', '每天'), a=a, speed=0.7, cap='东京新宿')
             cv.text('$ 几十亿', CX, 950, 80, 'sans_bold', gold=True, a=a * kh, glow=0.3)
             ys = np.linspace(2019.5, 2020.5, 60); vv = 100 + np.cumsum(np.random.default_rng(4).normal(0, 1, 60))
-            push = eio((t - WT('c2g', '推上去')) / 1.0)
+            push = eio((t - rd(WT('c2g', '推上去'), '买得太急 → 股价被自己推高', WT('c2h', '每天') - 0.4, fin=1.0)) / 1.0)
             vv = vv + np.linspace(0, 40, 60) * push
             line_chart(cv, ys, vv, 160, 920, 1060, 1330, 2019.5, 2020.5, 80, 150, reveal=1.0, a=a * kh, col=(1.0, 0.55, 0.5), glow=0.3)
             cv.text('买得太急 → 股价被自己推高', CX, 1390, 34, 'sans_med', col=CREAM, a=a * push)
@@ -589,7 +597,7 @@ def shot_ch2(cv, t):
         vals = {c: 5.1 * f * (0.9 + 0.1 * (j % 3) / 2) for j, c in enumerate(ORDER_ALPHA)}
         place(cv, (100, 420, 1000, 1000), LB)
         stake_bars(cv, t, a, vals, y0=520, dy=96, vmax=10.0, line=5.0, line_lab='5%：必须公开')
-        k = eo((t - WT('c2j', '九十岁生日')) / 0.5)
+        k = eo((t - rd(WT('c2j', '九十岁生日'), '2020 年 8 月 30 日 · 巴菲特 90 岁生日', t1 - 0.35)) / 0.5)
         place(cv, (140, 1040, 940, 1410), RB)
         if k > 0:
             cv.rrect(140, 1050, 940, 1400, 22, (0.03, 0.025, 0.025), a * k * 0.9)
@@ -608,7 +616,7 @@ def shot_ch2(cv, t):
         k = eo((t - WT('c2k', '百分之九点九')) / 0.5)
         place(cv, (100, 420, 1000, 1000), LB)
         stake_bars(cv, t, a, vals, y0=560, dy=96, vmax=11.0, line=9.9 if k > 0 else None, line_lab='9.9% 上限')
-        kk = eo((t - WT('c2k', '董事会点头')) / 0.5)
+        kk = eo((t - rd(WT('c2k', '董事会点头'), '除非对方董事会同意', t1 - 0.35)) / 0.5)
         place(cv, (40, 1100, 1040, 1200), RB)
         cv.text('除非对方董事会同意', CX, 1150, 44, 'sans_med', col=CREAM, a=a * kk)
         source(cv, '伯克希尔 2020-08-31 新闻稿', a, y=1462)
@@ -640,10 +648,12 @@ def shot_ch3(cv, t):
         cv.text('1 美元能换多少日元', *HV((150, 440), (240, 185)), 32, 'sans_med', col=CREAM, a=a, anchor='l')
         if r:
             X, Y, last = r
-            cv.text('106', X(2020.66) + 10, Y(105.5) + 40, 40, 'sans_bold', col=CREAM, a=a, anchor='l')
+            if HZ: cv.text('106', gx0 - 14, Y(105.5) + 8, 40, 'sans_bold', col=CREAM, a=a, anchor='r')     # 曲线起点左侧，不压曲线
+            else: cv.text('106', X(2020.66) + 10, Y(105.5) + 40, 40, 'sans_bold', col=CREAM, a=a, anchor='l')
             k = eo((t - WT('c3a', '一百五十七')) / 0.4)
-            cv.text('157', last[0] - 10, last[1] - 50, 52, 'sans_bold', col=YEN, a=a * k, anchor='r')
-        k2 = eo((t - WT('c3a', '三分之一')) / 0.5)
+            if HZ: cv.text('157', last[0] + 22, last[1], 52, 'sans_bold', col=YEN, a=a * k, anchor='l')
+            else: cv.text('157', last[0] - 10, last[1] - 50, 52, 'sans_bold', col=YEN, a=a * k, anchor='r')
+        k2 = eo((t - rd(WT('c3a', '三分之一'), '日元贬值约 1/3', t1 - 0.35)) / 0.5)
         cv.text('日元贬值约 1/3', *HV((CX, 1290), (W / 2, 800)), 60, 'sans_bold', col=YEN, a=a * k2, glow=0.2)
         source(cv, 'Yahoo Finance：USD/JPY 日线（2020-08-31 约 106 → 2026-11-06 约 157）', a, y=1462)
     # ---- c3b：拿美元直接买：被汇率吃掉一块
@@ -693,7 +703,7 @@ def shot_ch3(cv, t):
         cv.text('¥ 房贷', 780, 1000 - mw * 0.75 - 40, 40, 'sans_bold', col=YEN, a=a * km)
         cv.text('房贷（日元债）', 780, 1080, 34, 'sans_med', col=CREAM, a=a * km)
         cv.text('日元跌了 → 两边换成美元一起变少', CX, 480, 38, 'sans_med', col=CREAM, a=a * eo((t - WT('c3e', '日元跌了')) / 0.5))
-        ko = eo((t - WT('c3e', '汇率怎么变都不怕')) / 0.5)
+        ko = eo((t - rd(WT('c3e', '汇率怎么变都不怕'), '借款 ≈ 本钱：本钱这一块不怕汇率', t1 - 0.35)) / 0.5)
         if ko > 0:
             cv.text('借款 ≈ 本钱：本钱这一块不怕汇率', CX, 1250, 46, 'sans_bold', gold=True, a=a * ko, glow=0.25)
         source(cv, '巴菲特 2023 年致股东信：日元走弱为伯克希尔累计带来约 $19 亿收益；2024 年信：累计税后 $23 亿', a * ko, y=1462)
@@ -723,14 +733,14 @@ def shot_ch3(cv, t):
         place(cv, (600, 480, 1000, 1410), (990, 250, 1840, 885))
         flow(cv, t, (800, 500), (800, 1150), 20, YEN, a * kd * 1.5, dens=0.2, seed=6)
         cv.text('利息（房贷）', 800, 1220, HV(36, 46), 'sans_med', col=CREAM, a=a * kd)
-        cv.text('≈ $1.8 亿', 800, 1300, 64, 'sans_bold', col=YEN, a=a * eo((t - WT('c3h', '一点八亿')) / 0.4))
+        cv.text('≈ $1.8 亿', 800, 1300, 64, 'sans_bold', col=YEN, a=a * eo((t - rd(WT('c3h', '一点八亿'), '≈ $1.8 亿', t1 - 0.35, fin=0.4)) / 0.4))
         cv.text('平均年利率 1.2%', 800, 1370, HV(28, 36), 'sans_light', col=GREY, a=a * eo((t - WT('c3h', '一点二')) / 0.4))
         source(cv, '伯克希尔 2025 年致股东信（2025 年分红 $8.62 亿；日元借款平均利率 1.2%）；利息估算 $149 亿 × 1.2%', a, y=1462)
     # ---- c3i：≈ 5 倍 + 芒格
     t0, t1 = win('c3i')
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
-        k = eo((t - WT('c3i', '五倍')) / 0.5)
+        k = eo((t - rd(WT('c3i', '五倍'), '收进来 ≈ 付出去 × 5', WT('c3i', '芒格说') - 0.1)) / 0.5)
         tm = WT('c3i', '芒格说')
         place(cv, (40, 700, 1040, 900), FB)
         if t < tm:
@@ -747,7 +757,7 @@ def shot_ch3(cv, t):
         p = t - t0
         cv.text('价格便宜 ✓', CX, 560, 52, 'sans_bold', col=GREEN, a=a * eo(p / 0.4))
         cv.text('借钱利息很低 ✓', CX, 660, 52, 'sans_bold', col=GREEN, a=a * eo((t - WT('c3j', '借钱的利息')) / 0.4))
-        k = eo((t - WT('c3j', '好生意')) / 0.5)
+        k = eo((t - rd(WT('c3j', '好生意'), '好生意？', CH['tk_ch3'][0] - HV(0.15, 0.4))) / 0.5)
         cv.text('好生意？', CX, 950, 130, 'serif_black', gold=True, a=a * k, glow=0.35, scale=1.1 - 0.1 * k)
 
 
@@ -786,7 +796,7 @@ def shot_ch4(cv, t):
         seq(cv, t, t0, t1, [('j_lng_ship', '液化天然气运输船'), ('e_lng_carrier', '液化天然气运输船（三菱商事）'), ('e_port', '集装箱港口'), ('e_lng_tank', '液化天然气储罐')], a=a)
         tt = [S('c4d'), WT('c4d', '钢厂只看'), S('c4d')]
         check_list(cv, t, a, FR_ITEMS, x=180, y0=990, dy=96, size=40, states=[True, False, None], t_states=tt)
-        k = eo((t - WT('c4d', '谁也说了不算')) / 0.5)
+        k = eo((t - rd(WT('c4d', '谁也说了不算'), '价格由全世界的买卖决定', t1 - 0.35)) / 0.5)
         cv.text('价格由全世界的买卖决定', CX, 1330, 40, 'sans_bold', col=(1.0, 0.55, 0.5), a=a * k)
     # ---- c4e：资源占利润四到五成
     t0, t1 = win('c4e')
@@ -808,7 +818,7 @@ def shot_ch4(cv, t):
     t0, t1 = win('c4f')
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
-        k = eexp((t - WT('c4f', '第一次年度亏损') + 0.3) / 1.0)
+        k = eexp((t - rd(WT('c4f', '第一次年度亏损') - 0.3, '−1,494 亿日元', t1 - 0.35, fin=1.0)) / 1.0)
         place(cv, None)
         cv.text('截至 2016 年 3 月的财年', *HV((CX, 420), (1415, 400)), HV(36, 40), 'sans_med', col=CREAM, a=a)
         place(cv, (100, 640, 980, 1260), LB)
@@ -820,7 +830,7 @@ def shot_ch4(cv, t):
             cv.text(f'−{v:,.0f} 亿日元', x, 760 + h + 46, 40, 'sans_bold', col=(1.0, 0.55, 0.5), a=a * min(1, k * 2))
             cv.text(nm, x, 700, 40, 'serif_black', col=CREAM, a=a)
         place(cv, None)
-        cv.text('都是公司历史上第一次年度亏损', *HV((CX, 1360), (1415, 520)), 40, 'sans_bold', col=CREAM, a=a * eo((t - WT('c4f', '历史上')) / 0.5))
+        cv.text('都是公司历史上第一次年度亏损', *HV((CX, 1360), (1415, 520)), 40, 'sans_bold', col=CREAM, a=a * eo((t - rd(WT('c4f', '历史上'), '都是公司历史上第一次年度亏损', t1 - 0.35)) / 0.5))
         source(cv, 'Reuters 2016-04；Mining.com 2016-05（截至 2016-03 财年净亏损：三菱商事 1,494 亿日元，三井物产 834 亿日元）', a, y=1462)
     # ---- c4g：不是印钞机；护城河长在别处
     t0, t1 = win('c4g')
@@ -946,7 +956,7 @@ def shot_ch4(cv, t):
     if a > 0:
         place(cv, LOWV, RB)
         M.full(cv, 'v_tokyo', t, t0, t1, a=a, src_t0=22.0, speed=0.6, cap='东京丸之内')
-        k = eo((t - WT('c4p', '管事的人')) / 0.5)
+        k = eo((t - rd(WT('c4p', '管事的人'), '价格  +  管事的人', CH['tk_ch4'][0] - HV(0.15, 0.4))) / 0.5)
         cv.text('价格  +  管事的人', CX, 1080, 72, 'serif_black', gold=True, a=a * k, glow=0.3)
 
 
@@ -982,7 +992,7 @@ def toll(cv, t, a, cy=860, s=1.0):
         x = lerp(80, 1000, u)
         cv.rrect(x - 70, cy + 10, x + 70, cy + 66, 10, GOLD if k % 2 == 0 else BLUE, a * 0.9)
         cv.rect(x + 30, cy - 20, x + 70, cy + 10, GOLD_L, a * 0.8)
-    cv.text(f'¥ {(n * 3) % 1000 * 1250:,}', cx + 260, cy - 120, 40, 'oswald', gold=True, a=a, glow=0.2)
+    cv.text(f'¥ {(n * 3) % 1000 * 1250:,}', cx + HV(260, 300), cy - HV(120, 175), 40, 'oswald', gold=True, a=a, glow=0.2)
 
 
 # ======================================================================== 第五章：管事的人
@@ -1037,7 +1047,7 @@ def shot_ch5(cv, t):
     if a > 0:
         place(cv, (100, 420, 1000, 1200), FB)
         kd = eo((t - WT('c5g', '同意适度放宽')) / 0.5)
-        kr = eio((t - WT('c5g', '同意适度放宽') - 0.3) / 1.2)
+        kr = eio((t - rd(WT('c5g', '同意适度放宽') + 0.3, '2025 年底', t1 - 0.35, fin=0.8)) / 1.2)
         h25 = CALC['holdings2025']
         vals = {c: lerp(8.6, h25[c], kr) for c in ORDER_ALPHA}
         stake_bars(cv, t, a, vals, y0=560, dy=100, vmax=12.0, line=9.9, line_lab='9.9%', line_dash=kd > 0.5)
@@ -1052,7 +1062,7 @@ def shot_ch5(cv, t):
         cv.text('没人看的市场', CX - 220, 700, 46, 'sans_med', col=GREY, a=a * eo(p / 0.4))
         cv.text('→', CX, 700, 60, 'sans_bold', gold=True, a=a * eo((p - 0.4) / 0.4))
         cv.text('同意他多买', CX + 220, 700, 46, 'sans_bold', gold=True, a=a * eo((p - 0.8) / 0.4))
-        k = eo((t - WT('c5h', '到底赚了多少')) / 0.5)
+        k = eo((t - rd(WT('c5h', '到底赚了多少'), '六年下来，赚了多少？', CH['tk_ch5'][0] - HV(0.15, 0.4))) / 0.5)
         cv.text('六年下来，赚了多少？', CX, 950, 70, 'serif_black', col=CREAM, a=a * k, shadow=0.7)
 
 
@@ -1065,7 +1075,7 @@ def shot_ch6(cv, t):
         place(cv, (90, 280, 990, 1440), (80, 135, 1120, 885))
         fx.bars3d(cv, t, t0, t1, ('买入成本', 154, '$154 亿', WT('c6a', '一百五十四亿') - 0.3),
                   ('2025 年底市值', 354, '$354 亿', WT('c6a', '三百五十四亿') - 0.3), a=a, title='算一下账', hmax=1.15)
-        k = eo((t - WT('c6a', '八点六亿')) / 0.5)
+        k = eo((t - rd(WT('c6a', '八点六亿'), '2025 年分红 $8.6 亿', t1 - 0.35)) / 0.5)
         place(cv, (220, 1250, 860, 1370), (1140, 135, 1840, 885))
         if k > 0:
             cv.rrect(220, 1250, 860, 1370, 18, (0.03, 0.025, 0.025), a * k * 0.85)
@@ -1108,7 +1118,7 @@ def shot_ch6(cv, t):
         p = t - t0
         M.full(cv, 'j_night_street', t, t0, t1, a=a, speed=0.6, cap='东京新宿')
         cv.text('苹果：涨多了 → 卖掉大半', CX, 980, 44, 'sans_bold', col=(1.0, 0.55, 0.5), a=a * eo(p / 0.5))
-        k = eo((t - WT('c6c', '他会卖吗')) / 0.5)
+        k = eo((t - rd(WT('c6c', '他会卖吗'), '日本这五家，会卖吗？', t1 - 0.35)) / 0.5)
         cv.text('日本这五家，会卖吗？', CX, 1180, 76, 'serif_black', gold=True, a=a * k, glow=0.3)
     # ---- c6d：未来 50 年都不会考虑卖出
     t0, t1 = win('c6d')

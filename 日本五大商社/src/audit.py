@@ -19,7 +19,7 @@ FPS_A = 4
 W, H = (1920, 1080) if HZ else (1080, 1920)
 HUD_BOX = [W - 330, 14, W - 14, 112]
 SKIP = {'chapter_label', 'brand_title', 'gold_line_text'}          # 品牌字与章节标签有固定位置，单独看
-OVERLAY = {'subtitles', 'source'}
+OVERLAY = {'subtitles', 'source', 'follow_pill'}     # 关注胶囊条是刻意放在字幕带右端的品牌元素（字幕最宽 1300，给它留了位；与字幕的重叠仍由 ① 检查）
 
 
 def caller():
