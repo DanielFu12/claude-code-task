@@ -55,3 +55,7 @@
 | `src/music.py` / `src/mix.py` | 程序作曲 + `hits.json`；旁白处理、配乐闪避、−14 LUFS |
 | `src/video.py` / `src/video_h.py` | 竖版 / 横版分镜（19 个场景，覆盖 49 句）；`world()` 示意地图、`path()` / `flow()` 路线与流动、`hourglass()` 沙漏、`tbars()` 过路费 vs 绕路代价、`thumb()` 卡片里的实景缩略图、`media()` 素材面板 + 左下角说明 |
 | `src/media_list.txt` / `src/video_list.txt` | Commons 图片 / 视频清单（`src/fetch_embedded.py`、`src/fetch_video.py`；两个下载不要同时跑） |
+
+## 修订记录
+
+- **2026-12-09 · 2:10 旁白切句修复**：p7 句尾“收得有没有分寸”的逐字时间戳被压扁，切点落在“寸”里，后半截被切进 a1 开头、隔着章节留白才冒出来（听起来“收得有没有分……寸？第一个问题”）。用新版 `src/tts_chunks.py`（`ts_suspect` / `fix_tail_wide` / `reonset`）从缓存录音重新切句（未新增 TTS 调用），只换 p7、a1 两句：a1 结束时刻不变、p7→a1 留白仍为 1.78 秒，其余句子、时间线、配乐、重拍一律沿用原文件；混音只替换 2:04–2:22，其余采样不变；画面只重渲第 3 块（1:46.2–2:21.6，竖版 + 横版），拼接后重新接片尾。`python3 src/cut_check.py work` 0 处。原因与新的验收规则见 `经验沉淀/护城河系列视频制作规则.md` 第五节“切句体检不能依赖时间戳”。
