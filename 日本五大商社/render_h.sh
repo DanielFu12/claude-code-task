@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 横版成片（1920×1080，原生画布 ORIENT=h，逐镜头摆位）：4 进程并行分段渲染 → 拼接 → 套上原竖版成片的音轨（旁白 + 配乐，原样复制）
+# 横版成片（1920×1080，原生画布 ORIENT=h，逐镜头摆位）：3 进程并行分段渲染（每进程约 3.5 GB，4 进程会爆内存） → 拼接 → 套上原竖版成片的音轨（旁白 + 配乐，原样复制）
 # 竖版保留 2026-11-10 的原片《东京下注_巴菲特与日本五大商社.mp4》不重做；横版与它共用旁白、配乐与时间线。
 # SKIP_RENDER=1：分段已渲染，只重新合成
 set -euo pipefail
@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 WORK=${WORK:-work}
 NAME="东京下注_巴菲特与日本五大商社"
 N=$(python3 -c "import json;print(int(round(json.load(open('$WORK/timeline.json'))['total']*30)))")
-P=${P:-4}; STEP=$(( (N + P - 1) / P ))
+P=${P:-3}; STEP=$(( (N + P - 1) / P ))
 if [ -z "${SKIP_RENDER:-}" ]; then
   rm -f $WORK/slow.log $WORK/miss.log
   for k in $(seq 0 $((P-1))); do
