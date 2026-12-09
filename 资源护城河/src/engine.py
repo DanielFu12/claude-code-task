@@ -35,6 +35,16 @@ def mix(a, b, k): return tuple(x + (y - x) * k for x, y in zip(a, b))
 def font(name, size): return ImageFont.truetype(os.path.join(FONTS, name + '.ttf'), int(size))
 
 
+_CMAP = {}
+def check_glyphs(s, name):
+    """字体里没有的字会渲染成方框（第 11 期 Oswald 里写了“约 40”）：缺字直接报错，不让它进成片。"""
+    if name not in _CMAP:
+        from fontTools.ttLib import TTFont
+        _CMAP[name] = set(TTFont(os.path.join(FONTS, name + '.ttf'), lazy=True).getBestCmap())
+    miss = [ch for ch in s if not ch.isspace() and ord(ch) not in _CMAP[name]]
+    if miss: raise ValueError('字体 %s 没有字形 %r（文字 %r）：中文/符号请换思源黑体渲染' % (name, ''.join(miss), s))
+
+
 @functools.lru_cache(4096)
 def text_patch(s, fname, size, color=WHITE, track=0.0, stroke=0, grad=None):
     """返回 (rgb, alpha) float32；grad=(top,bottom) 竖向渐变"""
@@ -104,6 +114,7 @@ def text(cv, s, x, y, fname='sans_med', size=48, color=WHITE, anchor='c', alpha=
     if fname == 'sans_light' and size < 36: fname = 'sans_med'
     if grad is None and sum(color) / 3 < 0.45: shadow = 0.0; glow = 0.0    # 深色字（在浅色卡片上）不加阴影，否则字边一圈灰晕显得糊
     if size < 24: size = 24
+    check_glyphs(s, fname)
     rgb, al = text_patch(s, fname, int(size), tuple(color), track, stroke, grad)
     if REC is not None and alpha * CUR_W >= AUD_MIN:
         ib = ink_box(s, fname, int(size), track, stroke, grad)

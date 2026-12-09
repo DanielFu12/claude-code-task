@@ -824,7 +824,7 @@ def sc_panama(cv, t):
     x3 = ease(lin(t, T('c3') - 0.5, T('c3') - 0.1)); o1 = om * fo(x3); o2 = a * fi(x3)
     if o1 > 0.003:
         items = (('投资约', '100', '亿美元', HIT['inv100']), ('2022 年约占全球产量', '1.5', '%', WT('c2', '百分之一点五')),
-                 ('第一量子矿业的收入', '约 40', '%', HIT['fq40']))
+                 ('约占第一量子的收入', '40', '%', HIT['fq40']))
         for i, (k_, n, u, ts) in enumerate(items):
             o = ease(lin(t, ts - 0.4, ts + 0.1)) * o1
             if VERT: stat_card(cv, 90 + i * 305, 830, 380 + i * 305, 1120, k_, n, u, o, COPPER, 58, COPG)
