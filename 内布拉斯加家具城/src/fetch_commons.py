@@ -1,4 +1,4 @@
-"""维基共享资源照片（不走 API：API 对本环境限流）→ assets/media/<名称>.jpg，作者与授权写进 credits.json。
+"""第二季第三期（台积电）维基共享资源照片（不走 API：API 对本环境限流）→ assets/media/<名称>.jpg，作者与授权写进 credits.json。
   · 文件页 HTML 解析授权简称（licensetpl_short）与作者（fileinfotpl_aut 一行）；只收 CC0 / 公有领域 / CC BY / CC BY-SA；
   · 图片先取 upload.wikimedia.org 原图（缩略图对本环境限流更严），本地缩到 ≤2400 像素；逐张间隔 ~50 秒，遇 429 退避。
 python3 src/fetch_commons.py            # 已入库的跳过；ONLY=a,b 只补指定几张
@@ -6,31 +6,32 @@ python3 src/fetch_commons.py            # 已入库的跳过；ONLY=a,b 只补�
 import os, re, json, time, html, hashlib, urllib.parse, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 MDIR = os.path.join(ROOT, 'assets', 'media')
-UA = {'User-Agent': 'ClaudeCode-video-research/1.0 (https://code.claude.com/docs; documentary image credits) python-urllib/3'}
+UA = {'User-Agent': 'ClaudeCode-video-research/1.0 (https://code.claude.com/docs; documentary image credits)'}
 OK = ('cc0', 'public domain', 'pd', 'cc by', 'cc-by', 'no restrictions')
 PHOTOS = {   # 名称: (Commons 文件名, 用途)
-    'c_nfm_kc': ('Nebraska Furniture Mart (KC).jpg', 'NFM 堪萨斯城店'),
-    'c_brk2015': ('Kathy Ireland, Warren Buffett and Bill Gates at the 2015 Berkshire Hathaway Shareholders Meeting.jpg', '2015 年伯克希尔股东会'),
-    'c_buffett_munger': ('Buffett & Munger.jpg', '巴菲特与芒格'),
-    'c_munger': ('Charlie Munger.jpg', '查理·芒格（2010）'),
-    'c_buffett_ku': ('Warren Buffett KU Visit.jpg', '巴菲特'),
-    'c_buffett_2010': ('Warren Buffett in 2010.jpg', '巴菲特（2010）'),
-    'c_kiewit': ('Kiewit Plaza Omaha.jpg', '伯克希尔总部所在的基威特广场'),
-    'c_grandscape': ('Grandscape - The Colony, Texas.jpg', '得州 The Colony 的 Grandscape 商圈（NFM 得州店所在地）'),
-    'c_west_omaha': ('Above West Omaha.jpg', '奥马哈西区航拍'),
-    'c_omaha1995': ('1995 Omaha, Nebraska.jpg', '1995 年的奥马哈'),
-    'c_omaha_dt': ('Downtown Omaha view.jpg', '奥马哈市中心'),
-    'c_omaha1970': ('Interstate 480 - Exit Ramp (Omaha, Nebraska, 1970).jpg', '1970 年的奥马哈'),
-    'c_farnam1906': ('14th & Farnam 1906.jpg', '1906 年奥马哈法纳姆街'),
-    'c_rose': ('Rose Blumkin Performing Arts Center Omaha, Nebraska.jpg', '罗丝·布鲁姆金表演艺术中心（B 太太出资保下的老剧院）'),
-    'c_rose2': ('Rose Blumkin Performing Arts Center 2025.jpg', '罗丝·布鲁姆金表演艺术中心'),
-    'c_star1926': ('Star Furinture in 1926.jpg', '1926 年的 Star Furniture'),
-    'c_jordans': ('Jordans Furniture, Reading MA.jpg', 'Jordan’s 家具店（马萨诸塞州雷丁）'),
-    'c_jordans2': ("Jordan's Maine Mall.jpg", 'Jordan’s 家具店（缅因州）'),
-    'c_rcwilley': ('2019 RC Willey Car show.jpg', 'R.C. Willey 门店'),
-    'c_ks_speedway': ('Kansas Speedway aerial.jpg', '堪萨斯城西郊航拍'),
-    'c_desmoines': ('Skyline downtown Des Moines.jpg', '得梅因'),
-    'c_omaha_sky': ('Omaha skyline, Omaha, Nebraska (66660).jpg', '奥马哈天际线'),
+    'c_fab18': ('TSMC Fab 18 May 2025.jpg', '台积电台南 18 厂（2025）'),
+    'c_fab14b': ('TSMC Fab 14B May 2025 1.jpg', '台积电台南 14B 厂（2025）'),
+    'c_morris_mit': ('Morris Chang 1951 MIT yearbook portrait.jpg', '张忠谋（1951 年麻省理工学院年鉴照片）'),
+    'c_morris': ('Morris Chang 2018-11-12.jpg', '张忠谋（2018）'),
+    'c_wafer12': ('12-inch silicon wafer.jpg', '12 英寸硅晶圆'),
+    'c_wafer_ff': ('5C2A5953R - 49913961083 – Silicon Wafer 20200519.jpg', '硅晶圆特写'),
+    'c_cleanroom': ('Semiconductor clean room.jpg', '半导体无尘室'),
+    'c_fab21': ('231105-1 TSMC Fab 21 construction.jpg', '台积电亚利桑那 21 厂（建设中，2023）'),
+    'c_jasm': ('JASM Kumamoto 2024 03.jpg', '台积电日本熊本工厂（JASM，2024）'),
+    'c_hsinchu_park': ('Hsinchu Science-Park.jpg', '新竹科学园区'),
+    'c_fab12a': ('TSMC Fab 12A 01.jpg', '台积电新竹 12A 厂'),
+    'c_ap2': ('TSMC AP2 building May 2025.jpg', '台积电先进封装厂（台南，2025）'),
+    'c_fab18_fields': ('TSMC Fab 18 and fields May 2025.jpg', '台积电台南 18 厂与农田（2025）'),
+    'c_fab_trucks': ('Trucks entering and leaving TSMC Fab 18 May 2025.jpg', '进出台积电 18 厂的卡车（2025）'),
+    'c_fab6': ('TSMC Fab 6 front May 2025.jpg', '台积电 6 厂（2025）'),
+    'c_tainan_sp': ('TSMC in Tainan Science Park.JPG', '台南科学园区里的台积电'),
+    'c_wafer_b': ('Wafer 20110212.jpg', '晶圆'),
+    'c_wafer_c': ('Silicon Wafer 20190210.jpg', '硅晶圆'),
+    'c_cleanroom2': ('Clean room.jpg', '无尘室'),
+    'c_intel_fab': ('Intel Fab 12, Fab 22, Fab 32.jpg', '英特尔在亚利桑那州的晶圆厂'),
+    'c_taiwan_modis': ('Taiwan NASA Terra MODIS 23791.jpg', '台湾卫星图（NASA）'),
+    'c_jasm2': ('Ozu Town Center and JASM from Nishihara 2024.jpg', '熊本县大津町与 JASM 工厂（2024）'),
+    'c_hsinchu_admin': ('Hsinchu Science and Industrial Park Administration 20101017.jpg', '新竹科学园区管理局'),
 }
 
 

@@ -7,6 +7,48 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import *          # noqa
 import shaders
 from script import QUOTES, CHAPTERS, LINES
+from contextlib import contextmanager
+
+# ------------------------------------------------------------------ 横版版块（原生 1920×1080，2026-12-07 起本期原生排版）
+# 镜头代码一律用竖版“设计坐标”（宽 1080）书写；横版时用 at() 把一块设计坐标（vbox）按比例放进屏幕上的 hbox。
+# 常规镜头：上方画窗（影像 + 署名）→ 左栏；下方解读（图表、引语卡、数字）→ 右栏；出处、字幕、导航、角标按横版单独排。
+I3 = (1.0, 0.0, 0.0)
+WIN_V = (40, 255, 1040, 865); WIN_H = (50, 112, 1010, 698)       # 画窗：设计 1000×610（含署名）→ 屏幕 960 宽
+PANEL_V = (40, 850, 1040, 1432); PANEL_H = (1060, 150, 1870, 680)  # 解读区：设计 1000×582 → 屏幕 810 宽
+FULL_V = (0, 330, 1080, 1470); FULL_H = (60, 70, 1860, 1000)      # 片名、章节卡、片尾：居中大块
+SRC_Y_H, SUB_Y_H = 768, 930                                        # 横版出处行、字幕行（屏幕坐标）
+
+
+def HV(v, h): return h if HZ else v
+
+
+@contextmanager
+def at(cv, vbox, hbox=None, s=None, ax=0.5, ay=0.5):
+    """横版：设计坐标里的 vbox 按比例 s（默认等比适配）放进屏幕 hbox，ax/ay 为对齐；竖版不变"""
+    if not HZ or hbox is None:
+        yield; return
+    old = cv.T
+    vx0, vy0, vx1, vy1 = vbox; hx0, hy0, hx1, hy1 = hbox
+    k = s if s is not None else min((hx1 - hx0) / (vx1 - vx0), (hy1 - hy0) / (vy1 - vy0))
+    tx = hx0 + ((hx1 - hx0) - k * (vx1 - vx0)) * ax - k * vx0
+    ty = hy0 + ((hy1 - hy0) - k * (vy1 - vy0)) * ay - k * vy0
+    cv.T = (k, tx, ty)
+    try: yield
+    finally: cv.T = old
+
+
+@contextmanager
+def screen(cv):
+    old = cv.T; cv.T = I3
+    try: yield
+    finally: cv.T = old
+
+
+def panel_T():
+    """横版镜头的默认版块变换（解读区 → 右栏）"""
+    vx0, vy0, vx1, vy1 = PANEL_V; hx0, hy0, hx1, hy1 = PANEL_H
+    k = min((hx1 - hx0) / (vx1 - vx0), (hy1 - hy0) / (vy1 - vy0))
+    return (k, hx0 + ((hx1 - hx0) - k * (vx1 - vx0)) / 2 - k * vx0, hy0 + ((hy1 - hy0) - k * (vy1 - vy0)) / 2 - k * vy0)
 
 WORK = sys.argv[1] if len(sys.argv) > 1 else 'work'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -135,10 +177,38 @@ def chip(cv, s, x, y, size=30, a=1.0, col=GOLD, fill=(0.08, 0.06, 0.05), fnt='sa
 
 
 def source(cv, s, a=1.0, y=1392):
-    if a <= 0.004: return
+    """画面出处：只写观众需要的资料名（机构、文献、年份），一行；内部文件、制作备注、英文原句一律不上屏（完整出处见 docs/SOURCES.md）"""
+    if a <= 0.004 or not s: return
+    if not s.startswith(('原声', '资料', '注')): s = '资料：' + s
+    assert not any(k in s for k in ('docs/', '.md', '本片解读', '本片解释', '本片分析', '同上', '片单', '本片过渡', '本片总结', '“')), s
+    SRC_Q.append((s, a, y))                      # 先登记，镜头画完后由 flush_sources 统一画：两条出处交接时先出后入
+
+
+SRC_Q = []
+
+
+def flush_sources(cv):
+    best = {}
+    for s, a, y in SRC_Q:
+        if a > best.get(s, (0, y))[0]: best[s] = (a, y)
+    SRC_Q.clear()
+    for s, (a, y) in best.items():
+        oth = max([b[0] for k, b in best.items() if k != s] or [0.0])
+        if oth > 0:
+            d = (a - oth) / 0.3
+            a = a * (0.0 if d <= 0 else 1.0 if d >= 1 else d * d * (3 - 2 * d))
+        if a > 0.004: _source_draw(cv, s, a, y)
+
+
+def _source_draw(cv, s, a, y):
+    if HZ:                                       # 横版：出处在画窗与解读区下方，屏幕坐标一行
+        with screen(cv):
+            sz = 22 if text_size(s, 'sans_med', 22)[0] <= 1760 else max(16, int(22 * 1760 / text_size(s, 'sans_med', 22)[0]))
+            cv.text(s, W / 2, SRC_Y_H, sz, 'sans_med', col=(0.70, 0.68, 0.65), a=a * 0.95)
+        return
     lines = split_balanced(s, 'sans_med', 24, 980)
     for i, l in enumerate(lines):
-        cv.text(l, W / 2, y + (i - (len(lines) - 1) / 2) * 33, 24, 'sans_med', col=(0.70, 0.68, 0.65), a=a * 0.95)
+        cv.text(l, VW / 2, y + (i - (len(lines) - 1) / 2) * 33, 24, 'sans_med', col=(0.70, 0.68, 0.65), a=a * 0.95)
 
 
 def wrap(s, fnt, size, maxw):
@@ -168,6 +238,7 @@ def wrap_cn(s, fnt, size, maxw):
 
 def clear_glow(cv, x0, y0, x1, y1, a=1.0):
     """在文字区域压掉高光与辉光，保证文字不被光斑吞掉"""
+    (x0, y0), (x1, y1) = cv.P(x0, y0), cv.P(x1, y1)
     X0, Y0, X1, Y1 = int(max(x0, 0)), int(max(y0, 0)), int(min(x1, W)), int(min(y1, H))
     if X1 <= X0 or Y1 <= Y0 or a <= 0.004: return
     reg = cv.img[Y0:Y1, X0:X1]
@@ -176,16 +247,22 @@ def clear_glow(cv, x0, y0, x1, y1, a=1.0):
     cv.U[Y0:Y1, X0:X1] = (cv.U[Y0:Y1, X0:X1] * (1 - a)).astype(np.uint8)
 
 
-def quote_card(cv, key, t, t0, t1, cy=860, en_size=36, cn_size=42, hl=None, a=1.0, typing=1.6, w=900):
+def quote_card(cv, key, t, t0, t1, cy=860, en_size=36, cn_size=42, hl=None, a=1.0, typing=1.6, w=900, cx=None):
     """大师原文卡：英文原句（打字机字体，逐字显现）+ 中文翻译 + 出处"""
     al = env(t, t0, t1, 0.5, 0.5) * a
     if al <= 0.004: return
+    if cv.T != I3:                               # 横版版块里：按屏幕尺寸重新排字（不缩放位图）
+        k = cv.T[0]; X, Y = cv.P(VW / 2 if cx is None else cx, cy)
+        with screen(cv):
+            return quote_card(cv, key, t, t0, t1, cy=Y, en_size=max(int(en_size * k), 20), cn_size=max(int(cn_size * k), 24), hl=hl, a=a,
+                              typing=typing, w=int(w * k), cx=X)
     en, cn, who = QUOTES[key]
     en_lines = wrap('“' + en + '”', 'typewriter', en_size, w - 90) if en else []
     cn_lines = wrap_nice(cn, 'serif_semi', cn_size, w - 110)
     lh_en, lh_cn = en_size * 1.42, cn_size * 1.5
     hgt = len(en_lines) * lh_en + len(cn_lines) * lh_cn + 190
-    x0, x1 = W / 2 - w / 2, W / 2 + w / 2
+    cx = VW / 2 if cx is None else cx
+    x0, x1 = cx - w / 2, cx + w / 2
     y0 = cy - hgt / 2
     lift = (1 - eo((t - t0) / 0.7)) * 30
     y0 += lift
@@ -278,9 +355,17 @@ def wrap_nice(txt, fnt, size, maxw):
     return lines
 
 
+SUB_SPLIT = ['投资人尼克·斯利普', '拿 NFM 和全美最大的', '算一笔账', '95 岁的 B 太太', '她在家具城隔壁、', '布鲁姆金一家当时',
+             'NFM 在奥马哈、得梅因、', '也不多']
+
+
 def split_balanced(txt, fnt, size, maxw):
     """中文字幕断行：一行放得下就一行；否则在靠近中点、优先标点之后的位置断成两行"""
     if text_size(txt, fnt, size)[0] <= maxw: return [txt]
+    for left in SUB_SPLIT:                       # 人工指定的断点：不拆词（“地毯部”“堪萨斯城”等）
+        if txt.startswith(left) and len(txt) > len(left):
+            ab = [left.rstrip(' '), txt[len(left):].lstrip(' ')]
+            if max(text_size(x, fnt, size)[0] for x in ab) <= maxw: return ab
     best, bs = None, 1e9
     for i in range(4, len(txt) - 3):
         a, b = txt[:i], txt[i:]
@@ -313,21 +398,25 @@ _chunks = {}
 
 
 def _split(s):
-    """按标点切成短语（保留语义完整的最小单位），过短的并入下一段"""
+    """按标点切成短语（保留语义完整的最小单位），过短的并入相邻一段；句号处不跨句合并（短句并到前一段）"""
     parts = [x for x in _re.split('([' + _PUNCT + '])', s)]
     out, cur = [], ''
     for x in parts:
         if not x: continue
         if x in _PUNCT:
             cur += x if x in '？！' else ''
-            out.append(cur); cur = ''
+            out.append((cur, x)); cur = ''
         else: cur += x
-    if cur: out.append(cur)
-    merged = []
-    for x in out:
-        if merged and len(merged[-1].strip('“”')) < 5: merged[-1] += x
-        else: merged.append(x)
-    return [m for m in merged if m.strip()]
+    if cur: out.append((cur, ''))
+    merged = []          # [文字, 结尾标点]
+    for x, p in out:
+        sep = ' ' if merged and merged[-1][1] in '，、；：' else ''
+        if merged and len(merged[-1][0].strip('“”')) < 5 and merged[-1][1] not in '。？！':
+            merged[-1] = [merged[-1][0] + sep + x, p]
+        elif merged and len(x.strip('“”')) < 5 and p in '。？！' and merged[-1][1] not in '。？！':
+            merged[-1] = [merged[-1][0] + sep + x, p]
+        else: merged.append([x, p])
+    return [m for m, _ in merged if m.strip()]
 
 
 def sub_chunks(seg):
@@ -368,11 +457,11 @@ def subtitles(cv, t):
             a = env(t, a0 - (0.06 if k == 0 else 0.0), a1 + (0.25 if last else 0.0), 0.14, 0.25 if last else 0.12)
             if a <= 0.004: continue
             rise = 10 * (1 - eo((t - a0) / 0.25))
-            size = 50
-            lines = split_balanced(txt, 'sans_med', size, 940) if text_size(txt, 'sans_med', size)[0] > 940 else [txt]
+            size, mw = (46, 1500) if HZ else (50, 940)
+            lines = split_balanced(txt, 'sans_med', size, mw) if text_size(txt, 'sans_med', size)[0] > mw else [txt]
             n = len(lines)
             tw = max(text_size(l, 'sans_med', size)[0] for l in lines)
-            yc = 1555 + 35 * (n - 1) + rise                      # 两行时第一行保持原位、第二行向下，避开上方出处行
+            yc = (SUB_Y_H if HZ else 1555) + 35 * (n - 1) + rise                      # 两行时第一行保持原位、第二行向下，避开上方出处行
             sub_backing(cv, W / 2 - tw / 2 - 50, yc - n * size * 0.75 - 30, W / 2 + tw / 2 + 50, yc + n * size * 0.75 + 30, a)
             for j, l in enumerate(lines):
                 cv.text(l, W / 2, yc + (j - (n - 1) / 2) * size * 1.4, size, 'sans_med', col=(0.98, 0.97, 0.94), a=a, shadow=0.9)
@@ -390,20 +479,15 @@ def chapter_label(cv, t):
             cv.text(title, 110, 64, 26, 'sans_med', col=CREAM, a=a * 0.85, anchor='l')
 
 
-NAV = ['对的人', '好价钱', '好生意', '隔壁', '扩张', '风险', '收获']
-TAKE = {'tk_ch1': ('01', '起家', '卖得便宜，说真话', '没有好地段、没有独家货，只有低价和信用'),
-        'tk_ch2': ('02', '先看人', '她的一句话，比审计更可靠', '买下一门生意之前，先看清经营者的品格'),
-        'tk_ch3': ('03', '低成本的护城河', '成本更低 → 价格更低 → 顾客更多', '营业费用约 16.5% 对 35.6%，便宜到对手不愿来'),
-        'tk_ch4': ('04', '合同与人', '信得过一个人，条款也要写清', '握手买下的公司，后来补上了竞业禁止'),
-        'tk_ch5': ('05', '复制', '同一套打法，开进更大的城市', '奥马哈 → 堪萨斯城 → 达拉斯 → 奥斯汀（预计 2027）'),
-        'tk_ch6': ('06', '护城河也有边界', '周期、比价、传承', '盯住：销量、价格优势、家族接班')}
+NAV = ['一封来信', '什么公司', '护城河', '战火危机', '这笔账', '为什么是它', '带走什么']
+TAKE = {}
 
 
 def nav(cv, t):
     """顶部章节导航：五段进度条，当前章节高亮并随时间填充"""
     if t < CH['ch1'][0] + 0.3 or t > CH['end'][0]: return
     a = env(t, CH['ch1'][0] + 0.3, CH['end'][0], 0.6, 0.6)
-    x0, x1, y = 50, 1030, 196
+    x0, x1, y = (70, 1380, 46) if HZ else (50, 1030, 196)
     sw = (x1 - x0) / len(NAV); gap = 10
     for i, nm in enumerate(NAV):
         cid = f'ch{i + 1}'; a0, a1 = CH[cid]
@@ -412,7 +496,7 @@ def nav(cv, t):
         f = cl((t - a0) / max(a1 - a0, 1)) if t >= a0 else 0
         if f > 0: cv.rect(xa, y - 2, xa + (xb - xa) * f, y + 2, GOLD if a0 <= t < a1 else GOLD_D, a, glow=0.3 if a0 <= t < a1 else 0)
         cur = a0 <= t < a1
-        cv.text(f'0{i + 1} {nm}', (xa + xb) / 2, y + 30, 17 if cur else 15, 'sans_med' if cur else 'sans_light',
+        cv.text(f'0{i + 1} {nm}', (xa + xb) / 2, y + 30, 20 if cur else 18, 'sans_med' if cur else 'sans_light',
                 col=CREAM if cur else (0.55, 0.55, 0.58), a=a)
 
 
@@ -448,20 +532,25 @@ def takeaway(cv, t):
         dy = -150 * q + 30 * (1 - eo(p / 0.6))                 # 入场轻轻上浮，退场向上滑走
         cv.rrect(90, 640 + dy, 990, 1260 + dy, 28, (0.05, 0.045, 0.04), a)
         cv.rrect(90, 640 + dy, 990, 1260 + dy, 28, GOLD, a * 0.7, fill=False, th=2, glow=0.2)
-        chip(cv, '本章要点 · 巴菲特理念 ' + num, W / 2, 720 + dy, 28, a, col=GOLD)
-        cv.text(title, W / 2, 850 + dy, 84, 'serif_black', gold=True, a=a * eo(p / 0.5), glow=0.3, scale=1.06 - 0.06 * eo(p / 0.5))
+        chip(cv, '本章要点 · 巴菲特理念 ' + num, VW / 2, 720 + dy, 28, a, col=GOLD)
+        cv.text(title, VW / 2, 850 + dy, 84, 'serif_black', gold=True, a=a * eo(p / 0.5), glow=0.3, scale=1.06 - 0.06 * eo(p / 0.5))
         import fx
         fl = math.exp(-((p - 0.45) / 0.3) ** 2)
-        if fl > 0.02: fx.flare(cv, W / 2 - 300 + p * 500, 850 + dy, a * fl * 0.7, length=640)
+        if fl > 0.02: fx.flare(cv, VW / 2 - 300 + p * 500, 850 + dy, a * fl * 0.7, length=640)
         L = 260 * eo((p - 0.3) / 0.6)
-        cv.line((W / 2 - L, 940 + dy), (W / 2 + L, 940 + dy), GOLD_D, a, 2)
+        cv.line((VW / 2 - L, 940 + dy), (VW / 2 + L, 940 + dy), GOLD_D, a, 2)
         ks = 50                                                # 要点句：超宽时缩小字号，仍放不下就分两行，始终留在框内
         while ks > 38 and text_size(key, 'serif_semi', ks)[0] > 800: ks -= 2
         kl = [key] if text_size(key, 'serif_semi', ks)[0] <= 800 else split_balanced(key, 'serif_semi', ks, 800)
         for j, ln in enumerate(kl):
-            cv.text(ln, W / 2, 1020 + (j - (len(kl) - 1) / 2) * ks * 1.25 + dy, ks, 'serif_semi', col=CREAM, a=a * eo((p - 0.4) / 0.5))
+            cv.text(ln, VW / 2, 1020 + (j - (len(kl) - 1) / 2) * ks * 1.25 + dy, ks, 'serif_semi', col=CREAM, a=a * eo((p - 0.4) / 0.5))
         for j, ln in enumerate(split_balanced(desc, 'sans_light', 30, 780)):
-            cv.text(ln, W / 2, 1120 + (24 if len(kl) > 1 else 0) + j * 46 + dy, 30, 'sans_light', col=(0.75, 0.74, 0.72), a=a * eo((p - 0.7) / 0.5))
+            cv.text(ln, VW / 2, 1120 + (24 if len(kl) > 1 else 0) + j * 46 + dy, 30, 'sans_light', col=(0.75, 0.74, 0.72), a=a * eo((p - 0.7) / 0.5))
+
+
+def card_env(t):
+    """章节卡此刻的透明度（画窗署名等小字要等章节卡退场后再出）"""
+    return max([env(t, CH[c][0], CH[c][0] + 2.15, 0.4, 0.55) for c, ti, _ in CHAPTERS if ti is not None] or [0.0])
 
 
 def chapter_card(cv, t):
@@ -477,32 +566,32 @@ def chapter_card(cv, t):
         num = '0' + str(int(cid[2]))
         sc = 1 + 0.04 * p
         kn = eo((p - 0.15) / 0.45)                      # v3：没有要点卡，编号与光环随重拍立刻升起
-        cv.text(num, W / 2, 640 + dy, int(260 * sc), 'oswald', col=GOLD, a=a * 0.16 * kn, mode='add')
-        cv.text(title, W / 2, 900 + dy, 78, 'serif_black', gold=True, a=a, reveal=eo((p - 0.2) / 0.6), glow=0.25)
+        cv.text(num, VW / 2, 640 + dy, int(260 * sc), 'oswald', col=GOLD, a=a * 0.16 * kn, mode='add')
+        cv.text(title, VW / 2, 900 + dy, 78, 'serif_black', gold=True, a=a, reveal=eo((p - 0.1) / 0.45), glow=0.25)
         L = 300 * eo((p - 0.2) / 0.6)
-        cv.line((W / 2 - L, 990 + dy), (W / 2 + L, 990 + dy), GOLD_D, a * 0.8, 2)
-        cv.text(en, W / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - 0.55) / 0.5), track=0.35)
-        cv.text('第' + '一二三四五六七'[int(cid[2]) - 1] + '章', W / 2, 812 + dy, 30, 'sans_light', col=CREAM, a=a * 0.8 * eo((p - 0.15) / 0.4), track=0.5)
+        cv.line((VW / 2 - L, 990 + dy), (VW / 2 + L, 990 + dy), GOLD_D, a * 0.8, 2)
+        cv.text(en, VW / 2, 1040 + dy, 28, 'corm', col=GOLD, a=a * eo((p - 0.3) / 0.4), track=0.35)
+        cv.text('第' + '一二三四五六七'[int(cid[2]) - 1] + '章', VW / 2, 812 + dy, 30, 'sans_light', col=CREAM, a=a * 0.8 * eo((p - 0.15) / 0.4), track=0.5)
         import fx                                     # 变形宽银幕光晕横扫标题 + 缓转的细环
         fl = math.exp(-((p - 0.6) / 0.3) ** 2)
-        if fl > 0.02: fx.flare(cv, W / 2 - 380 + (p - 0.05) * 600, 900 + dy, a * fl * 0.8, length=760)
+        if fl > 0.02: fx.flare(cv, VW / 2 - 380 + (p - 0.05) * 600, 900 + dy, a * fl * 0.8, length=760)
         ring = eo((p - 0.15) / 0.5)
         for k in range(3):
             ang = p * (0.5 + k * 0.25) * (1 if k % 2 else -1) + k * 2.1
-            if ring > 0: cv.arc((W / 2, 640 + dy), (150 + 60 * ring) + k * 26, ang, ang + (1.6 + 0.4 * k) * ring, GOLD if k != 1 else GOLD_D, a * (0.5 - 0.12 * k) * ring, 2)
+            if ring > 0: cv.arc((VW / 2, 640 + dy), (150 + 60 * ring) + k * 26, ang, ang + (1.6 + 0.4 * k) * ring, GOLD if k != 1 else GOLD_D, a * (0.5 - 0.12 * k) * ring, 2)
 
 
 # ------------------------------------------------------------------ 背景
-CH_TINT = {  # (c1, c2, amt, rays)  第五期：巧克力棕、奶油金为主，谈判与“做不到”偏冷
-    'hook': ((0.30, 0.18, 0.10), (0.45, 0.32, 0.12), 0.30, 0.25),
-    'title': ((0.45, 0.28, 0.12), (0.60, 0.44, 0.14), 0.50, 0.7),
-    'ch1': ((0.48, 0.30, 0.14), (0.25, 0.20, 0.30), 0.36, 0.45),
-    'ch2': ((0.38, 0.22, 0.12), (0.40, 0.30, 0.12), 0.32, 0.35),
-    'ch3': ((0.50, 0.24, 0.16), (0.45, 0.34, 0.14), 0.36, 0.45),
-    'ch4': ((0.52, 0.40, 0.14), (0.25, 0.20, 0.12), 0.40, 0.6),
-    'ch5': ((0.20, 0.24, 0.40), (0.50, 0.38, 0.16), 0.38, 0.55),
-    'ch6': ((0.36, 0.14, 0.12), (0.18, 0.18, 0.30), 0.32, 0.3),
-    'ch7': ((0.52, 0.36, 0.16), (0.40, 0.24, 0.14), 0.38, 0.55),
+CH_TINT = {  # (c1, c2, amt, rays)  第二季第三期：深海军蓝 + 品牌金；位置一章偏暗红
+    'hook': ((0.14, 0.18, 0.34), (0.42, 0.30, 0.12), 0.30, 0.25),
+    'title': ((0.20, 0.26, 0.48), (0.60, 0.44, 0.14), 0.50, 0.7),
+    'ch1': ((0.40, 0.28, 0.14), (0.18, 0.22, 0.38), 0.34, 0.45),
+    'ch2': ((0.16, 0.22, 0.42), (0.45, 0.33, 0.14), 0.32, 0.4),
+    'ch3': ((0.20, 0.26, 0.50), (0.50, 0.38, 0.14), 0.36, 0.5),
+    'ch4': ((0.42, 0.14, 0.12), (0.18, 0.16, 0.26), 0.34, 0.3),
+    'ch5': ((0.18, 0.26, 0.46), (0.52, 0.40, 0.16), 0.38, 0.55),
+    'ch6': ((0.36, 0.14, 0.14), (0.16, 0.18, 0.32), 0.32, 0.3),
+    'ch7': ((0.46, 0.34, 0.16), (0.18, 0.24, 0.44), 0.38, 0.55),
     'end': ((0.10, 0.20, 0.45), (0.50, 0.38, 0.14), 0.30, 0.3),
 }
 
@@ -542,7 +631,7 @@ def cube(cv, x, y, s, a, col=GOLD, depth=0.45):
 
 # ------------------------------------------------------------------ 片尾：粒子汇聚成官方 logo
 _end = {}
-END_L, END_Y, END_SZ = '一张支票，换一句话', 1260, 60     # 第七章最后一句的落版字（gg.py c7g 同一位置），片尾化作粒子
+END_L, END_Y, END_SZ = '下期 · GEICO', (1200 if HZ else 1380), 50     # 下期预告的落版字（gg.py p3 同一位置，横版在片尾大块里避开字幕），片尾化作粒子
 
 
 def text_points(s, fnt, size, x, y):
@@ -560,10 +649,10 @@ def end_particles():
         rng = np.random.default_rng(5)
         n = 2600
         idx = rng.choice(len(xs), n, replace=len(xs) < n)
-        tx = xs[idx] - 150 + W / 2 + rng.normal(0, 0.6, n); ty = ys[idx] - 150 + 760 + rng.normal(0, 0.6, n)
+        tx = xs[idx] - 150 + VW / 2 + rng.normal(0, 0.6, n); ty = ys[idx] - 150 + 760 + rng.normal(0, 0.6, n)
         col = rgb[ys[idx], xs[idx]]
         # 粒子的起点：第七章落版字“六十年，看的是同一件事”（文字淡去的同时化作金色粒子）
-        px, py = text_points(END_L, 'serif_black', END_SZ, W / 2, END_Y)
+        px, py = text_points(END_L, 'serif_black', END_SZ, VW / 2, END_Y)
         k = rng.choice(len(px), n, replace=len(px) < n)
         sx = px[k] + rng.normal(0, 0.8, n); sy = py[k] + rng.normal(0, 0.8, n)
         delay = rng.uniform(0, 0.35, n); swirl = rng.uniform(-1.0, 1.0, n)
@@ -594,12 +683,12 @@ def shot_end(cv, t):
     t0 = CH['end'][0]
     hit = MP['hits']['logo']
     if t < t0 - 0.6: return
-    cx, cy = W / 2, 760
+    cx, cy = VW / 2, 760
     t_dis = hit - MP.get('dissolve', 1.5)                  # 文字开始化作粒子
-    # 0) 第七期起不再预告下一期：接住 c7d 的落版字，停留片刻后化作粒子（gg.py 的 c7d 在 CH['end'][0] 交棒）
+    # 0) 接住下期预告（p2）的落版字，停留片刻后化作粒子（gg.py 的 c7d 在 CH['end'][0] 交棒）
     ad = 1 - eo((t - t_dis) / 0.6)
     if t >= t0 and ad > 0.004:
-        cv.text(END_L, W / 2, END_Y, END_SZ, 'serif_black', gold=True, a=ad, glow=0.15)
+        cv.text(END_L, VW / 2, END_Y, END_SZ, 'serif_black', gold=True, a=ad, glow=0.15)
     # 1) 落版字化作粒子，汇聚成官方 logo
     tx, ty, sx, sy, col, delay, swirl = end_particles()
     if t >= t_dis - 0.1:
@@ -637,11 +726,11 @@ def shot_end(cv, t):
     la2 = eo((t - hit - 1.4) / 0.8)
     if la2 > 0:
         Lw = 300 * la2
-        cv.line((W / 2 - Lw, 1238), (W / 2 + Lw, 1238), GOLD_D, la2, 2)
-        cv.glow_dot((W / 2 - Lw, 1238), 6, GOLD_L, la2 * 0.8); cv.glow_dot((W / 2 + Lw, 1238), 6, GOLD_L, la2 * 0.8)
+        cv.line((VW / 2 - Lw, 1238), (VW / 2 + Lw, 1238), GOLD_D, la2, 2)
+        cv.glow_dot((VW / 2 - Lw, 1238), 6, GOLD_L, la2 * 0.8); cv.glow_dot((VW / 2 + Lw, 1238), 6, GOLD_L, la2 * 0.8)
         fa = eo((t - hit - 1.9) / 0.7)
         if fa > 0:
-            gold_line_text(cv, t, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', W / 2, 1300, 36, fa, hit + 2.7)
+            gold_line_text(cv, t, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', VW / 2, 1300, 36, fa, hit + 2.7)
 
 
 _gt = {}
@@ -691,7 +780,7 @@ def brand_title(cv, t, a, shimmer_t0):
         _bt['title'] = (m1, g, m2)
     m1, g, m2 = _bt['title']
     y1 = 1040
-    x1 = W / 2 - m1.shape[1] / 2
+    x1 = VW / 2 - m1.shape[1] / 2
     col = np.repeat(g[:, None, :], m1.shape[1], 1)
     # 流光：一次 1.4s 的斜向扫光（与角标流光节奏一致）
     u = (t - shimmer_t0) / BRAND_SPEC['shimmer_dur']
@@ -706,7 +795,7 @@ def brand_title(cv, t, a, shimmer_t0):
     cv.over(col, m1 * a, x1, y1 - m1.shape[0] / 2)
     cv._glow(col, m1 * a * 0.18, x1, y1 - m1.shape[0] / 2)
     sy = y1 + m1.shape[0] / 2 + 28
-    cv.over(np.array(SUB_GOLD, np.float32) / 255, m2 * a, W / 2 - m2.shape[1] / 2, sy)
+    cv.over(np.array(SUB_GOLD, np.float32) / 255, m2 * a, VW / 2 - m2.shape[1] / 2, sy)
 
 
 
@@ -787,15 +876,15 @@ def win(i, j=None, pre=0.3, post=-0.2):
 def big_num(cv, t, tw, txt, y, size=170, a=1.0, sub=None, sub_size=32, col=None, dur=0.45):
     k = eo((t - tw + 0.1) / dur)
     if k <= 0: return
-    if col is None: cv.text(txt, W / 2, y, size, 'sans_bold', gold=True, a=a * k, glow=0.3, scale=1.06 - 0.06 * k, shadow=0.7)
-    else: cv.text(txt, W / 2, y, size, 'sans_bold', col=col, a=a * k, glow=0.2, scale=1.06 - 0.06 * k, shadow=0.7)
-    if sub: cv.text(sub, W / 2, y + size * 0.62 + 10, sub_size, 'sans_light', col=CREAM, a=a * eo((t - tw - 0.4) / 0.5), shadow=0.7)
+    if col is None: cv.text(txt, VW / 2, y, size, 'sans_bold', gold=True, a=a * k, glow=0.3, scale=1.06 - 0.06 * k, shadow=0.7)
+    else: cv.text(txt, VW / 2, y, size, 'sans_bold', col=col, a=a * k, glow=0.2, scale=1.06 - 0.06 * k, shadow=0.7)
+    if sub: cv.text(sub, VW / 2, y + size * 0.62 + 10, sub_size, 'sans_light', col=CREAM, a=a * eo((t - tw - 0.4) / 0.5), shadow=0.7)
 
 
 def headline(cv, txt, y, a, size=64, gold=True, col=None, k=1.0):
     if a * k <= 0.004: return
-    if gold: cv.text(txt, W / 2, y, size, 'serif_black', gold=True, a=a * k, glow=0.25, shadow=0.8)
-    else: cv.text(txt, W / 2, y, size, 'serif_black', col=col or CREAM, a=a * k, shadow=0.8)
+    if gold: cv.text(txt, VW / 2, y, size, 'serif_black', gold=True, a=a * k, glow=0.25, shadow=0.8)
+    else: cv.text(txt, VW / 2, y, size, 'serif_black', col=CREAM if col is None else col, a=a * k, shadow=0.8)
 
 
 def bars(cv, items, t, t0, a, x0=140, x1=940, base=1250, hmax=640, fmt=None, stagger=0.9, dur=1.2, label_size=28):
@@ -844,7 +933,7 @@ def follow_pill(cv, t):
         t1, t2 = '关注 @巴芒价值', '传承大师智慧，领悟投资真谛'
         tw = max(text_size(t1, 'sans_med', 32)[0], text_size(t2, 'sans_light', 22)[0] if last else 0)
         w, h = 22 + lg + 16 + tw + 34, (100 if last else 78)
-        x1 = W - 40; x0 = x1 - w; yc = 1750 + dy
+        x1 = W - 40; x0 = x1 - w; yc = (840 if HZ else 1750) + dy
         cv.rrect(x0, yc - h / 2, x1, yc + h / 2, h / 2, (0.03, 0.035, 0.06), a * 0.78)
         cv.rrect(x0, yc - h / 2, x1, yc + h / 2, h / 2, GOLD_D, a * 0.55, fill=False, th=2)
         rgb, al = logo(lg)

@@ -13,6 +13,11 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 MDIR = os.path.join(ROOT, 'assets', 'media')
 CLIPDIR = os.path.join(ROOT, 'work_clips')
 CREDITS = json.load(open(os.path.join(MDIR, 'credits.json'))) if os.path.exists(os.path.join(MDIR, 'credits.json')) else {}
+# 从已授权影像里取的静帧（不经 Commons，单独登记出处）
+CREDITS.update({'st_card01': {'via': '奥马哈 WOWT 电视台 2001-11-27 节目录像中的 NFM 节日广告（片尾卡静帧）',
+                              'page': 'https://archive.org/details/youtube-xzhoYUX5kqQ'}})
+for _n in ('st_tx_atrium', 'st_tx_ext', 'st_tx_floor', 'st_tx_tvwall', 'st_tx_pc', 'st_tx_sofas', 'st_tx_washers'):
+    CREDITS[_n] = {'via': '得州 The Colony 市政府旅游宣传片（2015，片中 NFM 得州店段落，静帧）'}
 _img = {}
 
 
@@ -200,9 +205,16 @@ def backdrop_register(src, al, focus=(0.5, 0.5)):
 
 def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0,
           fi=0.6, fo=0.6, warm=0.25, sat=0.85, src_t0=0.0, speed=1.0, bg=False, credit=True, cap=None, border=True, bw=False,
-          fit='cover', hold=False):
+          fit='cover', hold=False, cx=None):
     """窗口构图：清晰的画面放在中部，背后同一画面虚化放大并压暗。
     hold=True：画面本身不淡出（由压在上面的下一段素材淡入完成叠化，中间不掉黑），只有署名文字淡出"""
+    if cv.T != (1.0, 0.0, 0.0):                  # 横版版块里：按屏幕尺寸直接取景，影像不二次缩放
+        s_ = cv.T[0]; X, Y = cv.P(VW / 2 if cx is None else cx, cy); old = cv.T; cv.T = (1.0, 0.0, 0.0)
+        try:
+            return frame(cv, name, t, t0, t1, cy=Y, w=int(round(w * s_)), h=int(round(h * s_)), z0=z0, z1=z1, focus=focus, pan=pan, a=a,
+                         fi=fi, fo=fo, warm=warm, sat=sat, src_t0=src_t0, speed=speed, bg=bg, credit=credit, cap=cap, border=border, bw=bw,
+                         fit=fit, hold=hold, cx=X)
+        finally: cv.T = old
     al = env(t, t0, t1, fi, fo) * a
     al_c = al
     if hold: al = env(t, t0, t1, fi, 0.0) * a
@@ -234,7 +246,7 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
         fr = _crop(src, w, h, z, focus[0], focus[1], lerp(pan[0], pan[2], p), lerp(pan[1], pan[3], p))
     if bw: g = fr @ np.array([0.3, 0.59, 0.11], np.float32); fr = np.repeat(g[..., None], 3, 2)
     fr = grade(fr, warm, sat)
-    x0, y0 = W / 2 - w / 2, cy - h / 2
+    x0, y0 = (VW / 2 if cx is None else cx) - w / 2, cy - h / 2
     # 柔和投影
     sh = np.zeros((int(h) + 80, int(w) + 80), np.float32); sh[40:-40, 40:-40] = 1
     sh = cv2.GaussianBlur(sh, (0, 0), 18) * 0.6 * al
@@ -242,9 +254,20 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
     cv.over(fr, np.full((int(h), int(w)), al, np.float32), x0, y0)
     if border: cv.rrect(x0 - 1, y0 - 1, x0 + w + 1, y0 + h + 1, 2, GOLD_D, al * 0.5, fill=False, th=2)
     if credit:
-        txt = (cap + ' · ' if cap else '') + credit_text(name)
-        cv.text(txt, W / 2, y0 + h + 30, 19, 'sans_light', col=(0.62, 0.60, 0.58), a=al_c * 0.9)
+        txt, fs = fit_credit(cap, credit_text(name))
+        cv.text(txt, x0 + w / 2, y0 + h + 30, fs, 'sans_light', col=(0.62, 0.60, 0.58), a=al_c * 0.9)
     return al_c
+
+
+def fit_credit(cap, cr, maxw=960, size=19):
+    """画窗署名一行写完、不出画（横版切块也不裁）：逐级去掉括注，最后才缩字号；作者与授权始终保留"""
+    import re
+    from engine import text_size
+    strip = lambda x: re.sub(r'\s*（[^（）]*）', '', x) if x else x
+    j = lambda c, r: (c + ' · ' if c else '') + r
+    for txt in (j(cap, cr), j(cap, strip(cr)), j(strip(cap), strip(cr))):
+        if text_size(txt, 'sans_light', size)[0] <= maxw: return txt, size
+    return txt, max(15, int(size * maxw / text_size(txt, 'sans_light', size)[0]))
 
 
 def credit_line(cv, name, a, cap=None, y=1700):

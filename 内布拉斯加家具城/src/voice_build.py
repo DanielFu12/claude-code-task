@@ -119,13 +119,23 @@ def map_one(text, js):
         w = PUN.sub('', w.strip())
         if not w: continue
         j = pos
-        while j < len(text) and PUN.match(text[j]): j += 1
+        while j < len(text) and (PUN.match(text[j]) or text[j] == ' '): j += 1
         if text[j:j + len(w)].lower() != w.lower():
             k = text.lower().find(w.lower(), pos)
             if k < 0 or k - pos > 6: continue
             j = k
         out.append((j, t0)); pos = j + len(w)
     return out
+
+
+def _match(s, j, w):
+    """w 能否从 s[j] 起逐字对上（s 里的标点、空格、撇号跳过）→ 结束下标，否则 −1"""
+    i = j
+    for ch in w.lower():
+        while i < len(s) and s[i].lower() != ch and (PUN.match(s[i]) or s[i] in " '’"): i += 1
+        if i >= len(s) or s[i].lower() != ch: return -1
+        i += 1
+    return i
 
 
 def map_words(take_json):
@@ -138,9 +148,10 @@ def map_words(take_json):
             w = PUN.sub('', words[k][0].strip())
             if not w: k += 1; continue
             j = pos
-            while j < len(s) and PUN.match(s[j]): j += 1
-            if s[j:j + len(w)].lower() != w.lower(): break
-            out[l[0]].append((j, words[k][1], words[k][2])); pos = j + len(w); k += 1
+            while j < len(s) and (PUN.match(s[j]) or s[j] == ' '): j += 1
+            e = _match(s, j, w)
+            if e < 0: break
+            out[l[0]].append((j, words[k][1], words[k][2])); pos = e; k += 1
         if PUN.sub('', s[pos:]):
             out[l[0]].append(('miss', PUN.sub('', s[pos:])[:20]))
     return out
@@ -159,6 +170,11 @@ def build(work):
     db, hop = energy_db(y)
     vmask = np.repeat(db > np.percentile(db, 95) - 35, int(hop * SR))[:len(y)]
     rms = np.sqrt(np.mean(y[:len(vmask)][vmask] ** 2)); y = y * (10 ** (-20 / 20) / rms)
+    pk = np.abs(y).max(); kn_ = 0.89                         # 个别爆破音峰值超过满刻度：0.89 以上软膝限幅（写 PCM_16 不削波）
+    if pk > kn_:
+        big = np.abs(y) > kn_
+        y[big] = np.sign(y[big]) * (kn_ + (0.99 - kn_) * np.tanh((np.abs(y[big]) - kn_) / (0.99 - kn_)))
+        rep.append('软膝限幅：原峰值 %.2f，%d 个采样点超过 %.2f' % (pk, int(big.sum()), kn_))
     db, hop = energy_db(y)
     floor = np.percentile(db[db > -120], 95) - 24          # 合成录音的停顿里有极轻的气声，约比峰值低 25–40 dB
     from scipy.ndimage import median_filter

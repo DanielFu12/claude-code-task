@@ -26,6 +26,12 @@ GREEN = C(110, 200, 140)
 
 
 # ======================================================================== 通用构件
+def capof(name):
+    """画面说明：影片片段取 ia_clips.json 的 note，照片取 credits.json 的 use"""
+    if name in M.IA: return M.IA[name].get('note', '')
+    return M.CREDITS.get(name, {}).get('use', '')
+
+
 def first_have(names):
     for n in names:
         if M.have(n): return n
@@ -54,11 +60,11 @@ def seq(cv, t, t0, t1, names, cy=560, w=1000, h=420, focus=None, xfade=0.45, cap
             fc = focus or ((0.56, 0.45) if nm.startswith('c_') and not nm.startswith('c_two') else (0.66, 0.5) if nm.startswith('c_two') else (0.5, 0.5))
             st = M.USABLE.get(nm, (0, 0))[0]
             hh = min(h, 420) if (nm.startswith('c_') and not nm.startswith('c_two')) else h
-            M.frame(cv, nm, t, s0, s1, cy=cy, w=w, h=hh, z0=1.0, z1=1.04, focus=fc, a=a, fi=fi, fo=fo, src_t0=st, speed=1.0, cap=cap,
+            M.frame(cv, nm, t, s0, s1, cy=cy, w=w, h=hh, z0=1.0, z1=1.04, focus=fc, a=a, fi=fi, fo=fo, src_t0=st, speed=1.0, cap=cap if cap is not None else capof(nm),
                     hold=s1 < t1 - 1e-6)
 
 
-PORTRAIT = {'buffett_2010', 'buffett_2015', 'buffett_ku', 'munger', 'munger2', 'sinegal', 'c_munger', 'c_buffett_ku', 'c_buffett_2010'}      # 人像照片：整幅入窗，不放大成大头像
+PORTRAIT = {'c_p_eitan', 'c_p_stef77', 'c_p_stef_k', 'c_p_stef11', 'c_abel', 'c_moody1903', 'buffett_2010', 'buffett_2015', 'buffett_ku', 'munger', 'munger2', 'sinegal', 'c_munger', 'c_buffett_ku', 'c_buffett_2010'}      # 人像照片：整幅入窗，不放大成大头像
 
 
 def photo_win(cv, name, t, t0, t1, cy=560, w=1000, h=562, focus=(0.5, 0.5), cap=None, a=1.0, z0=1.02, z1=1.12, pan=(0, 0, 0, 0)):
@@ -87,7 +93,7 @@ def doc_page(cv, t, t0, t1, head, lines, cy=760, w=880, size=30, hl=None, hl_t=N
     if al <= 0.004: return
     lh = size * 1.45
     hgt = 130 + len(lines) * lh + (40 if sub else 10)
-    x0, y0 = W / 2 - w / 2, cy - hgt / 2 + (1 - eo((t - t0) / 0.7)) * 24
+    x0, y0 = VW / 2 - w / 2, cy - hgt / 2 + (1 - eo((t - t0) / 0.7)) * 24
     sh = np.zeros((int(hgt) + 60, int(w) + 60), np.float32); sh[30:-30, 30:-30] = 1
     cv.img_mul(1 - cv2.GaussianBlur(sh, (0, 0), 14) * 0.55 * al, x0 - 30, y0 - 18)
     clear_glow(cv, x0, y0, x0 + w, y0 + hgt, al)
@@ -103,7 +109,7 @@ def doc_page(cv, t, t0, t1, head, lines, cy=760, w=880, size=30, hl=None, hl_t=N
                 pre = ln[:ln.index(hl)]
                 xa = x0 + 44 + text_size(pre, font, size)[0]; xb = xa + text_size(hl, font, size)[0]
                 cv.rect(xa - 4, y - size * 0.62, xa + (xb - xa + 8) * k, y + size * 0.5, GOLD, al * 0.38)
-                cv.line((xa, y + size * 0.55), (xa + (xb - xa) * k, y + size * 0.55), GOLD_D, al, 3)
+                cv.line((xa, y + size * 0.74), (xa + (xb - xa) * k, y + size * 0.74), GOLD_D, al, 3)
         y += lh
     if sub: cv.text(sub, x0 + w - 44, y0 + hgt - 30, 20, 'sans_light', col=INKD * 2.4, a=al, anchor='r')
 
@@ -153,14 +159,14 @@ def vbars(cv, t, items, a, x0=150, x1=930, base=1250, hmax=560, fmt=lambda v: f'
 
 def big_q(cv, t, txt, y, tw, size=60, a=1.0, col=None, x=None):
     k = eo((t - tw + 0.1) / 0.5)
-    x = W / 2 if x is None else x
+    x = VW / 2 if x is None else x
     if k > 0:
         if col is None: cv.text(txt, x, y + 16 * (1 - k), size, 'serif_black', gold=True, a=a * k, glow=0.2, shadow=0.8)
         else: cv.text(txt, x, y + 16 * (1 - k), size, 'serif_black', col=col, a=a * k, shadow=0.8)
 
 
 def note(cv, s, y, a, size=24, col=None):
-    if a > 0.004: cv.text(s, W / 2, y, size, 'sans_light', col=col if col is not None else GREY, a=a)
+    if a > 0.004: cv.text(s, VW / 2, y, size, 'sans_light', col=col if col is not None else GREY, a=a)
 
 
 def money(cv, t, tw, txt, x, y, size=72, a=1.0, col=None, sub=None, sub_col=None):
@@ -169,7 +175,7 @@ def money(cv, t, tw, txt, x, y, size=72, a=1.0, col=None, sub=None, sub_col=None
     if k <= 0: return
     if col is None: cv.text(txt, x, y + 18 * (1 - k), size, 'sans_bold', gold=True, a=a * k, glow=0.15, shadow=0.7)
     else: cv.text(txt, x, y + 18 * (1 - k), size, 'sans_bold', col=col, a=a * k, shadow=0.7)
-    if sub: cv.text(sub, x, y + size * 0.85 + 8, 26, 'sans_light', col=sub_col or GREY, a=a * k)
+    if sub: cv.text(sub, x, y + size * 0.85 + 8, 26, 'sans_light', col=GREY if sub_col is None else sub_col, a=a * k)
 
 
 def blocks(cv, t, t0, x0, y_base, n, a, s=46, gap=6, col=GOLD, per_row=10, stagger=0.04, label=None):
@@ -426,7 +432,7 @@ def node(cv, x, y, txt, a, col=GOLD, size=30, w=None, sub=None, fill=(0.07, 0.06
     if a <= 0.004: return
     tw = text_size(txt, 'sans_bold', size)[0]
     if sub: tw = max(tw, text_size(sub, 'sans_light', int(size * 0.7))[0])
-    w = w or tw + 60
+    w = max(w or 0, tw + 60)
     h = size * 2.1 + (size * 0.9 if sub else 0)
     cv.rrect(x - w / 2, y - h / 2, x + w / 2, y + h / 2, 16, fill, a * 0.92)
     cv.rrect(x - w / 2, y - h / 2, x + w / 2, y + h / 2, 16, col, a * 0.85, fill=False, th=2)

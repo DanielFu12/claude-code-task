@@ -313,7 +313,8 @@
   "artist": "USA White House",
   "license": "Public domain",
   "use": "巴菲特（2010）",
-  "date": "2010"
+  "date": "2010",
+  "note": "裁掉右上角的白宫视频台标"
  },
  "c_west_omaha": {
   "file": "Above West Omaha.jpg",
@@ -322,5 +323,101 @@
   "license": "CC BY-SA 3.0",
   "use": "奥马哈西区航拍",
   "date": "30 May 2012, 18:06:14"
+ },
+ "c_bh2025": {
+  "file": "Berkshire Hathaway Annual Meeting 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg",
+  "artist": "Good-investing",
+  "license": "CC0",
+  "use": "伯克希尔股东会现场（2025 年）",
+  "date": "2025-05-03 08:10:04"
+ },
+ "c_bh2025_stage": {
+  "file": "Berkshire Hathaway Annual Meeting 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg",
+  "artist": "Good-investing",
+  "license": "CC0",
+  "use": "伯克希尔股东会现场（2025 年）",
+  "date": "2025-05-03 08:10:04",
+  "note": "裁切自原图"
+ },
+ "c_munger": {
+  "file": "Charlie Munger.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Charlie_Munger.jpg",
+  "artist": "Nick",
+  "license": "CC BY 2.0",
+  "use": "查理·芒格（2010）",
+  "date": "5 May 2010, 20:57"
+ },
+ "c_kiewit": {
+  "file": "Omaha to Sioux Falls 151.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Omaha_to_Sioux_Falls_151.jpg",
+  "artist": "Ambirchfield1",
+  "license": "CC BY-SA 4.0",
+  "use": "奥马哈基威特大楼，伯克希尔总部所在",
+  "date": "2010-08-01"
+ },
+ "c_omaha_harrah": {
+  "file": "Omaha Skyline viewed from Harrah's, August 2026.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Omaha_Skyline_viewed_from_Harrah%27s%2C_August_2026.jpg",
+  "artist": "Hurstbergn",
+  "license": "CC0",
+  "use": "奥马哈（2026-08）",
+  "date": "2026-08-23 16:56:19"
+ },
+ "c_costco_int": {
+  "file": "Costco SSF interior.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Costco_SSF_interior.JPG",
+  "artist": "BrokenSphere",
+  "license": "CC BY-SA 3.0",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "use": "下期预告：Costco 卖场（南旧金山）",
+  "date": "Taken on 19 January 2008",
+  "reused_from": "喜诗糖果/assets/media"
+ },
+ "c_costco_int2": {
+  "file": "Costco Neihu Warehouse 1st Floor Food Area 20160320b.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Costco_Neihu_Warehouse_1st_Floor_Food_Area_20160320b.jpg",
+  "artist": "玄史生",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "use": "下期预告：Costco 卖场",
+  "date": "Taken on 20 March 2016",
+  "reused_from": "喜诗糖果/assets/media"
+ },
+ "c_costco_ext": {
+  "file": "Costco Wholesale Club.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Costco_Wholesale_Club.jpg",
+  "artist": "Jacob Blanck",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "use": "下期预告：Costco 门店外景",
+  "date": "2021-11-22 15:56:47",
+  "reused_from": "喜诗糖果/assets/media"
+ },
+ "c_sees_hq": {
+  "file": "Sees Candies headquarters.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sees_Candies_headquarters.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "use": "旧金山总部外景",
+  "date": "2008-02-28",
+  "artist": "Coolcaesar at English Wikipedia"
+ },
+ "c_nfm_tent": {
+  "file": "Tent at Nebraska Furniture Mart.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tent_at_Nebraska_Furniture_Mart.jpg",
+  "artist": "TEDizen",
+  "license": "CC BY-SA 2.0",
+  "use": "股东会周末，奥马哈家具城门外的大帐篷（2008）",
+  "date": "2008-05-02 19:47:46"
+ },
+ "c_nfm_tent2": {
+  "file": "Tent at Nebraska Furniture Mart - 3516112023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tent_at_Nebraska_Furniture_Mart_-_3516112023.jpg",
+  "artist": "TEDizen",
+  "license": "CC BY-SA 2.0",
+  "use": "股东会周末，奥马哈家具城门外的大帐篷（2008）",
+  "date": "2008-05-02 19:47:59"
  }
 }

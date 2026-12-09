@@ -2,12 +2,14 @@
 
 帧格式：float32 RGB，0..1（线性近似），尺寸 1080×1920（9:16）。
 """
-import math, os, sys
+import math, os, re, sys
 from functools import lru_cache
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
-W, H, FPS = 1080, 1920, 30
+HZ = os.environ.get('ORIENT') == 'h'          # 横版：原生 1920×1080 画布（镜头逐块摆位，见 gg_base.at）
+W, H, FPS = (1920, 1080, 30) if HZ else (1080, 1920, 30)
+VW, VH = 1080, 1920                              # 镜头代码里的“设计坐标”（竖版坐标系）；横版用 cv.T 版块变换摆到 1920×1080 上
 cv2.setNumThreads(1)          # 4 个渲染进程并行：每个进程单线程，避免线程争抢
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
@@ -122,18 +124,25 @@ FONTS = {k: os.path.join(FONT_DIR, k + '.ttf') for k in
 def font(name, size): return ImageFont.truetype(FONTS[name], int(size))
 
 
+LATIN_FB = {'oswald': 'sans_bold', 'playfair': 'serif_black', 'corm': 'serif_semi', 'corm_med': 'serif_semi', 'mono': 'sans_med', 'typewriter': 'sans_med'}
+
+
 @lru_cache(4096)
 def text_mask(s, fnt, size, track=0.0):
     """整行文字 → (mask float32, 基线偏移)。track = 字距（相对字号）"""
+    s = re.sub(r"(?<=[A-Za-z])’(?=[A-Za-z])", "'", s)      # 中文字体把 ’ 当全角字，英文缩写里改用直撇号，免得 “Jordan’ s” 中间空一格
     f = font(fnt, size)
     asc, desc = f.getmetrics()
-    adv = [f.getlength(c) for c in s]
+    # 西文字体（oswald、playfair 等）没有中文字形：逐字回退到同粗细的中文字体，避免出现方框
+    fb = font(LATIN_FB[fnt], size) if fnt in LATIN_FB else None
+    fs = [fb if (fb is not None and ord(c) > 0x2E7F) else f for c in s]
+    adv = [ff.getlength(c) for ff, c in zip(fs, s)]
     w = int(sum(adv) + track * size * max(len(s) - 1, 0) + size * 0.6) + 4
     h = int((asc + desc) * 1.25) + 4
     im = Image.new('L', (w, h), 0); d = ImageDraw.Draw(im)
     x = size * 0.3
-    for c, a in zip(s, adv):
-        d.text((x, asc + 2), c, font=f, fill=255, anchor='ls'); x += a + track * size
+    for c, a, ff in zip(s, adv, fs):
+        d.text((x, asc + 2), c, font=ff, fill=255, anchor='ls'); x += a + track * size
     m = np.asarray(im, np.float32) / 255
     ys, xs = np.nonzero(m > 0.003)
     if len(xs) == 0: return np.zeros((1, 1), np.float32), 0, 0, 0
@@ -153,7 +162,114 @@ def grad_rgb(h, stops):
 
 
 # ------------------------------------------------------------------ 画布
+# -------------------------------------------- 文字交叉淡化：不叠影（2026-12-06）
+# 镜头之间交叉淡化时，同一位置的新旧文字会同时半透明出现（重影）。这里按"上一帧"的文字布局解决：
+#   · 两段不同的文字框重叠、且至少一段正在淡入/淡出 → 弱的一方不画，强的一方随两者透明度之差淡出（先出后进）；
+#   · 同一句话（同字、框基本重合）两个镜头各画一次 → 只画一份，透明度取两者之和；
+#   · 两段都完全显示的重叠不在这里遮掩（那是排版错误，交给 src/audit.py 报出来改版面）。
+# 字幕、导航、品牌字等自带时序的元素不参与。
+XF_SKIP = {'subtitles', 'nav', 'follow_pill', 'chapter_label', 'brand_title', 'gold_line_text', 'sub_backing'}
+_XF = dict(t=None, cur=[], rule={})
+_BOX = {}
+
+
+def _xf_caller():
+    f = sys._getframe(2)
+    while f is not None and f.f_code.co_filename.endswith('engine.py'): f = f.f_back
+    return (f.f_code.co_name, f.f_lineno) if f is not None else ('?', 0)
+
+
+def _xf_resolve(cur):
+    rule = {}
+    n = len(cur)
+    for i in range(n):
+        ki, bi, ai, si = cur[i]
+        for j in range(i + 1, n):
+            kj, bj, aj, sj = cur[j]
+            if ki == kj: continue
+            ix = min(bi[2], bj[2]) - max(bi[0], bj[0]) + 4; iy = min(bi[3], bj[3]) - max(bi[1], bj[1]) + 4
+            if ix <= 0 or iy <= 0: continue
+            ar = min((bi[2] - bi[0]) * (bi[3] - bi[1]), (bj[2] - bj[0]) * (bj[3] - bj[1]))
+            if ix * iy <= 0.04 * max(ar, 1): continue
+            if ai >= 0.98 and aj >= 0.98: continue
+            same = si == sj and ix * iy > 0.5 * max(ar, 1)
+            for k, a_other, idx_self, idx_other in ((ki, aj, i, j), (kj, ai, j, i)):
+                r = rule.setdefault(k, [0.0, False, 0.0, False])      # [不同文字的最强对手, -, 同句对手透明度, 同句时是否让位]
+                if same:
+                    if a_other > r[2]: r[2] = a_other; r[3] = (a_other, -idx_other) > ((ai if k == ki else aj), -idx_self)
+                else:
+                    r[0] = max(r[0], a_other)
+    return rule
+
+
+_XB = dict(t=None, blocks=[], prev=[])
+
+
+def xf_block(t, t0, t1, fi, fo, e):
+    """镜头包络登记（gg.A 调用）：本帧有哪些镜头在淡入、哪些在淡出；之后画的文字按调用位置归到最近的镜头"""
+    if _XB['t'] != t: _XB['t'] = t; _XB['prev'] = _XB['blocks']; _XB['blocks'] = []
+    f = sys._getframe(2)
+    ph = 'in' if t < t0 + fi else 'out' if t > t1 - fo else 'full'          # 按时间判相位：包络缓动到 0.999 以上时仍算淡入/淡出
+    _XB['blocks'].append((f.f_code.co_name, f.f_lineno, ph, e, t0))
+
+
+def _xf_block_gate(t):
+    """文字所在镜头正在和另一个镜头交叉淡化 → 先出后进：只在自己的包络强过对方时显示"""
+    if _XB['t'] != t or not _XB['blocks']: return 1.0
+    cur = {(b[0], b[1]) for b in _XB['blocks']}
+    pool = _XB['blocks'] + [b for b in _XB['prev'] if (b[0], b[1]) not in cur]     # 本帧后面才登记的镜头，用上一帧的状态
+    f = sys._getframe(1)
+    mine = None
+    while f is not None and mine is None:          # 由内向外找 gg.py 里第一个登记过镜头的函数（辅助画图函数本身没有镜头）
+        if f.f_code.co_filename.endswith('gg.py'):
+            fn, ln = f.f_code.co_name, f.f_lineno
+            for b in _XB['blocks']:
+                if b[0] == fn and b[1] <= ln and (mine is None or b[1] > mine[1]): mine = b
+        f = f.f_back
+    if mine is None or mine[2] == 'full': return 1.0
+    if mine[2] == 'out':      # 淡出中：比它晚开始的镜头一出现就让位
+        others = [b[3] for b in pool if b[4] > mine[4] + 0.05 and b[2] != 'out']
+    else:                     # 淡入中：等比它早开始、正在淡出的镜头先退
+        others = [b[3] for b in pool if b[4] < mine[4] - 0.05 and b[2] == 'out']
+    if not others: return 1.0
+    d = (mine[3] - max(others)) / 0.3
+    return 0.0 if d <= 0 else 1.0 if d >= 1 else d * d * (3 - 2 * d)
+
+
+def _xf_alpha(cv, s, x, y, fsz, fnt, track, anchor, a, m, base, w):
+    t = cv.t
+    if _XF['t'] != t:
+        _XF['rule'] = _xf_resolve(_XF['cur']); _XF['cur'] = []; _XF['t'] = t
+    fn, ln = _xf_caller()
+    if fn in XF_SKIP: return a
+    a = a * _xf_block_gate(t)
+    if a <= 0.004: return 0.0
+    kb = (s, fnt, fsz, track)
+    if kb not in _BOX:
+        ys, xs = np.nonzero(m > 0.15)
+        _BOX[kb] = (xs.min(), ys.min(), xs.max(), ys.max()) if len(xs) else None
+    bb = _BOX[kb]
+    if bb is None: return a
+    ascn, _ = font(fnt, fsz).getmetrics()
+    x0 = x - w / 2 if anchor == 'm' else (x if anchor == 'l' else x - w)
+    y0 = y - (base - ascn * 0.40)
+    key = (s, fn, ln)
+    _XF['cur'].append((key, (x0 + bb[0], y0 + bb[1], x0 + bb[2], y0 + bb[3]), a, s))
+    r = _XF['rule'].get(key)
+    if r is None: return a
+    if r[2] > 0:                                    # 同一句话：只画一份
+        if r[3]: return 0.0
+        a = min(1.0, a + r[2])
+    if r[0] > 0:                                    # 不同文字：先出后进
+        d = (a - r[0]) / 0.35
+        d = 0.0 if d <= 0 else 1.0 if d >= 1 else d * d * (3 - 2 * d)
+        a = a * d
+    return a
+
+
 class Canvas:
+    REC = None                                      # 版式审查：不为 None 时记录每段文字、每张画面在屏幕上的外框（src/audit.py）
+    CALLER = None
     """一帧画面。img: 底图（线性 RGB）；glow: 需要辉光的加色层"""
 
     def __init__(self, t, bg=None):
@@ -162,9 +278,44 @@ class Canvas:
         self.glow = np.zeros((H, W, 3), np.float32)
         self.U = np.zeros((H, W, 3), np.uint8)      # cv2 抗锯齿线条（加色，带辉光）
         self.post = []                              # 最后叠加（不进辉光、不受暗角）的元素
+        self.T = (1.0, 0.0, 0.0)                    # 版块变换：屏幕 = 设计坐标 × s + (tx, ty)；竖版恒为单位变换
 
-    # -------------------------------------------- 基础合成
+    def P(self, x, y):
+        s, tx, ty = self.T
+        return x * s + tx, y * s + ty
+
+    def _rs(self, arr, s):
+        h, w = arr.shape[:2]
+        nw, nh = max(int(round(w * s)), 1), max(int(round(h * s)), 1)
+        return cv2.resize(arr, (nw, nh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+
+    def _xf(self, rgb, a, x0, y0):
+        s = self.T[0]
+        X0, Y0 = self.P(x0, y0)
+        if s == 1.0: return rgb, a, X0, Y0
+        if np.ndim(rgb) == 3: rgb = self._rs(rgb, s)
+        return rgb, self._rs(a, s), X0, Y0
+
     def over(self, rgb, a, x0, y0):
+        rgb, a, X0, Y0 = self._xf(rgb, a, x0, y0)
+        if Canvas.REC is not None and np.ndim(rgb) == 3 and a.shape[0] >= 120 and a.shape[1] >= 160 and float(a.mean()) > 0.05:
+            Canvas.REC.append(dict(k='i', b=[round(X0), round(Y0), round(X0 + a.shape[1]), round(Y0 + a.shape[0])], a=round(float(a.mean()), 3),
+                                   c=Canvas.CALLER() if Canvas.CALLER else '?'))
+        self._over(rgb, a, X0, Y0)
+
+    def add(self, rgb, a, x0, y0, glow=0.0):
+        rgb, a, X0, Y0 = self._xf(rgb, a, x0, y0); self._add(rgb, a, X0, Y0, glow)
+
+    def _glow(self, rgb, a, x0, y0):
+        rgb, a, X0, Y0 = self._xf(rgb, a, x0, y0); self._glow_raw(rgb, a, X0, Y0)
+
+    def img_mul(self, k, x0, y0):
+        s = self.T[0]; X0, Y0 = self.P(x0, y0)
+        if s != 1.0: k = self._rs(k, s)
+        self._imul(k, X0, Y0)
+
+    # -------------------------------------------- 基础合成（屏幕坐标）
+    def _over(self, rgb, a, x0, y0):
         """alpha 合成 rgb(h,w,3 或 3) + a(h,w) 到 (x0,y0)"""
         h, w = a.shape
         X0, Y0 = max(int(x0), 0), max(int(y0), 0)
@@ -178,7 +329,7 @@ class Canvas:
             src = rgb[Y0 - int(y0):Y1 - int(y0), X0 - int(x0):X1 - int(x0)]
             reg *= 1 - sa; reg += sa * src
 
-    def add(self, rgb, a, x0, y0, glow=0.0):
+    def _add(self, rgb, a, x0, y0, glow=0.0):
         h, w = a.shape
         X0, Y0 = max(int(x0), 0), max(int(y0), 0)
         X1, Y1 = min(int(x0) + w, W), min(int(y0) + h, H)
@@ -200,10 +351,18 @@ class Canvas:
         """y = 文字视觉中心；anchor m/l/r；gold=True 用品牌金色竖向渐变；
         reveal=(0..1) 从左到右擦除显现；blur>0 做柔焦入场"""
         if a <= 0.004 or not s: return 0
+        sT = self.T[0]
+        if self.T != (1.0, 0.0, 0.0):              # 版块缩小时说明小字不低于 18px（原本就更小的除外）
+            x, y = self.P(x, y); size = max(size * sT, min(size, 18))
         m, base, w, h = text_mask(s, fnt, int(size * scale) if scale != 1 else int(size), track)
+        a_in = a
+        a = _xf_alpha(self, s, x, y, int(size * scale) if scale != 1 else int(size), fnt, track, anchor, a, m, base, w)
+        self.last_alpha = a
+        if Canvas.REC is not None and a_in > 0.3 and a < 0.9 * a_in: Canvas.REC.append(dict(k='d', s=s, a=round(float(a), 3), m=round(float(a / a_in), 3)))
+        if a <= 0.004: return w / sT
         if reveal is not None:
             r = cl(reveal)
-            if r <= 0: return w
+            if r <= 0: return w / sT
             xs = np.arange(m.shape[1], dtype=np.float32)
             edge = r * (m.shape[1] + 40) - 20
             m = m * np.clip((edge - xs) / 20, 0, 1)[None, :]
@@ -213,6 +372,11 @@ class Canvas:
         yc = base - ascn * 0.40                              # 文字视觉中心（中日韩字形近似）
         x0 = x - w / 2 if anchor == 'm' else (x if anchor == 'l' else x - w)
         y0 = y - yc
+        if Canvas.REC is not None and a > 0.05:
+            ys_, xs_ = np.nonzero(m > 0.15)
+            if len(xs_):
+                Canvas.REC.append(dict(k='t', s=s, b=[round(x0 + xs_.min()), round(y0 + ys_.min()), round(x0 + xs_.max()), round(y0 + ys_.max())],
+                                       a=round(float(a), 3), sz=int(fsz), f=fnt, c=Canvas.CALLER() if Canvas.CALLER else '?'))
         if gold:
             g = grad_rgb(m.shape[0], GOLD_STOPS)
             ys, = np.nonzero(m.max(1) > 0.01)
@@ -224,15 +388,15 @@ class Canvas:
             col_img = np.asarray(col, np.float32)
         if shadow > 0:
             sh = cv2.GaussianBlur(m, (0, 0), max(size * 0.08, 2)) * shadow * a
-            self.img_mul(1 - sh, x0 + size * 0.03, y0 + size * 0.05)
+            self._imul(1 - sh, x0 + size * 0.03, y0 + size * 0.05)
         if mode == 'add':
-            self.add(col_img, m * a, x0, y0, glow)
+            self._add(col_img, m * a, x0, y0, glow)
         else:
-            self.over(col_img, m * a, x0, y0)
-            if glow: self._glow(col_img, m * a * glow * 0.45, x0, y0)          # v4：文字辉光减半，字更利落
-        return w
+            self._over(col_img, m * a, x0, y0)
+            if glow: self._glow_raw(col_img, m * a * glow * 0.45, x0, y0)          # v4：文字辉光减半，字更利落
+        return w / sT
 
-    def _glow(self, rgb, a, x0, y0):
+    def _glow_raw(self, rgb, a, x0, y0):
         h, w = a.shape
         X0, Y0 = max(int(x0), 0), max(int(y0), 0)
         X1, Y1 = min(int(x0) + w, W), min(int(y0) + h, H)
@@ -241,7 +405,7 @@ class Canvas:
         col = rgb if np.ndim(rgb) == 1 else rgb[Y0 - int(y0):Y1 - int(y0), X0 - int(x0):X1 - int(x0)]
         self.glow[Y0:Y1, X0:X1] += sa * col
 
-    def img_mul(self, k, x0, y0):
+    def _imul(self, k, x0, y0):
         h, w = k.shape
         X0, Y0 = max(int(x0), 0), max(int(y0), 0)
         X1, Y1 = min(int(x0) + w, W), min(int(y0) + h, H)
@@ -258,16 +422,26 @@ class Canvas:
 
     def line(self, p0, p1, col, a=1.0, th=2):
         if a <= 0.004: return
+        a = a * _xf_block_gate(self.t)                 # 图形也跟着所在镜头先出后进
+        if a <= 0.004: return
+        p0, p1 = self.P(*p0), self.P(*p1); th = max(1, int(round(th * self.T[0])))
         cv2.line(self.U, (int(p0[0] * 16), int(p0[1] * 16)), (int(p1[0] * 16), int(p1[1] * 16)),
                  self._c(col, a), th, cv2.LINE_AA, 4)
 
     def poly(self, pts, col, a=1.0, th=2, closed=False):
         if a <= 0.004 or len(pts) < 2: return
+        a = a * _xf_block_gate(self.t)                 # 图形也跟着所在镜头先出后进
+        if a <= 0.004: return
+        s_, tx, ty = self.T
+        pts = np.asarray(pts, np.float64) * s_ + (tx, ty); th = max(1, int(round(th * s_)))
         p = (np.asarray(pts, np.float64) * 16).astype(np.int32).reshape(-1, 1, 2)
         cv2.polylines(self.U, [p], closed, self._c(col, a), th, cv2.LINE_AA, 4)
 
     def circle(self, c, r, col, a=1.0, th=2):
         if a <= 0.004 or r <= 0: return
+        a = a * _xf_block_gate(self.t)                 # 图形也跟着所在镜头先出后进
+        if a <= 0.004: return
+        c = self.P(*c); r = r * self.T[0]; th = max(1, int(round(th * self.T[0]))) if th > 0 else th
         cv2.circle(self.U, (int(c[0] * 16), int(c[1] * 16)), int(r * 16), self._c(col, a), th, cv2.LINE_AA, 4)
 
     def arc(self, c, r, a0, a1, col, a=1.0, th=2, n=96):
@@ -276,20 +450,24 @@ class Canvas:
 
     def fillpoly(self, pts, col, a=1.0, glow=0.0):
         if a <= 0.004: return
-        p = (np.asarray(pts, np.float64) * 16).astype(np.int32).reshape(-1, 1, 2)
+        a = a * _xf_block_gate(self.t)                 # 图形也跟着所在镜头先出后进
+        if a <= 0.004: return
+        s_, tx, ty = self.T
+        p = ((np.asarray(pts, np.float64) * s_ + (tx, ty)) * 16).astype(np.int32).reshape(-1, 1, 2)
         x0, y0 = np.clip(p[:, 0, :].min(0) // 16 - 2, 0, None)
         x1, y1 = min(p[:, 0, 0].max() // 16 + 3, W), min(p[:, 0, 1].max() // 16 + 3, H)
         if x1 <= x0 or y1 <= y0: return
         m = np.zeros((y1 - y0, x1 - x0), np.uint8)
         q = p.copy(); q[:, 0, 0] -= x0 * 16; q[:, 0, 1] -= y0 * 16
         cv2.fillPoly(m, [q], 255, cv2.LINE_AA, 4)
-        self.over(np.asarray(col, np.float32), m.astype(np.float32) / 255 * a, x0, y0)
-        if glow: self._glow(np.asarray(col, np.float32), m.astype(np.float32) / 255 * a * glow, x0, y0)
+        self._over(np.asarray(col, np.float32), m.astype(np.float32) / 255 * a, x0, y0)
+        if glow: self._glow_raw(np.asarray(col, np.float32), m.astype(np.float32) / 255 * a * glow, x0, y0)
 
     def rect(self, x0, y0, x1, y1, col, a=1.0, glow=0.0):
         self.fillpoly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], col, a, glow)
 
     def rrect(self, x0, y0, x1, y1, r, col, a=1.0, fill=True, th=2, glow=0.0):
+        if a > 0.004 and (x1 - x0) * (y1 - y0) < 1000 * 450: a = a * _xf_block_gate(self.t)      # 标签框跟着所在镜头先出后进，不和下一个镜头的框叠成双框
         pts = []
         for cx, cy, s in ((x1 - r, y0 + r, -math.pi / 2), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, math.pi / 2), (x0 + r, y0 + r, math.pi)):
             for k in range(10):
@@ -301,6 +479,9 @@ class Canvas:
     def glow_dot(self, c, r, col, a=1.0):
         """柔和光斑（加到 glow 层与底图）"""
         if a <= 0.004 or r <= 0.5: return
+        a = a * _xf_block_gate(self.t)                 # 图形也跟着所在镜头先出后进
+        if a <= 0.004: return
+        c = self.P(*c); r = r * self.T[0]
         R = int(r * 3)
         X0, Y0 = max(int(c[0]) - R, 0), max(int(c[1]) - R, 0)
         X1, Y1 = min(int(c[0]) + R + 1, W), min(int(c[1]) + R + 1, H)
@@ -312,7 +493,8 @@ class Canvas:
 
     def splat(self, xs, ys, col, a, glow=1.0):
         """点粒子（亚像素双线性分布）"""
-        xs = np.asarray(xs, np.float32); ys = np.asarray(ys, np.float32)
+        s_, tx, ty = self.T
+        xs = np.asarray(xs, np.float32) * s_ + tx; ys = np.asarray(ys, np.float32) * s_ + ty
         a = np.broadcast_to(np.asarray(a, np.float32), xs.shape)
         cols = np.asarray(col, np.float32)
         if cols.ndim == 1: cols = np.broadcast_to(cols, (len(xs), 3))
@@ -392,6 +574,7 @@ def finish(cv, frame_idx, bloom_k=1.0, grain=0.0, vig=True, hud_alpha=1.0, fade=
     if post is not None: post(img)
     img *= fade
     if HUD is None:
-        HUD = Hud(scale=1.0, frame_w=W); HUD.y0 += 58            # 角标整体下移，避开手机状态栏
+        HUD = Hud(scale=1.0, frame_w=W)
+        if not HZ: HUD.y0 += 58                                   # 竖版：角标整体下移，避开手机状态栏
     HUD.draw(img, frame_idx / FPS, alpha=hud_alpha * fade)
     return (np.clip(np.nan_to_num(img), 0, 1) * 255 + 0.5).astype(np.uint8)

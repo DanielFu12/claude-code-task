@@ -1,4 +1,4 @@
-"""巴菲特原声段落（SOT）的画面：整屏转入“采访现场”。
+"""内布拉斯加家具城一期：巴菲特原声段落（SOT）的画面：整屏转入“采访现场”。
 
 · 画面：专访原片原速播放，与原声同一入点（口型同步）；v4 改为中景画窗（1000×640，原片整幅高度入画，不放大），
   背后铺同一画面的虚化放大版；每段一种小幅机位运动（推近 / 拉远 / 横移）；
@@ -41,10 +41,14 @@ def _feather_mask(w, h):
 # v4 取景：中景，保留扶手椅、台灯与房间（原片只取字幕条以上的 1920×752；整幅高度全部入画，不再放大成大头像）。
 # 每段原声一种机位运动，避免机械重复：push 推近、pull 拉远、drift 横移；幅度都很小（≤5%）。
 WIN_W, WIN_H, WIN_CY = 1000, 640, 600
-WINS = {'blumkins': (1000, 440)}               # 1994 股东会录像：宽画幅，巴菲特（左）与芒格（右）都在画里
+WIN_X0 = None
+if HZ:      # 横版：画窗在左（1120×640），人名条与中英字幕在右栏；“原声”标签在画窗上方
+    WIN_W, WIN_H, WIN_CY, WIN_X0 = 1120, 640, 485, 80
+CAP_X0, CAP_X1 = HV((40, W - 40), (1250, 1850))
+WINS = {'blumkins': HV((1000, 440), (1120, 493))}       # 1994 股东会录像：宽画幅，巴菲特（左）与芒格（右）都在画里
 FOCUS = {'good': 0.55, 'attacks': 0.55, 'blumkins': 0.5}
 MOVE = {'good': ('push', 0.0), 'attacks': ('drift', 0.03), 'blumkins': ('pull', 0.0)}
-# 原片在原声中途切到双人全景（主持人在左、巴菲特在最右）：这段时间（片段内秒数）取画面右侧的巴菲特。
+# 原片在原声中途切到双人全景（主持人在左、巴菲特在最右）：这段时间（片段内秒数）取画面右侧的巴菲特，不出现主持人。
 REFRAME = {'good': [(5.43, 99.0, 0.9, 1.25)]}
 
 
@@ -56,50 +60,14 @@ def _bg(src):
     return b
 
 
-CUTAWAY = {}                                   # 本期原声片段都是讲话人出镜，不插画面
-_mask = {}
-
-
-def _hist(fr):
-    s = cv2.resize(fr, (64, 36)); s = (np.clip(s, 0, 1) * 255).astype(np.uint8) if s.dtype != np.uint8 else s
-    h = cv2.calcHist([cv2.cvtColor(s, cv2.COLOR_RGB2HSV)], [0, 1], None, [18, 8], [0, 180, 0, 256])
-    return cv2.normalize(h, h).flatten()
-
-
-def on_camera(sid):
-    """每 0.1s 一个值：1 = 芒格出镜，0 = 图库镜头；再做 0.3s 平滑供叠化（结果缓存到 WORK/sot/<sid>_mask.json）"""
-    if sid not in _mask:
-        p = os.path.join(WORK, 'sot', sid + '_mask.json')
-        if os.path.exists(p): _mask[sid] = np.array(json.load(open(p)), np.float32)
-        else:
-            ref = _hist(M.vframe('sot_titan', 0.6))
-            ln = SEG['sot_' + sid]['len']; v = []
-            for k in range(int(ln * 10) + 1):
-                fr = M.vframe('sot_' + sid, k / 10)
-                v.append(1.0 if fr is not None and cv2.compareHist(ref, _hist(fr), cv2.HISTCMP_CORREL) > 0.6 else 0.0)
-            v = np.convolve(np.array(v, np.float32), np.ones(3) / 3, 'same')
-            json.dump([round(float(x), 3) for x in v], open(p, 'w')); _mask[sid] = v
-    return _mask[sid]
-
-
 def footage(cv, sid, t, c0, ln, al):
     """c0：片段第 0 秒对应的时间线时刻（= 原声入点）"""
     name = 'sot_' + sid
     fr = M.vframe(name, max(t - c0, 0.0))
     if fr is None: return
-    if sid in CUTAWAY:
-        m = on_camera(sid); k = int(cl((t - c0) * 10, 0, len(m) - 1)); w_on = float(m[k])
-        if w_on < 0.999:
-            n_cut = int(np.sum((m[1:k + 1] < 0.5) & (m[:k] >= 0.5))) if k > 0 else 0      # 第几段图库镜头
-            cn = CUTAWAY[sid][n_cut % len(CUTAWAY[sid])]
-            st = (t - c0) % max(M.USABLE.get(cn, (0, 4))[1] - 0.2, 1.0)
-            alt = M.vframe(cn, st)
-            if alt is not None:
-                alt = cv2.resize(alt, (fr.shape[1], fr.shape[0]), interpolation=cv2.INTER_AREA)
-                fr = fr * w_on + alt * (1 - w_on)
     src = fr[..., ::-1].astype(np.float32) / 255 if fr.dtype == np.uint8 else fr
     b = M.grade(_bg(src), 0.1, 0.9) * 0.30
-    cv.over(b, np.full((H, W), al, np.float32), 0, 0)
+    cv._over(b, np.full((H, W), al, np.float32), 0, 0)          # 铺底的虚化环境（不是画面本身，版式审查不把它当照片）
     p = eio(cl((t - c0) / max(ln, 0.1)))
     kind, dx = MOVE.get(sid, ('push', 0.0))
     z = {'push': 1.0 + 0.05 * p, 'pull': 1.05 - 0.05 * p, 'drift': 1.04}[kind]
@@ -111,7 +79,7 @@ def footage(cv, sid, t, c0, ln, al):
     img = M._crop(src, w, h, z, fx_, 0.5)
     img = M.grade(img, 0.12, 0.95)
     img = np.clip((img - 0.5) * 1.05 + 0.5 - 0.01, 0, 1)
-    x0, y0 = (W - w) // 2, WIN_CY - h // 2
+    x0, y0 = ((W - w) // 2 if WIN_X0 is None else WIN_X0), WIN_CY - h // 2
     sh = np.zeros((h + 100, w + 100), np.float32); sh[50:-50, 50:-50] = 1
     cv.img_mul(1 - cv2.GaussianBlur(sh, (0, 0), 22) * 0.65 * al, x0 - 50, y0 - 36)
     cv.over(img, _feather_mask(w, h) * al, x0, y0)
@@ -123,7 +91,7 @@ def footage(cv, sid, t, c0, ln, al):
 
 def badge(cv, sid, t, c0, al):
     e = _envelope(sid); k = int((t - c0) * FPS)
-    x, y = 70, 326
+    x, y = HV((70, 326), (80, 120))
     cv.rrect(x, y - 24, x + 196, y + 24, 24, (0.05, 0.04, 0.035), al * 0.75)
     cv.rrect(x, y - 24, x + 196, y + 24, 24, GOLD, al * 0.6, fill=False, th=2)
     blink = 0.6 + 0.4 * (math.sin(t * 5.5) > -0.2)
@@ -138,48 +106,62 @@ def badge(cv, sid, t, c0, al):
         cv.rect(xx, y - hh / 2, xx + 6, y + hh / 2, GOLD_L if j > 16 else GOLD * 0.8, al * (0.35 + 0.65 * j / 21))
 
 
-WHO = {'buffett': ('沃伦·巴菲特', 'WARREN BUFFETT · 伯克希尔·哈撒韦董事长'),
-       'buffett94': ('沃伦·巴菲特', '1994 年伯克希尔股东会 · 右为查理·芒格'),
-       'sinegal': ('吉姆·辛内格尔', 'JIM SINEGAL · Costco 联合创始人、时任 CEO'),
-       'munger': ('查理·芒格', 'CHARLIE MUNGER · 伯克希尔副董事长（1924–2023）')}
+WHO = {'buffett': ('沃伦·巴菲特', 'WARREN BUFFETT', 'CNBC 专访 · 2026 年 7 月'),
+       'buffett94': ('沃伦·巴菲特', 'WARREN BUFFETT', '1994 年伯克希尔股东会 · 右为查理·芒格')}
 
 
 def name_super(cv, t, c0, al, who='buffett'):
     p = t - c0
-    k = env(p, 0.25, 3.6, 0.5, 0.5)
+    nm, en, sub = WHO[who]
+    k = env(p, 0.25, 4.1, 0.5, 0.5)
     if k <= 0.004: return
-    x, y = 60, 990
+    x, y = HV((60, 990), (1252, 222))
     L = 6 + 420 * eo((p - 0.25) / 0.6)
     cv.rect(x, y - 52, x + 6, y + 40, GOLD, al * k, glow=0.3)
-    nm, sub = WHO[who]
     cv.text(nm, x + 30, y - 18, 48, 'serif_black', gold=True, a=al * k, anchor='l', reveal=eo((p - 0.3) / 0.6), shadow=0.8)
-    cv.text(sub, x + 32, y + 30, 22, 'sans_med', col=CREAM, a=al * k * 0.9, anchor='l',
+    if HZ:          # 横版：英文名与头衔分两行，各自读得完
+        cv.text(en, x + 32, y + 26, 22, 'sans_med', col=CREAM, a=al * k * 0.9, anchor='l', track=0.04, shadow=0.8)
+        cv.text(sub, x + 32, y + 58, 22, 'sans_med', col=CREAM, a=al * k * 0.9, anchor='l', shadow=0.8)
+        cv.line((x + 30, y + 86), (x + 30 + L, y + 86), GOLD_D, al * k * 0.8, 2)
+        return
+    cv.text(en + ' · ' + sub, x + 32, y + 30, 22, 'sans_med', col=CREAM, a=al * k * 0.9, anchor='l',
             track=0.04, shadow=0.8)
     cv.line((x + 30, y + 58), (x + 30 + L, y + 58), GOLD_D, al * k * 0.8, 2)
 
 
 def captions(cv, seg, t, c0, al):
     """英文原话 + 中文翻译：逐句，按原声停顿切换（不叠影）"""
-    sid = seg['id'][4:]; ph = SOTS[sid]['ph']; tm = seg['ph']
+    sid = seg['id'][4:]; ph = list(SOTS[sid]['ph']); tm = list(seg['ph'])
     vs = seg['start']
+    j = 0                                        # 太短读不完的一句，和前一句（或后一句）并成一屏：原话不改，只是同屏显示
+    while j < len(ph):
+        n = sum(1 for ch in ph[j][1] if ch.strip())
+        if (tm[j][1] - tm[j][0]) + 0.1 >= 0.9 + 0.11 * n: j += 1; continue
+        if j > 0 and tm[j][1] - tm[j - 1][0] <= 6.0: i0 = j - 1
+        elif j < len(ph) - 1 and tm[j + 1][1] - tm[j][0] <= 6.0: i0 = j
+        else: j += 1; continue
+        ph[i0] = (ph[i0][0] + ' ' + ph[i0 + 1][0], ph[i0][1] + ph[i0 + 1][1]); tm[i0] = (tm[i0][0], tm[i0 + 1][1])
+        del ph[i0 + 1], tm[i0 + 1]; j = i0
     for j, ((en, cn), (a0, a1)) in enumerate(zip(ph, tm)):
         last = j == len(ph) - 1
         s0, s1 = vs + a0 - (0.25 if j == 0 else 0.05), vs + a1 + (0.6 if last else -0.05)
         k = env(t, s0, s1, 0.18, 0.18 if not last else 0.4)
         if k <= 0.004: continue
         rise = 14 * (1 - eo((t - s0) / 0.35))
-        en_l = wrap('“' + en + '”' if (j == 0 and len(ph) == 1) else en, 'corm_med', 44, 960)
-        cn_l = wrap_nice(cn, 'serif_semi', 54, 960)
+        fe, fc, lw = HV((44, 54, 960), (36, 44, 560))
+        en_l = wrap('“' + en + '”' if (j == 0 and len(ph) == 1) else en, 'corm_med', fe, lw)
+        cn_l = wrap_nice(cn, 'serif_semi', fc, lw)
         n_en, n_cn = len(en_l), len(cn_l)
-        top = 1150 + rise
-        hh = n_en * 50 + n_cn * 74 + 60
-        sub_backing(cv, 40, top - 40, W - 40, top + hh - 10, k * al, target=0.42)
-        y = top
+        le, lc = HV((50, 74), (42, 60))
+        hh = n_en * le + n_cn * lc + 60
+        top = (1150 if not HZ else max(355, 500 - hh / 2)) + rise
+        sub_backing(cv, CAP_X0, top - 40, CAP_X1, top + hh - 10, k * al, target=0.42)
+        y = top; xc = (CAP_X0 + CAP_X1) / 2
         for l in en_l:
-            cv.text(l, W / 2, y, 44, 'corm_med', col=(0.93, 0.91, 0.86), a=k * al, shadow=0.9); y += 50
+            cv.text(l, xc, y, fe, 'corm_med', col=(0.93, 0.91, 0.86), a=k * al, shadow=0.9); y += le
         y += 18
         for l in cn_l:
-            cv.text(l, W / 2, y + 8, 54, 'serif_semi', col=GOLD_L, a=k * al, shadow=0.9, glow=0.05); y += 74
+            cv.text(l, xc, y + 8, fc, 'serif_semi', col=GOLD_L, a=k * al, shadow=0.9, glow=0.05); y += lc
 
 
 def sot_layer(cv, t):
@@ -198,8 +180,7 @@ def sot_layer(cv, t):
         if sid in FIRST_SUPER: name_super(cv, t, c0, al, SOTS[sid].get('who', 'buffett'))
         captions(cv, seg, t, c0, al)
         so = SOTS[sid]
-        src = f'原声 · {so.get("srcname", SOT_SRC)}' + (f'（片中 {so["ts"]}）' if so.get('ts') else '')
-        source(cv, src, al, y=1640)
+        source(cv, '原声 · ' + ('1994 年伯克希尔股东会' if so.get('src') == 'agm94' else 'CNBC 专访巴菲特（2026-07-15）'), al, y=1462)
 
 
-FIRST_SUPER = {'good', 'blumkins'}  # 第一次出现、以及 1994 年那段（换了年代）出人名条
+FIRST_SUPER = {'good', 'blumkins'}     # 两个场合各出一次人名条（第三段与第一段同一场专访）
