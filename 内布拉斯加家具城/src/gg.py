@@ -642,7 +642,7 @@ def shot_hook(cv, t):
             cv.text('89', VW / 2 - 50, 1040, 190, 'oswald', col=GOLD_L, a=a * k * ko, glow=0.2, scale=1.2 - 0.2 * k)
             cv.text('岁', VW / 2 + 110, 1080, 60, 'serif_black', col=CREAM, a=a * k * ko)
             chip(cv, '俄国移民', VW / 2 - 190, 1260, 36, a * appear(t, 'h4', '俄国移民') * ko, col=CREAM)
-            chip(cv, '没上过一天学', VW / 2 + 170, 1260, 36, a * appear(t, 'h4', '没上过', lead=0.5) * ko, col=RED_X)
+            chip(cv, '没上过一天学', VW / 2 + 170, 1260, 36, a * appear(t, 'h4', '没上过', lead=0.75) * ko, col=RED_X)
         if kn > 0:
             cv.text('一个字没改', VW / 2, 1080, 100, 'serif_black', gold=True, a=a * kn, glow=0.25, scale=1.12 - 0.12 * kn)
             cv.text('就接受了', VW / 2, 1220, 48, 'serif_black', col=CREAM, a=a * appear(t, 'h4', '就接受'))
@@ -706,8 +706,8 @@ def shot_hook(cv, t):
 
 
 def shot_title(cv, t):
-    t0, t1 = CH['title'][0], CH['ch1'][0] + 0.6
-    a = env(t, t0, t1, 0.02, 0.6)
+    t0, t1 = CH['title'][0], CH['ch1'][0] + 0.3
+    a = env(t, t0, t1, 0.02, 0.45)               # 片名先退，第一章章节卡的金线再长出来（线不穿片名字）
     if a <= 0: return
     p = t - t0
     with FULLB(cv):
@@ -841,13 +841,13 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1g')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_slipper', dict(cap='地毯（约 1960 年宣传片）')), ('al_living', dict(cap='1950 年代的客厅（1958 年影片）'))], a,
+        vseq(cv, t, t0, t1, [('cp_slipper', dict(cap='地毯（约 1960 年宣传片）')), ('cp_swatch3', dict(cap='地毯样块（约 1960 年宣传片）'))], a,
              bounds=[WT('c1g', '违反了')])
         k = appear(t, 'c1g', '告上法庭')
         if k > 0: chip(cv, '被告上法庭', VW / 2, 925, 34, a * k, col=RED_X)
         price_tag(cv, 330, 1120, 1.0, a * appear(t, 'c1g', '最低价'), '最低价', sub='厂商规定', col=GREY)
         price_tag(cv, 760, 1150, 1.1, a * appear(t, 'c1g', '还低'), '更低', sub='B 太太', col=COST_R, rot=0.05)
-        k3 = appear(t, 'c1g', '违反了')
+        k3 = appear(t, 'c1g', '违反了', lead=0.25)
         if k3 > 0: cv.text('违反“公平贸易法”', VW / 2, 1340, 40, 'serif_black', col=CREAM, a=a * k3)
         source(cv, '资料：伯克希尔 1983 年致股东信', a, y=1462)
     # c1h：官司全赢；法官买走 1400 美元地毯
@@ -888,7 +888,7 @@ def shot_ch1(cv, t):
         docview(cv, 'doc_bs1946', t, t0, t1, [(t0, 0.5, 0.11, 0.70), (t72 - 0.5, 0.62, 0.76, 0.60), (t50 - 1.4, 0.45, 0.205, 0.62)],
                 hls=[(0.73, 0.748, 0.865, 0.772, t72), (0.155, 0.193, 0.30, 0.213, t50 - 0.9), (0.585, 0.193, 0.715, 0.213, t50)],
                 a=a, cap='NFM 1946 年 12 月 31 日资产负债表')
-        ko, kn = swap(t, WT('c1j', '现金') + 0.6)
+        ko, kn = swap(t, WT('c1j', '现金') + 0.75)
         k = appear(t, 'c1j', '一九四六')
         if k > 0 and ko > 0:
             cv.text('1946 年底 · 净资产', VW / 2, 960, 36, 'sans_med', col=CREAM, a=a * k * ko)
@@ -927,7 +927,7 @@ def shot_ch1(cv, t):
     t0, t1 = win2('c1m')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('loc_omaha_c', dict(cap='奥马哈街头（1938）')), ('ad01_lamps', dict(cap='NFM 奥马哈店（2001 年广告画面）'))], a,
+        vseq(cv, t, t0, t1, [('loc_omaha_c', dict(cap='奥马哈街头（1938）')), ('c_west_omaha', dict(cap='奥马哈西区航拍'))], a,
              bounds=[WT('c1m', '他指着')])
         Tq = E('c1m') - 0.2
         ko, _ = swap(t, Tq)
@@ -943,7 +943,7 @@ def shot_ch1(cv, t):
             lines = [('他指着', '巴菲特', '“这是门好生意。”', 980), ('作者问', '作者', '“那你怎么不买？”', 1090),
                      ('它是私人', '巴菲特', '“它是私人公司。”', 1200)]
             for sub, who, txt, y in lines:
-                kk = appear(t, 'c1m', sub, lead=0.25)
+                kk = appear(t, 'c1m', sub, lead=0.35)
                 if kk <= 0: continue
                 cv.text(who, 360, y, 26, 'sans_light', col=GOLD if who == '巴菲特' else GREY, a=a * kk * ko, anchor='l')
                 cv.text(txt, 450, y, 40, 'serif_semi', col=GOLD_L if who == '巴菲特' else CREAM, a=a * kk * ko, anchor='l')
@@ -1003,8 +1003,8 @@ def shot_ch2(cv, t):
     t0, t1 = win2('c2a')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('ad01_lamps', dict(cap='NFM 奥马哈店（2001 年广告画面）')), ('ad01_tv', dict(cap='NFM 奥马哈店（2001 年广告画面）')),
-                             ('ad01_rugs', dict(cap='NFM 奥马哈店（2001 年广告画面）'))], a,
+        vseq(cv, t, t0, t1, [('al_sideboard', dict(cap='1950 年代的家具（1958 年影片）', src=4.0)), ('cp_swatch1', dict(cap='地毯样块（约 1960 年宣传片）')),
+                             ('st_tx_tvwall', dict(cap='NFM 得州店的电器区（2015）'))], a,
              bounds=[WT('c2a', '全靠'), WT('c2a', '它卖的')])
         k = appear(t, 'c2a', '一亿多', lead=0.25)
         if k > 0:
@@ -1100,7 +1100,7 @@ def shot_ch2(cv, t):
         with WIN(cv):
             kk = eo((t - t0 - 0.2) / 0.5) * (1 - eo((t - t1 + 0.4) / 0.4))
             chip(cv, '回顾 · Costco', 90, 300, 28, a * kk, col=GOLD_L, anchor='l')
-        ko, kn = swap(t, WT('c2u', '二零二六财年') + 1.0)
+        ko, kn = swap(t, WT('c2u', '二零二六财年') + 1.25)
         if ko > 0:
             k = appear(t, 'c2u', '热狗')
             hotdog(cv, 250, 1150, 1.05, a * k * ko, t=t)
@@ -1462,11 +1462,11 @@ def shot_ch3(cv, t):
     t0, t1 = S('c3e') - 0.45, win2('c3g')[1]
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('ad01_lamps', dict(cap='NFM 奥马哈店（2001 年广告画面）', src=0.0)), ('st_tx_washers', dict(cap='NFM 得州店（2015）')),
+        vseq(cv, t, t0, t1, [('st_card01', dict(cap='NFM 广告片尾卡：“在这儿，你能买得更便宜”（2001）', fit='contain')), ('st_tx_washers', dict(cap='NFM 得州店（2015）')),
                              ('st_tx_sofas', dict(cap='NFM 得州店的户外家具区（2015）', focus=(0.5, 0.45)))], a, bounds=[S('c3f'), S('c3g')])
-        k0 = appear(t, 'c3e', '贵不贵')
-        ko, kn = swap(t, WT('c3e', '买下后'))
-        if k0 > 0 and ko > 0: big_q(cv, t, '这个价钱，贵不贵？', 1120, WT('c3e', '贵不贵'), 64, a * ko)
+        k0 = appear(t, 'c3e', '这个价钱', lead=0.3)
+        ko, kn = swap(t, WT('c3e', '买下后') + 0.5)
+        if k0 > 0 and ko > 0: big_q(cv, t, '这个价钱，贵不贵？', 1120, WT('c3e', '这个价钱') - 0.2, 64, a * ko)
         if kn > 0:
             k84 = eo((t - WT('c3e', '一千四百')) / 0.8)
             kval = eo((t - WT('c3f', '六千多万')) / 0.8)
@@ -1490,7 +1490,7 @@ def shot_ch3(cv, t):
         if ko > 0:
             k = appear(t, 'c3h', '好生意')
             if k > 0: cv.text('好生意 + 合理的价钱', VW / 2, 1080, 64, 'serif_black', gold=True, a=a * k * ko, glow=0.12)
-            k2 = appear(t, 'c3h', '这个道理')
+            k2 = appear(t, 'c3h', '巴菲特说', lead=0.2)
             if k2 > 0: chip(cv, '芒格先想明白的', VW / 2, 1210, 34, a * k2 * ko, col=CREAM)
         qcard(cv, 'qfair', t, Tq, t1, cy=1130, en=28, cn=36, a=a, typing=2.2)
         source(cv, '资料：伯克希尔 1989 年致股东信', a, y=1462)
@@ -1595,7 +1595,7 @@ def shot_ch4(cv, t):
     t0, t1 = win2('c4d')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, [('cp_slipper', dict(cap='地毯（约 1960 年宣传片）', src=0.0)), ('al_living', dict(cap='1950 年代的客厅（1958 年影片）', src=3.0))], a,
+        vseq(cv, t, t0, t1, [('cp_slipper', dict(cap='地毯（约 1960 年宣传片）', src=0.0)), ('al_chair', dict(cap='1950 年代的家具（1958 年影片）', src=0.0))], a,
              bounds=[WT('c4d', '巴菲特在信里')])
         k = appear(t, 'c4d', '没回家')
         if k > 0: chip(cv, 'B 太太也没回家养老', VW / 2, 925, 32, a * k, col=CREAM)
@@ -1607,8 +1607,8 @@ def shot_ch4(cv, t):
             arrow(cv, (470, 1080), (610, 1080), a * k2, RED_X, k=k2)
         k3 = appear(t, 'c4d', '九十六岁')
         if k3 > 0:
-            cv.text('96 岁，又做起新生意', VW / 2, 1300, 40, 'serif_black', col=CREAM, a=a * k3 * (1 - appear(t, 'c4d', '地毯和家具')))
-            cv.text('卖的还能是什么？地毯和家具', VW / 2, 1300, 44, 'serif_black', col=RED_X, a=a * appear(t, 'c4d', '卖的还能'), glow=0.1)
+            cv.text('96 岁，又做起新生意', VW / 2, 1300, 40, 'serif_black', col=CREAM, a=a * k3)
+            cv.text('卖的还能是什么？地毯和家具', VW / 2, 1375, 44, 'serif_black', col=RED_X, a=a * appear(t, 'c4d', '卖的还能'), glow=0.1)
         source(cv, '资料：伯克希尔 1989、1992 年致股东信', a, y=1462)
     # c4e：1983 年的提议书里少了一条：竞业禁止；巴菲特承认，在这一点上不够小心
     t0, t1 = win2('c4e')
@@ -1809,7 +1809,7 @@ def shot_ch5(cv, t):
         if k1 > 0:
             blocks(cv, t, WT('c5f', '一九八三年'), 140, 1300, 1, a, s=60, label=None)
             cv.text('1983', 170, 1350, 26, 'oswald', col=GREY, a=a * k1)
-        k2 = appear(t, 'c5f', '十倍', lead=0.5)
+        k2 = appear(t, 'c5f', '十倍', lead=0.6)
         if k2 > 0:
             blocks(cv, t, WT('c5f', '十倍'), 330, 1300, 11, a, s=52, per_row=6, stagger=0.05)
             cv.text('2011：十倍还多', 520, 1050, 56, 'serif_black', gold=True, a=a * k2, glow=0.15)
