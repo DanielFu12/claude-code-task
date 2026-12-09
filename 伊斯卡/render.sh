@@ -27,6 +27,10 @@ done
 for O in ${ONLY:-v h}; do
   V=$([ "$O" = h ] && echo _h || echo ""); L=$([ "$O" = h ] && echo 横版 || echo 竖版)
   ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "deliver/${NAME}_$L.mp4"
+  # 发送上限 400 MiB：超出时改用 CRF 18 重编码（肉眼几乎无差别）
+  if [ $(stat -c %s "deliver/${NAME}_$L.mp4") -gt 419430400 ]; then
+    ffmpeg -loglevel error -y -i "$WORK/master$V.mp4" -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "deliver/${NAME}_$L.mp4"
+  fi
   ls -la "deliver/${NAME}_$L.mp4"
 done
 [ -s $WORK/loop.log ] && { echo "素材不够、循环重放的镜头："; sort -u $WORK/loop.log; }

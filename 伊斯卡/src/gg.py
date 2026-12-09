@@ -1041,7 +1041,7 @@ def shot_ch3(cv, t):
     t0, t1 = win2('c3m')
     a = A(t, t0, t1)
     if a > 0:
-        vseq(cv, t, t0, t1, ['v_nicer', ('c_i_tef_cnc', dict(focus=(0.35, 0.5), cap='特芬的数控加工车间（2011）'))], a, bounds=[WT('c3m', '靠一代代')])
+        vseq(cv, t, t0, t1, ['v_nicer', 'v_nicer_mill', ('c_i_tef_cnc', dict(focus=(0.35, 0.5), cap='特芬的数控加工车间（2011）'))], a, bounds=[WT('c3m', '而是一种'), WT('c3m', '靠一代代')])
         check_rows(cv, t, a, [('天生的垄断', WT('c3m', '不是天生'), 'no'), ('要不断加固的优势', WT('c3m', '而是一种'), 'ok')], y0=990, dy=110, size=44, x0=200)
         k = appear(t, 'c3m', '一代代')
         if k > 0: cv.text('一代代经理人 · 持续开发新刀具 · 一年年守住', VW / 2, 1300, 30, 'sans_med', col=GOLD_L, a=a * k)
