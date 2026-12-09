@@ -41,6 +41,10 @@ def _feather_mask(w, h):
 # v4 取景：中景，保留扶手椅、台灯与房间（原片只取字幕条以上的 1920×752；整幅高度全部入画，不再放大成大头像）。
 # 每段原声一种机位运动，避免机械重复：push 推近、pull 拉远、drift 横移；幅度都很小（≤5%）。
 WIN_W, WIN_H, WIN_CY = 1000, 640, 600
+WIN_X0 = None
+if HZ:      # 横版：画窗在左（1120×640），人名条与中英字幕在右栏；“原声”标签在画窗上方
+    WIN_W, WIN_H, WIN_CY, WIN_X0 = 1120, 640, 485, 80
+CAP_X0, CAP_X1 = HV((40, W - 40), (1250, 1850))
 FOCUS = {'munger': 0.55, 'trick': 0.53, 'mlousy': 0.6, 'mcoke': 0.6}
 MOVE = {'munger': ('push', 0.0), 'trick': ('drift', 0.03), 'mlousy': ('pull', 0.0), 'mcoke': ('push', 0.0)}
 # 原片在原声中途切到双人全景（主持人在左）。这段时间（片段内秒数）改取画面右侧的巴菲特，跟随原片的机位切换，
@@ -63,7 +67,7 @@ def footage(cv, sid, t, c0, ln, al):
     if fr is None: return
     src = fr[..., ::-1].astype(np.float32) / 255 if fr.dtype == np.uint8 else fr
     b = M.grade(_bg(src), 0.1, 0.9) * 0.30
-    cv.over(b, np.full((H, W), al, np.float32), 0, 0)
+    cv._over(b, np.full((H, W), al, np.float32), 0, 0)          # 铺底的虚化环境（不是画面本身，版式审查不把它当照片）
     p = eio(cl((t - c0) / max(ln, 0.1)))
     kind, dx = MOVE.get(sid, ('push', 0.0))
     z = {'push': 1.0 + 0.05 * p, 'pull': 1.05 - 0.05 * p, 'drift': 1.04}[kind]
@@ -75,7 +79,7 @@ def footage(cv, sid, t, c0, ln, al):
     img = M._crop(src, w, h, z, fx_, 0.5)
     img = M.grade(img, 0.12, 0.95)
     img = np.clip((img - 0.5) * 1.05 + 0.5 - 0.01, 0, 1)
-    x0, y0 = (W - w) // 2, WIN_CY - h // 2
+    x0, y0 = ((W - w) // 2 if WIN_X0 is None else WIN_X0), WIN_CY - h // 2
     sh = np.zeros((h + 100, w + 100), np.float32); sh[50:-50, 50:-50] = 1
     cv.img_mul(1 - cv2.GaussianBlur(sh, (0, 0), 22) * 0.65 * al, x0 - 50, y0 - 36)
     cv.over(img, _feather_mask(w, h) * al, x0, y0)
@@ -87,7 +91,7 @@ def footage(cv, sid, t, c0, ln, al):
 
 def badge(cv, sid, t, c0, al):
     e = _envelope(sid); k = int((t - c0) * FPS)
-    x, y = 70, 326
+    x, y = HV((70, 326), (80, 120))
     cv.rrect(x, y - 24, x + 196, y + 24, 24, (0.05, 0.04, 0.035), al * 0.75)
     cv.rrect(x, y - 24, x + 196, y + 24, 24, GOLD, al * 0.6, fill=False, th=2)
     blink = 0.6 + 0.4 * (math.sin(t * 5.5) > -0.2)
@@ -108,13 +112,19 @@ WHO = {'buffett': ('沃伦·巴菲特', 'WARREN BUFFETT · 伯克希尔·哈撒�
 
 def name_super(cv, t, c0, al, who='buffett'):
     p = t - c0
-    k = env(p, 0.25, 3.6, 0.5, 0.5)
+    k = env(p, 0.25, HV(3.6, 3.85), 0.5, 0.5)
     if k <= 0.004: return
-    x, y = 60, 990
+    x, y = HV((60, 990), (1252, 222))
     L = 6 + 420 * eo((p - 0.25) / 0.6)
     cv.rect(x, y - 52, x + 6, y + 40, GOLD, al * k, glow=0.3)
     nm, sub = WHO[who]
     cv.text(nm, x + 30, y - 18, 48, 'serif_black', gold=True, a=al * k, anchor='l', reveal=eo((p - 0.3) / 0.6), shadow=0.8)
+    if HZ:          # 横版：英文名与头衔分两行，各自读得完
+        en, role = sub.split(' · ', 1)
+        cv.text(en, x + 32, y + 26, 22, 'sans_med', col=CREAM, a=al * k * 0.9, anchor='l', track=0.04, shadow=0.8)
+        cv.text(role, x + 32, y + 58, 22, 'sans_med', col=CREAM, a=al * k * 0.9, anchor='l', shadow=0.8)
+        cv.line((x + 30, y + 86), (x + 30 + L, y + 86), GOLD_D, al * k * 0.8, 2)
+        return
     cv.text(sub, x + 32, y + 30, 22, 'sans_med', col=CREAM, a=al * k * 0.9, anchor='l',
             track=0.04, shadow=0.8)
     cv.line((x + 30, y + 58), (x + 30 + L, y + 58), GOLD_D, al * k * 0.8, 2)
@@ -130,18 +140,20 @@ def captions(cv, seg, t, c0, al):
         k = env(t, s0, s1, 0.18, 0.18 if not last else 0.4)
         if k <= 0.004: continue
         rise = 14 * (1 - eo((t - s0) / 0.35))
-        en_l = wrap('“' + en + '”' if (j == 0 and len(ph) == 1) else en, 'corm_med', 44, 960)
-        cn_l = wrap_nice(cn, 'serif_semi', 54, 960)
+        fe, fc, lw = HV((44, 54, 960), (36, 44, 560))
+        en_l = wrap('“' + en + '”' if (j == 0 and len(ph) == 1) else en, 'corm_med', fe, lw)
+        cn_l = wrap_nice(cn, 'serif_semi', fc, lw)
         n_en, n_cn = len(en_l), len(cn_l)
-        top = 1150 + rise
-        hh = n_en * 50 + n_cn * 74 + 60
-        sub_backing(cv, 40, top - 40, W - 40, top + hh - 10, k * al, target=0.42)
-        y = top
+        le, lc = HV((50, 74), (42, 60))
+        hh = n_en * le + n_cn * lc + 60
+        top = (1150 if not HZ else max(355, 500 - hh / 2)) + rise
+        sub_backing(cv, CAP_X0, top - 40, CAP_X1, top + hh - 10, k * al, target=0.42)
+        y = top; xc = (CAP_X0 + CAP_X1) / 2
         for l in en_l:
-            cv.text(l, W / 2, y, 44, 'corm_med', col=(0.93, 0.91, 0.86), a=k * al, shadow=0.9); y += 50
+            cv.text(l, xc, y, fe, 'corm_med', col=(0.93, 0.91, 0.86), a=k * al, shadow=0.9); y += le
         y += 18
         for l in cn_l:
-            cv.text(l, W / 2, y + 8, 54, 'serif_semi', col=GOLD_L, a=k * al, shadow=0.9, glow=0.05); y += 74
+            cv.text(l, xc, y + 8, fc, 'serif_semi', col=GOLD_L, a=k * al, shadow=0.9, glow=0.05); y += lc
 
 
 def sot_layer(cv, t):
