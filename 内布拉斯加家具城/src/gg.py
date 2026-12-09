@@ -563,7 +563,8 @@ def generations(cv, t, a, ks, y0=930, hl=None, extra=None, dy=125, size=36):
             if j:
                 for pi in range(len(rows[j - 1])):
                     px = VW / 2 + (pi - (len(rows[j - 1]) - 1) / 2) * 280
-                    cv.line((px, ys[j - 1] + size * 1.3), (x, ys[j] - size * 1.3), GOLD_D, a * k * 0.7, 2)
+                    hp = size * 2.1 + (size * 0.9 if rows[j - 1][pi][1] else 0); hc = size * 2.1 + (size * 0.9 if sub else 0)   # 框高同 node()
+                    cv.line((px, ys[j - 1] + hp / 2 + 5), (x, ys[j] - hc / 2 - 5), GOLD_D, a * k * 0.7, 2)          # 连线只在框与框之间，不进框、不穿字
 
 
 def phone(cv, t, cx, cy, a, k=1.0):
@@ -719,7 +720,7 @@ def shot_title(cv, t):
         k = eo((p - 0.15) / 0.6)
         cv.text('一张支票，', VW / 2, 1010, 104, 'serif_black', col=CREAM, a=a * k, scale=1.08 - 0.08 * k, shadow=0.8)
         cv.text('换一句话', VW / 2, 1140, 116, 'serif_black', gold=True, a=a * eo((p - 0.3) / 0.6), glow=0.3)
-        cv.text('巴菲特与内布拉斯加家具城', VW / 2, 1270, 50, 'serif_semi', col=CREAM, a=a * eo((p - 0.6) / 0.6))
+        cv.text('巴菲特与内布拉斯加家具城', VW / 2, 1270, 50, 'serif_semi', col=CREAM, a=a * eo((p - 0.45) / 0.5))
         cv.text('A CHECK FOR HER WORD', VW / 2, 1350, 26, 'corm', col=GOLD, a=a * eo((p - 0.9) / 0.6), track=0.35)
 
 
@@ -1809,7 +1810,7 @@ def shot_ch5(cv, t):
         if k1 > 0:
             blocks(cv, t, WT('c5f', '一九八三年'), 140, 1300, 1, a, s=60, label=None)
             cv.text('1983', 170, 1350, 26, 'oswald', col=GREY, a=a * k1)
-        k2 = appear(t, 'c5f', '十倍', lead=0.6)
+        k2 = appear(t, 'c5f', '十倍', lead=0.75)
         if k2 > 0:
             blocks(cv, t, WT('c5f', '十倍'), 330, 1300, 11, a, s=52, per_row=6, stagger=0.05)
             cv.text('2011：十倍还多', 520, 1050, 56, 'serif_black', gold=True, a=a * k2, glow=0.15)
@@ -1844,12 +1845,12 @@ def shot_ch5(cv, t):
             cv.line((180, base), (900, base), GREY, a * k2, 2)
             e1 = eexp((t - WT('c5h', '平时')) / 0.8); e2 = eexp((t - WT('c5h', '四千五百')) / 1.0)
             if e1 > 0:
-                gbar(cv, 260, base - 70 * e1, 440, base, C(150, 140, 120), a, reflect=False)
-                cv.text('约 $900 万', 350, base - 70 * e1 - 32, 34, 'sans_bold', col=CREAM, a=a * min(1, e1 * 2))
+                gbar(cv, 260, base - 62 * e1, 440, base, C(150, 140, 120), a, reflect=False)
+                cv.text('约 $900 万', 350, base - 62 * e1 - 32, 34, 'sans_bold', col=CREAM, a=a * min(1, e1 * 2))
                 cv.text('平时一周', 350, base + 30, 26, 'sans_med', col=CREAM, a=a * min(1, e1 * 2))
             if e2 > 0:
-                gbar(cv, 640, base - 350 * e2, 820, base, GOLD, a, glow=0.2, reflect=False)
-                cv.text('$4550 万', 730, base - 350 * e2 - 36, 44, 'sans_bold', col=GOLD_L, a=a * min(1, e2 * 2))
+                gbar(cv, 640, base - 315 * e2, 820, base, GOLD, a, glow=0.2, reflect=False)
+                cv.text('$4550 万', 730, base - 315 * e2 - 36, 44, 'sans_bold', col=GOLD_L, a=a * min(1, e2 * 2))
                 cv.text('2016 年股东会那一周', 730, base + 30, 26, 'sans_med', col=GOLD_L, a=a * min(1, e2 * 2))
         source(cv, '资料：伯克希尔 2014、2016 年致股东信', a, y=1462)
     # c5i：2020 年疫情关店六个多星期，三家大店都创销售纪录；全美最大的三家家居店都是 NFM 的
