@@ -19,8 +19,8 @@
   "source": "美国空军 · 公有领域 · Wikimedia Commons",
   "title": "《Aircraft Metal Technology》",
   "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
-  "start": 5.5,
-  "dur": 4.3,
+  "start": 5.0,
+  "dur": 5.6,
   "note": "铣床加工"
  },
  "v_kunsan_lathe": {
@@ -75,8 +75,16 @@
   "source": "美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons",
   "title": "《Machining NICER’s Patches》",
   "ia": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm",
-  "start": 99.5,
-  "dur": 5.0,
+  "start": 99.4,
+  "dur": 5.5,
   "note": "机械师在数控机床前操作"
+ },
+ "v_nicer_mill": {
+  "source": "美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons",
+  "title": "《Machining NICER’s Patches》",
+  "ia": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm",
+  "start": 105.3,
+  "dur": 10.0,
+  "note": "数控铣床切削，冷却液喷向刀具"
  }
 }
