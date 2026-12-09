@@ -699,7 +699,7 @@ def sc_aramco(cv, t):
     bg(cv, t, (0.07, 0.065, 0.06))
     a = ease(lin(t, T('o3') - 0.3, T('o3') + 0.4))
     label(cv, '同一年 · 沙特阿美', GXC, TY, 40, GOLD, a, 'sans_black')
-    kk = media_box(cv, t, T('o3') - 0.3, vpick('aramco_v'), ('aramco1', 'aramco1b', 'aramco3', 'aramco2', 'tanker'), a, box=P((90, 360, 990, 860), MB),
+    kk = media_box(cv, t, T('o3') - 0.3, vpick('aramco_v'), ('aramco3', 'aramco1b', 'tanker', 'aramco1'), a, box=P((90, 360, 990, 860), MB),
                    edge=GOLD, sat=0.85, gain=0.95)
     cred(cv, [kk], a)
     s1, o1 = pop(t, HIT['ni490'] - 0.3, 0.5); s2, o2 = pop(t, HIT['div750'] - 0.3, 0.5)
@@ -930,7 +930,7 @@ def sc_formula(cv, t):
         label(cv, '每卖一桶油，你比队尾多赚的钱', 1430, y, 34, WHITE, a, 'sans_black')
         label(cv, '≈ 队尾的成本', 1300, y + 80, 46, OIL, of * a, 'sans_black')
         label(cv, '－ 你的成本', 1640, y + 80, 46, GOLD, om * a, 'sans_black')
-        kk = media_box(cv, t, T('p7') - 0.3, vpick('pump2_v'), ('aramco1', 'aramco1b', 'aramco3', 'pump1'), a, box=(80, 200, 900, 760), edge=GOLD, sat=0.8, gain=0.9)
+        kk = media_box(cv, t, T('p7') - 0.3, vpick('pump2_v'), ('aramco3', 'aramco1b', 'pump1'), a, box=(80, 200, 900, 760), edge=GOLD, sat=0.8, gain=0.9)
     source(cv, '示意：柱宽 = 产量，柱高 = 每桶成本', a * 0.9)
 
 
@@ -942,7 +942,7 @@ def sc_queues(cv, t):
     o1 = a * fo(x2); o2 = a * fi(x2)
     if o1 > 0.003:
         label(cv, '这条队伍，不只排油田', W / 2, P(300, 170), 44, WHITE, o1, 'sans_black')
-        rows = (('油田', '按每桶成本排', ('aramco1', 'pump1'), FRONT, '这条队伍'),
+        rows = (('油田', '按每桶成本排', ('aramco3', 'pump1'), FRONT, '这条队伍'),
                 ('矿山', '按矿石的品位排', ('chuqui1', 'chuqui2', 'copper'), COPPER, '矿山'),
                 ('写字楼', '按地段排', ('guomao1', 'cbd1'), SKY, '写字楼'),
                 ('银行', '钱就是原料：按资金成本排', ('cmb1', 'bank1', 'wf'), TEAL, '银行也在排队'))
@@ -1004,12 +1004,12 @@ def sc_front(cv, t):
     ow = reveal(t, 'a1', '站在哪儿')
     if VERT:
         label(cv, '不是成本低不低，而是你在队伍里站在哪儿', W / 2, 340, 30, WHITE, a * ow, 'sans_black')
-        kk = media_box(cv, t, T('a2') - 0.3, vpick('aramco_v'), ('aramco1', 'aramco1b', 'aramco3', 'aramco2', 'tanker'), a * reveal(t, 'a2', '沙特阿美'),
+        kk = media_box(cv, t, T('a2') - 0.3, vpick('aramco_v'), ('aramco3', 'aramco1b', 'tanker', 'aramco1'), a * reveal(t, 'a2', '沙特阿美'),
                        box=(90, 400, 990, 760), edge=GOLD, sat=0.85, gain=0.95)
         box = (210, 880, 990, 1200)
     else:
         label(cv, '不是成本低不低，而是你在队伍里站在哪儿', 1420, 220, 30, WHITE, a * ow, 'sans_black')
-        kk = media_box(cv, t, T('a2') - 0.3, vpick('aramco_v'), ('aramco1', 'aramco1b', 'aramco3', 'aramco2', 'tanker'), a * reveal(t, 'a2', '沙特阿美'),
+        kk = media_box(cv, t, T('a2') - 0.3, vpick('aramco_v'), ('aramco3', 'aramco1b', 'tanker', 'aramco1'), a * reveal(t, 'a2', '沙特阿美'),
                        box=(80, 200, 900, 760), edge=GOLD, sat=0.85, gain=0.95)
         box = (1060, 360, 1800, 800)
     of = ease(lin(t, HIT['front'] - 0.5, HIT['front'] + 0.2))
@@ -1163,7 +1163,7 @@ def sc_reserve(cv, t):
     big(cv, '五十多年', tx, P(1010, 780), P(64, 76), a=o2 * a, grad=GOLDG, glow=0.5)
     kk = ''
     if VERT:
-        kk = thumb(cv, ('aramco2', 'aramco1', 'tanker'), 560, 1080, 990, 1250, a * o2, edge=GOLD)
+        kk = thumb(cv, ('aramco3', 'tanker'), 560, 1080, 990, 1250, a * o2, edge=GOLD)
         cred(cv, [kk], a * o2)
     source(cv, '沙特阿美 2025 年年报；按 2025 年日产 1,290 万桶油当量自算约 52 年', a * o1)
 
@@ -1287,7 +1287,7 @@ def sc_split(cv, t):
     if VERT: x0, x1, y = 110, 970, 620
     else: x0, x1, y = 980, 1800, 420
     if not VERT:
-        kk = media_box(cv, t, T('c5') - 0.3, vpick('aramco_v'), ('aramco2', 'aramco1', 'tanker'), a, box=(80, 200, 900, 760), edge=GOLD, sat=0.85, gain=0.95)
+        kk = media_box(cv, t, T('c5') - 0.3, vpick('aramco_v'), ('aramco3', 'aramco2', 'tanker'), a, box=(80, 200, 900, 760), edge=GOLD, sat=0.85, gain=0.95)
         cred(cv, [kk], a)
     label(cv, '沙特阿美：一桶油卖出的钱（示意）', (x0 + x1) / 2, y - 80, 28, GREY, a, 'sans_bold')
     # 整根条 = 油价
@@ -1821,7 +1821,7 @@ def sc_answer(cv, t):
     if o1 > 0.003:
         oz = reveal(t, 'z1', '因为它占住了') * o1
         label(cv, '因为它占住了一块别人拿不到的资源', W / 2, P(410, 250), 36, WHITE, oz, 'sans_black')
-        rows = (('更好的油田', ('aramco1', 'aramco2'), GOLD), ('更富的矿', ('chuqui1', 'zijin1', 'copper'), COPPER),
+        rows = (('更好的油田', ('aramco3', 'tanker'), GOLD), ('更富的矿', ('chuqui1', 'zijin1', 'copper'), COPPER),
                 ('更好的地段', ('guomao1', 'cbd1'), SKY), ('更便宜的存款', ('cmb1', 'bank1'), TEAL))
         for i, (n, ks, col) in enumerate(rows):
             o = ease(lin(t, HIT['res%d' % i] - 0.3, HIT['res%d' % i] + 0.2)) * o1
