@@ -47,3 +47,7 @@
 | `src/video_h.py` / `build_h.sh` | 横版分镜（复用竖版的时间线、字幕切分和片尾粒子）；先跑 `build.sh` 再跑 `build_h.sh` |
 | `src/fetch_titles.py` / `src/fetch_pages.py` / `src/fetch_embedded.py` / `src/fetch_clips.sh` | Commons 素材按文件名下载并登记许可（API 限流时从文件页解析）；视频片段截取 |
 | `src/layout_audit.py` | 版面审计结果分析 |
+
+## 修订记录
+
+- **2026-12-09 · 10:11 旁白切句修复**：z5 句尾“谁都能标”的“标”被切进 z6 开头，隔着 0.3 秒留白才冒出来（听起来“谁都能……标。认得出”）。这是第 10 期 2:10 同一类问题，用只看波形的 `src/cut_check.py` 扫全系列时发现。用新版 `src/tts_chunks.py` 从缓存录音重新切句（未新增 TTS 调用），只换 z5、z6 两句：z5 开始、z6 结束时刻不变，z5→z6 留白仍为 0.3 秒；其余句子、时间线、配乐、重拍沿用原文件；混音只替换 10:09.5–10:20，其余采样不变；画面只重渲 10:11–10:27（竖版 + 横版，在关键帧处无损拼回），重新接片尾。`python3 src/cut_check.py work` 0 处。
