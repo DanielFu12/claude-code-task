@@ -453,7 +453,7 @@ def sc_secret(cv, t):
         label(cv, n, x0 + 30, y, 30, WHITE, o, 'sans_bold', anchor='l')
         check(cv, x1 - 190, y, mk, o, 34)
         label(cv, d, x1 - 150, y, 28, TEAL if mk == '✓' else RED, o, 'sans_black', anchor='l')
-    source(cv, '最高法《关于审理侵犯商业秘密民事案件适用法律若干问题的规定》第 14 条：反向工程、自行研发不构成侵权', a * reveal(t, 'p6', '自己研究出来的'))
+    source(cv, '最高法侵犯商业秘密司法解释（法释〔2020〕7 号）第 14 条：反向工程、自行研发不构成侵权', a * reveal(t, 'p6', '自己研究出来的'))
 
 
 def runner(cv, box, t, a, gap, col1=TECH, col2=RIVAL):
@@ -495,7 +495,7 @@ def sc_four(cv, t):
             lock(cv, (cx, y0 + P(180, 290)), P(0.62, 0.75), SECRET, o)
         else:
             core(cv, (cx, y0 + P(190, 300)), P(34, 40), o, TECH, t)
-            for j, p in enumerate(ring_pts((cx, y0 + P(190, 300)), P(92, 110), 6, 0.4)):
+            for j, p in enumerate(ring_pts((cx, y0 + P(190, 300)), P(80, 104), 6, 0.4)):
                 core(cv, p, P(16, 18), o * reveal(t, 'p7', '挡不住别人'), RIVAL, t, pulse=False)
         label(cv, d1, cx, y1 - P(110, 150), 28, WHITE, o, 'sans_bold')
         if i in (0, 3):
@@ -527,7 +527,7 @@ def sc_fence(cv, t):
         pts = bez(p0, (c[0], box[3] + P(240, 220)), p2, 30)
         path(cv, pts, RIVAL, o1 * a, 1.0, 4, 0.4, dash=14)
         flow(cv, pts, t, RIVAL, o1 * a, n=4, speed=0.22, r=9)
-    if o2 > 0.003: sign(cv, c[0], box[1] - 2 + 0, '还剩', '7 年', o2 * a, s=P(0.8, 0.8))
+    if o2 > 0.003: sign(cv, c[0], box[1] - 60, '还剩', '7 年', o2 * a, s=0.8)
     if o3 > 0.003:
         u = ((t - WT('p9', '你守得住吗')) * 0.6) % 1.0
         px = box[0] - 60 + (c[0] - 90 - box[0] + 60) * u; py = c[1] - 120 * math.sin(math.pi * min(1, u * 1.2))
@@ -543,7 +543,8 @@ def roads(cv, t, box, a, alt=0.0, dimf=0.0, col=GOLD):
     """左边一群对手、右边是市场；上路被围栏挡住，下路（另一种办法）绕过去"""
     x0, y0, x1, y1 = box; ym = (y0 + y1) / 2
     src, dst = (x0 + 40, ym), (x1 - 40, ym)
-    up = bez(src, ((x0 + x1) / 2, y0 - 60), dst, 30); dn = bez(src, ((x0 + x1) / 2, y1 + 60), dst, 30)
+    s2, d2 = (src[0] + 56, ym), (dst[0] - 56, ym)
+    up = bez(s2, ((x0 + x1) / 2, y0 - 60), d2, 30); dn = bez(s2, ((x0 + x1) / 2, y1 + 60), d2, 30)
     path(cv, up, (0.42, 0.44, 0.50), a, 1.0, 4, 0.2)
     c = ppos(up, 0.5); fb = (c[0] - 90, c[1] - 70, c[0] + 90, c[1] + 70)
     core(cv, c, 38, a, TECH, t)
@@ -824,18 +825,18 @@ def sc_cliff(cv, t):
     label(cv, '收入', box[0], box[1] - 10, 24, GREY, oc * a, 'sans_bold', anchor='l')
     ok = reveal(t, 'b4', '默沙东的抗癌药可瑞达')
     if VERT: x0, y0, x1, y1 = 90, 800, 990, 1250
-    else: x0, y0, x1, y1 = 980, 200, 1800, 820
+    else: x0, y0, x1, y1 = 980, 190, 1800, 850
     card(cv, x0, y0, x1, y1, mix(DRUG, INK, 0.9), 0.92 * ok * a, DRUG, glow=0.3)
     if VERT: tb = (x0 + 20, y0 + 20, x0 + 400, y1 - 20)
-    else: tb = (x0 + 20, y0 + 20, x1 - 20, y0 + 300)
+    else: tb = (x0 + 20, y0 + 20, x1 - 20, y0 + 250)
     k = thumb(cv, ('keytruda', 'keytruda2', 'merck'), *tb, ok * a, edge=DRUG)
-    cx = P((x0 + 420 + x1) / 2, (x0 + x1) / 2); cy0 = P(y0 + 60, y0 + 350)
+    cx = P((x0 + 420 + x1) / 2, (x0 + x1) / 2); cy0 = P(y0 + 60, y0 + 300)
     label(cv, '默沙东 · 可瑞达', cx, cy0, 30, DRUG, ok * a, 'sans_black')
     s_, os_ = pop(t, WT('b4', '三百一十七亿美元') - 0.2, 0.5)
     label(cv, '2025 年销售额', cx, cy0 + 60, 24, GREY, os_ * ok * a, 'sans_bold')
     stat(cv, cx, cy0 + 130, '317', '亿美元', os_ * ok * a, col=DRUG, size=70, usize=30)
     od = reveal(t, 'b4', '二零二八年底')
-    sign(cv, cx, cy0 + P(310, 300), '核心化合物专利 · 美国', '2028 年底到期', od * ok * a, DRUG, s=P(0.82, 0.9))
+    sign(cv, cx, cy0 + P(310, 275), '核心化合物专利 · 美国', '2028 年底到期', od * ok * a, DRUG, s=P(0.82, 0.9))
     cred(cv, [k], ok * a)
     source(cv, '默沙东 2025 年业绩；2025 年四季度电话会（化合物专利 2028-12 到期，另有两项延至 2029 年）', ok * a)
 
@@ -928,8 +929,9 @@ def sc_guard(cv, t):
     px = p_out[0] + (p_in[0] - p_out[0]) * k; py = p_out[1] + (p_in[1] - p_out[1]) * k - 120 * math.sin(math.pi * k) * (1 - u_out)
     L = layer(); circle(L, (px, py), 14, fill=True); fill(cv, L, RED, a * reveal(t, 'c1', '有人闯进来'))
     o1 = reveal(t, 'c1', '不会自己赶人')
-    label(cv, '围栏立在那儿，不会自己赶人', W / 2 if VERT else 960, P(1060, 770), 32, WHITE, o1 * a * (1 - reveal(t, 'c1', '要靠打官司')), 'sans_black')
-    o2 = reveal(t, 'c1', '要靠打官司')
+    fo_, fi_ = xfade(t, WT('c1', '要靠打官司'), 0.6)
+    label(cv, '围栏立在那儿，不会自己赶人', W / 2 if VERT else 960, P(1060, 770), 32, WHITE, o1 * a * fo_, 'sans_black')
+    o2 = fi_
     if o2 > 0.003:
         chip(cv, '要靠打官司，把他请出去', W / 2 if VERT else 960, P(1060, 770), o2 * a, GOLD, 34)
 
@@ -948,9 +950,9 @@ def sc_polaroid(cv, t):
     label(cv, '柯达的即时成像相机', (b2[0] + b2[2]) / 2, b2[3] + 40, 30, KOD, o2, 'sans_black')
     cred(cv, [k1, k2], a)
     items = [('1976 年 4 月', '柯达推出即时成像相机，宝丽来起诉', reveal(t, 'c2', '宝丽来随即起诉'), KOD),
-             ('1985 年', '法院判柯达侵犯宝丽来 7 项专利', reveal(t, 'c3', '七项专利'), GOLD),
-             ('1986 年 1 月', '柯达彻底退出即时成像市场', reveal(t, 'c3', '彻底退出'), RED),
-             ('1991 年', '柯达付了 9.25 亿美元，官司结束', reveal(t, 'c3', '九点二五亿美元'), RED)]
+             ('1985 年', '法院判柯达侵犯宝丽来 7 项专利', reveal(t, 'c3', '一九八五年'), GOLD),
+             ('1986 年 1 月', '柯达彻底退出即时成像市场', reveal(t, 'c3', '一九八六年一月'), RED),
+             ('1991 年', '柯达付了 9.25 亿美元，官司结束', reveal(t, 'c3', '一九九一年'), RED)]
     if VERT: tline(cv, items, 150, 830, a, gap=112)
     else: tline(cv, items, 1010, 250, a, gap=150, size=32, dsize=28)
     source(cv, 'Polaroid v. Eastman Kodak（1985-09 判决、1986-01 禁令）；UPI 1991-07-15（9.25 亿美元了结）', a)
@@ -1167,13 +1169,14 @@ def sc_hengrui(cv, t):
         if VERT: cx = 540; y0 = 730
         else: cx = 1390; y0 = 210
         label(cv, '恒瑞医药', cx, y0, 44, GOLD, o2, 'sans_black')
-        ob = reveal(t, 'g2', '集中带量采购') * (1 - reveal(t, 'g3', '恒瑞转向创新药'))
+        fo_, fi_ = xfade(t, WT('g3', '恒瑞转向创新药'), 0.6)
+        ob = reveal(t, 'g2', '集中带量采购') * fo_
         if ob > 0.003:
             label(cv, '过去主要靠仿制药 · 2018 年起国家集采', cx, y0 + 70, 28, GREY, ob * o2, 'sans_bold')
             s_, os_ = pop(t, WT('g2', '百分之五十二') - 0.2, 0.5)
             stat(cv, cx, y0 + P(210, 220), '−52', '%', os_ * o2 * ob, col=RED, size=96, usize=44, grad=REDG)
             label(cv, '第一批中选药品 · 平均降价', cx, y0 + P(310, 320), 26, GREY, os_ * o2 * ob, 'sans_bold')
-        oc = reveal(t, 'g3', '恒瑞转向创新药')
+        oc = fi_
         if oc > 0.003:
             label(cv, '转向创新药 · 2025 年', cx, y0 + 70, 28, GREY, oc * o2, 'sans_bold')
             s1, oa = pop(t, WT('g3', '一百六十三亿元') - 0.2, 0.5); s2, ob2 = pop(t, WT('g3', '三十四亿元') - 0.2, 0.5)
@@ -1341,7 +1344,7 @@ def sc_checklist(cv, t):
             card(cv, x0, y0, x0 + 540, y0 + 250, mix(c, INK, 0.86), 0.92 * o, c, r=14, glow=0.4)
             label(cv, '%d' % (i + 1), x0 + 50, y0 + 50, 44, c, o, 'oswald')
             label(cv, n, x0 + 100, y0 + 50, 36, c, o, 'sans_black', anchor='l')
-            quote_block(cv, wrap(d, 17), x0 + 40, y0 + 120, 25, o, 'sans_med', WHITE, 1.4)
+            quote_block(cv, wrap(d, 14), x0 + 40, y0 + 115, 24, o, 'sans_med', WHITE, 1.4)
     s, o = pop(t, HIT['check3'] - 0.15, 0.45)
     c = (1.0, 0.62, 0.55)
     if VERT: x0, y0, x1, y1 = 70, 1150, 1010, 1300

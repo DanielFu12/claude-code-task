@@ -45,7 +45,7 @@
   "file": "File:HTC Desire - main board - Qualcomm QSD8250-2.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:HTC_Desire_-_main_board_-_Qualcomm_QSD8250-2.jpg",
   "license": "CC BY-SA 4.0",
-  "artist": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+  "artist": "Raimond Spekking",
   "date": ""
  },
  "sx70": {
@@ -110,5 +110,68 @@
   "license": "CC BY-SA 3.0",
   "artist": "Norbert Nagel, Mörfelden-Walldorf, Germany",
   "date": ""
+ },
+ "ek4": {
+  "file": "File:Kodak EK6 Instant Camera, 2026-05-03.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kodak_EK6_Instant_Camera%2C_2026-05-03.jpeg",
+  "license": "CC0",
+  "artist": "Ubahnverleih",
+  "date": ""
+ },
+ "coke_vault2": {
+  "file": "File:World of Coke Vault Where They Keep the Secret Formula (10472539023).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:World_of_Coke_Vault_Where_They_Keep_the_Secret_Formula_%2810472539023%29.jpg",
+  "license": "CC0",
+  "artist": "Gary Todd from Xinzheng, China",
+  "date": ""
+ },
+ "coke_hq": {
+  "file": "File:World of Coca-Cola exterior, 2019.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:World_of_Coca-Cola_exterior%2C_2019.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "PCN02WPS",
+  "date": ""
+ },
+ "hengrui": {
+  "file": "File:恒瑞医药大楼正面.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%81%92%E7%91%9E%E5%8C%BB%E8%8D%AF%E5%A4%A7%E6%A5%BC%E6%AD%A3%E9%9D%A2.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "David290",
+  "date": ""
+ },
+ "pzh2": {
+  "file": "File:Pien tze huang.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pien_tze_huang.jpg",
+  "license": "CC0",
+  "artist": "Kurgenera",
+  "date": ""
+ },
+ "patent_dwg": {
+  "file": "File:George Eastman patent no 388,850.png",
+  "page": "https://commons.wikimedia.org/wiki/File:George_Eastman_patent_no_388%2C850.png",
+  "license": "Public domain",
+  "artist": "George Eastman",
+  "date": ""
+ },
+ "keytruda": {
+  "file": "File:Pembrolizumab 5DK3.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pembrolizumab_5DK3.png",
+  "license": "Public domain",
+  "artist": "Fvasconcellos",
+  "date": ""
+ },
+ "merck": {
+  "file": "File:Merck Sharp & Dohme Beijing Building (20230821162138).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Merck_Sharp_%26_Dohme_Beijing_Building_%2820230821162138%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "N509FZ",
+  "date": ""
+ },
+ "humira": {
+  "file": "File:Components of an Adalimumab-Humira pen - annotated.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Components_of_an_Adalimumab-Humira_pen_-_annotated.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Black Stripe",
+  "date": "2011"
  }
 }
