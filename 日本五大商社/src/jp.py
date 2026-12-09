@@ -423,9 +423,10 @@ def shot_ch1(cv, t):
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
         p = t - t0
-        tl_ = WT('c1g', '全家')
+        tl_ = WT('c1g', '全家'); a0 = a
         if t < tl_ - 0.3:
             place(cv, (80, 440, 1000, 1200), FB)
+            if HZ: a = a * (1 - eo((t - tl_ + 0.75) / 0.45))            # 横版：辐射图先淡出，不硬切
             for j, s_ in enumerate(['矿山', '气田', '农场', '电厂', '化工', '机械', '物流', '金融']):
                 ang = -math.pi / 2 + j * 2 * math.pi / 8 + p * 0.05
                 k = eo((p - j * 0.18) / 0.5)
@@ -439,10 +440,15 @@ def shot_ch1(cv, t):
                 cv.rrect(x - 75, y - 34, x + 75, y + 34, 14, (0.06, 0.05, 0.04), a * k)
                 cv.text(s_, x, y, 36, 'sans_med', col=CREAM, a=a * k)
             cv.text('商社', CX, 820, 72, 'serif_black', gold=True, a=a * eo(p / 0.4), glow=0.3)
-        else:
-            a2 = a * eo((t - tl_ + 0.3) / 0.5)
+        if t >= tl_ - HV(0.3, 0.7):                                     # 横版：影像与辐射图叠化，不掉黑
+            a2 = a0 * eo((t - tl_ + HV(0.3, 0.7)) / 0.5)
             place(cv, LOWV, RB)
-            M.full(cv, 'j_lawson', t, tl_ - 0.3, t1, a=a2, src_t0=0.5, speed=0.8, cap='日本的便利店')
+            if HZ:      # 横版：原素材是浅草站月台的旅行 vlog（烧录英文字幕、手机地图），和“走进便利店”对不上；换成店内实拍，说到罗森时换罗森店员
+                rs = WT('c1g', '罗森')
+                M.full(cv, 'j_cine_konbini', t, tl_ - 0.7, rs + 0.1, a=a2, cap='日本便利店', fo=0.3)
+                M.full(cv, 'e_konbini', t, rs - 0.25, t1, a=a0, src_t0=1.8, speed=0.68, cap='日本便利店', fi=0.3)
+            else:
+                M.full(cv, 'j_lawson', t, tl_ - 0.3, t1, a=a2, src_t0=0.5, speed=0.8, cap='日本的便利店')
             kf = eo((t - tl_) / 0.4); kl = eo((t - WT('c1g', '罗森')) / 0.4)
             cv.text('全家便利店', 290, 1010, 50, 'serif_black', col=CREAM, a=a2 * kf)
             cv.text('→ 伊藤忠', 290, 1090, 44, 'sans_bold', gold=True, a=a2 * kf)
@@ -882,7 +888,8 @@ def shot_ch4(cv, t):
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
         place(cv, LOWV, RB)
-        seq(cv, t, t0, t1, [('e_konbini', '日本便利店'), ('j_cine_konbini', '日本便利店'), ('j_lawson', '日本便利店')], a=a)
+        seq(cv, t, t0, t1, [('e_konbini', '日本便利店'), ('j_cine_konbini', '日本便利店'),
+                            HV(('j_lawson', '日本便利店'), ('j_night_711', '东京车站里的便利店'))], a=a)     # 横版：不用月台 vlog
         moat_badge(cv, '③', '街角的生意', a, y=1000)
         cv.text('加盟连锁 · 天天有人进门', CX, 1180, 44, 'sans_bold', col=CREAM, a=a * eo((t - WT('c4j', '加盟连锁')) / 0.5))
     # ---- c4k：④关系与信用
@@ -927,6 +934,8 @@ def shot_ch4(cv, t):
     a = env(t, t0, t1, 0.4, 0.3)
     if a > 0:
         place(cv, (120, 420, 980, 1080), FB)
+        if HZ:      # 横版：“巴菲特把生意分过三等”这句先出标题，不让画面空着等第一张卡
+            cv.text('生意分三等', CX, 380, 44, 'serif_black', gold=True, a=a * eo((t - t0 - 0.2) / 0.5), glow=0.2)
         steps = [('最好的', '喜诗糖果：几乎不用再投钱', WT('c4n', '最好的'), GOLD),
                  ('第二等', '电力公司：不断投钱才能多赚', WT('c4n', '第二等'), GOLD_D),
                  ('最差的', '航空公司：越投越亏', WT('c4n', '最差的'), (0.5, 0.3, 0.3))]
