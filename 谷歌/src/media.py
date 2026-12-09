@@ -132,7 +132,7 @@ def fit_speed(name, src_t0, speed, dur):
     if name in USABLE:
         a, b = USABLE[name]; src_t0 = max(src_t0, a)
         speed = min(speed, max(b - src_t0 - 0.05, 0.1) / max(dur, 0.1))
-    if os.environ.get('SLOWLOG') and speed < 0.62:
+    if os.environ.get('SLOWLOG') and speed < 0.62 and name in USABLE:
         open(os.environ['SLOWLOG'], 'a').write(f'{name} {speed:.2f} {dur:.1f}\n')
     return src_t0, speed
 
@@ -150,8 +150,14 @@ PEOPLE = ('c_', 'e_')
 
 
 def full(cv, name, t, t0, t1, z0=1.04, z1=1.14, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0, fi=0.6, fo=0.6,
-         shade=(0.45, 0.62), dark=0.0, warm=0.0, sat=1.0, src_t0=0.0, speed=1.0, credit=True, cap=None, bw=False, sweep=True):
-    """满幅照片/视频，带缓慢推拉；shade=(顶部压暗, 底部压暗)；dark 额外整体压暗（叠图表时用）"""
+         shade=(0.45, 0.62), dark=0.0, warm=0.0, sat=1.0, src_t0=0.0, speed=1.0, credit=True, cap=None, bw=False, sweep=True, **_):
+    """满幅照片/视频，带缓慢推拉；shade=(顶部压暗, 底部压暗)；dark 额外整体压暗（叠图表时用）
+    横版（2026-12-09）：画窗自动放进左栏，不受镜头里动画所在版块的影响（hbox 可另指定）"""
+    if HZ and not _.get('_inbox'):
+        import common
+        with common.at(cv, common.VWIN, _.get('hbox') or common.LB):
+            return full(cv, name, t, t0, t1, z0, z1, focus, pan, a, fi, fo, shade, dark, warm, sat, src_t0, speed, credit, cap,
+                        bw, sweep, _inbox=True)
     if True:                                     # v5：所有影像一律放进上方画窗（不再整屏铺满或虚化铺底）
         fc = (0.5, 0.5) if name.startswith(PEOPLE) else focus
         return frame(cv, name, t, t0, t1, cy=WIN_CY, w=1000, h=562, z0=1.0, z1=1.05, focus=fc, a=a, fi=fi, fo=fo,
@@ -178,15 +184,35 @@ def full(cv, name, t, t0, t1, z0=1.04, z1=1.14, focus=(0.5, 0.5), pan=(0, 0, 0, 
 
 def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0.5, 0.5), pan=(0, 0, 0, 0), a=1.0,
           fi=0.6, fo=0.6, warm=0.25, sat=0.85, src_t0=0.0, speed=1.0, bg=False, credit=True, cap=None, border=True, bw=False,
-          fit='cover'):
-    """窗口构图：清晰的画面放在中部，背后同一画面虚化放大并压暗"""
+          fit='cover', cx=None):
+    """窗口构图：清晰的画面放在中部，背后同一画面虚化放大并压暗。
+    横版版块里（cv.T 非单位变换）按屏幕尺寸直接裁切，不二次缩放；预演画布只登记外框与署名"""
+    cx = CX if cx is None else cx
+    if cv.T != (1.0, 0.0, 0.0):
+        (cx, cy), k = cv.P(cx, cy), cv.T[0]
+        old = cv.T; cv.T = (1.0, 0.0, 0.0)
+        try:
+            return frame(cv, name, t, t0, t1, cy, w * k, h * k, z0, z1, focus, pan, a, fi, fo, warm, sat, src_t0, speed, bg,
+                         credit, cap, border, bw, fit, cx)
+        finally: cv.T = old
     al = env(t, t0, t1, fi, fo) * a
     if al <= 0.004: return 0.0
     r = resolve(name)
     if r != name: name, cap = r, None
+    w, h = int(round(w)), int(round(h))
+    x0, y0 = cx - w / 2, cy - h / 2
+    txt = (cap + ' · ' if cap else '') + credit_text(name) if credit else ''
+    csz = 19 if not HZ else 18
+    if cv.dry:
+        cv.mark((x0, y0, x0 + w, y0 + h), al)
+        if txt: cv.text(txt, cx, y0 + h + (28 if HZ else 30), csz, 'sans_light', col=(0.62, 0.60, 0.58), a=al * 0.9)
+        return al
     src_t0, speed = fit_speed(name, src_t0, speed, t1 - t0)
     src, isv = source_frame(name, t, t0, src_t0, speed)
-    if src is None: return 0.0
+    if src is None:
+        if os.environ.get('MISSLOG'):
+            with open(os.environ['MISSLOG'], 'a') as f: f.write(name + '\n')
+        return 0.0
     p = eio((t - t0) / max(t1 - t0, 1e-3))
     if bg:
         small = _crop(src, W // 8, H // 8, 1.15, focus[0], focus[1])
@@ -208,16 +234,13 @@ def frame(cv, name, t, t0, t1, cy=820, w=1000, h=680, z0=1.02, z1=1.10, focus=(0
         fr = _crop(src, w, h, z, focus[0], focus[1], lerp(pan[0], pan[2], p), lerp(pan[1], pan[3], p))
     if bw: g = fr @ np.array([0.3, 0.59, 0.11], np.float32); fr = np.repeat(g[..., None], 3, 2)
     fr = grade(fr, warm, sat)
-    x0, y0 = W / 2 - w / 2, cy - h / 2
     # 柔和投影
     sh = np.zeros((int(h) + 80, int(w) + 80), np.float32); sh[40:-40, 40:-40] = 1
     sh = cv2.GaussianBlur(sh, (0, 0), 18) * 0.6 * al
     cv.img_mul(1 - sh, x0 - 40, y0 - 28)
     cv.over(fr, np.full((int(h), int(w)), al, np.float32), x0, y0)
     if border: cv.rrect(x0 - 1, y0 - 1, x0 + w + 1, y0 + h + 1, 2, GOLD_D, al * 0.5, fill=False, th=2)
-    if credit:
-        txt = (cap + ' · ' if cap else '') + credit_text(name)
-        cv.text(txt, W / 2, y0 + h + 30, 19, 'sans_light', col=(0.62, 0.60, 0.58), a=al * 0.9)
+    if txt: cv.text(txt, cx, y0 + h + (28 if HZ else 30), csz, 'sans_light', col=(0.62, 0.60, 0.58), a=al * 0.9)
     return al
 
 

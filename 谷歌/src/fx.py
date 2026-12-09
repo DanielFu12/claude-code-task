@@ -89,8 +89,9 @@ def project(P, ro, ta, fl):
     d = np.asarray(P, float) - ro
     x, y, z = d @ r, d @ u, d @ f
     qx, qy = x / z * fl, y / z * fl
-    asp = W / H
-    return (qx / (2 * asp) + 0.5) * W, (1 - (qy / 2 + 0.5)) * H
+    w_, h_ = (VW, VH) if HZ else (W, H)                    # 横版：三维柱按竖版画幅渲染，再随版块变换贴到屏幕
+    asp = w_ / h_
+    return (qx / (2 * asp) + 0.5) * w_, (1 - (qy / 2 + 0.5)) * h_
 
 
 def layer_over(cv, rgba, a=1.0, glow_k=0.6):
@@ -106,22 +107,28 @@ def bars3d(cv, t, t0, t1, left, right, a=1.0, title=None, sub=None, right_red=Fa
     """left/right = (标签, 数值, 显示文本, 出现时刻)；左柱金色，右柱金色或红色"""
     if a <= 0.004: return
     import shaders
-    if 'B' not in _bs: _bs['B'] = Shader(shaders.BARS)
+    if 'B' not in _bs: _bs['B'] = Shader(shaders.BARS, size=(VW, VH) if HZ else (W, H))
     vmax = max(left[1], right[1])
     kl = eexp((t - left[3]) / 1.3); kr = eexp((t - right[3]) / 1.3)
     hl = max(hmax * left[1] / vmax * kl, 0.001); hr = max(hmax * right[1] / vmax * kr, 0.001)
     p = cl((t - t0) / max(t1 - t0, 1e-3))
     cam = lerp(cam0, cam1, eio(p)); camr = lerp(10.8, 9.2, eio(p))
-    img = _bs['B'](t=t, cam=cam, camr=camr, h1=hl, h2=hr, ex=1.0, glow2=0.0, redk=1.0 if right_red else 0.0)
-    layer_over(cv, img, a)
+    if not getattr(cv, 'dry', False):
+        img = _bs['B'](t=t, cam=cam, camr=camr, h1=hl, h2=hr, ex=1.0, glow2=0.0, redk=1.0 if right_red else 0.0)
+        if HZ:                                               # 竖版画幅的着色结果按 cv.T 缩放平移到横版屏幕
+            s_, tx, ty = cv.T
+            img = cv2.warpAffine(img, np.float32([[s_, 0, tx], [0, s_, ty]]), (W, H), flags=cv2.INTER_AREA if s_ < 1 else cv2.INTER_LINEAR)
+        layer_over(cv, img, a)
     ro = (math.sin(cam) * camr, 2.0, math.cos(cam) * camr); ta = (0, 1.45, 0)
     for (lab, v, txt, ts), x3, h, col in ((left, 0.85, hl, None), (right, -0.85, hr, (1.0, 0.45, 0.4) if right_red else None)):
         k = eo((t - ts - 0.6) / 0.5)
         if k <= 0: continue
         x, y = project((x3, 2 * h + 0.32, 0), ro, ta, 2.4)
-        if col is None: cv.text(txt, x, y, 64, 'sans_bold', gold=True, a=a * k, glow=0.3, shadow=0.8)
-        else: cv.text(txt, x, y, 64, 'sans_bold', col=col, a=a * k, glow=0.3, shadow=0.8)
+        zs = 1.4 if HZ else 1.0                               # 横版整组缩小约 0.65 倍，字号放大补回
+        if col is None: cv.text(txt, x, y, 64 * zs, 'sans_bold', gold=True, a=a * k, glow=0.3, shadow=0.8)
+        else: cv.text(txt, x, y, 64 * zs, 'sans_bold', col=col, a=a * k, glow=0.3, shadow=0.8)
         xb, yb = project((x3, -0.05, 0.6), ro, ta, 2.4)
-        cv.text(lab, xb, 1398, 32, 'sans_med', col=CREAM, a=a * min(1, (t - ts) / 0.5 if t > ts else 0), shadow=0.8)
-    if title: cv.text(title, W / 2, 330, 42, 'sans_med', col=CREAM, a=a, shadow=0.8)
-    if sub: cv.text(sub, W / 2, 395, 26, 'sans_light', col=GREY, a=a, shadow=0.8)
+        cv.text(lab, xb, 1398 + (14 if HZ else 0), 32 * zs, 'sans_med', col=CREAM, a=a * min(1, (t - ts) / 0.5 if t > ts else 0), shadow=0.8)
+    zs = 1.4 if HZ else 1.0
+    if title: cv.text(title, CX, 330, 42 * zs, 'sans_med', col=CREAM, a=a, shadow=0.8)
+    if sub: cv.text(sub, CX, 395 + (12 if HZ else 0), 26 * zs, 'sans_light', col=GREY, a=a, shadow=0.8)
