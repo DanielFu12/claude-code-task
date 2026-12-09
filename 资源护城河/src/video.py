@@ -1189,7 +1189,7 @@ def sc_codelco(cv, t):
         og = reveal(t, 'b3', '品位不断下降')
         rng = np.random.default_rng(5)
         for j, (n, num) in enumerate((('从前的一吨矿石', 34), ('现在的一吨矿石', 12))):
-            cx_ = gx + (j - 0.5) * P(440, 420); cy_ = gy + P(250, 270)
+            cx_ = gx + (j - 0.5) * P(440, 420); cy_ = gy + P(235, 270)
             o = og * o1 * (1.0 if j == 0 else ease(lin(t, HIT['grade'] - 0.2, HIT['grade'] + 0.4)))
             if o <= 0.003: continue
             L = layer(); fpoly(L, [(cx_ - 150, cy_ - 60), (cx_ - 40, cy_ - 110), (cx_ + 120, cy_ - 80), (cx_ + 160, cy_ + 40), (cx_ + 30, cy_ + 110), (cx_ - 140, cy_ + 70)])
@@ -1198,8 +1198,8 @@ def sc_codelco(cv, t):
             for k_ in range(num):
                 px, py = cx_ - 110 + 230 * rng.random(), cy_ - 60 + 130 * rng.random(); circle(L, (px, py), 6, fill=True)
             fill(cv, L, COPPER, 0.95 * o)
-            label(cv, n, cx_, cy_ + 160, 26, WHITE if j == 0 else COPPER, o, 'sans_black')
-        label(cv, '同样一吨矿石，炼出的铜越来越少', gx, gy + P(500, 520), 30, COPPER, o1 * reveal(t, 'b3', '炼出的铜越来越少'), 'sans_black')
+            label(cv, n, cx_, cy_ + P(150, 160), 26, WHITE if j == 0 else COPPER, o, 'sans_black')
+        label(cv, '同样一吨矿石，炼出的铜越来越少', gx, gy + P(455, 520), 30, COPPER, o1 * reveal(t, 'b3', '炼出的铜越来越少'), 'sans_black')
     if o2 > 0.003:
         s1, oa = pop(t, HIT['low25'] - 0.4, 0.5); s2, ob = pop(t, HIT['double'] - 0.3, 0.5)
         if VERT:
