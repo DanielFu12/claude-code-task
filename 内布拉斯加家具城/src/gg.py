@@ -720,7 +720,7 @@ def shot_title(cv, t):
         k = eo((p - 0.15) / 0.6)
         cv.text('一张支票，', VW / 2, 1010, 104, 'serif_black', col=CREAM, a=a * k, scale=1.08 - 0.08 * k, shadow=0.8)
         cv.text('换一句话', VW / 2, 1140, 116, 'serif_black', gold=True, a=a * eo((p - 0.3) / 0.6), glow=0.3)
-        cv.text('巴菲特与内布拉斯加家具城', VW / 2, 1270, 50, 'serif_semi', col=CREAM, a=a * eo((p - 0.45) / 0.5))
+        cv.text('巴菲特与内布拉斯加家具城', VW / 2, 1270, 50, 'serif_semi', col=CREAM, a=a * eo((p - 0.3) / 0.45))
         cv.text('A CHECK FOR HER WORD', VW / 2, 1350, 26, 'corm', col=GOLD, a=a * eo((p - 0.9) / 0.6), track=0.35)
 
 
