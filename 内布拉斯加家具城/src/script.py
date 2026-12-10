@@ -241,7 +241,7 @@ DROPPED = {}
 SOT_SRC = 'CNBC Squawk Box · Becky Quick 专访巴菲特 · 2026-07-15'
 AGM94 = '1994 年伯克希尔·哈撒韦股东大会（录像转载）'
 SOTS = {
-    'good': dict(after='h7', ch='hook', **{'in': 117.84, 'out': 123.98}, span=0.0, fade=0.05, who='buffett', src='cnbc', srcname=SOT_SRC, ts='1:58',      # 124.02 起是主持人的“Okay, but you've”（女声基频 190–260 Hz），出点必须在它之前
+    'good': dict(after='h7', ch='hook', **{'in': 117.84, 'out': 123.98}, mute=123.68, span=0.0, fade=0.05, who='buffett', src='cnbc', srcname=SOT_SRC, ts='1:58',      # 巴菲特“…to run it.”止于 123.56；123.74 起是主持人的“Okay, but you've”（开头是清辅音，基频检测要到 124.05 才认出）。mute：123.68 之后静音，片段时长与时间线不动
                  cuts=[2.7],      # 118.36 处的低谷是 important 的 /p/ 闭塞，不是停顿；入点改在 material 与 the 之间
                  en='The important thing is to buy a good business and to buy it on the right terms and they get the right person to run it.',
                  ph=[('The important thing is to buy a good business', '重要的是，买一门好生意，'),

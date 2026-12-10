@@ -53,6 +53,17 @@ def tail_check(sid, y):
     v = end[~np.isnan(end)]; hi = float(np.mean(v > max(170, med * 1.6))) if len(v) else 0.0
     print(f'  出点核查 {sid}：最后 1.5 秒识别为「{txt}」；讲话人基频中位 {med:.0f} Hz，结尾高基频帧占比 {hi:.0%}', flush=True)
     assert hi < 0.25, f'{sid} 结尾疑似混入另一个人的声音（高基频帧 {hi:.0%}），请把出点前移'
+    # 残片检查（第二季第六期教训：主持人一声 0.24 秒的“OK”开头是清辅音，基频检测漏掉了）：
+    # 最后 0.6 秒里，若在 ≥100ms 的停顿之后又冒出一段声音，就是别人插话或下一句的开头——直接报错
+    h = int(0.01 * SR); e = np.array([np.sqrt(np.mean(y[i:i + h] ** 2)) for i in range(len(y) - int(0.6 * SR), len(y) - h, h)])
+    db = 20 * np.log10(e + 1e-9); loud = db > max(np.percentile(20 * np.log10(np.abs(y) + 1e-9), 99) - 34, -40)
+    gap = 0; frag = False
+    for k in range(len(db)):
+        if not loud[k]: gap += 1
+        elif gap >= 10 and k > 0: frag = True; break
+        else: gap = 0
+    print(f'  残片检查 {sid}：最后 0.6 秒{"有" if frag else "无"}停顿后的残片', flush=True)
+    assert not frag, f'{sid} 出点前 0.6 秒内、停顿之后还有一段声音（疑似别人插话或下一句开头），请把出点前移或用 mute'
 
 
 if __name__ == '__main__':
@@ -94,9 +105,14 @@ if __name__ == '__main__':
         bnd.append(end)
         if 'cuts' in s: bnd = [lead] + list(s['cuts']) + [end]
         phr = [[round(bnd[i], 3), round(bnd[i + 1], 3)] for i in range(len(L))]
+        if 'mute' in s:     # 讲话人说完后、出点前混进了别人的声音：mute（原片秒）之后 30ms 淡出、静音；片段长度不变，时间线不动
+            m0 = int((s['mute'] - off - a) * SR); fm = int(0.03 * SR)
+            y[m0 - fm:m0] *= np.linspace(1, 0, fm); y[m0:] = 0
+            sf.write(os.path.join(WORK, 'sot', sid + '.wav'), y, SR)
+        af = ['-af', f"afade=t=out:st={s['mute'] - off - a - 0.03:.3f}:d=0.03"] if 'mute' in s else []
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', f'{a:.3f}', '-i', SRC, '-t', f'{b - a:.3f}', '-r', '30',
                         '-vf', crop, '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p',
-                        '-c:a', 'aac', '-b:a', '192k', os.path.join(CLIPS, 'sot_' + sid + '.mp4')], check=True)
+                        *af, '-c:a', 'aac', '-b:a', '192k', os.path.join(CLIPS, 'sot_' + sid + '.mp4')], check=True)
         meta[sid] = dict(src_in=round(a + off, 3), src_out=round(b + off, 3), len=round(b - a, 3), lead=round(lead, 3), dur=round(end - lead, 3), ph=phr)
         print(sid, meta[sid], flush=True)
         tail_check(sid, y)

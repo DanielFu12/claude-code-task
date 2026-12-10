@@ -223,7 +223,7 @@
 
 ## 原声
 
-巴菲特真实原声 3 段：原速、不改词、不拼接，入出点切在自然停顿，经离线英文语音识别逐句核对；出点前后单独核查最后 1.5 秒，确认没有混入主持人（`src/cut_sot.py` 的 tail_check）。屏幕同时给出英文原话、中文翻译与出处。
+巴菲特真实原声 3 段：原速、不改词、不拼接，入出点切在自然停顿，经离线英文语音识别逐句核对；出点前后单独核查最后 1.5 秒，确认没有混入主持人（`src/cut_sot.py` 的 tail_check）；再查出点前 0.6 秒内停顿之后有没有残片（清辅音开头的短词如主持人的“Okay”，基频检测认不出）。CNBC 第一段巴菲特说完 “…to run it.” 后 0.18 秒主持人就接话，出点之前的这一小段直接静音（script.py 的 mute），画面同一处的双人镜头只取巴菲特一侧。屏幕同时给出英文原话、中文翻译与出处。
 
 - `0:49.4` 🔊 **巴菲特原声**：“The important thing is to buy a good business and to buy it on the right terms and they get the right person to run it.” —— 重要的是，买一门好生意，价钱要合适，还要找对经营它的人。
   - 出处：CNBC Squawk Box · Becky Quick 专访巴菲特 · 2026-07-15，片中 1:58（切点见 `src/cut_sot.py`、`work/sot/sot.json`）
