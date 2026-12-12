@@ -261,7 +261,7 @@
 - 成片：竖版 1080×1920 与横版 1920×1080 两条，同一条旁白、配乐与时间线；横版按 1920×1080 原生渲染、逐镜头摆位（`ORIENT=h`）。成片不入库。
 - 配乐（`src/score_cues.py`）：用高质量授权音乐按旁白剪辑、卡点。本期先做了开场约 90 秒的小样（`work/sample/opening_sample.mp3`）。曲目全部出自 **Kevin MacLeod（incompetech.com），授权 CC BY 4.0**（可商用，需署名；片尾已署名），本系列此前各期都没用过：《The Builder》、《Clash Defiant》、《Stay the Course》、《Danse Morialta》、《Dreamer》、《Earth Prelude》、《Echoes of Time》、《Fanfare for Space》、《Firesong》、《Gathering Darkness》、《Oppressive Gloom》、《Eternal Hope》、《Impact Prelude》、《Lord of the Land》、《Mechanolith》、《Plans in Motion》、《Long Road Ahead》、《Shiny Tech》、《Sovereign》、《Static Motion》、《Stormfront》、《Tech Talk》、《Unanswered Questions》、《Night Vigil》。
   - 做法：每段把曲子的某一段放到时间线上；两个锚点之间最多变速 ±3%，让曲子里的齐奏或段落进入正好落在关键词、章节卡和片尾 logo 上；重拍前留约 0.4 秒真正的静默；引语卡下面只留铺底（“付的钱太多了”“同行里最好的”“这一次犯得很大”）；回顾可口可乐两处用同一首《Echoes of Time》的回顾动机；各段按 LUFS 匹配响度；同一首曲子的同一段不重复使用。
-  - 自检：全片配乐按 2 秒窗口统计能量（`docs/配乐能量曲线.png`）；说话时旁白比配乐高约 18.4 LU，逐句最低 16.0 LU（实测，`work/music/per_line.json`）；配乐重拍只在片名、章节转场和片尾 logo 的停顿处放开（`work/music/open_hits.json`）。
+  - 自检：全片配乐按 2 秒窗口统计能量（`docs/配乐能量曲线.png`）；说话时旁白比配乐高约 19.1 LU，逐句最低 16.0 LU（实测，`work/music/per_line.json`）；配乐重拍只在片名、章节转场和片尾 logo 的停顿处放开（`work/music/open_hits.json`）。
 
 ### 配乐分段表
 
@@ -326,4 +326,4 @@
 | 10:04.1 | “好公司，也要买在好价格上” |
 | 10:41.5 | 片尾 logo |
 
-- 混音（`src/audio_mix.py`）：旁白高通、轻压缩、很淡的短混响；配乐保留自身起伏；闪避放在最后一步（说话时全频 −11 dB、人声频段再 −5 dB，逐句保底旁白高出配乐 ≥ 16 LU），配乐整体 −25.5 LUFS；重拍只在片名、章节转场、片尾 logo 的停顿处放开；线性增益到 −14 LUFS 并限峰（实测 −14.0 LUFS，峰值 −1.0 dBFS）。旁白不模仿、不合成任何真实人物的声音。
+- 混音（`src/audio_mix.py`）：旁白高通、轻压缩，保持干声（不加房间混响、不垫噪底，2026-12-12 起）；配乐保留自身起伏；闪避放在最后一步（说话时全频 −11 dB、人声频段再 −5 dB，逐句保底旁白高出配乐 ≥ 16 LU），配乐整体 −25.5 LUFS；重拍只在片名、章节转场、片尾 logo 的停顿处放开；线性增益到 −14 LUFS 并限峰（实测 −14.0 LUFS，峰值 −1.0 dBFS）。旁白不模仿、不合成任何真实人物的声音。
