@@ -111,7 +111,7 @@ w('| 时间 | 落点 |'); w('|---|---|')
 for h in sorted(set(SC.HITS)):
     w(f'| {ts(h)} | {HITNAME.get(round(h, 3), "")} |')
 w('')
-w('- 混音（`src/audio_mix.py`）：旁白高通、轻压缩、很淡的短混响；配乐保留自身起伏；闪避放在最后一步，逐句保底旁白高出配乐 ≥ 16 LU（实测说话时旁白比配乐高约 18.5 LU）；重拍只在片名、章节转场、片尾 logo 的停顿处放开；线性增益到 −14 LUFS 并限峰（实测 −14.0 LUFS，峰值 −1.0 dBFS）。'
+w('- 混音（`src/audio_mix.py`）：旁白高通、轻压缩，保持干声（不加房间混响、不垫噪底）；配乐保留自身起伏；闪避放在最后一步，逐句保底旁白高出配乐 ≥ 16 LU（实测说话时旁白比配乐高约 19.3 LU）；重拍只在片名、章节转场、片尾 logo 的停顿处放开；线性增益到 −14 LUFS 并限峰（实测 −14.0 LUFS，峰值 −1.0 dBFS）。'
   '旁白不模仿、不合成任何真实人物的声音。')
 open(os.path.join(ROOT, 'docs', 'SOURCES.md'), 'w').write('\n'.join(out) + '\n')
 print('docs/SOURCES.md', len(out), 'lines')
