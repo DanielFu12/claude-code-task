@@ -2,8 +2,8 @@
 同时输出 WORK/audio_feats.json（节拍、每帧配乐能量），供画面里的光效呼吸与节拍脉冲使用。
 
   · 旁白：每句切片的“发声起点”（vo.json 的 lead）对准时间线上的 start；段内切片首尾相接，就是原来那一条录音；
-    整条旁白过 70 Hz 高通、2.2:1 轻压缩、很淡的同一个小房间短混响（RT60 约 0.6 s，湿声 0.1）、−64 dBFS 粉噪底，
-    句间与插入的留白不是数字静音；
+    整条旁白过 70 Hz 高通、2.2:1 轻压缩，保持干声：不加房间混响、不垫噪底（2026-12-12 用户反馈旁白“像在小房间里录的”：
+    原来那层 RT60 0.6 s 的人工混响实际湿声 0.3、直达/混响只有 9.5 dB，句间停顿里拖着一层房间声）；
   · 配乐：保留配乐自身的起伏（各章只做 ±3 dB 内的宽松校平），闪避放在最后一步（压缩之后）：人声时全频 −12 dB、人声频段（700 Hz–4 kHz）再 −5 dB；
     提前 0.15 s 开始压，保持 0.9 s（句间短停顿不放开），起 80 ms、放 550 ms；重拍前后不闪避，句中点题只半闪避；
   · 母带：线性增益到 −14 LUFS + 峰值限制（−1.0 dBFS），不用动态 loudnorm。
@@ -12,7 +12,7 @@ python3 src/audio_mix.py WORK
 """
 import sys, os, json
 import numpy as np, soundfile as sf
-from scipy.signal import butter, sosfilt, fftconvolve
+from scipy.signal import butter, sosfilt
 
 SR = 48000; FPS = 30
 WORK = sys.argv[1] if len(sys.argv) > 1 else 'work'
@@ -42,29 +42,13 @@ def compress(x, ratio=2.2, thr_db=-24.0, att=0.01, rel=0.15):
     return x * g
 
 
-def room(x, rt60=0.6, wet=0.1, seed=3):
-    rng = np.random.default_rng(seed)
-    n = int(rt60 * SR); tt = np.arange(n) / SR
-    ir = rng.standard_normal(n).astype(np.float32) * np.exp(-6.9 * tt / rt60)
-    ir = sosfilt(butter(1, 4500, 'lowpass', fs=SR, output='sos'), ir); ir[:int(0.012 * SR)] = 0
-    ir /= np.sqrt((ir ** 2).sum())
-    return x * (1 - wet) + fftconvolve(x, ir)[:len(x)] * wet * 3.0
-
-
-def pink(n, db, seed=5):
-    rng = np.random.default_rng(seed)
-    f = np.fft.rfft(rng.standard_normal(n)); k = np.arange(len(f)); k[0] = 1
-    p = np.fft.irfft(f / np.sqrt(k), n).astype(np.float32)
-    return p / np.sqrt(np.mean(p ** 2)) * 10 ** (db / 20)
-
-
 if __name__ == '__main__':
     import pyloudnorm as pyln
     meter = pyln.Meter(SR)
     voice = np.zeros(N, np.float32); sot = np.zeros(N, np.float32); sotm = np.zeros(N, np.float32)
     sot_parts = []
     for s in TL['segs']:
-        if s.get('kind') == 'sot':                          # 巴菲特原声：不进旁白的压缩与房间混响（它本来就是真实录音），单独一轨
+        if s.get('kind') == 'sot':                          # 巴菲特原声：不进旁白的压缩（它本来就是真实录音），单独一轨
             y, sr = sf.read(os.path.join(WORK, 'sot', s['id'][4:] + '.wav'), dtype='float32')
             y = sosfilt(butter(2, 80, 'highpass', fs=SR, output='sos'), y).astype(np.float32)    # 80 Hz 高通：去低频嗡声
             p = int(round((s['start'] - s['lead']) * SR)); sot_parts.append((p, y)); continue
@@ -72,11 +56,9 @@ if __name__ == '__main__':
         if y.ndim > 1: y = y.mean(1)
         p = int(round((s['start'] - VO[s['id']]['lead']) * SR))
         e = min(p + len(y), N); voice[max(p, 0):e] += y[max(-p, 0):e - p]
-    active = np.abs(voice) > 1e-5
     voice = sosfilt(butter(2, 70, 'highpass', fs=SR, output='sos'), voice).astype(np.float32)
     voice = compress(voice).astype(np.float32)
-    voice = room(voice).astype(np.float32)
-    voice += pink(N, -64.0) * (np.convolve(active, np.ones(SR // 4), 'same') > 0)     # 只在旁白段落里垫噪底（片头片尾保持干净）
+    # 不加房间混响、不垫噪底：豆包合成的旁白本身就是干净的干声，纪录片旁白应当贴耳、干燥
     # 原声响度对齐旁白（按旁白有声部分的积分响度），各段单独对齐；原声里的停顿保持原样
     vact = np.abs(voice) > 10 ** (-35 / 20)
     lv_ = meter.integrated_loudness(np.stack([voice, voice], 1)[vact][:SR * 300])

@@ -90,8 +90,8 @@ w('| 时间 | 落点 |'); w('|---|---|')
 for h in sorted(set(SC.HITS)):
     w(f'| {ts(h)} | {HITNAME.get(round(h, 3), "")} |')
 w('')
-w('- 混音（`src/audio_mix.py`）：旁白 70 Hz 高通、2.2:1 轻压缩、很淡的短混响与 −64 dBFS 噪底；配乐保留自身起伏（各章只做 ±3 dB 内的校平）；'
-  '闪避放在最后一步（−9 dB，人声频段再 −3 dB，只有大重拍短暂放开），说话时旁白比配乐高约 10 LU（实测 9.7 LU）；线性增益到 −14 LUFS 并限峰。'
+w('- 混音（`src/audio_mix.py`）：旁白 70 Hz 高通、2.2:1 轻压缩，保持干声（不加房间混响、不垫噪底，2026-12-12 起）；配乐保留自身起伏（各章只做 ±3 dB 内的校平）；'
+  '闪避放在最后一步（−9 dB，人声频段再 −3 dB，只有大重拍短暂放开），说话时旁白比配乐高约 10 LU（实测 10.0 LU）；线性增益到 −14 LUFS 并限峰。'
   '旁白不模仿、不合成任何真实人物的声音。')
 open(os.path.join(ROOT, 'docs', 'SOURCES.md'), 'w').write('\n'.join(out) + '\n')
 print('docs/SOURCES.md', len(out), 'lines')
