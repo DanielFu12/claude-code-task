@@ -1,0 +1,541 @@
+"""信息图组件库（扁平矢量，参数化复用）。规则见系列 CLAUDE.md 第五、六节。
+
+每个组件：构造时只收参数（时刻一律是旁白词锚点 WT(...) 的结果），draw(cv, t) 逐帧绘制。
+公共参数 out：整个组件开始淡出的时刻（None = 跟随镜头结束）。
+只用五种动效：淡入、逐格填充/排空、滑杆移动、弧线生长、数字滚动跳变；缓动一律 ease-out。
+ChapterTag 在 kit/chrome.py，BrandEnding 在 kit/ending.py。
+"""
+import json, math, os
+import numpy as np
+from style import (W, H, KIT, YELLOW, GREEN, RED, PGOLD, WHITE, GREY, DARK, CREAM, BLACK, SEM, DUR, XFADE,
+                   prog, life, fade_out, fill, slide, arc, roll, fmt_num, cl)
+from canvas import text_width
+
+
+def col(c):
+    return SEM[c] if isinstance(c, str) else np.asarray(c, np.float32)
+
+
+class Comp:
+    t_in = None
+    out = None
+
+    def alpha(self, t):
+        return life(t, self.t_in, self.out)
+
+
+def tri_check(cv, x, y, s, c, a, kind):
+    """✓ / × 用折线画（不依赖字体字形）"""
+    if kind == '✓':
+        cv.poly([(x - s * 0.45, y), (x - s * 0.1, y + s * 0.35), (x + s * 0.5, y - s * 0.4)], c, a, stroke=max(3, s * 0.16), closed=False)
+    else:
+        cv.line((x - s * 0.38, y - s * 0.38), (x + s * 0.38, y + s * 0.38), c, a, max(3, s * 0.16))
+        cv.line((x - s * 0.38, y + s * 0.38), (x + s * 0.38, y - s * 0.38), c, a, max(3, s * 0.16))
+
+
+# ====================================================================== 2 PriceTag
+class PriceTag(Comp):
+    """黑底金边价格牌：小标题 + 金色大金额 + 单位；左上挂孔，上方一根吊线。
+    amount 可以是数字（配 prefix / dec，入场时数字滚动）或现成字符串（如 '10–12'）。"""
+
+    def __init__(self, at, amount, unit='', title='', x=960, y=480, prefix='¥', dec=0, rolling=False, scale=1.0, out=None, hang=True):
+        self.t_in, self.out = at, out
+        self.v, self.unit, self.title, self.x, self.y = amount, unit, title, x, y
+        self.prefix, self.dec, self.rolling, self.s, self.hang = prefix, dec, rolling, scale, hang
+
+    def text_amount(self, t):
+        if isinstance(self.v, (int, float)):
+            v = roll(t, self.t_in, 0, self.v, 0.9) if self.rolling else self.v
+            return self.prefix + fmt_num(v, self.dec)
+        return self.prefix + str(self.v)
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        s = self.s; amt = self.text_amount(t); full = self.prefix + (fmt_num(self.v, self.dec) if isinstance(self.v, (int, float)) else str(self.v))
+        pa, pu, pt = 76 * s, 40 * s, 26 * s
+        wa = text_width(full, 'sans_k', int(pa)); wu = text_width(self.unit, 'sans_b', int(pu)) if self.unit else 0
+        wt = text_width(self.title, 'sans_b', int(pt)) if self.title else 0
+        w = max(wa + wu + 10 * s, wt) + 70 * s
+        h = (pa + (pt + 18 * s if self.title else 0)) + 44 * s
+        x0, y0 = self.x - w / 2, self.y - h / 2; x1, y1 = x0 + w, y0 + h
+        if self.hang: cv.line((x0 + 26 * s, y0 - 70 * s), (x0 + 26 * s, y0 + 20 * s), PGOLD, a * 0.75, 2)
+        cv.shadow(x0, y0, x1, y1, a=0.45 * a)
+        cv.rect(x0, y0, x1, y1, DARK, a * 0.93, r=12 * s)
+        cv.rect(x0, y0, x1, y1, PGOLD, a, r=12 * s, stroke=3 * s)
+        cv.circle((x0 + 26 * s, y0 + 22 * s), 6 * s, PGOLD, a, stroke=2)
+        yy = y0 + 22 * s
+        if self.title:
+            cv.text(self.title, self.x, yy + pt / 2 + 4 * s, pt, 'sans_b', PGOLD, a * 0.95, 'm', kind='comp'); yy += pt + 18 * s
+        ya = yy + pa / 2 + 4 * s
+        xa = self.x - (wa + wu + 10 * s) / 2
+        cv.text(amt, xa, ya, pa, 'sans_k', PGOLD, a, 'l', kind='comp')
+        if self.unit: cv.text(self.unit, xa + wa + 10 * s, ya + pa * 0.12, pu, 'sans_b', PGOLD, a, 'l', kind='comp')
+
+
+# ====================================================================== 3 LedgerTable
+class LedgerTable(Comp):
+    """算账表：rows=[(项目, 金额, 时刻)]，逐行入账（金额滚动），total=(项目, 金额, 时刻) 总计行高亮（黄底逐格填充）。
+    金额为负的行标红。fmt: 金额格式，如 '¥{:.1f}'。note：表下小字（如“演示数据”）。"""
+
+    def __init__(self, title, rows, total=None, x=960, y=520, w=900, row_h=78, fmt='¥{:g}', t_in=None, out=None, note=None, extra=None):
+        self.title, self.rows, self.total, self.x, self.y, self.w, self.rh, self.fmt = title, rows, total, x, y, w, row_h, fmt
+        self.t_in = t_in if t_in is not None else rows[0][2]
+        self.out, self.note, self.extra = out, note, extra
+
+    def money(self, v, final=None):
+        if final is not None:          # 滚动中途按终值的小数位取整，不出现 3.53765 这类长尾
+            d = len(f'{abs(final):g}'.partition('.')[2]); v = round(v, d)
+        return ('−' if v < 0 else '') + self.fmt.format(abs(v))
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.rows) + (1 if self.total else 0)
+        h = 96 + n * self.rh + 30 + (40 if self.note else 0)
+        x0, y0 = self.x - self.w / 2, self.y - h / 2; x1 = x0 + self.w
+        cv.shadow(x0, y0, x1, y0 + h, a=0.4 * a)
+        cv.rect(x0, y0, x1, y0 + h, DARK, a * 0.80, r=18)
+        cv.text(self.title, x0 + 44, y0 + 52, 38, 'sans_b', YELLOW, a, 'l', kind='comp')
+        cv.rect(x0 + 44, y0 + 92, x1 - 44, y0 + 94, WHITE, a * 0.35)
+        y = y0 + 96 + self.rh / 2
+        for name, v, tr in self.rows:
+            ar = a * prog(t, tr)
+            if ar > 0.003:
+                c = RED if v < 0 else WHITE
+                cv.text(name, x0 + 44, y, 38, 'sans_m', WHITE, ar, 'l', kind='comp')
+                cv.text(self.money(roll(t, tr, 0, v, 0.6), v), x1 - 44, y, 42, 'sans_k', c, ar, 'r', kind='comp')
+                cv.rect(x0 + 44, y + self.rh / 2 - 1, x1 - 44, y + self.rh / 2, GREY, ar * 0.35)
+            y += self.rh
+        if self.total:
+            name, v, tt = self.total
+            ar = a * prog(t, tt)
+            if ar > 0.003:
+                p = fill(t, tt, 0.6)
+                cv.rect(x0 + 28, y - self.rh / 2 + 6, x0 + 28 + (self.w - 56) * p, y + self.rh / 2 - 6, YELLOW, a * 0.18, r=8)
+                cv.rect(x0 + 44, y - self.rh / 2 + 2, x1 - 44, y - self.rh / 2 + 5, WHITE, ar * 0.8)
+                cv.text(name, x0 + 44, y, 40, 'sans_b', YELLOW, ar, 'l', kind='comp')
+                cv.text(self.money(roll(t, tt, 0, v, 0.9), v), x1 - 44, y, 52, 'sans_k', YELLOW if v >= 0 else RED, ar, 'r', kind='comp')
+            y += self.rh
+        if self.note:
+            cv.text(self.note, x1 - 44, y0 + h - 34, 24, 'sans_m', GREY, a * 0.9, 'r', kind='comp')
+
+
+# ====================================================================== 4 ProfitPool
+class ProfitPool(Comp):
+    """利润池：一条总宽代表全部收入（或全部利润），parts=[(名称, 份额0..1, 颜色, 时刻, 利润率或None)]。
+    每块在时刻到来时由左向右填满并点亮；给了利润率时块高按利润率（贝恩式利润池）。"""
+
+    def __init__(self, title, parts, x=960, y=560, w=1500, h=200, t_in=None, out=None, unit_note=None):
+        self.title, self.parts, self.x, self.y, self.w, self.h = title, parts, x, y, w, h
+        self.t_in = t_in if t_in is not None else parts[0][3]; self.out, self.unit_note = out, unit_note
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0 = self.x - self.w / 2; base = self.y + self.h / 2
+        cv.text(self.title, self.x, self.y - self.h / 2 - 125, 40, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        mx = max([p[4] for p in self.parts if p[4] is not None] or [1])
+        x = x0
+        for name, share, c, tp, margin in self.parts:
+            bw = self.w * share; bh = self.h * (margin / mx if margin is not None else 1)
+            cv.rect(x + 2, base - bh, x + bw - 2, base, GREY, a * 0.22, r=6)                 # 未点亮：灰
+            p = fill(t, tp, 0.6)
+            if p > 0:
+                cv.rect(x + 2, base - bh, x + 2 + (bw - 4) * p, base, col(c), a * 0.92, r=6)
+                ap = a * prog(t, tp)
+                pct = f'{share * 100:.0f}%'
+                cv.text(pct, x + bw / 2, base - bh - 34, 40, 'sans_k', WHITE, ap, 'm', shadow=0.5, kind='comp')
+                cv.text(name, x + bw / 2, base + 40, 30, 'sans_b', WHITE, ap, 'm', shadow=0.5, kind='comp')
+                if margin is not None:
+                    cv.text(f'利润率 {margin:g}%', x + bw / 2, base + 80, 24, 'sans_m', GREY, ap, 'm', kind='comp')
+            x += bw
+        if self.unit_note: cv.text(self.unit_note, x0 + self.w, base + 120, 22, 'sans_m', GREY, a, 'r', kind='comp')
+
+
+# ====================================================================== 5 DotMatrix
+class DotMatrix(Comp):
+    """点阵图标：用圆点拼主体物。shape：字符串列表（'x' = 一个点）或 (行, 列)。
+    lit=[(点亮个数, 时刻, 颜色)]：按 order 逐格填充；glow=True 时点亮的点有淡光晕（不压文字）。"""
+
+    def __init__(self, shape, lit, x=960, y=520, r=11, gap=30, order='bt', t_in=None, out=None, dim=0.22, glow=False, label=None):
+        if isinstance(shape, tuple):
+            rows, cols = shape; shape = ['x' * cols] * rows
+        pts = [(c, r_) for r_, line in enumerate(shape) for c, ch in enumerate(line) if ch != ' ' and ch != '.']
+        cols = max(len(l) for l in shape); rows = len(shape)
+        key = {'bt': lambda p: (-p[1], p[0]), 'tb': lambda p: (p[1], p[0]), 'lr': lambda p: (p[0], p[1])}[order]
+        self.pts = sorted(pts, key=key)
+        self.x0 = x - (cols - 1) * gap / 2; self.y0 = y - (rows - 1) * gap / 2
+        self.r, self.gap, self.lit, self.dim, self.glow, self.label = r, gap, lit, dim, glow, label
+        self.t_in = t_in if t_in is not None else lit[0][1]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.pts)
+        colors = [None] * n
+        for cnt, tl, c in self.lit:          # 逐格填充：在 0.8 秒内依次点亮到 cnt 个
+            if tl is None or t < tl: continue
+            k = int(round(cnt * fill(t, tl, 0.8)))
+            for i in range(min(k, n)): colors[i] = col(c)
+        for i, (cx, cy) in enumerate(self.pts):
+            X, Y = self.x0 + cx * self.gap, self.y0 + cy * self.gap
+            if colors[i] is None:
+                cv.circle((X, Y), self.r, GREY, a * self.dim)
+            else:
+                if self.glow: cv.circle((X, Y), self.r * 1.8, colors[i], a * 0.18)
+                cv.circle((X, Y), self.r, colors[i], a)
+        if self.label:
+            s, tl = self.label
+            cv.text(s, self.x0 + (max(p[0] for p in self.pts)) * self.gap / 2, self.y0 + (max(p[1] for p in self.pts)) * self.gap + 60,
+                    34, 'sans_b', WHITE, a * prog(t, tl), 'm', shadow=0.5, kind='comp')
+
+
+# ====================================================================== 6 MapArc
+_PROV = None
+
+
+def provinces():
+    global _PROV
+    if _PROV is None:
+        _PROV = json.load(open(os.path.join(KIT, 'assets', 'cn_provinces_ne10.json')))['provinces']
+    return _PROV
+
+
+CITY = {  # 城市经纬度（市中心，近似到 0.1°）
+    '北京': (116.4, 39.9), '上海': (121.5, 31.2), '广州': (113.3, 23.1), '深圳': (114.1, 22.5), '成都': (104.1, 30.7),
+    '武汉': (114.3, 30.6), '西安': (108.9, 34.3), '杭州': (120.2, 30.3), '重庆': (106.5, 29.6), '郑州': (113.6, 34.7),
+    '济南': (117.0, 36.7), '哈尔滨': (126.6, 45.8), '南京': (118.8, 32.1), '长沙': (112.9, 28.2), '昆明': (102.7, 25.0),
+}
+
+
+class MapArc(Comp):
+    """省份 + 城市点 + 弧线生长（示意）。系列规定：不拼全国轮廓（最多 6 个省），右上角标“示意”。
+    provinces=[(省名, 颜色, 时刻, 标签或None[, (dx, dy) 标签外移])]；cities=[(城市, 时刻)]；arcs=[(起点, 终点, 时刻)]，起终点可为省名或城市名。
+    view=(经度min, 经度max, 纬度min, 纬度max) 地图取景；box=(x0, y0, x1, y1) 屏幕区域。"""
+
+    def __init__(self, provinces_, cities=(), arcs=(), view=(98, 135, 20, 54), box=(360, 150, 1560, 900), t_in=None, out=None,
+                 title=None, caption='示意', arc_color='yellow'):
+        assert len(provinces_) <= 6, 'MapArc 不拼全国轮廓：最多 6 个省（全图需用标准地图 + 审图号）'
+        self.pv, self.cities, self.arcs, self.view, self.box = provinces_, list(cities), list(arcs), view, box
+        self.t_in = t_in if t_in is not None else min([p[2] for p in provinces_] + [c[1] for c in cities])
+        self.out, self.title, self.caption, self.arc_color = out, title, caption, arc_color
+        lo0, lo1, la0, la1 = view; x0, y0, x1, y1 = box
+        k = min((x1 - x0) / ((lo1 - lo0) * math.cos(math.radians((la0 + la1) / 2))), (y1 - y0) / (la1 - la0))
+        self.k = k; self.kx = k * math.cos(math.radians((la0 + la1) / 2))
+        self.cx0 = (x0 + x1) / 2 - (lo0 + lo1) / 2 * self.kx; self.cy0 = (y0 + y1) / 2 + (la0 + la1) / 2 * k
+        P = provinces()
+        self.geom = {n: [[self.proj(lo, la) for lo, la in ring] for ring in P[n]] for n, *_ in provinces_}
+
+    def proj(self, lo, la):
+        return (self.cx0 + lo * self.kx, self.cy0 - la * self.k)
+
+    def anchor(self, name):
+        if name in CITY: return self.proj(*CITY[name])
+        rings = self.geom[name]; big = max(rings, key=len); p = np.array(big)
+        return tuple(p.mean(0))
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0, y0, x1, y1 = self.box
+        if self.title: cv.text(self.title, (x0 + x1) / 2, y0 - 8, 38, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        if self.caption: cv.text(self.caption, x1, y1 - 14, 24, 'sans_m', GREY, a, 'r', shadow=0.5, kind='comp')   # 右下角，避开标题
+        for p in self.pv:
+            name, c, tp = p[:3]
+            ap = a * prog(t, tp)
+            if ap <= 0.003: continue
+            cv.polys(self.geom[name], col(c), ap * 0.85)
+            for ring in self.geom[name]: cv.poly(ring, WHITE, ap * 0.55, stroke=1.5)
+        ac = col(self.arc_color)
+        for s, e, ta in self.arcs:
+            p = arc(t, ta, 0.9)
+            if p <= 0: continue
+            A, B = np.array(self.anchor(s)), np.array(self.anchor(e))
+            mid = (A + B) / 2; d = B - A; nrm = np.array([-d[1], d[0]]) / (np.linalg.norm(d) + 1e-6)
+            if nrm[1] > 0: nrm = -nrm
+            C = mid + nrm * np.linalg.norm(d) * 0.28
+            u = np.linspace(0, p, max(4, int(60 * p)))[:, None]
+            pts = (1 - u) ** 2 * A + 2 * (1 - u) * u * C + u ** 2 * B
+            cv.poly(pts, ac, a * 0.95, stroke=3.5, closed=False)
+            cv.circle(tuple(pts[-1]), 7, ac, a)
+        for name, tc in self.cities:
+            ap = a * prog(t, tc)
+            if ap <= 0.003: continue
+            px, py = self.anchor(name)
+            cv.circle((px, py), 9, WHITE, ap); cv.circle((px, py), 15, WHITE, ap * 0.8, stroke=2)
+            cv.text(name, px + 24, py, 28, 'sans_b', WHITE, ap, 'l', stroke=2, shadow=0.6, kind='comp')
+        for p in self.pv:     # 省名标签最后画，不被弧线和邻省盖住；第 5 项 (dx, dy) 把标签挪到省外并画引线
+            name, c, tp, lab = p[:4]; off = p[4] if len(p) > 4 else None
+            ap = a * prog(t, tp)
+            if ap <= 0.003 or not lab: continue
+            px, py = self.anchor(name)
+            if off:
+                lx, ly = px + off[0], py + off[1]
+                cv.line((px, py), (lx - 70 * np.sign(off[0]) if off[0] else lx, ly), WHITE, ap * 0.7, 2)
+                cv.circle((px, py), 5, WHITE, ap)
+                px, py = lx, ly
+            cv.text(name, px, py - 22, 32, 'sans_b', WHITE, ap, 'm', stroke=2, shadow=0.6, kind='comp')
+            cv.text(lab, px, py + 22, 30, 'sans_k', YELLOW, ap, 'm', stroke=2, shadow=0.6, kind='comp')
+
+
+# ====================================================================== 7 Timeline
+class Timeline(Comp):
+    """年份时间轴：years=[2006, 2007, ...]，格子从左到右逐格出现（t_in 起）；
+    window=(起始下标, 结束下标, 时刻, 颜色)：窗口期逐格涂色；marker 沿轴滑动；deadline=(下标, 时刻, 标签) 红色竖线画在第「下标」格之后（该年结束），红胶囊对准竖线。"""
+
+    def __init__(self, title, years, t_in, window=None, deadline=None, x=960, y=520, cell=(150, 44), gap=8, out=None):
+        self.title, self.years, self.t_in, self.window, self.deadline = title, years, t_in, window, deadline
+        self.x, self.y, self.cw, self.ch, self.gap, self.out = x, y, cell[0], cell[1], gap, out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.years); tw = n * self.cw + (n - 1) * self.gap; x0 = self.x - tw / 2
+        cv.text(self.title, self.x, self.y - 110, 40, 'sans_b', WHITE, a, 'm', shadow=0.5, kind='comp')
+        shown = fill(t, self.t_in, 0.33 * n)
+        for i, yr in enumerate(self.years):
+            ai = a * cl(shown * n - i)
+            if ai <= 0.003: continue
+            cx = x0 + i * (self.cw + self.gap)
+            cv.rect(cx, self.y - self.ch / 2, cx + self.cw, self.y + self.ch / 2, WHITE, ai * 0.6, r=6, stroke=2)
+            cv.text(str(yr), cx + self.cw / 2, self.y + self.ch / 2 + 30, 26, 'sans_b', GREY, ai, 'm', kind='comp')
+        if self.window:
+            i0, i1, tw_, c = self.window
+            k = i1 - i0 + 1; p = fill(t, tw_, 0.33 * k)
+            for j in range(k):
+                q = cl(p * k - j)
+                if q <= 0: continue
+                cx = x0 + (i0 + j) * (self.cw + self.gap)
+                cv.rect(cx + 3, self.y - self.ch / 2 + 3, cx + 3 + (self.cw - 6) * q, self.y + self.ch / 2 - 3, col(c), a, r=5)
+            if tw_ is not None and t >= tw_:         # 滑动标记
+                pos = x0 + (i0 + p * k) * (self.cw + self.gap) - self.gap / 2
+                mx = slide(t, [(tw_, x0 + i0 * (self.cw + self.gap)), (tw_ + 0.33 * k, x0 + (i1 + 1) * (self.cw + self.gap) - self.gap)])
+                cv.poly([(mx - 12, self.y - self.ch / 2 - 30), (mx + 12, self.y - self.ch / 2 - 30), (mx, self.y - self.ch / 2 - 10)], YELLOW, a)
+        if self.deadline:
+            i, td, lab = self.deadline
+            ad = a * prog(t, td)
+            if ad > 0.003:
+                cx = x0 + (i + 1) * (self.cw + self.gap) - self.gap / 2
+                cv.rect(cx - 3, self.y - self.ch / 2 - 40, cx + 3, self.y + self.ch / 2 + 10, RED, ad, r=2)
+                w = text_width(lab, 'sans_b', 30) + 40
+                px = min(max(cx, x0 + w / 2), x0 + n * (self.cw + self.gap) - self.gap - w / 2)   # 胶囊对准红线，不出轴
+                cv.rect(px - w / 2, self.y + 96, px + w / 2, self.y + 146, RED, ad * 0.9, r=25)
+                cv.text(lab, px, self.y + 121, 30, 'sans_b', WHITE, ad, 'm', kind='comp')
+
+
+# ====================================================================== 8 SliderGauge
+class SliderGauge(Comp):
+    """滑杆量表：lo..hi 刻度，red=(阈值, 标签) 红线，value=[(时刻, 值), ...] 当前值滑动（数字滚动），超过红线变红。"""
+
+    def __init__(self, title, lo, hi, value, red=None, x=960, y=540, w=1200, unit='', ticks=5, t_in=None, out=None, dec=0):
+        self.title, self.lo, self.hi, self.value, self.red, self.x, self.y, self.w = title, lo, hi, value, red, x, y, w
+        self.unit, self.ticks, self.dec = unit, ticks, dec
+        self.t_in = t_in if t_in is not None else value[0][0]; self.out = out
+
+    def xp(self, v):
+        return self.x - self.w / 2 + (v - self.lo) / (self.hi - self.lo) * self.w
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0, x1, y = self.x - self.w / 2, self.x + self.w / 2, self.y
+        cv.text(self.title, self.x, y - 140, 40, 'sans_b', WHITE, a, 'm', shadow=0.5, kind='comp')
+        cv.rect(x0, y - 8, x1, y + 8, GREY, a * 0.45, r=8)
+        for k in range(self.ticks + 1):
+            v = self.lo + (self.hi - self.lo) * k / self.ticks; X = self.xp(v)
+            cv.rect(X - 1, y + 14, X + 1, y + 26, GREY, a * 0.8)
+            cv.text(fmt_num(v, self.dec), X, y + 50, 24, 'sans_m', GREY, a, 'm', kind='comp')
+        v = slide(t, self.value); X = self.xp(v)
+        over = self.red is not None and v >= self.red[0]
+        c = RED if over else GREEN
+        cv.rect(x0, y - 8, X, y + 8, c, a, r=8)
+        if self.red:
+            R = self.xp(self.red[0])
+            cv.rect(R - 2, y - 46, R + 2, y + 30, RED, a)
+            cv.text(self.red[1], R, y - 66, 28, 'sans_b', RED, a, 'm', shadow=0.5, kind='comp')
+        cv.circle((X, y), 18, WHITE, a); cv.circle((X, y), 18, c, a, stroke=4)
+        cv.text(fmt_num(v, self.dec) + self.unit, X, y + 96, 44, 'sans_k', YELLOW, a, 'm', shadow=0.5, kind='comp')
+
+
+# ====================================================================== 9 CompareTable
+class CompareTable(Comp):
+    """✓/× 对比表：cols=[列名...]，rows=[(项目, ['✓'|'×'|文字, ...], 时刻)]。"""
+
+    def __init__(self, cols, rows, x=960, y=520, w=1100, row_h=80, t_in=None, out=None, title=None):
+        self.cols, self.rows, self.x, self.y, self.w, self.rh, self.title = cols, rows, x, y, w, row_h, title
+        self.t_in = t_in if t_in is not None else rows[0][2]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.rows); h = (n + 1) * self.rh + 40
+        x0, y0 = self.x - self.w / 2, self.y - h / 2; x1 = x0 + self.w
+        cv.shadow(x0, y0, x1, y0 + h, a=0.4 * a); cv.rect(x0, y0, x1, y0 + h, DARK, a * 0.8, r=18)
+        lw = self.w * 0.38; cw = (self.w - lw) / len(self.cols)
+        if self.title: cv.text(self.title, x0 + 40, y0 + 20 + self.rh / 2, 34, 'sans_b', YELLOW, a, 'l', kind='comp')
+        for j, c in enumerate(self.cols):
+            cv.text(c, x0 + lw + cw * (j + 0.5), y0 + 20 + self.rh / 2, 34, 'sans_b', YELLOW, a, 'm', kind='comp')
+        y = y0 + 20 + self.rh * 1.5
+        for name, cells, tr in self.rows:
+            ar = a * prog(t, tr)
+            if ar > 0.003:
+                cv.rect(x0 + 30, y - self.rh / 2, x1 - 30, y - self.rh / 2 + 1.5, GREY, ar * 0.4)
+                cv.text(name, x0 + 40, y, 34, 'sans_m', WHITE, ar, 'l', kind='comp')
+                for j, c in enumerate(cells):
+                    X = x0 + lw + cw * (j + 0.5)
+                    if c in ('✓', '×'): tri_check(cv, X, y, 34, GREEN if c == '✓' else RED, ar, c)
+                    else: cv.text(c, X, y, 32, 'sans_b', WHITE, ar, 'm', kind='comp')
+            y += self.rh
+
+
+# ====================================================================== 10 CrossSection
+class CrossSection(Comp):
+    """剖面 / 流程示意：steps=[(名称, 说明, 时刻)]，横向圆角方块，箭头随下一步弧线生长；caption 默认“示意”。"""
+
+    def __init__(self, steps, x=960, y=520, w=1600, box_h=150, t_in=None, out=None, title=None, caption='示意', hi=None):
+        self.steps, self.x, self.y, self.w, self.bh, self.title, self.caption, self.hi = steps, x, y, w, box_h, title, caption, hi
+        self.t_in = t_in if t_in is not None else steps[0][2]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.steps); gap = 80; bw = (self.w - gap * (n - 1)) / n; x0 = self.x - self.w / 2
+        if self.title: cv.text(self.title, self.x, self.y - self.bh / 2 - 80, 40, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        if self.caption: cv.text(self.caption, x0 + self.w, self.y - self.bh / 2 - 80, 24, 'sans_m', GREY, a, 'r', kind='comp')
+        for i, (name, desc, ts) in enumerate(self.steps):
+            ai = a * prog(t, ts); bx = x0 + i * (bw + gap)
+            if i > 0:
+                p = arc(t, ts, 0.45)
+                if p > 0:
+                    ax0, ax1 = bx - gap + 12, bx - 12
+                    xe = ax0 + (ax1 - ax0) * p
+                    cv.line((ax0, self.y), (xe, self.y), YELLOW, a, 4)
+                    if p > 0.95: cv.poly([(ax1, self.y), (ax1 - 16, self.y - 11), (ax1 - 16, self.y + 11)], YELLOW, a)
+            if ai <= 0.003: continue
+            c = YELLOW if self.hi == i else CREAM
+            cv.rect(bx, self.y - self.bh / 2, bx + bw, self.y + self.bh / 2, c, ai * 0.95, r=16)
+            cv.text(name, bx + bw / 2, self.y, 36, 'sans_b', BLACK, ai, 'm', kind='comp')
+            if desc: cv.text(desc, bx + bw / 2, self.y + self.bh / 2 + 44, 28, 'sans_m', WHITE, ai, 'm', shadow=0.5, kind='comp')
+
+
+# ====================================================================== 11 QuoteCard
+def wrap(s, fname, size, max_w):
+    """按宽度换行（英文按词，中文按字）"""
+    words = s.split(' ') if ' ' in s and not any('一' <= ch <= '鿿' for ch in s) else list(s)
+    sep = ' ' if len(words) > 1 and ' ' in s else ''
+    lines, cur = [], ''
+    for w in words:
+        nxt = (cur + sep + w) if cur else w
+        if text_width(nxt, fname, size) > max_w and cur: lines.append(cur); cur = w
+        else: cur = nxt
+    if cur: lines.append(cur)
+    return lines
+
+
+class QuoteCard(Comp):
+    """大师原话卡：英文原句 + 中文翻译 + 出处（谁、年份、场合）。没有出处直接报错（不编造引语）。"""
+
+    def __init__(self, en, zh, who, source, t_in, t_zh=None, out=None, x=960, y=500, w=1400):
+        assert en and zh and who and source, 'QuoteCard 必须有英文原句、中文翻译、说话人和出处'
+        self.en, self.zh, self.who, self.src, self.t_in, self.t_zh, self.out = en, zh, who, source, t_in, t_zh or t_in + 0.6, out
+        self.x, self.y, self.w = x, y, w
+        self.le = wrap(en, 'corm_i', 46, w - 160); self.lz = wrap(zh, 'serif_b', 42, w - 160)
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        h = 100 + len(self.le) * 60 + 30 + len(self.lz) * 62 + 90
+        x0, y0 = self.x - self.w / 2, self.y - h / 2; x1 = x0 + self.w
+        cv.shadow(x0, y0, x1, y0 + h, a=0.45 * a); cv.rect(x0, y0, x1, y0 + h, DARK, a * 0.85, r=18)
+        cv.rect(x0 + 50, y0 + 50, x0 + 56, y0 + h - 50, YELLOW, a, r=3)
+        y = y0 + 80
+        for ln in self.le:
+            cv.text(ln, x0 + 90, y, 46, 'corm_i', WHITE, a, 'l', kind='comp'); y += 60
+        y += 30; az = a * prog(t, self.t_zh)
+        for ln in self.lz:
+            cv.text(ln, x0 + 90, y, 42, 'serif_b', WHITE, az, 'l', kind='comp'); y += 62
+        cv.text(f'—— {self.who}，{self.src}', x1 - 60, y0 + h - 50, 28, 'sans_m', GREY, az, 'r', kind='comp')
+
+
+# ====================================================================== 12 VerdictCard
+class VerdictCard(Comp):
+    """判据卡：items=[(判据名, 灯色 'green'|'yellow'|'red', 一句理由, 时刻)]，逐项亮灯。默认四项：护城河 / 定价权 / 资本回报 / 现金流。"""
+
+    def __init__(self, items, title='巴芒判据', x=960, y=520, w=1200, row_h=104, t_in=None, out=None):
+        self.items, self.title, self.x, self.y, self.w, self.rh = items, title, x, y, w, row_h
+        self.t_in = t_in if t_in is not None else items[0][3]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.items); h = 110 + n * self.rh + 30
+        x0, y0 = self.x - self.w / 2, self.y - h / 2; x1 = x0 + self.w
+        cv.shadow(x0, y0, x1, y0 + h, a=0.45 * a); cv.rect(x0, y0, x1, y0 + h, DARK, a * 0.85, r=18)
+        cv.text(self.title, x0 + 50, y0 + 60, 40, 'sans_b', YELLOW, a, 'l', kind='comp')
+        y = y0 + 110 + self.rh / 2
+        for name, c, why, ti in self.items:
+            on = prog(t, ti)
+            cv.circle((x0 + 80, y), 24, GREY, a * 0.35)
+            if on > 0:
+                cv.circle((x0 + 80, y), 36, col(c), a * on * 0.2)
+                cv.circle((x0 + 80, y), 24, col(c), a * on)
+            cv.text(name, x0 + 130, y, 38, 'sans_b', WHITE, a, 'l', kind='comp')
+            if why: cv.text(why, x0 + 340, y, 32, 'sans_m', WHITE, a * on, 'l', kind='comp')
+            y += self.rh
+
+
+# ====================================================================== 13 TitleCard / Headline / CarryTag
+class TitleCard(Comp):
+    """大字标题卡（命名 / 转折幕）：text 主标题（「」内的字标黄），sub 副标题。"""
+
+    def __init__(self, text, t_in, sub=None, t_sub=None, out=None, x=960, y=500, size=120):
+        self.text, self.sub, self.t_in, self.t_sub, self.out, self.x, self.y, self.size = text, sub, t_in, t_sub or t_in + 0.5, out, x, y, size
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        parts, buf, hl = [], '', False
+        for ch in self.text:
+            if ch in '「」':
+                if buf: parts.append((buf, hl))
+                buf = ''; hl = ch == '「'; continue
+            buf += ch
+        if buf: parts.append((buf, hl))
+        tw = sum(text_width(s, 'sans_k', self.size) for s, _ in parts); x = self.x - tw / 2
+        for s, h_ in parts:
+            cv.text(s, x, self.y, self.size, 'sans_k', YELLOW if h_ else WHITE, a, 'l', shadow=0.6, kind='comp')
+            x += text_width(s, 'sans_k', self.size)
+        if self.sub:
+            cv.text(self.sub, self.x, self.y + self.size * 0.95, 40, 'sans_b', GREY, a * prog(t, self.t_sub), 'm', shadow=0.5, kind='comp')
+
+
+class Headline(Comp):
+    """黄色结论大字（说到结论数字那一刻出现）"""
+
+    def __init__(self, text, t_in, x=960, y=260, size=72, out=None, color='yellow'):
+        self.s, self.t_in, self.x, self.y, self.size, self.out, self.c = text, t_in, x, y, size, out, color
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a > 0.003: cv.text(self.s, self.x, self.y, self.size, 'sans_k', col(self.c), a, 'm', shadow=0.6, kind='comp')
+
+
+class CarryTag(Comp):
+    """结论小牌：切回素材后，上一幕的结论缩成小牌留在画面右上（角标下方）"""
+
+    def __init__(self, text, t_in, out=None, x=1860, y=178):
+        self.s, self.t_in, self.out, self.x, self.y = text, t_in, out, x, y
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        w = text_width(self.s, 'sans_b', 30) + 36
+        cv.rect(self.x - w, self.y - 26, self.x, self.y + 26, DARK, a * 0.85, r=8)
+        cv.rect(self.x - w, self.y - 26, self.x, self.y + 26, YELLOW, a, r=8, stroke=2)
+        cv.text(self.s, self.x - w / 2, self.y, 30, 'sans_b', YELLOW, a, 'm', kind='comp')
+
+
+REGISTRY = dict(PriceTag=PriceTag, LedgerTable=LedgerTable, ProfitPool=ProfitPool, DotMatrix=DotMatrix, MapArc=MapArc,
+                Timeline=Timeline, SliderGauge=SliderGauge, CompareTable=CompareTable, CrossSection=CrossSection,
+                QuoteCard=QuoteCard, VerdictCard=VerdictCard, TitleCard=TitleCard, Headline=Headline, CarryTag=CarryTag)

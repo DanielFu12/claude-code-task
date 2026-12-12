@@ -1,0 +1,157 @@
+"""逐帧渲染：素材层 → 信息图层 → 包装层（章节牌、来源小字、字幕）→ 右上角标 brand.Hud → 片尾 BrandEnding。
+
+沿用仓库现有管线的做法（不开心视频/src/video.py）：float32 帧逐帧合成，每帧 Hud().draw(frame, t)，
+分块多进程喂给 ffmpeg（libx264），再按顺序拼接。分镜数据在 <集目录>/storyboard.py 的 build(T, F)。
+
+python3 kit/render.py EP stills OUTDIR 3.5 12 40 …   # 抽帧（PNG，含角标）
+python3 kit/render.py EP chunks 4                    # 全片 → EP/work/video.mp4（无音轨）+ work/audit/boxes_*.json
+"""
+import importlib.util, json, os, subprocess, sys
+import numpy as np, cv2
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from style import W, H, FPS, XFADE, cl, eo
+from canvas import Canvas
+from chrome import ChapterTag, Subtitle, SourceLabel, split_cues
+from media import Footage
+from voice import TL
+from ending import BrandEnding
+from brand import Hud
+
+XF = 0.3     # 镜头之间叠化（不掉黑）
+
+
+def load_storyboard(ep):
+    spec = importlib.util.spec_from_file_location('storyboard', os.path.join(ep, 'storyboard.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
+
+
+def make_cues(T):
+    cues = []
+    for l in T.d['lines']:
+        parts = split_cues(l['text'])
+        for j, (s, k) in enumerate(parts):
+            t0 = l['ct'][k]
+            t1 = l['ct'][parts[j + 1][1]] if j + 1 < len(parts) else l['end']
+            cues.append([s, t0, t1])
+    for a, b in zip(cues, cues[1:]):          # 每条至少 0.6 秒；停顿里最多多留 0.4 秒；下一条出现前 0.1 秒收掉
+        a[2] = min(max(a[2], a[1] + 0.6) + 0.4, b[1] - 0.1)
+    if cues: cues[-1][2] += 0.4
+    return [tuple(c) for c in cues]
+
+
+class Film:
+    def __init__(self, ep):
+        self.ep = ep
+        self.T = TL(ep); self.F = Footage(ep)
+        sb = load_storyboard(ep)
+        self.plan = sb.build(self.T, self.F)
+        self.shots = self.plan['shots']; self.end = self.plan['end']
+        self.overlays = self.plan.get('overlays', [])      # 跨镜头的组件（如说到价格后跨两个镜头留着的价格牌），必须自带 out
+        for c in self.overlays: assert c.out is not None, '跨镜头组件必须写 out'
+        self.dur = self.end + BrandEnding.DUR
+        for i, s in enumerate(self.shots):
+            for c in s.get('comps', []):
+                if c.out is None and i + 1 < len(self.shots): c.out = s['t1'] - XFADE
+            assert s['kind'] in ('footage', 'infographic', 'title'), f"镜头 {i} 类型只能是 footage / infographic / title：{s['kind']}"
+            if s['kind'] == 'footage':
+                assert s.get('label'), f'素材镜头 {i} 缺来源标注'
+                assert self.F.meta[s['clip']].get('use') != 'blur_only', f"素材 {s['clip']} 只许作虚化底（media.json use=blur_only），镜头 {i} 不能清晰使用"
+                s['_label'] = SourceLabel(s['label'])
+        self.tag = ChapterTag(self.plan['chapters'], t_end=self.end - XFADE)
+        self.sub = Subtitle(make_cues(self.T))
+        self.hud = Hud()
+        self.ending = None
+        self.slow = [(i, s['clip'], s.get('speed', 1.0)) for i, s in enumerate(self.shots) if s.get('speed', 1.0) < 0.62]
+        self.overrun = set()
+
+    # ------------------------------------------------ 素材层
+    def weight(self, i, t):
+        s = self.shots[i]
+        a = 1.0 if i == 0 else cl((t - (s['t0'] - XF / 2)) / XF)
+        b = 1.0 if i == len(self.shots) - 1 else cl(((s['t1'] + XF / 2) - t) / XF)
+        return min(a, b)
+
+    def base(self, s, t):
+        sec = s.get('at', 0.0) + (t - s['t0']) * s.get('speed', 1.0)
+        L = self.F.length(s['clip']) - 1 / FPS
+        if s['kind'] != 'footage':                                 # 虚化底：原速往返播放（看不出接缝，也不放慢）
+            k = int(sec // L); sec = sec % L
+            if k % 2: sec = L - sec
+        elif sec > L:
+            self.overrun.add(self.shots.index(s)); sec = L          # 实拍不够长：停在最后一帧（audit 报错）
+        img = self.F.frame(s['clip'], sec)
+        if s['kind'] != 'footage': img = Footage.blur_dark(img, s.get('dark', 0.5))
+        return img
+
+    def compose(self, t, hud=True):
+        if t >= self.end:
+            if self.ending is None:
+                self.ending = BrandEnding(self.compose(self.end - 1 / FPS, hud=False)[0], self.end)
+            fr = self.ending.render(t)
+            cv = Canvas(fr, t)
+            if hud: self.hud.draw(fr, t, self.ending.hud_alpha(t))
+            return fr, cv
+        act = [(i, self.weight(i, t)) for i, s in enumerate(self.shots) if s['t0'] - XF / 2 <= t < s['t1'] + XF / 2]
+        act = [(i, w) for i, w in act if w > 0]
+        fr = np.zeros((H, W, 3), np.float32); tot = sum(w for _, w in act) or 1
+        for i, w in act: fr += self.base(self.shots[i], t) * (w / tot)
+        cv = Canvas(fr, t)
+        for i, w in act:                                         # 信息图层
+            for c in self.shots[i].get('comps', []): c.draw(cv, t)
+        for c in self.overlays: c.draw(cv, t)
+        for i, w in act:                                         # 来源小字
+            s = self.shots[i]
+            if '_label' in s: s['_label'].draw(cv, t, w)
+        self.tag.draw(cv, t)
+        self.sub.draw(cv, t)
+        if t < 0.4: fr *= eo(t / 0.4)
+        if hud: self.hud.draw(fr, t)
+        return fr, cv
+
+
+def to8(fr):
+    return (np.clip(fr, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def stills(ep, out, ts):
+    f = Film(ep); os.makedirs(out, exist_ok=True)
+    for tt in ts:
+        fr, _ = f.compose(float(tt))
+        cv2.imwrite(os.path.join(out, 'f_%07.2f.png' % float(tt)), to8(fr)[..., ::-1])
+
+
+def chunk(ep, f0, f1, out, boxes_out):
+    f = Film(ep); boxes = []
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    for i in range(f0, f1):
+        t = i / FPS
+        fr, cv = f.compose(t)
+        if i % (FPS // 4) == 0 and t < f.end: boxes.append([round(t, 3), [list(b[:6]) for b in cv.boxes]])
+        p.stdin.write(to8(fr).tobytes())
+    p.stdin.close(); p.wait()
+    json.dump(boxes, open(boxes_out, 'w'), ensure_ascii=False)
+
+
+def chunks(ep, n):
+    f = Film(ep); N = int(round(f.dur * FPS))
+    work = os.path.join(ep, 'work'); os.makedirs(os.path.join(work, 'segs'), exist_ok=True); os.makedirs(os.path.join(work, 'audit'), exist_ok=True)
+    step = (N + n - 1) // n; ps = []; segs = []
+    for k in range(n):
+        seg = os.path.join(work, 'segs', f'seg{k}.mp4'); segs.append(seg)
+        ps.append(subprocess.Popen([sys.executable, os.path.abspath(__file__), ep, '_chunk', str(k * step), str(min(N, (k + 1) * step)), seg,
+                                    os.path.join(work, 'audit', f'boxes_{k}.json')], env=dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')))
+    for p in ps:
+        if p.wait() != 0: raise SystemExit('chunk failed')
+    lst = os.path.join(work, 'segs', 'list.txt')
+    open(lst, 'w').write(''.join(f"file '{os.path.abspath(s)}'\n" for s in segs))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', os.path.join(work, 'video.mp4')], check=True)
+    json.dump(dict(dur=f.dur, end=f.end, frames=N), open(os.path.join(work, 'render.json'), 'w'))
+    print('video', os.path.join(work, 'video.mp4'), round(f.dur, 2), 's')
+
+
+if __name__ == '__main__':
+    ep, mode = sys.argv[1], sys.argv[2]
+    if mode == 'stills': stills(ep, sys.argv[3], sys.argv[4:])
+    elif mode == 'chunks': chunks(ep, int(sys.argv[3]))
+    elif mode == '_chunk': chunk(ep, int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6])

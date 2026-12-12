@@ -1,0 +1,114 @@
+{
+ "clips": {
+  "stall_bowls": {
+   "src": "work/src_dl/coldnoodle.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Making_hot_and_sour_cold_noodles_(20240709).webm",
+   "title": "Making hot and sour cold noodles (20240709)",
+   "author": "驭龙飞车手",
+   "license": "CC BY 4.0",
+   "in": 0.5,
+   "out": 7.5,
+   "crop": [
+    0,
+    180,
+    1600,
+    1080
+   ],
+   "label": "实拍 · 维基共享资源 驭龙飞车手",
+   "quality": "1080p 源，裁切后放大 1.2 倍",
+   "notes": "凉面摊配料特写；裁掉画面顶部冰柜上的品牌贴标；无字幕、无台标"
+  },
+  "stall_cucumber": {
+   "src": "work/src_dl/coldnoodle.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Making_hot_and_sour_cold_noodles_(20240709).webm",
+   "title": "Making hot and sour cold noodles (20240709)",
+   "author": "驭龙飞车手",
+   "license": "CC BY 4.0",
+   "in": 19.0,
+   "out": 27.0,
+   "crop": [
+    0,
+    340,
+    1280,
+    1060
+   ],
+   "label": "实拍 · 维基共享资源 驭龙飞车手",
+   "quality": "1080p 源，裁切后放大 1.5 倍",
+   "notes": "店员取黄瓜；裁掉右上冰柜贴标；左上粉色袋子上的字不可读；【只作虚化底】画面里有印字包装袋（疑似商品品牌），清晰镜头不用这一段",
+   "use": "blur_only"
+  },
+  "stall_worker": {
+   "src": "work/src_dl/coldnoodle.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Making_hot_and_sour_cold_noodles_(20240709).webm",
+   "title": "Making hot and sour cold noodles (20240709)",
+   "author": "驭龙飞车手",
+   "license": "CC BY 4.0",
+   "in": 62.0,
+   "out": 74.0,
+   "crop": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "label": "实拍 · 维基共享资源 驭龙飞车手",
+   "quality": "1080p 源，裁切后放大 1.5 倍",
+   "notes": "店员在后台备料（背影，不露脸）；裁掉右下冰柜贴标；左上霓虹招牌不可读；【只作虚化底】画面里有印字包装袋（疑似商品品牌），清晰镜头不用这一段",
+   "use": "blur_only"
+  },
+  "stall_tub": {
+   "src": "work/src_dl/coldnoodle.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Making_hot_and_sour_cold_noodles_(20240709).webm",
+   "title": "Making hot and sour cold noodles (20240709)",
+   "author": "驭龙飞车手",
+   "license": "CC BY 4.0",
+   "in": 128.0,
+   "out": 136.0,
+   "crop": [
+    700,
+    480,
+    1767,
+    1080
+   ],
+   "label": "实拍 · 维基共享资源 驭龙飞车手",
+   "quality": "1080p 源，裁切后放大 1.8 倍（偏软）",
+   "notes": "凉面大盆与调料碗；裁掉上方冰柜品牌贴标"
+  },
+  "stall_sauce": {
+   "src": "work/src_dl/coldnoodle.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Making_hot_and_sour_cold_noodles_(20240709).webm",
+   "title": "Making hot and sour cold noodles (20240709)",
+   "author": "驭龙飞车手",
+   "license": "CC BY 4.0",
+   "label": "实拍 · 维基共享资源 驭龙飞车手",
+   "in": 40.0,
+   "out": 48.0,
+   "crop": [
+    520,
+    480,
+    1587,
+    1080
+   ],
+   "quality": "1080p 源，裁切后放大 1.8 倍，略软",
+   "notes": "酱料碗、辣椒油与长柄勺；裁切框避开左上印字包装袋和右上冰柜贴标（逐帧粉色检测 + 抽帧目检）"
+  },
+  "stall_ladle": {
+   "src": "work/src_dl/coldnoodle.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Making_hot_and_sour_cold_noodles_(20240709).webm",
+   "title": "Making hot and sour cold noodles (20240709)",
+   "author": "驭龙飞车手",
+   "license": "CC BY 4.0",
+   "label": "实拍 · 维基共享资源 驭龙飞车手",
+   "in": 150.0,
+   "out": 158.0,
+   "crop": [
+    420,
+    480,
+    1487,
+    1080
+   ],
+   "quality": "1080p 源，裁切后放大 1.8 倍，略软",
+   "notes": "同一摊位另一时段的酱料碗；裁切框避开包装袋与冰柜贴标"
+  }
+ }
+}
