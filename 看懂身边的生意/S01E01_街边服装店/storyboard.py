@@ -99,7 +99,7 @@ def build(T, F):
     t = WT('L23', '所以')
     foot('gd_seated', c[22], t, comps=[CarryTag('老板到手 ¥10,700', c[22] + 0.2)])
     info('gd_redrack', t, c[23], [
-        Headline('¥10,700 ≈ 老板自己的工资', WT('L23', '其实就是'), y=470, size=72),
+        Headline('¥10,700 ≈ 老板自己的工资', WT('L23', '一万零七百'), y=470, size=72),
         Headline('装修费还没算进来', WT('L23', '装修'), y=600, size=48, color='white'),
     ], at=3.0, kind='title', dark=0.42)
     foot('gd_lane2', c[23], c[24], at=0.8, comps=[CarryTag('看上去过得去，但有两个危险', WT('L24', '藏着'))])
@@ -111,7 +111,7 @@ def build(T, F):
             ('房租', 12000, WT('L26', '房租')),
             ('店员工资', 5800, WT('L26', '店员工资')),
             ('水电、网费和杂费', 1500, WT('L26', '水电杂费')),
-        ], total=('合计', 19300, WT('L26', '一万九千三')), x=960, y=470, w=900, fmt=MONEY, t_in=WT('L25', '这三项')),
+        ], total=('合计', 19300, WT('L26', '一万九千三')), x=960, y=470, w=900, fmt=MONEY, t_in=c[24] + 0.3),
     ], at=2.0)
     foot('gd_waiting', t27, c[27], at=0.7, comps=[CarryTag('每月 ¥19,300：卖多卖少都得付 → 固定成本', t27 + 0.2)])
     foot('gd_bundles', c[27], c[28], comps=[CarryTag('货本：卖多少进多少 → 变动成本', WT('L28', '变动成本'))])
