@@ -1,0 +1,390 @@
+{
+ "clips": {
+  "gd_gate": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 6.0,
+   "out": 12.0,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源缩到 1080p",
+   "notes": "高第街街口牌坊（街名，不是店名）；后面的铺面卷帘门看不清字；F01 / F21"
+  },
+  "gd_walk": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 25.0,
+   "out": 32.0,
+   "crop": [
+    960,
+    1120,
+    2810,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部，近原生 1080p",
+   "notes": "街中货摊、行人背影；裁掉上半部店招；F01 / F02"
+  },
+  "gd_cardboard": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 255.0,
+   "out": 262.0,
+   "crop": [
+    1300,
+    1120,
+    3150,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部",
+   "notes": "搬运工抱着压平的纸箱走过；“仟威服饰”店招在裁切线以上；F09 / F20"
+  },
+  "gd_racks": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 268.0,
+   "out": 272.5,
+   "crop": [
+    1990,
+    1120,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部",
+   "notes": "档口货架、纸箱、手写价签；裁掉上方店招；273.5 秒后人体模特穿的裤子上有印字，截止到 273.5；F02 / F19"
+  },
+  "gd_packing": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 328.0,
+   "out": 334.0,
+   "crop": [
+    0,
+    1250,
+    1618,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部，放大 1.19 倍",
+   "notes": "店员在门口整理纸箱、旁边衣架；4 秒后镜头扫过一处拉下的卷帘门（可作 F03“关着的门”，不配“倒闭”旁白）；裁切下移，避开右上蓝色店招；F09 / F19 / F03"
+  },
+  "gd_colorracks": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 335.0,
+   "out": 341.0,
+   "crop": [
+    1990,
+    1120,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部",
+   "notes": "门口挂满彩色衣服的档口、两位顾客；F02 / F05"
+  },
+  "gd_quiet": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 393.0,
+   "out": 400.0,
+   "crop": [
+    0,
+    1120,
+    1850,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部",
+   "notes": "街边货摊与行人，人不算多；只配“人少一些”的旁白，不配“倒闭”；F14 部分"
+  },
+  "gd_arch_end": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 445.0,
+   "out": 452.0,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源缩到 1080p",
+   "notes": "街尾牌坊、围挡公益标语；收尾回到开场；F21"
+  },
+  "gz_mall": {
+   "src": "work/src_dl/cm2.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China,_Guangzhou_Metro_Station,_GuangZhou_Underground_Station_Shopping_Mall_at_Rush_Hour.webm",
+   "title": "Walking China, Guangzhou Metro Station, GuangZhou Underground Station Shopping Mall at Rush Hour",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 282.0,
+   "out": 296.0,
+   "crop": [
+    0,
+    90,
+    1700,
+    1046
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源，裁切后放大 1.13 倍",
+   "notes": "广州地铁站地下商业通道的人流；裁掉右侧灯箱广告；F17"
+  },
+  "nj_street": {
+   "src": "work/src_dl/cm5.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China_-_A_Short_Stroll_Along_Nanjing_Road,_THE_Most_Famous_Shopping_Street_in_Shanghai.webm",
+   "title": "Walking China - A Short Stroll Along Nanjing Road, THE Most Famous Shopping Street in Shanghai",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 145.0,
+   "out": 157.0,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源（原片 2160p）",
+   "notes": "雨天的南京路步行街远景，店招远、看不清；F17 / 06 章“客流去哪”"
+  },
+  "wh_crowd": {
+   "src": "work/src_dl/cm0.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China_-_Riding_Wuhan_Subway_to_Jiang_Han_Road_Shopping_Street_-_Wuhan_Metro_Ride.webm",
+   "title": "Walking China - Riding Wuhan Subway to Jiang Han Road Shopping Street - Wuhan Metro Ride",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 980.0,
+   "out": 992.0,
+   "crop": [
+    760,
+    560,
+    1920,
+    1213
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源，裁切后放大 1.66 倍",
+   "notes": "武汉江汉路夜间步行街人流；裁掉左上快餐品牌招牌；F17"
+  },
+  "mk_buyclothes": {
+   "src": "work/src_dl/mk_1384.mp4",
+   "url": "https://mixkit.co/free-stock-video/person-buying-clothes-1384/",
+   "title": "Person buying clothes",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 8.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "欧美门店，画面很暗；外套背后有印字，清晰使用要裁；只作店内虚化底（F05）",
+   "use": "blur_only"
+  },
+  "mk_unbox_clothes": {
+   "src": "work/src_dl/mk_42134.mp4",
+   "url": "https://mixkit.co/free-stock-video/couple-taking-clothes-out-of-a-box-42134/",
+   "title": "Couple taking clothes out of a box",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.5,
+   "crop": [
+    0,
+    560,
+    1080,
+    1168
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "竖版 1080×1920，裁 16:9 后放大 1.78 倍",
+   "notes": "从快递箱里往外拿衣服（箱内仰拍）；网购到货；F10 / F16 替代"
+  },
+  "mk_tape_box": {
+   "src": "work/src_dl/mk_42131.mp4",
+   "url": "https://mixkit.co/free-stock-video/closing-a-box-with-duct-tape-42131/",
+   "title": "Closing a box with duct tape",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 9.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "胶带枪封箱特写；F15"
+  },
+  "mk_seal_box": {
+   "src": "work/src_dl/mk_42137.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-two-people-sealing-a-package-with-tape-42137/",
+   "title": "Hands of two people sealing a package with tape",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 12.5,
+   "crop": [
+    0,
+    1000,
+    1080,
+    1608
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "竖版，裁 16:9 后放大 1.78 倍",
+   "notes": "双手按胶带封箱；箱子印的“TAPA”是西语“盖子”，不是品牌；F15"
+  },
+  "mk_courier_stack": {
+   "src": "work/src_dl/mk_31346.mp4",
+   "url": "https://mixkit.co/free-stock-video/courier-worker-preparing-boxes-on-a-loading-truck-31346/",
+   "title": "Courier worker preparing boxes on a loading truck",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 11.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员码放纸箱，箱上是通用条码面单；F15"
+  },
+  "mk_courier_dolly": {
+   "src": "work/src_dl/mk_31998.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-loading-packages-on-dolly-31998/",
+   "title": "Man loading packages on dolly",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 6.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员把箱子搬上推车；F15"
+  },
+  "mk_parcel_clerk": {
+   "src": "work/src_dl/mk_31138.mp4",
+   "url": "https://mixkit.co/free-stock-video/parcel-clerk-with-a-package-on-a-dolly-31138/",
+   "title": "Parcel clerk with a package on a dolly",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员推车离开；F15"
+  },
+  "mk_courier_walk": {
+   "src": "work/src_dl/mk_31136.mp4",
+   "url": "https://mixkit.co/free-stock-video/delivery-man-looking-for-an-address-on-the-street-31136/",
+   "title": "Delivery man looking for an address on the street",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 8.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员抱箱子边看手机边找地址（欧美街道）；F15"
+  },
+  "mk_receive_parcel": {
+   "src": "work/src_dl/mk_31297.mp4",
+   "url": "https://mixkit.co/free-stock-video/woman-at-the-door-of-her-house-receives-a-parcel-31297/",
+   "title": "Woman at the door of her house receives a parcel",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "门口签收快递；F16 替代（网购到家）"
+  },
+  "mk_open_parcel": {
+   "src": "work/src_dl/mk_31274.mp4",
+   "url": "https://mixkit.co/free-stock-video/mother-and-daughter-opening-a-package-received-in-the-mail-31274/",
+   "title": "Mother and daughter opening a package received in the mail",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 4.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "母女拆快递；5.5 秒后拿出印字玩具盒，只用 4.8 秒以前"
+  },
+  "mk_denim": {
+   "src": "work/src_dl/mk_34500.mp4",
+   "url": "https://mixkit.co/free-stock-video/close-view-of-denim-fabric-texture-34500/",
+   "title": "Close view of denim fabric texture",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 8.8,
+   "crop": [
+    0,
+    656,
+    1080,
+    1264
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "竖版，裁 16:9 后放大 1.78 倍",
+   "notes": "牛仔布纹理；可作衣服来源 / 布料的过场或虚化底"
+  },
+  "mk_sewing": {
+   "src": "work/src_dl/mk_51012.mp4",
+   "url": "https://mixkit.co/free-stock-video/closeup-of-a-sewing-needle-stitching-an-orange-fabric-51012/",
+   "title": "Closeup of a sewing needle stitching an orange fabric",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.2,
+   "out": 4.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "缝纫针特写；F12（衣服从工厂来）"
+  },
+  "mk_loom": {
+   "src": "work/src_dl/mk_4480.mp4",
+   "url": "https://mixkit.co/free-stock-video/a-mexican-person-weaving-a-cloth-on-a-large-loom-4480/",
+   "title": "A person weaving a cloth on a large loom",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 1.0,
+   "out": 22.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "手工织布机；F12 备选，偏手工作坊，慎用"
+  },
+  "gd_bargain": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 275.0,
+   "out": 277.4,
+   "crop": [
+    1990,
+    1250,
+    3608,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部，放大 1.19 倍",
+   "notes": "货摊上的红色促销牌（“出口订单”“质量好 穿过就知道”“X 元一件”），手写 / 打印的价牌，不是品牌；F13 部分替代（特价牌，不是“5 折”牌）"
+  }
+ }
+}
