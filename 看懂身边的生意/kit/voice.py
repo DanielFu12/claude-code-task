@@ -24,10 +24,17 @@ def synth(ep):
     full = ''.join(l[2] for l in S.LINES)
     mp3 = os.path.join(work, 'voice.mp3'); aj = os.path.join(work, 'voice_align.json')
     if not os.path.exists(mp3):
-        os.environ.setdefault('TTS_LEDGER', os.path.join(work, 'tts_usage.tsv'))
+        import tts as _tts
+        _tts.LEDGER = os.path.join(work, 'tts_usage.tsv')
         words = tts_synth(full, mp3, tag='voice:' + os.path.basename(os.path.abspath(ep)), **getattr(S, 'TTS_EXTRA', {}))
+        # 服务偶尔只返回前一段的逐字时间（音频是完整的）：覆盖不全就报错，删 work/voice.mp3 重合成
+        said = sum(len(w.strip()) for w, _, _ in words if w.strip() not in '，。？！、：；')
+        need = sum(1 for c in full if c not in '，。？！、：；“”《》')
+        if said < need * 0.98:
+            os.rename(mp3, mp3 + '.bad')
+            raise SystemExit(f'逐字时间只覆盖 {said}/{need} 字，已把音频改名为 voice.mp3.bad，请重跑')
         json.dump(words, open(aj, 'w'), ensure_ascii=False)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-ar', '48000', '-ac', '1', os.path.join(work, 'voice.wav')], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-ar', '48000', '-ac', '1', os.path.join(work, 'voice_raw.wav')], check=True)
     build_timeline(ep)
 
 
@@ -49,14 +56,29 @@ def build_timeline(ep):
     t_char = list(np.interp(range(len(full)), idx, [t_char[i] for i in idx]))
     lines = []; o = 0
     for lid, ch, txt, src in S.LINES:
-        ct = [round(t_char[o + i] + LEAD, 3) for i in range(len(txt))]
-        end = max(e for (w, s, e) in words if s <= t_char[o + len(txt) - 1] + 0.01) + LEAD
-        lines.append(dict(id=lid, ch=ch, text=txt, src=src, start=ct[0], end=round(end, 3), ct=ct)); o += len(txt)
+        ct = [t_char[o + i] for i in range(len(txt))]
+        end = max(e for (w, s, e) in words if s <= t_char[o + len(txt) - 1] + 0.01)
+        lines.append(dict(id=lid, ch=ch, text=txt, src=src, start=ct[0], end=end, ct=ct)); o += len(txt)
+    # 呼吸停顿（script.py 的 PAUSES = {句号: 秒}）：在这句和下一句之间的停顿中点插入静音，只加留白、不改语速
+    import soundfile as sf
+    raw, sr = sf.read(os.path.join(work, 'voice_raw.wav'))
+    pauses = getattr(S, 'PAUSES', {}); segs = []; prev = 0; shift = 0.0; cuts = []
+    for k, l in enumerate(lines):
+        l['start'] += shift + LEAD; l['end'] += shift + LEAD; l['ct'] = [round(c + shift + LEAD, 3) for c in l['ct']]
+        l['start'] = round(l['start'], 3); l['end'] = round(l['end'], 3)
+        add = pauses.get(l['id'], 0.0)
+        if add and k + 1 < len(lines):
+            cut = (l['end'] - shift - LEAD + lines[k + 1]['start']) / 2       # 原始音频里的停顿中点
+            i = int(round(cut * sr)); segs += [raw[prev:i], np.zeros(int(round(add * sr)))]; prev = i
+            cuts.append((l['id'], round(cut + shift + LEAD, 3), add)); shift += add
+    segs.append(raw[prev:])
+    assert set(pauses) <= {l['id'] for l in lines}, '呼吸停顿里有不存在的句号'
+    sf.write(os.path.join(work, 'voice.wav'), np.concatenate(segs).astype(np.float32), sr, subtype='PCM_24')
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
                                 os.path.join(work, 'voice.wav')], capture_output=True, text=True).stdout)
-    tl = dict(lead=LEAD, voice_dur=dur, lines=lines, miss_tokens=miss)
+    tl = dict(lead=LEAD, voice_dur=dur, lines=lines, miss_tokens=miss, pauses=cuts, pause_total=round(shift, 2))
     json.dump(tl, open(os.path.join(work, 'timeline.json'), 'w'), ensure_ascii=False, indent=1)
-    print('timeline', len(lines), 'lines; voice', round(dur, 2), 's; unmatched tokens', miss)
+    print('timeline', len(lines), 'lines; voice', round(dur, 2), 's; unmatched tokens', miss, '; pauses +%.1fs' % shift)
 
 
 class TL:
@@ -91,9 +113,9 @@ def check(ep):
     import difflib
     r = difflib.SequenceMatcher(None, a, b).ratio()
     tl = json.load(open(os.path.join(work, 'timeline.json')))
-    span = tl['lines'][-1]['end'] - tl['lines'][0]['start']
+    span = tl['lines'][-1]['end'] - tl['lines'][0]['start'] - tl.get('pause_total', 0)
     n = len(b)
-    print(f'逐字一致率 {r:.4f}；正文 {n} 字；开口到收尾 {span:.1f} 秒；语速 {n / span * 60:.0f} 字/分钟（含句间停顿）')
+    print(f'逐字一致率 {r:.4f}；正文 {n} 字；开口到收尾 {span:.1f} 秒；语速 {n / span * 60:.0f} 字/分钟（含合成时的句间停顿，不含后加的呼吸停顿 {tl.get("pause_total", 0)} 秒）')
     if r < 0.999:
         for op in difflib.SequenceMatcher(None, a, b).get_opcodes():
             if op[0] != 'equal': print('  差异', op, a[op[1]:op[2]], '→', b[op[3]:op[4]])

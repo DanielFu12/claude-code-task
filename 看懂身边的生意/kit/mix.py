@@ -5,6 +5,10 @@ python3 kit/mix.py EP            # 需要先有 EP/work/voice.wav（kit/voice.py
 做法（系列 CLAUDE.md 第五、七节；冲突表 C7）：
   · 旁白保持干声：只做 80 Hz 高通，不加混响、不垫噪底；从 voice.LEAD 秒开口（与字幕、画面时间轴一致）。
   · 配乐：分镜 plan['music'] 指定的授权曲目；说话时比旁白低约 11 LU，句间停顿超过 0.8 秒时放开 4 dB；
+    多曲目时 plan['music'] = dict(segments=[...], energy=[(时刻, dB)], hits=[...])：每段一首，从 cue 时刻起让该曲的
+    第一拍落在切点上（first_beat），align_end 让曲子的自然结尾对齐正片结尾；不循环（不够长直接报错）；
+    能量曲线 energy 按关键帧线性插值叠加；hits 里的 drop 在旁白落点后让配乐抽空一拍；配乐 1.5–4 kHz 让出 3 dB 给人声；
+    能量曲线画成 EP/docs/配乐能量曲线.png。
     正片结尾前 1.5 秒淡出，片尾接 brand/outro_sting.wav（与 brand/outro.py 画面逐拍对齐），
     sting 的响度对齐正片最后 20 秒、低 1 dB（与 brand/outro.py build_audio 相同做法）。
   · 整片 −16 LUFS；真峰用 4 倍过采样估计，超出就用前视限幅器压，目标 −2.0 dBTP（给 AAC 编码留 0.5 dB 余量）；
@@ -64,6 +68,93 @@ def envelope(T, n, t_shift=0.0):
     return uniform_filter1d(g, k)
 
 
+def peaking(y, f0, gain_db, q):
+    """RBJ 峰值均衡（双二阶）"""
+    A = 10 ** (gain_db / 40); w = 2 * np.pi * f0 / SR; al = np.sin(w) / (2 * q)
+    b = np.array([1 + al * A, -2 * np.cos(w), 1 - al * A]); a = np.array([1 + al / A, -2 * np.cos(w), 1 - al / A])
+    from scipy.signal import lfilter
+    return lfilter(b / a[0], a / a[0], y, axis=0)
+
+
+def audible_end(m, rel_db=-30):
+    """曲子真正响到哪里（去掉结尾的静音 / 混响尾巴）：100 毫秒 RMS 高于峰值 rel_db 的最后一刻"""
+    hop = SR // 10; k = len(m) // hop
+    r = np.sqrt((m[:k * hop] ** 2).mean(1).reshape(k, hop).mean(1)) + 1e-12
+    db = 20 * np.log10(r); idx = np.where(db > db.max() + rel_db)[0]
+    return (idx[-1] + 1) * hop
+
+
+def keyframes(t, keys):
+    ts, vs = zip(*keys)
+    return np.interp(t, ts, vs)
+
+
+def music_segments(ep, mu, T, i_end, L_voice, meter):
+    """多曲目配乐 → (配乐, 逐样本增益 dB, 段落信息)"""
+    music = np.zeros((i_end, 2)); info = []
+    for sg in mu['segments']:
+        m = load(os.path.join(ep, sg['file']))
+        t_until = min(sg['until'], i_end / SR)
+        if 'align_end' in sg:                                     # 自然结尾对齐
+            e = audible_end(m); at = sg.get('at', t_until - e / SR)
+            src = e / SR - (sg['align_end'] - at)
+        else:
+            at = sg['cue'] - (sg.get('first_beat', 0.0) - sg.get('src', 0.0)) if 'cue' in sg else sg.get('at', 0.0)
+            src = sg.get('src', 0.0)
+        i0 = int(round(max(at, 0) * SR)); s0 = int(round((src + max(0, -at)) * SR)); n = int(round(t_until * SR)) - i0
+        assert s0 >= 0 and s0 + n <= len(m), f"{sg['file']} 不够长：需要 {n / SR:.1f}s（从 {src:.1f}s 起），曲长 {len(m) / SR:.1f}s——配乐不循环"
+        x = m[s0:s0 + n].copy()
+        fi, fo = int(sg.get('fade_in', 0.4) * SR), int(sg.get('fade_out', 1.5) * SR)
+        if fi: x[:fi] *= (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fi)))[:, None]
+        if fo: x[-fo:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo)))[:, None]
+        L = meter.integrated_loudness(x[fi:len(x) - fo] if len(x) - fi - fo > 3 * SR else x)
+        x *= 10 ** ((L_voice - VOICE_OVER_MUSIC - L) / 20)        # 每首单独校到“旁白 − 11 LU”
+        music[i0:i0 + n] += x
+        info.append(dict(file=sg['file'], start=round(at, 2), end=round(t_until, 2), src=round(src, 2), credit=sg.get('credit', '')))
+    music = peaking(music, 2500, -3.0, 0.8)                        # 1.5–4 kHz 给人声让位
+    t = np.arange(i_end) / SR
+    g = envelope(T, i_end)
+    if mu.get('energy'): g = g + keyframes(t, mu['energy'])
+    for h in mu.get('hits', []):
+        if h['kind'] == 'drop':                                    # 旁白落点后抽空：50 毫秒压下去，dur 后 0.4 秒回来
+            d = np.full(i_end, 0.0)
+            d[(t >= h['t']) & (t < h['t'] + h['dur'])] = -h.get('depth', 14.0)
+            d = uniform_filter1d(d, int(0.05 * SR))
+            rel = (t >= h['t'] + h['dur']) & (t < h['t'] + h['dur'] + 0.4)
+            d[rel] = -h.get('depth', 14.0) * (1 - (t[rel] - h['t'] - h['dur']) / 0.4)
+            g = g + d
+    return music, g, info
+
+
+def plot_energy(ep, plan, g, info):
+    """能量曲线图（PIL 直接画）：设计曲线（橙）+ 实际配乐增益（蓝，含闪避与卡点）+ 章节线 + 曲目条"""
+    from PIL import Image, ImageDraw, ImageFont
+    from style import font_path
+    Wd, Hd, L, R, Tp, B = 1800, 520, 70, 30, 50, 70
+    im = Image.new('RGB', (Wd, Hd), 'white'); d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(font_path('sans_m'), 16); fb = ImageFont.truetype(font_path('sans_b'), 20)
+    dur = len(g) / SR; lo, hi = -18.0, 8.0
+    X = lambda t: L + t / dur * (Wd - L - R); Y = lambda v: Tp + (hi - v) / (hi - lo) * (Hd - Tp - B)
+    d.text((L, 12), '配乐能量曲线（橙：设计）与实际增益（蓝：含说话闪避、停顿放开、卡点）　0 dB = 说话时“旁白 − 11 LU”', font=fb, fill='black')
+    for v in range(-15, 9, 5):
+        d.line([(L, Y(v)), (Wd - R, Y(v))], fill='#e5e5e5'); d.text((10, Y(v) - 9), f'{v:+d} dB', font=f, fill='#666')
+    for tt in range(0, int(dur) + 1, 30): d.text((X(tt) - 10, Hd - B + 30), f'{tt}s', font=f, fill='#666')
+    for c in plan['chapters']:
+        d.line([(X(c['t0']), Tp), (X(c['t0']), Hd - B)], fill='#999'); d.text((X(c['t0']) + 4, Tp + 2), f"{c['no']} {c['name']}", font=f, fill='#333')
+    for k, s_ in enumerate(info):
+        y = Hd - B + 6; d.rectangle([X(s_['start']), y, X(s_['end']), y + 16], fill=('#4CC97A', '#9AD1B0')[k % 2])
+        d.text((X(s_['start']) + 4, y), os.path.splitext(os.path.basename(s_['file']))[0], font=f, fill='black')
+    step = SR // 20; ts = np.arange(0, len(g), step) / SR
+    d.line([(X(t), Y(v)) for t, v in zip(ts, g[::step])], fill='#2b6cb0', width=1)
+    if plan['music'].get('energy'):
+        d.line([(X(t), Y(v)) for t, v in plan['music']['energy']], fill='#d97706', width=3)
+    for h in plan['music'].get('hits', []):
+        d.line([(X(h['t']), Tp), (X(h['t']), Hd - B)], fill='#F2554C', width=2)
+        d.text((X(h['t']) + 4, Y(-14)), '卡点：' + h.get('note', h['kind']), font=f, fill='#F2554C')
+    os.makedirs(os.path.join(ep, 'docs'), exist_ok=True)
+    im.save(os.path.join(ep, 'docs', '配乐能量曲线.png'))
+
+
 def mix(ep):
     work = os.path.join(ep, 'work')
     T = TL(ep); plan = load_storyboard(ep).build(T, Footage(ep))
@@ -81,7 +172,12 @@ def mix(ep):
     # 配乐：说话时比旁白低 11 LU
     music = np.zeros((n, 2))
     mu = plan.get('music')
-    if mu:
+    if mu and 'segments' in mu:
+        m, g_db, info = music_segments(ep, mu, T, i_end, L_voice, meter)
+        music[:i_end] = m * 10 ** (g_db / 20)[:, None]
+        plot_energy(ep, plan, g_db, info)
+        json.dump(info, open(os.path.join(work, 'music.json'), 'w'), ensure_ascii=False, indent=1)
+    elif mu:
         m = load(os.path.join(ep, mu['file']))[int(mu.get('start', 0) * SR):]
         if len(m) < i_end:
             m = np.concatenate([m] * (i_end // len(m) + 1))

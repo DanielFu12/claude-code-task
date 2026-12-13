@@ -326,36 +326,98 @@ class Timeline(Comp):
 
 # ====================================================================== 8 SliderGauge
 class SliderGauge(Comp):
-    """滑杆量表：lo..hi 刻度，red=(阈值, 标签) 红线，value=[(时刻, 值), ...] 当前值滑动（数字滚动），超过红线变红。"""
+    """滑杆量表：lo..hi 刻度，value=[(时刻, 值), ...] 当前值滑动（数字滚动），超过红线变红。
+    red=(阈值, 标签) 或 (阈值, 标签, 出现时刻)；阈值也可以是关键帧列表 [(时刻, 值), ...]（红线随旁白滑动）。
+    marks=[(值, 标签, 时刻)]：在轴上留下灰色小刻记（如上一个年份的位置）。fmt_v：当前值显示格式函数。"""
 
-    def __init__(self, title, lo, hi, value, red=None, x=960, y=540, w=1200, unit='', ticks=5, t_in=None, out=None, dec=0):
+    def __init__(self, title, lo, hi, value, red=None, x=960, y=540, w=1200, unit='', ticks=5, t_in=None, out=None, dec=0,
+                 marks=(), tick_dec=None, caption=None, invert=False):
+        self.invert = invert          # True：红线以上是好事（如盈亏平衡线），低于红线才变红
         self.title, self.lo, self.hi, self.value, self.red, self.x, self.y, self.w = title, lo, hi, value, red, x, y, w
-        self.unit, self.ticks, self.dec = unit, ticks, dec
+        self.unit, self.ticks, self.dec, self.marks, self.caption = unit, ticks, dec, list(marks), caption
+        self.tick_dec = dec if tick_dec is None else tick_dec
         self.t_in = t_in if t_in is not None else value[0][0]; self.out = out
 
     def xp(self, v):
         return self.x - self.w / 2 + (v - self.lo) / (self.hi - self.lo) * self.w
 
+    def red_at(self, t):
+        r = self.red[0]
+        return slide(t, r) if isinstance(r, (list, tuple)) else r
+
     def draw(self, cv, t):
         a = self.alpha(t)
         if a <= 0.003: return
         x0, x1, y = self.x - self.w / 2, self.x + self.w / 2, self.y
-        cv.text(self.title, self.x, y - 140, 40, 'sans_b', WHITE, a, 'm', shadow=0.5, kind='comp')
+        cv.text(self.title, self.x, y - 150, 40, 'sans_b', WHITE, a, 'm', shadow=0.5, kind='comp')
         cv.rect(x0, y - 8, x1, y + 8, GREY, a * 0.45, r=8)
         for k in range(self.ticks + 1):
             v = self.lo + (self.hi - self.lo) * k / self.ticks; X = self.xp(v)
             cv.rect(X - 1, y + 14, X + 1, y + 26, GREY, a * 0.8)
-            cv.text(fmt_num(v, self.dec), X, y + 50, 24, 'sans_m', GREY, a, 'm', kind='comp')
+            cv.text(fmt_num(v, self.tick_dec), X, y + 50, 24, 'sans_m', GREY, a, 'm', kind='comp')
         v = slide(t, self.value); X = self.xp(v)
-        over = self.red is not None and v >= self.red[0]
-        c = RED if over else GREEN
-        cv.rect(x0, y - 8, X, y + 8, c, a, r=8)
+        ar = 0.0
         if self.red:
-            R = self.xp(self.red[0])
-            cv.rect(R - 2, y - 46, R + 2, y + 30, RED, a)
-            cv.text(self.red[1], R, y - 66, 28, 'sans_b', RED, a, 'm', shadow=0.5, kind='comp')
+            ar = a * (prog(t, self.red[2]) if len(self.red) > 2 else 1.0)
+        rv = self.red_at(t) if self.red else None
+        if self.red is None or ar <= 0.5: c = GREEN
+        elif self.invert: c = GREEN if v >= rv else RED
+        else: c = RED if v >= rv else GREEN
+        cv.rect(x0, y - 8, X, y + 8, c, a, r=8)
+        for mv, lab, tm in self.marks:
+            am = a * prog(t, tm)
+            if am <= 0.003: continue
+            M = self.xp(mv)
+            cv.circle((M, y), 9, GREY, am)
+            cv.text(lab, M, y - 40, 26, 'sans_b', GREY, am, 'm', shadow=0.5, kind='comp')
+        if self.red and ar > 0.003:
+            R = self.xp(rv)
+            cv.rect(R - 2, y - 46, R + 2, y + 30, RED, ar)
+            cv.text(self.red[1], R, y - 72, 28, 'sans_b', RED, ar, 'm', shadow=0.5, kind='comp')
         cv.circle((X, y), 18, WHITE, a); cv.circle((X, y), 18, c, a, stroke=4)
-        cv.text(fmt_num(v, self.dec) + self.unit, X, y + 96, 44, 'sans_k', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        d = 0 if abs(v - round(v)) < 0.05 else self.dec           # 停在整数上就不显示“.0”
+        cv.text(fmt_num(v, d) + self.unit, X, y + 100, 48, 'sans_k', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        if self.caption: cv.text(self.caption, x1, y + 170, 24, 'sans_m', GREY, a, 'r', shadow=0.5, kind='comp')
+
+
+# ====================================================================== 8b BarChart
+class BarChart(Comp):
+    """横向条形图：bars=[(标签, 值, 颜色, 时刻, 显示文字或None[, 标签出现时刻])]，条从零点向值的方向逐格填满（填充动效）。
+    标签可以先于条出现（旁白先说“2025 年以前”、后说“百分之四十一”）。
+    lo..hi 为数轴范围（可含负值，零点画一条竖线）；caption 右下小字（资料来源）。"""
+
+    def __init__(self, title, bars, lo=0, hi=100, x=960, y=520, w=1300, row_h=96, label_w=380, t_in=None, out=None,
+                 fmt='{:g}%', caption=None):
+        self.title, self.bars, self.lo, self.hi, self.x, self.y, self.w, self.rh, self.lw = title, bars, lo, hi, x, y, w, row_h, label_w
+        self.fmt, self.caption = fmt, caption
+        self.t_in = t_in if t_in is not None else bars[0][3]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.bars); h = 100 + n * self.rh + (50 if self.caption else 20)
+        x0, y0 = self.x - self.w / 2, self.y - h / 2; x1 = x0 + self.w
+        cv.shadow(x0, y0, x1, y0 + h, a=0.4 * a); cv.rect(x0, y0, x1, y0 + h, DARK, a * 0.8, r=18)
+        cv.text(self.title, x0 + 44, y0 + 52, 36, 'sans_b', YELLOW, a, 'l', kind='comp')
+        bx0, bx1 = x0 + self.lw, x1 - 200
+        xp = lambda v: bx0 + (v - self.lo) / (self.hi - self.lo) * (bx1 - bx0)
+        Z = xp(0 if self.lo <= 0 <= self.hi else self.lo)
+        y = y0 + 100 + self.rh / 2
+        cv.rect(Z - 1.5, y0 + 92, Z + 1.5, y0 + 100 + n * self.rh, WHITE, a * 0.5)
+        for bar in self.bars:
+            name, v, c, tb, txt = bar[:5]; tl = bar[5] if len(bar) > 5 else tb
+            al = a * prog(t, min(tl, tb))
+            if al > 0.003: cv.text(name, x0 + 44, y, 32, 'sans_b', WHITE, al, 'l', kind='comp')
+            ab = a * prog(t, tb)
+            if ab > 0.003:
+                p = fill(t, tb, 0.7); X = Z + (xp(v) - Z) * p
+                lo_, hi_ = min(Z, X), max(Z, X)
+                cv.rect(lo_, y - self.rh * 0.28, max(hi_, lo_ + 1), y + self.rh * 0.28, col(c), ab * 0.92, r=6)
+                s = txt if txt is not None else self.fmt.format(v)
+                if v >= 0: cv.text(s, max(Z, X) + 16, y, 38, 'sans_k', col(c), ab, 'l', kind='comp')
+                else: cv.text(s, max(Z, X) + 16 if Z == bx1 else Z + 16, y, 38, 'sans_k', col(c), ab, 'l', kind='comp')
+            y += self.rh
+        if self.caption: cv.text(self.caption, x1 - 44, y0 + h - 30, 22, 'sans_m', GREY, a * 0.9, 'r', kind='comp')
 
 
 # ====================================================================== 9 CompareTable
@@ -385,7 +447,7 @@ class CompareTable(Comp):
                 for j, c in enumerate(cells):
                     X = x0 + lw + cw * (j + 0.5)
                     if c in ('✓', '×'): tri_check(cv, X, y, 34, GREEN if c == '✓' else RED, ar, c)
-                    else: cv.text(c, X, y, 32, 'sans_b', WHITE, ar, 'm', kind='comp')
+                    else: cv.text(c, X, y, 34, 'sans_k' if c[:1] in '¥−+' else 'sans_b', RED if c[:1] == '−' else WHITE, ar, 'm', kind='comp')
             y += self.rh
 
 
@@ -536,6 +598,6 @@ class CarryTag(Comp):
         cv.text(self.s, self.x - w / 2, self.y, 30, 'sans_b', YELLOW, a, 'm', kind='comp')
 
 
-REGISTRY = dict(PriceTag=PriceTag, LedgerTable=LedgerTable, ProfitPool=ProfitPool, DotMatrix=DotMatrix, MapArc=MapArc,
+REGISTRY = dict(BarChart=BarChart, PriceTag=PriceTag, LedgerTable=LedgerTable, ProfitPool=ProfitPool, DotMatrix=DotMatrix, MapArc=MapArc,
                 Timeline=Timeline, SliderGauge=SliderGauge, CompareTable=CompareTable, CrossSection=CrossSection,
                 QuoteCard=QuoteCard, VerdictCard=VerdictCard, TitleCard=TitleCard, Headline=Headline, CarryTag=CarryTag)

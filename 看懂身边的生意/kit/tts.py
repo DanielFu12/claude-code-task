@@ -30,9 +30,12 @@ def synth(text, mp3, voice=VOICE, tries=3, tag='', **extra):
             _log(len(text), 'http-error', tag); print('retry', e, file=sys.stderr); time.sleep(5 * (k + 1))
     if raw is None: raise RuntimeError('TTS 请求失败 %d 次' % tries)
     audio = b''; words = []
+    dbg = os.environ.get('TTS_RAW')                 # 调试：把非音频事件存下来（不含密钥）
+    dbg = open(dbg, 'w') if dbg else None
     for line in raw.splitlines():
         if not line.strip(): continue
         o = json.loads(line); ev = o.get('event')
+        if dbg and ev != 'audio': dbg.write(line + '\n')
         if ev == 'audio': audio += base64.b64decode(o['audio'])
         elif ev == 'alignment':
             for w in o.get('words', []): words.append((w['word'], w['startTime'], w['endTime']))

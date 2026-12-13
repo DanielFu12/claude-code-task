@@ -385,6 +385,276 @@
    "label": "实拍 · 维基共享资源 Walking China",
    "quality": "2160p 源，裁下半部，放大 1.19 倍",
    "notes": "货摊上的红色促销牌（“出口订单”“质量好 穿过就知道”“X 元一件”），手写 / 打印的价牌，不是品牌；F13 部分替代（特价牌，不是“5 折”牌）"
+  },
+  "gd_shoppers": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 64.0,
+   "out": 69.5,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半右区，原生 1080p",
+   "notes": "几位顾客在挂满衣服的货架前挑选；手写价签（如“单件30元”）不是店名，无店招；F08 / F33"
+  },
+  "gd_cart": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 11.0,
+   "out": 16.0,
+   "crop": [
+    0,
+    1080,
+    1920,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半左区，原生 1080p",
+   "notes": "街口推车拉着成捆的货、行人走进街；画面内无可读店名"
+  },
+  "gd_bags": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 404.0,
+   "out": 409.5,
+   "crop": [
+    100,
+    1180,
+    1700,
+    2080
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "顾客拎购物袋走过、骑车送货；裁掉上方店招，远处牌坊看不清字"
+  },
+  "gd_crowd2": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 294.5,
+   "out": 299.5,
+   "crop": [
+    1060,
+    1250,
+    2660,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "人流较密的街面，有人拎袋子；裁掉上方店招"
+  },
+  "gd_bundles": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 365.0,
+   "out": 370.0,
+   "crop": [
+    200,
+    1260,
+    1800,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "推车拉着一大摞蓝色编织袋包好的货从店门前过（进货 / 拿货）；左上角残留“45元2件”价格纸（不是店名）"
+  },
+  "gd_vendor": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 227.5,
+   "out": 232.0,
+   "crop": [
+    0,
+    1260,
+    1600,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "店主坐在小凳上守着自家档口；裁掉上方店招"
+  },
+  "gd_keeper": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 14.5,
+   "out": 17.3,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半区，原生 1080p",
+   "notes": "摊主坐在小凳上整理一摞衣服，旁边有人看货；画面内无可读店名"
+  },
+  "gd_redrack": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 43.6,
+   "out": 48.3,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半区，原生 1080p",
+   "notes": "挂满红色、暗红外套的档口，店员在门口理货，一位穿红衣的老人背手看货；48.5 秒后同行人入画，截止 48.3"
+  },
+  "gd_rackbags": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 176.5,
+   "out": 182.5,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半区，原生 1080p",
+   "notes": "彩色衣架旁堆着两大袋编织袋装的货；手写价牌“30–45”不是店名"
+  },
+  "gd_oldlady": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 336.5,
+   "out": 339.5,
+   "crop": [
+    2100,
+    1250,
+    3700,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "老顾客拿着一件衣服在货架前问价；裁掉上方店招"
+  },
+  "gd_browse": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 171.5,
+   "out": 174.3,
+   "crop": [
+    0,
+    1250,
+    1600,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "几位顾客在摊台上翻衣服；裁掉上方店招"
+  },
+  "gd_street_end": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 425.0,
+   "out": 431.0,
+   "crop": [
+    160,
+    1250,
+    1760,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "街尾段：两侧衣架、行人不多，远处牌坊；裁掉上方店招；只配“人少一些”类旁白，不配“倒闭”"
+  },
+  "gd_mom": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 441.0,
+   "out": 445.0,
+   "crop": [
+    0,
+    1080,
+    1920,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半区，原生 1080p",
+   "notes": "推婴儿车的顾客在档口前走过；无可读店名"
+  },
+  "gd_boxes": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 327.5,
+   "out": 331.5,
+   "crop": [
+    0,
+    1250,
+    1600,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "店员在门口拆、整理纸箱（进货到店）；背景有拉下的卷帘门，不配“倒闭”类旁白；裁掉上方店招"
+  },
+  "gd_seated": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 102.0,
+   "out": 104.8,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半区，原生 1080p",
+   "notes": "摊主坐在小凳上守着袜子、饰品档口看手机；手写价牌“20–45”不是店名"
   }
  }
 }
