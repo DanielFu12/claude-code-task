@@ -29,10 +29,24 @@ def make_cues(T):
     cues = []
     for l in T.d['lines']:
         parts = split_cues(l['text'])
+        seg = []
         for j, (s, k) in enumerate(parts):
             t0 = l['ct'][k]
             t1 = l['ct'][parts[j + 1][1]] if j + 1 < len(parts) else l['end']
-            cues.append([s, t0, t1])
+            seg.append([s, t0, t1])
+        i = 0                                  # 说得太快、不到 0.8 秒的分句，并到同一句的相邻分句（合并后不超过 24 字）
+        while i < len(seg):
+            s, t0, t1 = seg[i]
+            if t1 - t0 < 0.8 and len(seg) > 1:
+                L = lambda x: len(x.replace('　', ''))
+                nxt = i + 1 < len(seg) and L(s) + L(seg[i + 1][0]) <= 24
+                prv = i > 0 and L(s) + L(seg[i - 1][0]) <= 24
+                if nxt and (not prv or L(seg[i + 1][0]) <= L(seg[i - 1][0])):
+                    seg[i + 1] = [s + '　' + seg[i + 1][0], t0, seg[i + 1][2]]; del seg[i]; continue
+                if prv:
+                    seg[i - 1] = [seg[i - 1][0] + '　' + s, seg[i - 1][1], t1]; del seg[i]; continue
+            i += 1
+        cues += seg
     for a, b in zip(cues, cues[1:]):          # 每条至少 0.6 秒；停顿里最多多留 0.4 秒；下一条出现前 0.1 秒收掉
         a[2] = min(max(a[2], a[1] + 0.6) + 0.4, b[1] - 0.1)
     if cues: cues[-1][2] += 0.4
