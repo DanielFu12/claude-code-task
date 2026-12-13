@@ -226,13 +226,16 @@ def mux(ep, wav, name):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', master], check=True)
     dur = float(json.load(open(os.path.join(ep, 'work', 'render.json')))['dur'])
-    # 预览版：720p，按 30MB 上限反推码率（留 8% 余量）
-    kbps = int((PREVIEW_MB * 8 * 1024 * 0.92) / dur - 128)
-    kbps = max(600, min(kbps, 4000))
+    # 预览版：720p，按 30MB 上限反推码率（留 6% 余量），两遍编码保证码率准；音频 96k
+    kbps = int((PREVIEW_MB * 8 * 1024 * 0.94) / dur - 96)
+    kbps = max(250, min(kbps, 4000))
     preview = os.path.join(out_dir, f'{name}_预览.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master, '-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow',
-                    '-b:v', f'{kbps}k', '-maxrate', f'{int(kbps * 1.3)}k', '-bufsize', f'{kbps * 2}k', '-pix_fmt', 'yuv420p',
-                    '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', preview], check=True)
+    plog = os.path.join(ep, 'work', 'x264_2pass')
+    vargs = ['-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{kbps}k', '-pix_fmt', 'yuv420p', '-passlogfile', plog]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '1', '-an', '-f', 'mp4', os.devnull], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '2', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', preview], check=True)
+    for f in os.listdir(os.path.join(ep, 'work')):
+        if f.startswith('x264_2pass'): os.remove(os.path.join(ep, 'work', f))
     rep = dict(master=master, preview=preview, master_MB=round(os.path.getsize(master) / 2 ** 20, 1),
                preview_MB=round(os.path.getsize(preview) / 2 ** 20, 1), master_loud=ebur128(master), preview_loud=ebur128(preview),
                target=dict(I=TARGET_LUFS, TP=TARGET_TP))

@@ -79,10 +79,11 @@ def audit(ep):
     mx = max(gaps)
     flag(mx[0] <= 30.0, f'数字锚点最大间隔 {mx[0]:.1f} 秒（{mx[1]:.1f}–{mx[2]:.1f}s），要求 ≤ 30 秒')
     W('    屏幕数字首次出现：' + '；'.join(f'{t:.1f}s「{s}」' for t, s in anchors))
-    miss = []
+    miss = []; idioms = {tuple(x) for x in plan.get('not_numbers', [])}
     for l in T.d['lines']:
         for m in NUM_SPOKEN.finditer(l['text']):
-            if m.group(1) in ('一',) and m.group(2) in ('个', '天'): continue
+            if m.group(1) in ('一',) and m.group(2) in ('个', '天', '个月'): continue      # “一个月的账”“一天”是说法，不是数据
+            if (l['id'], m.group(0)) in idioms: continue                                  # 分镜登记的习语（如“多收一块钱”）
             tw = l['ct'][m.start()]
             near = [a for a in anchors if abs(a[0] - tw) <= 3.0]
             changed = any(abs(t - tw) <= 3.0 for t, boxes in samples for k, s, *b in boxes if k == 'comp' and NUM_SCREEN.search(s))

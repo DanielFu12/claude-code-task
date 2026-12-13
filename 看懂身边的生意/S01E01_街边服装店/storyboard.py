@@ -118,9 +118,9 @@ def build(T, F):
     info('gd_shoppers', c[28], c[33], [
         Headline('先用毛利，填满 ¥19,300', WT('L29', '每个月'), y=230, size=56),
         Headline('¥19,300 ÷ 50% 毛利率 = 每月至少卖 ¥38,600', WT('L30', '三万八千六'), y=330, size=40, color='white'),
-        SliderGauge('每天要卖多少单（每单 ¥150）', 0, 16, [(t31, 0), (WT('L31', '八单半'), 8.5), (t33, 8.5), (t33 + 0.9, 13)],
+        SliderGauge('每天要卖多少单（每单 ¥150）', 0, 16, [(WT('L31', '八单半') - 0.5, 0), (WT('L31', '八单半'), 8.5), (t33, 8.5), (t33 + 0.6, 13)],
                     red=(8.5, '盈亏平衡线', WT('L32', '盈亏平衡线')), x=960, y=640, w=1300, unit=' 单', ticks=8, dec=1, tick_dec=0,
-                    t_in=t31, invert=True),
+                    t_in=t31, invert=True, t_val=WT('L31', '八单半') - 0.5),
     ])
     foot('gd_shoppers', c[33], c[34], comps=[CarryTag('默认：每件都按标价卖出', WT('L34', '默认'))])
 
@@ -220,11 +220,11 @@ def build(T, F):
     t67 = WT('L67', '2015年'); v67 = WT('L67', '百分之十点八'); t68 = WT('L68', '2025年'); v68 = WT('L68', '百分之二十六点一')
     info('wh_crowd', c[65], c[70], [
         Headline('国家统计局', WT('L66', '国家统计局'), y=230, size=60, out=t67 - 0.35),
-        Headline('2015 年', t67, y=230, size=60, out=t68 - 0.1),
-        Headline('2025 年', t68, y=230, size=60),
-        SliderGauge('实物商品网上零售额 ÷ 社会消费品零售总额', 0, 30, [(v67, 10.8), (t68, 10.8), (v68, 26.1)], t_val=v67,
+        Headline('2015 年', t67, y=230, size=60, out=v68 - 0.8),     # 年份牌和数字一起换，免得“2025 年”下面挂着 2015 年的值
+        Headline('2025 年', v68 - 0.5, y=230, size=60),
+        SliderGauge('实物商品网上零售额 ÷ 社会消费品零售总额', 0, 30, [(v67, 10.8), (v68 - 0.5, 10.8), (v68, 26.1)], t_val=v67,
                     x=960, y=520, w=1300, unit='%', ticks=6, dec=1, tick_dec=0, t_in=WT('L66', '国家统计局'),
-                    marks=[(10.8, '2015', v68 + 0.3)], caption='资料：国家统计局'),
+                    marks=[(10.8, '2015', v68 + 0.1)], caption='资料：国家统计局'),
         Headline('约十分之一 → 超过四分之一', WT('L69', '四分之一'), y=790, size=52),
         Headline('所有商品合计，不单指衣服', S('L70'), y=870, size=34, color='white'),
     ])
@@ -255,12 +255,13 @@ def build(T, F):
     foot('gd_packing', t, c[77], at=2.6)
     t = WT('L79', '卖得动')
     info('gd_rackbags', c[77], t, [steps(a75 - 99, a78, NEVER, hi=1),
-                                   Headline('进货少量多次', WT('L79', '少量多次'), y=560, size=60, color='white')])
+                                   Headline('进货少量多次', WT('L79', '少量多次'), y=560, size=60, color='white'),
+                                   Headline('（示例账里，最后 20 件要按 ¥70 清仓）', WT('L79', '少量多次') + 0.6, y=650, size=34, color='grey')])
     foot('gd_boxes', t, c[79], comps=[CarryTag('卖得动再补，清仓的货就少', t + 0.3)])
     info('gd_browse', c[79], c[80], [steps(a75 - 99, a78 - 99, a80, hi=2)])
     t = WT('L81', '经营杠杆')
     foot('gd_oldlady', c[80], t)
-    foot('gd_rackbags', t, c[81], at=2.5)
+    foot('gd_rackbags', t, c[81], at=2.5, comps=[CarryTag('示例账：客人少两成，到手 ¥4,700 → −¥100', t + 0.2)])
     info('gd_colorracks', c[81], c[82], [steps(a75 - 99, a78 - 99, a80 - 99),
                                          Headline('客人少的月份，也别让账本出现赤字', WT('L82', '客人少'), y=600, size=56)])
 
@@ -269,8 +270,8 @@ def build(T, F):
     info('gd_colorracks', c[83], c[87], [
         VerdictCard([('护城河', 'red', '门槛低，隔壁很快能再开一家', WT('L84', '红灯')),
                      ('定价权', 'red', '手机一搜就能比价', WT('L85', '红灯')),
-                     ('资本回报', 'yellow', '本钱压在货上，越压越要打折', WT('L86', '黄灯')),
-                     ('现金流', 'yellow', '换季要清仓、补新货，时紧时松', WT('L87', '黄灯'))],
+                     ('资本回报', 'yellow', '示例账：100 件里 20 件要低于进价清仓', WT('L86', '黄灯')),
+                     ('现金流', 'yellow', '森马服饰：存货平均 149 天才周转一次', WT('L87', '黄灯'))],
                     title='巴芒判据 · 街边服装店', x=960, y=500, w=1240, t_in=S('L84') - 0.2),
     ], at=3.0)
     info('gd_racks', c[87], c[89], [
@@ -282,8 +283,8 @@ def build(T, F):
     info('gd_colorracks', c[89], c[90], [
         VerdictCard([('护城河', 'red', '门槛低，隔壁很快能再开一家', 0),
                      ('定价权', 'red', '手机一搜就能比价', 0),
-                     ('资本回报', 'yellow', '本钱压在货上，越压越要打折', 0),
-                     ('现金流', 'yellow', '换季要清仓、补新货，时紧时松', 0)],
+                     ('资本回报', 'yellow', '示例账：100 件里 20 件要低于进价清仓', 0),
+                     ('现金流', 'yellow', '森马服饰：存货平均 149 天才周转一次', 0)],
                     title='巴芒判据 · 街边服装店', x=960, y=440, w=1240, t_in=c[89] - 0.2),
         Headline('算不上一门好生意', WT('L90', '算不上'), y=820, size=64, color='red'),
     ], at=3.0)
@@ -303,11 +304,11 @@ def build(T, F):
     ], at=4.0, dark=0.35, kind='title')
 
     chapters = [
-        dict(no='00', name='楼下的服装店', beats=[('零售额 +3.8%', WT('L06', '百分之三点八')), ('难在账本里', WT('L09', '账本')),
+        dict(no='00', name='楼下的服装店', beats=[('零售额+3.8%', WT('L06', '百分之三点八')), ('难在账本里', WT('L09', '账本')),
                                                ('最后打个分', WT('L11', '判断'))]),
         dict(no='01', name='一个月的账', beats=[('示例账', WT('L14', '示例账')), ('月营业额六万', WT('L16', '六万块')),
-                                             ('到手 10,700', WT('L22', '一万零七百')), ('两个危险', WT('L24', '两个危险'))]),
-        dict(no='02', name='不卖也要付', beats=[('固定成本', WT('L27', '固定成本')), ('保本 38,600', WT('L30', '三万八千六')),
+                                             ('到手10,700', WT('L22', '一万零七百')), ('两个危险', WT('L24', '两个危险'))]),
+        dict(no='02', name='不卖也要付', beats=[('固定成本', WT('L27', '固定成本')), ('保本38,600', WT('L30', '三万八千六')),
                                              ('盈亏平衡线', WT('L32', '盈亏平衡线')), ('假设太乐观', WT('L34', '太乐观'))]),
         dict(no='03', name='衣服会过季', beats=[('押错就打折', WT('L38', '打折')), ('旧货计提 41%', WT('L41', '百分之四十一')),
                                              ('周转 149 天', WT('L45', '一百四十九天')), ('毛利掉到四成', WT('L50', '四成')),
@@ -345,4 +346,5 @@ def build(T, F):
         dict(file='assets/music/Dreamer.mp3', at=c[82] - 0.6, align_end=t_end, until=t_end, fade_in=2.0, fade_out=0.8,
              credit='"Dreamer" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0'),
     ], energy=energy, hits=[dict(t=E59 + 0.05, kind='drop', dur=1.0, depth=14.0, note='倒贴一百块')])
-    return dict(name='街边服装店，为什么这么难开？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
+    not_numbers = [('L85', '一块')]        # “很难多收一块钱”是说法，不是数据
+    return dict(not_numbers=not_numbers, name='街边服装店，为什么这么难开？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
