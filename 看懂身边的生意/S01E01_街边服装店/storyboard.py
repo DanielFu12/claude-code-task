@@ -62,7 +62,7 @@ def build(T, F):
     ])
     foot('gd_bags', t7, c[7], until=2.7, comps=[CarryTag('服装类零售额 +3.8%', t7 + 0.3)])
     foot('gd_quiet', c[7], c[8], until=3.5)
-    info('gd_redrack', c[8], c[9], [TitleCard('答案在「每个月的账本」里', WT('L09', '答案'), size=96)], kind='title', dark=0.42)
+    info('gd_redrack', c[8], c[9], [TitleCard('答案在「每个月的账本」里', c[8] + 0.2, size=96)], kind='title', dark=0.42)
     t = WT('L10', '看看')
     foot('gd_walk', c[9], t, until=4.2)
     foot('gd_browse', t, c[10])
@@ -75,6 +75,7 @@ def build(T, F):
 
     # ================================================================ 01 一个月的账
     info('gd_racks', c[12], c[14], [
+        Headline('一家街边服装店，一个月挣多少、花多少？', S('L13') + 0.2, y=250, size=52),
         Headline('没有找到公开的单店账', WT('L13', '没能找到'), y=360, size=56, color='white'),
         Headline('（研究机构、上市公司都没有公布街边独立服装店的单店数据）', WT('L13', '研究机构'), y=440, size=30, color='grey'),
         TitleCard('「示例账」· 按假设估算', WT('L14', '示例账'), sub='不是哪一家真实店铺的账', t_sub=WT('L14', '不是'), y=620, size=96),
@@ -101,7 +102,7 @@ def build(T, F):
         Headline('¥10,700 ≈ 老板自己的工资', WT('L23', '其实就是'), y=470, size=72),
         Headline('装修费还没算进来', WT('L23', '装修'), y=600, size=48, color='white'),
     ], at=3.0, kind='title', dark=0.42)
-    foot('nj_street', c[23], c[24], until=4.6, comps=[CarryTag('看上去过得去，但有两个危险', WT('L24', '藏着'))])
+    foot('gd_lane2', c[23], c[24], at=0.8, comps=[CarryTag('看上去过得去，但有两个危险', WT('L24', '藏着'))])
 
     # ================================================================ 02 不卖也要付
     info('gd_colorracks', c[24], c[27], [
@@ -115,7 +116,7 @@ def build(T, F):
     foot('gd_bundles', c[27], c[28], comps=[CarryTag('货本：卖多少进多少 → 变动成本', WT('L28', '变动成本'))])
     t31 = WT('L31', '摊到每天'); t33 = WT('L33', '十三单')
     info('gd_shoppers', c[28], c[33], [
-        Headline('先用毛利，填满 ¥19,300', WT('L29', '毛利'), y=230, size=56),
+        Headline('先用毛利，填满 ¥19,300', WT('L29', '每个月'), y=230, size=56),
         Headline('¥19,300 ÷ 50% 毛利率 = 每月至少卖 ¥38,600', WT('L30', '三万八千六'), y=330, size=40, color='white'),
         SliderGauge('每天要卖多少单（每单 ¥150）', 0, 16, [(t31, 0), (WT('L31', '八单半'), 8.5), (t33, 8.5), (t33 + 0.9, 13)],
                     red=(8.5, '盈亏平衡线', WT('L32', '盈亏平衡线')), x=960, y=640, w=1300, unit=' 单', ticks=8, dec=1, tick_dec=0,
@@ -131,19 +132,21 @@ def build(T, F):
     foot('gd_bags', c[37], t, at=2.75)
     foot('gd_bargain', t, c[38])
     foot('gz_mall', c[38], c[39], until=2.0)
-    t41 = WT('L41', '最老的一档'); t45 = S('L45')
+    t41 = WT('L41', '最老的一档'); t41b = WT('L41', '2025年以前'); t45 = S('L45')
     info('mk_denim', c[39], c[45], [
-        PriceTag(WT('L40', '近三十七亿'), '36.9', '亿元', title='森马服饰 · 2025 年末库存（账面余额）', x=960, y=430, scale=1.15, hang=False, out=t41 - 0.1),
-        Headline('以上市公司为例', WT('L40', '以上市公司'), y=640, size=40, color='white', out=t41 - 0.1),
+        Headline('上市公司 · 森马服饰', WT('L40', '森马'), y=270, size=64, out=t41b - 0.35),
+        Headline('2025 年年度报告', WT('L40', '年报'), y=350, size=36, color='white', out=t41b - 0.35),
+        PriceTag(WT('L40', '近三十七亿'), '36.9', '亿元', title='2025 年末库存（账面余额）', x=960, y=570, scale=1.15, hang=False, out=t41b - 0.35),
         BarChart('存货跌价准备比例 · 按商品季节分档', [
             ('2025 年以前及其他', 41.0, 'red', WT('L41', '百分之四十一'), '41.0%', WT('L41', '2025年以前')),
             ('2025 年（当年的货）', 5.6, 'yellow', WT('L43', '百分之五点六'), '5.6%', WT('L43', '当年的货')),
             ('2026 年（下一年的货）', 1.2, 'green', WT('L43', '百分之一点二'), '1.2%', WT('L43', '下一年')),
-        ], lo=0, hi=50, x=960, y=440, w=1500, label_w=420, t_in=t41, out=t45 - 0.2),
+        ], lo=0, hi=50, x=960, y=440, w=1500, label_w=420, t_in=t41b, out=t45 - 0.35),
         Headline('每 ¥100 成本的旧货，估计只能换回约 ¥59', WT('L42', '少了四成'), y=740, size=46, out=S('L43') - 0.1),
-        Headline('货越旧，越不值钱', S('L44'), y=760, size=72, out=t45 - 0.2),
-        Timeline('服饰存货周转一次：149 天', ['第 1 月', '第 2 月', '第 3 月', '第 4 月', '第 5 月'], WT('L45', '一百四十九天'),
-                 window=(0, 4, WT('L45', '五个月'), 'yellow'), x=960, y=500, cell=(220, 54)),
+        Headline('货越旧，越不值钱', S('L44'), y=760, size=72, out=t45 - 0.35),
+        Timeline('服饰存货平均周转一次要多久', ['第 1 月', '第 2 月', '第 3 月', '第 4 月', '第 5 月'], t45 + 0.05,
+                 window=(0, 4, WT('L45', '五个月'), 'yellow'), x=960, y=480, cell=(220, 54)),
+        Headline('约 149 天 ≈ 5 个月', WT('L45', '一百四十九天'), y=680, size=64),
         Headline('资料：森马服饰《2025 年年度报告》', WT('L40', '年报'), y=890, size=26, color='grey'),
     ])
     foot('gd_walk', c[45], c[46], at=4.25)
@@ -200,25 +203,26 @@ def build(T, F):
         Headline('营业额只动了两成', WT('L61', '只动了两成'), x=960, y=780, size=40, color='white'),
         Headline('翻一倍', WT('L61', '翻倍'), x=1530, y=780, size=60, color='green'),
     ])
-    info('gd_cart', c[61], c[62], [TitleCard('经营「杠杆」', WT('L62', '经营杠杆'), sub='固定成本占得越多，利润随营业额的起伏越大', t_sub=WT('L62', '固定成本'), size=120)],
+    info('gd_cart', c[61], c[62], [TitleCard('经营「杠杆」', c[61] + 0.2, sub='固定成本占得越多，利润随营业额的起伏越大', t_sub=WT('L62', '固定成本'), size=120)],
          kind='title', dark=0.42)
     info('gd_crowd2', c[62], c[64], [
         Headline('毛利越薄，杠杆越长', WT('L63', '更长'), y=230, size=52),
         BarChart('客人少两成时', [
             ('营业额', -20, 'grey', WT('L63', '打折'), '−20%'),
             ('老板到手 · 按标价的账', -56, 'yellow', WT('L64', '少五成多'), '−56%'),
-            ('老板到手 · 算上打折', -102, 'red', WT('L64', '直接亏了'), '−102%'),
+            ('老板到手 · 算上打折', -102, 'red', WT('L64', '直接亏了'), '−102%', WT('L64', '算上打折')),
         ], lo=-110, hi=0, x=960, y=560, w=1500, label_w=470, t_in=WT('L63', '打折'), fmt='{:g}%',
             caption='示例账：按标价 ¥10,700 → ¥4,700；算上打折 ¥4,700 → −¥100'),
     ])
 
     # ================================================================ 05 客人去哪
     foot('gz_mall', c[64], c[65], at=2.0)
-    t67 = WT('L67', '2015年'); t68 = WT('L68', '2025年'); v68 = WT('L68', '百分之二十六点一')
+    t67 = WT('L67', '2015年'); v67 = WT('L67', '百分之十点八'); t68 = WT('L68', '2025年'); v68 = WT('L68', '百分之二十六点一')
     info('wh_crowd', c[65], c[70], [
+        Headline('国家统计局', WT('L66', '国家统计局'), y=230, size=60, out=t67 - 0.35),
         Headline('2015 年', t67, y=230, size=60, out=t68 - 0.1),
         Headline('2025 年', t68, y=230, size=60),
-        SliderGauge('实物商品网上零售额 ÷ 社会消费品零售总额', 0, 30, [(t67, 0), (WT('L67', '百分之十点八'), 10.8), (t68, 10.8), (v68, 26.1)],
+        SliderGauge('实物商品网上零售额 ÷ 社会消费品零售总额', 0, 30, [(v67, 10.8), (t68, 10.8), (v68, 26.1)], t_val=v67,
                     x=960, y=520, w=1300, unit='%', ticks=6, dec=1, tick_dec=0, t_in=WT('L66', '国家统计局'),
                     marks=[(10.8, '2015', v68 + 0.3)], caption='资料：国家统计局'),
         Headline('约十分之一 → 超过四分之一', WT('L69', '四分之一'), y=790, size=52),
@@ -226,9 +230,10 @@ def build(T, F):
     ])
     foot('wh_crowd', c[70], c[71])
     t = WT('L72', '一家街边店')
-    foot('nj_street', c[71], t, at=5.0, until=8.0)
+    foot('nj_walk', c[71], t, at=1.0)
     foot('gd_mom', t, c[72])
     info('gd_street_end', c[72], c[73], [
+        Headline('回到前面那本示例账', S('L73') + 0.2, y=300, size=40, color='white'),
         Headline('每天少卖 2–3 单', WT('L73', '两三单'), y=420, size=80),
         Headline('就可能白干一个月', WT('L73', '白干'), y=545, size=64, color='red'),
         Headline('示例账：每天约 10.4 单时，老板到手 −¥100', WT('L73', '白干') + 0.4, y=660, size=30, color='grey'),
@@ -260,7 +265,7 @@ def build(T, F):
                                          Headline('客人少的月份，也别让账本出现赤字', WT('L82', '客人少'), y=600, size=56)])
 
     # ================================================================ 07 巴芒眼光
-    foot('nj_street', c[82], c[83], at=7.2)
+    foot('gd_lane', c[82], c[83])
     info('gd_colorracks', c[83], c[87], [
         VerdictCard([('护城河', 'red', '门槛低，隔壁很快能再开一家', WT('L84', '红灯')),
                      ('定价权', 'red', '手机一搜就能比价', WT('L85', '红灯')),
@@ -272,7 +277,7 @@ def build(T, F):
         QuoteCard('Retailing is a tough business. … a retailer must stay smart, day after day. Your competitor is always copying and then '
                   'topping whatever you do. … In retailing, to coast is to fail.',
                   '零售是一门艰难的生意。……零售商必须日复一日地保持精明。你做什么，对手总会照抄，然后做得更好。……在零售业，松懈就是失败。',
-                  '沃伦·巴菲特', '伯克希尔 1995 年度致股东信', WT('L88', '1995'), t_zh=S('L89'), x=960, y=500, w=1500),
+                  '沃伦·巴菲特', '伯克希尔 1995 年度致股东信', c[87] + 0.3, t_zh=S('L89'), x=960, y=500, w=1500),
     ], dark=0.38)
     info('gd_colorracks', c[89], c[90], [
         VerdictCard([('护城河', 'red', '门槛低，隔壁很快能再开一家', 0),
@@ -282,7 +287,10 @@ def build(T, F):
                     title='巴芒判据 · 街边服装店', x=960, y=440, w=1240, t_in=c[89] - 0.2),
         Headline('算不上一门好生意', WT('L90', '算不上'), y=820, size=64, color='red'),
     ], at=3.0)
-    foot('gd_cardboard', c[90], c[91], comps=[CarryTag('门槛低 · 固定成本高 · 货会过季', WT('L91', '门槛低'))])
+    t = WT('L91', '货还会过季')
+    foot('gd_cardboard', c[90], t, until=2.9)
+    foot('gd_wall', t, c[91])
+    overlays = [CarryTag('门槛低 · 固定成本高 · 货会过季', WT('L91', '门槛低'), out=c[91] - 0.3)]   # 跨两个镜头留着
     foot('gd_vendor', c[91], c[92])
     t = WT('L93', '看到的')
     foot('gd_street_end', c[92], t, at=2.7)
@@ -337,4 +345,4 @@ def build(T, F):
         dict(file='assets/music/Dreamer.mp3', at=c[82] - 0.6, align_end=t_end, until=t_end, fade_in=2.0, fade_out=0.8,
              credit='"Dreamer" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0'),
     ], energy=energy, hits=[dict(t=E59 + 0.05, kind='drop', dur=1.0, depth=14.0, note='倒贴一百块')])
-    return dict(name='街边服装店，为什么这么难开？', chapters=chapters, shots=shots, end=t_end, overlays=[], music=music)
+    return dict(name='街边服装店，为什么这么难开？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)

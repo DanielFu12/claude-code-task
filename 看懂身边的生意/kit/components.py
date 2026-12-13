@@ -331,8 +331,8 @@ class SliderGauge(Comp):
     marks=[(值, 标签, 时刻)]：在轴上留下灰色小刻记（如上一个年份的位置）。fmt_v：当前值显示格式函数。"""
 
     def __init__(self, title, lo, hi, value, red=None, x=960, y=540, w=1200, unit='', ticks=5, t_in=None, out=None, dec=0,
-                 marks=(), tick_dec=None, caption=None, invert=False):
-        self.invert = invert          # True：红线以上是好事（如盈亏平衡线），低于红线才变红
+                 marks=(), tick_dec=None, caption=None, invert=False, t_val=None):
+        self.invert, self.t_val = invert, t_val       # t_val：当前值（滑块、填充、数字）在此刻才出现；之前只显示刻度轴          # True：红线以上是好事（如盈亏平衡线），低于红线才变红
         self.title, self.lo, self.hi, self.value, self.red, self.x, self.y, self.w = title, lo, hi, value, red, x, y, w
         self.unit, self.ticks, self.dec, self.marks, self.caption = unit, ticks, dec, list(marks), caption
         self.tick_dec = dec if tick_dec is None else tick_dec
@@ -363,7 +363,8 @@ class SliderGauge(Comp):
         if self.red is None or ar <= 0.5: c = GREEN
         elif self.invert: c = GREEN if v >= rv else RED
         else: c = RED if v >= rv else GREEN
-        cv.rect(x0, y - 8, X, y + 8, c, a, r=8)
+        av = a * (prog(t, self.t_val) if self.t_val is not None else 1.0)
+        cv.rect(x0, y - 8, X, y + 8, c, av, r=8)
         for mv, lab, tm in self.marks:
             am = a * prog(t, tm)
             if am <= 0.003: continue
@@ -374,9 +375,10 @@ class SliderGauge(Comp):
             R = self.xp(rv)
             cv.rect(R - 2, y - 46, R + 2, y + 30, RED, ar)
             cv.text(self.red[1], R, y - 72, 28, 'sans_b', RED, ar, 'm', shadow=0.5, kind='comp')
-        cv.circle((X, y), 18, WHITE, a); cv.circle((X, y), 18, c, a, stroke=4)
-        d = 0 if abs(v - round(v)) < 0.05 else self.dec           # 停在整数上就不显示“.0”
-        cv.text(fmt_num(v, d) + self.unit, X, y + 100, 48, 'sans_k', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        if av > 0.003:
+            cv.circle((X, y), 18, WHITE, av); cv.circle((X, y), 18, c, av, stroke=4)
+            d = 0 if abs(v - round(v)) < 0.05 else self.dec           # 停在整数上就不显示“.0”
+            cv.text(fmt_num(v, d) + self.unit, X, y + 100, 48, 'sans_k', YELLOW, av, 'm', shadow=0.5, kind='comp')
         if self.caption: cv.text(self.caption, x1, y + 170, 24, 'sans_m', GREY, a, 'r', shadow=0.5, kind='comp')
 
 

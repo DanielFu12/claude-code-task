@@ -64,8 +64,11 @@ class Film:
         for c in self.overlays: assert c.out is not None, '跨镜头组件必须写 out'
         self.dur = self.end + BrandEnding.DUR
         for i, s in enumerate(self.shots):
+            prev_has = i > 0 and bool(self.shots[i - 1].get('comps'))
             for c in s.get('comps', []):
                 if c.out is None and i + 1 < len(self.shots): c.out = s['t1'] - XFADE
+                # 先出后入：上一镜有组件时（它们在上一镜 t1 前淡完），本镜组件不早于本镜起点入场，避免两套字叠在一起
+                if prev_has and getattr(c, 't_in', None) is not None and c.t_in < s['t0']: c.t_in = s['t0']
             assert s['kind'] in ('footage', 'infographic', 'title'), f"镜头 {i} 类型只能是 footage / infographic / title：{s['kind']}"
             if s['kind'] == 'footage':
                 assert s.get('label'), f'素材镜头 {i} 缺来源标注'

@@ -163,7 +163,8 @@
    "crop": null,
    "label": "实拍 · 维基共享资源 Walking China",
    "quality": "1080p 源（原片 2160p）",
-   "notes": "雨天的南京路步行街远景，店招远、看不清；F17 / 06 章“客流去哪”"
+   "notes": "雨天南京路步行街；画面里有可读的品牌店招和酒店招牌，只作信息图虚化底",
+   "use": "blur_only"
   },
   "wh_crowd": {
    "src": "work/src_dl/cm0.webm",
@@ -655,6 +656,78 @@
    "label": "实拍 · 维基共享资源 Walking China",
    "quality": "2160p 源下半区，原生 1080p",
    "notes": "摊主坐在小凳上守着袜子、饰品档口看手机；手写价牌“20–45”不是店名"
+  },
+  "gd_lane": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 344.0,
+   "out": 350.5,
+   "crop": [
+    960,
+    1080,
+    2880,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1920×1080 区（不放大）",
+   "notes": "巷子中段：路边停着电动车、货包，墙上是公益标语（非店招）；裁掉上方店招；F07 章开头"
+  },
+  "gd_wall": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 413.5,
+   "out": 420.0,
+   "crop": [
+    960,
+    1080,
+    2880,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1920×1080 区（不放大）",
+   "notes": "围墙边堆着几包货、手推车，远处人流；墙上是公益标语（非店招）；裁掉上方店招"
+  },
+  "gd_lane2": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 265.0,
+   "out": 272.0,
+   "crop": [
+    960,
+    1080,
+    2880,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1920×1080 区（不放大）",
+   "notes": "街边堆着纸箱、电动车，纸箱上贴手写“35元”价签（无店名）；裁掉上方店招"
+  },
+  "nj_walk": {
+   "src": "work/src_dl/cm5.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China_-_A_Short_Stroll_Along_Nanjing_Road,_THE_Most_Famous_Shopping_Street_in_Shanghai.webm",
+   "title": "Walking China - A Short Stroll Along Nanjing Road, THE Most Famous Shopping Street in Shanghai",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 170.0,
+   "out": 176.5,
+   "crop": [
+    60,
+    240,
+    1340,
+    960
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源 1280×720 区放大 1.5 倍",
+   "notes": "雨天南京路步行街人流；裁掉左侧酒店招牌和右侧品牌店招（逐帧核对）；F05 章“商场和步行街”"
   }
  }
 }
