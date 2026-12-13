@@ -105,14 +105,15 @@ def build(T, F):
     foot('gd_lane2', c[23], c[24], at=0.8, comps=[CarryTag('看上去过得去，但有两个危险', WT('L24', '藏着'))])
 
     # ================================================================ 02 不卖也要付
-    info('gd_colorracks', c[24], c[27], [
+    t27 = WT('L27', '这笔钱')
+    info('gd_colorracks', c[24], t27, [
         LedgerTable('三项开支（每月）', [
             ('房租', 12000, WT('L26', '房租')),
             ('店员工资', 5800, WT('L26', '店员工资')),
             ('水电、网费和杂费', 1500, WT('L26', '水电杂费')),
         ], total=('合计', 19300, WT('L26', '一万九千三')), x=960, y=470, w=900, fmt=MONEY, t_in=WT('L25', '这三项')),
-        Headline('卖多卖少，都得照付 → 固定成本', WT('L27', '固定成本'), y=800, size=54),
     ], at=2.0)
+    foot('gd_waiting', t27, c[27], at=0.7, comps=[CarryTag('每月 ¥19,300：卖多卖少都得付 → 固定成本', t27 + 0.2)])
     foot('gd_bundles', c[27], c[28], comps=[CarryTag('货本：卖多少进多少 → 变动成本', WT('L28', '变动成本'))])
     t31 = WT('L31', '摊到每天'); t33 = WT('L33', '十三单')
     info('gd_shoppers', c[28], c[33], [
@@ -133,7 +134,7 @@ def build(T, F):
     foot('gd_bargain', t, c[38])
     foot('gz_mall', c[38], c[39], until=2.0)
     t41 = WT('L41', '最老的一档'); t41b = WT('L41', '2025年以前'); t45 = S('L45')
-    info('mk_denim', c[39], c[45], [
+    info('mk_denim', c[39], c[43], [
         Headline('上市公司 · 森马服饰', WT('L40', '森马'), y=270, size=64, out=t41b - 0.35),
         Headline('2025 年年度报告', WT('L40', '年报'), y=350, size=36, color='white', out=t41b - 0.35),
         PriceTag(WT('L40', '近三十七亿'), '36.9', '亿元', title='2025 年末库存（账面余额）', x=960, y=570, scale=1.15, hang=False, out=t41b - 0.35),
@@ -141,14 +142,17 @@ def build(T, F):
             ('2025 年以前及其他', 41.0, 'red', WT('L41', '百分之四十一'), '41.0%', WT('L41', '2025年以前')),
             ('2025 年（当年的货）', 5.6, 'yellow', WT('L43', '百分之五点六'), '5.6%', WT('L43', '当年的货')),
             ('2026 年（下一年的货）', 1.2, 'green', WT('L43', '百分之一点二'), '1.2%', WT('L43', '下一年')),
-        ], lo=0, hi=50, x=960, y=440, w=1500, label_w=420, t_in=t41b, out=t45 - 0.35),
+        ], lo=0, hi=50, x=960, y=440, w=1500, label_w=420, t_in=t41b),
         Headline('每 ¥100 成本的旧货，估计只能换回约 ¥59', WT('L42', '少了四成'), y=740, size=46, out=S('L43') - 0.1),
-        Headline('货越旧，越不值钱', S('L44'), y=760, size=72, out=t45 - 0.35),
+        Headline('资料：森马服饰《2025 年年度报告》', WT('L40', '年报'), y=890, size=26, color='grey'),
+    ])
+    foot('gd_robes', c[43], c[44], comps=[CarryTag('货越旧，越不值钱：旧季货计提约 41%', S('L44'))])
+    info('mk_denim', c[44], c[45], [
         Timeline('服饰存货平均周转一次要多久', ['第 1 月', '第 2 月', '第 3 月', '第 4 月', '第 5 月'], t45 + 0.05,
                  window=(0, 4, WT('L45', '五个月'), 'yellow'), x=960, y=480, cell=(220, 54)),
         Headline('约 149 天 ≈ 5 个月', WT('L45', '一百四十九天'), y=680, size=64),
-        Headline('资料：森马服饰《2025 年年度报告》', WT('L40', '年报'), y=890, size=26, color='grey'),
-    ])
+        Headline('资料：森马服饰《2025 年年度报告》', c[44] + 0.1, y=890, size=26, color='grey'),
+    ], at=4.0)
     foot('gd_walk', c[45], c[46], at=4.25)
     info('gd_rackbags', c[46], c[50], [
         PriceTag(WT('L47', '七十五'), 75, '', title='进价', x=390, y=230, scale=0.62, hang=False),
@@ -267,13 +271,18 @@ def build(T, F):
 
     # ================================================================ 07 巴芒眼光
     foot('gd_lane', c[82], c[83])
-    info('gd_colorracks', c[83], c[87], [
-        VerdictCard([('护城河', 'red', '门槛低，隔壁很快能再开一家', WT('L84', '红灯')),
-                     ('定价权', 'red', '手机一搜就能比价', WT('L85', '红灯')),
-                     ('资本回报', 'yellow', '示例账：100 件里 20 件要低于进价清仓', WT('L86', '黄灯')),
-                     ('现金流', 'yellow', '森马服饰：存货平均 149 天才周转一次', WT('L87', '黄灯'))],
-                    title='巴芒判据 · 街边服装店', x=960, y=500, w=1240, t_in=S('L84') - 0.2),
-    ], at=3.0)
+    def verdict(t_in):
+        return VerdictCard([('护城河', 'red', '门槛低，隔壁很快能再开一家', WT('L84', '红灯')),
+                            ('定价权', 'red', '手机一搜就能比价', WT('L85', '红灯')),
+                            ('资本回报', 'yellow', '示例账：100 件里 20 件要低于进价清仓', WT('L86', '黄灯')),
+                            ('现金流', 'yellow', '森马服饰：存货平均 149 天才周转一次', WT('L87', '黄灯'))],
+                           title='巴芒判据 · 街边服装店', x=960, y=500, w=1240, t_in=t_in)
+    t84, t85 = WT('L84', '这条街'), WT('L85', '顾客')          # 灯亮后停约 2.5 秒，再切实拍讲理由
+    info('gd_colorracks', c[83], t84, [verdict(S('L84') - 0.2)], at=3.0)
+    foot('gd_row', t84, c[84], comps=[CarryTag('护城河 · 红灯：门槛低，隔壁很快能再开一家', t84 + 0.2)])
+    info('gd_colorracks', c[84], t85, [verdict(c[84])], at=0.5)
+    foot('mk_receive_parcel', t85, c[85], comps=[CarryTag('定价权 · 红灯：手机一搜就能比价', t85 + 0.2)])
+    info('gd_colorracks', c[85], c[87], [verdict(c[85])], at=1.5)
     info('gd_racks', c[87], c[89], [
         QuoteCard('Retailing is a tough business. … a retailer must stay smart, day after day. Your competitor is always copying and then '
                   'topping whatever you do. … In retailing, to coast is to fail.',
@@ -343,7 +352,7 @@ def build(T, F):
              credit='"Rising Tide" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0'),
         dict(file='assets/music/Wallpaper.mp3', cue=c[64], first_beat=1.35, until=c[82], fade_in=0.6, fade_out=2.0,
              credit='"Wallpaper" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0'),
-        dict(file='assets/music/Dreamer.mp3', at=c[82] - 0.6, align_end=t_end, until=t_end, fade_in=2.0, fade_out=0.8,
+        dict(file='assets/music/Dreamer.mp3', at=c[82] - 0.6, align_end=t_end, src_end=195.0, until=t_end, fade_in=2.0, fade_out=1.2,   # 最后一个和弦在署名卡末尾收住，余音交给片尾 sting
              credit='"Dreamer" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0'),
     ], energy=energy, hits=[dict(t=E59 + 0.05, kind='drop', dur=1.0, depth=14.0, note='倒贴一百块')])
     not_numbers = [('L85', '一块')]        # “很难多收一块钱”是说法，不是数据

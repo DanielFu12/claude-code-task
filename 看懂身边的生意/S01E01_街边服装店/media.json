@@ -728,6 +728,60 @@
    "label": "实拍 · 维基共享资源 Walking China",
    "quality": "1080p 源 1280×720 区放大 1.5 倍",
    "notes": "雨天南京路步行街人流；裁掉左侧酒店招牌和右侧品牌店招（逐帧核对）；F05 章“商场和步行街”"
+  },
+  "gd_waiting": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 387.0,
+   "out": 392.5,
+   "crop": [
+    0,
+    1250,
+    1600,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "午后客人稀少的街面：店主坐在货箱边等客；裁掉上方店招"
+  },
+  "gd_robes": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 228.0,
+   "out": 231.0,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1920×1080 区（不放大）",
+   "notes": "店门口挂满睡衣、浴袍的衣架；裁掉上方店招"
+  },
+  "gd_row": {
+   "src": "work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 272.0,
+   "out": 277.0,
+   "crop": [
+    960,
+    1250,
+    2560,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "两侧一间挨一间的服装档口，一眼望不到头；裁掉上方店招"
   }
  }
 }

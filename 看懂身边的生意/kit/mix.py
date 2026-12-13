@@ -96,7 +96,8 @@ def music_segments(ep, mu, T, i_end, L_voice, meter):
         m = load(os.path.join(ep, sg['file']))
         t_until = min(sg['until'], i_end / SR)
         if 'align_end' in sg:                                     # 自然结尾对齐
-            e = audible_end(m); at = sg.get('at', t_until - e / SR)
+            e = int(sg['src_end'] * SR) if 'src_end' in sg else audible_end(m)   # src_end：手动指定曲中要对齐到 align_end 的那一刻（如最后一个和弦收住处）
+            at = sg.get('at', t_until - e / SR)
             src = e / SR - (sg['align_end'] - at)
         else:
             at = sg['cue'] - (sg.get('first_beat', 0.0) - sg.get('src', 0.0)) if 'cue' in sg else sg.get('at', 0.0)
@@ -226,14 +227,14 @@ def mux(ep, wav, name):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', master], check=True)
     dur = float(json.load(open(os.path.join(ep, 'work', 'render.json')))['dur'])
-    # 预览版：720p，按 30MB 上限反推码率（留 6% 余量），两遍编码保证码率准；音频 96k
+    # 预览版：720p，按 30MB 上限反推码率（留 6% 余量），两遍编码保证码率准；音频 96k；96k AAC 会把真峰值抬高约 1 dB，先过 −1.9 dBFS 限幅器（实测 TP −1.8 dBTP）
     kbps = int((PREVIEW_MB * 8 * 1024 * 0.94) / dur - 96)
     kbps = max(250, min(kbps, 4000))
     preview = os.path.join(out_dir, f'{name}_预览.mp4')
     plog = os.path.join(ep, 'work', 'x264_2pass')
     vargs = ['-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{kbps}k', '-pix_fmt', 'yuv420p', '-passlogfile', plog]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '1', '-an', '-f', 'mp4', os.devnull], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '2', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', preview], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '2', '-af', 'alimiter=limit=0.8:level=disabled:attack=1:release=50', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', preview], check=True)
     for f in os.listdir(os.path.join(ep, 'work')):
         if f.startswith('x264_2pass'): os.remove(os.path.join(ep, 'work', f))
     rep = dict(master=master, preview=preview, master_MB=round(os.path.getsize(master) / 2 ** 20, 1),
