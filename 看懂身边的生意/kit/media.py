@@ -5,6 +5,8 @@ media.json 格式：
                     "author": "作者/机构", "license": "CC BY 4.0", "in": 0.0, "out": 8.0,
                     "crop": [x0, y0, x1, y1] 或 null（源像素，裁台标/字幕/别家 logo）,
                     "label": "实拍 · 维基共享资源 作者", "quality": "1080p 原生", "notes": "审片结论"}}}
+照片（src 为 .jpg/.png）：in 固定 0，out = 推拉时长（秒）；可选 "kb": [[x0,y0,x1,y1], [x0,y0,x1,y1]]
+（起止取景框，源像素，自动修成 16:9）；缺省为居中最大 16:9 框缓推 8%。照片切出来的片段与视频片段用法相同。
 python3 kit/media.py EP prepare    # 切段
 python3 kit/media.py EP list       # 生成 素材清单.md
 """
@@ -21,11 +23,55 @@ def clip_path(ep, cid):
     return os.path.join(ep, 'assets', 'clips', cid + '.mp4')
 
 
+PHOTO_EXT = ('.jpg', '.jpeg', '.png', '.webp')
+
+
+def is_photo(m):
+    return m['src'].lower().endswith(PHOTO_EXT)
+
+
+def _fit169(r, iw, ih):
+    """把框 [x0,y0,x1,y1] 按中心修成 16:9，并收进图内"""
+    x0, y0, x1, y1 = map(float, r); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    w = max(x1 - x0, (y1 - y0) * W / H); w = min(w, iw, ih * W / H); h = w * H / W
+    cx = min(max(cx, w / 2), iw - w / 2); cy = min(max(cy, h / 2), ih - h / 2)
+    return np.array([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2])
+
+
+def photo_clip(src, m, out):
+    """照片推拉（Ken Burns）：从框 kb[0] 匀缓移到 kb[1]（源像素，自动修成 16:9），时长 out-in 秒。
+    kb 缺省 = 居中最大 16:9 框缓慢推近 8%。不旋转、不加特效，只做淡缓的推拉/平移。"""
+    img = cv2.imread(src, cv2.IMREAD_COLOR); ih, iw = img.shape[:2]
+    if m.get('crop'):
+        x0, y0, x1, y1 = m['crop']; img = img[y0:y1, x0:x1]; ih, iw = img.shape[:2]
+    kb = m.get('kb')
+    if kb:
+        r0, r1 = _fit169(kb[0], iw, ih), _fit169(kb[1], iw, ih)
+    else:
+        r0 = _fit169([0, 0, iw, ih], iw, ih); c = (r0[:2] + r0[2:]) / 2; hw = (r0[2:] - r0[:2]) / 2 / 1.08
+        r1 = np.concatenate([c - hw, c + hw])
+    f = min(1.0, W * 1.02 / min(r0[2] - r0[0], r1[2] - r1[0]))      # 大图先缩到够用，避免逐帧缩放出锯齿
+    if f < 1:
+        img = cv2.resize(img, None, fx=f, fy=f, interpolation=cv2.INTER_AREA); r0, r1 = r0 * f, r1 * f
+    n = max(1, round((m['out'] - m['in']) * FPS))
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    for i in range(n):
+        u = i / max(1, n - 1); u = u * u * (3 - 2 * u)          # 首尾缓、中间匀
+        r = r0 + (r1 - r0) * u; s = W / (r[2] - r[0])
+        M = np.float32([[s, 0, -r[0] * s], [0, s, -r[1] * s]])
+        fr = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LANCZOS4 if s > 1 else cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT)
+        p.stdin.write(fr.tobytes())
+    p.stdin.close(); p.wait()
+
+
 def prepare(ep):
     os.makedirs(os.path.join(ep, 'assets', 'clips'), exist_ok=True)
     for cid, m in load(ep).items():
         out = clip_path(ep, cid)
         if os.path.exists(out): continue
+        if is_photo(m):
+            photo_clip(os.path.join(ep, m['src']), m, out); print('photo', cid, out); continue
         vf = []
         if m.get('crop'):
             x0, y0, x1, y1 = m['crop']; vf.append(f'crop={x1 - x0}:{y1 - y0}:{x0}:{y0}')
@@ -36,7 +82,7 @@ def prepare(ep):
 
 
 def listing(ep):
-    rows = ['# 素材清单', '', '由 `kit/media.py list` 从 `media.json` 生成。只收 CC0 / 公有领域 / CC BY / CC BY-SA；每条都已抽帧审过，只用下表的干净时段。', '',
+    rows = ['# 素材清单', '', '由 `kit/media.py list` 从 `media.json` 生成。只收 CC0 / 公有领域 / CC BY / CC BY-SA 和 Mixkit 免费许可（逐条核对）；每条都已抽帧审过，只用下表的干净时段。', '',
             '| id | 资料 | 作者 / 机构 | 授权 | 可用时段（秒） | 裁切 | 画质 | 用途 | 画面标注 | 审片结论 |', '|---|---|---|---|---|---|---|---|---|---|']
     for cid, m in load(ep).items():
         rows.append(f"| `{cid}` | [{m['title']}]({m['url']}) | {m['author']} | {m['license']} | {m['in']}–{m['out']} | "
