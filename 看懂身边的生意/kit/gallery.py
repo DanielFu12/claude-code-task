@@ -9,7 +9,7 @@ from style import W, H, SERIES
 from canvas import Canvas
 from chrome import ChapterTag, Subtitle, SourceLabel
 from media import Footage
-from components import (PriceTag, LedgerTable, ProfitPool, DotMatrix, MapArc, Timeline, SliderGauge, CompareTable,
+from components import (StackBar, PriceTag, LedgerTable, ProfitPool, DotMatrix, MapArc, Timeline, SliderGauge, CompareTable,
                         CrossSection, QuoteCard, VerdictCard, TitleCard, Headline, CarryTag)
 from brand import Hud
 
@@ -24,6 +24,10 @@ def cases():
                                        total=('月利润', 9000, 2.5), fmt='¥{:,.0f}', note='演示数据 · 非真实统计')],
         '04_ProfitPool': [ProfitPool('一块钱分给了谁（演示）', [('原料', 0.30, 'grey', 0.3, None), ('加工', 0.15, 'grey', 0.8, None),
                                                           ('批发', 0.15, 'grey', 1.3, None), ('门店', 0.40, 'green', 1.8, None)], unit_note='演示数据')],
+        '04b_StackBar': [StackBar('一件 ¥100 拆开看（演示）', [('税', 11.5, 'grey', 0.3), ('货本', 39.6, 'green', 0.8), ('员工', 12.3, ('white', 0.9), 1.3),
+                                                      ('店面', 8.5, ('white', 0.75), 1.6), ('物流', 3.8, ('white', 0.6), 1.9), ('广告', 2.9, ('white', 0.5), 2.1),
+                                                      ('其他', 5.4, ('white', 0.42), 2.3), ('利润', 16.0, 'yellow', 2.6)],
+                                  spans=[(1, 7, '营业额 ¥88.5', 0.9)], note='演示数据')],
         '05_DotMatrix': [DotMatrix((6, 20), [(120, 0.3, 'grey'), (18, 1.5, 'red')], label=('每 120 家里 18 家关门（演示）', 2.0))],
         '06_MapArc': [MapArc([('河南', 'green', 0.3, '产区', (-200, 30)), ('广东', 'yellow', 0.8, '销区', (230, 20))],
                              cities=[('广州', 1.0)], arcs=[('河南', '广州', 1.5)], view=(104, 124, 19, 38), box=(460, 170, 1460, 900),

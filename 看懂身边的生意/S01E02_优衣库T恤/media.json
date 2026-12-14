@@ -99,6 +99,38 @@
    "quality": "3840px 原图缩放",
    "notes": "香港将军澳店：五色罗纹 T 恤成摞叠放；上方带模特照片的广告牌裁掉；L01 / L84"
   },
+  "st_ribbed_stack_out": {
+   "src": "work/src_dl/commons/cx00.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_09.jpg",
+   "title": "HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store May 2022 Px3 09",
+   "author": "HSGTLAEHRE 3041",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 7,
+   "crop": [
+    0,
+    760,
+    3840,
+    2880
+   ],
+   "label": "实拍 · 维基共享资源 HSGTLAEHRE 3041",
+   "quality": "3840px 原图缩放",
+   "notes": "同 st_ribbed_stack，反向拉远（片尾 L87）",
+   "kb": [
+    [
+     1100,
+     560,
+     2740,
+     1480
+    ],
+    [
+     0,
+     0,
+     3840,
+     2120
+    ]
+   ]
+  },
   "st_airism_tag": {
    "src": "work/src_dl/commons/cx02.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_22.jpg",
@@ -119,7 +151,7 @@
    "author": "HSGTLAEHRE 3041",
    "license": "CC BY-SA 4.0",
    "in": 0,
-   "out": 4,
+   "out": 6,
    "crop": null,
    "label": "实拍 · 维基共享资源 HSGTLAEHRE 3041",
    "quality": "1920×2560 竖图取横条",
@@ -132,7 +164,7 @@
    "author": "HSGTLAEHRE 3041",
    "license": "CC BY-SA 4.0",
    "in": 0,
-   "out": 5,
+   "out": 8,
    "crop": null,
    "label": "实拍 · 维基共享资源 HSGTLAEHRE 3041",
    "quality": "1920×2560 竖图取横条",
@@ -145,7 +177,7 @@
    "author": "Luvoedai GOAEFUOOKA",
    "license": "CC BY-SA 4.0",
    "in": 0,
-   "out": 5,
+   "out": 8,
    "crop": null,
    "label": "实拍 · 维基共享资源 Luvoedai GOAEFUOOKA",
    "quality": "1920×2560 竖图取横条",
@@ -283,7 +315,7 @@
    "author": "Weixi Zeng",
    "license": "CC BY-SA 3.0",
    "in": 0,
-   "out": 6,
+   "out": 8,
    "crop": null,
    "label": "实拍 · 维基共享资源 Weixi Zeng",
    "quality": "1920×2560 竖图取横条",
@@ -423,9 +455,9 @@
     3600,
     2025
    ],
-   "label": "实拍 · 维基共享资源 সানন্দ বিশ্বাস",
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Sananda Biswas",
    "quality": "3840px 原图缩放",
-   "notes": "孟加拉国吉大港一家制衣厂厂区外景；右下角时间戳裁掉；照片经 HDR 处理、色彩偏艳；L55"
+   "notes": "孟加拉国吉大港一家制衣厂厂区外景；右下角时间戳裁掉；照片经 HDR 处理、色彩偏艳；L55；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂；作者署名原文为孟加拉文 সানন্দ বিশ্বাস，画面标注用拉丁转写"
   },
   "fa_dhaka_exterior": {
    "src": "work/src_dl/commons/cm09.jpg",
@@ -436,9 +468,9 @@
    "in": 0,
    "out": 5,
    "crop": null,
-   "label": "实拍 · 维基共享资源 Aashaa",
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Aashaa",
    "quality": "3840px 原图缩放",
-   "notes": "达卡一家制衣厂厂区道路与厂房；L55 / L56"
+   "notes": "达卡一家制衣厂厂区道路与厂房；L55 / L56；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
   },
   "fa_line": {
    "src": "work/src_dl/commons/cm10.jpg",
@@ -449,9 +481,9 @@
    "in": 0,
    "out": 6,
    "crop": null,
-   "label": "实拍 · 维基共享资源 Tareq Salahuddin",
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Tareq Salahuddin",
    "quality": "3840px 原图缩放",
-   "notes": "孟加拉国制衣车间：女工在长桌前缝制，远处一排排缝纫工位；L42 / L55"
+   "notes": "孟加拉国制衣车间：女工在长桌前缝制，远处一排排缝纫工位；L42 / L55；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
   },
   "fa_cutting": {
    "src": "work/src_dl/commons/cm03.jpg",
@@ -462,9 +494,9 @@
    "in": 0,
    "out": 5,
    "crop": null,
-   "label": "实拍 · 维基共享资源 Fahad Faisal",
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Fahad Faisal",
    "quality": "1920px 版本",
-   "notes": "孟加拉国制衣厂自动裁床，裁好的衣片；L53"
+   "notes": "孟加拉国制衣厂自动裁床，裁好的衣片；L53；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
   },
   "fa_fabric_roll": {
    "src": "work/src_dl/commons/cm04.jpg",
@@ -475,9 +507,9 @@
    "in": 0,
    "out": 5,
    "crop": null,
-   "label": "实拍 · 维基共享资源 Aashaa",
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Aashaa",
    "quality": "3840px 原图缩放",
-   "notes": "孟加拉国制衣厂：工人在整理成卷的浅蓝面料（俯拍）；L46"
+   "notes": "孟加拉国制衣厂：工人在整理成卷的浅蓝面料（俯拍）；L46；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
   },
   "fa_sewing_women": {
    "src": "work/src_dl/commons/cm05.jpg",
@@ -488,9 +520,9 @@
    "in": 0,
    "out": 5,
    "crop": null,
-   "label": "实拍 · 维基共享资源 USAID",
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 USAID",
    "quality": "1920px 版本",
-   "notes": "USAID 公有领域照片：孟加拉国女工踩缝纫机；照片经强烈 HDR 处理，脸部清晰，慎用；L55 备用"
+   "notes": "USAID 公有领域照片：孟加拉国女工踩缝纫机；照片经强烈 HDR 处理，脸部清晰，慎用；L55 备用；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
   },
   "fa_workshop": {
    "src": "work/src_dl/commons/cm11.jpg",
@@ -501,9 +533,9 @@
    "in": 0,
    "out": 5,
    "crop": null,
-   "label": "实拍 · 维基共享资源 Kroisenbrunner",
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Kroisenbrunner",
    "quality": "1920px 版本",
-   "notes": "达卡小型制衣作坊；偏小作坊，不配“合作工厂”旁白；备用"
+   "notes": "达卡小型制衣作坊；偏小作坊，不配“合作工厂”旁白；备用；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
   },
   "fa_dye_yarn": {
    "src": "work/src_dl/commons/cm08.webm",

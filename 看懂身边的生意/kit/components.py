@@ -153,6 +153,70 @@ class ProfitPool(Comp):
         if self.unit_note: cv.text(self.unit_note, x0 + self.w, base + 120, 22, 'sans_m', GREY, a, 'r', kind='comp')
 
 
+# ====================================================================== 4b StackBar
+class StackBar(Comp):
+    """拆账条（S01E02 起）：一根横条代表一笔总额（如一件 T 恤的 ¥100），parts=[(名称, 金额, 颜色, 时刻)] 从左到右逐段填满。
+    金额写在段上方、名称写在段下方；窄段的标签自动错层并画引线，互不重叠。
+    颜色可写 'white' 或 ('white', 0.8)（同一色系用不同透明度区分）。
+    spans=[(起段, 止段(含), 标签, 时刻)]：在条上方用括号标出一组段（如“营业额 ¥88.5”）。
+    total：总额（缺省 = 各段之和，决定比例尺）；fmt：金额格式；note：右下小字（口径）。"""
+
+    LV = 46          # 错层间距
+
+    def __init__(self, title, parts, x=960, y=540, w=1600, h=108, total=None, fmt='¥{:.1f}', spans=(), t_in=None, out=None, note=None,
+                 val_size=46, name_size=32):
+        self.title, self.parts, self.x, self.y, self.w, self.h, self.fmt = title, parts, x, y, w, h, fmt
+        self.total = total if total is not None else sum(p[1] for p in parts)
+        self.spans, self.note, self.vs, self.ns = list(spans), note, val_size, name_size
+        self.LV = max(46, val_size + 8)
+        self.t_in = t_in if t_in is not None else parts[0][3]; self.out = out
+        x0 = x - w / 2; acc = 0.0; self.geo = []
+        last_v, last_n = {}, {}
+        for name, v, c, tp in parts:
+            a0 = x0 + w * acc / self.total; acc += v; a1 = x0 + w * acc / self.total; cx = (a0 + a1) / 2
+            sv = fmt.format(v); wv = text_width(sv, 'sans_k', val_size); wn = text_width(name, 'sans_b', name_size)
+            lv = next(k for k in range(6) if cx - wv / 2 > last_v.get(k, -1e9) + 14); last_v[lv] = cx + wv / 2
+            ln = next(k for k in range(6) if cx - wn / 2 > last_n.get(k, -1e9) + 16); last_n[ln] = cx + wn / 2
+            self.geo.append((a0, a1, cx, sv, lv, ln))
+        self.top_levels = max([g[4] for g in self.geo] + [0])
+
+    @staticmethod
+    def _col(c):
+        return (col(c[0]), c[1]) if isinstance(c, tuple) else (col(c), 0.95)
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0, x1 = self.x - self.w / 2, self.x + self.w / 2; yt, yb = self.y - self.h / 2, self.y + self.h / 2
+        span_y = yt - 40 - self.LV * (self.top_levels + 1)
+        title_y = span_y - (80 if self.spans else 30)
+        cv.text(self.title, self.x, title_y, 42, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        cv.rect(x0, yt, x1, yb, GREY, a * 0.18, r=6)
+        cv.rect(x0, yt, x1, yb, GREY, a * 0.55, r=6, stroke=2)
+        for (name, v, c, tp), (a0, a1, cx, sv, lv, ln) in zip(self.parts, self.geo):
+            p = fill(t, tp, 0.6)
+            if p <= 0: continue
+            cc, ca = self._col(c)
+            cv.rect(a0 + 1.5, yt + 2, a0 + 1.5 + max(1.0, (a1 - a0 - 3) * p), yb - 2, cc, a * ca, r=4)
+            ap = a * prog(t, tp)
+            vy = yt - 32 - self.LV * lv
+            if lv: cv.line((cx, yt - 4), (cx, vy + 20), WHITE, ap * 0.55, 2)
+            cv.text(sv, cx, vy, self.vs, 'sans_k', cc if cc is not GREY else WHITE, ap, 'm', shadow=0.5, kind='comp')
+            ny = yb + 32 + self.LV * ln
+            if ln: cv.line((cx, yb + 4), (cx, ny - 18), WHITE, ap * 0.55, 2)
+            cv.text(name, cx, ny, self.ns, 'sans_b', WHITE, ap, 'm', shadow=0.5, kind='comp')
+        for i0, i1, lab, ts in self.spans:
+            asp = a * prog(t, ts)
+            if asp <= 0.003: continue
+            s0, s1 = self.geo[i0][0] + 3, self.geo[i1][1] - 3
+            cv.line((s0, span_y + 14), (s0, span_y), YELLOW, asp, 3); cv.line((s1, span_y + 14), (s1, span_y), YELLOW, asp, 3)
+            cv.line((s0, span_y), (s1, span_y), YELLOW, asp, 3)
+            cv.text(lab, (s0 + s1) / 2, span_y - 30, 36, 'sans_b', YELLOW, asp, 'm', shadow=0.5, kind='comp')
+        if self.note:
+            ln_max = max([g[5] for g in self.geo] + [0])
+            cv.text(self.note, x1, yb + 32 + self.LV * (ln_max + 1) + 10, 26, 'sans_m', GREY, a * 0.95, 'r', shadow=0.5, kind='comp')
+
+
 # ====================================================================== 5 DotMatrix
 class DotMatrix(Comp):
     """点阵图标：用圆点拼主体物。shape：字符串列表（'x' = 一个点）或 (行, 列)。
@@ -484,16 +548,37 @@ class CrossSection(Comp):
 
 
 # ====================================================================== 11 QuoteCard
-def wrap(s, fname, size, max_w):
-    """按宽度换行（英文按词，中文按字）"""
-    words = s.split(' ') if ' ' in s and not any('一' <= ch <= '鿿' for ch in s) else list(s)
-    sep = ' ' if len(words) > 1 and ' ' in s else ''
+NO_HEAD = '，。、；：！？）」』”’》〉…—,.;:!?)'      # 不许出现在行首的标点（避头）
+NO_TAIL = '（「『“‘《〈('                           # 不许出现在行尾的标点（避尾）
+
+
+def _wrap_once(words, sep, fname, size, max_w):
     lines, cur = [], ''
     for w in words:
         nxt = (cur + sep + w) if cur else w
-        if text_width(nxt, fname, size) > max_w and cur: lines.append(cur); cur = w
+        if cur and w in NO_HEAD and not sep: cur = nxt                 # 标点挂在上一行行尾，不另起一行
+        elif text_width(nxt, fname, size) > max_w and cur:
+            if not sep and len(cur) > 1 and cur[-1] in NO_TAIL: lines.append(cur[:-1]); cur = cur[-1] + w   # 开括号不留在行尾
+            else: lines.append(cur); cur = w
         else: cur = nxt
     if cur: lines.append(cur)
+    return lines
+
+
+def wrap(s, fname, size, max_w):
+    """按宽度换行（英文按词，中文按字）。中文：标点不出现在行首；多行时把各行宽度拉匀，避免最后一行只剩一两个字。"""
+    if '\n' in s: return s.split('\n')                                  # 分镜手动断行时按手动的来
+    cjk = any('一' <= ch <= '鿿' for ch in s)
+    words = s.split(' ') if ' ' in s and not cjk else list(s)
+    sep = ' ' if len(words) > 1 and ' ' in s and not cjk else ''
+    lines = _wrap_once(words, sep, fname, size, max_w)
+    if cjk and len(lines) > 1:
+        n, lo, hi = len(lines), text_width(s, fname, size) / len(lines), max_w
+        for _ in range(14):                                             # 二分：行数不变的最小宽度 = 最匀的换行
+            mid = (lo + hi) / 2
+            if len(_wrap_once(words, sep, fname, size, mid)) <= n: hi = mid
+            else: lo = mid
+        lines = _wrap_once(words, sep, fname, size, hi)
     return lines
 
 
@@ -600,6 +685,6 @@ class CarryTag(Comp):
         cv.text(self.s, self.x - w / 2, self.y, 30, 'sans_b', YELLOW, a, 'm', kind='comp')
 
 
-REGISTRY = dict(BarChart=BarChart, PriceTag=PriceTag, LedgerTable=LedgerTable, ProfitPool=ProfitPool, DotMatrix=DotMatrix, MapArc=MapArc,
+REGISTRY = dict(StackBar=StackBar, BarChart=BarChart, PriceTag=PriceTag, LedgerTable=LedgerTable, ProfitPool=ProfitPool, DotMatrix=DotMatrix, MapArc=MapArc,
                 Timeline=Timeline, SliderGauge=SliderGauge, CompareTable=CompareTable, CrossSection=CrossSection,
                 QuoteCard=QuoteCard, VerdictCard=VerdictCard, TitleCard=TitleCard, Headline=Headline, CarryTag=CarryTag)
