@@ -88,4 +88,16 @@
 - 《中华人民共和国增值税法》（2026 年 1 月 1 日起施行）：`research/xinhua_vat_law.html`
 - 伯克希尔·哈撒韦 2007 年致股东信：`research/bh2007.pdf`
 
-配乐待选定后补登。
+## 配乐
+
+全部来自 Kevin MacLeod（incompetech.com），许可 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），下载地址 `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<曲名>.mp3`。署名按作者要求的格式写：
+
+| 曲目 | 用在 | ISRC | 署名 |
+|---|---|---|---|
+| Inspired | 00 章（开场钩子） | USUAN1600022 | "Inspired" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+| Thinking Music | 01–02 章（拆账、自己做品牌） | USUAN1600060 | "Thinking Music" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+| Tech Live | 03–04 章（规模、供应链） | USUAN1700030 | "Tech Live" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+| Overcast | 05 章（库存的账） | 文件未带 ISRC | "Overcast" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+| Ascending the Vale | 06 章到片尾 | USUAN1600064 | "Ascending the Vale" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+
+片尾品牌动画的 sting 是仓库自有资产 `brand/outro_sting.wav`。

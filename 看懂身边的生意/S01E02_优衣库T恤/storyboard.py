@@ -313,11 +313,15 @@ def build(T, F):
     t = WT('L63', '最怕压货')
     foot('e1_shoppers', c[62], t)
     foot('e1_bargain', t, c[63], comps=[CarryTag('上一期：过了季，就只能打折', WT('L63', '过了季'))])
-    t66, t68 = S('L66'), WT('L68', '货转得快')
-    info('mk_courier_stack', c[63], t68, [
-        PriceTag(WT('L64', '六千一百多亿'), 6172, '亿日元', prefix='', title='迅销 · 2026 年 8 月底存货', x=960, y=430, rolling=True, hang=False,
-                 out=t66 - 0.2),
-        Headline('关键：多久能卖掉？', WT('L65', '多久'), y=650, size=60, out=t66 - 0.2),
+    t68 = WT('L68', '货转得快')
+    info('mk_courier_stack', c[63], c[64], [
+        Headline('压货的风险：优衣库同样躲不开', S('L64') + 0.2, y=280, size=52, color='white'),
+        PriceTag(WT('L64', '六千一百多亿'), 6172, '亿日元', prefix='', title='迅销 · 2026 年 8 月底存货', x=960, y=520, rolling=True, hang=False,
+                 scale=1.2),
+    ], at=3.0)
+    # 插一个货在流动的实拍：“多久能卖掉”
+    foot('mk_parcel_clerk', c[64], c[65], comps=[CarryTag('存货 6,172 亿日元：多久能卖掉？', WT('L65', '多久'))])
+    info('mk_tokyo_port', c[65], t68, [
         Headline('平均存货 ÷ 全年货本 × 365 天', WT('L66', '平均存货'), y=260, size=56),
         Headline('≈ 一批货平均要多少天才能卖掉', WT('L66', '粗算出'), y=340, size=34, color='grey'),
         BarChart('存货周转天数（两家用同一公式）', [
@@ -326,7 +330,7 @@ def build(T, F):
         ], lo=0, hi=160, x=960, y=590, w=1500, label_w=400, t_in=S('L67'),
             caption='森马年报披露的服饰存货周转天数为 149 天；这里两家用同一公式重算'),
         Headline('快了约一个月', WT('L68', '一个月'), y=860, size=56),
-    ], at=3.0)
+    ], at=2.0)
     foot('po_cork', t68, c[68], at=6.0, comps=[CarryTag('货转得快：压在仓库里的钱少，打折压力小', t68 + 0.2)])
     t = WT('L69', '每一季结束')
     foot('st_promo199', c[68], t, comps=[CarryTag('新品限时优惠：一般便宜两到三成', WT('L69', '两到三成'))])
@@ -462,19 +466,25 @@ def build(T, F):
     cr = lambda n: f'"{n}" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0'
     energy = [(0, 1.5), (c[11], 1.5), (c[11] + 0.5, 3.0), (c[12] - 0.3, 3.0), (c[12] + 1.0, 0.0),
               (c[33] - 0.6, 0.0), (c[33] + 0.2, 1.5), (S('L34') + 0.5, 0.0),
-              (c[42] - 0.6, 0.0), (c[42] + 0.2, 2.0), (S('L43') + 0.5, 0.0),
-              (c[54] - 0.6, 0.0), (c[54] + 0.2, 2.0), (S('L55') + 0.5, 0.0),
+              # 03–04 Tech Live 鼓点密，整体压 1.5 dB；换章、「匠」、目标几处抬一下，免得一路平铺
+              (c[42] - 0.6, 0.0), (c[42] + 0.4, 1.0), (S('L43') + 0.5, -1.5),
+              (c[51] - 0.4, -1.5), (c[51] + 0.3, 0.5), (S('L52') + 0.4, -1.5),
+              (c[54] - 0.6, -1.5), (c[54] + 0.2, 1.0), (S('L55') + 0.5, -1.5),
+              (c[58] - 0.4, -1.5), (c[58] + 0.3, 0.5), (S('L59') + 0.4, -1.5),
+              (c[61] - 0.6, -1.5), (WT('L62', '让下单'), 0.0),
               (c[62] - 0.6, 0.0), (c[62] + 0.2, 1.5), (S('L63') + 0.5, 0.0),
               (c[72] - 0.6, 0.0), (c[72] + 0.2, 1.5), (S('L73') + 0.5, 0.0),
               (c[86], 0.0), (T.end, 2.5), (t_main, 3.5), (t_end, 3.5)]
+    hits = [dict(t=WT('L46', '一万倍') + 0.5, kind='drop', dur=0.9, depth=12.0, note='差了一万倍'),
+            dict(t=E('L84') + 0.05, kind='drop', dur=1.0, depth=14.0, note='打一个问号')]
     music = dict(segments=[
         dict(file=MB + 'Inspired.mp3', cue=0.0, first_beat=0.07, until=c[12] + 0.6, fade_in=0.2, fade_out=1.6, credit=cr('Inspired')),
-        dict(file=MB + 'Thinking Music.mp3', cue=c[12], first_beat=0.09, until=c[42] + 0.6, fade_in=0.6, fade_out=1.8, credit=cr('Thinking Music')),
-        dict(file=MB + 'Tech Live.mp3', cue=c[42], first_beat=0.53, until=c[62] + 0.6, fade_in=0.5, fade_out=1.8, credit=cr('Tech Live')),
+        dict(file=MB + 'Thinking Music.mp3', cue=c[12], first_beat=0.09, until=c[42] + 0.9, fade_in=0.6, fade_out=2.6, credit=cr('Thinking Music')),
+        dict(file=MB + 'Tech Live.mp3', cue=c[42], first_beat=0.53, until=c[62] + 0.6, fade_in=1.4, fade_out=1.8, credit=cr('Tech Live')),
         dict(file=MB + 'Overcast.mp3', cue=c[62], first_beat=0.07, until=c[72] + 0.6, fade_in=0.5, fade_out=1.8, credit=cr('Overcast')),
         dict(file=MB + 'Ascending the Vale.mp3', at=c[72] - 0.6, align_end=t_end, until=t_end, fade_in=2.0, fade_out=1.2,
              credit=cr('Ascending the Vale')),
-    ], energy=energy, hits=[])
+    ], energy=energy, hits=hits)
     not_numbers = [('L01', '一件'), ('L33', '一件'), ('L42', '一件'), ('L55', '一件'), ('L87', '一件'), ('L49', '第二个')]
     return dict(not_numbers=not_numbers, name='一件优衣库T恤，你的钱被谁赚走了？', chapters=chapters, shots=shots, end=t_end,
                 overlays=overlays, music=music)
