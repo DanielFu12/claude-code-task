@@ -60,8 +60,8 @@ for k, v in [(k, v) for k, v in CR.items() if USED(k)]:
     w(f'- `{k}`：{v.get("title") or v.get("file")}，{v.get("artist", "")}，{v.get("license", "")}，{v["page"]}')
 w('\n照片来自维基共享资源（逐张核对授权，作者与协议见上表；`src/fetch_commons.py`、`src/fetch_commons2.py` 下载；第二批因原图限流，取维基共享资源的标准缩略图与转码视频）。')
 w('\n## 声音\n')
-w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色 multi_male_liufei2_v3_uranus_bigtts），每章一条录完（段内不拼接），另逐句合成参考音频只用于对齐；拉平音高漂移、逐句 DTW 切句（`src/tts_take.py`、`src/voice_build.py`）。'
-  '对齐校验全部通过；第五章、第七章录音整体偏高（比开场高 1.3、2.3 个半音），用 `src/pitch_level.py` 按章平移（−0.90、−1.90 个半音，不改共振峰与时长）；有声语速 4.8–6.0 字/秒。逐句中文识别（`src/check_vo.py`）最低相似度 0.92，差异为同音字（它/他、飞/非等）。')
+w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色 multi_male_liufei2_v3_uranus_bigtts），每章一条录完（段内不拼接），另逐句合成参考音频只用于对齐；逐句 DTW 切句（`src/tts_take.py`、`src/voice_build.py`）。'
+  '对齐校验全部通过；各章分开录，音高、亮度、响度各章不同：用 `src/voice_match.py` 对所有章一视同仁地只过一遍处理——每章音高（Praat 基频，有声帧中位数）常数平移到全片中位数、一次 Praat 重合成，长时平均频谱逐章对齐（±4 dB 内，10.5 kHz 以上不动），有声响度逐章对齐；复测逐句切片，各章音高与全片相差 ≤0.1 个半音，主要频带偏差 ≤2 dB（2026-12-15 起；此前按 pYIN 误测的结果只给个别章再单独移调一遍，那几章声色与别的章对不上）；有声语速 4.8–6.0 字/秒。逐句中文识别（`src/check_vo.py`）最低相似度 0.92，差异为同音字（它/他、飞/非等）。')
 w('- 成片：竖版 1080×1920 与横版 1920×1080 两条（同一次渲染、同一条音轨；横版按区域重新排版，见 `src/film.py` 的 landscape）。不再输出预览版，成片不入库。')
 # 配乐：授权音乐按叙事剪辑卡点（src/score_cues.py）
 import score_cues as SC

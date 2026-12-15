@@ -6,7 +6,7 @@
   · pitch_level.py 又按误测的结果把第三、七章单独再做一遍 PSOLA（Change gender）往下移 1.2、1.75 个半音——
     这两章成了全片音高最低、又多处理了一遍的两段，声色和别的章对不上。
 现做法：所有章一视同仁，只过一遍处理——
-  ① 音高：每章有声帧的中位基频（pYIN 70–250 Hz，避开低八度误判）→ 整章常数平移到全片中位数，
+  ① 音高：每章有声帧的中位基频（Praat 自相关基频）→ 整章常数平移到全片中位数，
      整条录音一次 Praat overlap-add 重合成（每章都过同一遍，处理痕迹一致；章内抑扬不动）；
   ② 亮度：每章长时平均频谱（1/3 倍频程，有声帧）对齐到各章的中位频谱，校正 ±4 dB 以内、相邻频带平滑，
      10.5 kHz 以上不动（接口返回的 MP3 在 11 kHz 以上本来就没有内容），线性相位 FIR；
@@ -31,10 +31,17 @@ def regions(work, take_wav, T):
 
 
 def f0_st(y):
-    f0, vf, _ = librosa.pyin(librosa.resample(y, orig_sr=SR, target_sr=FS), fmin=70, fmax=250, sr=FS,
-                             frame_length=1024, hop_length=160)
-    f = f0[vf & np.isfinite(f0)]
+    """有声帧基频（半音，相对 100 Hz）：Praat 自相关基频（带倍频跳变代价）。
+    pYIN 在这个音色上约三分之一的帧误判到倍频 / 半频，整章移调 2 个半音它只读出 0.2 个半音的变化，不能用来校平。"""
+    import parselmouth
+    p = parselmouth.Sound(y.astype(np.float64), SR).to_pitch_ac(time_step=0.01, pitch_floor=70, pitch_ceiling=300)
+    f = p.selected_array['frequency']; f = f[f > 0]
     return 12 * np.log2(f / 100.0)
+
+
+def levels(sts):
+    """全片与各章的音高水平（半音）：有声帧中位数"""
+    return float(np.median(np.concatenate(sts))), [float(np.median(s)) for s in sts]
 
 
 BANDS = [(c / 2 ** (1 / 6), c * 2 ** (1 / 6)) for c in 100 * 2 ** (np.arange(0, 21) / 3)]   # 100 Hz – 10 kHz，1/3 倍频程
@@ -69,8 +76,7 @@ def match(y, regs, rep):
     import parselmouth
     from parselmouth.praat import call
     # ① 音高：每章常数平移，一次重合成（平移量按重合成后的实测偏差迭代修正；每轮都从原始录音重做，成品只过一遍）
-    med = [float(np.median(f0_st(y[int(a * SR):int(b * SR)]))) for a, b, _ in regs]
-    target = float(np.median(np.concatenate([f0_st(y[int(a * SR):int(b * SR)]) for a, b, _ in regs])))
+    target, med = levels([f0_st(y[int(a * SR):int(b * SR)]) for a, b, _ in regs])
     shift = [target - m for m in med]
     snd = parselmouth.Sound(y.astype(np.float64), SR)
     man0 = call(snd, 'To Manipulation', 0.01, 60, 300)
@@ -92,10 +98,10 @@ def match(y, regs, rep):
 
     for it in range(4):
         z = resynth(shift)
-        got = [float(np.median(f0_st(z[int(a * SR):int(b * SR)]))) for a, b, _ in regs]
-        res = [g - np.median(got) for g in got]
+        gz, got = levels([f0_st(z[int(a * SR):int(b * SR)]) for a, b, _ in regs])
+        res = [g - gz for g in got]
         rep.append(f'  音高第 {it + 1} 轮：各章残差 ' + ' '.join(f'{r:+.2f}' for r in res))
-        if max(abs(r) for r in res) <= 0.35: break
+        if max(abs(r) for r in res) <= 0.2: break
         shift = [s_ - 0.8 * r for s_, r in zip(shift, res)]
     # ② 亮度：逐章频谱对齐到各章的中位频谱（校正量按实测残差迭代两轮，最后合成一个滤波器只过一遍）
     L = np.array([ltas(z[int(a * SR):int(b * SR)]) for a, b, _ in regs]); tgt = np.median(L, 0)
@@ -128,9 +134,8 @@ def match(y, regs, rep):
 
 def check(y, regs):
     """校正后逐章复测：音高偏差（半音）、频谱偏差（各频带与中位之差的最大绝对值，dB）、响度偏差（dB）"""
-    st = [f0_st(y[int(a * SR):int(b * SR)]) for a, b, _ in regs]
-    g = float(np.median(np.concatenate(st)))
+    g, st = levels([f0_st(y[int(a * SR):int(b * SR)]) for a, b, _ in regs])
     L = np.array([ltas(y[int(a * SR):int(b * SR)]) for a, b, _ in regs]); tgt = np.median(L, 0)
     lv = [vrms_db(y[int(a * SR):int(b * SR)]) for a, b, _ in regs]
-    return [(ch, float(np.median(s) - g), float(np.abs(l - tgt).max()), float(v - np.median(lv)))
+    return [(ch, float(s - g), float(np.abs(l - tgt).max()), float(v - np.median(lv)))
             for (a, b, ch), s, l, v in zip(regs, st, L, lv)]

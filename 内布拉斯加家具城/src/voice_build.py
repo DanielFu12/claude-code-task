@@ -162,9 +162,16 @@ def build(work):
     take = T.take_path(work)
     y, sr = sf.read(take, dtype='float32'); assert sr == SR
     ids = [l[0] for l in LINES]
-    print('detrend pitch …', flush=True)
     hnr0 = hnr(y, 60, 120)
-    y = detrend_pitch(y, rep)
+    if os.path.exists(take[:-4] + '.chunk0.wav'):            # 分章录音：各章一视同仁地统一音高、亮度、响度，只过一遍处理（src/voice_match.py）
+        import voice_match
+        print('match chunks …', flush=True)
+        y = voice_match.match(y, voice_match.regions(work, take, T), rep)
+        for ch, dst, dsp, dlv in voice_match.check(y, voice_match.regions(work, take, T)):
+            rep.append(f'  复测 {ch:5s} 音高 {dst:+.2f} 半音  频谱最大偏差 {dsp:.1f} dB  响度 {dlv:+.1f} dB')
+    else:                                                    # 整篇一条录完：拉平长文本的音高漂移
+        print('detrend pitch …', flush=True)
+        y = detrend_pitch(y, rep)
     rep.append('谐噪比（60–120 s）：修正前 %.2f dB，修正后 %.2f dB' % (hnr0, hnr(y, 60, 120)))
     # ④ 整条一个增益：有声部分 RMS → −20 dBFS
     db, hop = energy_db(y)
@@ -176,6 +183,17 @@ def build(work):
         y[big] = np.sign(y[big]) * (kn_ + (0.99 - kn_) * np.tanh((np.abs(y[big]) - kn_) / (0.99 - kn_)))
         rep.append('软膝限幅：原峰值 %.2f，%d 个采样点超过 %.2f' % (pk, int(big.sum()), kn_))
     db, hop = energy_db(y)
+    vj = os.path.join(work, 'vo', 'vo.json')
+    if os.environ.get('VO_KEEP_CUTS') and os.path.exists(vj):  # 只改声音、不动切点：沿用 vo.json 的切点重写逐句音频，时间线与画面不变
+        meta = json.load(open(vj))
+        for i in ids:
+            c0, c1 = meta[i]['take']; assert meta[i]['stretch'] == 1.0
+            seg = y[int(round(c0 * SR)):int(round(c1 * SR))].copy()
+            fl = int(0.008 * SR); seg[:fl] *= np.linspace(0, 1, fl); seg[-fl:] *= np.linspace(1, 0, fl)
+            sf.write(os.path.join(work, 'vo', f'{i}.wav'), seg, SR)
+        rep.append('VO_KEEP_CUTS：沿用原切点（vo.json 不变）')
+        open(os.path.join(work, 'vo', 'report.txt'), 'w').write('\n'.join(rep) + '\n'); print('\n'.join(rep))
+        return meta
     floor = np.percentile(db[db > -120], 95) - 24          # 合成录音的停顿里有极轻的气声，约比峰值低 25–40 dB
     from scipy.ndimage import median_filter
     db = median_filter(db, 11)                             # 55 ms 中值平滑：停顿中间的一下换气不把停顿切断

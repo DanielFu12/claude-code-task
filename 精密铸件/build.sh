@@ -16,8 +16,7 @@ for d in vo_take vo_ref; do                # 入库的录音 → work（FLAC 无
   done
 done
 python3 src/tts_take.py $WORK              # 只补缺失的：整篇录音（按段拼接）与逐句参考
-python3 src/voice_build.py $WORK           # 拉平音高漂移 → 逐句子序列 DTW 切句 → 校验 → PSOLA 放慢（报告：work/vo/report.txt）
-python3 src/pitch_level.py $WORK           # 逐章音高找平
+python3 src/voice_build.py $WORK           # 分章声色统一（音高、频谱、响度，src/voice_match.py）→ 逐句子序列 DTW 切句 → 校验（报告：work/vo/report.txt）
 python3 src/timeline.py $WORK
 python3 src/score_cues.py $WORK && python3 src/audio_mix.py $WORK   # 配乐：Kevin MacLeod 授权曲目（CC BY 4.0）按叙事剪辑卡点，曲源下载见 score_cues.py
 cp -n assets/recap/*.mp4 work_clips/       # 回顾片段

@@ -346,7 +346,7 @@
 
 ## 声音
 
-- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章一条录完（段内不拼接，段与段只在章节卡处相接），逐句子序列 DTW 切句并在停顿正中下刀，对齐校验全部通过（`src/tts_take.py`、`src/voice_build.py`）；拉平长文本音高漂移后，第六章整体仍偏高 1.3 个半音，用 PSOLA 移回（`src/pitch_level.py`）；有声语速 5.1–5.7 字/秒。
+- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章一条录完（段内不拼接，段与段只在章节卡处相接），逐句子序列 DTW 切句并在停顿正中下刀，对齐校验全部通过（`src/tts_take.py`、`src/voice_build.py`）；各章分开录，音高、亮度、响度各章不同：用 `src/voice_match.py` 对所有章一视同仁地只过一遍处理——每章音高（Praat 基频，有声帧中位数）常数平移到全片中位数、一次 Praat 重合成，长时平均频谱逐章对齐（±4 dB 内，10.5 kHz 以上不动），有声响度逐章对齐；复测逐句切片，各章音高与全片相差 ≤0.1 个半音，主要频带偏差 ≤2 dB（2026-12-15 起；此前按 pYIN 误测的结果只给个别章再单独移调一遍，那几章声色与别的章对不上）；有声语速 5.1–5.7 字/秒。
 - 巴菲特原声：单独一轨，不压缩、不加混响，响度对齐旁白；原声与引语卡下面配乐只留铺底。
 - 成片：竖版 1080×1920 与横版 1920×1080 两条，同一条旁白、配乐与时间线；横版按 1920×1080 原生渲染、逐镜头摆位（`ORIENT=h`）。成片不入库。
 - 配乐（`src/score_cues.py`）：用高质量授权音乐按旁白剪辑、卡点。先做了开场到第一章约 100 秒的小样发给用户。曲目全部出自 **Kevin MacLeod（incompetech.com），授权 CC BY 4.0**（可商用，需署名；片尾已署名）：《Achilles》、《Awkward Meeting》、《The Builder》、《Crossing the Chasm》、《Constance》、《Dark Times》、《Five Armies》、《Fuzzball Parade》、《Gymnopedie No 1》、《Heroic Age》、《Hidden Agenda》、《Lasting Hope》、《Long Road Ahead》、《Morning》、《Rynos Theme》、《Thinking Music》、《Unanswered Questions》、《Wholesome》。

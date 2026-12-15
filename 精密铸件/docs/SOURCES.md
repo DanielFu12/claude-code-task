@@ -257,7 +257,7 @@
 
 ## 声音
 
-- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），每章一条录完（段内不拼接），逐句 DTW 切句，对齐校验全部通过；拉平长文本音高漂移后，每分钟音高中位数首尾差 0.95 个半音；有声语速 5.1–5.9 字/秒。多音字按读音替换后送合成：“同行”读 tóng háng（送“同航”）、“这一行”“行当”“周期行业”同理。
+- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），每章一条录完（段内不拼接），逐句 DTW 切句，对齐校验全部通过；各章分开录，音高、亮度、响度各章不同：用 `src/voice_match.py` 对所有章一视同仁地只过一遍处理——每章音高（Praat 基频，有声帧中位数）常数平移到全片中位数、一次 Praat 重合成，长时平均频谱逐章对齐（±4 dB 内，10.5 kHz 以上不动），有声响度逐章对齐；复测逐句切片，各章音高与全片相差 ≤0.1 个半音，主要频带偏差 ≤2 dB（2026-12-15 起；此前按 pYIN 误测的结果只给个别章再单独移调一遍，那几章声色与别的章对不上）；有声语速 5.1–5.9 字/秒。多音字按读音替换后送合成：“同行”读 tóng háng（送“同航”）、“这一行”“行当”“周期行业”同理。
 - 成片：竖版 1080×1920 与横版 1920×1080 两条，同一条旁白、配乐与时间线；横版按 1920×1080 原生渲染、逐镜头摆位（`ORIENT=h`）。成片不入库。
 - 配乐（`src/score_cues.py`）：用高质量授权音乐按旁白剪辑、卡点。本期先做了开场约 90 秒的小样（`work/sample/opening_sample.mp3`）。曲目全部出自 **Kevin MacLeod（incompetech.com），授权 CC BY 4.0**（可商用，需署名；片尾已署名），本系列此前各期都没用过：《The Builder》、《Clash Defiant》、《Stay the Course》、《Danse Morialta》、《Dreamer》、《Earth Prelude》、《Echoes of Time》、《Fanfare for Space》、《Firesong》、《Gathering Darkness》、《Oppressive Gloom》、《Eternal Hope》、《Impact Prelude》、《Lord of the Land》、《Mechanolith》、《Plans in Motion》、《Long Road Ahead》、《Shiny Tech》、《Sovereign》、《Static Motion》、《Stormfront》、《Tech Talk》、《Unanswered Questions》、《Night Vigil》。
   - 做法：每段把曲子的某一段放到时间线上；两个锚点之间最多变速 ±3%，让曲子里的齐奏或段落进入正好落在关键词、章节卡和片尾 logo 上；重拍前留约 0.4 秒真正的静默；引语卡下面只留铺底（“付的钱太多了”“同行里最好的”“这一次犯得很大”）；回顾可口可乐两处用同一首《Echoes of Time》的回顾动机；各段按 LUFS 匹配响度；同一首曲子的同一段不重复使用。

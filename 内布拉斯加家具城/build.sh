@@ -11,8 +11,7 @@ cd "$(dirname "$0")"
 WORK=work; mkdir -p $WORK/vo_take $WORK/vo_ref work_clips
 python3 src/get_fonts.py                   # 字体（google/fonts 仓库 → 静态字重）
 python3 src/tts_take.py $WORK              # 整篇录音（按段拼接）与逐句参考；已有的跳过
-python3 src/voice_build.py $WORK           # 拉平音高漂移 → 逐句子序列 DTW 切句 → 校验 → PSOLA 放慢（报告：work/vo/report.txt）
-python3 src/pitch_level.py $WORK           # 逐章音高找平
+python3 src/voice_build.py $WORK           # 分章声色统一（音高、频谱、响度，src/voice_match.py）→ 逐句子序列 DTW 切句 → 校验（报告：work/vo/report.txt）
 python3 src/cut_sot.py $WORK               # 巴菲特原声 3 段（CNBC 2026 专访 2 段、1994 股东会 1 段，尾段 1.5 秒单独核查）+ 专访双人景 B-roll
 python3 src/timeline.py $WORK
 python3 src/score_cues.py $WORK && python3 src/audio_mix.py $WORK   # 配乐：Kevin MacLeod 授权曲目（CC BY 4.0）按叙事剪辑卡点，曲源下载见 score_cues.py
