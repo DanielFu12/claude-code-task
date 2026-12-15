@@ -193,7 +193,7 @@ def build(T, F):
         CrossSection([('设计', '自己设计', WT('L38', '设计')), ('生产', '合作工厂', WT('L38', '生产')), ('零售', '自己的店', WT('L38', '零售'))],
                      x=960, y=400, w=1300, box_h=120, caption=None),
         Headline('自有品牌服装专业零售', WT('L38', '业内叫作'), y=660, size=64),
-        Headline('英文简称 SPA', WT('L38', '业内叫作') + 0.6, y=745, size=32, color='grey'),
+        Headline('英文简称 SPA · 1987 年起', WT('L38', '业内叫作') + 0.6, y=745, size=32, color='grey'),
     ])
     t = WT('L39', '衣服从工厂')
     foot('e1_bundles', c[38], t)
