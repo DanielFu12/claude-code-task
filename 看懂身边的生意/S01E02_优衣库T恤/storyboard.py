@@ -133,11 +133,13 @@ def build(T, F):
 
     info('st_teestack', c[15], c[16], [
         bar(S('L16') + 0.3),
+        Headline('整条 = ¥100', S('L16') + 0.9, y=470, size=44, color='white'),
         Headline('所有品牌 · 所有国家 · 所有商品的平均数', WT('L16', '所有品牌'), y=780, size=40, color='white'),
         Headline('不是这件 T 恤的真实成本', WT('L16', '不是'), y=850, size=44, color='red'),
     ], at=1.0)
     info('st_teestack', c[16], c[18], [
         bar(c[16]),
+        Headline('整条 = ¥100', c[16], y=470, size=44, color='white', out=tax - 0.3),
         Headline('第一笔：交给国家', S('L17') + 0.1, y=800, size=56, out=WT('L18', '百分之十三') - 0.35),
         Headline('增值税税率 13%', WT('L18', '百分之十三'), y=780, size=52, color='white'),
         Headline('含税 ¥100 − ¥100 ÷ 1.13 ≈ ¥11.5', tax + 0.2, y=855, size=36, color='grey'),
@@ -288,7 +290,7 @@ def build(T, F):
         Headline('合作工厂主要分布在', t, y=300, size=40, color='white'),
         *[Headline(n, WT('L57', w, k), x=x, y=400, size=56) for (n, w, k), x in zip(
             [('中国大陆', '中国大陆', 0), ('越南', '越南', 0), ('孟加拉国', '孟加拉国', 0), ('印度尼西亚', '印度尼西亚', 0), ('印度', '印度', 1)], X5)],
-        Headline('优衣库在当地设的生产事务所', S('L58') + 0.2, y=580, size=40, color='white'),
+        Headline('优衣库在当地设的 5 个生产事务所', S('L58') + 0.2, y=580, size=40, color='white'),
         *[Headline(n, WT('L58', n), x=x, y=680, size=56, color='green') for n, x in zip(['上海', '胡志明市', '达卡', '雅加达', '班加罗尔'], X5)],
         Headline('示意 · 不画国界地图', t, y=880, size=24, color='grey'),
     ])

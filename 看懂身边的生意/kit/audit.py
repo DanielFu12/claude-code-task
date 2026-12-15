@@ -131,7 +131,7 @@ def audit(ep):
         if b - a < 0.8: short.append((n, s, b - a))
         W(f'| {n} | {a:.2f} | {b:.2f} | {b - a:.2f} | {L} | {s} |')
     flag(not short, '字幕每条至少 0.8 秒' + ''.join(f'\n    - #{n}「{s}」只有 {d:.2f}s' for n, s, d in short))
-    flag(all(len(s) <= 24 for s, *_ in cues), '字幕单行不超过 24 字')
+    flag(all(len(s.replace('　', '')) <= 24 for s, *_ in cues), '字幕单行不超过 24 字（不计分句间的空格）')
 
     # 7 章节
     W('\n## 6. 章节与子节拍\n')
