@@ -37,7 +37,7 @@ def make_cues(T):
         i = 0                                  # 说得太快、不到 0.8 秒的分句，并到同一句的相邻分句（合并后不超过 24 字）
         while i < len(seg):
             s, t0, t1 = seg[i]
-            if t1 - t0 < 0.8 and len(seg) > 1:
+            if t1 - t0 < 0.9 and len(seg) > 1:              # 0.9：下一条出现前还要提前 0.1 秒收掉
                 L = lambda x: len(x.replace('　', ''))
                 nxt = i + 1 < len(seg) and L(s) + L(seg[i + 1][0]) <= 24
                 prv = i > 0 and L(s) + L(seg[i - 1][0]) <= 24
@@ -62,6 +62,7 @@ class Film:
         self.shots = self.plan['shots']; self.end = self.plan['end']
         self.overlays = self.plan.get('overlays', [])      # 跨镜头的组件（如说到价格后跨两个镜头留着的价格牌），必须自带 out
         for c in self.overlays: assert c.out is not None, '跨镜头组件必须写 out'
+        if self.plan.get('hold'): self._hold(self.plan['hold'])
         self.dur = self.end + BrandEnding.DUR
         for i, s in enumerate(self.shots):
             prev_has = i > 0 and bool(self.shots[i - 1].get('comps'))
@@ -99,6 +100,22 @@ class Film:
         img = self.F.frame(s['clip'], sec)
         if s['kind'] != 'footage': img = Footage.blur_dark(img, s.get('dark', 0.5))
         return img
+
+    def _hold(self, hold):
+        """结论至少停留 hold 秒（S01E02 起，分镜 plan['hold'] 开启）：镜头里最后入场的组件离切点太近时，把切点往后推进下一句，
+        让它看得清；不推章节起点（换章与换曲对齐），推后的下一镜至少留 1.5 秒，素材不够长就推到素材用完为止。"""
+        starts = {round(ch['t0'], 2) for ch in self.plan['chapters']}
+        for i in range(len(self.shots) - 1):
+            s, n = self.shots[i], self.shots[i + 1]
+            if abs(s['t1'] - n['t0']) > 1e-6 or round(n['t0'], 2) in starts: continue
+            tins = [c.t_in for c in s.get('comps', []) if getattr(c, 't_in', None) is not None and c.out is None]
+            if not tins: continue
+            need = max(tins) + hold + XFADE
+            if need <= s['t1']: continue
+            room = self.F.length(s['clip']) - s.get('at', 0.0) - 0.2 if s['kind'] == 'footage' else 1e9   # 虚化底停在末帧看不出来
+            new = min(need, n['t1'] - 1.5, s['t0'] + room / s.get('speed', 1.0))
+            if new > s['t1']:
+                s['_held'] = round(new - s['t1'], 2); s['t1'] = n['t0'] = new
 
     def compose(self, t, hud=True):
         if t >= self.end:

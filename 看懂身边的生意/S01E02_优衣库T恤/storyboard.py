@@ -51,8 +51,9 @@ def build(T, F):
     # ================================================================ 00 一百块T恤
     t = WT('L01', '拿起')
     foot('st_popcorn', 0.0, t)
-    foot('st_teestack', t, c[1])
-    info('st_teewall', c[1], c[3], [
+    t2 = WT('L02', '假设')
+    foot('st_teestack', t, t2)
+    info('st_teewall', t2, c[3], [
         PriceTag(WT('L02', '一百块'), 100, '', title='假设标价', x=900, y=500, scale=1.5),
         Headline('？', WT('L03', '流向'), x=1240, y=500, size=180),
     ])
@@ -80,7 +81,7 @@ def build(T, F):
     info('mk_tokyo_night', c[6], c[7], [
         Timeline('迅销：业绩连续创新高', ['2022 财年', '2023 财年', '2024 财年', '2025 财年', '2026 财年'], S('L07'),
                  window=(0, 4, WT('L07', '连续第五年'), 'green'), x=960, y=500, cell=(230, 54)),
-        Headline('连续第 5 年', WT('L07', '连续第五年') + 1.2, y=700, size=72),
+        Headline('连续第 5 年', WT('L07', '连续第五年') + 0.3, y=700, size=72),
     ], at=4.0)
     t1, t2, t3 = WT('L08', '一边是迅销'), WT('L08', '差别'), WT('L08', '不过')
     foot('e1_shoppers', c[7], t1)
@@ -137,6 +138,7 @@ def build(T, F):
     ], at=1.0)
     info('st_teestack', c[16], c[18], [
         bar(c[16]),
+        Headline('第一笔：交给国家', S('L17') + 0.1, y=800, size=56, out=WT('L18', '百分之十三') - 0.35),
         Headline('增值税税率 13%', WT('L18', '百分之十三'), y=780, size=52, color='white'),
         Headline('含税 ¥100 − ¥100 ÷ 1.13 ≈ ¥11.5', tax + 0.2, y=855, size=36, color='grey'),
     ], at=4.0)
@@ -211,9 +213,10 @@ def build(T, F):
     foot('st_sz_women', t, c[42])
 
     # ================================================================ 03 一百万件
-    info('st_sz_shorts', c[42], c[43], [TitleCard('关键：一次做「多少件」', S('L43') + 0.1, size=104)], kind='title', dark=0.42, at=1.0)
+    t44 = WT('L44', '一个批次') - 0.2                # 标题卡留到“一个批次”，免得下一幕空等四秒
+    info('st_sz_shorts', c[42], t44, [TitleCard('关键：一次做「多少件」', S('L43') + 0.1, size=104)], kind='title', dark=0.42, at=1.0)
     t46 = WT('L46', '拿着')
-    info('fa_line', c[43], t46, [
+    info('fa_line', t44, t46, [
         PriceTag(WT('L45', '一百件'), 100, '件', prefix='', title='街边店示例账 · 一次进货', x=420, y=300, scale=0.78, hang=False),
         DotMatrix((1, 1), [(1, WT('L45', '一百件'), 'red')], x=420, y=520, r=7, t_in=WT('L45', '一百件')),
         Headline('1 个点', WT('L45', '一百件') + 0.4, x=420, y=580, size=32, color='white'),
@@ -262,7 +265,7 @@ def build(T, F):
     foot('st_tops', t, c[53], comps=[CarryTag('每一季：按顾客反馈改进功能、手感、版型', WT('L53', '改进'))])
     info('st_socks', c[53], c[54], [
         Headline('同一款 · 年年改进 · 接着卖', S('L54') + 0.2, y=430, size=64, color='white'),
-        Headline('设计和打样的钱，摊得更薄', WT('L54', '摊得更薄'), y=560, size=64),
+        Headline('设计和打样的钱，摊得更薄', WT('L54', '设计和打样'), y=560, size=64),
     ], at=1.0)
 
     # ================================================================ 04 提前一年
@@ -312,7 +315,7 @@ def build(T, F):
     # ================================================================ 05 库存的账
     t = WT('L63', '最怕压货')
     foot('e1_shoppers', c[62], t)
-    foot('e1_bargain', t, c[63], comps=[CarryTag('上一期：过了季，就只能打折', WT('L63', '过了季'))])
+    foot('e1_bargain', t, c[63], comps=[CarryTag('上一期示例账：100 件里 20 件要低于进价清仓', t + 0.3)])
     t68 = WT('L68', '货转得快')
     info('mk_courier_stack', c[63], c[64], [
         Headline('压货的风险：优衣库同样躲不开', S('L64') + 0.2, y=280, size=52, color='white'),
@@ -333,9 +336,10 @@ def build(T, F):
     ], at=2.0)
     foot('po_cork', t68, c[68], at=6.0, comps=[CarryTag('货转得快：压在仓库里的钱少，打折压力小', t68 + 0.2)])
     t = WT('L69', '每一季结束')
-    foot('st_promo199', c[68], t, comps=[CarryTag('新品限时优惠：一般便宜两到三成', WT('L69', '两到三成'))])
+    foot('st_promo199', c[68], t, comps=[CarryTag('新品限时优惠：一般便宜 20%–30%', WT('L69', '两到三成'))])
     foot('st_belts', t, c[69], comps=[CarryTag('季末：决定哪些商品、什么时候降价', t + 0.3)])
     info('st_hk_interior', c[69], c[70], [
+        Headline('模式再好，也不是放到哪里都灵', S('L70') + 0.2, y=250, size=48, color='white', out=WT('L70', 'GU') - 0.35),
         Headline('GU（同属迅销）', WT('L70', 'GU'), y=250, size=64),
         Headline('2026 财年第四季度', WT('L70', '第四季度'), y=330, size=36, color='white'),
         Headline('夏装：还要接着卖', WT('L70', '夏装'), x=600, y=500, size=52, color='white'),
@@ -430,16 +434,16 @@ def build(T, F):
     info('st_ribbed_stack_out', t_main, t_end, [
         Headline('画面　实拍：维基共享资源（HSGTLAEHRE 3041、SYSHLWO MSRPSL SUNGA、Luvoedai GOAEFUOOKA、Syced 等，', t_main + 0.2, y=250, size=30, color='white'),
         Headline('CC BY / CC BY-SA / 公有领域，完整署名见视频简介）；Mixkit（免费许可）；Walking China（CC BY 3.0）', t_main + 0.2, y=300, size=30, color='white'),
-        Headline('配乐　Kevin MacLeod（incompetech.com）：Inspired · Thinking Music · Tech Live · Overcast · Ascending the Vale，CC BY 4.0',
-                 t_main + 0.5, y=390, size=30, color='white'),
-        Headline('数据　迅销《2026 财年年度业绩报告》《综合报告 2025》；森马服饰《2025 年年度报告》；', t_main + 0.8, y=480, size=30, color='white'),
-        Headline('《中华人民共和国增值税法》；伯克希尔·哈撒韦 2007 年度致股东信', t_main + 0.8, y=530, size=30, color='white'),
-        Headline('拆账按迅销集团整体比例估算，不是任何一件商品的真实成本；孟加拉国制衣厂画面不是优衣库合作工厂', t_main + 1.1, y=640, size=30, color='grey'),
-        Headline('本片不构成投资建议', t_main + 1.1, y=690, size=30, color='grey'),
+        Headline('配乐　Kevin MacLeod（incompetech.com），CC BY 4.0：', t_main + 0.5, y=380, size=30, color='white'),
+        Headline('Inspired · Thinking Music · Tech Live · Overcast · Ascending the Vale', t_main + 0.5, y=430, size=30, color='white'),
+        Headline('数据　迅销《2026 财年年度业绩报告》《综合报告 2025》；森马服饰《2025 年年度报告》；', t_main + 0.8, y=500, size=30, color='white'),
+        Headline('《中华人民共和国增值税法》；伯克希尔·哈撒韦 2007 年度致股东信', t_main + 0.8, y=550, size=30, color='white'),
+        Headline('拆账按迅销集团整体比例估算，不是任何一件商品的真实成本；孟加拉国制衣厂画面不是优衣库合作工厂', t_main + 1.1, y=650, size=30, color='grey'),
+        Headline('本片不构成投资建议', t_main + 1.1, y=700, size=30, color='grey'),
     ], at=0.0, dark=0.35, kind='title')
 
     chapters = [
-        dict(no='00', name='一百块T恤', beats=[('假设 ¥100', WT('L02', '一百块')), ('营业额+16.6%', WT('L05', '百分之十六点六')),
+        dict(no='00', name='一百块T恤', beats=[('假设 ¥100', WT('L02', '一百块')), ('营收+16.6%', WT('L05', '百分之十六点六')),
                                             ('3,500多家店', WT('L08', '三千五百多家')), ('最后打个分', WT('L11', '判断'))]),
         dict(no='01', name='拆开一百块', beats=[('优衣库占88%', WT('L15', '八成八')), ('增值税¥11.5', tax), ('货本近¥40', cost),
                                              ('利润约¥16', prof), ('毛利率55%', WT('L29', '百分之五十五'))]),
@@ -449,7 +453,7 @@ def build(T, F):
                                            ('广告只占3.2%', WT('L51', '百分之三点二')), ('规模经济', WT('L52', '规模经济'))]),
         dict(no='04', name='提前一年', beats=[('上市前一年', t56), ('五地工厂', WT('L57', '主要分布')), ('九成十年+', WT('L60', '九成')),
                                            ('每天盯库存', WT('L61', '每天'))]),
-        dict(no='05', name='库存的账', beats=[('存货6,172亿', WT('L64', '六千一百多亿')), ('116天vs147天', WT('L67', '一百四十七天')),
+        dict(no='05', name='库存的账', beats=[('存货6,172亿', WT('L64', '六千一百多亿')), ('周转快一个月', WT('L68', '一个月')),
                                            ('GU卖得吃力', WT('L70', '吃力')), ('98→77家', t77)]),
         dict(no='06', name='巴芒眼光', beats=[('护城河', WT('L74', '护城河')), ('三绿一黄', WT('L82', '三绿一黄')), ('打个问号', WT('L84', '问号')),
                                            ('不荐股', WT('L85', '好生意'))]),
@@ -486,5 +490,5 @@ def build(T, F):
              credit=cr('Ascending the Vale')),
     ], energy=energy, hits=hits)
     not_numbers = [('L01', '一件'), ('L33', '一件'), ('L42', '一件'), ('L55', '一件'), ('L87', '一件'), ('L49', '第二个')]
-    return dict(not_numbers=not_numbers, name='一件优衣库T恤，你的钱被谁赚走了？', chapters=chapters, shots=shots, end=t_end,
+    return dict(hold=1.8, not_numbers=not_numbers, name='一件优衣库T恤，你的钱被谁赚走了？', chapters=chapters, shots=shots, end=t_end,
                 overlays=overlays, music=music)
