@@ -81,7 +81,7 @@ if __name__ == '__main__':
         w = np.clip((t_all - a + 1.5) / 3.0, 0, 1) * np.clip((b + 1.5 - t_all) / 3.0, 0, 1)
         gdb += w * d; wsum += w
     mus *= (10 ** (gdb / np.maximum(wsum, 1e-3) / 20))[:, None]
-    mus *= 10 ** ((-23.0 - meter.integrated_loudness(mus)) / 20)          # 2026-12-06 用户反馈配乐偏大：整体调低 3 dB（原 −20）
+    mus *= 10 ** ((-26.0 - meter.integrated_loudness(mus)) / 20)          # 2026-12-06 用户反馈配乐偏大：整体调低 3 dB（原 −20）；2026-12-15 再调低 3 dB（原 −23）
     # ---- 闪避（最后一步）：人声活动 → 提前 0.15 s、保持 0.9 s、起 80 ms / 放 550 ms
     hop = 240; rate = SR / hop; n = N // hop
     act = (np.abs((voice + sot)[:n * hop]).reshape(-1, hop).max(1) > 10 ** (-42 / 20)).astype(np.float32)
@@ -92,7 +92,7 @@ if __name__ == '__main__':
     tt = np.arange(n) / rate
     # v3：只有大重拍短暂放开闪避（重拍前后约 0.35 s，冲一下就收回）；落在字上的轻点不放开，旁白始终在上面
     for h in BEATS['hits']:
-        act *= 1 - 0.6 * np.exp(-((tt - h - 0.1) / 0.35) ** 8)
+        act *= 1 - 0.35 * np.exp(-((tt - h - 0.1) / 0.35) ** 8)
     sm = smooth(sotm[:n * hop].reshape(-1, hop).max(1), 0.3, 0.8, rate)
     full_db = -9.0 * act - 4.0 * np.clip(sm * 1.2, 0, 1); band_db = -3.0 * act          # v4：说话时中频少压一点，配乐不发闷     # v3：配乐更饱满，人声下多压一些；原声下再低 4 dB
     gf = np.interp(np.arange(N), np.arange(n) * hop, 10 ** (full_db / 20)).astype(np.float32)
@@ -100,6 +100,15 @@ if __name__ == '__main__':
     sos_b = butter(2, [700, 4000], 'bandpass', fs=SR, output='sos')
     band = sosfilt(sos_b, mus, axis=0).astype(np.float32)
     mus_d = (mus + band * (gb - 1)[:, None]) * gf[:, None]
+    # 2026-12-15 用户反馈配乐仍偏大：句间、片名卡、章节卡上配乐冒起来比旁白还响（片名卡处约 −6 LUFS）。
+    # 给配乐加一道上限：400 ms 短时电平不超过“旁白说话时电平 − 6 dB”，起 50 ms、放 600 ms
+    vrms = 20 * np.log10(np.sqrt(np.mean(voice[vact] ** 2)) + 1e-9)
+    ceil = vrms - 6.0
+    e2 = (mus_d ** 2).mean(1)[:n * hop].reshape(-1, hop).mean(1)
+    w = int(0.4 * rate); env = 10 * np.log10(np.convolve(e2, np.ones(w) / w, 'same') + 1e-12)
+    over = smooth(np.maximum(env - ceil, 0.0), 0.05, 0.6, rate)
+    gc = np.interp(np.arange(N), np.arange(n) * hop, 10 ** (-over / 20)).astype(np.float32)
+    mus_d *= gc[:, None]; gf = gf * gc
     np.save(os.path.join(WORK, 'music', 'leveled_gain.npy'), gf[::480])
     mix = mus_d * 0.9 + voice[:, None] + sot[:, None]
     # ---- 母带：线性增益到 −14 LUFS，峰值限制 −1.0 dBFS（软膝）
