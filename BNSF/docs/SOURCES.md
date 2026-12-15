@@ -215,7 +215,7 @@
 
 ## 声音
 
-- 旁白：豆包语音合成 3.0（刘飞 3.0 音色 multi_male_liufei2_v3_uranus_bigtts），每章一条录完（段内不拼接），另逐句合成参考音频只用于对齐；拉平音高漂移、逐句 DTW 切句（`src/tts_take.py`、`src/voice_build.py`）。对齐校验全部通过；第三章、第七章录音整体偏高（比开场高 1.6、2.15 个半音），用 `src/pitch_level.py` 按章平移（−1.20、−1.75 个半音，不改共振峰与时长），之后各章与开场相差都在约 1 个半音内；有声语速 4.7–5.6 字/秒。逐句中文识别（`src/check_vo.py`）最低相似度 0.92，差异为同音字与数字写法。
+- 旁白：豆包语音合成 3.0（刘飞 3.0 音色 multi_male_liufei2_v3_uranus_bigtts），每章一条录完（段内不拼接），另逐句合成参考音频只用于对齐；逐句 DTW 切句（`src/tts_take.py`、`src/voice_build.py`）。各章分开录，音高、亮度、响度各章不同：用 `src/voice_match.py` 对所有章一视同仁地只过一遍处理——每章音高常数平移到全片中位数（一次 Praat 重合成）、长时平均频谱对齐（±4 dB 内）、有声响度对齐；复测各章音高与全片中位相差 ≤0.4 个半音（逐句切片实测 −0.5…+0.5），频谱各频带偏差 ≤1.7 dB（2026-12-15 起；此前第三、七章被按误测结果单独再移调一遍，声色与别的章对不上）；对齐校验全部通过；有声语速 4.7–5.6 字/秒。逐句中文识别（`src/check_vo.py`）最低相似度 0.92，差异为同音字与数字写法。
 - 巴菲特原声：单独一轨，响度对齐旁白；原声下配乐只留铺底。出点逐段核查最后 1.5 秒（`src/cut_sot.py`）。
 - 成片：竖版 1080×1920 与横版 1920×1080 两条（同一次渲染、同一条音轨；横版按区域重新排版，见 `src/film.py` 的 landscape）。不再输出预览版，成片不入库。
 - 配乐（`src/score_cues.py`，沿用第一期第二版的做法）：用高质量授权音乐按旁白剪辑、卡点。按你的要求本期直接做全片，未出小样。曲目全部出自 **Kevin MacLeod（incompetech.com），授权 CC BY 4.0**（可商用，需署名；片尾已署名）：《Achilles》、《Constance》、《Dreams Become Real》、《Blue Feather》、《Hiding Your Reality》、《Industrial Cinematic》、《Interloper》、《Mining by Moonlight》、《Prelude and Action》、《Rising Game》、《Ascending the Vale》。
