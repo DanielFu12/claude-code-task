@@ -99,7 +99,7 @@ def build(T, F):
         VerdictCard([('护城河', 'green', '', NEVER), ('定价权', 'green', '', NEVER), ('资本回报', 'green', '', NEVER), ('现金流', 'green', '', NEVER)],
                     title='巴菲特和芒格看生意的四个判据', x=960, y=500, w=1000, t_in=WT('L11', '巴菲特')),
     ])
-    info('st_teewall', c[11], c[12], [TitleCard('看懂「身边的生意」', WT('L12', '欢迎'), sub='第 2 集 · 一件优衣库T恤，你的钱被谁赚走了？',
+    info('st_popcorn', c[11], c[12], [TitleCard('看懂「身边的生意」', WT('L12', '欢迎'), sub='第 2 集 · 一件优衣库T恤，你的钱被谁赚走了？',
                                                 y=480, size=120)], kind='title', dark=0.4, at=3.0)
 
     # ================================================================ 01 拆开一百块

@@ -14,9 +14,9 @@ python3 kit/audit.py EP        # 需要先跑完 kit/render.py EP chunks N（读
 """
 import glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from style import HUD_ZONE, SUB_ZONE, FPS
+from style import HUD_ZONE, SUB_ZONE, FPS, XFADE
 from voice import TL
-from render import load_storyboard, make_cues
+from render import Film, make_cues
 from media import Footage, load as load_media
 
 NUM_SCREEN = re.compile(r'\d')
@@ -33,8 +33,8 @@ def audit(ep):
     for f in sorted(glob.glob(os.path.join(work, 'audit', 'boxes_*.json')), key=lambda p: int(re.findall(r'\d+', os.path.basename(p))[0])):
         samples += json.load(open(f))
     samples.sort(key=lambda s: s[0])
-    T = TL(ep); F = Footage(ep); plan = load_storyboard(ep).build(T, F)
-    shots, end = plan['shots'], plan['end']
+    film = Film(ep); T, F, plan = film.T, film.F, film.plan     # 用渲染器处理后的镜头（含结论停留、虚化底配速）
+    shots, end = film.shots, film.end
     out, bad = [], 0
     W = out.append
 
@@ -95,7 +95,7 @@ def audit(ep):
     slow, over = [], []
     for i, s in enumerate(shots):
         sp = s.get('speed', 1.0)
-        if sp < 0.62: slow.append((i, s['clip'], sp, s.get('slowmo_reason')))
+        if sp < 0.62 and s['kind'] == 'footage': slow.append((i, s['clip'], sp, s.get('slowmo_reason')))   # 虚化底放慢看不出来，不算
         if s['kind'] == 'footage':
             need = s.get('at', 0.0) + (s['t1'] + 0.15 - s['t0']) * sp
             if need > F.length(s['clip']) + 1e-3: over.append((i, s['clip'], need, F.length(s['clip'])))
@@ -103,6 +103,16 @@ def audit(ep):
       f'平均 {end / len(shots):.1f} 秒。')
     flag(all(r for *_, r in slow), f'慢于 0.62 倍速的镜头：{len(slow)} 个' + ''.join(
         f'\n    - #{i} {c} ×{sp}：{r or "未注明慢镜头理由"}' for i, c, sp, r in slow))
+    jump = []                                  # 虚化底：同一素材连用不跳回、不走过头（S01E02 07:30 卡顿）
+    for i, s in enumerate(shots):
+        if s['kind'] == 'footage': continue
+        L = F.length(s['clip'])
+        if s.get('at', 0.0) + (s['t1'] + XFADE - s['t0']) * s.get('speed', 1.0) > L + 1e-3: jump.append((i, s['clip'], '素材走过头'))
+        p = shots[i - 1] if i else None
+        if p and p['clip'] == s['clip'] and abs(p['t1'] - s['t0']) < 1e-6:
+            e = p.get('at', 0.0) + (p['t1'] - p['t0']) * p.get('speed', 1.0)
+            if abs(min(e, L) - s.get('at', 0.0)) > 0.05: jump.append((i, s['clip'], f'接上一镜跳了 {s.get("at", 0.0) - e:+.2f}s'))
+    flag(not jump, '虚化底连续（同一素材连用不跳回，不在末尾掉头）' + ''.join(f'\n    - #{i} {c}：{r}' for i, c, r in jump))
     flag(not over, '实拍镜头素材够长（不停帧）' + ''.join(f'\n    - #{i} {c} 需要 {n:.2f}s，素材只有 {L:.2f}s' for i, c, n, L in over))
     durs = [(s['t1'] - s['t0'], i) for i, s in enumerate(shots)]
     long_ = [(d, i) for d, i in durs if shots[i]['kind'] == 'footage' and d > 8]

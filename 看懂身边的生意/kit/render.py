@@ -63,6 +63,7 @@ class Film:
         self.overlays = self.plan.get('overlays', [])      # 跨镜头的组件（如说到价格后跨两个镜头留着的价格牌），必须自带 out
         for c in self.overlays: assert c.out is not None, '跨镜头组件必须写 out'
         if self.plan.get('hold'): self._hold(self.plan['hold'])
+        self._bg()
         self.dur = self.end + BrandEnding.DUR
         for i, s in enumerate(self.shots):
             prev_has = i > 0 and bool(self.shots[i - 1].get('comps'))
@@ -79,7 +80,8 @@ class Film:
         self.sub = Subtitle(make_cues(self.T))
         self.hud = Hud()
         self.ending = None
-        self.slow = [(i, s['clip'], s.get('speed', 1.0)) for i, s in enumerate(self.shots) if s.get('speed', 1.0) < 0.62]
+        self.slow = [(i, s['clip'], s.get('speed', 1.0)) for i, s in enumerate(self.shots)
+                     if s['kind'] == 'footage' and s.get('speed', 1.0) < 0.62]      # 虚化底放慢看不出来，不算慢镜头
         self.overrun = set()
 
     # ------------------------------------------------ 素材层
@@ -92,9 +94,8 @@ class Film:
     def base(self, s, t):
         sec = s.get('at', 0.0) + (t - s['t0']) * s.get('speed', 1.0)
         L = self.F.length(s['clip']) - 1 / FPS
-        if s['kind'] != 'footage':                                 # 虚化底：原速往返播放（看不出接缝，也不放慢）
-            k = int(sec // L); sec = sec % L
-            if k % 2: sec = L - sec
+        if s['kind'] != 'footage':                                 # 虚化底：_bg() 已把速度配好，不会走过头
+            sec = min(sec, L)
         elif sec > L:
             self.overrun.add(self.shots.index(s)); sec = L          # 实拍不够长：停在最后一帧（audit 报错）
         img = self.F.frame(s['clip'], sec)
@@ -116,6 +117,29 @@ class Film:
             new = min(need, n['t1'] - 1.5, s['t0'] + room / s.get('speed', 1.0))
             if new > s['t1']:
                 s['_held'] = round(new - s['t1'], 2); s['t1'] = n['t0'] = new
+
+    def _bg(self):
+        """信息图 / 标题镜头的虚化底（S01E02 起）：
+        ① 连着几镜用同一段素材（或紧接在同一素材的实拍之后）时，接着上一镜往下走，不跳回去；
+        ② 素材不够这几镜用时整体放慢走完，不在素材末尾掉头往回播。
+        原先的做法是往返播放、每镜各自从 at 起：照片推镜走到头会停住再往回拉，同一张照片连用时切点处画面跳一下，
+        S01E02 07:30 两张引语卡之间看得出卡顿。"""
+        sh = self.shots; i = 0
+        touch = lambda a, b: abs(a['t1'] - b['t0']) < 1e-6
+        while i < len(sh):
+            s = sh[i]
+            if s['kind'] == 'footage': i += 1; continue
+            j = i
+            while j + 1 < len(sh) and sh[j + 1]['kind'] != 'footage' and sh[j + 1]['clip'] == s['clip'] and touch(sh[j], sh[j + 1]): j += 1
+            L = self.F.length(s['clip']) - 1 / FPS
+            at = s.get('at', 0.0)
+            if i > 0 and sh[i - 1]['clip'] == s['clip'] and touch(sh[i - 1], s):
+                p = sh[i - 1]; at = min(L, p.get('at', 0.0) + (p['t1'] - p['t0']) * p.get('speed', 1.0))
+            span = sh[j]['t1'] + XFADE - s['t0']
+            sp = min(1.0, max(0.0, L - at) / span)
+            for k in range(i, j + 1):
+                sh[k]['at'] = at + (sh[k]['t0'] - s['t0']) * sp; sh[k]['speed'] = sp
+            i = j + 1
 
     def compose(self, t, hud=True):
         if t >= self.end:
