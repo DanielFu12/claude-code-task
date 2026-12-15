@@ -94,18 +94,19 @@ class Reader:
     """顺序读帧为主（分块渲染时间单调递增），跳转时重新定位"""
 
     def __init__(self, path):
-        self.path = path; self.cap = cv2.VideoCapture(path); self.pos = -1; self.cur = None
+        self.path = path; self.cap = cv2.VideoCapture(path); self.pos = -1; self.cur = None; self.prev = None
         self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT))
 
     def get(self, i):
         i = int(max(0, min(i, self.n - 1)))
         if i == self.pos: return self.cur
+        if i == self.pos - 1 and self.prev is not None: return self.prev      # 插帧时前后两帧来回取
         if i < self.pos or i > self.pos + 30:
-            self.cap.set(cv2.CAP_PROP_POS_FRAMES, i); self.pos = i - 1
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, i); self.pos = i - 1; self.cur = None
         while self.pos < i:
             ok, fr = self.cap.read()
             if not ok: break
-            self.pos += 1; self.cur = fr
+            self.pos += 1; self.prev, self.cur = self.cur, fr
         return self.cur
 
 
@@ -121,6 +122,15 @@ class Footage:
         if cid not in self.readers: self.readers[cid] = Reader(clip_path(self.ep, cid))
         fr = self.readers[cid].get(round(sec * FPS))
         return fr[..., ::-1].astype(np.float32) / 255
+
+    def frame_smooth(self, cid, sec):
+        """放慢的虚化底用：按小数帧位置混合前后两帧，推镜匀速滑动，不会一格一格地跳（四舍五入取帧时 0.3 倍速会同一帧连放 3 帧）"""
+        if cid not in self.readers: self.readers[cid] = Reader(clip_path(self.ep, cid))
+        x = sec * FPS; i0 = int(np.floor(x)); w = x - i0
+        a = self.readers[cid].get(i0).astype(np.float32)
+        if w > 1e-3:
+            b = self.readers[cid].get(i0 + 1).astype(np.float32); a = a * (1 - w) + b * w
+        return a[..., ::-1] / 255
 
     @staticmethod
     def blur_dark(img, k=0.5):

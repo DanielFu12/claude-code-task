@@ -98,7 +98,7 @@ class Film:
             sec = min(sec, L)
         elif sec > L:
             self.overrun.add(self.shots.index(s)); sec = L          # 实拍不够长：停在最后一帧（audit 报错）
-        img = self.F.frame(s['clip'], sec)
+        img = self.F.frame(s['clip'], sec) if s['kind'] == 'footage' else self.F.frame_smooth(s['clip'], sec)
         if s['kind'] != 'footage': img = Footage.blur_dark(img, s.get('dark', 0.5))
         return img
 
