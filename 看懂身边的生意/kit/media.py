@@ -95,12 +95,31 @@ class Reader:
 
     def __init__(self, path):
         self.path = path; self.cap = cv2.VideoCapture(path); self.pos = -1; self.cur = None; self.prev = None
-        self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT))
+        self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT)); self.cache = {}; self._uniq = None
 
     def get(self, i):
         i = int(max(0, min(i, self.n - 1)))
         if i == self.pos: return self.cur
-        if i == self.pos - 1 and self.prev is not None: return self.prev      # 插帧时前后两帧来回取
+        if i in self.cache: return self.cache[i]                              # 插帧时前后两帧来回取
+        fr = self._read(i); self.cache[i] = fr
+        if len(self.cache) > 4: self.cache.pop(next(iter(self.cache)))
+        return fr
+
+    def uniq(self):
+        """去掉重复帧后的帧号表。24p 素材转成 30fps 时每 5 帧有 1 帧重复，正常速度看不出，放慢插帧时会变成每半秒停一下"""
+        if self._uniq is None:
+            cap = cv2.VideoCapture(self.path); prev = None; d = []
+            while True:
+                ok, fr = cap.read()
+                if not ok: break
+                g = cv2.cvtColor(cv2.resize(fr, (480, 270), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.float32)
+                d.append(np.abs(g - prev).mean() if prev is not None else 1e9); prev = g
+            d = np.array(d); m = float(np.median(d[1:])) if len(d) > 1 else 0
+            keep = np.arange(len(d)) if m < 0.5 else np.flatnonzero(d >= 0.05 * m)
+            self._uniq = keep if 0.6 <= len(keep) / max(1, len(d)) < 0.95 else np.arange(len(d))
+        return self._uniq
+
+    def _read(self, i):
         if i < self.pos or i > self.pos + 30:
             self.cap.set(cv2.CAP_PROP_POS_FRAMES, i); self.pos = i - 1; self.cur = None
         while self.pos < i:
@@ -126,10 +145,11 @@ class Footage:
     def frame_smooth(self, cid, sec):
         """放慢的虚化底用：按小数帧位置混合前后两帧，推镜匀速滑动，不会一格一格地跳（四舍五入取帧时 0.3 倍速会同一帧连放 3 帧）"""
         if cid not in self.readers: self.readers[cid] = Reader(clip_path(self.ep, cid))
-        x = sec * FPS; i0 = int(np.floor(x)); w = x - i0
-        a = self.readers[cid].get(i0).astype(np.float32)
-        if w > 1e-3:
-            b = self.readers[cid].get(i0 + 1).astype(np.float32); a = a * (1 - w) + b * w
+        r = self.readers[cid]; u = r.uniq()
+        x = sec * FPS * len(u) / max(1, r.n); k = int(np.floor(x)); w = x - k     # 只在不重复的帧之间插值，24p 素材按原始节奏匀速走
+        k = min(k, len(u) - 1); a = r.get(u[k]).astype(np.float32)
+        if w > 1e-3 and k + 1 < len(u):
+            b = r.get(u[k + 1]).astype(np.float32); a = a * (1 - w) + b * w
         return a[..., ::-1] / 255
 
     @staticmethod
