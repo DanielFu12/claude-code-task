@@ -333,8 +333,7 @@
    "crop": null,
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
-   "notes": "笔记本和四块屏幕滚动绿色代码，屏上有“ACCESS GRANTED”字样，带黑客感；只作 L38 信息图虚化底",
-   "use": "blur_only"
+   "notes": "笔记本和四块屏幕滚动绿色代码；L38（云端系统）虚化底"
   },
   "mk_sew_needle": {
    "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk51012.mp4",
@@ -600,6 +599,258 @@
    "label": "实拍 · 维基共享资源 Walking China",
    "quality": "2160p 源 1600×900 区放大 1.2 倍",
    "notes": "第一集素材 `gd_bundles` 复用：推车拉着一大摞蓝色编织袋包好的货从店门前过（进货 / 拿货）；左上角残留“45元2件”价格纸（不是店名）"
+  },
+  "shein_popup1": {
+   "src": "work/src_dl/commons/shein_popup1.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:SheinPopupStoreSquareOne.jpg",
+   "title": "SheinPopupStoreSquareOne",
+   "author": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Raysonho",
+   "quality": "原图 4000×2992，取维基缩略图下载",
+   "notes": "希音在加拿大 Square One 商场的快闪店门口；报道对象自己的店招可清晰出现；L08–09 / L71–76"
+  },
+  "shein_popup2": {
+   "src": "work/src_dl/commons/shein_popup2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:SheinPopupStoreSquareOne2.jpg",
+   "title": "SheinPopupStoreSquareOne2",
+   "author": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Raysonho",
+   "quality": "原图 4000×2992，取维基缩略图下载",
+   "notes": "同一快闪店，顾客进出；L13 / L34–35"
+  },
+  "shein_line_miami": {
+   "src": "work/src_dl/commons/shein_line_miami.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Line_to_Get_into_Shein_Pop-Up_South_Beach_Florida_June_2025.jpg",
+   "title": "Line to Get into Shein Pop-Up South Beach Florida June 2025",
+   "author": "Phillip Pessar",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Phillip Pessar",
+   "quality": "原图 3024×4032，取维基缩略图下载",
+   "notes": "2025 年 6 月迈阿密南海滩希音快闪店外排队；竖图取上段横条（帐篷、排队人群）；L04",
+   "kb": [
+    [
+     0,
+     250,
+     1920,
+     1330
+    ],
+    [
+     200,
+     350,
+     1720,
+     1205
+    ]
+   ]
+  },
+  "shein_warsaw_queue": {
+   "src": "work/src_dl/commons/shein_warsaw_queue.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Kolejka_do_salonu_Shein_w_Galerii_M%C5%82ociny_w_Warszawie.jpg",
+   "title": "Kolejka do salonu Shein w Galerii Młociny w Warszawie",
+   "author": "DMCGN",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 DMCGN",
+   "quality": "原图 4032×3024，取维基缩略图下载",
+   "notes": "华沙 Młociny 商场希音门店外排队（2024）；左上有别家广告牌、前景顾客的帆布袋印着别家品牌字样，裁不干净，只作虚化底；L04",
+   "use": "blur_only"
+  },
+  "shein_warsaw_store": {
+   "src": "work/src_dl/commons/shein_warsaw_store.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Salon_Shein_w_Galerii_M%C5%82ociny_w_Warszawie.jpg",
+   "title": "Salon Shein w Galerii Młociny w Warszawie",
+   "author": "DMCGN",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 DMCGN",
+   "quality": "原图 4032×3024，取维基缩略图下载",
+   "notes": "华沙希音门店外景（2024）；右侧“DUŻA”是商场指示牌；L78–80"
+  },
+  "panyu_ave": {
+   "src": "work/src_dl/commons/panyu_ave_s4.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Panyu_Avenue_S.%2C_Panyu_District%2C_Guangzhou-4.jpg",
+   "title": "Panyu Avenue S., Panyu District, Guangzhou-4",
+   "author": "YikyuenG",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 YikyuenG",
+   "quality": "原图 4032×3024，取维基缩略图下载",
+   "notes": "广州番禺区番禺大道南俯拍（2026 年 1 月）；只配“主要经营地在广州番禺”，不说这是希音总部；L05"
+  },
+  "hkex_doors_2026": {
+   "src": "work/src_dl/commons/hkex_doors_2026.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_Central_Exchange_Square_One_HKEX_exit_and_entrance_glass_doors_September_2026_N13P_05.jpg",
+   "title": "HK Central Exchange Square One HKEX exit and entrance glass doors September 2026 N13P 05",
+   "author": "YaEeBondZ 002",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 YaEeBondZ 002",
+   "quality": "原图 4080×3060，取维基缩略图下载",
+   "notes": "中环交易广场一座港交所入口（2026-09-19 拍）；底部手机水印和日期，取景框裁掉（y ≤ 2460）；L05",
+   "kb": [
+    [
+     0,
+     300,
+     3840,
+     2460
+    ],
+    [
+     600,
+     500,
+     3240,
+     1985
+    ]
+   ]
+  },
+  "hkex_sign": {
+   "src": "work/src_dl/commons/hkex_sign_2019.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E4%BA%A4%E6%98%93%E5%BB%A3%E5%A0%B4_Exchange_Square_shop_sign_%E9%A6%99%E6%B8%AF%E4%BA%A4%E6%98%93%E6%89%80_HKEX_July_2019_SSG_08_Jardine_House.jpg",
+   "title": "HK 中環 Central 交易廣場 Exchange Square shop sign 香港交易所 HKEX July 2019 SSG 08 Jardine House",
+   "author": "Longshing Ma Hon Wonia",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Longshing Ma Hon Wonia",
+   "quality": "原图 3264×2448，取维基缩略图下载",
+   "notes": "交易广场墙上的“HKEX 香港交易所”标牌（2019）；L05"
+  },
+  "hkex_exsq_a": {
+   "src": "work/src_dl/commons/hkex_exsq_ank02.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Exchange_Square_%28%E4%BA%A4%E6%98%93%E5%BB%A3%E5%A1%B2%29%2C_Hong_Kong_Stock_Exchange%2C_Hong_Kong_SAR%2C_China_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg",
+   "title": "Exchange Square (交易廣塲), Hong Kong Stock Exchange, Hong Kong SAR, China (Ank Kumar, Infosys Limited) 02",
+   "author": "Ank Kumar",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Ank Kumar",
+   "quality": "原图 6000×4000，取维基缩略图下载",
+   "notes": "仰拍交易广场双塔；L05 / L81 虚化底"
+  },
+  "hkex_exsq_b": {
+   "src": "work/src_dl/commons/hkex_exsq_ank01.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Exchange_Square_%28%E4%BA%A4%E6%98%93%E5%BB%A3%E5%A1%B2%29%2C_Hong_Kong_Stock_Exchange%2C_Hong_Kong_SAR%2C_China_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg",
+   "title": "Exchange Square (交易廣塲), Hong Kong Stock Exchange, Hong Kong SAR, China (Ank Kumar, Infosys Limited) 01",
+   "author": "Ank Kumar",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Ank Kumar",
+   "quality": "原图 6000×4000，取维基缩略图下载",
+   "notes": "交易广场双塔另一角度；备用"
+  },
+  "hkex_forum_night": {
+   "src": "work/src_dl/commons/hk_exchange_forum_night.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Forum_at_Exchange_Square_%28night_view%29.JPG",
+   "title": "The Forum at Exchange Square (night view)",
+   "author": "Exploringlife",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Exploringlife",
+   "quality": "原图 3648×2736，取维基缩略图下载",
+   "notes": "交易广场 The Forum 夜景；L81 虚化底备用"
+  },
+  "nfm_kc": {
+   "src": "work/src_dl/commons/nfm_kc.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Nebraska_Furniture_Mart_%28KC%29.jpg",
+   "title": "Nebraska Furniture Mart (KC)",
+   "author": "Lectrician2",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 内布拉斯加家具城堪萨斯城店 · 维基共享资源 Lectrician2",
+   "quality": "原图 4000×2250，取维基缩略图下载",
+   "notes": "内布拉斯加家具城堪萨斯城店航拍（伯克希尔旗下）；画面标注写明“堪萨斯城店”，不说是 1983 年信里的奥马哈总店；L66–70"
+  },
+  "berlaymont_a": {
+   "src": "work/src_dl/commons/berlaymont_emdee.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg",
+   "title": "Belgique - Bruxelles - Schuman - Berlaymont - 01",
+   "author": "EmDee",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 EmDee",
+   "quality": "原图 5180×2894，取维基缩略图下载",
+   "notes": "布鲁塞尔欧盟委员会贝尔莱蒙大楼，正面挂欧盟旗横幅；L59"
+  },
+  "berlaymont_b": {
+   "src": "work/src_dl/commons/berlaymont_trougnouf.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Berlaymont_building_%28DSCF7542-DSCF7548%29.jpg",
+   "title": "Berlaymont building (DSCF7542-DSCF7548)",
+   "author": "Trougnouf (Benoit Brummer)",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Trougnouf (Benoit Brummer)",
+   "quality": "原图 6522×4053，取维基缩略图下载",
+   "notes": "贝尔莱蒙大楼另一角度；L59 备用"
+  },
+  "gz_freight": {
+   "src": "work/src_dl/commons/gz_freight.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Guangzhou-freight-forwarders-0448.jpg",
+   "title": "Guangzhou-freight-forwarders-0448",
+   "author": "User:Vmenkov",
+   "license": "CC BY-SA 2.5 / CC BY-SA 3.0 / GFDL（任选其一，本片按 CC BY-SA 3.0）",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Vmenkov",
+   "quality": "原图 2048×1536，取维基缩略图下载",
+   "notes": "广州的对俄货运代理门面；店招可读（货运公司名），只作虚化底；不是希音的物流商；L37–39",
+   "use": "blur_only"
+  },
+  "gz_zhanqian": {
+   "src": "work/src_dl/commons/gz_zhanqian.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Guangzhou-Zhanqian-Lu-0609.jpg",
+   "title": "Guangzhou-Zhanqian-Lu-0609",
+   "author": "User:Vmenkov",
+   "license": "CC BY-SA 2.5 / CC BY-SA 3.0 / GFDL（任选其一，本片按 CC BY-SA 3.0）",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Vmenkov",
+   "quality": "原图 2048×1536，取维基缩略图下载",
+   "notes": "广州站前路服装批发商场；商场名可读，只作虚化底；不是希音的供应商；L36",
+   "use": "blur_only"
+  },
+  "cbp_jfk_imf": {
+   "src": "work/src_dl/flickr/cbp_jfk_12220978743.jpg",
+   "url": "https://www.flickr.com/photos/cbpphotos/12220978743/",
+   "title": "JFK International Mail Facility（2014-01-29）",
+   "author": "U.S. Customs and Border Protection（摄影 Josh Denmark）",
+   "license": "美国联邦政府作品，公有领域（Flickr 标注 United States Government Work；文件取自 rawpixel 的 CC0 镜像）",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 美国海关与边境保护局",
+   "quality": "1024×683，放大约 1.9 倍",
+   "notes": "纽约肯尼迪机场国际邮件处理中心，筐里堆满待查验的国际包裹（俯拍）；2014 年照片，不说是关税新政后的场面；L52–55"
   }
  }
 }
