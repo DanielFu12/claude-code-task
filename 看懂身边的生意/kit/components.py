@@ -638,8 +638,9 @@ class VerdictCard(Comp):
 class TitleCard(Comp):
     """大字标题卡（命名 / 转折幕）：text 主标题（「」内的字标黄），sub 副标题。"""
 
-    def __init__(self, text, t_in, sub=None, t_sub=None, out=None, x=960, y=500, size=120):
+    def __init__(self, text, t_in, sub=None, t_sub=None, out=None, x=960, y=500, size=120, sub_color='grey'):
         self.text, self.sub, self.t_in, self.t_sub, self.out, self.x, self.y, self.size = text, sub, t_in, t_sub or t_in + 0.5, out, x, y, size
+        self.sub_c = WHITE if sub_color == 'white' else GREY      # 副标题要读的内容（不只是注释）时用白字
 
     def draw(self, cv, t):
         a = self.alpha(t)
@@ -656,7 +657,7 @@ class TitleCard(Comp):
             cv.text(s, x, self.y, self.size, 'sans_k', YELLOW if h_ else WHITE, a, 'l', shadow=0.6, kind='comp')
             x += text_width(s, 'sans_k', self.size)
         if self.sub:
-            cv.text(self.sub, self.x, self.y + self.size * 0.95, 40, 'sans_b', GREY, a * prog(t, self.t_sub), 'm', shadow=0.5, kind='comp')
+            cv.text(self.sub, self.x, self.y + self.size * 0.95, 40, 'sans_b', self.sub_c, a * prog(t, self.t_sub), 'm', shadow=0.5, kind='comp')
 
 
 class Headline(Comp):

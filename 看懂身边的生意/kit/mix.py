@@ -228,8 +228,8 @@ def mux(ep, wav, name):
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', master], check=True)
     dur = float(json.load(open(os.path.join(ep, 'work', 'render.json')))['dur'])
     # 预览版：720p，按 30MB 上限反推码率（留 6% 余量），两遍编码保证码率准；音频 96k；96k AAC 会把真峰值抬高约 1 dB，先过 −1.9 dBFS 限幅器（实测 TP −1.8 dBTP）
-    kbps = int((PREVIEW_MB * 8 * 1024 * 0.94) / dur - 96)
-    kbps = max(250, min(kbps, 4000))
+    kbps = int((PREVIEW_MB * 8 * 1000 * 0.94) / dur - 96)
+    kbps = max(150, min(kbps, 4000))
     preview = os.path.join(out_dir, f'{name}_预览.mp4')
     plog = os.path.join(ep, 'work', 'x264_2pass')
     vargs = ['-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{kbps}k', '-pix_fmt', 'yuv420p', '-passlogfile', plog]
@@ -240,7 +240,7 @@ def mux(ep, wav, name):
     rep = dict(master=master, preview=preview, master_MB=round(os.path.getsize(master) / 2 ** 20, 1),
                preview_MB=round(os.path.getsize(preview) / 2 ** 20, 1), master_loud=ebur128(master), preview_loud=ebur128(preview),
                target=dict(I=TARGET_LUFS, TP=TARGET_TP))
-    assert rep['preview_MB'] < PREVIEW_MB, '预览版超过 30MB'
+    assert os.path.getsize(preview) < PREVIEW_MB * 1e6, '预览版超过 30MB（按 1 MB = 10^6 字节算）'
     json.dump(rep, open(os.path.join(ep, 'work', 'loudness.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(rep, ensure_ascii=False, indent=1))
     return rep
