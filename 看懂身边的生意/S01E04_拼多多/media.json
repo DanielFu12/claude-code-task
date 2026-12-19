@@ -208,10 +208,15 @@
    "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
    "in": 0.3,
    "out": 19.8,
-   "crop": null,
+   "crop": [
+    480,
+    135,
+    1920,
+    945
+   ],
    "label": "实拍 · Mixkit",
-   "quality": "1080p 原生",
-   "notes": "眼镜里映出屏幕滚动的数据；L36 数据"
+   "quality": "1080p 原生；裁切后放大 1.33 倍",
+   "notes": "眼镜里映出屏幕滚动的数据；L36 数据；镜框铰链处有 Ray-Ban 字样（源 x≈270–420），裁掉左侧，只取 x 480–1920（放大 1.33 倍）"
   },
   "mk_call_center": {
    "src": "work/src_dl/mixkit/4603.mp4",

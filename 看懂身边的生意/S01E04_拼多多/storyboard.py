@@ -199,7 +199,7 @@ def build(T, F):
     # ================================================================ 02 聚成大单
     foot('mk_tape_box', c[24], c[25], at=1.0)
     t = WT('L27', '拉亲戚')
-    foot('mk_selfie_friends', c[25], t, comps=[CarryTag('① 拼单', WT('L26', '拼单'))])
+    foot('mk_selfie_friends', c[25], t, comps=[CarryTag('① 拼单', WT('L26', '第一'))])
     t2 = WT('L27', '分享的回报')
     foot('mk_family_call', t, t2, comps=[CarryTag('拉亲戚朋友一起拼', t + 0.2)])
     info('mk_cafe_phone', t2, c[27], [
@@ -212,7 +212,7 @@ def build(T, F):
         Headline('不用花广告费买', WT('L29', '不是花广告费'), y=440, size=64, color='green'),
         Headline('代价：拼单价里的那一点让利', WT('L29', '代价'), y=560, size=56),
     ], at=4.0, dark=0.45)
-    foot('mk_crossroads', c[29], c[30], comps=[CarryTag('② 把零散的需求聚成大单', WT('L30', '零散'))])
+    foot('mk_crossroads', c[29], c[30], comps=[CarryTag('② 把零散的需求聚成大单', WT('L30', '第二'))])
     info('mk_night_traffic', c[30], c[31], [
         Headline('2021 年 · 在拼多多上下过单的', S('L31') + 0.1, y=300, size=48, color='white'),
         PriceTag(WT('L31', '八亿六千'), 8.687, '亿', prefix='', dec=3, title='活跃买家', x=960, y=520, scale=1.3, rolling=True),
@@ -234,7 +234,7 @@ def build(T, F):
         Headline('把大量顾客凑到一起', WT('L34', '凑到一起'), x=XR, y=420, size=48, color='green'),
         Headline('货和库存的风险：在商家', WT('L34', '货和库存'), x=XR, y=520, size=48),
     ], dark=0.4)
-    foot('srv_noirlab', c[34], c[35], comps=[CarryTag('③ 数据', WT('L35', '数据'))])
+    foot('srv_noirlab', c[34], c[35], comps=[CarryTag('③ 数据', WT('L35', '第三'))])
     info('mk_glasses_screen', c[35], c[36], [
         QuoteCard('The large scale of our business gives us extensive data, enabling us … to better predict sales volume of certain '
                   'merchandise. Such feedback … could provide merchants with manufacturing capability with better visibility of '
@@ -343,7 +343,8 @@ def build(T, F):
     t = WT('L59', '二〇二六')
     foot('samr_gate', c[58], t)
     info('samr_tower', t, c[59], [
-        PriceTag(WT('L59', '十五亿'), 15, '亿元', prefix='约 ¥', title='2026 年 4 月 · 市场监管总局罚款拼多多平台运营方', x=960, y=440,
+        Headline('2026 年 4 月 · 市场监管总局', t + 0.1, y=230, size=52, color='white'),
+        PriceTag(WT('L59', '十五亿'), 15, '亿元', prefix='约 ¥', title='罚款拼多多平台的运营方', x=960, y=440,
                  scale=1.1),
         Headline('原因包括：没有按规定核验商家的食品经营许可', WT('L59', '原因包括'), y=660, size=44, color='white'),
         Headline('2025 年年报（20-F）披露', WT('L59', '原因包括') + 0.5, y=730, size=28, color='grey'),
@@ -393,8 +394,9 @@ def build(T, F):
                   '一条需要不断重建的护城河，最终就不是护城河。', *BUFFETT, c[66] + 0.1, t_zh=WT('L67', '一条需要'), x=960, y=480, w=1560),
     ], dark=0.38)
     info('mk_coins', c[67], c[68], [
-        TitleCard('它的便宜，靠「成本低」', WT('L68', '它的便宜'), sub='还是靠一直花钱换来的？', t_sub=WT('L68', '还是靠'), size=100,
+        TitleCard('它的便宜，靠「成本低」', S('L68') + 0.2, sub='还是靠一直花钱换来的？', t_sub=WT('L68', '还是靠'), size=100,
                   sub_color='white'),
+        Headline('2025 年：每 ¥100 营收里营销占 ¥29 · 广告、促销和优惠券比上一年多花约 ¥130 亿', WT('L68', '还是靠') + 0.3, y=700, size=36, color='grey'),
     ], kind='title', dark=0.42, at=5.0)
 
     moat, price, roe, cash = WT('L70', '黄灯'), WT('L74', '黄灯'), WT('L76', '绿灯'), WT('L78', '绿灯')
@@ -451,8 +453,8 @@ def build(T, F):
     foot('sh_northbund', c[79], c[80], comps=[CarryTag('2026 年 9 月底 · 现金和短期投资 ¥4,554 亿', WT('L80', '四千五百'))])
     info(VB, c[80], c[81], [verdict(c[80]), Headline('两绿 · 两黄', S('L81'), y=880, size=64)], at=20.0, dark=0.42)
     foot('mk_couple_open', c[81], c[82], comps=[CarryTag('回到开头：单独买 vs 拼单价', WT('L82', '两个价格'))])
-    LIST = [('开店不用付房租、平台拿得少', WT('L83', '开店')), ('订单聚成大单、少压货', WT('L83', '订单聚成')),
-            ('分享替商家省了广告费', WT('L83', '分享替')), ('平台自己发补贴', WT('L83', '平台自己')),
+    LIST = [('开店不用付房租、平台拿得少（约 3.55%）', WT('L83', '开店')), ('订单聚成大单、少压货', WT('L83', '订单聚成')),
+            ('分享替商家省了广告费', WT('L83', '分享替')), ('平台自己发补贴（计入营销费用）', WT('L83', '平台自己')),
             ('商家自己少赚的那一部分', WT('L83', '还有商家'))]
     XI, XT = 760, 1460
     info('mk_couple_laptop', c[82], c[84], [
@@ -464,8 +466,10 @@ def build(T, F):
     info('mk_city_aerial', c[84], c[85], [
         TitleCard('少靠补贴和让利，还守得住低价吗？', S('L85') + 0.1, sub='这是判断它算不算「低成本护城河」的关键', t_sub=WT('L85', '是判断'),
                   size=88, sub_color='white'),
+        Headline('其中一项可以看：营销花费占营收（2025 年每 ¥100 营收 ¥29）', WT('L85', '是判断') + 0.8, y=720, size=40, color='grey'),
     ], kind='title', dark=0.42, at=6.0)
-    info('mk_night_traffic', c[85], c[86], [TitleCard('好生意 ≠ 好股票', WT('L86', '好生意'), sub='值不值得买，还要看价格 · 本片不构成任何投资建议',
+    info('mk_night_traffic', c[85], c[86], [Headline('拼多多是上市公司', S('L86') + 0.1, y=320, size=52, color='white'),
+                                            TitleCard('好生意 ≠ 好股票', WT('L86', '好生意'), sub='值不值得买，还要看价格 · 本片不构成任何投资建议',
                                                       t_sub=WT('L86', '值不值得'), size=120)], kind='title', dark=0.4, at=8.0)
     t = WT('L87', '而是')
     foot('mk_courier_dolly2', c[86], t, at=2.0, comps=[CarryTag('赚的不是一件衣服的差价', WT('L87', '差价'))])
@@ -491,12 +495,12 @@ def build(T, F):
                                            ('营收¥4318亿', WT('L05', '一年营收')), ('第四条路', WT('L09', '第四条路'))]),
         dict(no='01', name='三块五', beats=[('¥867亿', WT('L14', '八百六十七')), ('到手¥3.55', p35), ('房租两成', WT('L18', '两成')),
                                          ('佣金0.6%', WT('L21', '千分之六')), ('广告占83.7%', t22)]),
-        dict(no='02', name='聚成大单', beats=[('拼单', WT('L26', '拼单')), ('8.687亿买家', WT('L31', '八亿六千')), ('专门留货源', WT('L32', '留出货源')),
+        dict(no='02', name='聚成大单', beats=[('拼单', WT('L26', '拼单')), ('零散聚成大单', WT('L30', '零散')), ('8.687亿买家', WT('L31', '八亿六千')), ('专门留货源', WT('L32', '留出货源')),
                                            ('风险在商家', WT('L34', '货和库存')), ('数据', WT('L35', '数据'))]),
         dict(no='03', name='拆开一百块', beats=[('运营¥43.7', op), ('营销¥29', mkt), ('利润¥21.6', prof), ('人均659家商家', WT('L48', '六百多家')),
-                                             ('补贴+¥130亿', WT('L50', '一百三十亿'))]),
-        dict(no='04', name='谁在买单', beats=[('利润变薄', tl), ('利润−38%', WT('L55', '百分之三十八')), ('不得低于成本', WT('L57', '以低于')),
-                                           ('罚款约¥15亿', WT('L59', '十五亿')), ('交易服务−12%', WT('L61', '百分之十二'))]),
+                                             ('多花¥130亿', WT('L50', '一百三十亿'))]),
+        dict(no='04', name='谁在买单', beats=[('利润变薄', tl), ('利润−38%', WT('L55', '百分之三十八')), ('不得低于成本', WT('L56', '监管')),
+                                           ('罚款约¥15亿', WT('L59', '十五亿')), ('增长放缓', WT('L61', '放缓'))]),
         dict(no='05', name='巴芒眼光', beats=[('开市客+迪士尼', WT('L63', '开市客')), ('低成本护城河', WT('L66', '低成本')), ('逐项亮灯', S('L69') + 0.3),
                                            ('两绿两黄', S('L81')), ('两个价格', WT('L82', '两个价格')), ('不荐股', WT('L86', '好生意'))]),
     ]
