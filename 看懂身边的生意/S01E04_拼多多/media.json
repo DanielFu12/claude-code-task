@@ -1,0 +1,1836 @@
+{
+ "clips": {
+  "mk_card_phone": {
+   "src": "work/src_dl/mixkit/18264.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-making-a-transaction-on-his-smartphone-with-his-card-18264/",
+   "title": "Man making a transaction on his smartphone with his card",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.7,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "银行卡 + 手机付款特写，屏幕看不清、无品牌；L13"
+  },
+  "mk_coins": {
+   "src": "work/src_dl/mixkit/18263.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-a-man-counting-coins-close-up-view-18263/",
+   "title": "Hands of a man counting coins close up view",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "手里数硬币特写；L14–L20 虚化底"
+  },
+  "mk_courier_red": {
+   "src": "work/src_dl/mixkit/31136.mp4",
+   "url": "https://mixkit.co/free-stock-video/delivery-man-looking-for-an-address-on-the-street-31136/",
+   "title": "Delivery man looking for an address on the street",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员抱箱子边走边看手机找地址（欧美街道）；L02"
+  },
+  "mk_courier_dolly2": {
+   "src": "work/src_dl/mixkit/31138.mp4",
+   "url": "https://mixkit.co/free-stock-video/parcel-clerk-with-a-package-on-a-dolly-31138/",
+   "title": "Parcel clerk with a package on a dolly",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员推车上放着纸箱；L25 / L87 备选"
+  },
+  "mk_courier_thumb": {
+   "src": "work/src_dl/mixkit/31139.mp4",
+   "url": "https://mixkit.co/free-stock-video/parcel-delivery-man-making-a-confident-gesture-31139/",
+   "title": "Parcel delivery man making a confident gesture",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 8.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员竖大拇指；备用"
+  },
+  "mk_courier_sign": {
+   "src": "work/src_dl/mixkit/31214.mp4",
+   "url": "https://mixkit.co/free-stock-video/mail-delivery-with-digital-signature-31214/",
+   "title": "Mail delivery with digital signature",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.6,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员递信封、手机签收；备用"
+  },
+  "mk_courier_tablet": {
+   "src": "work/src_dl/mixkit/31227.mp4",
+   "url": "https://mixkit.co/free-stock-video/young-postman-delivers-a-box-to-a-woman-at-the-31227/",
+   "title": "Young postman delivers a box to a woman at the entrance of her house",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 6.6,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "门口交箱子、平板签收；L02 / L83"
+  },
+  "mk_courier_girl": {
+   "src": "work/src_dl/mixkit/31999.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-delivering-a-package-to-a-girl-31999/",
+   "title": "Man delivering a package to a girl",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 8.1,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员把箱子交给女孩；L02 / L82"
+  },
+  "mk_couple_open": {
+   "src": "work/src_dl/mixkit/42125.mp4",
+   "url": "https://mixkit.co/free-stock-video/excited-couple-opening-a-package-42125/",
+   "title": "Excited couple opening a package",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "情侣拆快递，箱上“TAPA”是西语“盖子”，不是品牌；L83"
+  },
+  "mk_door_1599": {
+   "src": "work/src_dl/mixkit/42164.mp4",
+   "url": "https://mixkit.co/free-stock-video/postman-delivering-a-package-to-a-girl-42164/",
+   "title": "Postman delivering a package to a girl",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.4,
+   "crop": [
+    0,
+    560,
+    1080,
+    1168
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "竖版 1080×1920，裁 16:9 后放大 1.78 倍",
+   "notes": "门口签收快递，门牌“1599”是门牌号不是价格，裁 16:9 取下半段人物；备用"
+  },
+  "mk_selfie_friends": {
+   "src": "work/src_dl/mixkit/12125.mp4",
+   "url": "https://mixkit.co/free-stock-video/couple-of-friends-hugging-taking-selfies-with-the-cell-phone-12125/",
+   "title": "Couple of friends hugging taking selfies with the cell phone",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "两位朋友搂着看手机自拍；L27 分享"
+  },
+  "mk_cafe_phone": {
+   "src": "work/src_dl/mixkit/43266.mp4",
+   "url": "https://mixkit.co/free-stock-video/two-friends-looking-at-the-cell-phone-in-a-coffee-43266/",
+   "title": "Two friends looking at the cell phone in a coffee shop",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.4,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "咖啡馆里两人凑在一起看手机（手机壳上的小图案看不清）；L27–L28"
+  },
+  "mk_cafe_phone2": {
+   "src": "work/src_dl/mixkit/43257.mp4",
+   "url": "https://mixkit.co/free-stock-video/friends-looking-at-social-networks-in-the-cafe-43257/",
+   "title": "Friends looking at social networks in the cafe",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 13.2,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "仰拍：咖啡馆里两人看手机（同一组人）；L28 备选"
+  },
+  "mk_family_call": {
+   "src": "work/src_dl/mixkit/4523.mp4",
+   "url": "https://mixkit.co/free-stock-video/family-making-a-video-call-on-smartphone-4523/",
+   "title": "Family making a video call on smartphone",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "一家人在沙发上视频通话；L27 亲戚朋友"
+  },
+  "mk_sofa_phones": {
+   "src": "work/src_dl/mixkit/4537.mp4",
+   "url": "https://mixkit.co/free-stock-video/a-couple-of-friends-sitting-laughing-with-their-cell-phones-4537/",
+   "title": "A couple of friends sitting laughing with their cell phones",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 23.4,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "两位朋友坐沙发看手机（画面偏暗）；备用"
+  },
+  "mk_glasses_screen": {
+   "src": "work/src_dl/mixkit/221.mp4",
+   "url": "https://mixkit.co/free-stock-video/reflection-of-a-screen-in-glasses-221/",
+   "title": "Reflection of a screen in glasses",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 19.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "眼镜里映出屏幕滚动的数据；L36 数据"
+  },
+  "mk_call_center": {
+   "src": "work/src_dl/mixkit/4603.mp4",
+   "url": "https://mixkit.co/free-stock-video/a-pair-of-employees-working-in-a-call-center-4603/",
+   "title": "A pair of employees working in a call center",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.9,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "一对客服戴耳麦在电脑前接电话；L42 客服"
+  },
+  "mk_call_center2": {
+   "src": "work/src_dl/mixkit/4610.mp4",
+   "url": "https://mixkit.co/free-stock-video/woman-and-man-working-at-a-call-center-4610/",
+   "title": "Woman and man working at a call center",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.4,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "客服中心另一角度；L42 备选"
+  },
+  "mk_call_center3": {
+   "src": "work/src_dl/mixkit/4658.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-and-woman-working-in-a-call-center-4658/",
+   "title": "Man and woman working in a call center",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 15.9,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "客服中心，女客服转头微笑；L42 备选"
+  },
+  "mk_desk_overhead": {
+   "src": "work/src_dl/mixkit/4801.mp4",
+   "url": "https://mixkit.co/free-stock-video/young-man-sitting-scrolling-on-his-cell-phone-4801/",
+   "title": "Young man sitting scrolling on his cell phone",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 15.4,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "俯拍：一人对着笔记本电脑，桌上铺满图表纸（图表无文字）；L46–L48"
+  },
+  "mk_office_tablet": {
+   "src": "work/src_dl/mixkit/4835.mp4",
+   "url": "https://mixkit.co/free-stock-video/office-workers-hands-typing-on-their-devices-4835/",
+   "title": "Office workers hands typing on their devices",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.7,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "会议桌上手拿平板、图表纸（无可读文字）；L47"
+  },
+  "mk_office_night": {
+   "src": "work/src_dl/mixkit/39838.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-working-in-an-office-at-night-39838/",
+   "title": "Man working in an office at night",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "夜里办公室加班；L47–L48"
+  },
+  "mk_office_night2": {
+   "src": "work/src_dl/mixkit/39839.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-working-on-computer-in-an-office-at-night-39839/",
+   "title": "Man working on computer in an office at night",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.6,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "夜里对着电脑加班（显示器背面小贴纸看不清）；L46"
+  },
+  "mk_office_night3": {
+   "src": "work/src_dl/mixkit/39841.mp4",
+   "url": "https://mixkit.co/free-stock-video/young-man-working-in-an-office-overtime-39841/",
+   "title": "Young man working in an office overtime",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "年轻人夜里在办公室加班；L48 备选"
+  },
+  "mk_phone_scroll": {
+   "src": "work/src_dl/mixkit/4911.mp4",
+   "url": "https://mixkit.co/free-stock-video/young-woman-lying-down-watching-images-on-her-cell-phone-4911/",
+   "title": "Young woman lying down watching images on her cell phone",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.7,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "女生躺着用手机看图片（化妆图片，不是购物页面）；L01 / L23 备选"
+  },
+  "mk_factory_night2": {
+   "src": "work/src_dl/mixkit/1673.mp4",
+   "url": "https://mixkit.co/free-stock-video/aerial-view-of-a-factory-at-night-time-1673/",
+   "title": "Aerial view of a factory at night time",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.9,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "夜间工厂航拍（不是制衣厂）；L32 远景"
+  },
+  "mk_city_aerial": {
+   "src": "work/src_dl/mixkit/42342.mp4",
+   "url": "https://mixkit.co/free-stock-video/aerial-shot-of-a-city-at-night-42342/",
+   "title": "Aerial shot of a city at night",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.4,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "黄昏城市航拍（美国奥斯汀，画面不说城市名）；L39 / L87"
+  },
+  "mk_city_aerial2": {
+   "src": "work/src_dl/mixkit/42343.mp4",
+   "url": "https://mixkit.co/free-stock-video/movement-in-a-city-at-night-in-an-aerial-shot-42343/",
+   "title": "Movement in a city at night in an aerial shot",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 26.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "城市夜景航拍推进；L39 / L87"
+  },
+  "mk_night_traffic": {
+   "src": "work/src_dl/mixkit/42357.mp4",
+   "url": "https://mixkit.co/free-stock-video/night-city-traffic-seen-from-above-42357/",
+   "title": "Night city traffic seen from above",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 24.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "俯拍夜间车流；L87"
+  },
+  "mk_crossroads": {
+   "src": "work/src_dl/mixkit/51093.mp4",
+   "url": "https://mixkit.co/free-stock-video/overhead-shot-of-a-night-traffic-crossroads-51093/",
+   "title": "Overhead shot of a night traffic crossroads",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.9,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "俯拍夜间路口车流；L87 备选"
+  },
+  "mk_skyline_v": {
+   "src": "work/src_dl/mixkit/40654.mp4",
+   "url": "https://mixkit.co/free-stock-video/night-panorama-of-the-skyscrapers-of-a-big-city-40654/",
+   "title": "Night panorama of the skyscrapers of a big city",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.8,
+   "crop": [
+    0,
+    500,
+    1080,
+    1108
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "竖版 1080×1920，裁 16:9 后放大 1.78 倍",
+   "notes": "竖版城市夜景天际线，裁 16:9 取中段；L39 备选"
+  },
+  "mk_phone_hands": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/4915.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-a-person-typing-on-a-cell-phone-4915/",
+   "title": "Hands of a person typing on a cell phone - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：双手拿手机打字，屏幕暗、看不清内容；L01"
+  },
+  "mk_phone_keys": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/39774.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-a-young-woman-typing-on-her-smartphone-39774/",
+   "title": "Hands of a Young Woman Typing on Her Smartphone - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：手机键盘特写，只有键盘、没有页面；L01"
+  },
+  "mk_couple_laptop": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/42129.mp4",
+   "url": "https://mixkit.co/free-stock-video/a-boy-and-a-girl-shopping-online-42129/",
+   "title": "A boy and a girl shopping online - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：两人对着笔记本电脑网购，屏幕背对镜头；L02–03 虚化底"
+  },
+  "mk_unbox_clothes": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk42134.mp4",
+   "url": "https://mixkit.co/free-stock-video/couple-taking-clothes-out-of-a-box-42134/",
+   "title": "Couple taking clothes out of a box - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.5,
+   "crop": [
+    0,
+    560,
+    1080,
+    1168
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "竖版 1080×1920，裁 16:9 后放大 1.78 倍",
+   "notes": "第三集同条目沿用：从快递箱里往外拿衣服（箱内仰拍）；第一集同条目，沿用裁切；L04 / L13 / L82"
+  },
+  "mk_seal_box": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk42137.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-two-people-sealing-a-package-with-tape-42137/",
+   "title": "Hands of two people sealing a package with tape - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 12.5,
+   "crop": [
+    0,
+    1000,
+    1080,
+    1608
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "竖版 1080×1920，裁 16:9 后放大 1.78 倍",
+   "notes": "第三集同条目沿用：双手按胶带封箱；箱上“TAPA”是西语“盖子”，不是品牌；L11–12 / L49 虚化底"
+  },
+  "mk_tape_box": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk42131.mp4",
+   "url": "https://mixkit.co/free-stock-video/closing-a-box-with-duct-tape-42131/",
+   "title": "Closing a box with duct tape - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 14.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：胶带枪封箱特写；L26 / L51"
+  },
+  "mk_deliver_woman": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk42130.mp4",
+   "url": "https://mixkit.co/free-stock-video/delivering-a-package-to-a-woman-at-home-42130/",
+   "title": "Delivering a package to a woman at home - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：快递员把包裹交到顾客手里，箱上无品牌；L27"
+  },
+  "mk_receive_parcel": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk31297.mp4",
+   "url": "https://mixkit.co/free-stock-video/woman-at-the-door-of-her-house-receives-a-parcel-31297/",
+   "title": "Woman at the door of her house receives a parcel by mail - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：门口签收快递；L27"
+  },
+  "mk_door_delivery": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk31155.mp4",
+   "url": "https://mixkit.co/free-stock-video/delivering-a-package-to-the-door-of-a-house-31155/",
+   "title": "Delivering a package to the door of a house - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.2,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：快递员把包裹送到家门口；L27 备选"
+  },
+  "mk_open_parcel": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk31274.mp4",
+   "url": "https://mixkit.co/free-stock-video/mother-and-daughter-opening-a-package-received-in-the-mail-31274/",
+   "title": "Mother and daughter opening a package received in the mail - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 4.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：母女拆快递；5.5 秒后拿出印字玩具盒，只用 4.8 秒以前；L82"
+  },
+  "mk_courier_boxes": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/42128.mp4",
+   "url": "https://mixkit.co/free-stock-video/parcel-worker-looking-for-an-address-42128/",
+   "title": "Parcel worker looking for an address - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.2,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：快递员抱着一摞纸箱找地址；箱上只有向上箭头图标；L27 / L51"
+  },
+  "mk_courier_stack": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/31346.mp4",
+   "url": "https://mixkit.co/free-stock-video/courier-worker-preparing-boxes-on-a-loading-truck-31346/",
+   "title": "Courier worker preparing boxes on a loading truck - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 11.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：快递员码放纸箱，箱上是通用条码面单；L25 / L51"
+  },
+  "mk_courier_dolly": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/31998.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-loading-packages-on-dolly-31998/",
+   "title": "Man loading packages on dolly - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 6.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：快递员把箱子搬上推车；L27"
+  },
+  "mk_parcel_clerk": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/31267.mp4",
+   "url": "https://mixkit.co/free-stock-video/parcel-clerk-placing-boxes-on-a-loading-dolly-31267/",
+   "title": "Parcel clerk placing boxes on a loading dolly - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 13.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：快递员把纸箱码上推车后推走；L27"
+  },
+  "mk_warehouse": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk4705.mp4",
+   "url": "https://mixkit.co/free-stock-video/young-worker-doing-inventory-4705/",
+   "title": "Young worker doing inventory - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 15.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：仓库货架前员工拿夹板盘点；第二集同条目；L10 / L40 / L42–46"
+  },
+  "mk_tokyo_port": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/4445.mp4",
+   "url": "https://mixkit.co/free-stock-video/top-view-of-tokyo-cargo-port-4445/",
+   "title": "Top view of Tokyo Cargo Port - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 15.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：东京港集装箱堆场远景，箱体字样看不清；L60 / L65 / L77"
+  },
+  "mk_cranes": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk4012.mp4",
+   "url": "https://mixkit.co/free-stock-video/cranes-working-on-unloading-dock-4012/",
+   "title": "Cranes working on unloading dock",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 15.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：第二集同条目沿用：码头岸桥作业；L60"
+  },
+  "mk_trucks": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/52447.mp4",
+   "url": "https://mixkit.co/free-stock-video/from-an-aerial-viiew-several-freightliners-travers-the-black-asphalt-52447/",
+   "title": "From an aerial viiew several freightliners travers the black asphalt road on a sunny day - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 15.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：航拍山间公路上的货车；L62–64 虚化底"
+  },
+  "mk_dollars_rot": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk18249.mp4",
+   "url": "https://mixkit.co/free-stock-video/100-dollar-bills-on-a-rotating-surface-18249/",
+   "title": "100 dollar bills on a rotating surface - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：旋转台上的百元美钞；L15–24 / L56–58 虚化底"
+  },
+  "mk_dollars_flip": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk18304.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-flipping-through-a-wad-of-dollars-seen-very-close-18304/",
+   "title": "Hands flipping through a wad of dollars seen very close - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.6,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：手指拨一沓美钞特写；L15–24 / L47–48 虚化底"
+  },
+  "mk_data_screens": {
+   "src": "../S01E03_希音/work/src_dl/mixkit/mk50749.mp4",
+   "url": "https://mixkit.co/free-stock-video/a-laptop-and-four-screens-running-green-text-scripts-50749/",
+   "title": "A laptop and four screens running green text scripts - Free Stock Video",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：笔记本和四块屏幕滚动绿色代码；L38（云端系统）虚化底"
+  },
+  "mk_sew_needle": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk51012.mp4",
+   "url": "https://mixkit.co/free-stock-video/closeup-of-a-sewing-needle-stitching-an-orange-fabric-51012/",
+   "title": "Closeup of a sewing needle  stitching an orange fabric",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.2,
+   "out": 4.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：第二集同条目沿用：缝纫机针脚特写（橙色布）；L53"
+  },
+  "mk_sew_needle2": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk51013.mp4",
+   "url": "https://mixkit.co/free-stock-video/closeup-of-a-sewing-needle-stitching-up-and-down-an-51013/",
+   "title": "Closeup of a sewing needle  stitching up and down an orange fabric",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.2,
+   "out": 9.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：第二集同条目沿用：缝纫机针脚上下特写；L53"
+  },
+  "mk_fabric_white": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk34491.mp4",
+   "url": "https://mixkit.co/free-stock-video/white-cloth-covered-surface-34491/",
+   "title": "White cloth covered surface",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 13.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：第二集同条目沿用：白色棉布纹理特写；L41 料子"
+  },
+  "mk_fabric_blue": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk40211.mp4",
+   "url": "https://mixkit.co/free-stock-video/blue-wavy-fabric-texture-40211/",
+   "title": "Blue wavy fabric texture",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 12.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：第二集同条目沿用：蓝色布料随风起伏；L41 / L46"
+  },
+  "mk_card_pay": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk18264.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-making-a-transaction-on-his-smartphone-with-his-card-18264/",
+   "title": "Man making a transaction on his smartphone with his card",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第三集同条目沿用：第二集同条目沿用：手拿银行卡在手机上付款（特写）；L01 结账"
+  },
+  "cbp_jfk_imf": {
+   "src": "../S01E03_希音/work/src_dl/flickr/cbp_jfk_12220978743.jpg",
+   "url": "https://www.flickr.com/photos/cbpphotos/12220978743/",
+   "title": "JFK International Mail Facility（2014-01-29）",
+   "author": "U.S. Customs and Border Protection（摄影 Josh Denmark）",
+   "license": "美国联邦政府作品，公有领域（Flickr 标注 United States Government Work；文件取自 rawpixel 的 CC0 镜像）",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 美国海关与边境保护局",
+   "quality": "1024×683，放大约 1.9 倍",
+   "notes": "第三集同条目沿用：纽约肯尼迪机场国际邮件处理中心，筐里堆满待查验的国际包裹（俯拍）；2014 年照片，不说是关税新政后的场面；L52–55"
+  },
+  "nfm_kc": {
+   "src": "../S01E03_希音/work/src_dl/commons/nfm_kc.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Nebraska_Furniture_Mart_%28KC%29.jpg",
+   "title": "Nebraska Furniture Mart (KC)",
+   "author": "Lectrician2",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 内布拉斯加家具城堪萨斯城店 · 维基共享资源 Lectrician2",
+   "quality": "原图 4000×2250，取维基缩略图下载",
+   "notes": "第三集同条目沿用：内布拉斯加家具城堪萨斯城店航拍（伯克希尔旗下）；画面标注写明“堪萨斯城店”，不说是 1983 年信里的奥马哈总店；L66–70"
+  },
+  "st_teestack": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm19.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_06.jpg",
+   "title": "HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store May 2022 Px3 06",
+   "author": "HSGTLAEHRE 3041",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 HSGTLAEHRE 3041",
+   "quality": "1920×2560 竖图取横条",
+   "notes": "第二集同条目沿用：竖图：挂着的五色 T 恤 + 下方叠放的 T 恤；L31 / L84",
+   "kb": [
+    [
+     0,
+     300,
+     1920,
+     1380
+    ],
+    [
+     0,
+     1200,
+     1920,
+     2280
+    ]
+   ]
+  },
+  "st_ribbed_stack": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cx00.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_09.jpg",
+   "title": "HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store May 2022 Px3 09",
+   "author": "HSGTLAEHRE 3041",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": [
+    0,
+    760,
+    3840,
+    2880
+   ],
+   "label": "实拍 · 维基共享资源 HSGTLAEHRE 3041",
+   "quality": "3840px 原图缩放",
+   "notes": "第二集同条目沿用：香港将军澳店：五色罗纹 T 恤成摞叠放；上方带模特照片的广告牌裁掉；L01 / L84"
+  },
+  "st_sz_jeans": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm26.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%AF%B6%E5%AE%89_%E5%A3%B9%E6%96%B9%E5%9F%8E%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83_Bao%27An_Uniwalk_Mall_shop_clothing_Uniqlo_May_2023_Px3_03.jpg",
+   "title": "SZ 深圳 Shenzhen 寶安 壹方城購物中心 Bao'An Uniwalk Mall shop clothing Uniqlo May 2023 Px3 03",
+   "author": "SYSHLWO MSRPSL SUNGA",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": [
+    0,
+    0,
+    3840,
+    2600
+   ],
+   "label": "实拍 · 维基共享资源 SYSHLWO MSRPSL SUNGA",
+   "quality": "3840px 原图缩放",
+   "notes": "第二集同条目沿用：深圳宝安壹方城店：整面牛仔裤墙；右下角相机时间戳裁掉；L09 / L43"
+  },
+  "st_sz_shorts": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm29.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%AF%B6%E5%AE%89_%E5%A3%B9%E6%96%B9%E5%9F%8E%E8%B3%BC%E7%89%A9%E4%B8%AD%E5%BF%83_Bao%27An_Uniwalk_Mall_shop_clothing_Uniqlo_May_2023_Px3_09.jpg",
+   "title": "SZ 深圳 Shenzhen 寶安 壹方城購物中心 Bao'An Uniwalk Mall shop clothing Uniqlo May 2023 Px3 09",
+   "author": "SYSHLWO MSRPSL SUNGA",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": [
+    0,
+    0,
+    3840,
+    2600
+   ],
+   "label": "实拍 · 维基共享资源 SYSHLWO MSRPSL SUNGA",
+   "quality": "3840px 原图缩放",
+   "notes": "第二集同条目沿用：深圳店整面短裤墙（量感）；右下角时间戳裁掉；L43"
+  },
+  "st_hk_interior": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm13.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Grand_Century_Place_UNIQLO_Interior_201312.jpg",
+   "title": "Grand Century Place UNIQLO Interior 201312",
+   "author": "Wing1990hk",
+   "license": "CC BY-SA 3.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Wing1990hk",
+   "quality": "1920px 版本",
+   "notes": "第二集同条目沿用：香港新城市广场店内景，顾客背影，人脸小而远；L10"
+  },
+  "fa_line": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm10.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Garment_factory_in_Bangladesh_Women_working.jpg",
+   "title": "Garment factory in Bangladesh Women working",
+   "author": "Tareq Salahuddin from Dhaka, Bangladesh",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Tareq Salahuddin",
+   "quality": "3840px 原图缩放",
+   "notes": "第二集同条目沿用：孟加拉国制衣车间：女工在长桌前缝制，远处一排排缝纫工位；L42 / L55；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
+  },
+  "fa_cutting": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm03.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Automatic_Cutting_Machine.JPG",
+   "title": "Automatic Cutting Machine",
+   "author": "Fahad Faisal",
+   "license": "CC BY-SA 3.0",
+   "in": 0,
+   "out": 5,
+   "crop": null,
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Fahad Faisal",
+   "quality": "1920px 版本",
+   "notes": "第二集同条目沿用：孟加拉国制衣厂自动裁床，裁好的衣片；L53；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
+  },
+  "fa_fabric_roll": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm04.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Bangladeshi_Garment_(20).jpg",
+   "title": "Bangladeshi Garment (20)",
+   "author": "Aashaa",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 5,
+   "crop": null,
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Aashaa",
+   "quality": "3840px 原图缩放",
+   "notes": "第二集同条目沿用：孟加拉国制衣厂：工人在整理成卷的浅蓝面料（俯拍）；L46；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
+  },
+  "fa_workshop": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm11.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Garment_factory_in_Dhaka.jpg",
+   "title": "Garment factory in Dhaka",
+   "author": "Kroisenbrunner",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 5,
+   "crop": null,
+   "label": "实拍 · 孟加拉国制衣厂 · 维基共享资源 Kroisenbrunner",
+   "quality": "1920px 版本",
+   "notes": "第二集同条目沿用：达卡小型制衣作坊；偏小作坊，不配“合作工厂”旁白；备用；画面标注写明“孟加拉国制衣厂”，不是优衣库合作工厂"
+  },
+  "mk_factory_aerial": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk1947.mp4",
+   "url": "https://mixkit.co/free-stock-video/aerial-view-of-a-factory-1947/",
+   "title": "Aerial view of a factory",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 14.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：航拍山间一座冒白汽的工厂；不是制衣厂，只作远景“工厂”；L36 合作工厂（远景）"
+  },
+  "mk_factory_night": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk1673.mp4",
+   "url": "https://mixkit.co/free-stock-video/aerial-view-of-a-factory-at-night-time-1673/",
+   "title": "Aerial view of a factory at night time",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 15.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：夜间工厂航拍；备用"
+  },
+  "po_cork": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/commons/cm02.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Aerial_views_of_a_container_terminal_at_the_Port_of_Cork,_Cork,_Ireland.webm",
+   "title": "Aerial views of a container terminal at the Port of Cork, Cork, Ireland",
+   "author": "FILMING CORK",
+   "license": "CC BY 3.0",
+   "in": 0.0,
+   "out": 40.0,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 FILMING CORK",
+   "quality": "2160p 源的 1080p 转码",
+   "notes": "第二集同条目沿用：爱尔兰科克港集装箱码头航拍：船靠岸、龙门吊、堆场；集装箱上的航运公司字样远而小；L59 / L23"
+  },
+  "mk_meeting": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk4802.mp4",
+   "url": "https://mixkit.co/free-stock-video/people-ending-a-business-meeting-4802/",
+   "title": "People ending a business meeting",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：俯拍会议桌，两人握手、离席；桌上的图表无文字；L54 开会"
+  },
+  "mk_schedule": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk4806.mp4",
+   "url": "https://mixkit.co/free-stock-video/young-woman-writes-a-list-on-her-work-schedule-4806/",
+   "title": "Young woman writes a list on her work schedule",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 16.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：女职员对着笔记本写计划；L54 / L59"
+  },
+  "e1_row": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 272.0,
+   "out": 277.0,
+   "crop": [
+    960,
+    1250,
+    2560,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "第一集同条目沿用：两侧一间挨一间的服装档口，一眼望不到头；裁掉上方店招"
+  },
+  "e1_racks": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 268.0,
+   "out": 272.5,
+   "crop": [
+    1990,
+    1120,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部",
+   "notes": "第一集同条目沿用：档口货架、纸箱、手写价签；裁掉上方店招；273.5 秒后人体模特穿的裤子上有印字，截止到 273.5；F02 / F19"
+  },
+  "e1_bargain": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 275.0,
+   "out": 277.4,
+   "crop": [
+    1990,
+    1250,
+    3608,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部，放大 1.19 倍",
+   "notes": "第一集同条目沿用：货摊上的红色促销牌（“出口订单”“质量好 穿过就知道”“X 元一件”），手写 / 打印的价牌，不是品牌；F13 部分替代（特价牌，不是“5 折”牌）"
+  },
+  "e1_shoppers": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 64.0,
+   "out": 69.5,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半右区，原生 1080p",
+   "notes": "第一集同条目沿用：几位顾客在挂满衣服的货架前挑选；手写价签（如“单件30元”）不是店名，无店招；F08 / F33"
+  },
+  "e1_bundles": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 365.0,
+   "out": 370.0,
+   "crop": [
+    200,
+    1260,
+    1800,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "第一集同条目沿用：推车拉着一大摞蓝色编织袋包好的货从店门前过（进货 / 拿货）；左上角残留“45元2件”价格纸（不是店名）"
+  },
+  "e1_colorracks": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 335.0,
+   "out": 341.0,
+   "crop": [
+    1990,
+    1120,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部",
+   "notes": "第一集同条目沿用：门口挂满彩色衣服的档口、两位顾客；F02 / F05"
+  },
+  "e1_keeper": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 14.5,
+   "out": 17.3,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半区，原生 1080p",
+   "notes": "第一集同条目沿用：摊主坐在小凳上整理一摞衣服，旁边有人看货；画面内无可读店名"
+  },
+  "e1_rackbags": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 176.5,
+   "out": 182.5,
+   "crop": [
+    1920,
+    1080,
+    3840,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源下半区，原生 1080p",
+   "notes": "第一集同条目沿用：彩色衣架旁堆着两大袋编织袋装的货；手写价牌“30–45”不是店名"
+  },
+  "buffett_selectusa": {
+   "src": "work/src_dl/commons/buffett_selectusa.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg",
+   "title": "Warren Buffett at the 2015 SelectUSA Investment Summit",
+   "author": "USA International Trade Administration",
+   "license": "Public domain",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 USA International Trade Administration",
+   "quality": "原图 1449×1080，放大约 1.3 倍",
+   "notes": "巴菲特 2015 年在美国商务部 SelectUSA 投资峰会（美国政府作品，公有领域）；L65",
+   "kb": [
+    [
+     0,
+     0,
+     1449,
+     815
+    ],
+    [
+     170,
+     40,
+     1250,
+     648
+    ]
+   ]
+  },
+  "buffett_ku": {
+   "src": "work/src_dl/commons/buffett_ku.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg",
+   "title": "Warren Buffett KU Visit",
+   "author": "Mark Hirschey",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Mark Hirschey",
+   "quality": "原图 1395×1700，取维基缩略图下载",
+   "notes": "巴菲特 2005 年会见堪萨斯大学商学院学生（竖图，取 16:9 推近脸部）；L65–67 备选",
+   "kb": [
+    [
+     0,
+     200,
+     1280,
+     920
+    ],
+    [
+     120,
+     260,
+     1100,
+     811
+    ]
+   ]
+  },
+  "costco_hz": {
+   "src": "work/src_dl/commons/costco_hz.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:20260918_Costco_Hangzhou_Store.jpg",
+   "title": "20260918 Costco Hangzhou Store",
+   "author": "Windmemories",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 开市客杭州店 · 维基共享资源 Windmemories",
+   "quality": "原图 1800×1200，取维基缩略图下载",
+   "notes": "开市客杭州店外景（2026-09）；店招清晰——开市客是 L63–L66 旁白直接谈到的对象，同第三集“报道对象店招可出现”的处理；L64"
+  },
+  "costco_nb": {
+   "src": "work/src_dl/commons/costco_nb2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Costco_Ningbo_Store_at_Yinzhou_District_in_Zhejiang%2C_China_20251220_02.jpg",
+   "title": "Costco Ningbo Store at Yinzhou District in Zhejiang, China 20251220 02",
+   "author": "4084470 0.smil",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 开市客宁波店 · 维基共享资源 4084470 0.smil",
+   "quality": "原图 4096×3072，取维基缩略图下载",
+   "notes": "开市客宁波店外景（2025-12），远景；L64",
+   "kb": [
+    [
+     0,
+     250,
+     1920,
+     1330
+    ],
+    [
+     300,
+     450,
+     1620,
+     1193
+    ]
+   ]
+  },
+  "costco_nj": {
+   "src": "work/src_dl/commons/costco_nj.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Costo_Nanjing_Store_at_Jiangning_District_in_Jiangsu%2C_China_20251213.jpg",
+   "title": "Costo Nanjing Store at Jiangning District in Jiangsu, China 20251213",
+   "author": "4084470 0.smil",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 开市客南京店 · 维基共享资源 4084470 0.smil",
+   "quality": "原图 4096×3072，取维基缩略图下载",
+   "notes": "开市客南京店外景（2025-12）；右下护栏上的别家标志在推拉框外；L64 备选",
+   "kb": [
+    [
+     0,
+     250,
+     1600,
+     1150
+    ],
+    [
+     200,
+     350,
+     1500,
+     1081
+    ]
+   ]
+  },
+  "srv_cern": {
+   "src": "work/src_dl/commons/srv_cern02.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:CERN_Computer_Center_02.jpg",
+   "title": "CERN Computer Center 02",
+   "author": "SimonWaldherr",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 欧洲核子研究中心机房 · 维基共享资源 SimonWaldherr",
+   "quality": "原图 5346×3564，取维基缩略图下载",
+   "notes": "欧洲核子研究中心计算中心的机柜，只作“服务器”示意，不是拼多多的机房；L42 / L46"
+  },
+  "srv_cern_rows": {
+   "src": "work/src_dl/commons/srv_cern08.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:CERN_Computer_Center_08.jpg",
+   "title": "CERN Computer Center 08",
+   "author": "SimonWaldherr",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 欧洲核子研究中心机房 · 维基共享资源 SimonWaldherr",
+   "quality": "原图 3880×3104，取维基缩略图下载",
+   "notes": "欧洲核子研究中心计算中心的机柜，只作“服务器”示意，不是拼多多的机房；左侧带标志的指示牌在推拉框外；L42 / L46",
+   "kb": [
+    [
+     480,
+     200,
+     1920,
+     1010
+    ],
+    [
+     560,
+     260,
+     1860,
+     991
+    ]
+   ]
+  },
+  "srv_lhc": {
+   "src": "work/src_dl/commons/srv_lhc.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Rack_of_Worldwide_LHC_Computing_Grid.jpg",
+   "title": "Rack of Worldwide LHC Computing Grid",
+   "author": "Marián Hubinský",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 欧洲核子研究中心机房 · 维基共享资源 Marián Hubinský",
+   "quality": "原图 3840×2880，取维基缩略图下载",
+   "notes": "欧洲核子研究中心计算中心的机柜，只作“服务器”示意，不是拼多多的机房；左侧带标志的指示牌在推拉框外；L42 / L46",
+   "kb": [
+    [
+     300,
+     100,
+     1920,
+     1011
+    ],
+    [
+     450,
+     200,
+     1800,
+     959
+    ]
+   ]
+  },
+  "srv_noirlab": {
+   "src": "work/src_dl/commons/srv_noirlab.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_%286V6A0375-CC%29.jpg",
+   "title": "NOIRLab HQ Server Racks (6V6A0375-CC)",
+   "author": "NOIRLab/NSF/AURA/T. Slovinský",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 NOIRLab/NSF/AURA/T. Slovinský",
+   "quality": "原图 4871×3513，取维基缩略图下载",
+   "notes": "美国 NOIRLab 机房的机柜指示灯，只作“服务器”示意；L46"
+  },
+  "srv_cables": {
+   "src": "work/src_dl/commons/srv_polytech.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Datacenter_informatique_de_l%27Ecole_Polytechnique_%2832544959853%29.jpg",
+   "title": "Datacenter informatique de l'Ecole Polytechnique (32544959853)",
+   "author": "Ecole polytechnique Université Paris-Saclay",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Ecole polytechnique Université Paris-Saclay",
+   "quality": "原图 5653×3769，取维基缩略图下载",
+   "notes": "巴黎综合理工学院数据中心机柜背面的网线特写，只作“服务器和带宽”示意；L42"
+  },
+  "sh_pudong": {
+   "src": "work/src_dl/commons/sh_pudong_2026.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Pudong_Skyline_from_The_Bund_20260417.jpg",
+   "title": "Pudong Skyline from The Bund 20260417",
+   "author": "DvTor8303",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 上海陆家嘴 · 维基共享资源 DvTor8303",
+   "quality": "原图 8192×3645，取维基缩略图下载",
+   "notes": "从外滩看陆家嘴（2026-04，阴天），远景，楼上字样看不清；横向全景从左往右平移；L05",
+   "kb": [
+    [
+     0,
+     150,
+     2600,
+     1612
+    ],
+    [
+     1240,
+     150,
+     3840,
+     1612
+    ]
+   ]
+  },
+  "sh_northbund": {
+   "src": "work/src_dl/commons/sh_northbund.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Pudong_CBD_viewed_from_the_North_Bund_in_Shanghai.jpg",
+   "title": "Pudong CBD viewed from the North Bund in Shanghai",
+   "author": "David Zhang from Canada",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 上海陆家嘴 · 维基共享资源 David Zhang from Canada",
+   "quality": "原图 6272×4158，取维基缩略图下载",
+   "notes": "从北外滩看陆家嘴夜景；左侧楼顶银行标志清晰可读，推拉框避开左侧 480px；L39 / L87",
+   "kb": [
+    [
+     480,
+     130,
+     1920,
+     940
+    ],
+    [
+     620,
+     240,
+     1800,
+     904
+    ]
+   ]
+  },
+  "sh_birdseye": {
+   "src": "work/src_dl/commons/sh_birdseye.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Bird%27s_eye_view_of_Shanghai%27s_skyline_%288271889275%29.jpg",
+   "title": "Bird's eye view of Shanghai's skyline (8271889275)",
+   "author": "The United States Army Band",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 上海陆家嘴 · 维基共享资源 The United States Army Band",
+   "quality": "原图 5616×3744，取维基缩略图下载",
+   "notes": "高空俯瞰陆家嘴（2012，雾天）；左侧楼上红色标志在推拉框外；L05 备选",
+   "kb": [
+    [
+     400,
+     200,
+     1920,
+     1055
+    ],
+    [
+     560,
+     300,
+     1820,
+     1009
+    ]
+   ]
+  },
+  "sh_changning": {
+   "src": "work/src_dl/commons/sh_changning.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Sunset_in_Changning%2C_Shanghai.jpg",
+   "title": "Sunset in Changning, Shanghai",
+   "author": "CanonNi",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 上海长宁 · 维基共享资源 CanonNi",
+   "quality": "原图 4032×3024，取维基缩略图下载",
+   "notes": "上海长宁区黄昏天空与楼顶、远处飞机（拼多多国内运营主体在长宁区，画面只标地名，不说是拼多多的楼）；L39",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     300,
+     330,
+     1800,
+     1174
+    ]
+   ]
+  },
+  "sh_jhq": {
+   "src": "work/src_dl/commons/jhq.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:202309_Jin_Hongqiao_International_Center_at_Night.jpg",
+   "title": "202309 Jin Hongqiao International Center at Night",
+   "author": "MNXANL",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": [
+    0,
+    560,
+    1920,
+    1640
+   ],
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     160,
+     60,
+     1760,
+     960
+    ]
+   ],
+   "label": "实拍 · 上海金虹桥国际中心 · 维基共享资源 MNXANL",
+   "quality": "原图 2264×3019（竖图），取维基缩略图 1920 宽后裁 16:9",
+   "notes": "上海长宁区金虹桥国际中心夜景（2023-09）。拼多多 2021 年报登记的主要办公地址是长宁区娄山关路 533 号，维基图片说明写明这栋楼里有拼多多（也有其他公司）；楼顶别家企业标志和底部商场店招都在裁切线外；L39"
+  },
+  "xc_wide": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 9.05,
+   "out": 13.3,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；宽敞的缝纫车间全景，工位与纸箱；L32 / L52"
+  },
+  "xc_stretch": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 13.6,
+   "out": 17.05,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；两人抻开一整幅布料；L33"
+  },
+  "xc_table": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 22.25,
+   "out": 26.2,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；两位女工在案台上整理布料；L52"
+  },
+  "xc_stock": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 42.9,
+   "out": 45.8,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；货架上一袋袋包好的成衣（透明袋，无品牌）；L34 库存 / L37"
+  },
+  "xc_iron": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 54.9,
+   "out": 58.35,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；女工熨烫、整理成衣；L53"
+  },
+  "xc_cutter": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 58.65,
+   "out": 61.85,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；电剪刀裁布特写（机身小字看不清）；L33"
+  },
+  "xc_rows": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 81.75,
+   "out": 84.6,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；一排排缝纫工位、女工埋头赶工；L52 首选"
+  },
+  "xc_cut_red": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 150.85,
+   "out": 152.8,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；两人在裁床上铺红色面料；L33 备选"
+  },
+  "xc_rows2": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 171.25,
+   "out": 174.25,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；车间里堆满待缝的面料；L32"
+  },
+  "xc_racks": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 187.35,
+   "out": 190.65,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；挂满成衣的长衣架；L34 / L37"
+  },
+  "xc_iron2": {
+   "src": "work/src_dl/commons/cns_xucun.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E9%9D%A2%E8%A3%99%E7%88%86%E7%81%AB%E5%90%8E_%E6%B5%99%E6%B1%9F%E8%AE%B8%E6%9D%91%E9%95%87%E7%9A%84%E7%90%86%E6%80%A7%E6%80%9D%E8%80%83%E4%B8%8E%E5%8F%91%E5%B1%95.webm",
+   "title": "马面裙爆火后 浙江许村镇的理性思考与发展（2024-03-13）",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 190.95,
+   "out": 193.0,
+   "crop": [
+    300,
+    150,
+    1640,
+    904
+   ],
+   "label": "实拍 · 浙江海宁许村 · 中国新闻社",
+   "quality": "1080p 源，裁掉左上台标和底部字幕后放大 1.43 倍",
+   "notes": "浙江海宁许村镇一家服装厂（新闻里是马面裙工厂），一般场景，不是拼多多商家；裁掉左上“中新视频”台标、底部字幕；女工熨烫红色织锦；L53 备选"
+  },
+  "wmf_cables": {
+   "src": "work/src_dl/commons/wmf_servers.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:B-roll_of_Wikimedia_Foundation_servers_at_CyrusOne_in_Carrollton,_Texas_-_photographed_in_2015.webm",
+   "title": "B-roll of Wikimedia Foundation servers at CyrusOne in Carrollton, Texas - photographed in 2015",
+   "author": "Wikimedia Foundation",
+   "license": "CC BY-SA 3.0",
+   "in": 590,
+   "out": 628,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Wikimedia Foundation",
+   "quality": "1080p 原生（维基转码版）",
+   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；机柜里成束的网线与服务器指示灯，缓慢移焦；L42"
+  },
+  "wmf_blue": {
+   "src": "work/src_dl/commons/wmf_servers.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:B-roll_of_Wikimedia_Foundation_servers_at_CyrusOne_in_Carrollton,_Texas_-_photographed_in_2015.webm",
+   "title": "B-roll of Wikimedia Foundation servers at CyrusOne in Carrollton, Texas - photographed in 2015",
+   "author": "Wikimedia Foundation",
+   "license": "CC BY-SA 3.0",
+   "in": 682,
+   "out": 730,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Wikimedia Foundation",
+   "quality": "1080p 原生（维基转码版）",
+   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；蓝色指示灯一排排闪烁的服务器；L46 首选"
+  },
+  "wmf_aisle": {
+   "src": "work/src_dl/commons/wmf_servers.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:B-roll_of_Wikimedia_Foundation_servers_at_CyrusOne_in_Carrollton,_Texas_-_photographed_in_2015.webm",
+   "title": "B-roll of Wikimedia Foundation servers at CyrusOne in Carrollton, Texas - photographed in 2015",
+   "author": "Wikimedia Foundation",
+   "license": "CC BY-SA 3.0",
+   "in": 928,
+   "out": 960,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Wikimedia Foundation",
+   "quality": "1080p 原生（维基转码版）",
+   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；两排机柜之间的通道（平视推进）；L46"
+  },
+  "wmf_cables2": {
+   "src": "work/src_dl/commons/wmf_servers.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:B-roll_of_Wikimedia_Foundation_servers_at_CyrusOne_in_Carrollton,_Texas_-_photographed_in_2015.webm",
+   "title": "B-roll of Wikimedia Foundation servers at CyrusOne in Carrollton, Texas - photographed in 2015",
+   "author": "Wikimedia Foundation",
+   "license": "CC BY-SA 3.0",
+   "in": 1075,
+   "out": 1118,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Wikimedia Foundation",
+   "quality": "1080p 原生（维基转码版）",
+   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；网线插满交换机，蓝绿线缆特写；L42 备选"
+  },
+  "wmf_trays": {
+   "src": "work/src_dl/commons/wmf_servers.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:B-roll_of_Wikimedia_Foundation_servers_at_CyrusOne_in_Carrollton,_Texas_-_photographed_in_2015.webm",
+   "title": "B-roll of Wikimedia Foundation servers at CyrusOne in Carrollton, Texas - photographed in 2015",
+   "author": "Wikimedia Foundation",
+   "license": "CC BY-SA 3.0",
+   "in": 1351,
+   "out": 1376,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Wikimedia Foundation",
+   "quality": "1080p 原生（维基转码版）",
+   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；机柜顶上的橙色线槽、整排机柜；L46 备选"
+  },
+  "samr_gate": {
+   "src": "work/src_dl/commons/samr_gate.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:East_gate_of_SAMR_Madian_Office_(20240112144915).jpg",
+   "title": "East gate of SAMR Madian Office (20240112144915)",
+   "author": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     420,
+     300,
+     1500,
+     908
+    ]
+   ],
+   "label": "实拍 · 国家市场监督管理总局 · 维基共享资源 N509FZ",
+   "quality": "原图 3954×2636，取维基缩略图下载",
+   "notes": "国家市场监督管理总局马甸办公区东门（2024-01），门口挂“国家市场监督管理总局”等牌子；画面里只有一名路人背影；L59"
+  },
+  "samr_tower": {
+   "src": "work/src_dl/commons/samr_madian.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:SAMR_Madian_Office_(20240112144945).jpg",
+   "title": "SAMR Madian Office (20240112144945)",
+   "author": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "kb": [
+    [
+     0,
+     200,
+     1920,
+     1280
+    ],
+    [
+     0,
+     500,
+     1920,
+     1580
+    ]
+   ],
+   "label": "实拍 · 国家市场监督管理总局 · 维基共享资源 N509FZ",
+   "quality": "原图 3024×4032（竖图），取维基缩略图下载",
+   "notes": "国家市场监督管理总局马甸办公区大楼（竖图，取 16:9 从上往下摇）；L59 备选"
+  },
+  "rail_parcels": {
+   "src": "work/src_dl/commons/cns_rail_parcels.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:2020%E5%B9%B411%E6%9C%883%E6%97%A5_%E2%80%9C%E5%A4%8D%E5%85%B4%E5%8F%B7%E2%80%9D%E9%80%81%E5%BF%AB%E9%80%92%EF%BC%81%E6%B9%96%E5%8C%97%E9%A6%96%E5%BC%80%E9%AB%98%E9%93%81%E8%B4%A7%E8%BF%90%E4%B8%93%E5%88%97%E6%9C%8D%E5%8A%A1%E7%94%B5%E5%95%86%E8%BF%90%E8%BE%93.webm",
+   "title": "2020年11月3日 “复兴号”送快递！湖北首开高铁货运专列服务电商运输",
+   "author": "中国新闻社（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 23.5,
+   "out": 29.2,
+   "crop": [
+    250,
+    100,
+    1280,
+    680
+   ],
+   "label": "实拍 · 武汉汉口站 · 中国新闻社",
+   "quality": "720p 源，裁台标后放大约 1.9 倍，偏软",
+   "notes": "2020 年“双十一”前汉口站站台上码放的电商快件周转箱、货车；周转箱印“高铁快运”、货车有车企标志，只作虚化底；L03",
+   "use": "blur_only"
+  }
+ }
+}
