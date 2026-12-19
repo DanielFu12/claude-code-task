@@ -222,9 +222,9 @@ def build(T, F):
     foot('xc_racks', t1, t2, comps=[CarryTag('有些商家专门为它留出货源', WT('L32', '留出货源'))])
     foot('xc_stock', t2, c[32], comps=[CarryTag('给出最有竞争力的价格', t2 + 0.2)])
     t1, t2 = WT('L33', '同一款'), WT('L33', '每一件')
-    foot('st_teestack', c[32], t1, comps=[CarryTag('第二期 · 优衣库：规模摊薄成本', WT('L33', '第二期'))])
+    foot('st_teestack', c[32], t1, comps=[CarryTag('第二期 · 优衣库：一个批次约 100 万件', WT('L33', '第二期'))])
     foot('xc_stretch', t1, t2, comps=[CarryTag('同一款做得越多', t1 + 0.2)])
-    foot('xc_cutter', t2, c[33], comps=[CarryTag('每一件分摊的成本越低', WT('L33', '越低'))])
+    foot('xc_cut_red', t2, c[33], comps=[CarryTag('每一件分摊的成本越低', WT('L33', '越低'))])
     XL, XR = 560, 1360
     info('st_sz_shorts', c[33], c[34], [
         Headline('优衣库', WT('L34', '优衣库'), x=XL, y=260, size=64, color='white'),
@@ -234,7 +234,7 @@ def build(T, F):
         Headline('把大量顾客凑到一起', WT('L34', '凑到一起'), x=XR, y=420, size=48, color='green'),
         Headline('货和库存的风险：在商家', WT('L34', '货和库存'), x=XR, y=520, size=48),
     ], dark=0.4)
-    foot('mk_data_screens', c[34], c[35], comps=[CarryTag('③ 数据', WT('L35', '数据'))])
+    foot('srv_noirlab', c[34], c[35], comps=[CarryTag('③ 数据', WT('L35', '数据'))])
     info('mk_glasses_screen', c[35], c[36], [
         QuoteCard('The large scale of our business gives us extensive data, enabling us … to better predict sales volume of certain '
                   'merchandise. Such feedback … could provide merchants with manufacturing capability with better visibility of '
@@ -243,7 +243,7 @@ def build(T, F):
                   '拼多多', PRO, S('L36') + 0.1, t_zh=WT('L36', '平台的规模'), x=960, y=470, w=1600),
     ], at=3.0, dark=0.4)
     t1, t2 = WT('L37', '就只能'), WT('L37', '能提前')
-    foot('e1_rackbags', c[36], t1, comps=[CarryTag('第一期：款式押错了、过了季', WT('L37', '押错了'))])
+    foot('e1_rackbags', c[36], t1, comps=[CarryTag('第一期示例账：100 件里 40 件要打折清货', WT('L37', '押错了'))])
     foot('e1_bargain', t1, t2, comps=[CarryTag('只能打折', t1 + 0.2)])
     foot('mk_warehouse', t2, c[37], at=2.0, comps=[CarryTag('能提前知道卖多少 → 少压货、少打折', WT('L37', '少压货'))])
     info('mk_courier_stack', c[37], c[38], sources(4, S('L38')), dark=0.4)
@@ -471,15 +471,15 @@ def build(T, F):
     foot('mk_courier_dolly2', c[86], t, at=2.0, comps=[CarryTag('赚的不是一件衣服的差价', WT('L87', '差价'))])
     foot('mk_city_aerial2', t, t_main, at=4.0, comps=[CarryTag('把几亿人零散的订单聚起来，再交给商家', WT('L87', '把几亿'))])
     info('mk_couple_open', t_main, t_end, [
-        Headline('画面　实拍：维基共享资源（中国新闻社、Walking China、Wikimedia Foundation、SimonWaldherr、CanonNi、MNXANL、', t_main + 0.2,
+        Headline('画面　实拍：维基共享资源（中国新闻社、Walking China、Wikimedia Foundation、NOIRLab、CanonNi、MNXANL、', t_main + 0.2,
                  y=230, size=28, color='white'),
         Headline('DvTor8303、David Zhang、N509FZ、Windmemories、Mark Hirschey、Lectrician2、HSGTLAEHRE 3041、SYSHLWO MSRPSL SUNGA 等，', t_main + 0.2,
                  y=275, size=28, color='white'),
-        Headline('CC BY / CC BY-SA / CC0 / 公有领域，完整署名见视频简介）；Mixkit（免费许可）；美国海关与边境保护局（公有领域）', t_main + 0.2,
+        Headline('CC BY / CC BY-SA / CC0 / 公有领域，完整署名见视频简介）；Mixkit（免费许可）', t_main + 0.2,
                  y=320, size=28, color='white'),
         Headline('配乐　Kevin MacLeod（incompetech.com），CC BY 4.0：', t_main + 0.5, y=395, size=28, color='white'),
         Headline('MUSIC_CREDITS', t_main + 0.5, y=440, size=28, color='white'),
-        Headline('数据　PDD Holdings 2021、2025 年年报（20-F），2018 年上市招股书，2025 年第一、四季度与 2026 年第三季度业绩公告；', t_main + 0.8,
+        Headline('数据　PDD Holdings 2021、2022、2025 年年报（20-F），2018 年上市招股书，2025 年第一、四季度与 2026 年第三季度业绩公告；', t_main + 0.8,
                  y=515, size=28, color='white'),
         Headline('《中华人民共和国反不正当竞争法》（2025 年修订）；伯克希尔·哈撒韦 2007 年致股东信', t_main + 0.8, y=560, size=28, color='white'),
         Headline('服装厂、快递员、机房画面是一般场景，不是拼多多商家的工厂、拼多多的物流或机房', t_main + 1.1, y=650, size=28, color='grey'),
@@ -488,13 +488,13 @@ def build(T, F):
 
     chapters = [
         dict(no='00', name='两个价格', beats=[('拼单价更低', WT('L01', '价格更低')), ('每单约¥40', WT('L04', '四十块')),
-                                           ('营收¥4,318亿', WT('L05', '一年营收')), ('第四条路', WT('L09', '第四条路'))]),
-        dict(no='01', name='三块五', beats=[('¥867亿', WT('L14', '八百六十七')), ('每¥100到手¥3.55', p35), ('房租两成', WT('L18', '两成')),
+                                           ('营收¥4318亿', WT('L05', '一年营收')), ('第四条路', WT('L09', '第四条路'))]),
+        dict(no='01', name='三块五', beats=[('¥867亿', WT('L14', '八百六十七')), ('到手¥3.55', p35), ('房租两成', WT('L18', '两成')),
                                          ('佣金0.6%', WT('L21', '千分之六')), ('广告占83.7%', t22)]),
         dict(no='02', name='聚成大单', beats=[('拼单', WT('L26', '拼单')), ('8.687亿买家', WT('L31', '八亿六千')), ('专门留货源', WT('L32', '留出货源')),
                                            ('风险在商家', WT('L34', '货和库存')), ('数据', WT('L35', '数据'))]),
         dict(no='03', name='拆开一百块', beats=[('运营¥43.7', op), ('营销¥29', mkt), ('利润¥21.6', prof), ('人均659家商家', WT('L48', '六百多家')),
-                                             ('补贴+¥129.6亿', WT('L50', '一百三十亿'))]),
+                                             ('补贴+¥130亿', WT('L50', '一百三十亿'))]),
         dict(no='04', name='谁在买单', beats=[('利润变薄', tl), ('利润−38%', WT('L55', '百分之三十八')), ('不得低于成本', WT('L57', '以低于')),
                                            ('罚款约¥15亿', WT('L59', '十五亿')), ('交易服务−12%', WT('L61', '百分之十二'))]),
         dict(no='05', name='巴芒眼光', beats=[('开市客+迪士尼', WT('L63', '开市客')), ('低成本护城河', WT('L66', '低成本')), ('逐项亮灯', S('L69') + 0.3),
