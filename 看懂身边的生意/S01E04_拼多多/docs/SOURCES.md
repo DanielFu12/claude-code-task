@@ -106,6 +106,20 @@
 | `samr_tower` | [SAMR Madian Office (20240112144945)](https://commons.wikimedia.org/wiki/File:SAMR_Madian_Office_(20240112144945).jpg) | N509FZ | CC BY-SA 4.0 |
 | `rail_parcels` | [2020年11月3日 “复兴号”送快递！湖北首开高铁货运专列服务电商运输](https://commons.wikimedia.org/wiki/File:2020%E5%B9%B411%E6%9C%883%E6%97%A5_%E2%80%9C%E5%A4%8D%E5%85%B4%E5%8F%B7%E2%80%9D%E9%80%81%E5%BF%AB%E9%80%92%EF%BC%81%E6%B9%96%E5%8C%97%E9%A6%96%E5%BC%80%E9%AB%98%E9%93%81%E8%B4%A7%E8%BF%90%E4%B8%93%E5%88%97%E6%9C%8D%E5%8A%A1%E7%94%B5%E5%95%86%E8%BF%90%E8%BE%93.webm) | 中国新闻社（YouTube 频道，经维基共享资源转存） | CC BY 3.0 |
 
+## 配乐
+
+全部来自 Kevin MacLeod（incompetech.com），许可 CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），下载地址 `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<曲名>.mp3`。署名按作者要求的格式写：
+
+| 曲目 | 用在 | ISRC | 署名 |
+|---|---|---|---|
+| Half Mystery | 00 章（开场钩子） | USUAN1900009 | "Half Mystery" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+| Late Night Radio | 01 章（拆开一百块） | USUAN2100003 | "Late Night Radio" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+| Sincerely | 02–03 章（便宜从哪儿来、平台的账） | USUAN1900016 | "Sincerely" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+| Man Down | 04 章（压力） | USUAN1700086 | "Man Down" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+| Past Sadness | 05 章（巴芒判断）到片尾 | USUAN1900007 | "Past Sadness" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0 License |
+
+片尾品牌动画的 sting 是仓库自有资产 `brand/outro_sting.wav`。
+
 ## 文字资料
 
 见 `docs/数字出处表.md`（拼多多 / PDD 控股 2018 年招股书、2021 / 2022 / 2025 年年报、2025–2026 年各季度业绩公告，伯克希尔 2007 年致股东信，新华社刊发的《反不正当竞争法》2025 年修订版全文）。
