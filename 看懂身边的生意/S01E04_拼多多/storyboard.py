@@ -393,7 +393,8 @@ def build(T, F):
         QuoteCard('A moat that must be continuously rebuilt will eventually be no moat at all.',
                   '一条需要不断重建的护城河，最终就不是护城河。', *BUFFETT, c[66] + 0.1, t_zh=WT('L67', '一条需要'), x=960, y=480, w=1560),
     ], dark=0.38)
-    info('mk_coins', c[67], c[68], [
+    t69 = WT('L69', '四项')                        # 问题卡留到“照例，”，判据卡跟着“四项”进
+    info('mk_coins', c[67], t69, [
         TitleCard('它的便宜，靠「成本低」', S('L68') + 0.2, sub='还是靠一直花钱换来的？', t_sub=WT('L68', '还是靠'), size=100,
                   sub_color='white'),
         Headline('2025 年：每 ¥100 营收里营销占 ¥29 · 广告、促销和优惠券比上一年多花约 ¥130 亿', WT('L68', '还是靠') + 0.3, y=700, size=36, color='grey'),
@@ -409,7 +410,7 @@ def build(T, F):
         return VerdictCard(ITEMS, title=title, x=960, y=500, w=1500, t_in=t_in)
 
     VB = 'mk_city_aerial2'
-    info(VB, c[68], c[70], [verdict(S('L69') + 0.1)], dark=0.42)
+    info(VB, t69, c[70], [verdict(t69 + 0.1)], dark=0.42)
     info('mk_cafe_phone2', c[70], c[71], [
         CrossSection([('顾客多', '', WT('L71', '顾客多')), ('商家愿意来', '', WT('L71', '商家就')),
                       ('价格更有竞争力', '', WT('L71', '价格更')), ('吸引更多顾客', '', WT('L71', '又吸引'))],
@@ -501,7 +502,7 @@ def build(T, F):
                                              ('多花¥130亿', WT('L50', '一百三十亿'))]),
         dict(no='04', name='谁在买单', beats=[('利润变薄', tl), ('利润−38%', WT('L55', '百分之三十八')), ('不得低于成本', WT('L56', '监管')),
                                            ('罚款约¥15亿', WT('L59', '十五亿')), ('增长放缓', WT('L61', '放缓'))]),
-        dict(no='05', name='巴芒眼光', beats=[('开市客+迪士尼', WT('L63', '开市客')), ('低成本护城河', WT('L66', '低成本')), ('逐项亮灯', S('L69') + 0.3),
+        dict(no='05', name='巴芒眼光', beats=[('开市客+迪士尼', WT('L63', '开市客')), ('低成本护城河', WT('L66', '低成本')), ('逐项亮灯', WT('L69', '四项')),
                                            ('两绿两黄', S('L81')), ('两个价格', WT('L82', '两个价格')), ('不荐股', WT('L86', '好生意'))]),
     ]
     starts = [0.0, c[12], c[24], c[38], c[51], c[62], t_main]
