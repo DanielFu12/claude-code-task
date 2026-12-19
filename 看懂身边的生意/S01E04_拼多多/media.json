@@ -1727,11 +1727,11 @@
    "author": "Wikimedia Foundation",
    "license": "CC BY-SA 3.0",
    "in": 928,
-   "out": 960,
+   "out": 936.5,
    "crop": null,
    "label": "实拍 · 维基共享资源 Wikimedia Foundation",
    "quality": "1080p 原生（维基转码版）",
-   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；两排机柜之间的通道（平视推进）；L46"
+   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；两排机柜之间的通道（平视推进）；939 秒起镜头移到一台印品牌标志的服务器面板，截止到 936.5；L46"
   },
   "wmf_cables2": {
    "src": "work/src_dl/commons/wmf_servers.webm",
@@ -1739,12 +1739,12 @@
    "title": "B-roll of Wikimedia Foundation servers at CyrusOne in Carrollton, Texas - photographed in 2015",
    "author": "Wikimedia Foundation",
    "license": "CC BY-SA 3.0",
-   "in": 1075,
+   "in": 1089.5,
    "out": 1118,
    "crop": null,
    "label": "实拍 · 维基共享资源 Wikimedia Foundation",
    "quality": "1080p 原生（维基转码版）",
-   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；网线插满交换机，蓝绿线缆特写；L42 备选"
+   "notes": "美国得州一处数据中心的服务器（维基媒体基金会机房，2015），只作“服务器和带宽”示意，不是拼多多的机房；网线插满交换机，蓝绿线缆特写；开头 3 秒是暗场移焦，从 1089.5 起；L42 备选"
   },
   "wmf_trays": {
    "src": "work/src_dl/commons/wmf_servers.webm",
