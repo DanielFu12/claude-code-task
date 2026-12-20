@@ -1,0 +1,1842 @@
+{
+ "clips": {
+  "mk_track_pair": {
+   "src": "work/src_dl/mixkit/32813.mp4",
+   "url": "https://mixkit.co/free-stock-video/pair-of-man-and-woman-athletes-running-on-a-track-32813/",
+   "title": "Pair of man and woman athletes running on a track",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.01,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "男女两人在蓝色跑道上跑步（背影）；开场“买鞋去运动”"
+  },
+  "mk_track_man": {
+   "src": "work/src_dl/mixkit/32799.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-jogging-on-a-running-track-on-a-sunny-day-32799/",
+   "title": "Man jogging on a running track on a sunny day",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.37,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "男子在跑道上迎面跑来；开场"
+  },
+  "mk_track_woman": {
+   "src": "work/src_dl/mixkit/32792.mp4",
+   "url": "https://mixkit.co/free-stock-video/woman-running-fast-on-a-running-track-32792/",
+   "title": "Woman running fast on a running track",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 8.74,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "女子在跑道上冲刺（背影）"
+  },
+  "mk_track_legs": {
+   "src": "work/src_dl/mixkit/32812.mp4",
+   "url": "https://mixkit.co/free-stock-video/legs-of-a-woman-when-running-on-a-running-track-32812/",
+   "title": "Legs of a woman when running on a running track",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.07,
+   "crop": [
+    0,
+    240,
+    1920,
+    1080
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "跑道上女子腿部特写；短裤有三道杠，裁掉上方 240px 只留小腿和鞋（逐帧核对）"
+  },
+  "mk_track_slowmo": {
+   "src": "work/src_dl/mixkit/609.mp4",
+   "url": "https://mixkit.co/free-stock-video/runner-on-a-track-in-slow-motion-609/",
+   "title": "Runner on a track in slow motion",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 18.63,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "红色跑道上跑步腿部慢镜头（原片即慢动作）"
+  },
+  "mk_park_run": {
+   "src": "work/src_dl/mixkit/722.mp4",
+   "url": "https://mixkit.co/free-stock-video/runner-training-in-a-park-722/",
+   "title": "Runner training in a park",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 29.73,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "树林小路上跑步，脚步特写到远去"
+  },
+  "mk_city_silhouette": {
+   "src": "work/src_dl/mixkit/608.mp4",
+   "url": "https://mixkit.co/free-stock-video/silhouette-of-a-runner-in-the-city-608/",
+   "title": "Silhouette of a runner in the city",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 20.53,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "城市里跑步的背影剪影"
+  },
+  "mk_bridge_run": {
+   "src": "work/src_dl/mixkit/40766.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-jogging-on-a-pedestrian-bridge-in-the-city-40766/",
+   "title": "Man jogging on a pedestrian bridge in the city",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.55,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "男子在人行天桥上跑步（背影，暖色）"
+  },
+  "mk_bridge_pair": {
+   "src": "work/src_dl/mixkit/40881.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-and-woman-jogging-together-on-the-street-40881/",
+   "title": "Man and woman jogging together on the street",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.16,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "男女在人行天桥上并肩跑步（背影）"
+  },
+  "mk_park_pair": {
+   "src": "work/src_dl/mixkit/40754.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-and-woman-jogging-through-a-park-in-the-city-40754/",
+   "title": "Man and woman jogging through a park in the city",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.37,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "男女在城市公园并肩跑步（背影）"
+  },
+  "mk_woods_run": {
+   "src": "work/src_dl/mixkit/44358.mp4",
+   "url": "https://mixkit.co/free-stock-video/athletic-woman-and-man-running-through-the-woods-44358/",
+   "title": "Athletic woman and man running through the woods",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 3.6,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "林间小路跑步；后半段露出别家条纹鞋和三道杠，只用前 3.6 秒"
+  },
+  "mk_lace": {
+   "src": "work/src_dl/mixkit/4851.mp4",
+   "url": "https://mixkit.co/free-stock-video/girl-running-during-sunset-ties-her-shoelaces-4851/",
+   "title": "Girl running during sunset ties her shoelaces",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 15.47,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "夕阳下女子停下系鞋带；粉色跑鞋无可读 logo"
+  },
+  "mk_walk_shoes": {
+   "src": "work/src_dl/mixkit/4893.mp4",
+   "url": "https://mixkit.co/free-stock-video/footsteps-of-a-young-man-walking-down-the-street-4893/",
+   "title": "Footsteps of a young man walking down the street",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 5.07,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "男子穿浅色运动鞋走在街上（腿部特写）"
+  },
+  "mk_crosswalk": {
+   "src": "work/src_dl/mixkit/98.mp4",
+   "url": "https://mixkit.co/free-stock-video/person-walking-on-crosswalk-98/",
+   "title": "Person walking on crosswalk",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.25,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "过斑马线的脚步特写（休闲鞋，无 logo）"
+  },
+  "mk_red_shoes": {
+   "src": "work/src_dl/mixkit/3525.mp4",
+   "url": "https://mixkit.co/free-stock-video/feet-of-a-young-man-with-red-tennis-shoes-3525/",
+   "title": "Feet of a young man with red tennis shoes",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 8.33,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "红色帆布鞋特写；鞋侧有一个看不清的小标，只作虚化底",
+   "use": "blur_only"
+  },
+  "mk_earbuds": {
+   "src": "work/src_dl/mixkit/52121.mp4",
+   "url": "https://mixkit.co/free-stock-video/a-young-runner-woman-puts-on-her-in-ear-headphones-before-52121/",
+   "title": "A young runner woman puts on her in-ear headphones before her morning run",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.12,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "女跑者戴上耳机准备晨跑"
+  },
+  "mk_drink": {
+   "src": "work/src_dl/mixkit/4546.mp4",
+   "url": "https://mixkit.co/free-stock-video/woman-in-activewear-drinking-water-after-running-4546/",
+   "title": "Woman in activewear drinking water after running",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.47,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "跑完步在公园里喝水"
+  },
+  "mk_breath": {
+   "src": "work/src_dl/mixkit/723.mp4",
+   "url": "https://mixkit.co/free-stock-video/jogger-stopping-to-take-a-breath-723/",
+   "title": "Jogger stopping to take a breath",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.71,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "跑者停下弯腰喘气（可配“低谷”“压力”）"
+  },
+  "mk_treadmill": {
+   "src": "work/src_dl/mixkit/100530.mp4",
+   "url": "https://mixkit.co/free-stock-video/people-running-on-treadmills-at-the-gym-100530/",
+   "title": "People running on treadmills at the gym",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 15.97,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "4K 原生",
+   "notes": "健身房里两人在跑步机上跑步（4K 源）"
+  },
+  "mk_bball_dunk": {
+   "src": "work/src_dl/mixkit/44454.mp4",
+   "url": "https://mixkit.co/free-stock-video/talented-basketball-player-dunking-44454/",
+   "title": "Talented basketball player dunking",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 4.2,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "室内篮球场仰拍扣篮"
+  },
+  "mk_bball_indoor": {
+   "src": "work/src_dl/mixkit/44464.mp4",
+   "url": "https://mixkit.co/free-stock-video/pair-of-good-basketball-players-playing-a-match-44464/",
+   "title": "Pair of good basketball players playing a match",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 4.75,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "室内篮球一对一；红色球鞋有耐克对勾（本集讨论对象，可出现）"
+  },
+  "mk_bball_team": {
+   "src": "work/src_dl/mixkit/4588.mp4",
+   "url": "https://mixkit.co/free-stock-video/basketball-players-stacking-hands-4588/",
+   "title": "Basketball players stacking hands",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.83,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "街头球场五人叠手加油"
+  },
+  "mk_bball_park": {
+   "src": "work/src_dl/mixkit/750.mp4",
+   "url": "https://mixkit.co/free-stock-video/two-boys-playing-basketball-at-an-outdoor-court-750/",
+   "title": "Two boys playing basketball at an outdoor court",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 8.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "公园球场一对一；后半段球衣印字可读，只用前 8 秒"
+  },
+  "mk_soccer_night": {
+   "src": "work/src_dl/mixkit/43485.mp4",
+   "url": "https://mixkit.co/free-stock-video/semi-pro-soccer-game-43485/",
+   "title": "Semi-pro soccer game",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 6.42,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "夜间足球场低机位带球"
+  },
+  "mk_soccer_day": {
+   "src": "work/src_dl/mixkit/43499.mp4",
+   "url": "https://mixkit.co/free-stock-video/goal-play-in-a-semi-professional-soccer-game-43499/",
+   "title": "Goal play in a semi-professional soccer game",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.83,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "人造草足球场比赛；远处围栏横幅很小看不清"
+  },
+  "mk_tennis": {
+   "src": "work/src_dl/mixkit/876.mp4",
+   "url": "https://mixkit.co/free-stock-video/tennis-player-during-a-match-876/",
+   "title": "Tennis player during a match",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.59,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "女子网球击球（逆光）"
+  },
+  "mk_tennis_feet": {
+   "src": "work/src_dl/mixkit/875.mp4",
+   "url": "https://mixkit.co/free-stock-video/tennis-players-feet-875/",
+   "title": "Tennis player's feet",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.71,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "网球场上脚步特写；鞋无可读 logo"
+  },
+  "mk_hike_boots": {
+   "src": "work/src_dl/mixkit/114.mp4",
+   "url": "https://mixkit.co/free-stock-video/two-people-hiking-114/",
+   "title": "Two people hiking",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 18.9,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "两人穿登山靴、拿登山杖站在碎石地（户外，配迪桑特 / 可隆 / 狼爪）"
+  },
+  "mk_hike_slope": {
+   "src": "work/src_dl/mixkit/43155.mp4",
+   "url": "https://mixkit.co/free-stock-video/high-view-of-young-people-hiking-43155/",
+   "title": "High view of young people hiking",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 6.29,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "徒步者在松林山坡上行走（远景）"
+  },
+  "mk_hike_forest": {
+   "src": "work/src_dl/mixkit/43157.mp4",
+   "url": "https://mixkit.co/free-stock-video/couple-of-hikers-admiring-the-landscape-43157/",
+   "title": "Couple of hikers admiring the landscape",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 6.83,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "两名徒步者仰拍穿过枯树林"
+  },
+  "mk_ski_lift": {
+   "src": "work/src_dl/mixkit/4016.mp4",
+   "url": "https://mixkit.co/free-stock-video/people-skiing-on-the-mountain-4016/",
+   "title": "People skiing on the mountain",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.2,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "滑雪场缆车与雪道（配迪桑特滑雪）"
+  },
+  "mk_snow_aerial": {
+   "src": "work/src_dl/mixkit/3378.mp4",
+   "url": "https://mixkit.co/free-stock-video/skiers-going-down-a-canadian-mountain-3378/",
+   "title": "Skiers going down a Canadian mountain",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 19.72,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "雪山山脊航拍"
+  },
+  "mk_snow_slope": {
+   "src": "work/src_dl/mixkit/3380.mp4",
+   "url": "https://mixkit.co/free-stock-video/skier-going-down-a-snowy-slope-3380/",
+   "title": "Skier going down a snowy slope",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.88,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "雪坡与松树航拍"
+  },
+  "mk_stadium_london": {
+   "src": "work/src_dl/mixkit/4262.mp4",
+   "url": "https://mixkit.co/free-stock-video/football-stadium-aerial-shot-4262/",
+   "title": "Football stadium aerial shot",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.27,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "大型体育场航拍（伦敦）；配“体育赛事”"
+  },
+  "mk_stadium_aerial": {
+   "src": "work/src_dl/mixkit/43624.mp4",
+   "url": "https://mixkit.co/free-stock-video/aerial-shot-of-a-stadium-in-the-city-43624/",
+   "title": "Aerial shot of a stadium in the city",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 13.09,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "大学体育场与周边航拍；看台字远而小"
+  },
+  "mk_stadium_top": {
+   "src": "work/src_dl/mixkit/43619.mp4",
+   "url": "https://mixkit.co/free-stock-video/aerial-view-inside-a-stadium-43619/",
+   "title": "Aerial view inside a stadium",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 5.16,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "体育场俯拍（场地上布置的座椅）"
+  },
+  "mk_inventory": {
+   "src": "work/src_dl/mixkit/4705.mp4",
+   "url": "https://mixkit.co/free-stock-video/young-worker-doing-inventory-4705/",
+   "title": "Young worker doing inventory",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 15.15,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "仓库货架前店员拿夹板盘点存货；货架上纸箱字看不清；L68 存货"
+  },
+  "mk_box_seal": {
+   "src": "work/src_dl/mixkit/42137.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-two-people-sealing-a-package-with-tape-42137/",
+   "title": "Hands of two people sealing a package with tape",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 13.26,
+   "crop": [
+    0,
+    656,
+    1080,
+    1263
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "1080×1920 竖屏取横条，放大约 1.8 倍",
+   "notes": "两人用胶带封箱（竖屏原片，取中段横条）"
+  },
+  "mk_box_handover": {
+   "src": "work/src_dl/mixkit/42130.mp4",
+   "url": "https://mixkit.co/free-stock-video/delivering-a-package-to-a-woman-at-home-42130/",
+   "title": "Delivering a package to a woman at home",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.63,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "快递员把纸箱交给顾客；配“卖给顾客”"
+  },
+  "mk_card_phone": {
+   "src": "work/src_dl/mixkit/18264.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-making-a-transaction-on-his-smartphone-with-his-card-18264/",
+   "title": "Man making a transaction on his smartphone with his card",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.7,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "银行卡 + 手机付款特写，屏幕看不清、无品牌；配“付钱”"
+  },
+  "mk_dollar_hand": {
+   "src": "work/src_dl/mixkit/18247.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-people-during-a-money-transaction-18247/",
+   "title": "Hands of people during a money transaction",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 5.78,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "黑底上一张一美元钞票递到另一只手；配耐克美元数字"
+  },
+  "mk_wallet": {
+   "src": "work/src_dl/mixkit/18297.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-searching-for-a-banknote-in-his-wallet-close-up-18297/",
+   "title": "Man searching for a banknote in his wallet close up view",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.82,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "钱包里抽美元钞票特写"
+  },
+  "mk_count_cash": {
+   "src": "work/src_dl/mixkit/18302.mp4",
+   "url": "https://mixkit.co/free-stock-video/person-counting-money-18302/",
+   "title": "Person counting money",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 19.7,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "桌上美元钞票和硬币、按计算器；配“算账”虚化底"
+  },
+  "mk_chart_meeting": {
+   "src": "work/src_dl/mixkit/42648.mp4",
+   "url": "https://mixkit.co/free-stock-video/business-man-exposing-graphs-42648/",
+   "title": "Business man exposing graphs",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 6.04,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "男子对着屏幕讲解柱状图和曲线（图表无可读文字）；配年报 / 财务"
+  },
+  "qz_marking": {
+   "src": "work/src_dl/commons/qz_marking.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AAutomatic_marking_machine_screen_in_a_shoe_factory%2C_Quanzhou.jpg",
+   "title": "Automatic marking machine screen in a shoe factory, Quanzhou",
+   "author": "DOING SHOES",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 福建泉州某鞋厂 · 维基共享资源 DOING SHOES",
+   "quality": "原图 1200x900，取维基缩略图 960×720（低于 1080p，放大使用）",
+   "notes": "鞋厂自动划线机：屏幕上排着鞋面裁片图样；L13–L19 代工厂",
+   "kb": [
+    [
+     0,
+     90,
+     960,
+     630
+    ],
+    [
+     87,
+     139,
+     874,
+     581
+    ]
+   ]
+  },
+  "qz_stitch": {
+   "src": "work/src_dl/commons/qz_stitch.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AComputer-controlled_stitching_machine_for_shoe_uppers%2C_Quanzhou.jpg",
+   "title": "Computer-controlled stitching machine for shoe uppers, Quanzhou",
+   "author": "DOING SHOES",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 福建泉州某鞋厂 · 维基共享资源 DOING SHOES",
+   "quality": "原图 1200x900，取维基缩略图 960×720（低于 1080p，放大使用）",
+   "notes": "电脑针车缝鞋面；机身上能读出机器厂牌，只作虚化底；L16 / L18",
+   "kb": [
+    [
+     0,
+     90,
+     960,
+     630
+    ],
+    [
+     87,
+     139,
+     874,
+     581
+    ]
+   ],
+   "use": "blur_only"
+  },
+  "qz_cutting": {
+   "src": "work/src_dl/commons/qz_cutting.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AHydraulic_cutting_presses_in_a_shoe_factory%2C_Quanzhou.jpg",
+   "title": "Hydraulic cutting presses in a shoe factory, Quanzhou",
+   "author": "DOING SHOES",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 福建泉州某鞋厂 · 维基共享资源 DOING SHOES",
+   "quality": "原图 1200x900，取维基缩略图 960×720（低于 1080p，放大使用）",
+   "notes": "鞋厂液压裁断机车间；L13–L19",
+   "kb": [
+    [
+     0,
+     90,
+     960,
+     630
+    ],
+    [
+     87,
+     139,
+     874,
+     581
+    ]
+   ]
+  },
+  "qz_lasting": {
+   "src": "work/src_dl/commons/qz_lasting.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ALasting_and_assembly_hall_of_a_shoe_factory%2C_Quanzhou.jpg",
+   "title": "Lasting and assembly hall of a shoe factory, Quanzhou",
+   "author": "DOING SHOES",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 福建泉州某鞋厂 · 维基共享资源 DOING SHOES",
+   "quality": "原图 900x1200，取维基缩略图 960×1280",
+   "notes": "实际画面是拉力测试机（竖图）；作“鞋厂实验室”用",
+   "kb": [
+    [
+     0,
+     370,
+     960,
+     910
+    ],
+    [
+     87,
+     419,
+     874,
+     861
+    ]
+   ]
+  },
+  "qz_tensile": {
+   "src": "work/src_dl/commons/qz_tensile.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ATensile_testing_machine_in_a_footwear_factory_laboratory.jpg",
+   "title": "Tensile testing machine in a footwear factory laboratory",
+   "author": "DOING SHOES",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 福建泉州某鞋厂 · 维基共享资源 DOING SHOES",
+   "quality": "原图 1200x900，取维基缩略图 960×720（低于 1080p，放大使用）",
+   "notes": "实际画面是鞋厂车间全景（货架、工位）；L17 自有工厂",
+   "kb": [
+    [
+     0,
+     90,
+     960,
+     630
+    ],
+    [
+     87,
+     139,
+     874,
+     581
+    ]
+   ]
+  },
+  "jj_gate": {
+   "src": "work/src_dl/commons/jj_gate.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3A%E4%B8%AD%E5%9B%BD%E9%9E%8B%E9%83%BD%E5%A4%A7%E9%97%A8_-_panoramio.jpg",
+   "title": "中国鞋都大门 - panoramio",
+   "author": "江上清风1961",
+   "license": "CC BY 3.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 福建晋江 · 维基共享资源 江上清风1961",
+   "quality": "原图 2560x1920，取维基缩略图 1920×1440",
+   "notes": "“中国鞋都”大门（2009）；L17–L18 安踏起家地一带的鞋业",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "th_prod2": {
+   "src": "work/src_dl/commons/th_prod2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AProduction%2C_Ayutthaya%2C_Thailand_%282%29.jpg",
+   "title": "Production, Ayutthaya, Thailand (2)",
+   "author": "Thomas Dahlstrøm Nielsen",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 泰国大城府鞋厂 · 维基共享资源 Thomas Dahlstrøm Nielsen",
+   "quality": "原图 2048x1536，取维基缩略图 1920×1440",
+   "notes": "鞋厂生产线：工人和橙色裁断机；L14 代工厂（不说是耐克的厂）",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "th_prod3": {
+   "src": "work/src_dl/commons/th_prod3.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AProduction%2C_Ayutthaya%2C_Thailand_%283%29.jpg",
+   "title": "Production, Ayutthaya, Thailand (3)",
+   "author": "Thomas Dahlstrøm Nielsen",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 泰国大城府鞋厂 · 维基共享资源 Thomas Dahlstrøm Nielsen",
+   "quality": "原图 2048x1536，取维基缩略图 1920×1440",
+   "notes": "大型鞋厂车间，成排工人在电脑针车前；L15",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "th_prod4": {
+   "src": "work/src_dl/commons/th_prod4.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AProduction%2C_Ayutthaya%2C_Thailand_%284%29.jpg",
+   "title": "Production, Ayutthaya, Thailand (4)",
+   "author": "Thomas Dahlstrøm Nielsen",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 泰国大城府鞋厂 · 维基共享资源 Thomas Dahlstrøm Nielsen",
+   "quality": "原图 2048x1536，取维基缩略图 1920×1440",
+   "notes": "流水线上的黄色周转筐和缝制工人；L16",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "anta_suzhou": {
+   "src": "work/src_dl/commons/anta_suzhou.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AAnta_Sports_at_Suzhou_People%27s_Department_Store-20260521.jpg",
+   "title": "Anta Sports at Suzhou People's Department Store-20260521",
+   "author": "Shwangtianyuan",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 苏州 · 维基共享资源 Shwangtianyuan",
+   "quality": "原图 4080x3060，取维基缩略图 1920×1440",
+   "notes": "安踏门店正面：鞋墙 + 服装；L01 / L17",
+   "kb": [
+    [
+     0,
+     150,
+     1920,
+     1230
+    ],
+    [
+     173,
+     248,
+     1747,
+     1133
+    ]
+   ]
+  },
+  "anta_bj_wanda": {
+   "src": "work/src_dl/commons/anta_bj_wanda.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AAnta_Sports_store_at_Beijing_Xitieying_Wanda_Plaza_%2820210920193009%29.jpg",
+   "title": "Anta Sports store at Beijing Xitieying Wanda Plaza (20210920193009)",
+   "author": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京 · 维基共享资源 N509FZ",
+   "quality": "原图 4032x2688，取维基缩略图 1920×1280",
+   "notes": "安踏门店（商场内），鞋墙清晰；L30 自己开店",
+   "kb": [
+    [
+     0,
+     100,
+     1920,
+     1180
+    ],
+    [
+     173,
+     198,
+     1747,
+     1083
+    ]
+   ]
+  },
+  "anta_bj_yyc": {
+   "src": "work/src_dl/commons/anta_bj_yyc.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AAnta_Sports_store_at_Ito_Yokado_Beijing_Yayuncun_Store_4F_%2820220902125132%29.jpg",
+   "title": "Anta Sports store at Ito Yokado Beijing Yayuncun Store 4F (20220902125132)",
+   "author": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京 · 维基共享资源 N509FZ",
+   "quality": "原图 3954x2636，取维基缩略图 1920×1280",
+   "notes": "安踏大店内景（服装区）；L30",
+   "kb": [
+    [
+     0,
+     100,
+     1920,
+     1180
+    ],
+    [
+     173,
+     198,
+     1747,
+     1083
+    ]
+   ]
+  },
+  "anta_bj_lize": {
+   "src": "work/src_dl/commons/anta_bj_lize.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AAnta_Sports_store_at_Lize_Paradise_Walk_%2820210914115041%29.jpg",
+   "title": "Anta Sports store at Lize Paradise Walk (20210914115041)",
+   "author": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京 · 维基共享资源 N509FZ",
+   "quality": "原图 4032x2688，取维基缩略图 1920×1280",
+   "notes": "安踏门店橱窗（冬奥元素）；L02",
+   "kb": [
+    [
+     0,
+     100,
+     1920,
+     1180
+    ],
+    [
+     173,
+     198,
+     1747,
+     1083
+    ]
+   ]
+  },
+  "anta_fuding": {
+   "src": "work/src_dl/commons/anta_fuding.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AAnta_Store_In_Fujian_Fuding.jpg",
+   "title": "Anta Store In Fujian Fuding",
+   "author": "彩色琪子",
+   "license": "CC BY-SA 3.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 福建福鼎 · 维基共享资源 彩色琪子",
+   "quality": "原图 2535x1901，取维基缩略图 1920×1440",
+   "notes": "安踏 + 安踏儿童街边店夜景；L30",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "anta_store": {
+   "src": "work/src_dl/commons/anta_store.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AAntaSportsStore.jpg",
+   "title": "AntaSportsStore",
+   "author": "Egocacatascriptor",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Egocacatascriptor",
+   "quality": "原图 1280x960，取维基缩略图 1280×960（低于 1080p，放大使用）",
+   "notes": "安踏海外门店（拍摄地未注明，标注不写地名）（商场内）；可配“安踏品牌”",
+   "kb": [
+    [
+     0,
+     120,
+     1280,
+     840
+    ],
+    [
+     116,
+     185,
+     1165,
+     775
+    ]
+   ]
+  },
+  "anta_sz02": {
+   "src": "work/src_dl/commons/anta_sz02.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ASZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E6%B7%B1%E5%8D%97%E4%B8%AD%E8%B7%AF_Shennan_Middle_Road_IN_City_Park_mall_shop_%E8%B6%85%E5%B8%82%E5%AE%89%E8%B8%8F_ANTA_Clothing_Superstore_May_2026_N13P_02.jpg",
+   "title": "SZ 深圳 Shenzhen 福田 Futian 深南中路 Shennan Middle Road IN City Park mall shop 超市安踏 ANTA Clothing Superstore May 2026 N13P 02",
+   "author": "ZBMAUE oopAAM",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · 维基共享资源 ZBMAUE oopAAM",
+   "quality": "原图 4080x3060，取维基缩略图 1920×1440",
+   "notes": "安踏超级店内景大全景；底部手机水印用 kb 框避开",
+   "kb": [
+    [
+     0,
+     110,
+     1920,
+     1190
+    ],
+    [
+     173,
+     208,
+     1747,
+     1093
+    ]
+   ]
+  },
+  "anta_sz05": {
+   "src": "work/src_dl/commons/anta_sz05.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ASZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%A6%8F%E7%94%B0_Futian_%E6%B7%B1%E5%8D%97%E4%B8%AD%E8%B7%AF_Shennan_Middle_Road_IN_City_Park_mall_shop_%E8%B6%85%E5%B8%82%E5%AE%89%E8%B8%8F_ANTA_Clothing_Superstore_May_2026_N13P_05.jpg",
+   "title": "SZ 深圳 Shenzhen 福田 Futian 深南中路 Shennan Middle Road IN City Park mall shop 超市安踏 ANTA Clothing Superstore May 2026 N13P 05",
+   "author": "ZBMAUE oopAAM",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · 维基共享资源 ZBMAUE oopAAM",
+   "quality": "原图 4080x3060，取维基缩略图 1920×2560",
+   "notes": "安踏 POLO 衫领标“中国”特写（竖图）；底部手机水印避开",
+   "kb": [
+    [
+     0,
+     760,
+     1920,
+     1840
+    ],
+    [
+     173,
+     858,
+     1747,
+     1743
+    ]
+   ]
+  },
+  "anta_bus": {
+   "src": "work/src_dl/commons/anta_bus.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3A2124054_at_Gangshanlu_%2820210801154120%29.jpg",
+   "title": "2124054 at Gangshanlu (20210801154120)",
+   "author": "N509FZ",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京 · 维基共享资源 N509FZ",
+   "quality": "原图 6150x4100，取维基缩略图 3840×2560",
+   "notes": "北京公交车车身安踏广告；L51 广告推广",
+   "kb": [
+    [
+     0,
+     200,
+     3840,
+     2360
+    ],
+    [
+     346,
+     395,
+     3494,
+     2166
+    ]
+   ]
+  },
+  "nike_hq": {
+   "src": "work/src_dl/commons/nike_hq.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANike_Headquarters_Oregon.jpg",
+   "title": "Nike Headquarters Oregon",
+   "author": "Brandon Carson",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 美国俄勒冈州耐克总部 · 维基共享资源 Brandon Carson",
+   "quality": "原图 4288x2848，取维基缩略图 1920×1275",
+   "notes": "耐克总部湖景；L02 / L13",
+   "kb": [
+    [
+     0,
+     97,
+     1920,
+     1177
+    ],
+    [
+     173,
+     195,
+     1747,
+     1080
+    ]
+   ]
+  },
+  "nike_hq2": {
+   "src": "work/src_dl/commons/nike_hq2.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANikeworldheadquarters.jpg",
+   "title": "Nikeworldheadquarters",
+   "author": "Coolcaesar",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 美国俄勒冈州耐克总部 · 维基共享资源 Coolcaesar",
+   "quality": "原图 4780x3132，取维基缩略图 1920×1258",
+   "notes": "耐克总部湖景（另一角度）",
+   "kb": [
+    [
+     0,
+     89,
+     1920,
+     1169
+    ],
+    [
+     173,
+     187,
+     1747,
+     1072
+    ]
+   ]
+  },
+  "nike_hq_entr": {
+   "src": "work/src_dl/commons/nike_hq_entr.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANike_headquarters_entrance.jpg",
+   "title": "Nike headquarters entrance",
+   "author": "Parker Knight",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 美国俄勒冈州耐克总部 · 维基共享资源 Parker Knight",
+   "quality": "原图 2592x1728，取维基缩略图 1920×1280",
+   "notes": "耐克总部入口（对勾标志）",
+   "kb": [
+    [
+     0,
+     100,
+     1920,
+     1180
+    ],
+    [
+     173,
+     198,
+     1747,
+     1083
+    ]
+   ]
+  },
+  "nike_suzhou": {
+   "src": "work/src_dl/commons/nike_suzhou.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANike_at_Suzhou_People%27s_Department_Store-20260521.jpg",
+   "title": "Nike at Suzhou People's Department Store-20260521",
+   "author": "Shwangtianyuan",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 苏州 · 维基共享资源 Shwangtianyuan",
+   "quality": "原图 4080x3060，取维基缩略图 1920×1440",
+   "notes": "耐克专柜内景：鞋墙 + 对勾招牌；L01",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "nike_zz_outlet": {
+   "src": "work/src_dl/commons/nike_zz_outlet.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3A20220211_Nike_store_at_Zhengzhou_Shanshan_Outlet_Plaza.jpg",
+   "title": "20220211 Nike store at Zhengzhou Shanshan Outlet Plaza",
+   "author": "Windmemories",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 郑州 · 维基共享资源 Windmemories",
+   "quality": "原图 1800x1200，取维基缩略图 1280×853（低于 1080p，放大使用）",
+   "notes": "商场里的耐克折扣店（outlet）；L60 打折",
+   "kb": [
+    [
+     0,
+     66,
+     1280,
+     786
+    ],
+    [
+     116,
+     131,
+     1165,
+     721
+    ]
+   ]
+  },
+  "nike_sanlitun": {
+   "src": "work/src_dl/commons/nike_sanlitun.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ABJ_Tour_Beijing_%E5%8C%97%E4%BA%AC_%E4%B8%89%E9%87%8C%E5%B1%AF_Sanlitun_shop_Nike_mall_facade_outdoor_square_camera_visitors_Aug-2010.JPG",
+   "title": "BJ Tour Beijing 北京 三里屯 Sanlitun shop Nike mall facade outdoor square camera visitors Aug-2010",
+   "author": "Mercureuma",
+   "license": "CC BY-SA 3.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京三里屯 · 维基共享资源 Mercureuma",
+   "quality": "原图 3264x2448，取维基缩略图 1920×1440",
+   "notes": "三里屯耐克店外广场人群（2010）；L61 大中华区",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "nike_factory_int": {
+   "src": "work/src_dl/commons/nike_factory_int.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANike_Factory_Store_interior_%282023-12-03%29.jpg",
+   "title": "Nike Factory Store interior (2023-12-03)",
+   "author": "PaulGorduiz106",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 PaulGorduiz106",
+   "quality": "原图 4608x3072，取维基缩略图 1920×1280",
+   "notes": "耐克工厂店（折扣店）收银台内景；L60 打折",
+   "kb": [
+    [
+     0,
+     100,
+     1920,
+     1180
+    ],
+    [
+     173,
+     198,
+     1747,
+     1083
+    ]
+   ]
+  },
+  "nike_factory_ext": {
+   "src": "work/src_dl/commons/nike_factory_ext.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANike_Factory_Store_at_The_Outlets_%282023-12-03%29.jpg",
+   "title": "Nike Factory Store at The Outlets (2023-12-03)",
+   "author": "PaulGorduiz106",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 PaulGorduiz106",
+   "quality": "原图 4608x3072，取维基缩略图 1920×1280",
+   "notes": "耐克工厂店门口顾客进出；L60",
+   "kb": [
+    [
+     0,
+     100,
+     1920,
+     1180
+    ],
+    [
+     173,
+     198,
+     1747,
+     1083
+    ]
+   ]
+  },
+  "nike_paris": {
+   "src": "work/src_dl/commons/nike_paris.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANike_Store%2C_67_Avenue_des_Champs-%C3%89lys%C3%A9es%2C_75008_Paris%2C_October_2014.jpg",
+   "title": "Nike Store, 67 Avenue des Champs-Élysées, 75008 Paris, October 2014",
+   "author": "Mauro Parra-Miranda",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 巴黎香榭丽舍 · 维基共享资源 Mauro Parra-Miranda",
+   "quality": "原图 4574x2973，取维基缩略图 1920×1248",
+   "notes": "巴黎耐克店门口人流；L02 全世界最大",
+   "kb": [
+    [
+     0,
+     84,
+     1920,
+     1164
+    ],
+    [
+     173,
+     182,
+     1747,
+     1067
+    ]
+   ]
+  },
+  "nike_portland": {
+   "src": "work/src_dl/commons/nike_portland.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANike_store_in_downtown_Portland_%282018%29.jpg",
+   "title": "Nike store in downtown Portland (2018)",
+   "author": "Steve Morgan",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 美国波特兰 · 维基共享资源 Steve Morgan",
+   "quality": "原图 4802x3136，取维基缩略图 1920×1254",
+   "notes": "波特兰市中心耐克店街角；L02",
+   "kb": [
+    [
+     0,
+     87,
+     1920,
+     1167
+    ],
+    [
+     173,
+     185,
+     1747,
+     1070
+    ]
+   ]
+  },
+  "nike_am90": {
+   "src": "work/src_dl/commons/nike_am90.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ANike_Air_Max_90.jpg",
+   "title": "Nike Air Max 90",
+   "author": "Mfagoaguna1",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Mfagoaguna1",
+   "quality": "原图 4000x3000，取维基缩略图 1920×1440",
+   "notes": "一只黑色耐克 Air Max 90 侧面特写；L01 / L49",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "sports_shoes": {
+   "src": "work/src_dl/commons/sports_shoes.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ASports_shoes.jpg",
+   "title": "Sports shoes",
+   "author": "Nicole Aspinall",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Nicole Aspinall",
+   "quality": "原图 1920x1280，取维基缩略图 1920×1280",
+   "notes": "一双耐克训练鞋（白底产品照）；L01 / L22 成本",
+   "kb": [
+    [
+     0,
+     100,
+     1920,
+     1180
+    ],
+    [
+     173,
+     198,
+     1747,
+     1083
+    ]
+   ]
+  },
+  "fila_dg": {
+   "src": "work/src_dl/commons/fila_dg.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AGD_%E5%BB%A3%E6%9D%B1_Guangdong_%E6%9D%B1%E8%8E%9E_Dongguan_%E6%B0%91%E7%9B%88_%E5%9C%8B%E8%B2%BF%E5%9F%8E_DG_Mall_shop_FILA_Clothing_Store_December_2024_R12S_06.jpg",
+   "title": "GD 廣東 Guangdong 東莞 Dongguan 民盈 國貿城 DG Mall shop FILA Clothing Store December 2024 R12S 06",
+   "author": "NAS 238 WMMNO",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 广东东莞 · 维基共享资源 NAS 238 WMMNO",
+   "quality": "原图 4000x3000，取维基缩略图 1920×1440",
+   "notes": "FILA 门店正面；底部日期水印避开；L46",
+   "kb": [
+    [
+     0,
+     120,
+     1920,
+     1200
+    ],
+    [
+     173,
+     218,
+     1747,
+     1103
+    ]
+   ]
+  },
+  "fila_sz01": {
+   "src": "work/src_dl/commons/fila_sz01.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ASZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%85%89%E6%98%8E%E6%96%B0%E5%8D%80_Guangming_%E5%85%89%E6%98%8E%E5%A4%A7%E9%81%93_Guangming_Blvd_%E8%A7%80%E5%85%89%E8%B7%AF_Guanguang_Road_%E5%85%89%E6%98%8E%E8%97%8D%E9%AF%A8%E4%B8%96%E7%95%8C_MiraLand_mall_shop_Fila_Clothing_Store_October_2026_N13P_01.jpg",
+   "title": "SZ 深圳 Shenzhen 光明新區 Guangming 光明大道 Guangming Blvd 觀光路 Guanguang Road 光明藍鯨世界 MiraLand mall shop Fila Clothing Store October 2026 N13P 01",
+   "author": "BUGEE TIANM",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · 维基共享资源 BUGEE TIANM",
+   "quality": "原图 4000x3000，取维基缩略图 1920×1440",
+   "notes": "FILA 门店正面（商场内）；底部日期避开；L53",
+   "kb": [
+    [
+     0,
+     120,
+     1920,
+     1200
+    ],
+    [
+     173,
+     218,
+     1747,
+     1103
+    ]
+   ]
+  },
+  "fila_sz30": {
+   "src": "work/src_dl/commons/fila_sz30.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ASZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E5%85%89%E6%98%8E%E6%96%B0%E5%8D%80_Guangming_%E5%85%89%E6%98%8E%E5%A4%A7%E9%81%93_Guangming_Blvd_%E8%A7%80%E5%85%89%E8%B7%AF_Guanguang_Road_%E5%85%89%E6%98%8E%E8%97%8D%E9%AF%A8%E4%B8%96%E7%95%8C_MiraLand_mall_shop_FILA_Clothing_Store_October_2026_N13P_30.jpg",
+   "title": "SZ 深圳 Shenzhen 光明新區 Guangming 光明大道 Guangming Blvd 觀光路 Guanguang Road 光明藍鯨世界 MiraLand mall shop FILA Clothing Store October 2026 N13P 30",
+   "author": "BUGEE TIANM",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · 维基共享资源 BUGEE TIANM",
+   "quality": "原图 4000x3000，取维基缩略图 1920×1440",
+   "notes": "FILA 店内户外系列陈列；底部日期避开；L46",
+   "kb": [
+    [
+     0,
+     120,
+     1920,
+     1200
+    ],
+    [
+     173,
+     218,
+     1747,
+     1103
+    ]
+   ]
+  },
+  "descente_gz": {
+   "src": "work/src_dl/commons/descente_gz.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AGD_%E5%BB%A3%E6%9D%B1_Guangdong_GZ_%E5%BB%A3%E5%B7%9E_Guangzhou_%E5%A4%A9%E6%B2%B3%E8%B7%AF_383_Tianhe_Road_%E5%BB%A3%E5%B7%9E%E5%A4%AA%E5%8F%A4%E6%BB%99%E5%95%86%E5%A0%B4_Taikoo_Hui_mall_shop_Descente_clothing_October_2024_R12S_01.jpg",
+   "title": "GD 廣東 Guangdong GZ 廣州 Guangzhou 天河路 383 Tianhe Road 廣州太古滙商場 Taikoo Hui mall shop Descente clothing October 2024 R12S 01",
+   "author": "MROMP kam olAIE",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 广州 · 维基共享资源 MROMP kam olAIE",
+   "quality": "原图 4000x3000，取维基缩略图 1920×1440",
+   "notes": "迪桑特门店正面；底部日期避开；L43",
+   "kb": [
+    [
+     0,
+     120,
+     1920,
+     1200
+    ],
+    [
+     173,
+     218,
+     1747,
+     1103
+    ]
+   ]
+  },
+  "kolon_hk": {
+   "src": "work/src_dl/commons/kolon_hk.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AHK_%E5%B0%96%E6%B2%99%E5%92%80_TST_%E4%BA%BA%E6%96%87%E8%97%9D%E8%A1%93%E8%B3%BC%E7%89%A9%E9%A4%A8_K11_MUSEA_mall_shop_KOLON_SPORT_November_2019_SS2_42.jpg",
+   "title": "HK 尖沙咀 TST 人文藝術購物館 K11 MUSEA mall shop KOLON SPORT November 2019 SS2 42",
+   "author": "SANA Haoma 211",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 香港 · 维基共享资源 SANA Haoma 211",
+   "quality": "原图 4128x3096，取维基缩略图 1920×1440",
+   "notes": "可隆门店（KOLON SPORT）；L43",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "jw_munich": {
+   "src": "work/src_dl/commons/jw_munich.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AGesch%C3%A4ft_Jack_Wolfskin_im_Geb%C3%A4ude_Tal_34_M%C3%BCnchen_2023-10-30.jpg",
+   "title": "Geschäft Jack Wolfskin im Gebäude Tal 34 München 2023-10-30",
+   "author": "Strubbl",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 德国慕尼黑 · 维基共享资源 Strubbl",
+   "quality": "原图 5472x3648，取维基缩略图 3840×2560",
+   "notes": "狼爪（Jack Wolfskin）街边店；L43",
+   "kb": [
+    [
+     0,
+     200,
+     3840,
+     2360
+    ],
+    [
+     346,
+     395,
+     3494,
+     2166
+    ]
+   ]
+  },
+  "jw_outdoor": {
+   "src": "work/src_dl/commons/jw_outdoor.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3AJack_Wolfskin%2C_OutDoor_2018%2C_Friedrichshafen_%281X7A0406%29.jpg",
+   "title": "Jack Wolfskin, OutDoor 2018, Friedrichshafen (1X7A0406)",
+   "author": "Matti Blume",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 德国 · 维基共享资源 Matti Blume",
+   "quality": "原图 6720x4480，取维基缩略图 3840×2560",
+   "notes": "狼爪运动鞋展台特写；L43",
+   "kb": [
+    [
+     0,
+     200,
+     3840,
+     2360
+    ],
+    [
+     346,
+     395,
+     3494,
+     2166
+    ]
+   ]
+  },
+  "puma_sanlitun": {
+   "src": "work/src_dl/commons/puma_sanlitun.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ABJ_Tour_Beijing_%E5%8C%97%E4%BA%AC_%E4%B8%89%E9%87%8C%E5%B1%AF_Sanlitun_shop_Puma_Visitors_Aug-2010.JPG",
+   "title": "BJ Tour Beijing 北京 三里屯 Sanlitun shop Puma Visitors Aug-2010",
+   "author": "Mercureuma",
+   "license": "CC BY-SA 3.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京三里屯 · 维基共享资源 Mercureuma",
+   "quality": "原图 3264x2448，取维基缩略图 1920×1440",
+   "notes": "三里屯彪马店门口（2010）；L54 彪马股份",
+   "kb": [
+    [
+     0,
+     180,
+     1920,
+     1260
+    ],
+    [
+     173,
+     278,
+     1747,
+     1163
+    ]
+   ]
+  },
+  "brk_2025": {
+   "src": "work/src_dl/commons/brk_2025.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ABerkshire_Hathaway_Annual_Meeting_2025.jpg",
+   "title": "Berkshire Hathaway Annual Meeting 2025",
+   "author": "Good-investing",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 2025 年伯克希尔股东大会 · 维基共享资源 Good-investing",
+   "quality": "原图 4000x2252，取维基缩略图 1920×1081",
+   "notes": "伯克希尔股东大会会场全景；L69 巴芒落点",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     173,
+     98,
+     1747,
+     983
+    ]
+   ]
+  },
+  "sale_bkk": {
+   "src": "work/src_dl/commons/sale_bkk.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ASale_sign_in_the_shopping_mall._Discount_tag._Bangkok._%2848087867208%29.jpg",
+   "title": "Sale sign in the shopping mall. Discount tag. Bangkok. (48087867208)",
+   "author": "Artem Beliaikin from Moscow, Russia",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 曼谷商场 · 维基共享资源 Artem Beliaikin from Moscow, Russia",
+   "quality": "原图 6000x4000，取维基缩略图 1920×1280",
+   "notes": "“sale 30% off”打折牌特写，背景虚化；L59–L60 折扣",
+   "kb": [
+    [
+     0,
+     100,
+     1920,
+     1180
+    ],
+    [
+     173,
+     198,
+     1747,
+     1083
+    ]
+   ]
+  },
+  "sale_rtm": {
+   "src": "work/src_dl/commons/sale_rtm.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ABlack_Friday_Sale_sign%2C_Rotterdam-Centrum%2C_Rotterdam_%282020%29_01.jpg",
+   "title": "Black Friday Sale sign, Rotterdam-Centrum, Rotterdam (2020) 01",
+   "author": "Donald Trung Quoc Don",
+   "license": "CC BY-SA 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 鹿特丹 · 维基共享资源 Donald Trung Quoc Don",
+   "quality": "原图 4864x2736，取维基缩略图 1920×1080",
+   "notes": "街头“BLACK FRIDAY SALE”立牌；上方商场店招用 kb 框避开（只取 y≥210）；L60",
+   "kb": [
+    [
+     187,
+     210,
+     1733,
+     1080
+    ],
+    [
+     327,
+     289,
+     1594,
+     1002
+    ]
+   ]
+  },
+  "buffett_selectusa": {
+   "src": "../S01E04_拼多多/work/src_dl/commons/buffett_selectusa.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg",
+   "title": "Warren Buffett at the 2015 SelectUSA Investment Summit",
+   "author": "USA International Trade Administration",
+   "license": "Public domain",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 USA International Trade Administration",
+   "quality": "原图 1449×1080，放大约 1.3 倍",
+   "notes": "第四集同条目沿用：巴菲特 2015 年在美国商务部 SelectUSA 投资峰会（美国政府作品，公有领域）；L65",
+   "kb": [
+    [
+     0,
+     0,
+     1449,
+     815
+    ],
+    [
+     170,
+     40,
+     1250,
+     648
+    ]
+   ]
+  },
+  "buffett_ku": {
+   "src": "../S01E04_拼多多/work/src_dl/commons/buffett_ku.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg",
+   "title": "Warren Buffett KU Visit",
+   "author": "Mark Hirschey",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Mark Hirschey",
+   "quality": "原图 1395×1700，取维基缩略图下载",
+   "notes": "第四集同条目沿用：巴菲特 2005 年会见堪萨斯大学商学院学生（竖图，取 16:9 推近脸部）；L65–67 备选",
+   "kb": [
+    [
+     0,
+     200,
+     1280,
+     920
+    ],
+    [
+     120,
+     260,
+     1100,
+     811
+    ]
+   ]
+  },
+  "mk_coins": {
+   "src": "../S01E04_拼多多/work/src_dl/mixkit/18263.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-a-man-counting-coins-close-up-view-18263/",
+   "title": "Hands of a man counting coins close up view",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第四集同条目沿用：手里数硬币特写；L14–L20 虚化底"
+  },
+  "mk_meeting": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk4802.mp4",
+   "url": "https://mixkit.co/free-stock-video/people-ending-a-business-meeting-4802/",
+   "title": "People ending a business meeting",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：俯拍会议桌，两人握手、离席；桌上的图表无文字；L54 开会"
+  },
+  "mk_shibuya": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk4401.mp4",
+   "url": "https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/",
+   "title": "Crowds of people cross a street junction",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：东京十字路口人流（俯拍）；车身广告远而小；L05 / L08"
+  },
+  "nj_walk": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm5.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China_-_A_Short_Stroll_Along_Nanjing_Road,_THE_Most_Famous_Shopping_Street_in_Shanghai.webm",
+   "title": "Walking China - A Short Stroll Along Nanjing Road, THE Most Famous Shopping Street in Shanghai",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 170.0,
+   "out": 176.5,
+   "crop": [
+    60,
+    240,
+    1340,
+    960
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源 1280×720 区放大 1.5 倍",
+   "notes": "第一集同条目沿用：雨天南京路步行街人流；裁掉左侧酒店招牌和右侧品牌店招（逐帧核对）；F05 章“商场和步行街”"
+  },
+  "wh_crowd": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm0.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China_-_Riding_Wuhan_Subway_to_Jiang_Han_Road_Shopping_Street_-_Wuhan_Metro_Ride.webm",
+   "title": "Walking China - Riding Wuhan Subway to Jiang Han Road Shopping Street - Wuhan Metro Ride",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 980.0,
+   "out": 992.0,
+   "crop": [
+    760,
+    560,
+    1920,
+    1213
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源，裁切后放大 1.66 倍",
+   "notes": "第一集同条目沿用：武汉江汉路夜间步行街人流；裁掉左上快餐品牌招牌；F17"
+  },
+  "gz_mall": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm2.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China,_Guangzhou_Metro_Station,_GuangZhou_Underground_Station_Shopping_Mall_at_Rush_Hour.webm",
+   "title": "Walking China, Guangzhou Metro Station, GuangZhou Underground Station Shopping Mall at Rush Hour",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 282.0,
+   "out": 296.0,
+   "crop": [
+    0,
+    90,
+    1700,
+    1046
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源，裁切后放大 1.13 倍",
+   "notes": "第一集同条目沿用：广州地铁站地下商业通道的人流；裁掉右侧灯箱广告；F17"
+  }
+ }
+}
