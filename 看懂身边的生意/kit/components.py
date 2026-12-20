@@ -78,15 +78,18 @@ class LedgerTable(Comp):
     """算账表：rows=[(项目, 金额, 时刻)]，逐行入账（金额滚动），total=(项目, 金额, 时刻) 总计行高亮（黄底逐格填充）。
     金额为负的行标红。fmt: 金额格式，如 '¥{:.1f}'。note：表下小字（如“演示数据”）。"""
 
-    def __init__(self, title, rows, total=None, x=960, y=520, w=900, row_h=78, fmt='¥{:g}', t_in=None, out=None, note=None, extra=None):
+    def __init__(self, title, rows, total=None, x=960, y=520, w=900, row_h=78, fmt='¥{:g}', t_in=None, out=None, note=None, extra=None,
+                 plus=False):
         self.title, self.rows, self.total, self.x, self.y, self.w, self.rh, self.fmt = title, rows, total, x, y, w, row_h, fmt
         self.t_in = t_in if t_in is not None else rows[0][2]
         self.out, self.note, self.extra = out, note, extra
+        self.plus = plus               # True：第一行（基数，如营收 ¥100）以外的正数行加“+”（加回的收入），负数行照旧“−”
 
-    def money(self, v, final=None):
+    def money(self, v, final=None, sign=False):
         if final is not None:          # 滚动中途按终值的小数位取整，不出现 3.53765 这类长尾
             d = len(f'{abs(final):g}'.partition('.')[2]); v = round(v, d)
-        return ('−' if v < 0 else '') + self.fmt.format(abs(v))
+        f = self.fmt                   # fmt 可以是格式串，也可以是函数（如“100 以下保留一位小数”）
+        return ('−' if v < 0 else ('+' if sign and v > 0 else '')) + (f(abs(v)) if callable(f) else f.format(abs(v)))
 
     def draw(self, cv, t):
         a = self.alpha(t)
@@ -99,12 +102,12 @@ class LedgerTable(Comp):
         cv.text(self.title, x0 + 44, y0 + 52, 38, 'sans_b', YELLOW, a, 'l', kind='comp')
         cv.rect(x0 + 44, y0 + 92, x1 - 44, y0 + 94, WHITE, a * 0.35)
         y = y0 + 96 + self.rh / 2
-        for name, v, tr in self.rows:
+        for k, (name, v, tr) in enumerate(self.rows):
             ar = a * prog(t, tr)
             if ar > 0.003:
-                c = RED if v < 0 else WHITE
+                c = RED if v < 0 else (GREEN if self.plus and k > 0 else WHITE)
                 cv.text(name, x0 + 44, y, 38, 'sans_m', WHITE, ar, 'l', kind='comp')
-                cv.text(self.money(roll(t, tr, 0, v, 0.6), v), x1 - 44, y, 42, 'sans_k', c, ar, 'r', kind='comp')
+                cv.text(self.money(roll(t, tr, 0, v, 0.6), v, sign=self.plus and k > 0), x1 - 44, y, 42, 'sans_k', c, ar, 'r', kind='comp')
                 cv.rect(x0 + 44, y + self.rh / 2 - 1, x1 - 44, y + self.rh / 2, GREY, ar * 0.35)
             y += self.rh
         if self.total:
@@ -488,7 +491,8 @@ class BarChart(Comp):
 
 # ====================================================================== 9 CompareTable
 class CompareTable(Comp):
-    """✓/× 对比表：cols=[列名...]，rows=[(项目, ['✓'|'×'|文字, ...], 时刻)]。"""
+    """✓/× 对比表：cols=[列名...]，rows=[(项目, ['✓'|'×'|文字, ...], 时刻)]。
+    单元格也可写 (文字, 时刻) 或 (文字, 时刻, 颜色)：该格在旁白说到它时才出现（行名先出现，数字后出现）。"""
 
     def __init__(self, cols, rows, x=960, y=520, w=1100, row_h=80, t_in=None, out=None, title=None):
         self.cols, self.rows, self.x, self.y, self.w, self.rh, self.title = cols, rows, x, y, w, row_h, title
@@ -511,9 +515,13 @@ class CompareTable(Comp):
                 cv.rect(x0 + 30, y - self.rh / 2, x1 - 30, y - self.rh / 2 + 1.5, GREY, ar * 0.4)
                 cv.text(name, x0 + 40, y, 34, 'sans_m', WHITE, ar, 'l', kind='comp')
                 for j, c in enumerate(cells):
-                    X = x0 + lw + cw * (j + 0.5)
-                    if c in ('✓', '×'): tri_check(cv, X, y, 34, GREEN if c == '✓' else RED, ar, c)
-                    else: cv.text(c, X, y, 34, 'sans_k' if c[:1] in '¥−+' else 'sans_b', RED if c[:1] == '−' else WHITE, ar, 'm', kind='comp')
+                    X = x0 + lw + cw * (j + 0.5); ac, cc = ar, None
+                    if isinstance(c, tuple):
+                        ac = a * prog(t, c[1]); cc = col(c[2]) if len(c) > 2 else None; c = c[0]
+                        if ac <= 0.003: continue
+                    if c in ('✓', '×'): tri_check(cv, X, y, 34, GREEN if c == '✓' else RED, ac, c)
+                    else: cv.text(c, X, y, 34, 'sans_k' if c[:1] in '¥−+≈$' or c[:1].isdigit() else 'sans_b',
+                                  cc if cc is not None else (RED if c[:1] == '−' else WHITE), ac, 'm', kind='comp')
             y += self.rh
 
 

@@ -108,7 +108,18 @@
 
 ## 配乐
 
-待分镜阶段选定，选定后逐首登记（Kevin MacLeod 等 CC BY 4.0 授权曲目）。片尾品牌动画的 sting 是仓库自有资产 `brand/outro_sting.wav`。
+incompetech.com 本期从制作环境连不上（连接被重置），曲目改从维基共享资源取：用户 Fæ 从 incompetech 转存的版本，文件页许可均为 **CC BY 3.0**，作者 Kevin MacLeod。下载的是维基共享资源的转码版（.ogg），未改编，只做了淡入淡出与音量。
+
+| 段落 | 曲目 | 文件页 | 许可 |
+|---|---|---|---|
+| 00 一双鞋的账 | Cipher | [commons.wikimedia.org/wiki/File:Cipher_(ISRC_USUAN1100844).mp3](https://commons.wikimedia.org/wiki/File:Cipher_%28ISRC_USUAN1100844%29.mp3) | CC BY 3.0 |
+| 01 谁在做鞋 – 02 拆开一百块 | Clean Soul | [commons.wikimedia.org/wiki/File:Clean_Soul_(ISRC_USUAN1300033).mp3](https://commons.wikimedia.org/wiki/File:Clean_Soul_%28ISRC_USUAN1300033%29.mp3) | CC BY 3.0 |
+| 03 牌子值多少 | Hackbeat | [commons.wikimedia.org/wiki/File:Hackbeat_(ISRC_USUAN1100805).mp3](https://commons.wikimedia.org/wiki/File:Hackbeat_%28ISRC_USUAN1100805%29.mp3) | CC BY 3.0 |
+| 04 打折的代价（从曲中 1:48 起） | Lightless Dawn | [commons.wikimedia.org/wiki/File:Lightless_Dawn_(ISRC_USUAN1100655).mp3](https://commons.wikimedia.org/wiki/File:Lightless_Dawn_%28ISRC_USUAN1100655%29.mp3) | CC BY 3.0 |
+| 05 巴芒眼光 + 署名卡 | Immersed | [commons.wikimedia.org/wiki/File:Immersed_(ISRC_USUAN1600010).mp3](https://commons.wikimedia.org/wiki/File:Immersed_%28ISRC_USUAN1600010%29.mp3) | CC BY 3.0 |
+
+署名（片尾署名卡同此）：`"<曲名>" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 3.0`。
+片尾品牌动画的 sting 是仓库自有资产 `brand/outro_sting.wav`。
 
 ## 文字资料
 
