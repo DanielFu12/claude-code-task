@@ -96,7 +96,7 @@ def build(T, F):
     ], kind='title', dark=0.42, at=3.0)
     t1, t2, t3 = WT('L10', '再把'), WT('L10', '然后'), WT('L10', '又为什么')
     foot('th_prod3', c[9], t1, comps=[CarryTag('① 鞋是谁做的', WT('L10', '鞋是谁'))])
-    foot('mk_count_cash', t1, t2, at=8.0, comps=[CarryTag('② 拆开一百块', t1 + 0.2)])
+    foot('mk_count_cash', t1, t2, at=8.0, comps=[CarryTag('② 拆开 ¥100', t1 + 0.2)])
     foot('nike_am90', t2, t3, comps=[CarryTag('③ 一块好牌子能多赚多少', t2 + 0.2)])
     foot('sale_rtm', t3, c[10], comps=[CarryTag('④ 为什么会打折', t3 + 0.1)])
     G4 = [('护城河', 'green', '', NEVER), ('定价权', 'green', '', NEVER), ('资本回报', 'green', '', NEVER), ('现金流', 'green', '', NEVER)]
@@ -126,7 +126,7 @@ def build(T, F):
     foot('qz_tensile', t1, t2, comps=[CarryTag('自己保留一部分工厂', t1 + 0.2)])
     foot('qz_cutting', t2, c[18], comps=[CarryTag('其余交给外面的厂家做', t2 + 0.2)])
     info('qz_stitch', c[18], c[20], [
-        Headline('2025 年 · 卖出去的鞋里，自己工厂做的（按双数）', S('L19') + 0.1, y=230, size=44, color='white'),
+        Headline('2025 年 · 卖出去的鞋里，绿点 = 自己工厂做的（按双数）', S('L19') + 0.1, y=230, size=44, color='white'),
         DotMatrix((10, 10), [(22, WT('L19', '两成'), 'green')], x=620, y=520, r=10, gap=28, order='bt',
                   label=('安踏品牌 · 21.8%', WT('L19', '两成')), t_in=WT('L19', '安踏品牌')),
         DotMatrix((10, 10), [(11, WT('L19', '一成'), 'green')], x=1300, y=520, r=10, gap=28, order='bt',
@@ -173,11 +173,11 @@ def build(T, F):
         CrossSection([('耐克', '先把鞋卖给商场和零售商', WT('L30', '耐克先把')),
                       ('商场和零售商', '再加价', WT('L30', '零售商再')),
                       ('顾客', '', WT('L30', '卖给顾客'))],
-                     x=960, y=480, w=1500, box_h=150, title='耐克品牌：约六成营收来自批发', t_in=WT('L30', '六成'), hi=1),
+                     x=960, y=480, w=1500, box_h=150, title='耐克品牌：约六成（60.7%）营收来自批发', t_in=WT('L30', '六成'), hi=1),
         Headline('这一段加价，算不进耐克的营收', WT('L30', '这一段'), y=780, size=56),
     ], at=1.0, dark=0.48)
     t = WT('L31', '斐乐和')
-    foot('anta_fuding', c[30], t, comps=[CarryTag('安踏品牌：七成多营收来自自己的店和网上', WT('L31', '七成多'))])
+    foot('anta_fuding', c[30], t, comps=[CarryTag('安踏品牌：七成多（72.4%）营收来自自己的店和网上', WT('L31', '七成多'))])
     foot('fila_sz01', t, c[31], comps=[CarryTag('斐乐和其他品牌：自己开店，直接卖给顾客', t + 0.3)])
     foot('mk_card_phone', c[31], c[32], at=1.0, comps=[CarryTag('零售价直接算进营收 → 毛利率高', WT('L32', '零售价'))])
     foot('anta_bj_yyc', c[32], c[33], comps=[CarryTag('自己开店：卖货的开销也要自己担', WT('L33', '自己承担'))])
@@ -291,7 +291,7 @@ def build(T, F):
         Headline('最新一个财年 · 2026 财年', S('L62') + 0.1, y=280, size=48, color='white'),
         Headline('毛利率：回升 0.2 个百分点', WT('L62', '零点二'), y=440, size=60, color='green'),
         Headline('营收：比 2024 财年少一成', WT('L62', '一成'), y=570, size=60, color='red'),
-        Headline('514 亿美元 → 464 亿美元', WT('L62', '一成') + 0.4, y=660, size=40, color='grey'),
+        Headline('514 亿美元 → 464 亿美元', WT('L62', '一成') + 0.4, y=660, size=44, color='white'),
     ], dark=0.5)
     t = WT('L63', '两年里')
     foot('nike_sanlitun', c[62], t, comps=[CarryTag('耐克大中华区', WT('L63', '大中华区'))])
@@ -313,7 +313,7 @@ def build(T, F):
         QuoteCard('Consistent with the path we outlined at Investor Day, it will take time for that progress to show up in our '
                   'overall results.',
                   '和我们在投资者日讲过的路径一致，\n这些进展要体现在整体业绩上，还需要时间。', '艾略特·希尔（耐克总裁兼首席执行官）',
-                  '2027 财年第二季度业绩公告', S('L65') + 0.1, t_zh=WT('L65', '但要体现'), x=960, y=480, w=1560),
+                  '2027 财年第二季度业绩公告', S('L65') + 0.1, t_zh=WT('L65', '有进展'), x=960, y=480, w=1560),
     ], dark=0.4)
     foot('anta_bj_wanda', c[65], c[66])
     info('anta_bj_wanda', c[66], c[68], [
@@ -333,8 +333,8 @@ def build(T, F):
         Headline('② 网上卖的占比变高：网上生意毛利率通常较低', WT('L69', '二是'), y=690, size=50, color='white'),
     ], at=2.0, dark=0.5)
     info('mk_inventory', c[69], c[70], [
-        SliderGauge('安踏全集团 · 平均存货周转天数', 100, 150, [(WT('L70', '一百二十三'), 123), (WT('L70', '一百三十七'), 137)],
-                    x=960, y=480, w=1200, unit=' 天', ticks=5, t_in=S('L70') + 0.1, marks=[(123, '2024 年', WT('L70', '一百三十七'))],
+        SliderGauge('安踏全集团 · 平均存货周转天数（2024 年 → 2025 年）', 100, 150, [(WT('L70', '一百二十三'), 123), (WT('L70', '一百三十七'), 137)],
+                    x=960, y=480, w=1200, unit=' 天', ticks=5, t_in=S('L70') + 0.1, marks=[(123, '2024 年 · 123 天', WT('L70', '一百三十七'))],
                     caption='安踏 2025 年年报'),
         Headline('货从进仓库到卖出去：平均多等了两个星期', WT('L70', '两个星期'), y=760, size=50),
     ], at=2.0, dark=0.5)
@@ -347,7 +347,7 @@ def build(T, F):
         QuoteCard('An economic franchise arises from a product or service that: (1) is needed or desired; (2) is thought by its customers '
                   'to have no close substitute and; (3) is not subject to price regulation.',
                   '经济特许权来自这样的产品或服务：\n①顾客需要或者想要；②顾客认为没有相近的替代品；③价格不受管制。', *BUFFETT,
-                  S('L72') + 0.1, t_zh=WT('L72', '顾客需要'), x=960, y=480, w=1600),
+                  S('L72') + 0.1, t_zh=WT('L72', '经济特许权'), x=960, y=480, w=1600),
     ], dark=0.38)
     info('buffett_ku', c[72], c[74], [
         QuoteCard('The existence of all three conditions will be demonstrated by a company’s ability to regularly price its product or '
@@ -355,7 +355,7 @@ def build(T, F):
                   'mis-management. Inept managers may diminish a franchise’s profitability, but they cannot inflict mortal damage.',
                   '三个条件都满足，表现为能经常大胆定价，从而赚到很高的资本回报。\n而且，有特许权的生意经得起管理失误：\n'
                   '无能的经理人会让它少赚，却伤不了它的根本。', *BUFFETT,
-                  c[72] + 0.1, t_zh=WT('L73', '大胆定价'), x=960, y=480, w=1640),
+                  c[72] + 0.1, t_zh=WT('L73', '这样的生意'), x=960, y=480, w=1640),
     ], at=4.0, dark=0.38)
     info('brk_2025', c[74], c[75], [
         QuoteCard('In contrast, “a business” earns exceptional profits only if it is the low-cost operator or if supply of its product '
@@ -365,7 +365,7 @@ def build(T, F):
     ], dark=0.4)
     foot('nike_portland', c[75], c[76], comps=[CarryTag('拿这把尺子量一量：耐克', WT('L76', '量一量'))])
     t = WT('L77', '要换的')
-    foot('mk_bball_indoor', c[76], t, comps=[CarryTag('花大钱做营销、请运动员', WT('L77', '花大钱'))])
+    foot('mk_bball_indoor', c[76], t, comps=[CarryTag('营销一年 47.5 亿美元：广告、代言、赛事', WT('L77', '花大钱'))])
     info('mk_stadium_london', t, c[77], [
         Headline('要换的', t + 0.1, y=400, size=56, color='white'),
         Headline('顾客心里那份「没有相近的替代品」', WT('L77', '顾客心里'), y=520, size=72),
@@ -514,7 +514,7 @@ def build(T, F):
     not_numbers = [('L01', '一双'), ('L09', '一双'), ('L10', '一块'), ('L29', '一个'), ('L50', '一块'), ('L53', '一条路'), ('L56', '另一个'),
                    ('L61', '一些'), ('L71', '一门'), ('L71', '一把'), ('L72', '三个条件'), ('L78', '一部分'), ('L80', '一些'), ('L81', '一种'),
                    ('L84', '一块块'), ('L96', '一块'), ('L96', '每一块'), ('L42', '一部分'), ('L49', '一部分'), ('L89', '四盏'),
-                   ('L42', '一截'), ('L41', '一截'), ('L43', '三块'), ('L45', '三块')]
+                   ('L42', '一截'), ('L41', '一截'), ('L43', '三块'), ('L45', '三块'), ('L84', '一块')]
     return dict(hold=1.8, not_numbers=not_numbers, name='一双运动鞋，安踏和耐克谁更会赚钱？', chapters=chapters, shots=shots, end=t_end,
                 overlays=overlays, music=music)
 

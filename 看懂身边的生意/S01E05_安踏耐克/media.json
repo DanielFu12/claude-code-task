@@ -1261,7 +1261,7 @@
    ]
   },
   "nike_factory_ext": {
-   "src": "work/src_dl/commons/nike_factory_ext.jpg",
+   "src": "work/src_dl/commons/nike_factory_ext_3840.jpg",
    "url": "https://commons.wikimedia.org/wiki/File%3ANike_Factory_Store_at_The_Outlets_%282023-12-03%29.jpg",
    "title": "Nike Factory Store at The Outlets (2023-12-03)",
    "author": "PaulGorduiz106",
@@ -1270,20 +1270,20 @@
    "out": 6,
    "crop": null,
    "label": "实拍 · 维基共享资源 PaulGorduiz106",
-   "quality": "原图 4608x3072，取维基缩略图 1920×1280",
+   "quality": "原图 4608x3072，取维基缩略图 3840×2560（只用门头一块，约 2200 像素宽，不放大）",
    "notes": "耐克工厂店门头（只取上半部门头和对勾；下方门内商场海报、右侧商场标识、路人印字 T 恤都裁掉）；L58、L78",
    "kb": [
     [
-     400,
-     40,
-     1500,
-     659
+     800,
+     80,
+     3000,
+     1318
     ],
     [
-     460,
-     80,
-     1420,
-     620
+     920,
+     160,
+     2840,
+     1240
     ]
    ]
   },
@@ -1487,19 +1487,19 @@
    "crop": null,
    "label": "实拍 · 广州 · 维基共享资源 MROMP kam olAIE",
    "quality": "原图 4000x3000，取维基缩略图 1920×1440",
-   "notes": "迪桑特门店正面；底部日期避开；L44",
+   "notes": "迪桑特门店正面；右侧玻璃上倒映的别家店名（MAIA ACTIVE、Calvin Klein）和底部日期都裁掉；L44",
    "kb": [
     [
-     0,
+     40,
      120,
-     1920,
-     1200
+     1460,
+     919
     ],
     [
-     173,
-     218,
-     1747,
-     1103
+     140,
+     170,
+     1440,
+     901
     ]
    ]
   },
