@@ -363,7 +363,7 @@ def build(T, F):
                   '相反，“普通生意”只有在成本做到最低，\n或者产品、服务供应紧张的时候，才赚得到超额利润。', *BUFFETT,
                   S('L75') + 0.1, t_zh=WT('L75', '普通的生意'), x=960, y=480, w=1560),
     ], dark=0.4)
-    foot('nike_portland', c[75], c[76], comps=[CarryTag('拿这把尺子量一量：耐克', WT('L76', '量一量'))])
+    foot('nike_portland', c[75], c[76], comps=[CarryTag('拿这把尺子量一量：耐克 · 2026 财年', WT('L76', '量一量'))])
     t = WT('L77', '要换的')
     foot('mk_bball_indoor', c[76], t, comps=[CarryTag('营销一年 47.5 亿美元：广告、代言、赛事', WT('L77', '花大钱'))])
     info('mk_stadium_london', t, c[77], [
@@ -384,28 +384,34 @@ def build(T, F):
         Headline('接下来要看的', S('L80') + 0.1, y=320, size=44, color='grey'),
     ], kind='title', dark=0.42, at=4.0)
     foot('anta_bj_lize', c[80], c[81], comps=[CarryTag('安踏是另一种样子', S('L81') + 0.1)])
+    c83 = WT('L84', '是把') - 0.2                 # 两栏对比多留到“安踏更突出的本事”，右栏数字才读得完
     XL, XR = 560, 1360
-    left = [Headline('安踏品牌', WT('L82', '安踏品牌'), x=XL, y=300, size=64, color='white', out=c[83] - 0.3),
-            Headline('大众价位 · 竞争激烈', WT('L82', '大众价位'), x=XL, y=440, size=46, color='white', out=c[83] - 0.3),
-            Headline('更像「普通生意」', WT('L82', '更像'), x=XL, y=540, size=52, out=c[83] - 0.3),
-            Headline('靠把成本和效率做到最好', WT('L82', '要靠'), x=XL, y=640, size=46, color='white', out=c[83] - 0.3)]
+    left = [Headline('安踏品牌', WT('L82', '安踏品牌'), x=XL, y=300, size=64, color='white', out=c83 - 0.3),
+            Headline('大众价位 · 竞争激烈', WT('L82', '大众价位'), x=XL, y=440, size=46, color='white', out=c83 - 0.3),
+            Headline('更像「普通生意」', WT('L82', '更像'), x=XL, y=540, size=52, out=c83 - 0.3),
+            Headline('靠把成本和效率做到最好', WT('L82', '要靠'), x=XL, y=640, size=46, color='white', out=c83 - 0.3),
+            Headline('2025 年 · 每 ¥100', WT('L82', '要靠') + 0.8, x=XL, y=735, size=28, color='grey', out=c83 - 0.3),
+            Headline('毛利 ¥53.6 · 经营利润 ¥20.7', WT('L82', '要靠') + 0.8, x=XL, y=782, size=32, color='grey', out=c83 - 0.3)]
     overlays.extend(left)
     info('anta_bj_lize', c[81], c[82], [], dark=0.52)
-    o83 = c[83] - 0.3
+    o83 = c83 - 0.3
     overlays.extend([Headline('斐乐和其他品牌', S('L83') + 0.1, x=XR, y=300, size=64, color='white', out=o83),
                      Headline('更接近有定价权的生意', WT('L83', '更接近'), x=XR, y=440, size=46, color='green', out=o83),
                      Headline('毛利更高', WT('L83', '毛利更高'), x=XR, y=540, size=52, color='white', out=o83),
-                     Headline('扣掉开销后留下的也更多', WT('L83', '扣掉开销'), x=XR, y=640, size=46, color='white', out=o83)])
-    info('fila_sz30', c[82], c[83], [], dark=0.52)
+                     Headline('扣掉开销后留下的也更多', WT('L83', '扣掉开销'), x=XR, y=640, size=46, color='white', out=o83),
+                     Headline('2025 年 · 每 ¥100 · 斐乐 / 其他品牌', WT('L83', '毛利更高') + 0.3, x=XR, y=735, size=28, color='grey', out=o83),
+                     Headline('毛利 ¥66.4 / ¥71.8 · 经营利润 ¥26.1 / ¥27.9', WT('L83', '毛利更高') + 0.3, x=XR, y=782, size=32, color='grey',
+                              out=o83)])
+    info('fila_sz30', c[82], c83, [], dark=0.52)
     t = WT('L84', '它的定价权')
-    foot('jw_outdoor', c[83], t, comps=[CarryTag('安踏的本事：把一块块牌子在中国经营好', WT('L84', '经营好'))])
+    foot('jw_outdoor', c83, t, comps=[CarryTag('安踏的本事：把一块块牌子在中国经营好', WT('L84', '经营好'))])
     foot('mk_hike_forest', t, c[84], comps=[CarryTag('定价权：不少是从外面拿来、再自己养大的', WT('L84', '养大'))])
     foot('mk_chart_meeting', c[84], c[85])
     tab = CompareTable(['安踏 · 2025 年', '耐克 · 2026 财年'], [
         ('股东权益回报率', [('21.3%', WT('L86', '二十一点三')), ('≈ 22%', WT('L87', '两成出头'))], WT('L86', '股东权益回报率')),
         ('经营活动带来的现金', [('¥210 亿', WT('L86', '二百一十亿'), 'green'), ('29 亿美元', WT('L88', '二十九亿'), 'red')],
          WT('L86', '经营活动')),
-        ('净利润', [('¥136 亿', WT('L86', '净利润')), ('31 亿美元', WT('L88', '也比净利润'))], WT('L86', '净利润')),
+        ('净利润', [('¥136 亿', WT('L86', '净利润')), ('31 亿美元', WT('L88', '七十四亿'))], WT('L86', '净利润')),
     ], x=960, y=400, w=1440, row_h=92, t_in=S('L86') + 0.1, out=c[88] - 0.3)
     overlays.append(tab)
     info('mk_meeting', c[85], c[86], [
@@ -450,7 +456,7 @@ def build(T, F):
     foot('mk_lace', c[95], t, at=2.0, comps=[CarryTag('耐克：让全世界的人愿意为一块牌子多付钱', WT('L96', '多付钱'))])
     foot('mk_earbuds', t, t_main, comps=[CarryTag('安踏：把多收来的钱，尽量多地留下来', WT('L96', '留下来'))])
     info('mk_park_run', t_main, t_end, [
-        Headline('画面　实拍：维基共享资源（Shwangtianyuan、N509FZ、Mercureuma、Brandon Carson、Coolcaesar、Parker Knight、Windmemories、', t_main + 0.2,
+        Headline('画面　实拍：维基共享资源（Shwangtianyuan、N509FZ、Mercureuma、Brandon Carson、Coolcaesar、Parker Knight、Strubbl、', t_main + 0.2,
                  y=230, size=26, color='white'),
         Headline('PaulGorduiz106、Mauro Parra-Miranda、Steve Morgan、DOING SHOES、Thomas Dahlstrøm Nielsen、BUGEE TIANM、Walking China 等，', t_main + 0.2,
                  y=272, size=26, color='white'),
