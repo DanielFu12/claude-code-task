@@ -508,7 +508,8 @@ def build(T, F):
     hits = [dict(t=E('L08') + 0.05, kind='drop', dur=0.9, depth=12.0, note='将近耐克的三倍 → 谁更会赚钱'),
             dict(t=E('L91') + 0.05, kind='drop', dur=1.0, depth=12.0, note='两张判据卡亮完')]
     music = dict(segments=[
-        dict(file=MB + TR[0] + '.mp3', cue=0.0, first_beat=FIRST_BEAT[0], until=c[12] + 0.6, fade_in=0.2, fade_out=1.6, credit=cr(TR[0])),
+        dict(file=MB + TR[0] + '.mp3', cue=max(0.0, c[3] - 12.81), first_beat=FIRST_BEAT[0],
+             until=c[12] + 0.6, fade_in=0.2, fade_out=1.6, credit=cr(TR[0])),   # 13.65 秒全乐队进来，落在切到钱包这一刀
         dict(file=MB + TR[1] + '.mp3', cue=c[12], first_beat=FIRST_BEAT[1], until=c[42] + 0.9, fade_in=0.6, fade_out=2.4, credit=cr(TR[1])),
         dict(file=MB + TR[2] + '.mp3', cue=c[42], first_beat=FIRST_BEAT[2], until=c[56] + 0.3, fade_in=1.0, fade_out=1.2, credit=cr(TR[2])),
         dict(file=MB + TR[3] + '.mp3', cue=c[56], src=FIRST_BEAT[3], first_beat=FIRST_BEAT[3], until=c[70] + 0.6, fade_in=0.3, fade_out=1.8, credit=cr(TR[3])),
