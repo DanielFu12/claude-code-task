@@ -209,17 +209,16 @@ def s_o5(cv, t, t0, t1):
         if VERT: label(cv, '就没人追得上了吗？', CX, 1110, 66, WHITE, kq, 'sans_black')
         else: label(cv, '就没人', CX, 362, 62, WHITE, kq, 'sans_black'); label(cv, '追得上了吗？', CX, 446, 62, WHITE, kq, 'sans_black')
     if b > 0.003:
-        ring(cv, CX, P(690, 480), P(420, 372), t * 0.35, b * 0.55, 0.35, w=P(20, 18))
+        ring(cv, CX, P(690, 490), P(420, 390), t * 0.35, b * 0.55, 0.35, w=P(20, 18))
         if VERT: big(cv, '数据越多，', CX, 620, 132, b); big(cv, 'AI 就越强吗？', CX, 780, 112, b * reveal(t, 'o5', 'AI就越强'), GOLD, GOLDG)
-        else: cv *= 1 - 0.55 * b * np.exp(-((_fy - 480) / 130) ** 4)[:, None, None]; big(cv, '数据越多，AI 就越强吗？', CX, 480, 124, b)
+        else: big(cv, '数据越多，', CX, 420, 124, b); big(cv, 'AI 就越强吗？', CX, 572, 106, b * reveal(t, 'o5', 'AI就越强'), GOLD, GOLDG)
 
 
 def s_title(cv, t, t0, t1):
-    deep(cv, t, (0.06, 0.095, 0.17)); u = lin(t, t0, t1); y = P(690, 480); R = P(430, 385) * (1 + 0.05 * (1 - eout(u * 1.6))); ring(cv, CX, y, R, 0.1 + 0.42 * (t - t0), 1.0, 0.25 + 0.75 * ease(lin(t, t0, t0 + 1.4)), w=P(26, 22), head=True)
-    cv *= 1 - 0.62 * np.exp(-((_fy - y - 10) / P(230, 170)) ** 4)[:, None, None]; k = ease(lin(t, t0 + 0.02, t0 + 0.25)); label(cv, '企业的护城河 · 第 14 期', CX, y - P(200, 134), P(40, 42), GOLD_HI, k, 'sans_bold')
-    if VERT: big(cv, '数据越多，', CX, y - 64, 140, k); big(cv, 'AI 就越强吗？', CX, y + 104, 124, k, GOLD, GOLDG)
-    else: big(cv, '数据越多，AI 就越强吗？', CX, y, 132, k, GOLD, GOLDG)
-    label(cv, '数据飞轮与模型壁垒', CX, y + P(236, 140), P(46, 46), WHITE, ease(lin(t, t0 + 0.5, t0 + 0.9)), 'sans_black')
+    deep(cv, t, (0.06, 0.095, 0.17)); u = lin(t, t0, t1); y = P(690, 490); R = P(430, 400) * (1 + 0.05 * (1 - eout(u * 1.6))); ring(cv, CX, y, R, 0.1 + 0.42 * (t - t0), 1.0, 0.25 + 0.75 * ease(lin(t, t0, t0 + 1.4)), w=P(26, 22), head=True)
+    cv *= 1 - 0.62 * np.exp(-((_fy - y - 10) / P(230, 200)) ** 4)[:, None, None]; k = ease(lin(t, t0 + 0.02, t0 + 0.25)); label(cv, '企业的护城河 · 第 14 期', CX, y - P(200, 190), P(40, 40), GOLD_HI, k, 'sans_bold')
+    big(cv, '数据越多，', CX, y - P(64, 62), P(140, 128), k); big(cv, 'AI 就越强吗？', CX, y + P(104, 92), P(124, 112), k, GOLD, GOLDG)
+    label(cv, '数据飞轮与模型壁垒', CX, y + P(236, 212), P(46, 44), WHITE, ease(lin(t, t0 + 0.5, t0 + 0.9)), 'sans_black')
 
 
 # ───────────────── 01 刷题，还要对答案 ─────────────────
@@ -292,7 +291,7 @@ def s_p6(cv, t, t0, t1):
     deep(cv, t); m1, m2, m3 = WT('p6', '就算转起来') - 0.4, WT('p6', '别人追不上') - 0.1, WT('p6', '要问三个') - 0.12; a, b = xfade(t, m3 + 0.1, 0.4); x, y, R = P(CX, CX), P(560, 430), P(230, 240)
     if a > 0.003:
         cutk = ease(lin(t, WT('p6', '少了哪一段') - 0.1, WT('p6', '少了哪一段') + 0.3)); back = ease(lin(t, m1, m1 + 0.4)); s1 = 1 - cutk + cutk * back; mv = ease(lin(t, m1, m1 + 0.6)); xx = x + (P(290, 560) - x) * mv; RR = R + (P(170, 200) - R) * mv; yy = y + P(60, 0) * mv
-        ph = 0.5 * (t - t0) if t < WT('p6', '少了哪一段') else (0.245 if t < m1 else 0.245 + 0.5 * (t - m1)); ring(cv, xx, yy, RR, ph, a * ease(lin(t, t0, t0 + 0.3)), 0.35 + 0.65 * s1 * (1 - cutk * (1 - back)), (1, s1, 1, 1)); rlabels(cv, xx, yy, RR, (1 - mv), a * ease(lin(t, t0, t0 + 0.3)), P(46, 48), cols={1: mix(WHITE, RED, cutk)})
+        ph = 0.5 * (t - t0) if t < WT('p6', '少了哪一段') else (0.245 if t < m1 else 0.245 + 0.5 * (t - m1)); ring(cv, xx, yy, RR, ph, a * ease(lin(t, t0, t0 + 0.3)), 0.35 + 0.65 * s1 * (1 - cutk * (1 - back)), (1, s1, 1, 1)); rlabels(cv, x, y, R, 1 - ease(lin(t, m1 - 0.25, m1 + 0.02)), a * ease(lin(t, t0, t0 + 0.3)), P(46, 48), cols={1: mix(WHITE, RED, cutk)})
         label(cv, '少一段，就转不起来', CX, P(1060, 812), P(60, 58), RED, a * cutk * (1 - ease(lin(t, m1 - 0.25, m1))), 'sans_black')
         k2 = ease(lin(t, m1 + 0.4, m1 + 0.8)); ring(cv, P(790, 1360), yy, RR, 0.5 * (t - m1) + 0.3, a * k2, 0.8, col=(0.72, 0.76, 0.86)); label(cv, '你', xx, yy, P(60, 62), WHITE, a * mv, 'sans_black'); label(cv, '对手', P(790, 1360), yy, P(60, 62), WHITE, a * k2, 'sans_black')
         kk = xfade(t, m2 + 0.1, 0.3); label(cv, '转起来，只说明产品会变好', CX, P(1010, 790), P(58, 56), WHITE, a * k2 * kk[0], 'sans_black'); label(cv, '别人追不上，才算护城河', CX, P(1010, 790), P(66, 64), GOLD, a * kk[1] * (t > m2 - 0.3), 'sans_black')

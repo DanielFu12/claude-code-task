@@ -34,7 +34,7 @@ def s_a1(cv, t, t0, t1): qopen(cv, t, t0, t1, 0, 'a1', '会不会留下', 'ph_si
 def s_a2(cv, t, t0, t1):
     m1, m2, m3 = WT('a2', '短视频十几秒') - 0.12, WT('a2', '刷上一个') - 0.12, WT('a2', '它要猜的') - 0.12
     if t < m1: cut(cv, t, [(t0, 'ph_bed', {}), (WT('a2', '一部两个') - 0.05, 'cin_aud', dict(z=(1.02, 1.1))), (WT('a2', '很可能') - 0.1, 'cin_scr', {})], m1); lower(cv, fade(t, WT('a2', '一部两个') + 0.1, m1, 0.3, 0.2), '一部电影，两个小时', '评价：很可能一条也没有', size=P(68, 80)); return
-    if t < m2: cut(cv, t, [(m1, P('ph_scroll', 'ph_cafe'), {}), (WT('a2', '马上就是') - 0.6, 'subway', dict(off=1.0))], m2); k = reveal(t, 'a2', '看完') * (1 - ease(lin(t, m2 - 0.25, m2 - 0.05))); lower(cv, k, '看完，还是划走', '十几秒，一个回答'); return
+    if t < m2: cut(cv, t, [(m1, P('ph_woman', 'ph_cafe'), {}), (WT('a2', '马上就是') - 0.6, 'ph_night', {})], m2); k = reveal(t, 'a2', '看完') * (1 - ease(lin(t, m2 - 0.25, m2 - 0.05))); lower(cv, k, '看完，还是划走', '十几秒，一个回答'); return
     bgshot(cv, t, 'ph_bed', m2, t1, 0.18); a = ease(lin(t, m2, m2 + 0.25)); x0, x1 = P(90, 220), P(990, 1700); ya, yb = P(530, 340), P(870, 620); n = int(240 * ease(lin(t, m2 + 0.1, WT('a2', '上百个', end=True) + 0.2)))
     label(cv, '同样是一个小时', CX, P(330, 190), P(60, 60), WHITE, a, 'sans_black'); icon(cv, 'movie', x0 + 26, ya - P(74, 70), P(60, 58), MUTE, a); label(cv, '看电影：还没看完', x0 + 74, ya - P(74, 70), P(44, 42), MUTE, a, 'sans_black', 'l'); axisline(cv, x0, x1, ya, a, w=8)
     icon(cv, 'smartphone', x0 + 26, yb - P(74, 70), P(60, 58), GOLD, a); label(cv, '刷短视频：上百个回答', x0 + 74, yb - P(74, 70), P(44, 42), GOLD, a, 'sans_black', 'l'); L1, L2 = layer(), layer(); rr = np.random.default_rng(5).random(240)
@@ -68,7 +68,7 @@ def s_a4(cv, t, t0, t1):
             x, y = r.uniform(x0, x1), r.uniform(y0, y1); sel = i % 14 == 0
             if sel: q = u; x, y = x + (tx + (i // 14 % 11 - 5) * 26 - x) * q, y + (ty + (i // 14 // 11 - 2) * 26 - y) * q; circle(L2, (x, y), 5 + 3 * q, fill=True)
             else: circle(L, (x, y), 4, v=0.75 - 0.5 * u, fill=True)
-        g = _e.GMASK; _e.GMASK = None; stroke_layer(cv, L, (0.44, 0.58, 0.82), a, glow=0.2); stroke_layer(cv, L2, mix((0.44, 0.58, 0.82), GOLD_HI, u), a, glow=0.9 * u); _e.GMASK = g; label(cv, '挑出和流感走势最像的一批', CX, P(1210, 830), P(54, 50), GOLD, a * u, 'sans_black'); return
+        g = _e.GMASK; _e.GMASK = None; stroke_layer(cv, L, (0.44, 0.58, 0.82), a, glow=0.2); stroke_layer(cv, L2, mix((0.44, 0.58, 0.82), GOLD_HI, u), a, glow=0.9 * u); _e.GMASK = g; label(cv, '挑出和流感走势最像的一批', CX, P(1216, 848), P(54, 48), GOLD, a * u, 'sans_black'); return
     if t < m2: cut(cv, t, [(m1, 'cdc1', dict(z=(1.02, 1.1)))], m2); lower(cv, ease(lin(t, m1 + 0.15, m1 + 0.45)), '2013 年初', '美国疾控中心（CDC）'); return
     bgshot(cv, t, 'cdc1', m2, t1, 0.18); a = ease(lin(t, m2, m2 + 0.25)); base_ = P(1130, 760); h1 = P(300, 230); xs, bw = P((330, 750), (640, 1280)), P(210, 230); label(cv, '流感样病例的就诊比例', CX, P(290, 172), P(48, 48), WHITE, a, 'sans_black')
     for x, h_, c, nm, ts in ((xs[0], h1, (0.50, 0.60, 0.74), '疾控中心', m2 + 0.15), (xs[1], h1 * 2.12, RED, '谷歌的估计', m2 + 0.35)):
@@ -133,8 +133,8 @@ def s_a9(cv, t, t0, t1):
 
 def concl(cv, t, t0, i, l1, l2, k1, k2, tint=(0.05, 0.075, 0.135), y=None):
     """每一问的结论：圈合上、光跑起来，两行大字"""
-    deep(cv, t, tint); a = ease(lin(t, t0, t0 + 0.3)); y = y or P(690, 470); R = P(420, 370); ring(cv, CX, y, R, 0.5 * (t - t0), a, 0.25 + 0.75 * k2, w=P(18, 16)); cv *= 1 - 0.60 * a * np.exp(-((_fy - y) / P(210, 170)) ** 4)[:, None, None]
-    L2 = l2 if isinstance(l2, tuple) and VERT else (''.join(l2) if isinstance(l2, tuple) else l2,); n = len(L2); y0 = y - P(66, 72) - (n - 1) * 56
+    deep(cv, t, tint); a = ease(lin(t, t0, t0 + 0.3)); y = y or P(690, 490); R = P(420, 390); ring(cv, CX, y, R, 0.5 * (t - t0), a, 0.25 + 0.75 * k2, w=P(18, 16)); cv *= 1 - 0.60 * a * np.exp(-((_fy - y) / P(210, 170)) ** 4)[:, None, None]
+    L2 = l2 if isinstance(l2, tuple) else (l2,); n = len(L2); y0 = y - P(66, 72) - (n - 1) * 56
     big(cv, l1, CX, y0, P(84, 92), a * k1, WHITE)
     for j, q in enumerate(L2): big(cv, q, CX, y0 + P(130, 146) + j * 112, P(84, 88), a * k2, QCOL[i])
 
@@ -164,7 +164,7 @@ def s_b2(cv, t, t0, t1):
         for u in us:
             if u > 0: circle(L, ppos(pts, 0.05 + 0.75 * u), 16, fill=True)
         gm = _e.GMASK; _e.GMASK = None; stroke_layer(cv, L, GOLD_HI, a, glow=1.2); _e.GMASK = gm
-        ky = xfade(t, WT('b2', '变成了') + 0.1, 0.3); yk = P(1080, 760); _shade(cv, CX - 330, yk - 80, CX + 330, yk + 80, 0.7 * a); label(cv, '不知道', CX, yk, P(80, 80), MUTE, a * ky[0], 'sans_black'); label(cv, '知道了：这条路很通畅', CX, yk, P(66, 66), GRN, a * ky[1], 'sans_black')
+        ky = xfade(t, WT('b2', '变成了') + 0.1, 0.3); yk = P(1070, 600); _shade(cv, CX - 330, yk - 80, CX + 330, yk + 80, 0.7 * a); label(cv, '不知道', CX, yk, P(80, 80), MUTE, a * ky[0], 'sans_black'); label(cv, '知道了：这条路很通畅', CX, yk, P(66, 66), GRN, a * ky[1], 'sans_black')
     label(cv, '自绘示意', W - 46, P(1338, 896), 24, (0.7, 0.72, 0.76), a, 'sans_med', 'r')
 
 
@@ -198,7 +198,7 @@ def s_b5(cv, t, t0, t1):
     m1, m2, m3, m4 = WT('b5', '有些数据会') - 0.12, WT('b5', '要靠此刻') - 0.12, WT('b5', '二零二六') - 0.12, WT('b5', '天天有人') - 0.12
     if t < m1: cut(cv, t, [(t0, 'tr_hw', {})], m1); lower(cv, ease(lin(t, t0 + 0.2, t0 + 0.5)), '攒够了，新数据就没用了？', size=P(66, 80)); return
     if m2 <= t < m3: cut(cv, t, [(m2, 'tr_cab', {}), (WT('b5', '还在路上') - 0.1, P('tr_v', 'tr_rain'), {})], m3); lower(cv, fade(t, m2 + 0.15, m3, 0.3, 0.2), '靠此刻还在路上的人'); return
-    if m3 <= t < m4: shot(cv, t, 'tr_night', m3, m4, gain=0.8); a = ease(lin(t, WT('b5', '光是高德') - 0.1, WT('b5', '光是高德') + 0.25)); x, y = P(CX, CX), P(760, 470); _shade(cv, x - P(420, 480), y - 200, x + P(420, 480), y + 170, 0.62 * a); label(cv, '高德 · 2026 年 10 月 1 日', x, y - P(140, 146), P(46, 48), WHITE, a, 'sans_black'); num(cv, x, y, '3.7', '亿日活跃用户', a * reveal(t, 'b5', '接近三点七'), P(210, 230), P(60, 70), pre='接近'); label(cv, '高德 2026-10-02 公布', P(50, 80) - 8, P(1338, 896), 24, (0.86, 0.87, 0.88), a, 'sans_med', 'l', shadow=0.9); return
+    if m3 <= t < m4: shot(cv, t, 'tr_night', m3, m4, gain=1.25, cap=False); a = ease(lin(t, WT('b5', '光是高德') - 0.1, WT('b5', '光是高德') + 0.25)); x, y = P(CX, CX), P(760, 470); _shade(cv, x - P(420, 480), y - 200, x + P(420, 480), y + 170, 0.62 * a); label(cv, '高德 · 2026 年 10 月 1 日', x, y - P(140, 146), P(46, 48), WHITE, a, 'sans_black'); num(cv, x, y, '3.7', '亿日活跃用户', a * reveal(t, 'b5', '接近三点七'), P(210, 230), P(60, 70), pre='接近'); source(cv, '高德 2026-10-02 公布 · 画面：Mixkit 实拍（示意）'); return
     im, g = cm.view(W, H, 900, 860, P(1.5, 1.35)); z = P(1.5, 1.35); s0 = m1 if t < m2 else m4; a = ease(lin(t, s0, s0 + 0.25)); cv[:] = im * np.float32([0.25, 0.33, 0.48]) * a + np.asarray(INK, np.float32) * 0.2; r = np.random.default_rng(9); L, L2 = layer(), layer()
     for i in range(420):
         q = r.integers(0, 6); f = r.random(); d = r.random(); P_ = cm.MP if q == 5 else cm.smooth(cm.OTH[q], 24); p = P_[int(f * (len(P_) - 1))]; x, y = g(p)
@@ -209,9 +209,9 @@ def s_b5(cv, t, t0, t1):
 
 def s_b6(cv, t, t0, t1):
     m1, m2, m3, m4 = WT('b6', '难的是') - 0.1, WT('b6', '美国诉谷歌') - 0.12, WT('b6', '分析了') - 0.12, WT('b6', '这些题') - 0.12
-    if t < m1: shot(cv, t, 'ph_night', t0, m1); lower(cv, ease(lin(t, WT('b6', '常见的') - 0.1, WT('b6', '常见的') + 0.25)), '常见的问题，都答得不错', size=P(66, 80)); return
+    if t < m1: shot(cv, t, 'ph_type', t0, m1); lower(cv, ease(lin(t, WT('b6', '常见的') - 0.1, WT('b6', '常见的') + 0.25)), '常见的问题，都答得不错', size=P(66, 80)); return
     if t < m2:
-        bgshot(cv, t, 'ph_night', m1, m2, 0.24); a = ease(lin(t, m1, m1 + 0.25)); x0, x1 = P(60, 330), P(1020, 1590); sbar(cv, x0, x1, P(620, 420), P(124, 124), P('1998 年产的老式面包机换皮带', '1998 年产的老式面包机，怎么换皮带'), a, size=P(50, 56)); label(cv, '难的是：很少有人问过', CX, P(830, 620), P(64, 66), GOLD, a, 'sans_black'); return
+        bgshot(cv, t, 'ph_type', m1, m2, 0.24); a = ease(lin(t, m1, m1 + 0.25)); x0, x1 = P(60, 330), P(1020, 1590); sbar(cv, x0, x1, P(620, 420), P(124, 124), P('1998 年产的老式面包机换皮带', '1998 年产的老式面包机，怎么换皮带'), a, size=P(50, 56)); label(cv, '难的是：很少有人问过', CX, P(830, 620), P(64, 66), GOLD, a, 'sans_black'); return
     if t < m3: shot(cv, t, 'court3', m2, m3, z=(1.02, 1.1)); lower(cv, ease(lin(t, m2 + 0.15, m2 + 0.45)), '政府一方的专家', '美国诉谷歌案'); return
     deep(cv, t); a = ease(lin(t, m3, m3 + 0.25)); num(cv, CX, P(290, 200), '370', '万种搜索词', a, P(130, 130), P(52, 54)); u = ease(lin(t, WT('b6', '有百分之') - 0.1, WT('b6', '只在谷歌') + 0.4)); cols, rows = P(25, 40), P(16, 10); s = P(36, 37); x0, y0 = CX - cols * s / 2 + s / 2, P(430, 318); A, B, C = layer(), layer(), layer(); n = cols * rows; o = np.random.default_rng(3).permutation(n)
     for i in range(n):

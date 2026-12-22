@@ -227,7 +227,7 @@
   "file": "File:Go -- 2021 -- 6746.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Go_--_2021_--_6746.jpg",
   "license": "CC BY-SA 4.0",
-  "artist": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+  "artist": "XRay",
   "desc": "Deutsch: Spiel „ Go “ mit Spielsteinen English: Go (game) with game pieces",
   "site": "Wikimedia Commons"
  },
@@ -341,6 +341,30 @@
   "license": "CC BY-SA 4.0",
   "artist": "Shwangtianyuan",
   "desc": "English: Go back to the food area.",
+  "site": "Wikimedia Commons"
+ },
+ "watch_ip": {
+  "file": "File:IPhone 13 Pro and Apple Watch.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:IPhone_13_Pro_and_Apple_Watch.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "SimonWaldherr",
+  "desc": "English: iPhone 13 Pro and Apple Watch",
+  "site": "Wikimedia Commons"
+ },
+ "meta1": {
+  "file": "File:Meta Platforms Headquarters Menlo Park California.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meta_Platforms_Headquarters_Menlo_Park_California.jpg",
+  "license": "CC0",
+  "artist": "LPS.1",
+  "desc": "English: Entrance to Meta Platforms headquarters complex in Menlo Park, California",
+  "site": "Wikimedia Commons"
+ },
+ "meta2": {
+  "file": "File:Facebook Headquarters Menlo Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Facebook_Headquarters_Menlo_Park.jpg",
+  "license": "CC0",
+  "artist": "LPS.1",
+  "desc": "English: Entrance to Facebook headquarters complex in Menlo Park, California",
   "site": "Wikimedia Commons"
  }
 }

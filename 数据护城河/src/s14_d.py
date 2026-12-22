@@ -1,22 +1,33 @@
 # 第 14 期分镜 · 面包店、三种停转、清单、答案（由 scenes14.py 载入）
 CRO = (0.93, 0.66, 0.34)
+@functools.lru_cache(8)
+def _crois(s, col):
+    """自绘牛角包：弯月形，中间粗、两头尖，一节一节的，上亮下暗"""
+    q = 4; n = int(s * q); yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / n; cx, cy, R_ = 0.5, 0.86, 0.42
+    phi = np.arctan2(xx - cx, cy - yy); rho = np.hypot(xx - cx, cy - yy); u = phi / 1.42; g = u * 3.5 + 0.0; fr = np.abs(g - np.round(g)) * 2   # 7 节
+    hw = 0.225 * np.clip(1 - np.abs(u) ** 1.9, 0, 1) ** 0.75 * (1 - 0.13 * fr ** 3); v = (rho - R_) / np.maximum(hw, 1e-4); al = ((np.abs(v) < 1) & (np.abs(u) < 1)).astype(np.float32)
+    sh = 0.80 + 0.26 * np.exp(-((v - 0.32) / 0.42) ** 2) - 0.30 * np.clip(-v, 0, 1) ** 1.5 - 0.42 * np.clip((fr - 0.80) / 0.20, 0, 1); c = np.array(col, np.float32); hi = np.exp(-((v - 0.38) / 0.22) ** 2) * (1 - fr) * 0.16
+    rgb = np.clip(c[None, None] * sh[..., None] * np.array([1.0, 0.94, 0.86], np.float32) + hi[..., None], 0, 1); m = cv2.resize(al, (int(s), int(s)), interpolation=cv2.INTER_AREA); rgb = cv2.resize(rgb * al[..., None], (int(s), int(s)), interpolation=cv2.INTER_AREA) / np.maximum(m, 1e-3)[..., None]
+    return np.clip(rgb, 0, 1), m
+
+
 def tray(cv, x, y, n, a, cols=5, s=70, k=None, dim=0, col=CRO, plate=True, rows=None):
     """一盘牛角包：n 个；dim：最后几个变灰（卖不掉）"""
     rows = rows or math.ceil(n / cols); w, h = cols * s + 40, rows * s + 40
     if plate: card(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, (0.17, 0.19, 0.24), 0.95 * a, (0.34, 0.38, 0.46), r=20, glow=0.1)
     for i in range(n):
-        r_, c = divmod(i, cols); q = a * (1 if k is None else ease(clamp(k * n - i))); icon(cv, 'bakery_dining', x + (c - (cols - 1) / 2) * s, y + (r_ - (rows - 1) / 2) * s, s * 0.80, col if i < n - dim else (0.40, 0.42, 0.47), q)
+        r_, c = divmod(i, cols); q = a * (1 if k is None else ease(clamp(k * n - i))); rgb, al = _crois(int(s * 0.94), col if i < n - dim else (0.42, 0.44, 0.50)); q > 0.003 and blit(cv, rgb, al, x + (c - (cols - 1) / 2) * s, y + (r_ - (rows - 1) / 2) * s, 'c', q)
 
 
 def s_g1(cv, t, t0, t1):
     m1, m2, m3, m4 = WT('g1', '每天晚上') - 0.12, WT('g1', '烤多了') - 0.12, WT('g1', '烤少了') - 0.1, WT('g1', '这也是') - 0.12
     if t < m2: cut(cv, t, [(t0, 'bake_xm', dict(z=(1.02, 1.12))), (m1, 'bk_shape', {}), (WT('g1', '明天烤') - 0.05, 'bk_past', {})], m2); lower(cv, fade(t, t0 + 0.4, m1, 0.3, 0.12), '楼下的面包店'); lower(cv, ease(lin(t, WT('g1', '明天烤'), WT('g1', '明天烤') + 0.3)), '明天，烤多少个？', '每天晚上都要决定'); return
-    bgshot(cv, t, 'bk_past', m2, t1, 0.22); a, b = xfade(t, m4 + 0.1, 0.36); en = ease(lin(t, m2, m2 + 0.25)); xs, ys = P((CX, CX), (560, 1360)), P((450, 960), (440, 440))
+    bgshot(cv, t, 'bk_past', m2, t1, 0.22); a, b = xfade(t, m4 + 0.1, 0.36); en = ease(lin(t, m2, m2 + 0.25)); xs, ys = P((CX, CX), (540, 1380)), P((456, 940), (400, 400))
     if a > 0.003:
-        s = P(76, 82); tray(cv, xs[0], ys[0], 20, a * en, 5, s, None, int(6 * ease(lin(t, m2 + 0.4, m2 + 1.0)))); k = ease(lin(t, m3, m3 + 0.3)); tray(cv, xs[1], ys[1], 10, a * k, 5, s, rows=P(2, 4)) if VERT else tray(cv, xs[1], ys[1], 10, a * k, 5, s, rows=4)
-        label(cv, '烤多了：要扔掉', xs[0], P(690, 690), P(56, 54), WHITE, a * en, 'sans_black'); label(cv, '烤少了：有人白跑一趟', xs[1], P(1210, 690), P(56, 54), WHITE, a * k, 'sans_black')
-        if VERT: [icon(cv, 'person', CX + (i - 1) * 120, 1100, 84, MUTE, a * k * ease(lin(t, m3 + 0.5 + i * 0.15, m3 + 0.8 + i * 0.15))) for i in range(3)]
-        else: [icon(cv, 'person', xs[1] + (i - 1) * 130, 560, 86, MUTE, a * k * ease(lin(t, m3 + 0.5 + i * 0.15, m3 + 0.8 + i * 0.15))) for i in range(3)]
+        s = P(112, 116); tray(cv, xs[0], ys[0], 20, a * en, 5, s, None, int(6 * ease(lin(t, m2 + 0.4, m2 + 1.0)))); k = ease(lin(t, m3, m3 + 0.3)); tray(cv, xs[1], ys[1], 10, a * k, 5, s, rows=2) if VERT else tray(cv, xs[1], ys[1], 10, a * k, 5, s, rows=4)
+        label(cv, '烤多了：要扔掉', xs[0], P(756, 740), P(56, 56), WHITE, a * en, 'sans_black'); label(cv, '烤少了：有人白跑一趟', xs[1], P(1268, 740), P(56, 56), WHITE, a * k, 'sans_black')
+        if VERT: [icon(cv, 'person', CX + (i - 1) * 130, 1152, 92, MUTE, a * k * ease(lin(t, m3 + 0.5 + i * 0.15, m3 + 0.8 + i * 0.15))) for i in range(3)]
+        else: [icon(cv, 'person', xs[1] + (i - 1) * 150, 520, 110, MUTE, a * k * ease(lin(t, m3 + 0.5 + i * 0.15, m3 + 0.8 + i * 0.15))) for i in range(3)]
     if b > 0.003:
         label(cv, '一道预测题，同样三个问题', CX, P(300, 190), P(62, 64), WHITE, b, 'sans_black')
         for i in range(3): yq = P(500 + i * 200, 350 + i * 158); qcard(cv, i, P(80, 420), yq - P(76, 62), P(1000, 1500), yq + P(76, 62), b * ease(lin(t, m4 + 0.15 + i * 0.15, m4 + 0.45 + i * 0.15)), 1.0, P(56, 54))
@@ -83,14 +94,14 @@ def s_g6(cv, t, t0, t1):
     if t < m1 + 2.0: cut(cv, t, [(m1, 'bake_sz', dict(z=(1.02, 1.08)))], m1 + 2.0); lower(cv, ease(lin(t, m1 + 0.15, m1 + 0.45)), '对面，新开了一家'); return
     s0 = m1 + 2.0
     if t < m4:
-        im = road(W, H, 0, 0, P(0.15, 0.10)) if VERT else road(W, H, 0, 0, 0.11); cv[:] = im * 0.55; a = ease(lin(t, s0, s0 + 0.25)); cv *= a; y, xs, R = P(620, 420), P((250, 830), (500, 1420)), P(170, 200); ky = lin(t, s0, m2); c2 = (0.62, 0.72, 0.95)
+        im = road(W, H, 0, 0, P(0.15, 0.10)) if VERT else road(W, H, 0, 0, 0.11); cv[:] = im * 0.55; a = ease(lin(t, s0, s0 + 0.25)); cv *= a; y, xs, R = P(620, 456), P((250, 830), (500, 1420)), P(170, 196); ky = lin(t, s0, m2); c2 = (0.62, 0.72, 0.95)
         L = layer(); [rect(L, xs[0] + R * 1.3 + 40, y + P(240, 250) - 80 + q * 34, xs[1] - R * 1.3 - 40, y + P(240, 250) - 62 + q * 34) for q in range(0)]; 
         for x, k, c, s, l_ in ((xs[0], 1, CRO, '你的店', 1.0), (xs[1], 1, c2, '对面的店', 0.1 + 0.9 * ky)): _shade(cv, x - R, y - R, x + R, y + R + 120, 0.6 * a); ring(cv, x, y, R, (0.5 * (t - s0)) if x == xs[0] else 0.5 * (t - s0) * ky, a, l_, (1, 1, 1, 1), col=c); icon(cv, 'storefront', x, y, R * 0.8, WHITE, a); label(cv, s, x, y + R + P(70, 64), P(50, 52), WHITE, a, 'sans_black')
         for i in range(5):
-            u = ease(lin(t, m2 + 0.2 + i * 0.35, m2 + 1.6 + i * 0.35)); yy = y + P(420, 372); xa, xb = xs[0] + (i - 2) * P(54, 64), xs[1] + (i - 2) * P(54, 64); icon(cv, 'person', xa + (xb - xa) * u, yy - 30 * math.sin(math.pi * u), P(76, 80), WHITE, a * ease(lin(t, m2 - 0.1, m2 + 0.2)))
+            u = ease(lin(t, m2 + 0.2 + i * 0.35, m2 + 1.6 + i * 0.35)); yy = y + P(420, 350); xa, xb = xs[0] + (i - 2) * P(54, 64), xs[1] + (i - 2) * P(54, 64); icon(cv, 'person', xa + (xb - xa) * u, yy - 30 * math.sin(math.pi * u), P(76, 80), WHITE, a * ease(lin(t, m2 - 0.1, m2 + 0.2)))
         k1, k2 = ease(lin(t, WT('g6', '也能摸清') - 0.1, WT('g6', '也能摸清') + 0.3)), ease(lin(t, WT('g6', '就能换一家') - 0.1, WT('g6', '就能换一家') + 0.3)); yk = P(1170, 876)
         if VERT: label(cv, '① 自己做出来：走得通', CX, 1180, 50, TEAL, a * k1, 'sans_black'); label(cv, '② 客户换一家：走得通', CX, 1264, 50, VIO, a * k2, 'sans_black')
-        else: _shade(cv, 260, 180, 1660, 230, 0.6 * a); label(cv, '① 自己做出来：走得通', 540, 170, 48, TEAL, a * k1, 'sans_black'); label(cv, '② 客户换一家：走得通', 1240, 170, 48, VIO, a * k2, 'sans_black')
+        else: _shade(cv, 260, 180, 1660, 230, 0.6 * a); label(cv, '① 自己做出来：走得通', 500, 176, 48, TEAL, a * k1, 'sans_black'); label(cv, '② 客户换一家：走得通', 1420, 176, 48, VIO, a * k2, 'sans_black')
         return
     cut(cv, t, [(m4, 'bk_dough', {}), (WT('g6', '却挡不住') - 0.1, 'bake_max', dict(z=(1.02, 1.08)))], t1); k = WT('g6', '却挡不住') - 0.1; lower(cv, fade(t, m4 + 0.15, k, 0.3, 0.12), '能让老板多赚点钱'); lower(cv, ease(lin(t, k + 0.12, k + 0.4)), '却挡不住别人来开店')
 
@@ -99,7 +110,9 @@ def s_g7(cv, t, t0, t1):
     m1, m2 = WT('g7', '如果你也') - 0.12, WT('g7', '客人想要') - 0.12
     if m1 <= t < m2: cut(cv, t, [(m1, 'diary', dict(off=5.0))], m2); lower(cv, ease(lin(t, m1 + 0.2, m1 + 0.5)), '今天就可以，多记一样东西', size=P(66, 80)); return
     if t >= m2: bgshot(cv, t, 'diary', m2, t1, 0.24, off=8.0); a = ease(lin(t, m2, m2 + 0.25)); big(cv, '客人想要，', CX, P(560, 340), P(120, 128), a, WHITE); big(cv, '你却没有的，', CX, P(730, 510), P(120, 128), a * reveal(t, 'g7', '你却没有的'), WHITE); big(cv, '是什么？', CX, P(900, 680), P(120, 128), a * reveal(t, 'g7', '是什么'), GOLD, GOLDG); return
-    bgshot(cv, t, 'bk_flour', t0, m1, 0.2); a = ease(lin(t, t0, t0 + 0.3)); bx = [P((90, 300, 990, 690), (160, 220, 920, 720)), P((90, 760, 990, 1150), (1000, 220, 1760, 720))]
+    mg = WT('g7', '让你变好') - 0.15
+    if t < mg: cut(cv, t, [(t0, 'bake_ym', dict(z=(1.02, 1.07)))], mg); return
+    bgshot(cv, t, 'bake_ym', t0, m1, 0.24); a = ease(lin(t, mg, mg + 0.25)); bx = [P((90, 300, 990, 690), (160, 220, 920, 720)), P((90, 760, 990, 1150), (1000, 220, 1760, 720))]
     for (x0, y0, x1, y1), s1, s2, c, w, ic in ((bx[0], '让你变好', '的数据', GOLD, '让你变好', 'trending_up'), (bx[1], '让别人追不上', '的数据', TEAL, '和让别人', 'shield')): k = a * reveal(t, 'g7', w); xc = (x0 + x1) / 2; card(cv, x0, y0, x1, y1, mix(c, INK, 0.86), 0.95 * k, c, r=26, w=3, glow=0.4); icon(cv, ic, xc, y0 + P(100, 140), P(110, 130), c, k); label(cv, s1, xc, y0 + P(224, 290), P(72, 74), WHITE, k, 'sans_black'); label(cv, s2, xc, y0 + P(316, 390), P(52, 54), MUTE, k, 'sans_black')
     label(cv, '是两回事', CX, P(1245, 820), P(70, 68), WHITE, a * reveal(t, 'g7', '是两回事'), 'sans_black')
 
@@ -116,12 +129,12 @@ def s_f1(cv, t, t0, t1):
 def s_f2(cv, t, t0, t1):
     m1, m2, m3, m4 = WT('f2', '脸书的') - 0.12, WT('f2', '广告投得准') - 0.12, WT('f2', '二零二一') - 0.12, WT('f2', '一个应用想') - 0.12
     if t < m1: cut(cv, t, [(t0, 'faucet_hand', dict(off=7.2))], m1); lower(cv, ease(lin(t, t0 + 0.2, t0 + 0.5)), '源头，被人关上了', '第一种'); return
-    if t < m2: cut(cv, t, [(m1, 'meta1', dict(z=(1.02, 1.1)))], m2); lower(cv, ease(lin(t, m1 + 0.15, m1 + 0.45)), 'Meta：靠广告赚钱', '脸书的母公司'); return
+    if t < m2: cut(cv, t, [(m1, 'meta1', dict(z=P((1.45, 1.6), (1.8, 2.0))))], m2); lower(cv, ease(lin(t, m1 + 0.15, m1 + 0.45)), 'Meta：靠广告赚钱', '脸书的母公司'); return
     if t < m3:
         bgshot(cv, t, 'ph_cafe', m2, m3, 0.2); a = ease(lin(t, m2, m2 + 0.25)); xs = P((170, 416, 664, 910), (330, 330, 330, 330)); ics = [('shopping_cart', '购物'), ('sports_esports', '游戏'), ('directions_run', '运动'), ('newspaper', '新闻')]; tx, ty = P(CX, 1400), P(950, 440)
         for i, (ic, s) in enumerate(ics): x, y = P(xs[i], 190 + 0 * i + 160), P(400, 200 + i * 165); tile(cv, x, y, P(76, 56), ic, (0.30, 0.42, 0.62), a, 1.0, s, 32) if VERT else (tile(cv, x, y, 56, ic, (0.30, 0.42, 0.62), a, 1.0), label(cv, s, x + 90, y, 38, WHITE, a, 'sans_black', 'l')); A, B = P(((x, y + 160), (tx + (x - tx) * 0.25, ty - 140)), ((x + 220, y), (tx - 190, ty + (y - ty) * 0.3))); path(cv, [A, B], LINE, a, ease(lin(t, m2 + 0.3, m2 + 0.9)), 4, 0); flow(cv, [A, B], t + i * 0.3, GOLD_HI, a * ease(lin(t, m2 + 0.8, m2 + 1.1)), 4, 0.5)
         ring(cv, tx, ty, P(120, 150), 0.5 * t, a, 1.0); label(cv, '广告', tx, ty, P(56, 64), WHITE, a, 'sans_black'); label(cv, '你在别的应用里做了什么', CX, P(1200, 820), P(58, 56), WHITE, a * reveal(t, 'f2', '知道你在别的'), 'sans_black'); return
-    if t < m4: cut(cv, t, [(m3, 'iphone1_b' if VERT else 'ph_desk', dict(z=(1.02, 1.08)))], m4); lower(cv, ease(lin(t, m3 + 0.15, m3 + 0.45)), '苹果改了规则', '2021 年'); return
+    if t < m4: cut(cv, t, [(m3, 'watch_ip', dict(z=P((1.02, 1.08), (1.1, 1.18))))], m4); lower(cv, ease(lin(t, m3 + 0.15, m3 + 0.45)), '苹果改了规则', '2021 年'); return
     bgshot(cv, t, 'ph_blue', m4, t1, 0.26); a = ease(lin(t, m4, m4 + 0.25)); s, k = pop(t, m4 + 0.05); w, h = P(760, 760), P(620, 560); x0, y0 = CX - w / 2, P(420, 200); card(cv, x0, y0, x0 + w, y0 + h, PAPER, k, None, r=44); label(cv, '允许“某个应用”跟踪', CX, y0 + P(110, 100), P(54, 54), INKD, k, 'sans_black', shadow=0); label(cv, '你在其他应用里的活动吗？', CX, y0 + P(188, 176), P(54, 54), INKD, k, 'sans_black', shadow=0); tap = ease(lin(t, WT('f2', '同不同意') - 0.1, WT('f2', '同不同意') + 0.3))
     for i, (s_, c) in enumerate((('要求应用不跟踪', (0.16, 0.42, 0.86)), ('允许', (0.16, 0.42, 0.86)))): yy = y0 + P(290 + i * 140, 262 + i * 124); hh = P(112, 100); card(cv, x0 + 40, yy, x0 + w - 40, yy + hh, mix((0.86, 0.88, 0.92), (0.62, 0.76, 0.98), tap * (i == 0)), k, None, r=24); label(cv, s_, CX, yy + hh / 2, P(48, 46), c, k, 'sans_black', shadow=0)
     label(cv, '自绘示意', CX, y0 + h - P(28, 28), 24, (0.45, 0.48, 0.55), k, 'sans_med', shadow=0); label(cv, '先问你，同不同意', CX, P(1190, 832), P(64, 62), WHITE, a * reveal(t, 'f2', '要先问你'), 'sans_black')
@@ -130,7 +143,9 @@ def s_f2(cv, t, t0, t1):
 def s_f3(cv, t, t0, t1):
     m1 = WT('f3', '数据是它在用') - 0.12
     if t >= m1: cut(cv, t, [(m1, 'faucet_run', dict(off=6.0)), (WT('f3', '水龙头却') - 0.1, 'faucet_off', dict(off=11.2))], t1); lower(cv, ease(lin(t, WT('f3', '水龙头却') + 0.05, WT('f3', '水龙头却') + 0.35)), '水龙头，在别人手里'); return
-    bgshot(cv, t, 'meta1', t0, m1, 0.20); a = ease(lin(t, t0, t0 + 0.3)); label(cv, 'Meta 估计：2022 年少收入', CX, P(520, 320), P(58, 62), WHITE, a * reveal(t, 'f3', '苹果的改动'), 'sans_black'); num(cv, CX, P(740, 500), '100', '亿美元', reveal(t, 'f3', '大约一百亿', 0.35), P(230, 250), P(80, 88), grad=REDG, col=RED, pre='约'); source(cv, 'Meta 财务负责人，2022 年 2 月业绩电话会', a)
+    mm = WT('f3', '苹果的改动') - 0.12
+    if t < mm: cut(cv, t, [(t0, 'meta1', dict(z=P((1.05, 1.0), (1.3, 1.2)), c0=P((0.78, 0.6), (0.80, 0.66))))], mm); lower(cv, ease(lin(t, t0 + 0.25, t0 + 0.55)), '改动，值多少钱？', '2022 年初'); return
+    bgshot(cv, t, 'meta1', t0, m1, 0.20); a = ease(lin(t, mm, mm + 0.25)); label(cv, 'Meta 估计：2022 年少收入', CX, P(520, 320), P(58, 62), WHITE, a * reveal(t, 'f3', '苹果的改动'), 'sans_black'); num(cv, CX, P(740, 500), '100', '亿美元', reveal(t, 'f3', '大约一百亿', 0.35), P(230, 250), P(80, 88), grad=REDG, col=RED, pre='约'); source(cv, 'Meta 财务负责人，2022 年 2 月业绩电话会', a)
 
 
 def s_f4(cv, t, t0, t1):

@@ -14,8 +14,8 @@ def tiers(cv, t, a, ks, on=(1, 1, 1), con=(1, 1, 1), sub=(None, None, None), who
         if sub[i] and not VERT: label(cv, sub[i], x0 + 158 + 8, yc + 42, 30, MUTE, k, 'sans_bold', 'l')
         n = 5 if i < 2 else 1; r_ = P(32, 38); yr = y0 + P(196, h / 2); kk = con[i] * k
         for j in range(n):
-            x = x0 + (70 + j * 96 if VERT else 860 + j * 112); q = ease(clamp(con[i] * 1.6 - j * 0.12)) * k; ring(cv, x, yr, r_, 0.5 * t + j * 0.2, q, 0.4 + 0.6 * on[i], w=6, col=TCOL[i] if i == 2 else (0.62, 0.70, 0.84), head=False)
-        label(cv, who[i], x0 + (70 + n * 96 - 30 if VERT else 860 + n * 112 - 30), yr, P(40, 38), c, kk, 'sans_black', 'l')
+            x = x0 + (70 + j * 96 if VERT else 780 + j * 106); q = ease(clamp(con[i] * 1.6 - j * 0.12)) * k; ring(cv, x, yr, r_, 0.5 * t + j * 0.2, q, 0.4 + 0.6 * on[i], w=6, col=TCOL[i] if i == 2 else (0.62, 0.70, 0.84), head=False)
+        label(cv, who[i], x0 + (70 + n * 96 - 30 if VERT else 780 + n * 106 - 34), yr, P(40, 38), c, kk, 'sans_black', 'l')
 
 
 def s_m1(cv, t, t0, t1):
@@ -125,14 +125,14 @@ def s_m7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = WT('m7', '这个数') - 0.12, WT('m7', '但有一个') - 0.12, WT('m7', '可到了三月') - 0.12, WT('m7', '而三年前') - 0.12, WT('m7', '用户多了') - 0.12
     if t < m2: bgshot(cv, t, 'shibuya', t0, m2, 0.2); a = ease(lin(t, t0, t0 + 0.3)); qcard(cv, 1, P(80, 420), P(500, 320), P(1000, 1500), P(700, 490), a, 1.0, P(60, 66)); label(cv, '两家都没有公布这个数', CX, P(860, 660), P(60, 62), WHITE, a * ease(lin(t, m1, m1 + 0.3)), 'sans_black'); return
     if t < m3: cut(cv, t, [(m2, 'hall', {}), (WT('m7', '每周用Chat') - 0.1, 'shibuya', dict(off=6.0))], m3); k = ease(lin(t, WT('m7', '已经超过') - 0.15, WT('m7', '已经超过') + 0.2)); x, y = P(CX, CX), P(720, 460); _shade(cv, x - P(420, 460), y - 190, x + P(420, 460), y + 160, 0.6 * k); label(cv, '每周用 ChatGPT 的人 · 2026 年 2 月', x, y - P(130, 140), P(44, 46), WHITE, k, 'sans_black'); num(cv, x, y, '9', '亿', k, P(210, 220), P(90, 96), pre='超过'); return
-    deep(cv, t); a = ease(lin(t, m3, m3 + 0.25)); x0, x1 = P(250, 480), P(720, 1240); yb, yt = P(1120, 760), P(420, 250); f = lambda v: yb - (v - 1100) / (1520 - 1100) * (yb - yt); k0 = ease(lin(t, m4, m4 + 0.4)); kl = ease(lin(t, m4 + 0.5, m4 + 2.0)); D = [('Anthropic', None, 1503, ANC), ('xAI', None, 1495, (0.80, 0.82, 0.88)), ('谷歌', 1117, 1494, SKY), ('OpenAI', 1322, 1481, OAC)]
+    deep(cv, t); a = ease(lin(t, m3, m3 + 0.25)); x0, x1 = P(236, 480), P(650, 1240); yb, yt = P(1120, 716), P(420, 250); f = lambda v: yb - (v - 1100) / (1520 - 1100) * (yb - yt); k0 = ease(lin(t, m4, m4 + 0.4)); kl = ease(lin(t, m4 + 0.5, m4 + 2.0)); D = [('Anthropic', None, 1503, ANC), ('xAI', None, 1495, (0.80, 0.82, 0.88)), ('谷歌', 1117, 1494, SKY), ('OpenAI', 1322, 1481, OAC)]
     label(cv, '网友盲选投票排行榜 · 得分', CX, P(280, 160), P(48, 48), WHITE, a, 'sans_black'); L = layer(); line(L, (x0, yt - 50), (x0, yb + 20), 3); line(L, (x1, yt - 50), (x1, yb + 20), 3); stroke_layer(cv, L, LINE, a); label(cv, '2023 年初', x0, yb + P(60, 54), P(38, 38), MUTE, a * k0, 'sans_black'); label(cv, '2026 年 3 月', x1, yb + P(60, 54), P(38, 38), MUTE, a, 'sans_black')
     for i, (nm, v0, v1, c) in enumerate(D):
-        k = a * ease(lin(t, m3 + 0.2 + i * 0.12, m3 + 0.5 + i * 0.12)); ly = yt - P(10, 6) + i * P(76, 70); L = layer(); circle(L, (x1, f(v1)), 11, fill=True); stroke_layer(cv, L, c, k, glow=0.6); path(cv, [(x1 + 18, f(v1)), (x1 + P(46, 60), ly)], c, k * 0.7, 1, 2, 0); label(cv, nm, x1 + P(52, 70), ly, P(36, 42), c, k, 'sans_black', 'l'); label(cv, str(v1), W - P(24, 330), ly, P(36, 42), c, k, 'sans_black', 'r')
+        k = a * ease(lin(t, m3 + 0.2 + i * 0.12, m3 + 0.5 + i * 0.12)); ly = yt - P(10, 6) + i * P(76, 70); L = layer(); circle(L, (x1, f(v1)), 11, fill=True); stroke_layer(cv, L, c, k, glow=0.6); path(cv, [(x1 + 18, f(v1)), (x1 + P(46, 60), ly)], c, k * 0.7, 1, 2, 0); label(cv, nm, x1 + P(52, 70), ly, P(36, 42), c, k, 'sans_black', 'l'); label(cv, str(v1), W - P(24, 250), ly, P(36, 42), c, k, 'sans_black', 'r')
         if v0: L = layer(); circle(L, (x0, f(v0)), 13, fill=True); stroke_layer(cv, L, c, a * k0, glow=0.6); label(cv, nm, x0 - 22, f(v0) - 24, P(36, 42), c, a * k0, 'sans_black', 'r'); label(cv, str(v0), x0 - 22, f(v0) + 22, P(36, 40), c, a * k0, 'sans_black', 'r'); path(cv, [(x0, f(v0)), (x1, f(v1))], c, a * 0.8, kl, 5, 0.5)
     kg = ease(lin(t, m4 + 0.4, m4 + 0.8)) * a; ym = (f(1322) + f(1117)) / 2; L = layer(); gx = x0 + P(48, 60); line(L, (gx, f(1322) + 8), (gx, f(1117) - 8), 4); line(L, (gx - 12, f(1322) + 8), (gx + 12, f(1322) + 8), 4); line(L, (gx - 12, f(1117) - 8), (gx + 12, f(1117) - 8), 4); g_ = _e.GMASK; _e.GMASK = None; stroke_layer(cv, L, GOLD, kg); _e.GMASK = g_
     label(cv, '相差 205 分', x1 - P(24, 40) if VERT else gx + 40, P(ym + 60, ym + 50), P(44, 50), GOLD, kg, 'sans_black', 'r' if VERT else 'l'); label(cv, '相差不到 25 分', x1 + P(30, 70), yt + P(330, 320), P(42, 48), GOLD, a * reveal(t, 'm7', '前后相差'), 'sans_black', 'l')
-    k5 = ease(lin(t, m5, m5 + 0.35)); label(cv, '用户多了这么多，大幅领先却不见了', CX, P(1254, 850), P(54, 50), WHITE, a * k5, 'sans_black'); source(cv, '斯坦福《AI 指数报告 2026》；榜单每天在变，此后名次仍有变动', a)
+    k5 = ease(lin(t, m5, m5 + 0.35)); label(cv, '用户多了这么多，大幅领先却不见了', CX, P(1258, 852), P(54, 50), WHITE, a * k5, 'sans_black'); source(cv, '斯坦福《AI 指数报告 2026》；榜单每天在变，此后名次仍有变动', a)
 
 
 def s_m8(cv, t, t0, t1):
@@ -144,11 +144,12 @@ def s_m8(cv, t, t0, t1):
         kk = (1, ease(lin(t, WT('m8', 'OpenAI也') - 0.1, WT('m8', 'OpenAI也') + 0.25))); y, R = P(620, 420), P(190, 210)
         for x, nm, c, k in ((xs[1], 'Anthropic', ANC, 1), (xs[0], 'OpenAI', OAC, kk[1])): k = k * a * q[0]; ring(cv, x, y, R, 0.45 * t, k, 0.9, col=c); label(cv, nm, x, y, P(54, 60), WHITE, k, 'sans_black'); icon(cv, 'code', x - P(110, 120), y + R + P(84, 74), P(64, 64), c, k); label(cv, '有程序员在用', x - P(72, 76), y + R + P(84, 74), P(42, 44), WHITE, k, 'sans_black', 'l')
     if q[1] > 0.003:
-        b = q[1]; label(cv, '编程工具：谁更热门？', CX, P(290, 176), P(58, 58), WHITE, b, 'sans_black'); xa, xb = P(150, 620), P(930, 1300 + 200); mid = (xa + xb) / 2; label(cv, 'OpenAI', xa, P(400, 270), P(48, 50), OAC, b, 'sans_black', 'l'); label(cv, 'Anthropic', xb, P(400, 270), P(48, 50), ANC, b, 'sans_black', 'r')
+        b = q[1]; label(cv, '编程工具：谁更热门？', CX, P(290, 176), P(58, 58), WHITE, b, 'sans_black'); xa, xb = P(150, 620), P(930, 1300 + 200); mid = (xa + xb) / 2; label(cv, 'OpenAI', xa, P(384, 270), P(48, 50), OAC, b, 'sans_black', 'l'); label(cv, 'Anthropic', xb, P(384, 270), P(48, 50), ANC, b, 'sans_black', 'r')
         for i, (m_, how, pos, s, ts) in enumerate((('4 月以前', '看下载量', 0.42, 'Anthropic 更热门', m3 + 0.7), ('8 月', '看下载量', -0.16, 'OpenAI 小幅反超', m4), ('10 月', '看一份调查', 0.42, 'Anthropic 用得最多', m5))):
-            k = b * ease(lin(t, ts, ts + 0.3)); y = P(530 + i * 230, 380 + i * 150); c = ANC if pos > 0 else OAC; u = eout(lin(t, ts + 0.1, ts + 0.9)); L = layer(); rect(L, xa, y - 9, xb, y + 9, r=9); fill(cv, L, (0.20, 0.23, 0.30), k); xx = mid + (xb - xa) / 2 * pos * u; L = layer(); rect(L, min(mid, xx), y - 9, max(mid, xx), y + 9, r=9); fill(cv, L, c, k); L = layer(); circle(L, (xx, y), P(26, 26), fill=True); stroke_layer(cv, L, c, k, glow=0.8); L = layer(); line(L, (mid, y - 24), (mid, y + 24), 3); g_ = _e.GMASK; _e.GMASK = None; stroke_layer(cv, L, MUTE, k * 0.7); _e.GMASK = g_
+            k = b * ease(lin(t, ts, ts + 0.3)); y = P(566 + i * 230, 380 + i * 150); c = ANC if pos > 0 else OAC; u = eout(lin(t, ts + 0.1, ts + 0.9)); L = layer(); rect(L, xa, y - 9, xb, y + 9, r=9); fill(cv, L, (0.20, 0.23, 0.30), k); xx = mid + (xb - xa) / 2 * pos * u; L = layer(); rect(L, min(mid, xx), y - 9, max(mid, xx), y + 9, r=9); fill(cv, L, c, k); L = layer(); circle(L, (xx, y), P(26, 26), fill=True); stroke_layer(cv, L, c, k, glow=0.8); L = layer(); line(L, (mid, y - 24), (mid, y + 24), 3); g_ = _e.GMASK; _e.GMASK = None; stroke_layer(cv, L, MUTE, k * 0.7); _e.GMASK = g_
             if VERT: label(cv, m_, xa - 14, y - 70, 44, WHITE, k, 'sans_black', 'l'); label(cv, how, xa + 190, y - 68, 32, MUTE, k, 'sans_bold', 'l'); label(cv, s, xb, y - 70, 42, c, k, 'sans_black', 'r')
             else: label(cv, m_, 440, y - 18, 46, WHITE, k, 'sans_black'); label(cv, how, 440, y + 34, 30, MUTE, k, 'sans_bold'); label(cv, s, (xa + xb) / 2, y + 54, 38, c, k, 'sans_black')
+        for i in range(3): y = P(566 + i * 230, 380 + i * 150); L = layer(); rect(L, xa, y - 9, xb, y + 9, r=9); fill(cv, L, (0.20, 0.23, 0.30), b * 0.45 * (1 - ease(lin(t, (m3 + 0.7, m4, m5)[i], (m3 + 0.7, m4, m5)[i] + 0.3))))
         source(cv, 'TechCrunch 2026-08-24、2026-10-28；前两次看下载量，第三次是调查，口径不同', b)
     if q[2] > 0.003: two(cv, t, q[2], y=P(560, 410), R=P(190, 210), spd=0.6); label(cv, '两家的飞轮都在转', CX, P(940, 760), P(64, 62), WHITE, q[2], 'sans_black'); label(cv, '谁也没把谁关在门外', CX, P(1050, 846), P(64, 62), GOLD, q[2] * reveal(t, 'm8', '谁也没把'), 'sans_black')
 
@@ -199,7 +200,7 @@ def s_m12(cv, t, t0, t1):
 
 
 def s_m13(cv, t, t0, t1):
-    m1, m2, m3, m4 = WT('m13', '要等到') - 0.12, WT('m13', '到今天') - 0.12, WT('m13', '数据让它们') - 0.12, WT('m13', '但还没有') - 0.1; deep(cv, t); a = ease(lin(t, t0, t0 + 0.3)); y, R = P(470, 380), P(150, 160); xs = P((300, 780), (620, 1300)); q = seq(t, [m1 + 0.1, m3 + 0.1], 0.36); two(cv, t, a, y=y, R=R, xs=xs, spd=0.45 if t < m3 else 0.75, size=P(54, 60)); oa, ob = P((490, 330), (720, 285)); L = layer(); n = 44
+    m1, m2, m3, m4 = WT('m13', '要等到') - 0.12, WT('m13', '到今天') - 0.12, WT('m13', '数据让它们') - 0.12, WT('m13', '但还没有') - 0.1; deep(cv, t); a = ease(lin(t, t0, t0 + 0.3)); y, R = P(470, 380), P(150, 160); xs = P((300, 780), (620, 1300)); q = seq(t, [m1 + 0.1, m3 + 0.1], 0.36); two(cv, t, a, y=y, R=R, xs=xs, spd=0.45 if t < m3 else 0.75, size=P(46, 48)); oa, ob = P((490, 330), (720, 285)); L = layer(); n = 44
     for i in range(n):                                            # 外圈：“别人追不上”还是虚线
         a0, a1 = i / n * 2 * math.pi + t * 0.05, (i + 0.5) / n * 2 * math.pi + t * 0.05; line(L, (CX + oa * math.cos(a0), y + ob * math.sin(a0)), (CX + oa * math.cos(a1), y + ob * math.sin(a1)), 5)
     stroke_layer(cv, L, GOLD, a * (0.35 + 0.25 * math.sin(t * 2)), glow=0.4); yk = P(930, 735)

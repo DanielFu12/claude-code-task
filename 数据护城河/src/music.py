@@ -117,7 +117,7 @@ SUBS = []   # (t, gain, kind)
 # ─────────────────────────── 时刻表 ───────────────────────────
 TITLE = tl.SE('o5') + 0.55; HITS['title'] = TITLE
 G = lambda lid: grid(tl.S(lid) - BEAT)
-END = tl.SE('z2') + 0.8; HITS['logo'] = END                   # 片尾起点（成片里由 brand/outro.py 接管）
+END = tl.SE('z5') + 0.8; HITS['logo'] = END                   # 片尾起点（成片里由 brand/outro.py 接管）
 LAND = grid(END + 2.25); HITS['logo_land'] = LAND
 BRAND = LAND + 2 * BEAT; HITS['brand'] = BRAND
 SLOGAN = BRAND + 3 * BEAT; HITS['slogan'] = SLOGAN
@@ -179,7 +179,7 @@ def chapter(lid, chord='Dm', boom=0.6):
     return t
 
 
-CHAPKEY = {'a1': '别人愿意', 'b1': '容易搬走吗', 'c1': '钱，', 'g1': '三个问题讲完了', 'f1': '再说回', 'v1': '最后', 'z1': '回到开头'}
+CHAPKEY = {'a1': '真实的反馈', 'b1': '再多一份', 'c1': '别人能不能绕开', 'm1': '两家', 'g1': '面包店', 'f1': '停下来', 'v1': '三个问题', 'z1': '开头的谜题'}
 
 
 def twinkle(t0, t1, n, lo=74, v=46, scale=(0, 3, 5, 7, 10)):
@@ -188,142 +188,163 @@ def twinkle(t0, t1, n, lo=74, v=46, scale=(0, 3, 5, 7, 10)):
         t = t0 + (t1 - t0) * i / max(1, n - 1); p = lo + 12 * (i // 5) + scale[i % 5]; note('celesta', min(p, 96), t, t + 0.7, v - 6 * (i % 2))
 
 
-# 引子 · 十六个应用的手机点亮一个世界（钢片琴，一盏盏灯）；微软那一部始终不亮（下沉）→ 片名最大的重拍
+def chime(items, ps=(74, 77, 81, 86, 89), v=54, dr=66):
+    """列举：每个词一声钢片琴 + 一记轻通鼓"""
+    for k_, (l_, w) in enumerate(items):
+        t = tl.WT(l_, w); note('celesta', ps[k_ % len(ps)], t, t + 1.2, v); drum((41, 43, 45, 47)[k_ % 4], t, dr, 0.2)
+
+
+def spin(t0, t1, prog, v=46):
+    """飞轮转起来：拨弦十六分音符，越转越密越响（四小节一圈）"""
+    n = 0; t = t0
+    while t < t1 - 0.05:
+        u = (t - t0) / (t1 - t0); step = BEAT / (2 if u < 0.35 else 4); c = prog[int((t - t0) / BAR) % len(prog)]; ps = voicing(c, 62, 4) + [voicing(c, 62, 4)[0] + 12]
+        note('harp', ps[(0, 1, 2, 3, 4, 3, 2, 1)[n % 8]], t, t + 0.5, v + 14 * u); t += step; n += 1
+
+
+def fall(t, n=8, v=46):
+    """灯灭 / 掉下来：钢片琴下行"""
+    for i in range(n): note('celesta', (89, 86, 84, 81, 77, 74, 72, 69)[i % 8], t + i * 0.14, t + i * 0.14 + 0.6, v)
+
+
+# 引子 · 小拖车拉着九十九部手机（低音弦缓步、钢片琴一格格点亮）→ 地图由绿变红（下沉）→ 错字改对（轻快）→ 片名最大的重拍
 prO = ['Dm', 'Bb', 'F', 'C']
 note('pad', 38, 0.0, TITLE, 30); ramp('pad', 0.0, 2.0, 30, 100)
 drive(tl.T('o1'), tl.T('o2'), prO, 1, 36)
-hit('sixteen', 'o1', '十六个', 62, 0.3)
-twinkle(tl.WT('o1', '十六个'), tl.WT('o1', '十六个') + 1.4, 8)
-drive(tl.T('o2'), tl.T('o3'), ['F', 'C', 'Dm', 'Bb'], 2, 38)
-twinkle(tl.T('o2') + 0.6, tl.T('o2') + 3.6, 14)
-hit('big', 'o2', '一点四万亿', 80, 0.5)
-drive(tl.T('o3'), tl.T('o5'), ['Dm', 'Gm', 'Bb', 'A'], 2, 38)
-hit('ms', 'o3', '微软', 58); hit('m79', 'o3', '七十九', 68, 0.35)
-hit('m75', 'o4', '七十五', 80, 0.55); timp(HITS['m75'], 34, 92)
-hit('gone', 'o4', '打了水漂', 64); hit('few', 'o4', '用户太少', 68, 0.3)
+hit('ph99', 'o1', '九十九', 66, 0.35); twinkle(tl.WT('o1', '九十九'), tl.WT('o1', '九十九') + 1.5, 10)
+drive(tl.T('o2'), tl.T('o3'), ['Dm', 'Gm', 'Bb', 'A'], 2, 38)
+hit('red', 'o2', '变成了红色', 78, 0.5); fall(HITS['red'] + 0.1, 6); hit('wrong', 'o2', '看错', 72, 0.4)
+drive(tl.T('o3'), tl.T('o4'), ['F', 'C', 'Dm', 'Bb'], 1, 38)
+hit('typo', 'o3', '打错字', 58); hit('guess', 'o3', '猜到', 62); twinkle(tl.WT('o3', '猜到'), tl.WT('o3', '猜到') + 0.9, 6)
+drive(tl.T('o4'), tl.T('o5'), ['Dm', 'Gm', 'Bb', 'A'], 2, 38)
+hit('better', 'o4', '越来越准', 62, 0.3); hit('worse', 'o4', '反而错', 76, 0.45)
 drive(tl.T('o5'), TITLE - 2 * BAR, ['F', 'C', 'Dm', 'Bb'], 2, 40)
-twinkle(tl.T('o5') + 0.2, tl.WT('o5', '变成了') + 0.7, 10)
-hit('cold', 'o5', '冷冷清清', 64, 0.3); hit('how', 'o5', '一件产品', 74, 0.4)
+hit('ai2', 'o5', 'OpenAI', 60); hit('ask', 'o5', '数据越多，AI', 76, 0.45)
 riser(TITLE, 2)
 timp(TITLE, 38, 112, roll=0.6); SUBS.append((TITLE, 1.1, 'boom')); stab(TITLE, 'Dm', 92)
 for p in voicing('Dm', 50, 4): note('slow', p, TITLE, G('p1'), 48)
 
-# 01 世界，是别人造出来的：录像机大战（稳步推进）→ 标准 → 生态 → 乐视（音色变暗、下沉）→ 三个问题
+# 01 刷题要对答案（稳步推进）→ 飞轮一段段接上、转起来（竖琴越转越密）→ 三个问题
 P1 = G('p1'); prP = ['F', 'C', 'Dm', 'Bb']
 pad(P1, G('a1'), prP, 34, name='strings', bassname='bass', bv=36)
-drive(P1, tl.T('p3'), prP, 1, 36)
-drive(tl.T('p3'), tl.T('p6'), ['Dm', 'Gm', 'Bb', 'A'], 2, 38)
-drive(tl.T('p6'), tl.T('p9'), prP, 1, 38)
-drive(tl.T('p9'), G('a1') - 2 * BAR, ['Dm', 'Gm', 'Bb', 'A'], 2, 36)
-for k_, w in enumerate(('应用', '配件', '各种服务')): t = tl.WT('p1', w); HITS['part%d' % k_] = t; note('celesta', (74, 77, 81)[k_], t, t + 1.2, 52)
-hit('comp', 'p2', '互补品', 66, 0.3); twinkle(tl.WT('p2', '互补品越多') - 0.1, tl.WT('p2', '互补品越多') + 2.1, 10)
-hit('beta', 'p3', '一九七五', 60); hit('vhs', 'p3', '第二年', 60)
-hit('forty', 'p4', '四十', 74, 0.4); hit('ten', 'p4', '十来', 60)
-for k_, w in enumerate(('厂家多了', '录像机就多', '就多进', '就更愿意')): t = tl.WT('p5', w); HITS['loop%d' % k_] = t; drum((41, 43, 45, 47)[k_], t, 64, 0.2); note('pizz', (62, 65, 69, 74)[k_], t, t + 0.5, 56)
-hit('sony', 'p5', '也开始', 72, 0.4)
-hit('std', 'p6', '标准', 64); hit('eco', 'p6', '这就是生态', 78, 0.5); stab(HITS['eco'], 'F', 66)
-hit('bring', 'p7', '人带来东西', 62)
-hit('others', 'p8', '而是看', 68, 0.35)
-for k_, w in enumerate(('视频', '电视', '手机', '体育', '汽车')): t = tl.WT('p9', w); drum((41, 43, 41, 43, 45)[k_], t, 56, 0.15)
-hit('seven', 'p9', '七个', 66, 0.3)
-hit('huafan', 'p10', '没有形成', 70, 0.35); hit('delist', 'p10', '摘牌', 80, 0.55); timp(HITS['delist'], 34, 92)
-hit('spread', 'p10', '那是摊子大', 74, 0.4)
-for k_, key in enumerate(('别人愿意', '造好的东西', '钱，')): t = tl.WT('p11', key); HITS['ask%d' % k_] = t; note('celesta', (74, 77, 81)[k_], t, t + 1.4, 58); drum(45 + 2 * k_, t, 70, 0.2)
+drive(P1, tl.T('p3'), prP, 1, 36); drive(tl.T('p3'), tl.T('p5'), ['Dm', 'Bb', 'F', 'C'], 2, 38); drive(tl.T('p5'), G('a1') - 2 * BAR, prP, 2, 38)
+hit('check', 'p1', '对答案', 70, 0.35); hit('wrong2', 'p2', '还是错', 66, 0.3); hit('know', 'p2', '才知道', 60)
+hit('fb', 'p3', '就叫反馈', 78, 0.5); stab(HITS['fb'], 'F', 64)
+hit('magic', 'p4', '魔力', 72, 0.4)
+chime((('p5', '有人用'), ('p5', '留下反馈'), ('p5', '把产品改好'), ('p5', '来的人更多')), (62 + 12, 77, 81, 86)); spin(tl.WT('p5', '一圈推着'), tl.SE('p5') + 0.4, prP, 44)
+hit('fly', 'p5', '数据飞轮', 84, 0.55); stab(HITS['fly'], 'Bb', 70)
+hit('moat', 'p6', '才算护城河', 72, 0.4); chime((('p6', '前两个'), ('p6', '第三个')))
 riser(G('a1'), 2)
 
-# 02 别人愿意来造吗：算账（拨弦如硬币）→ 微软点不亮（下行）→ Unity（更紧）
-A1 = G('a1'); prA = ['Dm', 'Bb', 'F', 'C']
+# 02 第一问：短视频（轻快点按）→ 流感（弦乐转暗，越估越高）→ 答案没拿来对（下沉）→ 小拖车再出现（带一点幽默的拨弦）
+A1 = G('a1'); prA = ['Dm', 'Bb', 'F', 'C']; prA2 = ['Dm', 'Gm', 'Bb', 'A']
 pad(A1, G('b1'), prA, 34, name='strings', bassname='bass', bv=38)
-drive(A1, tl.T('a5'), prA, 2, 38); drive(tl.T('a5'), G('b1') - 2 * BAR, ['Dm', 'Gm', 'Bb', 'A'], 2, 40)
+drive(A1, tl.T('a3'), prA, 2, 38); drive(tl.T('a3'), tl.T('a6'), prA2, 2, 40); drive(tl.T('a6'), tl.T('a9'), prA2, 1, 38); drive(tl.T('a9'), G('b1') - 2 * BAR, prA, 2, 38)
 chapter('a1', 'Dm')
-hit('biz', 'a1', '做生意', 60)
-hit('p90', 'a2', '九成以上', 74, 0.4)
-tc = tl.WT('a2', '别人有钱赚')
-for i in range(6): note('pizz', (74, 77, 79, 81, 84, 86)[i], tc + i * 0.1, tc + i * 0.1 + 0.4, 48)
-hit('late', 'a3', '两年多', 62); hit('less', 'a3', '用户少', 66, 0.3); hit('less2', 'a3', '应用少', 66, 0.3)
-hit('money', 'a4', '花钱', 58); hit('cant', 'a4', '造不出', 72, 0.4)
-hit('unity', 'a5', '它突然宣布', 62); hit('fee', 'a5', '开发者就要', 76, 0.45)
-hit('ceo', 'a6', '首席执行官', 66, 0.35); hit('cancel', 'a6', '彻底取消', 72, 0.4)
-for k_, (l_, w) in enumerate((('a7', '别人在你'), ('a7', '你定的规矩'))): t = tl.WT(l_, w); note('celesta', (74, 77)[k_], t, t + 1.2, 54); drum(45, t, 60, 0.2)
+twinkle(tl.WT('a2', '上百个回答') - 0.2, tl.WT('a2', '上百个回答') + 1.6, 14, lo=77); hit('fit', 'a2', '正好对得上', 66, 0.3)
+hit('gft', 'a3', '二零零八', 60); hit('q50', 'a4', '五千万', 64, 0.3); hit('dbl', 'a4', '两倍', 80, 0.55); timp(HITS['dbl'], 34, 92)
+hit('w100', 'a5', '有一百周', 78, 0.5)
+hit('real', 'a6', '真的得了', 70, 0.35); hit('cal', 'a7', '不断校准', 64, 0.3); hit('never', 'a8', '却没有', 72, 0.4); fall(tl.WT('a8', '不再公开'), 7)
+hit('slow', 'a9', '手机慢慢挪', 58); hit('jam', 'a9', '车堵', 68, 0.3)
+for k_, w in enumerate(('汽车和', '摩托车', '小拖车')): t = tl.WT('a9', w); note('pizz', (69, 72, 65)[k_], t, t + 0.5, 60); note('pizz', (76, 79, 60)[k_], t + 0.16, t + 0.6, 54)
+chime((('a10', '不是数据'), ('a10', '有没有人告诉')))
 riser(G('b1'), 2)
 
-# 03 容易搬走吗：搬家（拨弦流动）→ CUDA 一层层垒高（低音弦 + 太鼓）→ 开了一条缝
-B1 = G('b1'); prB = ['Dm', 'C', 'Bb', 'A']
+# 03 第二问：多一份的用处越来越小（拨弦由密到疏）→ 过期、少见两个例外（亮一点）→ 法庭上的争论（低音弦对峙）
+B1 = G('b1'); prB = ['Dm', 'C', 'Bb', 'A']; prB2 = ['Gm', 'Dm', 'Bb', 'A']
 pad(B1, G('c1'), prB, 34, name='strings', bassname='bass', bv=38)
-drive(B1, tl.T('b4'), prB, 1, 38); drive(tl.T('b4'), tl.T('b8'), ['Dm', 'Gm', 'Bb', 'C'], 2, 40); drive(tl.T('b8'), G('c1') - 2 * BAR, prB, 2, 38)
+drive(B1, tl.T('b3'), prB, 1, 38); drive(tl.T('b3'), tl.T('b5'), prB, 2, 38); drive(tl.T('b5'), tl.T('b7'), ['F', 'C', 'Dm', 'Bb'], 2, 40); drive(tl.T('b7'), G('c1') - 2 * BAR, prB2, 2, 40)
 chapter('b1', 'Dm')
-hit('rebuy', 'b2', '一般要重新买', 60); hit('no', 'b3', '他是不会答应', 72, 0.4)
-hit('cuda', 'b4', '库达', 70, 0.35); hit('only', 'b4', '不过', 60)
-hit('far', 'b5', '远远甩开', 74, 0.4)
-for k_, w in enumerate(('程序库', '教程', '会用它的人')): t = tl.WT('b6', w); HITS['layer%d' % k_] = t; note('taiko', (41, 43, 45)[k_], t, t + 0.4, 78); note('cello', (38, 41, 45)[k_], t, t + 0.8, 62)
-twinkle(tl.WT('b6', '一年比一年'), tl.WT('b6', '一年比一年') + 1.2, 8)
-hit('dev', 'b7', '一千一百万', 80, 0.5); hit('strong', 'b7', '芯片本身够强', 60)
-hit('proton', 'b8', '就能在', 66, 0.3); hit('p90b', 'b9', '将近九成', 74, 0.4); hit('crack', 'b9', '可这道门', 62, 0.3)
-hit('amd', 'b10', '对手', 60); hit('tpu', 'b10', '就能在谷歌', 70, 0.35)
-for k_, w in enumerate(('换个地方', '有没有人')): t = tl.WT('b11', w); note('celesta', (74, 77)[k_], t, t + 1.2, 54); drum(45, t, 60, 0.2)
+hit('noone', 'b2', '几乎没什么用', 60); hit('knew', 'b2', '知道”。', 70, 0.35)
+td = tl.WT('b3', '越往后'); [note('pizz', (86, 84, 81, 79, 77, 76, 75, 74)[i], td + 0.16 * i ** 1.35, td + 0.16 * i ** 1.35 + 0.4, 58 - 4 * i) for i in range(8)]
+hit('dim', 'b3', '边际递减', 76, 0.45)
+hit('amz', 'b4', '越来越小', 62, 0.3); hit('flat', 'b4', '基本没有', 66, 0.3)
+hit('expire', 'b5', '会过期', 68, 0.35); hit('amap', 'b5', '三点七亿', 80, 0.5); stab(HITS['amap'], 'F', 62)
+hit('rare', 'b6', '很少见', 64, 0.3); hit('p93', 'b6', '百分之九十三', 82, 0.55); timp(HITS['p93'], 34, 90)
+hit('p29', 'b7', '百分之二点九', 80, 0.5); hit('judge', 'b8', '没有被说服', 74, 0.45)
+hit('half', 'b9', '砍掉一半', 80, 0.5); chime((('b9', '变差很多'), ('b9', '几乎不变')))
 riser(G('c1'), 2)
 
-# 04 钱留在谁手里：IBM（铜管，辉煌）→ 份额下滑（低沉）→ 绕不开的那两块
+# 04 第三问：两条路 → 棋盘（落子般的拨弦）→ 一百比零（最响）→ 被绕开（下沉）
 C1 = G('c1'); prC = ['Gm', 'Dm', 'Bb', 'A']
-pad(C1, G('g1'), prC, 34, name='strings', bassname='bass', bv=38)
-drive(C1, G('g1') - 2 * BAR, prC, 2, 38)
+pad(C1, G('m1'), prC, 34, name='strings', bassname='bass', bv=38)
+drive(C1, tl.T('c3'), prC, 2, 38); drive(tl.T('c3'), tl.T('c4'), ['Dm', 'F', 'Gm', 'A'], 2, 42); drive(tl.T('c4'), G('m1') - 2 * BAR, prC, 2, 38)
 chapter('c1', 'Gm')
-hit('ibm', 'c1', 'IBM', 64); hit('intel', 'c2', '处理器', 62); hit('msft', 'c2', '操作系统', 62)
-stab(tl.WT('c3', '成了行业标准'), 'Bb', 64); hit('right', 'c3', '保留了一项权利', 66, 0.3); hit('clone', 'c3', '拿过来', 70, 0.35)
-hit('two', 'c4', '两成左右', 80, 0.55); timp(HITS['two'], 34, 90); hit('sold', 'c4', '卖给了', 66, 0.3)
-hit('stdwin', 'c5', '标准赢了', 70, 0.35); hit('must', 'c5', '真正绕不开', 74, 0.4)
-hit('keep', 'c6', '握在自己手里', 70, 0.35)
-for k_, w in enumerate(('哪一块', '在不在你')): t = tl.WT('c7', w); note('celesta', (74, 77)[k_], t, t + 1.2, 54); drum(45, t, 60, 0.2)
+chime((('c1', '不用你的数据'), ('c1', '客户直接换')))
+hit('ag', 'c2', '四比一', 72, 0.4)
+for i, dt in enumerate((0, 0.42, 0.95, 1.3, 1.85, 2.3)): note('pizz', (62, 69, 65, 72, 67, 74)[i], tl.WT('c2', '看人类') + dt, tl.WT('c2', '看人类') + dt + 0.3, 56)
+hit('zero0', 'c3', '一盘人类', 70, 0.35); spin(tl.WT('c3', '自己跟自己'), tl.WT('c3', '一百比零') - 0.2, ['Dm', 'F', 'Gm', 'A'], 42)
+hit('h100', 'c3', '一百比零', 92, 0.75); timp(HITS['h100'], 34, 96); stab(HITS['h100'], 'Dm', 82)
+hit('byp', 'c4', '被绕开', 72, 0.4); hit('ppl', 'c4', '真实的人', 60)
+hit('sw', 'c5', '直接换一家', 66, 0.3); hit('weak', 'c5', '都会变得', 68, 0.35)
+riser(G('m1'), 2)
+
+# 05 OpenAI 和 Anthropic：三种数据一层层数过来 → 三问逐条检验（每问一记重拍）→ 你追我赶（两条旋律交替）→ 答案（收住，不判输赢）
+M1 = G('m1'); prM = ['Dm', 'Bb', 'F', 'C']; prM2 = ['Dm', 'Gm', 'Bb', 'A']; prM3 = ['F', 'C', 'Bb', 'C']
+pad(M1, G('g1'), prM, 34, name='strings', bassname='bass', bv=38)
+drive(M1, tl.T('m2'), prM, 2, 40); drive(tl.T('m2'), tl.T('m4'), prM, 1, 38); drive(tl.T('m4'), tl.T('m6'), prM3, 2, 38)
+drive(tl.T('m6'), tl.T('m7'), prM2, 2, 40); drive(tl.T('m7'), tl.T('m8'), prM, 2, 40); drive(tl.T('m8'), tl.T('m10'), prM2, 2, 40); drive(tl.T('m10'), tl.T('m12'), ['Gm', 'Dm', 'Bb', 'A'], 2, 38); drive(tl.T('m12'), G('g1') - 2 * BAR, prM, 2, 42)
+chapter('m1', 'Dm')
+hit('u12', 'm1', '十二亿', 72, 0.4); hit('isit', 'm1', '是不是它的护城河', 78, 0.45)
+for k_, (l_, w) in enumerate((('m2', '第一种'), ('m3', '第二种'), ('m4', '第三种'))): t = tl.WT(l_, w); HITS['kind%d' % k_] = t; note('taiko', (41, 43, 45)[k_], t, t + 0.4, 80); note('celesta', (74, 77, 81)[k_], t, t + 1.2, 56); note('cello', (38, 41, 45)[k_], t, t + 0.9, 62)
+hit('pass', 'm3', '当场就知道', 60); spin(tl.WT('m4', '形成一个反馈'), tl.SE('m4') + 0.3, prM3, 44); hit('fly2', 'm4', '数据飞轮', 74, 0.4)
+hit('only3', 'm5', '只有第三种', 76, 0.45)
+for k_, (l_, w) in enumerate((('m6', '第一问'), ('m7', '第二问'), ('m8', '第三问'))): t = tl.WT(l_, w); HITS['mq%d' % k_] = t; timp(t, 38, 78); note('celesta', (74, 77, 81)[k_], t, t + 1.4, 58); SUBS.append((t, 0.35, 'boom'))
+hit('try', 'm6', '一试就知道', 60); hit('please', 'm6', '特别爱讨好', 74, 0.4); fall(tl.WT('m6', '开始撤回'), 6); hit('neq', 'm6', '不等于', 74, 0.4)
+hit('u9', 'm7', '超过九亿', 72, 0.4); hit('gap25', 'm7', '不到二十五分', 74, 0.4); hit('gap200', 'm7', '两百多分', 76, 0.45); hit('lost', 'm7', '却不见了', 72, 0.4)
+for k_, w in enumerate(('Anthropic的更', '小幅反超', '还是Anthropic')): t = tl.WT('m8', w); note('pizz', (69, 74, 69)[k_], t, t + 0.4, 62); note('pizz', (74, 79, 74)[k_], t + 0.15, t + 0.6, 58); drum((43, 45, 43)[k_], t, 64, 0.2)
+hit('chase', 'm8', '两家的飞轮', 72, 0.4)
+hit('entp', 'm9', '默认不', 66, 0.3); hit('dist', 'm10', '这叫蒸馏', 76, 0.45); hit('copy', 'm10', '直接抄走', 70, 0.35)
+hit('msft', 'm11', '也加上了', 64, 0.3); hit('turn', 'm11', '转向对手', 74, 0.4)
+hit('ans', 'm12', '重要原因', 72, 0.4); hit('own3', 'm12', '第三种最独特', 62); hit('nolead', 'm12', '也没有让它', 68, 0.35)
+chime((('m13', '对手攒不出来'), ('m13', '也抄不走'), ('m13', '舍不得换')), (74, 77, 81), 56, 68)
+hit('notyet', 'm13', '都还没有证明', 78, 0.5); hit('m_end', 'm13', '还没有让别人', 80, 0.5); stab(HITS['m_end'], 'Bb', 68)
 riser(G('g1'), 2)
 
-# 05 一张点餐码：明亮、生活气（F 大调，level 1）→ 十年前的这一天（一亮）→ 三问再走一遍
+# 06 楼下的面包店：明亮、生活气（F 大调，拨弦）→ 小本子 → 小小的飞轮 → 对面开店
 G1 = G('g1'); prG = ['F', 'C', 'Dm', 'Bb']
 pad(G1, G('f1'), prG, 34, name='strings', bassname='bass', bv=36)
 drive(G1, tl.T('g3'), prG, 1, 36); drive(tl.T('g3'), tl.T('g6'), prG, 2, 36); drive(tl.T('g6'), G('f1') - 2 * BAR, ['Dm', 'Bb', 'F', 'C'], 2, 38)
 chapter('g1', 'F', 0.4)
-tq = hit('scan', 'g1', '菜单就出来', 0)
-for i in range(4): note('celesta', (77, 81, 84, 89)[i], tq + i * 0.07, tq + i * 0.07 + 0.6, 48)
-hit('mini', 'g2', '小程序正式上线', 64); hit('ten_y', 'g2', '正好十年', 70, 0.35); hit('iph', 'g2', '第一代', 78, 0.5); stab(HITS['iph'], 'F', 68)
-for k_, w in enumerate(('来吃饭的', '不用教', '忙的时候')): t = tl.WT('g3', w); note('pizz', (69, 72, 77)[k_], t, t + 0.5, 56)
-twinkle(tl.WT('g3', '微信自己'), tl.WT('g3', '大多是'), 14, lo=77)
-hit('stay', 'g4', '人不一定', 70, 0.35); hit('here', 'g4', '人还在', 66, 0.3)
-hit('mostly', 'g5', '绝大部分', 60); hit('sum', 'g5', '加在一起', 72, 0.4)
-hit('leeco', 'g6', '乐视', 58); hit('door', 'g6', '再把门打开', 66, 0.3); hit('diff', 'g6', '差别', 68, 0.35)
-hit('leave', 'g7', '离开这里', 76, 0.45)
+for k_, (l_, w) in enumerate((('g1', '烤多了'), ('g1', '烤少了'))): t = tl.WT(l_, w); note('pizz', (77, 69)[k_], t, t + 0.5, 60); note('pizz', (81, 65)[k_], t + 0.14, t + 0.6, 54)
+hit('miss', 'g2', '不记空手', 68, 0.35)
+hit('sold', 'g3', '一卖光', 66, 0.3); chime((('g3', '几点卖光'), ('g3', '后来还有')), (77, 81)); hit('note', 'g3', '就是答案', 74, 0.4)
+hit('school', 'g4', '新学校', 68, 0.35)
+spin(tl.WT('g5', '烤得准'), tl.SE('g5') + 0.3, prG, 42); hit('small', 'g5', '小小的飞轮', 70, 0.35)
+chime((('g6', '对面新开'), ('g6', '而客人过')), (74, 77)); hit('both', 'g6', '都走得通', 70, 0.35); hit('stop', 'g6', '却挡不住', 74, 0.4)
+hit('two', 'g7', '是两回事', 76, 0.45)
 riser(G('f1'), 2)
 
-# 06 世界也会变：转暗，灯一盏盏灭（钢片琴下行）→ 人群换地方 → 规矩被改
+# 07 飞轮也会停：转暗，三次停转（每次一记低沉的重拍 + 下行）
 F1 = G('f1'); prF = ['Dm', 'Gm', 'Bb', 'A']
 pad(F1, G('v1'), prF, 34, name='strings', bassname='bass', bv=38)
 drive(F1, G('v1') - 2 * BAR, prF, 2, 38)
 chapter('f1', 'Dm', 0.4)
-td = tl.WT('f1', '生态明天')
-for i in range(8): note('celesta', (89, 86, 84, 81, 77, 74, 72, 69)[i], td + i * 0.16, td + i * 0.16 + 0.6, 46)
-hit('move', 'f2', '大家换了', 62); hit('zero', 'f2', '几乎要从零', 76, 0.45)
-hit('rule', 'f3', '规矩被改了', 62); hit('usbc', 'f3', '充电接口', 70, 0.35); hit('shared', 'f3', '变成了', 66, 0.3)
-hit('yday', 'f4', '也不会', 74, 0.45)
+for k_, (l_, w) in enumerate((('f2', '第一种'), ('f4', '第二种'), ('f5', '第三种'))): t = tl.WT(l_, w); HITS['stop%d' % k_] = t; timp(t, 36, 78); note('taiko', 41, t, t + 0.4, 76); SUBS.append((t, 0.35, 'boom'))
+hit('asku', 'f2', '同不同意', 66, 0.3); hit('b10', 'f3', '一百亿', 82, 0.55); timp(HITS['b10'], 34, 90); fall(tl.WT('f3', '水龙头却'), 6)
+hit('y17', 'f4', '十七年', 78, 0.5); hit('share', 'f4', '提供给', 68, 0.35)
+hit('llm', 'f5', '并没有用到', 72, 0.4); hit('reval', 'f5', '重新算', 74, 0.4)
 riser(G('v1'), 2)
 
-# 07 验证清单：level 2，三问三声 + 三个风险 + 一句提醒
+# 08 验证清单：level 2，三问三声 + 三个风险
 V1 = G('v1'); prK = ['F', 'C', 'Bb', 'C']
 pad(V1, G('z1'), prK, 34, name='strings', bassname='bass', bv=36)
 drive(V1, G('z1') - 2 * BAR, prK, 2, 36)
 chapter('v1', 'F', 0.4)
 for k_, lid in enumerate(('v2', 'v3', 'v4')): t = tl.T(lid); HITS['check%d' % k_] = t; note('celesta', (74, 76, 77)[k_], t, t + 1.2, 54); drum(45, t, 64, 0.2)
-for k_, w in enumerate(('用户会不会', '规矩会不会', '自己会不会')): t = tl.WT('v5', w); HITS['risk%d' % k_] = t; drum((43, 41, 45)[k_], t, 66, 0.2)
-hit('mind', 'v6', '离开这里', 70, 0.35)
+for k_, w in enumerate(('数据的源头', '法院会不会', '用户会不会')): t = tl.WT('v5', w); HITS['risk%d' % k_] = t; drum((43, 41, 45)[k_], t, 66, 0.2)
 riser(G('z1'), 2)
 
-# 08 答案：转 D 大调，灯全亮，level 3 推到最高点；最后一句最大的重拍
+# 09 答案：转 D 大调，飞轮全亮，level 3 推到最高点；最后一句最大的重拍
 Z1 = G('z1'); prZ = ['D', 'Bm', 'G', 'A']
-pad(Z1, END, prZ, 50, name='strings'); arp(Z1, END, prZ, 44, lo=62, step=BEAT / 4)
-drive(Z1, END, prZ, 3, 40)
+pad(Z1, END, prZ, 48, name='strings'); arp(Z1, END, prZ, 42, lo=62, step=BEAT / 4)
+drive(Z1, tl.T('z3'), prZ, 2, 38); drive(tl.T('z3'), END, prZ, 3, 40)
 chapter('z1', 'D', 0.5)
-hit('let', 'z1', '而是让', 68, 0.35); twinkle(tl.WT('z1', '而是让') + 0.2, tl.WT('z1', '东西越多') + 3.0, 20, lo=74, scale=(0, 4, 7, 9, 12))
-hit('noteq', 'z2', '不等于', 70, 0.35)
-for k_, w in enumerate(('别人愿意', '造好的东西', '最绕不开')):
-    t = tl.WT('z2', w); HITS['cond%d' % k_] = t; drum(45 + 2 * k_, t, 66, 0.2); note('celesta', (74, 78, 81)[k_], t, t + 1.2, 56)
-t_last = hit('last', 'z2', '才是护城河', 110, 1.0)
+twinkle(tl.WT('z1', '错的后面'), tl.WT('z1', '错的后面') + 1.8, 10, lo=74, scale=(0, 4, 7, 9, 12)); hit('noc', 'z2', '其实没有车', 68, 0.35)
+hit('no', 'z3', '不一定', 82, 0.55); hit('qa', 'z3', '反馈才是答案', 80, 0.5); stab(HITS['qa'], 'D', 74); hit('chs', 'z3', '追不追得上', 66, 0.3)
+hit('ruler', 'z4', '同一把尺子', 70, 0.35); chime((('z4', '有没有答案'), ('z4', '别人是不是')), (74, 78))
+chime((('z5', '更好的产品'), ('z5', '绕不开你')), (78, 81), 58, 70)
+t_last = hit('last', 'z5', '才是护城河', 110, 1.0)
 for p in voicing('D', 62, 4): note('choir', p, t_last, END + 0.3, 58)
 stab(t_last, 'D', 96)
 for p in voicing('D', 50, 4): note('slow', p, END, TOTAL, 40)

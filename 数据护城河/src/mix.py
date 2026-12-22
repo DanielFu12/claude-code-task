@@ -61,7 +61,9 @@ L = meter.integrated_loudness(mix); mix *= 10 ** ((-14.0 - L) / 20)
 from scipy.ndimage import minimum_filter1d
 lim = 10 ** (-1.2 / 20)
 for _ in range(3):
-    up = resample_poly(mix, 4, 1, axis=0); pk = np.abs(up).reshape(-1, 4, 2).max((1, 2))[:N]
+    pk = np.empty(N); B = 60 * SR; PADS = 4096   # 分段过采样，省内存（整条一次算要好几 GB）
+    for b0 in range(0, N, B):
+        lo, hi = max(0, b0 - PADS), min(N, b0 + B + PADS); up = np.abs(resample_poly(mix[lo:hi], 4, 1, axis=0)).reshape(-1, 4, 2).max((1, 2)); b1 = min(N, b0 + B); pk[b0:b1] = up[b0 - lo:b1 - lo]
     if pk.max() <= lim: break
     g = np.minimum(1, lim / np.maximum(pk, 1e-9)) ** 1.05
     g = minimum_filter1d(g, 240); g = np.convolve(g, np.ones(240) / 240, 'same')

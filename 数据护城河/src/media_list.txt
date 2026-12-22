@@ -38,3 +38,5 @@ bake_max=Maxlove at Yiteng Shangdu 20240426170957.jpg
 bake_xm=Xiamen Lianhua South Road Ausland Bakery.jpg
 bake_jh=嘉华饼屋光华街店 - 2025-05-16.jpg
 bake_ym=Yamazaki Bakery at Suzhou Center-20220709.jpg
+meta1=Meta Platforms Headquarters Menlo Park California.jpg
+meta2=Facebook Headquarters Menlo Park.jpg
