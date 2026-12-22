@@ -7,4 +7,4 @@ CAPS = dict(ber_low='柏林街道航拍（示意）· Mixkit', ber_sky='柏林�
             watch_ip='iPhone 13 Pro，SimonWaldherr' + WC, meta1='Meta 总部，LPS.1' + WC, ms_92='微软总部，Coolcaesar' + WC, g_mapcar='谷歌地图街景车，The Pancake of Heaven!' + WC)
 CAPS = {k: v for k, v in CAPS.items() if v}
 FOC = dict(ph_type=dict(v=(0.34, 0.5)), ph_night=dict(v=(0.62, 0.5)), g_mapcar=dict(h=(0.5, 0.22)), lee2=dict(fit=not __import__('os').environ.get('ORIENT') != 'h', x=0.5), altman2=dict(p=(0.5, 0.40)), amodei1=dict(p=(0.44, 0.45)), court1=dict(h=(0.5, 0.62)), go_old=dict(h=(0.5, 0.35)), meta1=dict(v=(0.93, 0.72), h=(0.99, 0.80)), watch_ip=dict(v=(0.72, 0.42), h=(0.55, 0.42)), bk_shop=dict(v=(0.22, 0.5)), bk_split=dict(v=(0.25, 0.5)), bake_xm=dict(v=(0.5, 0.75), h=(0.5, 0.88)), cdc1=dict(v=(0.30, 0.5)), g_logo1=dict(v=(0.36, 0.5)), ms_92=dict(v=(0.30, 0.6)))
-OFF = dict(code_v=4.5, code_v2=0.0)
+OFF = dict(code_v=2.9, code_v2=0.0)

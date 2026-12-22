@@ -131,8 +131,8 @@ def s_m7(cv, t, t0, t1):
         k = a * ease(lin(t, m3 + 0.2 + i * 0.12, m3 + 0.5 + i * 0.12)); ly = yt - P(10, 6) + i * P(76, 70); L = layer(); circle(L, (x1, f(v1)), 11, fill=True); stroke_layer(cv, L, c, k, glow=0.6); path(cv, [(x1 + 18, f(v1)), (x1 + P(46, 60), ly)], c, k * 0.7, 1, 2, 0); label(cv, nm, x1 + P(52, 70), ly, P(36, 42), c, k, 'sans_black', 'l'); label(cv, str(v1), W - P(24, 250), ly, P(36, 42), c, k, 'sans_black', 'r')
         if v0: L = layer(); circle(L, (x0, f(v0)), 13, fill=True); stroke_layer(cv, L, c, a * k0, glow=0.6); label(cv, nm, x0 - 22, f(v0) - 24, P(36, 42), c, a * k0, 'sans_black', 'r'); label(cv, str(v0), x0 - 22, f(v0) + 22, P(36, 40), c, a * k0, 'sans_black', 'r'); path(cv, [(x0, f(v0)), (x1, f(v1))], c, a * 0.8, kl, 5, 0.5)
     kg = ease(lin(t, m4 + 0.4, m4 + 0.8)) * a; ym = (f(1322) + f(1117)) / 2; L = layer(); gx = x0 + P(48, 60); line(L, (gx, f(1322) + 8), (gx, f(1117) - 8), 4); line(L, (gx - 12, f(1322) + 8), (gx + 12, f(1322) + 8), 4); line(L, (gx - 12, f(1117) - 8), (gx + 12, f(1117) - 8), 4); g_ = _e.GMASK; _e.GMASK = None; stroke_layer(cv, L, GOLD, kg); _e.GMASK = g_
-    label(cv, '相差 205 分', x1 - P(24, 40) if VERT else gx + 40, P(ym + 60, ym + 50), P(44, 50), GOLD, kg, 'sans_black', 'r' if VERT else 'l'); label(cv, '相差不到 25 分', x1 + P(30, 70), yt + P(330, 320), P(42, 48), GOLD, a * reveal(t, 'm7', '前后相差'), 'sans_black', 'l')
-    k5 = ease(lin(t, m5, m5 + 0.35)); label(cv, '用户多了这么多，大幅领先却不见了', CX, P(1258, 852), P(54, 50), WHITE, a * k5, 'sans_black'); source(cv, '斯坦福《AI 指数报告 2026》；榜单每天在变，此后名次仍有变动', a)
+    label(cv, '相差 205 分', x1 - P(24, 40) if VERT else gx + 150, P(ym + 60, yb - 24), P(44, 50), GOLD, kg, 'sans_black', 'r' if VERT else 'l'); label(cv, '相差不到 25 分', x1 + P(30, 70), yt + P(330, 320), P(42, 48), GOLD, a * reveal(t, 'm7', '前后相差'), 'sans_black', 'l')
+    k5 = ease(lin(t, m5, m5 + 0.35)); label(cv, '用户多了这么多，大幅领先却不见了', CX, P(1258, 842), P(54, 50), WHITE, a * k5, 'sans_black'); source(cv, '斯坦福《AI 指数报告 2026》；榜单每天在变，此后名次仍有变动', a)
 
 
 def s_m8(cv, t, t0, t1):
@@ -191,7 +191,7 @@ def s_m11(cv, t, t0, t1):
 
 def s_m12(cv, t, t0, t1):
     m1, m2, m3, m4 = WT('m12', '数据，确实') - 0.12, WT('m12', '但三种') - 0.12, WT('m12', '第三种最') - 0.1, WT('m12', 'ChatGPT也') - 0.12
-    if t < m2: cut(cv, t, [(t0, P('code_v', 'desk_code'), {})], m2); lower(cv, ease(lin(t, m1 + 0.1, m1 + 0.4)), '数据，确实是重要原因', 'Claude 会写代码'); return
+    if t < m2: cut(cv, t, [(t0, P('code_v', 'desk_code'), {}), (t0 + 2.6, P('desk_code', 'prog_hand'), dict(off=2.0))], m2); lower(cv, ease(lin(t, m1 + 0.1, m1 + 0.4)), '数据，确实是重要原因', 'Claude 会写代码'); return
     deep(cv, t); a, b = xfade(t, m4 + 0.1, 0.4); en = ease(lin(t, m2, m2 + 0.25))
     if a > 0.003:
         k3 = ease(lin(t, m3, m3 + 0.35)); tiers(cv, t, a * en, (1, 1, 1), (1 - 0.7 * k3, 1 - 0.7 * k3, 0.15 + 0.85 * k3), (1, 1, 0.0)); i = 2; y0, h = P(230 + 624, 148 + 452), P(274, 200); yr = y0 + P(196, h / 2); q = a * k3

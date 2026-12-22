@@ -36,7 +36,7 @@ def s_a2(cv, t, t0, t1):
     if t < m1: cut(cv, t, [(t0, 'ph_bed', {}), (WT('a2', '一部两个') - 0.05, 'cin_aud', dict(z=(1.02, 1.1))), (WT('a2', '很可能') - 0.1, 'cin_scr', {})], m1); lower(cv, fade(t, WT('a2', '一部两个') + 0.1, m1, 0.3, 0.2), '一部电影，两个小时', '评价：很可能一条也没有', size=P(68, 80)); return
     if t < m2: cut(cv, t, [(m1, P('ph_woman', 'ph_cafe'), {}), (WT('a2', '马上就是') - 0.6, 'ph_night', {})], m2); k = reveal(t, 'a2', '看完') * (1 - ease(lin(t, m2 - 0.25, m2 - 0.05))); lower(cv, k, '看完，还是划走', '十几秒，一个回答'); return
     bgshot(cv, t, 'ph_bed', m2, t1, 0.18); a = ease(lin(t, m2, m2 + 0.25)); x0, x1 = P(90, 220), P(990, 1700); ya, yb = P(530, 340), P(870, 620); n = int(240 * ease(lin(t, m2 + 0.1, WT('a2', '上百个', end=True) + 0.2)))
-    label(cv, '同样是一个小时', CX, P(330, 190), P(60, 60), WHITE, a, 'sans_black'); icon(cv, 'movie', x0 + 26, ya - P(74, 70), P(60, 58), MUTE, a); label(cv, '看电影：还没看完', x0 + 74, ya - P(74, 70), P(44, 42), MUTE, a, 'sans_black', 'l'); axisline(cv, x0, x1, ya, a, w=8)
+    label(cv, '同样是一个小时', CX, P(330, 166), P(60, 58), WHITE, a, 'sans_black'); icon(cv, 'movie', x0 + 26, ya - P(74, 70), P(60, 58), MUTE, a); label(cv, '看电影：还没看完', x0 + 74, ya - P(74, 70), P(44, 42), MUTE, a, 'sans_black', 'l'); axisline(cv, x0, x1, ya, a, w=8)
     icon(cv, 'smartphone', x0 + 26, yb - P(74, 70), P(60, 58), GOLD, a); label(cv, '刷短视频：上百个回答', x0 + 74, yb - P(74, 70), P(44, 42), GOLD, a, 'sans_black', 'l'); L1, L2 = layer(), layer(); rr = np.random.default_rng(5).random(240)
     for i in range(n): xx = x0 + (x1 - x0) * (i + 0.5) / 240; hh_ = P(34, 34); line(L1 if rr[i] < 0.42 else L2, (xx, yb), (xx, yb + hh_ * (1.6 if rr[i] < 0.42 else 1)), P(2, 3))
     stroke_layer(cv, L1, GRN, a, glow=0.7); stroke_layer(cv, L2, (0.92, 0.42, 0.38), a, glow=0.4); kk = a * ease(lin(t, m2 + 0.5, m2 + 0.8)); yk = yb + P(128, 112); label(cv, '长线：看完    短线：划走', x0 - 10, yk, P(32, 30), MUTE, kk, 'sans_bold', 'l')
@@ -73,11 +73,11 @@ def s_a4(cv, t, t0, t1):
     bgshot(cv, t, 'cdc1', m2, t1, 0.18); a = ease(lin(t, m2, m2 + 0.25)); base_ = P(1130, 760); h1 = P(300, 230); xs, bw = P((330, 750), (640, 1280)), P(210, 230); label(cv, '流感样病例的就诊比例', CX, P(290, 172), P(48, 48), WHITE, a, 'sans_black')
     for x, h_, c, nm, ts in ((xs[0], h1, (0.50, 0.60, 0.74), '疾控中心', m2 + 0.15), (xs[1], h1 * 2.12, RED, '谷歌的估计', m2 + 0.35)):
         u = eout(lin(t, ts, ts + 0.9)); L = layer(); rect(L, x - bw / 2, base_ - h_ * u, x + bw / 2, base_, r=10); fill(cv, L, c, a); label(cv, nm, x, base_ + P(56, 46), P(46, 42), WHITE, a, 'sans_black')
-    axisline(cv, xs[0] - bw, xs[1] + bw, base_, a); k = reveal(t, 'a4', '两倍还多'); big(cv, '2 倍多', xs[1], base_ - h1 * 1.06, P(92, 92), k, WHITE) if k > 0 else None; source(cv, '《自然》2013 年报道，转引自 Lazer 等，《科学》2014 年；柱高为示意', a)
+    axisline(cv, xs[0] - bw, xs[1] + bw, base_, a); k = reveal(t, 'a4', '两倍还多'); big(cv, '2 倍多', xs[1], base_ - h1 * 1.06, P(66, 72), k, WHITE) if k > 0 else None; source(cv, '《自然》2013 年报道，转引自 Lazer 等，《科学》2014 年；柱高为示意', a)
 
 
 def s_a5(cv, t, t0, t1):
-    bgshot(cv, t, 'sick_nose', t0, t1, 0.16); a = ease(lin(t, t0, t0 + 0.3)); m = WT('a5', '一百零八') - 0.3; mr = WT('a5', '有一百周') - 0.1; e = WT('a5', '估高了', end=True); cols = P(12, 18); rows = 108 // cols; s = P(66, 66); g = P(10, 8); w = cols * s + (cols - 1) * g; x0 = CX - w / 2; y0 = P(430, 250); low = {3, 19, 41, 42, 66, 77, 95, 104}; n1, n2 = 108 * lin(t, m, m + 1.0), 108 * lin(t, mr, max(mr + 0.6, e - 0.2)); A, B, C = layer(), layer(), layer()
+    bgshot(cv, t, 'sick_nose', t0, t1, 0.16); a = ease(lin(t, t0, t0 + 0.3)); m = t0 + 0.35; mr = WT('a5', '有一百周') - 0.1; e = WT('a5', '估高了', end=True); cols = P(12, 18); rows = 108 // cols; s = P(66, 66); g = P(10, 8); w = cols * s + (cols - 1) * g; x0 = CX - w / 2; y0 = P(430, 250); low = {3, 19, 41, 42, 66, 77, 95, 104}; n1, n2 = 108 * lin(t, m, m + 1.6), 108 * lin(t, mr, max(mr + 0.6, e - 0.2)); A, B, C = layer(), layer(), layer()
     for i in range(108):
         r_, c = divmod(i, cols); x, y = x0 + c * (s + g), y0 + r_ * (s + g); kr = clamp(n2 - i) if i not in low else 0; ka = clamp(n1 - i)
         rect(A, x, y, x + s, y + s, r=9, v=ka * (1 - kr))
@@ -150,9 +150,9 @@ def s_b1(cv, t, t0, t1):
 
 
 def s_b2(cv, t, t0, t1):
-    m1, m2, m3 = WT('b2', '再多一辆') - 0.12, WT('b2', '可一条小路') - 0.12, WT('b2', '来了头几') - 0.12
+    m1, m2, m3 = WT('b2', '再多一辆') - 0.12, WT('b2', '可一条小路') - 0.12, WT('b2', '来了头几') + 0.95
     if t < m1: cut(cv, t, [(t0, 'tr_city', {}), (WT('b2', '主干道上') + 1.2, 'tr_sun', {})], m1); lower(cv, ease(lin(t, WT('b2', '已经有') - 0.1, WT('b2', '已经有') + 0.25)), '几百辆车，都在报路况'); return
-    if m2 <= t < m3: cut(cv, t, [(m2, 'rd_lone', {})], m3); lower(cv, ease(lin(t, m2 + 0.2, m2 + 0.5)), '一条小路，一辆都没有', size=P(68, 80)); return
+    if m2 <= t < m3: shot(cv, t, 'rd_lone', m2, m3, off=1.95 - (WT('b2', '来了头几') - m2)); lower(cv, ease(lin(t, m2 + 0.2, m2 + 0.5)) * (1 - ease(lin(t, m3 - 1.2, m3 - 0.95))), '一条小路，一辆都没有', size=P(68, 80)); return
     a = ease(lin(t, m1 if t < m2 else m3, (m1 if t < m2 else m3) + 0.25)); r = np.random.default_rng(6)
     if t < m2:
         im, g = cm.view(W, H, 900, 860, P(1.5, 1.35)); z = P(1.5, 1.35); cm.traffic(im, g, z, cm.GREEN, 20); cv[:] = im * np.float32([0.27, 0.35, 0.50]) * a + np.asarray(INK, np.float32) * 0.2; L = layer(); L2 = layer()
@@ -179,8 +179,8 @@ def steps(cv, x0, x1, yb, hs, t, ts, a, lab=True, col=SKY, gap=0.16):
 
 
 def s_b3(cv, t, t0, t1):
-    bgshot(cv, t, 'tr_sun', t0, t1, 0.12); a = ease(lin(t, t0, t0 + 0.3)); x0, x1, yb = P((110, 970, 1110), (330, 1590, 770)); H0 = P(230, 180); hs = [H0 * 0.66 ** i for i in range(9)]; steps(cv, x0, x1, yb, hs, t, t0 + 0.35, a, gap=0.22); axisline(cv, x0 - 10, x1 + 10, yb, a); label(cv, '数据，一份一份加上去', CX, yb + P(56, 46), P(42, 38), MUTE, a, 'sans_bold')
-    k = reveal(t, 'b3', '进步就越小'); label(cv, '每一份带来的进步', x0 - 12, P(330, 200), P(42, 42), GOLD, a, 'sans_black', 'l'); k = reveal(t, 'b3', '边际递减', 0.35); big(cv, '边际递减', P(CX, CX), P(1286, 0) if VERT else 0, 96, k, WHITE) if VERT else big(cv, '边际递减', 1330, 268, 116, k, WHITE)
+    bgshot(cv, t, 'tr_sun', t0, t1, 0.12); a = ease(lin(t, t0, t0 + 0.3)); x0, x1, yb = P((110, 970, 1110), (330, 1590, 770)); H0 = P(230, 150); hs = [H0 * 0.66 ** i for i in range(9)]; steps(cv, x0, x1, yb, hs, t, t0 + 0.35, a, gap=0.22); axisline(cv, x0 - 10, x1 + 10, yb, a); label(cv, '数据，一份一份加上去', CX, yb + P(56, 46), P(42, 38), MUTE, a, 'sans_bold')
+    k = reveal(t, 'b3', '进步就越小'); label(cv, '每一份带来的进步', x0 - 12, P(330, 200), P(42, 42), GOLD, a, 'sans_black', 'l'); k = reveal(t, 'b3', '边际递减', 0.35); big(cv, '边际递减', P(CX, CX), P(1286, 0) if VERT else 0, 96, k, WHITE) if VERT else big(cv, '边际递减', 1330, 236, 108, k, WHITE)
 
 
 def s_b4(cv, t, t0, t1):
@@ -321,7 +321,7 @@ def s_c3(cv, t, t0, t1):
         if VERT: label(cv, 'AlphaGo Zero', CX, 250, 68, WHITE, a * A[0], 'sans_black'); k = xfade(t, m1 + 0.1, 0.3); label(cv, '一盘人类的棋都没看', CX, 1150, 60, GOLD, A[0] * k[0] * reveal(t, 'c3', '一盘人类'), 'sans_black'); label(cv, '自己跟自己下', CX, 1150, 60, GOLD, A[0] * k[1], 'sans_black')
         else: label(cv, 'AlphaGo Zero', xl, 300, 84, WHITE, a * A[0], 'sans_black'); label(cv, '一盘人类的棋都没看', xl, 450, 58, GOLD, A[0] * reveal(t, 'c3', '一盘人类'), 'sans_black'); label(cv, '只知道规则', xl, 550, 58, WHITE, A[0] * reveal(t, 'c3', '只知道规则'), 'sans_black'); label(cv, '自己跟自己下', xl, 650, 58, WHITE, A[0] * ease(lin(t, m1, m1 + 0.3)), 'sans_black')
     if A[1] > 0.003:
-        b = A[1]; num(cv, CX, P(330, 220), '3', '天', b, P(170, 170), P(76, 80)); x1, x2, y = P(270, 560), P(810, 1360), P(740, 520); n = 100 * lin(t, WT('c3', '下了一百') - 0.2, WT('c3', '一百比零', end=True) - 0.1); k = ease(lin(t, m3, m3 + 0.3))
+        b = A[1]; num(cv, CX, P(330, 220), '3', '天', b, P(170, 170), P(76, 80)); x1, x2, y = P(270, 560), P(810, 1360), P(740, 520); n = 100 * lin(t, WT('c3', '下了一百') - 0.2, WT('c3', '一百比零') + 0.15); k = ease(lin(t, m3, m3 + 0.3))
         big(cv, '%d' % n, x1, y, P(210, 230), b, GOLD, GOLDG); big(cv, ':', CX, y - 12, P(150, 170), b); big(cv, '0', x2, y, P(210, 230), b, MUTE); label(cv, 'AlphaGo Zero', x1, y + P(170, 176), P(50, 50), GOLD, b, 'sans_black'); label(cv, '赢李世石的版本', x2, y + P(170, 176), P(50, 50), MUTE, b, 'sans_black'); source(cv, 'DeepMind，2017 年 10 月 18 日', b)
 
 

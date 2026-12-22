@@ -201,10 +201,11 @@ def pick(*ks):
 exec(compile(open(os.path.join(_D, 'media_meta.py'), encoding='utf-8').read(), 'media_meta.py', 'exec'))   # CAPS / FOC / OFF：素材说明、取景中心、起点
 
 
-def frame_of(k, t, t0, off=None):
+def frame_of(k, t, t0, off=None, loop=False):
     """素材 k 在全片时刻 t 的画面（视频从 off 秒开始放；播到头停在最后一帧之前就该换镜头，审计会报）"""
     if k in CLIPS:
         c = CLIPS[k]; u = (OFF.get(k, 0.3) if off is None else off) + max(0.0, t - t0)
+        if loop: D = (c.n - 2) / c.fps; v = u % (2 * D); u = v if v <= D else 2 * D - v      # 虚化底：播到头就倒放，不定格
         if u > (c.n - 1) / c.fps + 0.05: OVERRUN.append((k, round(t, 2), round(u - c.n / c.fps, 2)))
         return grade(c.get(u), sat=0.92, contrast=1.06, gain=0.97, warm=0.06)
     return graded(k + '.jpg', sat=0.92, warm=0.06, contrast=1.05, gain=0.95)
@@ -255,7 +256,7 @@ def cut(cv, t, shots, end, a=1.0):
 
 def bgshot(cv, t, k, t0, t1, gain=0.20, off=None):
     """动画底：同场景实拍虚化压暗"""
-    f = frame_of(k, t, t0, off); cv[:] = blurred(f, gain * 1.55, 7) + np.asarray(INK, np.float32) * 0.6
+    f = frame_of(k, t, t0, off, True); cv[:] = blurred(f, gain * 1.55, 7) + np.asarray(INK, np.float32) * 0.6
 
 
 def caption(cv, k, a=1.0, y=None):

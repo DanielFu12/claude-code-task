@@ -219,8 +219,8 @@ def s_z3(cv, t, t0, t1):
 
 
 def s_z4(cv, t, t0, t1):
-    m1, m2, m3 = WT('z4', '别只数') - 0.12, WT('z4', '先看它') - 0.12, WT('z4', '再看这样') - 0.12; deep(cv, t); a = ease(lin(t, t0, t0 + 0.3)); two(cv, t, a, y=P(440, 330), R=P(165, 170), lit=0.35 + 0.65 * lin(t, m2, m3), xs=P((290, 790), (600, 1320)), size=P(54, 60)); q = xfade(t, m2 + 0.05, 0.3)
-    k0 = ease(lin(t, WT('z4', '同一把') - 0.1, WT('z4', '同一把') + 0.3)); label(cv, '同一把尺子', CX, P(720, 580), P(64, 60), GOLD, a * k0, 'sans_black'); ys = P((880, 1040, 1200), (690, 790, 790))
+    m1, m2, m3 = WT('z4', '别只数') - 0.12, WT('z4', '先看它') - 0.12, WT('z4', '再看这样') - 0.12; deep(cv, t); a = ease(lin(t, t0, t0 + 0.3)); two(cv, t, a, y=P(440, 330), R=P(165, 170), lit=0.35 + 0.65 * lin(t, m2, m3), xs=P((290, 790), (600, 1320)), size=P(48, 50)); q = xfade(t, m2 + 0.05, 0.3)
+    k0 = ease(lin(t, WT('z4', '同一把') - 0.1, WT('z4', '同一把') + 0.3)); label(cv, '同一把尺子', CX, P(720, 553), P(64, 56), GOLD, a * k0, 'sans_black'); ys = P((880, 1040, 1200), (690, 790, 790))
     IT = [('别只数用户有多少', 'close', MUTE, m1), ('① 数据里，有没有答案？', 'check', GOLD, m2), ('② 这样的数据，别人是不是也有？', 'check', TEAL, m3)]
     for i, (s, ic, c, ts) in enumerate(IT):
         k = a * ease(lin(t, ts, ts + 0.3)); 
@@ -230,6 +230,6 @@ def s_z4(cv, t, t0, t1):
 
 
 def s_z5(cv, t, t0, t1):
-    deep(cv, t, (0.06, 0.095, 0.17)); a = ease(lin(t, t0, t0 + 0.3)); y, R = P(690, 470), P(440, 380); ring(cv, CX, y, R, 0.4 * (t - t0), a, 0.4 + 0.6 * lin(t, t0, t0 + 3), w=P(24, 20)); cv *= 1 - 0.62 * a * np.exp(-((_fy - y) / P(300, 230)) ** 4)[:, None, None]
-    S_ = [('数据能不断换来更好的产品', '数据能', WHITE, P(66, 78)), ('别人又绕不开你', '别人又', WHITE, P(66, 78)), ('这样的飞轮，才是护城河', '这样的飞轮', GOLD, P(76, 96))]
-    for i, (s, w, c, sz) in enumerate(S_): big(cv, s, CX, y + (i - 1) * P(130, 132) + (P(16, 14) if i == 2 else 0), sz, a * reveal(t, 'z5', w), c, GOLDG if i == 2 else None)
+    deep(cv, t, (0.06, 0.095, 0.17)); a = ease(lin(t, t0, t0 + 0.3)); y, R = P(690, 490), P(445, 402); ring(cv, CX, y, R, 0.4 * (t - t0), a, 0.4 + 0.6 * lin(t, t0, t0 + 3), w=P(24, 20)); cv *= 1 - 0.62 * a * np.exp(-((_fy - y) / P(300, 260)) ** 4)[:, None, None]
+    S_ = [('数据能不断换来更好的产品', '数据能', WHITE, P(58, 54), P(-168, -150)), ('别人又绕不开你', '别人又', WHITE, P(58, 54), P(-78, -68)), ('这样的飞轮，', '这样的飞轮', GOLD, P(112, 102), P(58, 48)), ('才是护城河', '才是护城河', GOLD, P(124, 114), P(202, 178))]      # 全部放在圆环里面
+    for i, (s, w, c, sz, dy) in enumerate(S_): big(cv, s, CX, y + dy, sz, a * reveal(t, 'z5', w), c, GOLDG if i > 1 else None)
