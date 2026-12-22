@@ -1,0 +1,3210 @@
+{
+ "clips": {
+  "cv_milk_pour": {
+   "src": "work/src_dl/coverr/pouring-milk-slowly-2723.mp4",
+   "url": "https://coverr.co/videos/pouring-milk-slowly-vm4pshthwu",
+   "title": "Pouring milk slowly",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "慢慢倒牛奶特写；用于 L01"
+  },
+  "cv_milk_coffee": {
+   "src": "work/src_dl/coverr/milk-poured-into-coffee-9794.mp4",
+   "url": "https://coverr.co/videos/milk-poured-into-coffee-j3txuozzn2",
+   "title": "Milk poured into coffee",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "牛奶倒进深色饮料，奶色散开（原片是咖啡，画面看不出）；用于 L18"
+  },
+  "cv_milk_slow": {
+   "src": "work/src_dl/coverr/super-slow-motion-of-milk-poured-into-coffee-9124.mp4",
+   "url": "https://coverr.co/videos/super-slow-motion-of-milk-poured-into-coffee-rxlz8tctij",
+   "title": "Super slow motion of milk poured into coffee",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "超慢镜：牛奶入杯；用于 L18 / L105–L107"
+  },
+  "cv_tea_glass": {
+   "src": "work/src_dl/coverr/pouring-a-drink-into-a-glass-1546.mp4",
+   "url": "https://coverr.co/videos/pouring-a-drink-into-a-glass-a5le4qslw6",
+   "title": "Pouring a drink into a glass",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "茶色饮料倒进玻璃杯；用于 L22–L23 / L45–L47"
+  },
+  "cv_ice_tea": {
+   "src": "work/src_dl/coverr/stirring-ice-tea-5567.mp4",
+   "url": "https://coverr.co/videos/stirring-ice-tea-hmidxesi8v",
+   "title": "Stirring ice tea",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "搅动一杯冰茶；用于 L22–L23"
+  },
+  "cv_teabag": {
+   "src": "work/src_dl/coverr/woman-soaking-a-tea-bag-in-a-cup-5275.mp4",
+   "url": "https://coverr.co/videos/woman-soaking-a-tea-bag-in-a-cup-djliedq9gl",
+   "title": "Woman soaking a tea bag in a cup",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "茶包在热水里泡开；用于 L01"
+  },
+  "cv_kettle": {
+   "src": "work/src_dl/coverr/kettle-boiling-9912.mp4",
+   "url": "https://coverr.co/videos/kettle-boiling-kncxj87bhl",
+   "title": "Kettle boiling",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "水壶烧开；用于 L18"
+  },
+  "cv_kettle2": {
+   "src": "work/src_dl/coverr/a-boiling-kettle-8401.mp4",
+   "url": "https://coverr.co/videos/a-boiling-kettle-aq79sx5tgo",
+   "title": "A boiling kettle",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "水壶冒蒸汽；用于 L18"
+  },
+  "cv_boil": {
+   "src": "work/src_dl/coverr/boiling-water-6276.mp4",
+   "url": "https://coverr.co/videos/boiling-water-jqd1dic77e",
+   "title": "Boiling water",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "锅里水翻滚；用于 L18"
+  },
+  "cv_hotwater": {
+   "src": "work/src_dl/coverr/pouring-boiling-water-into-a-mug-3135.mp4",
+   "url": "https://coverr.co/videos/pouring-boiling-water-into-a-mug-y8rssihmon",
+   "title": "Pouring boiling water into a mug",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "热水冲进杯子；用于 L18"
+  },
+  "cv_ice": {
+   "src": "work/src_dl/coverr/ice-in-a-glass-cup-5502.mp4",
+   "url": "https://coverr.co/videos/ice-in-a-glass-cup-t6ykmbdwup",
+   "title": "Ice in a glass cup",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "冰块落进杯里；用于 L18 / L95"
+  },
+  "cv_sugar": {
+   "src": "work/src_dl/coverr/pouring-sugar-1438.mp4",
+   "url": "https://coverr.co/videos/pouring-sugar-duttw14avv",
+   "title": "Pouring sugar",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "倒白糖特写；用于 L18"
+  },
+  "cv_froth": {
+   "src": "work/src_dl/coverr/milk-being-frothed-7416.mp4",
+   "url": "https://coverr.co/videos/milk-being-frothed-we9y2ko3ye",
+   "title": "Milk being frothed",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "打奶泡；用于 L18"
+  },
+  "cv_mango": {
+   "src": "work/src_dl/coverr/cutting-a-mango-7118.mp4",
+   "url": "https://coverr.co/videos/cutting-a-mango-qpbtvr8lyr",
+   "title": "Cutting a mango",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 9.67,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "切芒果；用于 L01"
+  },
+  "cv_orange": {
+   "src": "work/src_dl/coverr/cutting-an-orange-655.mp4",
+   "url": "https://coverr.co/videos/cutting-an-orange-n85wufldzh",
+   "title": "Cutting an orange",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "切橙子；用于 L01"
+  },
+  "cv_orange2": {
+   "src": "work/src_dl/coverr/woman-cutting-an-orange-with-a-sharp-knife-438.mp4",
+   "url": "https://coverr.co/videos/woman-cutting-an-orange-with-a-sharp-knife-khpn3v9eac",
+   "title": "Woman cutting an orange with a sharp knife",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "切橙子的另一角度；用于 L18"
+  },
+  "cv_squeeze": {
+   "src": "work/src_dl/coverr/squeezing-a-fresh-orange-4108.mp4",
+   "url": "https://coverr.co/videos/squeezing-a-fresh-orange-hq4kxndj5s",
+   "title": "Squeezing a fresh orange",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "手挤鲜橙；用于 L18"
+  },
+  "cv_lemon": {
+   "src": "work/src_dl/coverr/squeezing-a-lemon-531.mp4",
+   "url": "https://coverr.co/videos/squeezing-a-lemon-amy6gygymv",
+   "title": "Squeezing a lemon",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "挤柠檬；用于 L18"
+  },
+  "cv_berries": {
+   "src": "work/src_dl/coverr/berries-in-containers-4909.mp4",
+   "url": "https://coverr.co/videos/berries-in-containers-xzbc72kz0v",
+   "title": "Berries in containers",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 9.88,
+   "crop": [
+    0,
+    1166,
+    1920,
+    2246
+   ],
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "一盒盒莓果（竖屏原片取横条）；用于 L18"
+  },
+  "cv_barista_milk": {
+   "src": "work/src_dl/coverr/barista-adds-steamed-milk-and-foam-to-espresso-3695.mp4",
+   "url": "https://coverr.co/videos/barista-adds-steamed-milk-and-foam-to-espresso-eczocyhka6",
+   "title": "Barista Adds Steamed Milk and Foam to Espresso",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "店员往杯里加奶（咖啡馆，只作“店员做饮品”示意）；用于 L21"
+  },
+  "cv_handover": {
+   "src": "work/src_dl/coverr/barista-hands-the-coffee-to-the-customer-7194.mp4",
+   "url": "https://coverr.co/videos/barista-gives-coffee-to-a-customer-o0v2li1o0w",
+   "title": "Barista Gives Coffee to a Customer",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 8.7,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "店员把饮品递给顾客；用于 L04 / L15–L17 / L103 / L108"
+  },
+  "cv_handover2": {
+   "src": "work/src_dl/coverr/man-buying-ice-cream-for-his-girlfriend-5003.mp4",
+   "url": "https://coverr.co/videos/man-buying-ice-cream-for-his-girlfriend-r8zqdw01ed",
+   "title": "Man buying ice cream for his girlfriend",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "窗口递出甜品（冰淇淋车，只作街边窗口示意）；用于 L103"
+  },
+  "cv_cash_in": {
+   "src": "work/src_dl/coverr/close-up-of-barista-taking-money-from-a-customer-3270.mp4",
+   "url": "https://coverr.co/videos/close-up-of-barista-taking-money-from-a-customer-piv7apzwor",
+   "title": "Close-Up of Barista Taking Money from a Customer",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 6.16,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "收银台前接过现金（只用前 3 秒，后面是空台面）；用于 L15–L17 / L101"
+  },
+  "cv_apron": {
+   "src": "work/src_dl/coverr/woman-putting-on-an-apron-4437.mp4",
+   "url": "https://coverr.co/videos/woman-putting-on-an-apron-bj6yhxgknc",
+   "title": "Woman putting on an apron",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "店员系围裙，开工；用于 L24 / L86"
+  },
+  "cv_spray": {
+   "src": "work/src_dl/coverr/barista-sprays-cleaning-liquid-on-a-big-wooden-table-3874.mp4",
+   "url": "https://coverr.co/videos/barista-sprays-cleaning-liquid-on-a-big-wooden-table-tloeqskayr",
+   "title": "Barista Sprays Cleaning Liquid on a Big Wooden Table",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "店员喷清洁剂擦大桌；用于 L39 / L66"
+  },
+  "cv_wipe": {
+   "src": "work/src_dl/coverr/close-up-of-a-tattooed-man-cleaning-the-table-2692.mp4",
+   "url": "https://coverr.co/videos/close-up-of-a-tattooed-barista-cleaning-the-table-qskbqrvwdz",
+   "title": "Close-Up of a Tattooed Barista Cleaning the Table",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "擦桌子的手特写；用于 L39 / L66"
+  },
+  "cv_wipe2": {
+   "src": "work/src_dl/coverr/store-assistant-wiping-surfaces-4476.mp4",
+   "url": "https://coverr.co/videos/store-assistant-wiping-surfaces-yfx3brh85t",
+   "title": "Store assistant wiping surfaces",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "店员擦台面；用于 L39 / L66"
+  },
+  "cv_chairs": {
+   "src": "work/src_dl/coverr/stacking-chairs-in-modern-office.mp4",
+   "url": "https://coverr.co/videos/stacking-chairs-in-modern-office",
+   "title": "Woman Taking Out Shopping Basket in Modern Store",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 9.58,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "把椅子叠起来收场；用于 L39 / L66"
+  },
+  "cv_display": {
+   "src": "work/src_dl/coverr/over-the-shoulder-shot-of-barista-putting-pastry-on-the-display-1963.mp4",
+   "url": "https://coverr.co/videos/over-the-shoulder-shot-of-barista-putting-pastry-on-the-display-ggawedhu6c",
+   "title": "Over the Shoulder Shot of Barista Putting Pastry on the Display",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 9.12,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "店员背影往展示柜里摆东西；用于 L25–L26 / L86"
+  },
+  "cv_bw_bar": {
+   "src": "work/src_dl/coverr/coffee-shop-barista-1901.mp4",
+   "url": "https://coverr.co/videos/coffee-shop-barista-emzsckro35",
+   "title": "Coffee shop barista",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "黑白、虚焦的吧台与店员；用于 L04 / L74–L75",
+   "use": "blur_only"
+  },
+  "cv_paint": {
+   "src": "work/src_dl/coverr/woman-painting-white-walls-8969.mp4",
+   "url": "https://coverr.co/videos/woman-painting-white-walls-cj7mn6mpki",
+   "title": "Woman painting white walls",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "刷白墙；用于 L27 / L59 / L73"
+  },
+  "cv_reno": {
+   "src": "work/src_dl/coverr/interior-renovation-6673.mp4",
+   "url": "https://coverr.co/videos/interior-renovation-2v6sdsuiqk",
+   "title": "Interior renovation",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "室内装修；用于 L27 / L59 / L73"
+  },
+  "cv_handyman": {
+   "src": "work/src_dl/coverr/a-handyman-at-work-251.mp4",
+   "url": "https://coverr.co/videos/a-handyman-at-work-ouustrtjgk",
+   "title": "A handyman at work",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "工人干活；用于 L27 / L73"
+  },
+  "cv_site": {
+   "src": "work/src_dl/coverr/construction-workers-454.mp4",
+   "url": "https://coverr.co/videos/construction-workers-uvbayqffej",
+   "title": "Construction workers",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "工地工人；用于 L27 / L73"
+  },
+  "cv_bike_food": {
+   "src": "work/src_dl/coverr/bicycle-food-delivery-3120.mp4",
+   "url": "https://coverr.co/videos/bicycle-food-delivery-fxc1p7lfd7",
+   "title": "Bicycle food delivery",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 9.63,
+   "crop": [
+    0,
+    250,
+    1280,
+    970
+   ],
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "自行车送餐员（纽约街头），右侧警车裁掉；用于 L51–L53 / L54"
+  },
+  "cv_moto_bkk": {
+   "src": "work/src_dl/coverr/motorcycles-and-cars-445.mp4",
+   "url": "https://coverr.co/videos/motorcycles-and-cars-xmmirv2bhe",
+   "title": "Motorcycles and Cars",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "曼谷车流里带保温箱的骑手；用于 L50 / L54"
+  },
+  "cv_vespa": {
+   "src": "work/src_dl/coverr/riding-a-vespa-scooter-on-the-street-5139.mp4",
+   "url": "https://coverr.co/videos/riding-a-vespa-scooter-on-the-street-hl3ry9gfzn",
+   "title": "Riding a Vespa scooter on the street",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "夜街上骑小摩托（虚焦）；用于 L50 / L55–L57"
+  },
+  "cv_rush": {
+   "src": "work/src_dl/coverr/blurry-rush-hour-4540.mp4",
+   "url": "https://coverr.co/videos/blurry-rush-hour-fx8e4ynzkq",
+   "title": "Blurry rush hour",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "虚焦的路口车流（白天）；用于 L50 / L104"
+  },
+  "cv_corner": {
+   "src": "work/src_dl/coverr/city-corner-7981.mp4",
+   "url": "https://coverr.co/videos/city-corner-syniziejs5",
+   "title": "City corner",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "街角行人车辆，虚焦；用于 L58"
+  },
+  "cv_rain_street": {
+   "src": "work/src_dl/coverr/a-street-on-a-rainy-day-3463.mp4",
+   "url": "https://coverr.co/videos/a-street-on-a-rainy-day-pf4ct9hqiy",
+   "title": "A street on a rainy day",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "雨后湿路面的街道；用于 L55–L57"
+  },
+  "cv_rain_win": {
+   "src": "work/src_dl/coverr/raindrops-on-the-window-7102.mp4",
+   "url": "https://coverr.co/videos/raindrops-on-the-window-amlapwfzyf",
+   "title": "Raindrops on the window",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 7.58,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "窗上雨点；用于 L55–L57"
+  },
+  "cv_crowd": {
+   "src": "work/src_dl/coverr/a-crowded-street-3991.mp4",
+   "url": "https://coverr.co/videos/a-crowded-street-odicobax6y",
+   "title": "A crowded street",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "亚洲商业街人流（有招牌）；用于 L09",
+   "use": "blur_only"
+  },
+  "cv_crosswalk": {
+   "src": "work/src_dl/coverr/timelapse-of-a-crowded-crosswalk-1120.mp4",
+   "url": "https://coverr.co/videos/timelapse-of-a-crowded-crosswalk-c6rxjilue4",
+   "title": "Timelapse of a crowded crosswalk",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "人行横道延时；用于 L87 / L89–L90"
+  },
+  "cv_daynight": {
+   "src": "work/src_dl/coverr/timelapse-from-day-to-night-7560.mp4",
+   "url": "https://coverr.co/videos/timelapse-from-day-to-night-byoqhu5vd7",
+   "title": "Timelapse from day to night",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "城市从白天到黑夜延时；用于 L89–L90 / L104"
+  },
+  "cv_watch": {
+   "src": "work/src_dl/coverr/watch-timelapse-3561.mp4",
+   "url": "https://coverr.co/videos/watch-timelapse-pwia6ge0zd",
+   "title": "Watch timelapse",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "手表指针快转；用于 L32"
+  },
+  "cv_calendar": {
+   "src": "work/src_dl/coverr/july-calendar-5192.mp4",
+   "url": "https://coverr.co/videos/july-calendar-vtfce5hrof",
+   "title": "July calendar",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "翻日历；用于 L30–L31 / L61–L64 / L65"
+  },
+  "cv_coins_fall": {
+   "src": "work/src_dl/coverr/falling-coins-6164.mp4",
+   "url": "https://coverr.co/videos/falling-coins-1updorb4sh",
+   "title": "Falling coins",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "硬币落下；用于 L21 / L33–L37 / L67"
+  },
+  "cv_jar": {
+   "src": "work/src_dl/coverr/woman-putting-coins-in-a-jar-4877.mp4",
+   "url": "https://coverr.co/videos/woman-putting-coins-in-a-jar-vewqz0mlmp",
+   "title": "Woman putting coins in a jar",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 6.0,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "往罐子里投硬币（6 秒以后不用）；用于 L21"
+  },
+  "cv_count": {
+   "src": "work/src_dl/coverr/woman-counting-her-money-1976.mp4",
+   "url": "https://coverr.co/videos/woman-counting-her-money-e7tw4gtksn",
+   "title": "Woman counting her money",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "数钱（外币）；用于 L61–L64 / L68–L72",
+   "use": "blur_only"
+  },
+  "cv_phone_use": {
+   "src": "work/src_dl/coverr/a-female-video-editor-is-checking-her-social-media-5063.mp4",
+   "url": "https://coverr.co/videos/a-female-video-editor-is-checking-her-social-media-cfdtjoyl6h",
+   "title": "A female video editor is checking her social media",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "手拿手机滑屏；用于 L14 / L44"
+  },
+  "cv_forklift": {
+   "src": "work/src_dl/coverr/forklift-in-a-factory-2015.mp4",
+   "url": "https://coverr.co/videos/forklift-in-a-factory-skmg7cxcwx",
+   "title": "Forklift in a factory",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "叉车搬货；车身有叉车牌子字样，只作虚化底；用于 L81 / L83",
+   "use": "blur_only"
+  },
+  "mk_menu_point": {
+   "src": "work/src_dl/mixkit/41229.mp4",
+   "url": "https://mixkit.co/free-stock-video/two-girls-choosing-at-the-counter-in-a-coffee-shop-41229/",
+   "title": "Two girls choosing at the counter in a coffee shop",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.41,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "两位顾客指着菜单板点单；用于 L12 / L58"
+  },
+  "mk_menu_walk": {
+   "src": "work/src_dl/mixkit/1748.mp4",
+   "url": "https://mixkit.co/free-stock-video/a-man-walking-by-the-side-of-a-coffee-shop-1748/",
+   "title": "A man walking by the side of a coffee shop menu",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.87,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "国外饮品价目牌，价格是美元，只作虚化底；用于 L12",
+   "use": "blur_only"
+  },
+  "mk_lid": {
+   "src": "work/src_dl/mixkit/3582.mp4",
+   "url": "https://mixkit.co/free-stock-video/barista-putting-the-lid-on-an-espresso-3582/",
+   "title": "Barista putting the lid on an espresso",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "店员给纸杯盖盖子；用于 L19–L20 / L21 / L40–L41"
+  },
+  "mk_steam": {
+   "src": "work/src_dl/mixkit/3574.mp4",
+   "url": "https://mixkit.co/free-stock-video/serving-coffee-in-a-cup-at-a-coffee-shop-3574/",
+   "title": "Serving coffee in a cup at a coffee shop",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "打奶、蒸汽；用于 L28–L29 / L48"
+  },
+  "mk_machine": {
+   "src": "work/src_dl/mixkit/3577.mp4",
+   "url": "https://mixkit.co/free-stock-video/coffee-and-steam-machine-in-a-coffee-shop-3577/",
+   "title": "Coffee and steam machine in a coffee shop",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "饮品机器冒蒸汽，旁边叠着一摞杯子；用于 L25–L26 / L40–L41 / L77–L79 / L95"
+  },
+  "mk_worker": {
+   "src": "work/src_dl/mixkit/41856.mp4",
+   "url": "https://mixkit.co/free-stock-video/skilled-employee-working-in-a-coffee-shop-41856/",
+   "title": "Skilled employee working in a coffee shop",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 7.71,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "店员在吧台操作机器（只见手臂）；用于 L48"
+  },
+  "mk_clean_bar": {
+   "src": "work/src_dl/mixkit/817.mp4",
+   "url": "https://mixkit.co/free-stock-video/barista-cleaning-a-coffee-machine-817/",
+   "title": "Barista cleaning a coffee machine",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "店员清洁机器；用于 L39 / L66"
+  },
+  "mk_waiter": {
+   "src": "work/src_dl/mixkit/813.mp4",
+   "url": "https://mixkit.co/free-stock-video/coffee-bar-waiter-813/",
+   "title": "Coffee bar waiter",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.74,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "吧台后忙碌的店员；用于 L03 / L25–L26 / L48"
+  },
+  "mk_milk_ice": {
+   "src": "work/src_dl/mixkit/796.mp4",
+   "url": "https://mixkit.co/free-stock-video/a-barista-preparing-coffee-with-milk-and-ice-796/",
+   "title": "A barista preparing coffee with milk and ice",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "牛奶倒在冰块上；用于 L01 / L105–L107"
+  },
+  "mk_swirl": {
+   "src": "work/src_dl/mixkit/207.mp4",
+   "url": "https://mixkit.co/free-stock-video/coffee-creamer-swirling-in-coffee-207/",
+   "title": "Coffee creamer swirling in coffee",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "奶在饮料里打旋；用于 L19–L20 / L105–L107"
+  },
+  "mk_teabag": {
+   "src": "work/src_dl/mixkit/1511.mp4",
+   "url": "https://mixkit.co/free-stock-video/woman-preparing-a-cup-of-warm-tea-with-tea-bag-1511/",
+   "title": "Woman preparing a cup of warm tea with tea bag",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "搅动一杯热茶，旁边一瓶牛奶；用于 L01"
+  },
+  "mk_straw": {
+   "src": "work/src_dl/mixkit/5084.mp4",
+   "url": "https://mixkit.co/free-stock-video/drinking-soda-with-a-straw-from-a-glass-5084/",
+   "title": "Drinking soda with a straw from a glass",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "吸管插在杯里，液面慢慢下降；用于 L02 / L108"
+  },
+  "mk_juice": {
+   "src": "work/src_dl/mixkit/10428.mp4",
+   "url": "https://mixkit.co/free-stock-video/serving-juice-in-a-glass-with-some-oranges-on-a-10428/",
+   "title": "Serving juice in a glass with some oranges on a white background",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": [
+    0,
+    656,
+    1080,
+    1264
+   ],
+   "label": "实拍 · Mixkit",
+   "quality": "1080×1920 竖屏取横条，放大约 1.8 倍",
+   "notes": "倒橙汁（竖屏原片取横条）；用于 L18"
+  },
+  "mk_lime": {
+   "src": "work/src_dl/mixkit/3698.mp4",
+   "url": "https://mixkit.co/free-stock-video/lemon-slices-closeup-shot-3698/",
+   "title": "Lemon slices, closeup shot",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.96,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "青柠切片特写；用于 L18"
+  },
+  "mk_notes": {
+   "src": "work/src_dl/mixkit/1737.mp4",
+   "url": "https://mixkit.co/free-stock-video/writing-notes-at-a-cafe-1737/",
+   "title": "Writing notes at a cafe",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "边喝冰饮边写账；用于 L11 / L61–L64"
+  },
+  "mk_paperwork": {
+   "src": "work/src_dl/mixkit/4533.mp4",
+   "url": "https://mixkit.co/free-stock-video/woman-doing-accounts-on-a-calculator-4533/",
+   "title": "Woman doing accounts on a calculator",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "计算器和单据；用于 L11 / L28–L29 / L68–L72"
+  },
+  "mk_rentday": {
+   "src": "work/src_dl/mixkit/2847.mp4",
+   "url": "https://mixkit.co/free-stock-video/marking-the-calendar-2847/",
+   "title": "Marking the calendar",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 4.74,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "日历上圈出一天并写字（原片写“MONEY 5”），作“交租日”；用于 L25–L26"
+  },
+  "mk_clock": {
+   "src": "work/src_dl/mixkit/28886.mp4",
+   "url": "https://mixkit.co/free-stock-video/analog-wall-clock-on-a-black-background-in-a-closed-28886/",
+   "title": "Analog wall clock on a black background in a closed socket",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.74,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "墙上挂钟；用于 L32"
+  },
+  "mk_contract": {
+   "src": "work/src_dl/mixkit/307.mp4",
+   "url": "https://mixkit.co/free-stock-video/person-signing-a-contract-307/",
+   "title": "Person signing a contract",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "在一叠合同上签字；用于 L60 / L65"
+  },
+  "mk_rain_night": {
+   "src": "work/src_dl/mixkit/4331.mp4",
+   "url": "https://mixkit.co/free-stock-video/traffic-on-a-rainy-night-4331/",
+   "title": "Traffic on a rainy night",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "雨夜湿漉漉的马路（纽约）；用于 L55–L57"
+  },
+  "mk_umbrella": {
+   "src": "work/src_dl/mixkit/1322.mp4",
+   "url": "https://mixkit.co/free-stock-video/couple-walking-in-the-street-using-an-umbrella-1322/",
+   "title": "Couple walking in the street using an umbrella",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 6.0,
+   "out": 16.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "两人撑伞走远的背影；用于 L55–L57"
+  },
+  "mk_chinatown": {
+   "src": "work/src_dl/mixkit/2012.mp4",
+   "url": "https://mixkit.co/free-stock-video/chinatown-street-at-night-2012/",
+   "title": "Chinatown street at night",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "挂灯笼的唐人街夜景（海外）；用于 L09 / L104"
+  },
+  "fl_two": {
+   "src": "work/src_dl/flickr/boba_two.jpg",
+   "url": "https://www.flickr.com/photos/12508217@N08/7281244558",
+   "title": "Boba",
+   "author": "Sam Howzit",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Sam Howzit",
+   "quality": "原图 1024×711，放大约 1.9 倍",
+   "notes": "两杯没有牌子的珍珠奶茶并排；用于 L01 / L38 / L105–L107",
+   "kb": [
+    [
+     0,
+     135,
+     1024,
+     711
+    ],
+    [
+     41,
+     168,
+     983,
+     698
+    ]
+   ]
+  },
+  "fl_table": {
+   "src": "work/src_dl/flickr/boba_table.jpg",
+   "url": "https://www.flickr.com/photos/35034347371@N01/392600",
+   "title": "Tue07Sep2004 Dai Bao, Mah lat Bah from New Town, Bubble Tea from shop 2 doors down",
+   "author": "roland",
+   "license": "CC0 1.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr roland",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "桌上一杯珍珠奶茶，黄吸管；用于 L01 / L13 / L105–L107",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_hand": {
+   "src": "work/src_dl/flickr/boba_hand.jpg",
+   "url": "https://www.flickr.com/photos/39802787@N00/623064900",
+   "title": "Pobá (Bubble Tea)",
+   "author": "Marco Gomes",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Marco Gomes",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "手举一杯奶茶，背景是街上行人；用于 L01 / L09 / L108",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_car": {
+   "src": "work/src_dl/flickr/c_boba_car.jpg",
+   "url": "https://www.flickr.com/photos/200659129@N06/53968436516",
+   "title": "奶茶",
+   "author": "LumineMains",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr LumineMains",
+   "quality": "原图 768×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；手里一杯奶茶；用于 L13 / L105–L107",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "fl_red": {
+   "src": "work/src_dl/flickr/c_boba_red.jpg",
+   "url": "https://www.flickr.com/photos/53326337@N00/38814845080",
+   "title": "Boba, how civilized",
+   "author": "quinn.anya",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr quinn.anya",
+   "quality": "原图 768×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；红桌上的封口奶茶；用于 L06 / L105–L107",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "fl_straws": {
+   "src": "work/src_dl/flickr/c_boba_straws.jpg",
+   "url": "https://www.flickr.com/photos/47335827@N00/1106397576",
+   "title": "Boba Tea",
+   "author": "Doug Letterman",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Doug Letterman",
+   "quality": "原图 768×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；柜台上刚封好口的奶茶，后面一桶吸管和一摞杯子；用于 L01 / L18 / L95",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "fl_wood": {
+   "src": "work/src_dl/flickr/c_boba_wood.jpg",
+   "url": "https://www.flickr.com/photos/58301516@N00/8295053881",
+   "title": "Lunch at Inala last Wednesday - coffee milk tea with pearls",
+   "author": "caspiajackmanson",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr caspiajackmanson",
+   "quality": "原图 624×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；木桌上一杯奶茶，能看见珍珠；用于 L07 / L22–L23 / L42",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "fl_tall": {
+   "src": "work/src_dl/flickr/c_boba_tall.jpg",
+   "url": "https://www.flickr.com/photos/10559879@N00/4000461186",
+   "title": "Bubble Tea - Hoa Tran AUD3",
+   "author": "avlxyz",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr avlxyz",
+   "quality": "原图 768×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；高脚杯珍珠奶茶；用于 L33–L37",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "fl_foam": {
+   "src": "work/src_dl/flickr/c_boba_foam.jpg",
+   "url": "https://www.flickr.com/photos/87807876@N00/11543515983",
+   "title": "珍珠奶茶",
+   "author": "Richard, enjoy my life!",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Richard, enjoy my life!",
+   "quality": "原图 683×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；奶盖珍珠奶茶；用于 L33–L37",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "fl_wall": {
+   "src": "work/src_dl/flickr/c_boba_wall.jpg",
+   "url": "https://www.flickr.com/photos/36749444@N06/53824382832",
+   "title": "Bubble tea",
+   "author": "Kanesue",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Kanesue",
+   "quality": "原图 768×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；玻璃杯珍珠奶茶；用于 L33–L37",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "fl_macro": {
+   "src": "work/src_dl/flickr/boba_macro.jpg",
+   "url": "https://www.flickr.com/photos/44788018@N00/4708605544",
+   "title": "芋头珍珠奶茶",
+   "author": "Etwood",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Etwood",
+   "quality": "原图 1024×682，放大约 1.9 倍",
+   "notes": "吸管插进杯里的微距，看得到珍珠；用于 L02 / L108",
+   "kb": [
+    [
+     0,
+     60,
+     1024,
+     636
+    ],
+    [
+     92,
+     112,
+     932,
+     584
+    ]
+   ]
+  },
+  "fl_four": {
+   "src": "work/src_dl/flickr/boba_four.jpg",
+   "url": "https://www.flickr.com/photos/75218757@N00/1388183411",
+   "title": "Bubble Tea",
+   "author": "ljguitar",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr ljguitar",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "黑底四杯彩色珍珠饮料；用于 L06 / L82",
+   "kb": [
+    [
+     0,
+     110,
+     1024,
+     686
+    ],
+    [
+     61,
+     145,
+     963,
+     651
+    ]
+   ]
+  },
+  "fl_night_cup": {
+   "src": "work/src_dl/flickr/boba_night.jpg",
+   "url": "https://www.flickr.com/photos/107891555@N04/10849234154",
+   "title": "Way to Avenue of Stars",
+   "author": "sundy-michelle",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 香港 · Flickr sundy-michelle",
+   "quality": "原图 1024×768，放大约 3.2 倍",
+   "notes": "夜里手举奶茶；左侧手表广告用框避开；用于 L108",
+   "kb": [
+    [
+     420,
+     300,
+     1024,
+     640
+    ],
+    [
+     450,
+     317,
+     994,
+     623
+    ]
+   ]
+  },
+  "fl_condensed": {
+   "src": "work/src_dl/flickr/condensed_pour.jpg",
+   "url": "https://www.flickr.com/photos/33993074@N00/9137387987",
+   "title": "Making bubble tea popsicles",
+   "author": "joyosity",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr joyosity",
+   "quality": "原图 1023×1024，放大约 1.9 倍",
+   "notes": "把奶倒进一锅煮好的茶里（原片是在做奶茶冰棍）；用于 L18",
+   "kb": [
+    [
+     0,
+     0,
+     1023,
+     575
+    ],
+    [
+     62,
+     34,
+     961,
+     540
+    ]
+   ]
+  },
+  "fl_cups": {
+   "src": "work/src_dl/flickr/cups_stack.jpg",
+   "url": "https://www.flickr.com/photos/30047235@N03/24884329190",
+   "title": "Stacked",
+   "author": "pburka",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr pburka",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "一摞摞纸杯铺满画面；用于 L06 / L18 / L30–L31 / L39 / L82",
+   "kb": [
+    [
+     0,
+     50,
+     1024,
+     626
+    ],
+    [
+     61,
+     85,
+     963,
+     591
+    ]
+   ]
+  },
+  "fl_menu_back": {
+   "src": "work/src_dl/flickr/menu_man.jpg",
+   "url": "https://www.flickr.com/photos/147592390@N06/32681013787",
+   "title": "photo of person wearing cap staring at menu board - Credit to https://myfriendscoffee.com/",
+   "author": "John Beans",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr John Beans",
+   "quality": "原图 1024×576，放大约 1.9 倍",
+   "notes": "顾客背影看菜单板；用于 L12 / L58 / L98–L99",
+   "kb": [
+    [
+     0,
+     0,
+     1024,
+     576
+    ],
+    [
+     60,
+     34,
+     964,
+     542
+    ]
+   ]
+  },
+  "fl_menu": {
+   "src": "work/src_dl/flickr/c_menu_board.jpg",
+   "url": "https://www.flickr.com/photos/147592390@N06/33709847648",
+   "title": "black and white menu board - Credit to https://myfriendscoffee.com/",
+   "author": "John Beans",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr John Beans",
+   "quality": "原图 683×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；砖墙上的饮品价目牌，看不到店名；用于 L12",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "fl_juicebar": {
+   "src": "work/src_dl/flickr/juice_worker.jpg",
+   "url": "https://www.flickr.com/photos/95872801@N04/8754736294",
+   "title": "IMG_20130508_063017",
+   "author": "Gerode_",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Gerode_",
+   "quality": "原图 1024×768，放大约 2.1 倍",
+   "notes": "果汁吧里店员的背影，台上有水果；用于 L03 / L25–L26 / L48 / L66 / L77–L79",
+   "kb": [
+    [
+     120,
+     0,
+     1024,
+     509
+    ],
+    [
+     174,
+     31,
+     970,
+     478
+    ]
+   ]
+  },
+  "fl_juice_hk": {
+   "src": "work/src_dl/flickr/juice_hk.jpg",
+   "url": "https://www.flickr.com/photos/82072056@N00/2723850971",
+   "title": "Colour!",
+   "author": "PinkMoose",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 香港 · Flickr PinkMoose",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "街边鲜榨果汁店吧台，画面里没有店名；用于 L10 / L58",
+   "kb": [
+    [
+     0,
+     140,
+     1024,
+     716
+    ],
+    [
+     61,
+     175,
+     963,
+     681
+    ]
+   ]
+  },
+  "fl_stall_tw": {
+   "src": "work/src_dl/flickr/tw_stall.jpg",
+   "url": "https://www.flickr.com/photos/7688710@N07/2084366310",
+   "title": "bubble tea",
+   "author": "prufrock27",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 台湾花莲 · Flickr prufrock27",
+   "quality": "原图 800×525，放大约 2.7 倍",
+   "notes": "一排装满饮料的大桶摊位；用于 L58 / L96–L97",
+   "kb": [
+    [
+     40,
+     90,
+     760,
+     495
+    ],
+    [
+     83,
+     114,
+     717,
+     471
+    ]
+   ]
+  },
+  "fl_stall_es": {
+   "src": "work/src_dl/flickr/juice_stall.jpg",
+   "url": "https://www.flickr.com/photos/29136804@N00/2863027634",
+   "title": "smoothie heaven",
+   "author": "Mary P Madigan",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 巴塞罗那 · Flickr Mary P Madigan",
+   "quality": "原图 1024×681，放大约 1.9 倍",
+   "notes": "市场里的鲜果汁摊；用于 L96–L97",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_queue_st": {
+   "src": "work/src_dl/flickr/st_queue.jpg",
+   "url": "https://www.flickr.com/photos/192749009@N04/51401395012",
+   "title": "女學生 珍珠奶茶",
+   "author": "menyminguou",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr menyminguou",
+   "quality": "原图 1024×768，放大约 2.0 倍",
+   "notes": "车站里的茶饮店，几位学生在排队取茶（背影）；店招和角标用框避开；用于 L05 / L10 / L40–L41 / L74–L75",
+   "kb": [
+    [
+     60,
+     215,
+     1024,
+     757
+    ],
+    [
+     118,
+     248,
+     966,
+     724
+    ]
+   ]
+  },
+  "fl_counter": {
+   "src": "work/src_dl/flickr/tea_counter.jpg",
+   "url": "https://www.flickr.com/photos/192749009@N04/51402899129",
+   "title": "女學生 珍珠奶茶",
+   "author": "menyminguou",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr menyminguou",
+   "quality": "原图 768×1024，放大约 2.8 倍",
+   "notes": "顾客背影，在茶饮店柜台前点单；用于 L05 / L40–L41 / L76 / L98–L99",
+   "kb": [
+    [
+     80,
+     330,
+     768,
+     717
+    ],
+    [
+     121,
+     353,
+     727,
+     694
+    ]
+   ]
+  },
+  "fl_gongcha": {
+   "src": "work/src_dl/flickr/gongcha_street.jpg",
+   "url": "https://www.flickr.com/photos/146295563@N08/50552755491",
+   "title": "\"Gong Cha\"  ~ Bubble Tea",
+   "author": "rickmassey1",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr rickmassey1",
+   "quality": "原图 1024×732，放大约 1.9 倍",
+   "notes": "街边奶茶窗口店；店招可读，只作虚化底；用于 L10",
+   "kb": [
+    [
+     0,
+     80,
+     1024,
+     656
+    ],
+    [
+     61,
+     115,
+     963,
+     621
+    ]
+   ],
+   "use": "blur_only"
+  },
+  "fl_hk_stalls": {
+   "src": "work/src_dl/flickr/hk_juice_night.jpg",
+   "url": "https://www.flickr.com/photos/77742560@N06/7937743050",
+   "title": "Food stall on Temple St.",
+   "author": "shankar s.",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 香港 · Flickr shankar s.",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "夜里两家紧挨着的饮品档；店招可读，只作虚化底；用于 L58 / L96–L97",
+   "kb": [
+    [
+     0,
+     150,
+     1024,
+     726
+    ],
+    [
+     61,
+     185,
+     963,
+     691
+    ]
+   ],
+   "use": "blur_only"
+  },
+  "fl_cart": {
+   "src": "work/src_dl/flickr/cn_cart_night.jpg",
+   "url": "https://www.flickr.com/photos/59496030@N02/48254284977",
+   "title": "Bingfeng dealer",
+   "author": "G.A.I.N",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 成都 · Flickr G.A.I.N",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "夜里街边的冰粉摊车，两位顾客背影；用于 L96–L97 / L104",
+   "kb": [
+    [
+     0,
+     60,
+     1024,
+     636
+    ],
+    [
+     61,
+     95,
+     963,
+     601
+    ]
+   ]
+  },
+  "fl_corner": {
+   "src": "work/src_dl/flickr/cn_corner_night.jpg",
+   "url": "https://www.flickr.com/photos/59496030@N02/48255049916",
+   "title": "Hanging in front of the shops",
+   "author": "G.A.I.N",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 成都 · Flickr G.A.I.N",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "夜里的小店门口，有人聊天；用于 L104",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_shop_night": {
+   "src": "work/src_dl/flickr/cn_shop_night.jpg",
+   "url": "https://www.flickr.com/photos/75062596@N00/7373579456",
+   "title": "The Pangzi Mantou street kitchen",
+   "author": "Lars Plougmann",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 上海 · Flickr Lars Plougmann",
+   "quality": "原图 1024×659，放大约 2.3 倍",
+   "notes": "夜里亮着灯的街边小店，几位顾客在窗口前（卖馒头的店，只作街边店示意）；用于 L25–L26 / L104",
+   "kb": [
+    [
+     200,
+     60,
+     1024,
+     523
+    ],
+    [
+     250,
+     88,
+     974,
+     495
+    ]
+   ]
+  },
+  "fl_ped_night": {
+   "src": "work/src_dl/flickr/cn_ped_night.jpg",
+   "url": "https://www.flickr.com/photos/18799672@N00/856129887",
+   "title": "（作者未写标题）",
+   "author": "switchstyle",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · Flickr switchstyle",
+   "quality": "原图 1024×576，放大约 1.9 倍",
+   "notes": "夜晚步行街人流；招牌可读，只作虚化底；用于 L09",
+   "kb": [
+    [
+     0,
+     0,
+     1024,
+     576
+    ],
+    [
+     61,
+     35,
+     963,
+     541
+    ]
+   ],
+   "use": "blur_only"
+  },
+  "fl_ped_night2": {
+   "src": "work/src_dl/flickr/night_ped.jpg",
+   "url": "https://www.flickr.com/photos/48215965@N08/7745997352",
+   "title": "China",
+   "author": "Peter Koevari",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Peter Koevari",
+   "quality": "原图 1024×765，放大约 1.9 倍",
+   "notes": "夜晚步行街；用于 L09",
+   "kb": [
+    [
+     0,
+     180,
+     1024,
+     756
+    ],
+    [
+     61,
+     215,
+     963,
+     721
+    ]
+   ]
+  },
+  "fl_rain_nj": {
+   "src": "work/src_dl/flickr/nj_rain.jpg",
+   "url": "https://www.flickr.com/photos/48292998@N00/15829731898",
+   "title": "Shanghai night",
+   "author": "Gavin Anderson",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 上海 · Flickr Gavin Anderson",
+   "quality": "原图 1024×768，放大约 2.3 倍",
+   "notes": "雨夜南京路，行人打伞；高处招牌用框避开；用于 L55–L57",
+   "kb": [
+    [
+     200,
+     300,
+     1024,
+     763
+    ],
+    [
+     250,
+     328,
+     974,
+     735
+    ]
+   ]
+  },
+  "fl_rain_sz": {
+   "src": "work/src_dl/flickr/cn_rain_corner.jpg",
+   "url": "https://www.flickr.com/photos/11746330@N04/8948484380",
+   "title": "shenzhen-19",
+   "author": "Lander Ugarte",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · Flickr Lander Ugarte",
+   "quality": "原图 1024×768，放大约 2.9 倍",
+   "notes": "下雨天的街口，行人打伞；左侧快餐和药店招牌用框避开；用于 L55–L57",
+   "kb": [
+    [
+     370,
+     330,
+     1024,
+     698
+    ],
+    [
+     409,
+     352,
+     985,
+     676
+    ]
+   ]
+  },
+  "fl_street_cs": {
+   "src": "work/src_dl/flickr/cn_changsha.jpg",
+   "url": "https://www.flickr.com/photos/17352537@N00/24988747753",
+   "title": "Changsha",
+   "author": "Prince Roy",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 长沙 · Flickr Prince Roy",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "长沙老街行人；用于 L43 / L58 / L89–L90",
+   "kb": [
+    [
+     0,
+     180,
+     1024,
+     756
+    ],
+    [
+     61,
+     215,
+     963,
+     721
+    ]
+   ]
+  },
+  "fl_street_town": {
+   "src": "work/src_dl/flickr/cn_town_street.jpg",
+   "url": "https://www.flickr.com/photos/8250661@N08/6339727825",
+   "title": "China 2011",
+   "author": "phileole",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr phileole",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "小城街道，两边是小店；用于 L80",
+   "kb": [
+    [
+     0,
+     150,
+     1024,
+     726
+    ],
+    [
+     61,
+     185,
+     963,
+     691
+    ]
+   ]
+  },
+  "fl_street_comm": {
+   "src": "work/src_dl/flickr/cn_community.jpg",
+   "url": "https://www.flickr.com/photos/28469445@N02/12045860545",
+   "title": "IMG_1094",
+   "author": "rose_symotiuk",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · Flickr rose_symotiuk",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "社区小街，两边是小店；用于 L10 / L80",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_street_old": {
+   "src": "work/src_dl/flickr/cn_old_street.jpg",
+   "url": "https://www.flickr.com/photos/44343967@N00/15992179526",
+   "title": "DSC04001 - 2014-1214 大芬油畫村",
+   "author": "準建築人手札網站 Forgemind ArchiMedia",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · Flickr 準建築人手札網站 Forgemind ArchiMedia",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "空阔的小街，行人不多；用于 L58",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_shutter_man": {
+   "src": "work/src_dl/flickr/cn_shutter_man.jpg",
+   "url": "https://www.flickr.com/photos/131814204@N04/49495471656",
+   "title": "Boring",
+   "author": "Gauthier 郭天",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 重庆 · Flickr Gauthier 郭天",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "黑白：卷帘门半开的铺子，一位老人坐在门口；不配“倒闭”；用于 L24 / L59 / L86",
+   "kb": [
+    [
+     0,
+     70,
+     1024,
+     646
+    ],
+    [
+     61,
+     105,
+     963,
+     611
+    ]
+   ]
+  },
+  "fl_shutter_ac": {
+   "src": "work/src_dl/flickr/cn_shutter_ac.jpg",
+   "url": "https://www.flickr.com/photos/131814204@N04/49500028731",
+   "title": "Nostalgic",
+   "author": "Gauthier 郭天",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Gauthier 郭天",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "黑白：卷帘门开着一间，有人蹲在门口；不配“倒闭”；用于 L86",
+   "kb": [
+    [
+     0,
+     60,
+     1024,
+     636
+    ],
+    [
+     61,
+     95,
+     963,
+     601
+    ]
+   ]
+  },
+  "fl_rent_hk": {
+   "src": "work/src_dl/flickr/e_rent_hk.jpg",
+   "url": "https://www.flickr.com/photos/77742560@N06/7943753856",
+   "title": "Real estate offers",
+   "author": "shankar s.",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 香港 · Flickr shankar s.",
+   "quality": "原图 1024×768，放大约 2.4 倍；局部打码",
+   "notes": "拉下的卷帘门上贴满“出租”招贴；店名、电话已打码；旁白只讲“关店原因不一”，不说这家店亏损；用于 L43 / L88",
+   "kb": [
+    [
+     240,
+     60,
+     1024,
+     501
+    ],
+    [
+     271,
+     78,
+     993,
+     483
+    ]
+   ]
+  },
+  "fl_leasing": {
+   "src": "work/src_dl/flickr/leasing.jpg",
+   "url": "https://www.flickr.com/photos/143228564@N06/28759989340",
+   "title": "Now Leasing Sign on Building",
+   "author": "pvn_images",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr pvn_images",
+   "quality": "原图 800×600，放大约 2.4 倍",
+   "notes": "空铺门头写着“Now Leasing”（招租中，国外）；用于 L43 / L59 / L88",
+   "kb": [
+    [
+     0,
+     90,
+     790,
+     534
+    ],
+    [
+     48,
+     117,
+     742,
+     507
+    ]
+   ]
+  },
+  "fl_rider_bj": {
+   "src": "work/src_dl/flickr/e_bj_rider_back.jpg",
+   "url": "https://www.flickr.com/photos/28573791@N08/26475938375",
+   "title": "外卖",
+   "author": "Kentaro IEMOTO",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京 · Flickr Kentaro IEMOTO",
+   "quality": "原图 1024×683，放大约 2.0 倍；局部打码",
+   "notes": "路口等灯的外卖骑手背影；箱上平台名、车牌已打码；用于 L50 / L54",
+   "kb": [
+    [
+     80,
+     60,
+     1024,
+     591
+    ],
+    [
+     137,
+     92,
+     967,
+     559
+    ]
+   ]
+  },
+  "fl_rider_bj2": {
+   "src": "work/src_dl/flickr/e_bj_rider_side.jpg",
+   "url": "https://www.flickr.com/photos/28573791@N08/26475935825",
+   "title": "外卖",
+   "author": "Kentaro IEMOTO",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京 · Flickr Kentaro IEMOTO",
+   "quality": "原图 1024×683，放大约 2.0 倍；局部打码",
+   "notes": "外卖骑手骑行；箱上平台名已打码；用于 L14 / L50",
+   "kb": [
+    [
+     60,
+     80,
+     1024,
+     622
+    ],
+    [
+     118,
+     113,
+     966,
+     589
+    ]
+   ]
+  },
+  "fl_scooter_bj": {
+   "src": "work/src_dl/flickr/e_bj_scooter.jpg",
+   "url": "https://www.flickr.com/photos/28573791@N08/26475930695",
+   "title": "美团外卖",
+   "author": "Kentaro IEMOTO",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京 · Flickr Kentaro IEMOTO",
+   "quality": "原图 1024×683，放大约 1.9 倍；局部打码",
+   "notes": "停在路边的外卖电动车；平台名、车牌已打码；用于 L50 / L55–L57",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_riders_row": {
+   "src": "work/src_dl/flickr/e_sh_riders_three.jpg",
+   "url": "https://www.flickr.com/photos/31125560@N00/3861336909",
+   "title": "外卖小车队",
+   "author": "yujanlee",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr yujanlee",
+   "quality": "原图 837×1023，放大约 2.3 倍；局部打码",
+   "notes": "三位外卖骑手排成一列（只见背影）；箱上店名已打码；用于 L50 / L54",
+   "kb": [
+    [
+     0,
+     470,
+     837,
+     941
+    ],
+    [
+     50,
+     498,
+     787,
+     913
+    ]
+   ]
+  },
+  "fl_rider_pan": {
+   "src": "work/src_dl/flickr/rider_pan.jpg",
+   "url": "https://www.flickr.com/photos/10047629@N04/9210603918",
+   "title": "Delivery guy on the move",
+   "author": "vetaturfumare",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr vetaturfumare",
+   "quality": "原图 1024×683，放大约 2.0 倍",
+   "notes": "追拍：骑小摩托的人，车把挂着外卖袋（国外）；用于 L54",
+   "kb": [
+    [
+     60,
+     60,
+     1024,
+     602
+    ],
+    [
+     118,
+     93,
+     966,
+     569
+    ]
+   ]
+  },
+  "fl_rider_tokyo": {
+   "src": "work/src_dl/flickr/rider_tokyo.jpg",
+   "url": "https://www.flickr.com/photos/146321178@N05/53360618986",
+   "title": "Delivery Scooter Crossing Central Road, Kabukichō, Tokyo",
+   "author": "Chad Davis.",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 东京 · Flickr Chad Davis.",
+   "quality": "原图 1024×683，放大约 2.3 倍",
+   "notes": "东京路口的送餐三轮车；用于 L50",
+   "kb": [
+    [
+     200,
+     215,
+     1024,
+     679
+    ],
+    [
+     249,
+     243,
+     975,
+     651
+    ]
+   ]
+  },
+  "fl_rider_red": {
+   "src": "work/src_dl/flickr/rider_red.jpg",
+   "url": "https://www.flickr.com/photos/95413346@N00/54458430169",
+   "title": "09.PennQuarter.WDC.15April2025",
+   "author": "Elvert Barnes",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Elvert Barnes",
+   "quality": "原图 1024×683，放大约 2.2 倍",
+   "notes": "背红色保温箱的骑手（美国）；用于 L54",
+   "kb": [
+    [
+     150,
+     80,
+     1024,
+     572
+    ],
+    [
+     202,
+     110,
+     972,
+     542
+    ]
+   ]
+  },
+  "fl_rider_blue": {
+   "src": "work/src_dl/flickr/rider_blue.jpg",
+   "url": "https://www.flickr.com/photos/95413346@N00/54263354929",
+   "title": "22.BeforeWWH.WDC.3January2025",
+   "author": "Elvert Barnes",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Elvert Barnes",
+   "quality": "原图 1024×683，放大约 2.1 倍",
+   "notes": "背黑色保温箱的骑手（美国，脸部清晰）；用于 L54",
+   "kb": [
+    [
+     100,
+     60,
+     1024,
+     580
+    ],
+    [
+     155,
+     91,
+     969,
+     549
+    ]
+   ]
+  },
+  "fl_fair_desk": {
+   "src": "work/src_dl/flickr/fran_desk.jpg",
+   "url": "https://www.flickr.com/photos/42541928@N03/35415163296",
+   "title": "ABF Franchising Expo 2017",
+   "author": "SEBRAE-SP",
+   "license": "公有领域标记 PDM 1.0（作者标注）",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 巴西圣保罗加盟展 · Flickr SEBRAE-SP",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "加盟展会上，几位观众（背影）在展台前咨询；用于 L67",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_fair_talk": {
+   "src": "work/src_dl/flickr/fran_talk.jpg",
+   "url": "https://www.flickr.com/photos/42541928@N03/35415163216",
+   "title": "ABF Franchising Expo 2017",
+   "author": "SEBRAE-SP",
+   "license": "公有领域标记 PDM 1.0（作者标注）",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 巴西圣保罗加盟展 · Flickr SEBRAE-SP",
+   "quality": "原图 1024×683，放大约 1.9 倍",
+   "notes": "加盟展会上，两人对坐翻资料；用于 L67",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_fair_back": {
+   "src": "work/src_dl/flickr/fran_back.jpg",
+   "url": "https://www.flickr.com/photos/42541928@N03/34613475904",
+   "title": "ABF Franchising Expo 2017",
+   "author": "SEBRAE-SP",
+   "license": "公有领域标记 PDM 1.0（作者标注）",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 巴西圣保罗加盟展 · Flickr SEBRAE-SP",
+   "quality": "原图 1024×683，放大约 2.1 倍",
+   "notes": "展台前咨询的观众背影；用于 L67",
+   "kb": [
+    [
+     100,
+     60,
+     1024,
+     580
+    ],
+    [
+     155,
+     91,
+     969,
+     549
+    ]
+   ]
+  },
+  "fl_reefer": {
+   "src": "work/src_dl/flickr/reefer_white.jpg",
+   "url": "https://www.flickr.com/photos/46185203@N05/17680563980",
+   "title": "Hino 47-294 Refrigerated",
+   "author": "Asylumkid",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Asylumkid",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "白色冷藏货车，车身没有公司名（国外）；用于 L81 / L83",
+   "kb": [
+    [
+     0,
+     150,
+     1024,
+     726
+    ],
+    [
+     61,
+     185,
+     963,
+     691
+    ]
+   ]
+  },
+  "fl_docks": {
+   "src": "work/src_dl/flickr/dock_trucks.jpg",
+   "url": "https://www.flickr.com/photos/87296837@N00/17903227122",
+   "title": "Portland Main Post Office - Truck Distribution Facility/Warehouse",
+   "author": "Tony Webster",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Tony Webster",
+   "quality": "原图 1024×675，放大约 1.9 倍",
+   "notes": "仓库月台停满白色货柜车（美国）；用于 L81 / L83",
+   "kb": [
+    [
+     0,
+     95,
+     1024,
+     671
+    ],
+    [
+     61,
+     130,
+     963,
+     636
+    ]
+   ]
+  },
+  "fl_boxes": {
+   "src": "work/src_dl/flickr/cn_boxes_pull.jpg",
+   "url": "https://www.flickr.com/photos/33504192@N00/13194684443",
+   "title": "HQBS-B19-STREET-00-01",
+   "author": "oomlout",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 深圳 · Flickr oomlout",
+   "quality": "原图 1024×768，放大约 2.8 倍",
+   "notes": "工人拉着一车纸箱走过；用于 L81 / L101",
+   "kb": [
+    [
+     330,
+     250,
+     1024,
+     640
+    ],
+    [
+     372,
+     273,
+     982,
+     617
+    ]
+   ]
+  },
+  "fl_tea_pick": {
+   "src": "work/src_dl/flickr/tea_pickers.jpg",
+   "url": "https://www.flickr.com/photos/7175652@N02/2309545219",
+   "title": "Tea Pickers, Cisarua Bogor",
+   "author": "DMahendra",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 印尼 · Flickr DMahendra",
+   "quality": "原图 800×535，放大约 2.4 倍",
+   "notes": "戴斗笠的采茶人；用于 L01",
+   "kb": [
+    [
+     0,
+     40,
+     800,
+     490
+    ],
+    [
+     48,
+     67,
+     752,
+     463
+    ]
+   ]
+  },
+  "fl_tea_field": {
+   "src": "work/src_dl/flickr/tea_field.jpg",
+   "url": "https://www.flickr.com/photos/151156599@N04/49152050237",
+   "title": "Tea Pickers at Choui Fong",
+   "author": "toastal",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 泰国 · Flickr toastal",
+   "quality": "原图 1024×665，放大约 1.9 倍",
+   "notes": "茶园俯拍，两位采茶人；用于 L18",
+   "kb": [
+    [
+     0,
+     80,
+     1024,
+     656
+    ],
+    [
+     61,
+     115,
+     963,
+     621
+    ]
+   ]
+  },
+  "fl_limes": {
+   "src": "work/src_dl/flickr/limes.jpg",
+   "url": "https://www.flickr.com/photos/41284017@N08/53367852627",
+   "title": "20231019-USDA-AMS-RDC-85",
+   "author": "USDAgov",
+   "license": "公有领域标记 PDM 1.0（作者标注）",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr USDAgov",
+   "quality": "原图 1024×576，放大约 1.9 倍",
+   "notes": "一箱青柠；用于 L18",
+   "kb": [
+    [
+     0,
+     0,
+     1024,
+     576
+    ],
+    [
+     70,
+     40,
+     954,
+     537
+    ]
+   ]
+  },
+  "fl_milk_shelf": {
+   "src": "work/src_dl/flickr/milk_shelf.jpg",
+   "url": "https://www.flickr.com/photos/53133240@N00/118970265",
+   "title": "egg and milk choices",
+   "author": "Muffet",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Muffet",
+   "quality": "原图 1024×746，放大约 1.9 倍",
+   "notes": "超市冷柜里的瓶装牛奶；用于 L18",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ]
+  },
+  "fl_receipts": {
+   "src": "work/src_dl/flickr/receipts.jpg",
+   "url": "https://www.flickr.com/photos/45581782@N00/5846086530",
+   "title": "ASCII Art Tweets on a Till-roll Receipt Printer",
+   "author": "psd",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr psd",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "热敏小票打印出长长一串；票面是英文，只作虚化底；用于 L14 / L49 / L51–L53",
+   "kb": [
+    [
+     0,
+     90,
+     1024,
+     666
+    ],
+    [
+     61,
+     125,
+     963,
+     631
+    ]
+   ],
+   "use": "blur_only"
+  },
+  "fl_meters": {
+   "src": "work/src_dl/flickr/meters_four.jpg",
+   "url": "https://www.flickr.com/photos/29155878@N03/17366859794",
+   "title": "Power Stream Meter",
+   "author": "Open Grid Scheduler / Grid Engine",
+   "license": "CC0 1.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr Open Grid Scheduler / Grid Engine",
+   "quality": "原图 1024×678，放大约 1.9 倍",
+   "notes": "一排电表；用于 L25–L26",
+   "kb": [
+    [
+     0,
+     80,
+     1024,
+     656
+    ],
+    [
+     61,
+     115,
+     963,
+     621
+    ]
+   ]
+  },
+  "fl_meters_cn": {
+   "src": "work/src_dl/flickr/meters_alley.jpg",
+   "url": "https://www.flickr.com/photos/89165847@N00/14093876163",
+   "title": "Electricity Meters",
+   "author": "mikecogh",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 北京 · Flickr mikecogh",
+   "quality": "原图 1024×768，放大约 1.9 倍",
+   "notes": "老巷墙上的一排电表箱；用于 L25–L26",
+   "kb": [
+    [
+     0,
+     0,
+     1024,
+     576
+    ],
+    [
+     61,
+     35,
+     963,
+     541
+    ]
+   ]
+  },
+  "fl_tooth": {
+   "src": "work/src_dl/flickr/c_tooth_draw.jpg",
+   "url": "https://www.flickr.com/photos/10485077@N06/4279810005",
+   "title": "Tooth Fairy",
+   "author": "edenpictures",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · Flickr edenpictures",
+   "quality": "原图 768×1024，放大约 1.1 倍；两侧补边",
+   "notes": "竖图两侧用同图虚化补边；孩子画的牙仙子（画上写着 TOOTH FAIRY）；代替原计划的 AI 示意图；用于 L94",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     96,
+     54,
+     1824,
+     1026
+    ]
+   ]
+  },
+  "munger_2010": {
+   "src": "work/src_dl/commons/p_munger.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Charlie_Munger.jpg",
+   "title": "Charlie Munger",
+   "author": "Nick",
+   "license": "CC BY 2.0",
+   "label": "实拍 · 维基共享资源 Nick",
+   "notes": "芒格 2010 年坐在台上（竖图，取 16:9 上半身）；用于 L08 / L91",
+   "crop": null,
+   "in": 0,
+   "out": 6,
+   "quality": "维基缩略图 1457×2050",
+   "kb": [
+    [
+     0,
+     308,
+     1457,
+     1127
+    ],
+    [
+     87,
+     357,
+     1370,
+     1078
+    ]
+   ]
+  },
+  "cm_rider_rest": {
+   "src": "work/src_dl/commons/e_c_rider_rest.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Meituan_delivery_rider_resting_on_his_scooter,_China_(2024).jpg",
+   "title": "Meituan delivery rider resting on his scooter, China (2024)",
+   "author": "Kristoffer Trolle",
+   "license": "CC BY 4.0",
+   "label": "实拍 · 维基共享资源 Kristoffer Trolle",
+   "notes": "夜里靠在电动车上看手机、等单的外卖骑手（2024 年，清晰大图）；箱上平台名、店招已打码；用于 L50 / L55–L57",
+   "crop": null,
+   "in": 0,
+   "out": 6,
+   "quality": "维基缩略图 3840×2561",
+   "kb": [
+    [
+     8,
+     154,
+     3832,
+     2305
+    ],
+    [
+     237,
+     283,
+     3603,
+     2176
+    ]
+   ]
+  },
+  "cm_rider_rain": {
+   "src": "work/src_dl/commons/c_rider_rain.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Delivery_rider_in_the_rain,_Chongqing,_China_(2019).jpg",
+   "title": "Delivery rider in the rain, Chongqing, China (2019)",
+   "author": "Kristoffer Trolle",
+   "license": "CC BY 4.0",
+   "label": "实拍 · 重庆 · 维基共享资源 Kristoffer Trolle",
+   "notes": "雨夜里骑车的外卖骑手特写（2019 年，清晰大图），看不到平台名；用于 L55–L57",
+   "crop": null,
+   "in": 0,
+   "out": 6,
+   "quality": "维基缩略图 3840×2561",
+   "kb": [
+    [
+     0,
+     367,
+     3840,
+     2527
+    ],
+    [
+     230,
+     497,
+     3610,
+     2397
+    ]
+   ]
+  },
+  "gz_mall": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm2.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China,_Guangzhou_Metro_Station,_GuangZhou_Underground_Station_Shopping_Mall_at_Rush_Hour.webm",
+   "title": "Walking China, Guangzhou Metro Station, GuangZhou Underground Station Shopping Mall at Rush Hour",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 282.0,
+   "out": 296.0,
+   "crop": [
+    0,
+    90,
+    1700,
+    1046
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源，裁切后放大 1.13 倍",
+   "notes": "第一集同条目沿用：广州地铁站地下商业通道的人流；裁掉右侧灯箱广告；用于 L09 / L76"
+  },
+  "nj_walk": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm5.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China_-_A_Short_Stroll_Along_Nanjing_Road,_THE_Most_Famous_Shopping_Street_in_Shanghai.webm",
+   "title": "Walking China - A Short Stroll Along Nanjing Road, THE Most Famous Shopping Street in Shanghai",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 170.0,
+   "out": 176.5,
+   "crop": [
+    60,
+    240,
+    1340,
+    960
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源 1280×720 区放大 1.5 倍",
+   "notes": "第一集同条目沿用：雨天南京路步行街人流；裁掉左侧酒店招牌和右侧品牌店招（逐帧核对）；用于 L09"
+  },
+  "wh_crowd": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm0.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_China_-_Riding_Wuhan_Subway_to_Jiang_Han_Road_Shopping_Street_-_Wuhan_Metro_Ride.webm",
+   "title": "Walking China - Riding Wuhan Subway to Jiang Han Road Shopping Street - Wuhan Metro Ride",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 980.0,
+   "out": 992.0,
+   "crop": [
+    760,
+    560,
+    1920,
+    1213
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "1080p 源，裁切后放大 1.66 倍",
+   "notes": "第一集同条目沿用：武汉江汉路夜间步行街人流；裁掉左上快餐品牌招牌；用于 L09"
+  },
+  "gd_quiet": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 393.0,
+   "out": 400.0,
+   "crop": [
+    0,
+    1120,
+    1850,
+    2160
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源，裁下半部",
+   "notes": "第一集同条目沿用：街边货摊与行人，人不算多；只配“人少一些”的旁白，不配“倒闭”；用于 L80"
+  },
+  "gd_boxes": {
+   "src": "../S01E01_街边服装店/work/src_dl/cm1_2160.webm",
+   "url": "https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm",
+   "title": "Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p",
+   "author": "Walking China（YouTube 频道，经维基共享资源转存）",
+   "license": "CC BY 3.0",
+   "in": 327.5,
+   "out": 331.5,
+   "crop": [
+    0,
+    1250,
+    1600,
+    2150
+   ],
+   "label": "实拍 · 维基共享资源 Walking China",
+   "quality": "2160p 源 1600×900 区放大 1.2 倍",
+   "notes": "第一集同条目沿用：店员在门口拆、整理纸箱（进货到店）；背景有拉下的卷帘门，不配“倒闭”类旁白；裁掉上方店招；用于 L101"
+  },
+  "mk_trucks": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk52447.mp4",
+   "url": "https://mixkit.co/free-stock-video/from-an-aerial-viiew-several-freightliners-travers-the-black-asphalt-52447/",
+   "title": "From an aerial viiew several freightliners travers the black asphalt road on a sunny day",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 15.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：航拍：几辆货车在山间公路上行驶；用于 L83"
+  },
+  "mk_trailers": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk1919.mp4",
+   "url": "https://mixkit.co/free-stock-video/trailers-on-a-foggy-road-1919/",
+   "title": "Trailers on a foggy road",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.5,
+   "out": 14.5,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：雾中公路上的货车；用于 L83"
+  },
+  "mk_warehouse": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk4705.mp4",
+   "url": "https://mixkit.co/free-stock-video/young-worker-doing-inventory-4705/",
+   "title": "Young worker doing inventory",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 15.0,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：仓库货架前，员工拿着夹板盘点；用于 L81"
+  },
+  "mk_card_pay": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk18264.mp4",
+   "url": "https://mixkit.co/free-stock-video/man-making-a-transaction-on-his-smartphone-with-his-card-18264/",
+   "title": "Man making a transaction on his smartphone with his card",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 9.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：手拿银行卡在手机上付款（特写）；用于 L101"
+  },
+  "mk_shibuya": {
+   "src": "../S01E02_优衣库T恤/work/src_dl/mixkit/mk4401.mp4",
+   "url": "https://mixkit.co/free-stock-video/crowds-of-people-cross-a-street-junction-4401/",
+   "title": "Crowds of people cross a street junction",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 12.3,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第二集同条目沿用：东京十字路口人流（俯拍）；车身广告远而小；用于 L85"
+  },
+  "mk_coins": {
+   "src": "../S01E04_拼多多/work/src_dl/mixkit/18263.mp4",
+   "url": "https://mixkit.co/free-stock-video/hands-of-a-man-counting-coins-close-up-view-18263/",
+   "title": "Hands of a man counting coins close up view",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第四集同条目沿用：手里数硬币特写；用于 L33–L37 / L77–L79"
+  },
+  "mk_cafe_phone": {
+   "src": "../S01E04_拼多多/work/src_dl/mixkit/43266.mp4",
+   "url": "https://mixkit.co/free-stock-video/two-friends-looking-at-the-cell-phone-in-a-coffee-43266/",
+   "title": "Two friends looking at the cell phone in a coffee shop",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 11.4,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第四集同条目沿用：咖啡馆里两人凑在一起看手机（手机壳上的小图案看不清）；用于 L44 / L98–L99"
+  },
+  "mk_night_traffic": {
+   "src": "../S01E04_拼多多/work/src_dl/mixkit/42357.mp4",
+   "url": "https://mixkit.co/free-stock-video/night-city-traffic-seen-from-above-42357/",
+   "title": "Night city traffic seen from above",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 24.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第四集同条目沿用：俯拍夜间车流；用于 L51–L53"
+  },
+  "mk_crossroads": {
+   "src": "../S01E04_拼多多/work/src_dl/mixkit/51093.mp4",
+   "url": "https://mixkit.co/free-stock-video/overhead-shot-of-a-night-traffic-crossroads-51093/",
+   "title": "Overhead shot of a night traffic crossroads",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 14.9,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第四集同条目沿用：俯拍夜间路口车流；用于 L87"
+  },
+  "buffett_selectusa": {
+   "src": "../S01E04_拼多多/work/src_dl/commons/buffett_selectusa.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg",
+   "title": "Warren Buffett at the 2015 SelectUSA Investment Summit",
+   "author": "USA International Trade Administration",
+   "license": "Public domain",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 USA International Trade Administration",
+   "quality": "原图 1449×1080，放大约 1.3 倍",
+   "notes": "第四集同条目沿用：巴菲特 2015 年在美国商务部 SelectUSA 投资峰会（美国政府作品，公有领域）；用于 L08 / L91",
+   "kb": [
+    [
+     0,
+     0,
+     1449,
+     815
+    ],
+    [
+     170,
+     40,
+     1250,
+     648
+    ]
+   ]
+  },
+  "buffett_ku": {
+   "src": "../S01E04_拼多多/work/src_dl/commons/buffett_ku.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg",
+   "title": "Warren Buffett KU Visit",
+   "author": "Mark Hirschey",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 Mark Hirschey",
+   "quality": "原图 1395×1700，取维基缩略图下载",
+   "notes": "第四集同条目沿用：巴菲特 2005 年会见堪萨斯大学商学院学生（竖图，取 16:9 推近脸部）；用于 L08 / L91",
+   "kb": [
+    [
+     0,
+     200,
+     1280,
+     920
+    ],
+    [
+     120,
+     260,
+     1100,
+     811
+    ]
+   ]
+  },
+  "sh_northbund": {
+   "src": "../S01E04_拼多多/work/src_dl/commons/sh_northbund.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Pudong_CBD_viewed_from_the_North_Bund_in_Shanghai.jpg",
+   "title": "Pudong CBD viewed from the North Bund in Shanghai",
+   "author": "David Zhang from Canada",
+   "license": "CC BY-SA 2.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 上海陆家嘴 · 维基共享资源 David Zhang from Canada",
+   "quality": "原图 6272×4158，取维基缩略图下载",
+   "notes": "第四集同条目沿用：从北外滩看陆家嘴夜景；左侧楼顶银行标志清晰可读，推拉框避开左侧 480px；用于 L83",
+   "kb": [
+    [
+     480,
+     130,
+     1920,
+     940
+    ],
+    [
+     620,
+     240,
+     1800,
+     904
+    ]
+   ]
+  },
+  "brk_2025": {
+   "src": "../S01E05_安踏耐克/work/src_dl/commons/brk_2025.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File%3ABerkshire_Hathaway_Annual_Meeting_2025.jpg",
+   "title": "Berkshire Hathaway Annual Meeting 2025",
+   "author": "Good-investing",
+   "license": "CC0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 2025 年伯克希尔股东大会 · 维基共享资源 Good-investing",
+   "quality": "原图 4000x2252，取维基缩略图 1920×1081",
+   "notes": "第五集同条目沿用：伯克希尔股东大会会场全景；用于 L08 / L92–L93",
+   "kb": [
+    [
+     0,
+     0,
+     1920,
+     1080
+    ],
+    [
+     173,
+     98,
+     1747,
+     983
+    ]
+   ]
+  },
+  "mk_count_cash": {
+   "src": "../S01E05_安踏耐克/work/src_dl/mixkit/18302.mp4",
+   "url": "https://mixkit.co/free-stock-video/person-counting-money-18302/",
+   "title": "Person counting money",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 19.7,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第五集同条目沿用：桌上美元钞票和硬币、按计算器；配“算账”虚化底；用于 L61–L64"
+  },
+  "cv_calc": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/calculating-expenses-on-smartphone.mp4",
+   "url": "https://coverr.co/videos/calculating-expenses-on-smartphone",
+   "title": "Calculating Monthly Expenses on Smartphone at Desk",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 12.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：手机计算器 + 记账本（桌上是美元）；用于 L28–L29 / L30–L31 / L45–L47 / L68–L72",
+   "use": "blur_only"
+  },
+  "cv_coins": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/a-heap-of-old-coins-from-different-countries-9880.mp4",
+   "url": "https://coverr.co/videos/a-heap-of-old-coins-from-different-countries-zegvenqerc",
+   "title": "A heap of old coins from different countries",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 12.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：一堆各国硬币，光影扫过；用于 L33–L37 / L100"
+  },
+  "cv_phone_scroll": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/scrolling-on-a-phone-5115.mp4",
+   "url": "https://coverr.co/videos/scrolling-on-a-phone-1kvfraqt7y",
+   "title": "Scrolling on a phone ",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 9.88,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：沙发上刷手机特写，屏幕看不清；用于 L14 / L44"
+  },
+  "cv_phone_top": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/overhead-shot-of-a-woman-using-the-phone.mp4",
+   "url": "https://coverr.co/videos/overhead-shot-of-a-woman-using-the-phone",
+   "title": "Overhead Shot of a Woman Using the Phone",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 9.16,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：俯拍：女子边走边看手机；用于 L14 / L98–L99"
+  },
+  "cv_highway": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/cars-on-the-highway-2993.mp4",
+   "url": "https://coverr.co/videos/cars-on-the-highway-axikfcuht6",
+   "title": "Cars on the highway",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 12.3,
+   "crop": [
+    0,
+    1350,
+    1920,
+    2430
+   ],
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：高架上俯拍车流，有货车经过（竖屏原片取横条）；用于 L83"
+  },
+  "cv_interchange": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/timelapse-of-circular-highways-9883.mp4",
+   "url": "https://coverr.co/videos/timelapse-of-circular-highways-1thyt9rotw",
+   "title": "Timelapse of circular highways",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 12.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：立交桥航拍延时；用于 L83"
+  },
+  "cv_crossing": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/people-crossing-the-street-on-gedinimo-avenue-5358.mp4",
+   "url": "https://coverr.co/videos/people-crossing-the-street-on-gedinimo-avenue-lld3amgmdb",
+   "title": "People crossing the street on Gedinimo Avenue ",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 12.3,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：俯拍行人过马路；用于 L85"
+  },
+  "cv_night_city": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/the-city-at-night-2412.mp4",
+   "url": "https://coverr.co/videos/the-city-at-night-rwwviyfijx",
+   "title": "The city at night",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 10.38,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：夜晚城市灯光航拍；用于 L89–L90 / L102"
+  },
+  "cv_night_bldg": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/coverr/city-building-at-night-4149.mp4",
+   "url": "https://coverr.co/videos/city-building-at-night-wxci4r8nvd",
+   "title": "City building at night",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "in": 0.3,
+   "out": 5.0,
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：夜晚大楼顶上的时钟“19:50”；用于 L104"
+  },
+  "mk_shutters": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/mixkit/3559.mp4",
+   "url": "https://mixkit.co/free-stock-video/urban-girls-in-a-closed-market-3559/",
+   "title": "Urban girls in a closed market",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 8.8,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：夜里关了门的市场卷帘门；不配“倒闭”旁白；门头有电器店店名，只作虚化底；用于 L84",
+   "use": "blur_only"
+  },
+  "mk_box_carry": {
+   "src": "../S01E06_直播间白菜价/work/src_dl/mixkit/31346.mp4",
+   "url": "https://mixkit.co/free-stock-video/courier-worker-preparing-boxes-on-a-loading-truck-31346/",
+   "title": "Courier worker preparing boxes on a loading truck",
+   "author": "Mixkit",
+   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
+   "in": 0.3,
+   "out": 10.95,
+   "crop": null,
+   "label": "实拍 · Mixkit",
+   "quality": "1080p 原生",
+   "notes": "第六集同条目沿用：快递员把纸箱码上推车；用于 L101"
+  }
+ }
+}
