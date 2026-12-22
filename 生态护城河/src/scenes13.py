@@ -685,7 +685,7 @@ def s_g5(cv, t, t0, t1):
 
 def s_g6(cv, t, t0, t1):
     m1, m2 = WT('g6', '乐视大多') - 0.12, WT('g6', '同样想做') - 0.12
-    if t < m1: shot(cv, t, 'leeco_sp', t0, m1, 1.0, (1.03, 1.1)); lower(cv, ease(lin(t, t0 + 0.2, t0 + 0.5)), '再回头看乐视'); return
+    if t < m1: shot(cv, t, 'leeco1', t0, m1, 1.0, (1.04, 1.12)); lower(cv, ease(lin(t, t0 + 0.2, t0 + 0.5)), '再回头看乐视'); return
     space(cv, t); a = ease(lin(t, m1, m1 + 0.35)); k2 = ease(lin(t, WT('g6', '微信呢') - 0.15, WT('g6', '微信呢') + 0.3)); D = P([(CX, 400), (CX, 960)], [(480, 400), (1440, 400)]); R = P(165, 195)
     x, y = D[0]; planet(cv, x, y, R, t * 0.05, 0.12, a, (0.75, 0.42, 0.42), seed=9, t=t); [tile(cv, x + (i - 3) * P(112, 94), y + (i % 2) * 34 - 17, P(42, 36), SEVEN[i][1], (0.52, 0.22, 0.22), a) for i in range(7)]; label(cv, '乐视：大多靠自己做', x, y + R + P(56, 90), 50, (1.0, 0.62, 0.56), a, 'sans_black')
     x, y = D[1]; on = lin(t, WT('g6', '再把门打开') - 0.1, WT('g6', '再把门打开') + 1.2); planet(cv, x, y, R, t * 0.05, 0.25 + 0.75 * on, a * k2, (0.30, 0.72, 0.45), t=t); big(cv, '微信', x, y, 72, a * k2); ring_lamps(cv, x, y, R, 12, 12 * on, a * k2, t, 0.62, 1.36, MORE)
