@@ -3,7 +3,7 @@
 实拍：主播一件件换衣服（不露平台界面与脸部特写），快切 3 镜
 Headline「大牌尾货？撤柜清仓？」；小字：法治日报 2025-11-17
 PriceTag ¥9.9 被拆成四格逐格亮：衣服 / 快递 / 人工 / 平台，底图快递打包实拍
-实拍：堆成山的衣服（俯拍）；大字「从哪里来？谁在赚钱？」
+实拍：堆成山的衣服（俯拍）；大字「从哪里来？靠什么赚钱？」
 CrossSection 三步：怎么剩下 → 差价在哪 → 一百单的账
 实拍：巴菲特照片（维基共享资源）+ 四盏灯虚影
 TitleCard 系列名 + 本期片名
@@ -55,7 +55,7 @@ LedgerTable 空表入场，首行「收到 ¥1,500」
 实拍：直播手机支架、观众数虚化；大字「还没算：流量」
 04
 实拍：街边店门口的人流（远景，看不清店名）
-CrossSection 两条路：免费推荐 / 付费广告 → 直播间
+CrossSection 三条路：自己找来 / 免费推荐 / 付费广告 → 直播间
 SliderGauge：红线 5.25，滑杆越过即变红
 同一量表红线左移到 1.25
 StackBar：5.25 与 1.25 并排，差额 4 块黄色标出
@@ -91,8 +91,8 @@ QuoteCard 头：1989 年致股东信；实拍伯克希尔资料画面
 QuoteCard：英文原句 “A cigar butt found on the street…” + 中文
 实拍：最后一箱尾货被搬走；CarryTag「最后一口」
 QuoteCard：“Unless you are a liquidator…”
-QuoteCard：“Time is the friend of the wonderful business…”
 实拍：仓库清空 → 又来一车货
+QuoteCard：“Time is the friend of the wonderful business…”
 Timeline：同一件衣服按季变暗，价格往下滑
 VerdictCard 四灯入场，标题「靠尾货的直播间」
 灯一亮红「护城河」
