@@ -60,3 +60,4 @@ iPhone 从 16 个应用开始，周围长出了超过 1.4 万亿美元的生意�
 | `src/planet.py` | 会亮起来的星球（程序生成地表与灯光，不用现成贴图） |
 | `src/media_list.txt` / `src/clips_list.txt` / `src/video_list.txt` | 图片 / 实拍视频 / Commons 视频清单 |
 | `src/layout_audit.py` | 版面审计：文字重叠、跨卡片边、压线、出界 |
+| `src/flash_check.py` | 闪切体检：列出间隔不到 0.9 秒的两次硬切 |

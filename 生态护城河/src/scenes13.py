@@ -50,7 +50,7 @@ def _wall(cv, z, a, t, cy, nmax=None):
     n = 0; s = z * 0.36; cols = int(W / z) + 3; rows = int((P(1240, 880)) / z) + 3; items = []
     for r in range(-rows // 2, rows // 2 + 1):
         for c in range(-cols // 2, cols // 2 + 1): items.append((max(abs(r + 0.5), abs(c + 0.5)), r, c))
-    items.sort(); yb0, yb1 = P(170, 118), P(1300, 1000)
+    items.sort(); yb0, yb1 = P(170, 200), P(1300, 880)      # 横版停在字幕上方
     for j, (d, r, c) in enumerate(items):
         if nmax is not None and j >= nmax: break
         x, y = CX + (c + 0.5) * z, cy + (r + 0.5) * z
@@ -66,13 +66,13 @@ def s_o2(cv, t, t0, t1):
     if a > 0.003:
         space(cv, t); k = ease(lin(t, WT('o2', '应用商店上线') - 0.2, WT('o2', '五百个') + 0.9)); z = P(200, 170) * (1 - k) + P(66, 62) * k
         nmax = int(16 + 484 * ease(lin(t, WT('o2', '外面的') - 0.2, WT('o2', '五百个') + 0.5))); _wall(cv, z, a * ease(lin(t, t0, t0 + 0.4)), t, P(700, 500), nmax)
-        cv *= 1 - 0.62 * a * ease(lin(t, WT('o2', '应用商店上线') - 0.3, WT('o2', '应用商店上线') + 0.2)) * np.exp(-((_fy - P(700, 500)) / P(210, 200)) ** 2)[:, None, None]
+        cv *= 1 - 0.86 * a * ease(lin(t, WT('o2', '应用商店上线') - 0.4, WT('o2', '应用商店上线') + 0.05)) * np.exp(-((_fy - P(700, 500)) / P(270, 240)) ** 4)[:, None, None]
         q, r = xfade(t, WT('o2', '一开始有') + 0.1); w1 = reveal(t, 'o2', '应用商店上线')
         big(cv, '应用商店上线', CX, P(680, 480), P(118, 124), a * q * w1); label(cv, '2008 年 7 月', CX, P(570, 366), 42, GOLD, a * w1 * q, 'sans_bold')
         num(cv, CX, P(690, 490), str(nmax), '个应用', a * r, P(170, 180)); label(cv, '外面的开发者，也能来做了', CX, P(850, 650), 42, WHITE, a * r, 'sans_bold')
     if b > 0.003:
-        i = cut(cv, t, [(m, 'nasa_us', dict(z=(1.12, 1.2))), (WT('o2', '全球加起来') - 0.7, 'nasa_eu', dict(z=(1.12, 1.2)))], t1, 1.0); cv *= b
-        k = reveal(t, 'o2', '围绕应用商店'); y = P(1060, 610)
+        i = cut(cv, t, [(m, 'nasa_us', dict(z=(1.22, 1.3), c0=(0.5, 1.0))), (WT('o2', '围绕应用商店') + 0.05, 'nasa_asia', dict(off=0.0, z=(1.22, 1.3), c0=(0.5, 1.0))), (WT('o2', '全球加起来') - 0.11, 'nasa_eu', dict(off=0.0, z=(1.22, 1.3), c0=(0.5, 1.0)))], t1, 1.0); cv *= b      # 靠下取景，裁掉原片顶上的英文标签和台标；三段都在素材自带的切点之前换镜头
+        k = reveal(t, 'o2', '围绕应用商店'); y = P(1060, 610); cv *= 1 - 0.62 * k * np.exp(-((_fy - y) / P(260, 250)) ** 4)[:, None, None]
         if t < WT('o2', '超过') - 0.45: pass
         kk = reveal(t, 'o2', '超过', 0.35); label(cv, '2025 年，围绕苹果应用商店发生的生意', CX, y - P(150, 150), P(42, 46), WHITE, k, 'sans_bold', shadow=0.9)
         num(cv, CX, y, '1.4', '万亿美元', kk, P(190, 210), P(76, 84), pre='超过'); label(cv, '苹果委托 Analysis Group 的研究，2026 年 6 月发布', CX, y + P(150, 160), 28, (0.80, 0.82, 0.86), kk, 'sans_med', shadow=0.9)
@@ -80,7 +80,7 @@ def s_o2(cv, t, t0, t1):
 
 def s_o3(cv, t, t0, t1):
     a1, a2, a3, a4, a5 = WT('o3', '它不缺钱') - 0.05, WT('o3', '全世界') - 0.05, WT('o3', '二零一零') - 0.1, WT('o3', '二零一三') - 0.1, WT('o3', '前后花了') - 0.1
-    cut(cv, t, [(t0, 'ms_92', dict(z=(1.02, 1.08))), (a1, 'ms_air', dict(z=(1.05, 1.15))), (a2, 'office2', {}), (a3, 'wp7_street', dict(z=(1.03, 1.12))), (WT('o3', 'Windows Phone') + 0.55, 'wp_ru', dict(z=(1.05, 1.13))), (a4, 'lumia_hand', dict(z=(1.0, 1.08))), (a5, 'lumia_black', dict(z=(1.05, 1.14)))], t1)
+    cut(cv, t, [(t0, 'ms_92', dict(z=(1.02, 1.08))), (a1, 'ms_air', dict(z=(1.05, 1.15))), (a2, 'office2', {}), (a3, 'wp7_street', dict(z=(1.03, 1.12))), (a4, 'lumia_hand', dict(z=(1.0, 1.08))), (a5, 'lumia_black', dict(z=(1.05, 1.14)))], t1)
     lower(cv, fade(t, t0 + 0.2, a1, 0.3, 0.2), '微软也做过手机系统', y=P(1090, 690)); lower(cv, fade(t, a1, a2, 0.3, 0.2), '不缺钱，不缺名气')
     lower(cv, fade(t, a2 + 0.3, a3, 0.3, 0.2), 'Windows', '全世界大多数电脑，装的都是'); lower(cv, fade(t, a3 + 0.1, a4, 0.3, 0.2), 'Windows Phone', '2010 年推出'); lower(cv, fade(t, a4 + 0.1, a5, 0.3, 0.2), '收购诺基亚手机业务', '2013 年宣布')
     k = reveal(t, 'o3', '七十九', 0.35)
@@ -253,7 +253,7 @@ def s_p8(cv, t, t0, t1):
 SEVEN = [('视频', 'movie'), ('电视', 'tv'), ('手机', 'call'), ('体育', 'sports_soccer'), ('汽车', 'directions_car'), ('云', 'cloud'), ('金融', 'account_balance')]
 def s_p9(cv, t, t0, t1):
     m0, m = WT('p9', '当年的') - 0.1, WT('p9', '从视频') - 0.2; a, b = xfade(t, m + 0.1, 0.4)
-    if a > 0.003: cut(cv, t, [(t0, 'leeco1', dict(z=(1.02, 1.12))), (m0 + 1.1, 'leeco_tv', dict(z=(1.02, 1.10)))], m); cv *= a; lower(cv, a * fade(t, t0 + 0.2, m0 + 0.9, 0.3, 0.2), '最容易看错的一点'); lower(cv, a * ease(lin(t, m0 + 1.1, m0 + 1.5)), '当年的乐视')
+    if a > 0.003: cut(cv, t, [(t0, 'leeco1', dict(z=(1.02, 1.12))), (m0, 'leeco_tv', dict(z=(1.02, 1.10)))], m); cv *= a; lower(cv, a * fade(t, t0 + 0.2, m0, 0.3, 0.2), '最容易看错的一点')      # 发布会照片上本来就有字，不再压标题
     if b > 0.003:
         bgshot(cv, t, 'leeco_sp', m, t1, 0.17); x, y, R = CX, P(720, 470), P(210, 190); planet(cv, x, y, R, t * 0.04, 0.22, b, (0.75, 0.42, 0.42), seed=9, t=t); big(cv, '乐视', x, y, P(80, 76), b)
         ks = ['视频', '电视', '手机', '体育', '汽车']; tw = [WT('p9', k_) for k_ in ks] + [WT('p9', '七个'), WT('p9', '七个') + 0.25]; st = WT('p9', '大多是自己') - 0.05
@@ -268,7 +268,7 @@ def s_p10(cv, t, t0, t1):
     m1, m2, m3 = WT('p10', '二零二零') - 0.12, WT('p10', '乐视的失败') - 0.12, WT('p10', '东西主要靠') - 0.12
     if t < m1:
         mq = WT('p10', '资金跟不上') - 0.35; qa, qb = xfade(t, mq + 0.1, 0.4)
-        if qa > 0.003: shot(cv, t, 'leeco_tv', t0, mq, 1.0, (1.12, 1.02)); cv *= qa; lower(cv, qa * ease(lin(t, t0 + 0.3, t0 + 0.6)), '一封内部信')
+        if qa > 0.003: shot(cv, t, 'leeco1', t0, mq, 1.0, (1.62, 1.45), c0=P((0.24, 0.42), (0.3, 0.42))); cv *= qa; lower(cv, qa * ease(lin(t, t0 + 0.3, t0 + 0.6)), '一封内部信', '2016 年 11 月')
         if qb > 0.003: bgshot(cv, t, 'leeco_sp', mq, m1, 0.24); cv *= qb; quote(cv, P(70, 300), P(560, 280), P(1010, 1620), ['资金跟不上，各个业务各跑各的，', '“没有形成真正的生态化反”。'], [], '贾跃亭内部信，2016 年 11 月（前半句为转述）', qb, t, mq + 0.3, RED, P(54, 60), hl=(1,))
         return
     if t < m2: shot(cv, t, 'szse_bell', m1, m2, 1.0, (1.04, 1.12)); lower(cv, ease(lin(t, m1 + 0.1, m1 + 0.5)), '乐视网从深交所摘牌', '2020 年 7 月', size=P(74, 84)); return
