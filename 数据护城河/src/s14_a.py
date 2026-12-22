@@ -259,7 +259,7 @@ def results(cv, x0, y0, x1, y1, a, sel=None, back=0.0, stay=0.0, q='牛角包怎
 
 def s_p3(cv, t, t0, t1):
     m1, m2, m3, m4 = WT('p3', '搜索引擎') - 0.1, WT('p3', '你点了') - 0.4, WT('p3', '都是在帮') - 0.1, WT('p3', '这种能') - 0.12
-    if t < m2: cut(cv, t, [(t0, 'ph_blue', {}), (m1, P('ph_scroll', 'ph_silh'), {})], m2); lower(cv, fade(t, m1 + 0.3, m2, 0.3, 0.2), '每一页结果，都是一道题'); return
+    if t < m2: cut(cv, t, [(t0, 'ph_blue', {}), (m1, P('ph_cafe', 'ph_silh'), {})], m2); lower(cv, fade(t, m1 + 0.3, m2, 0.3, 0.2), '每一页结果，都是一道题'); return
     a, b = xfade(t, m4 + 0.1, 0.4); bgshot(cv, t, 'ph_silh', m2, t1, 0.16)
     if a > 0.003:
         en = ease(lin(t, m2, m2 + 0.25)); x0, y0, x1, y1 = P((110, 210, 970, 1150), (330, 140, 1130, 850)); k1 = WT('p3', '你点了'); k2 = WT('p3', '是不是刚'); bk = ease(lin(t, WT('p3', '退了回来') - 0.1, WT('p3', '退了回来') + 0.3)); st = ease(lin(t, m3, m3 + 0.4)); top, rh = results(cv, x0, y0, x1, y1, en * a, back=bk, stay=st)
@@ -281,6 +281,7 @@ def s_p5(cv, t, t0, t1):
     deep(cv, t); W4 = ['有人用', '留下反馈', '把产品改好', '来的人更多']; ks = [ease(lin(t, WT('p5', w) - 0.15, WT('p5', w) + 0.55)) for w in W4]; full = WT('p5', '一圈推着') - 0.1; x, y, R = P(CX, CX), P(640, 440), P(250, 262); a = ease(lin(t, t0, t0 + 0.3))
     if t < full: ph = min(sum(ks) / 4 - 0.002, 0.998)
     else: u = t - full; ph = 1.0 + 0.30 * u + 0.10 * u * u * (u < 3) + (0.9 + 0.9 * (u - 3)) * (u >= 3)
+    ring(cv, x, y, R, 0, a * 0.5 * (1 - lin(t, full - 0.6, full)), 0.0, comet=0)      # 先亮出一圈暗环，再一段段接上
     ring(cv, x, y, R, ph, a, 0.12 + 0.2 * sum(ks) / 4 + 0.68 * lin(t, full, full + 2.5), ks); rlabels(cv, x, y, R, [ease(lin(t, WT('p5', w) - 0.1, WT('p5', w) + 0.25)) for w in W4], a, P(46, 50))
     k = reveal(t, 'p5', '数据飞轮', 0.35)
     if VERT: big(cv, '数据飞轮', x, 1150, 128, k, GOLD, GOLDG)
