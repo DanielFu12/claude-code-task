@@ -1,0 +1,528 @@
+"""《一件产品，如何变成一个世界？｜生态与标准》全部分镜（竖版 1080×1920 / 横版 1920×1080 · 30fps，同一套场景按画幅排版；场景函数在 src/scenes13.py）。
+python3 src/video.py WORK still t1 t2 ...    → WORK/still_<t>.png（横版：ORIENT=h 或 src/video_h.py → hstill_<t>.png）
+python3 src/video.py WORK chunk f0 f1 out.mp4 → 渲染 [f0,f1) 帧
+python3 src/video.py WORK audit t0 t1 step out.json → 记录版面，供 layout_audit.py 找重叠
+本期画面做法（借鉴《看懂身边的生意》）：实拍与动画约各一半；实拍满幅（竖版在中段用接近原始清晰度的画幅，上下接同一画面的虚化）；
+字幕白字黑描边、无底条；大字和数字统一思源黑体特粗；动画底用同场景实拍的虚化压暗垫底或星空。
+"""
+import os, sys, json, math, subprocess, functools
+import numpy as np, cv2
+_D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, _D); sys.path.insert(0, os.path.join(_D, '..', '..', 'brand'))
+import engine as _e
+from engine import *
+from planet import planet
+from timeline import TL, BEAT
+from brand import Hud
+
+WORK = sys.argv[1]; tl = TL(WORK); HIT = json.load(open(os.path.join(WORK, 'hits.json')))
+T, E, SP, SE, WT = tl.T, tl.E, tl.S, tl.SE, tl.WT
+TOTAL = tl.total; NF = int(round(TOTAL * FPS)); HUD = Hud(scale=1.0, frame_w=W); VERT = H > W
+def P(v, h): return v if VERT else h
+CREDIT = json.load(open(os.path.join(MEDIA, 'credits.json')))
+
+# ── 色彩 ──
+GOLDG = ((1.0, 0.93, 0.72), (0.90, 0.62, 0.26)); REDG = ((1.0, 0.62, 0.54), (0.86, 0.24, 0.20))
+BLUEG = ((0.82, 0.93, 1.0), (0.42, 0.66, 0.98)); TEALG = ((0.74, 0.98, 0.90), (0.30, 0.76, 0.66))
+SKY = (0.50, 0.76, 1.0); LAMP = (1.0, 0.80, 0.46); DARKC = (0.075, 0.085, 0.11); LINE = (0.36, 0.40, 0.48); MUTE = (0.66, 0.69, 0.74)
+APPLE = (0.88, 0.90, 0.96); WINC = (0.30, 0.62, 1.0); NVC = (0.50, 0.86, 0.30); WXC = (0.26, 0.82, 0.46); IBMC = (0.36, 0.58, 0.98); LEC = (0.92, 0.36, 0.36)
+QCOL = (GOLD, SKY, TEAL); QS = ('别人愿意来造吗？', '容易搬走吗？', '钱，留在谁手里？')
+
+# ── 字与小部件 ──
+def label(cv, s, x, y, size=34, color=WHITE, a=1.0, fname='sans_med', anchor='c', **kw):
+    if a <= 0.003: return
+    return text(cv, s, x, y, fname, size, color, anchor=anchor, alpha=a, shadow=kw.pop('shadow', 0.6), **kw)
+
+
+def big(cv, s, x, y, size=96, a=1.0, color=WHITE, grad=None, anchor='c', scale=1.0, glow=0.25, fname='sans_black', track=0.0):
+    if a <= 0.003: return
+    return text(cv, s, x, y, fname, size, color, anchor=anchor, alpha=a, scale=scale, shadow=0.75, glow=glow, grad=grad, track=track)
+
+
+def num(cv, x, y, n, unit, a, size=150, usize=None, grad=GOLDG, col=GOLD, anchor='c', pre='', scale=1.0):
+    """大数字 + 单位（同一条基线）：思源黑体特粗。pre：数字前的小字（“超过”“约”）"""
+    if a <= 0.003: return
+    us = int(usize or size * 0.40); wn = text_w(n, 'sans_black', size); wu = text_w(unit, 'sans_black', us) if unit else 0
+    wp = text_w(pre, 'sans_bold', us) + 14 if pre else 0; gap = size * 0.09 if unit else 0; w = wp + wn + gap + wu
+    x0 = x - w / 2 if anchor == 'c' else x if anchor == 'l' else x - w; dy = (size - us) * 0.355
+    pd = lambda s: s * 0.35      # text_patch 的左内边距
+    if pre: text(cv, pre, x0 - pd(us), y + dy, 'sans_bold', us, WHITE, anchor='l', alpha=a, shadow=0.7)
+    text(cv, n, x0 + wp - pd(size), y, 'sans_black', size, col, anchor='l', alpha=a, shadow=0.75, glow=0.35, grad=grad)
+    if unit: text(cv, unit, x0 + wp + wn + gap - pd(us), y + dy, 'sans_black', us, col, anchor='l', alpha=a, shadow=0.7, grad=grad)
+    return w
+
+
+_ICP = dict(l.split() for l in open(os.path.join(_D, 'icons.codepoints')))
+def icon(cv, name, x, y, size, col=WHITE, a=1.0, glow=0.0):
+    if a <= 0.003: return
+    ch = chr(int(_ICP[name], 16)); rgb, al = text_patch(ch, 'icons', int(size), tuple(col)); ys, xs = _icon_box(ch, int(size))
+    cx = (xs[0] + xs[1]) / 2; cy = (ys[0] + ys[1]) / 2; h, w = al.shape
+    if glow > 0: blit(cv, rgb, cv2.GaussianBlur(al, (0, 0), size * 0.22), x - cx + w / 2, y - cy + h / 2, 'c', a * glow, add=True)
+    blit(cv, rgb, al, x - cx + w / 2, y - cy + h / 2, 'c', a)
+
+
+@functools.lru_cache(None)
+def _icon_box(ch, size):
+    al = text_patch(ch, 'icons', size, WHITE)[1]; ys, xs = np.nonzero(al > 0.2); return (ys.min(), ys.max() + 1), (xs.min(), xs.max() + 1)
+
+
+def card(cv, x0, y0, x1, y1, col=DARKC, a=1.0, edge=None, r=18, glow=0.4, w=2):
+    if a <= 0.003: return
+    _e.rec_box('card', x0, y0, x1, y1, '', a)
+    L = layer(); rect(L, x0, y0, x1, y1, r=r); fill(cv, L, col, a)
+    if edge is not None: L = layer(); rect(L, x0, y0, x1, y1, fill=False, w=w, r=r); stroke_layer(cv, L, edge, a, glow=glow)
+
+
+def chip(cv, s, x, y, a, col=GOLD, size=34, bgc=None, anchor='c', solid=False):
+    if a <= 0.003: return
+    w = text_w(s, 'sans_black', size) + size * 1.3; h = size * 1.9; x0 = x - w / 2 if anchor == 'c' else x if anchor == 'l' else x - w
+    card(cv, x0, y - h / 2, x0 + w, y + h / 2, col if solid else (bgc or mix(col, INK, 0.84)), (1.0 if solid else 0.92) * a, None if solid else col, r=h / 2, glow=0.3)
+    label(cv, s, x0 + w / 2, y, size, INK if solid else col, a, 'sans_black', shadow=0 if solid else 0.4); return w
+
+
+def arrow(L, p0, p1, w=4, head=18):
+    line(L, p0, p1, w); an = math.atan2(p1[1] - p0[1], p1[0] - p0[0])
+    for d in (2.6, -2.6): line(L, p1, (p1[0] + head * math.cos(an + d), p1[1] + head * math.sin(an + d)), w)
+
+
+def garrow(cv, p0, p1, k, a, col=GOLD, w=5, head=20):
+    """生长的箭头"""
+    if k <= 0.02 or a <= 0.003: return
+    L = layer(); arrow(L, p0, (p0[0] + (p1[0] - p0[0]) * k, p0[1] + (p1[1] - p0[1]) * k), w, head); stroke_layer(cv, L, col, a, glow=0.5)
+
+
+def strike(cv, x, y, w, k, a, col=RED):
+    if k <= 0 or a <= 0.003: return
+    g = _e.GMASK; _e.GMASK = None; L = layer(); line(L, (x - w / 2, y), (x - w / 2 + w * k, y), 7); stroke_layer(cv, L, col, a, glow=0.5); _e.GMASK = g
+
+
+def bez(p0, p1, p2, n=28):
+    return [((1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0], (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1]) for u in np.linspace(0, 1, n)]
+
+
+def plen(pts):
+    d = [0.0]
+    for p, q in zip(pts, pts[1:]): d.append(d[-1] + math.hypot(q[0] - p[0], q[1] - p[1]))
+    return d
+
+
+def ppos(pts, f):
+    d = plen(pts); L_ = d[-1] * clamp(f)
+    for i in range(len(pts) - 1):
+        if d[i + 1] >= L_:
+            k = (L_ - d[i]) / max(1e-6, d[i + 1] - d[i]); return (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k)
+    return pts[-1]
+
+
+def path(cv, pts, col, a, k=1.0, w=4, glow=0.5, dash=0):
+    if a <= 0.003 or k <= 0.002: return
+    d = plen(pts); end = d[-1] * clamp(k); L = layer()
+    if dash:
+        s = 0.0
+        while s < end: line(L, ppos(pts, s / d[-1]), ppos(pts, min(end, s + dash) / d[-1]), w); s += dash * 2
+    else:
+        acc = [pts[0]]
+        for i in range(1, len(pts)):
+            if d[i] <= end: acc.append(pts[i])
+            else: acc.append(ppos(pts, end / d[-1])); break
+        poly(L, acc, w)
+    stroke_layer(cv, L, col, a, glow=glow)
+
+
+def flow(cv, pts, t, col, a, n=6, speed=0.22, r=6, glow=1.2):
+    """沿路流动的光点（电流、钱、人）"""
+    if a <= 0.003: return
+    g = _e.GMASK; _e.GMASK = None; L = layer()
+    for j in range(n):
+        u = (t * speed + j / n) % 1.0; circle(L, ppos(pts, u), r, v=min(1, 6 * u, 6 * (1 - u)), fill=True)
+    stroke_layer(cv, L, col, a, glow=glow); _e.GMASK = g
+
+
+def reveal(t, lid, word, d=0.4, pre=0.12, nth=0):
+    ts = WT(lid, word, nth=nth) - pre; return ease(lin(t, ts, ts + d))
+
+
+def pop(t, ts, d=0.42):
+    """弹入：返回 (缩放, 不透明度)"""
+    u = lin(t, ts, ts + d); return 0.72 + 0.28 * eback(u, 1.5), ease(min(1, u * 1.8))
+
+
+def xfade(t, ts, d=0.44):
+    """同一位置换内容：旧的在 [ts-d, ts-d/2] 淡完，新的在 [ts-d/2, ts] 淡入（不交叠）"""
+    k = lin(t, ts - d, ts); return 1 - ease(min(1, 2 * k)), ease(max(0, 2 * k - 1))
+
+
+def seq(t, marks, d=0.44, end=None):
+    """多段换内容：marks=[t1,t2,…]（第 0 段在 t1 换成第 1 段…），返回每段的不透明度"""
+    out = []; n = len(marks) + 1
+    for i in range(n):
+        a = 1.0
+        if i > 0: a *= xfade(t, marks[i - 1], d)[1]
+        if i < n - 1: a *= xfade(t, marks[i], d)[0]
+        out.append(a)
+    return out
+
+
+# ── 底图 ──
+_rs = np.random.default_rng(11); _ST = [( _rs.random() * W, _rs.random() * H, _rs.random() ** 3 * 1.7 + 0.5, _rs.random() * 6.28, _rs.random()) for _ in range(P(300, 300))]
+@functools.lru_cache(8)
+def _stars(tint):
+    L = np.zeros((H, W, 3), np.float32); g = np.zeros((H, W), np.float32)
+    for x, y, s, ph, b in _ST: cv2.circle(g, (S(x), S(y)), S(s), 0.25 + 0.75 * b, -1, cv2.LINE_AA, 4)
+    L += g[..., None] * np.array([0.86, 0.91, 1.0], np.float32) * 0.62
+    n = cv2.resize(cv2.GaussianBlur(np.random.default_rng(4).standard_normal((H // 12, W // 12)).astype(np.float32), (0, 0), 12), (W, H), interpolation=cv2.INTER_CUBIC)
+    n = np.clip(n / n.std() * 0.5 + 0.35, 0, 1.6)[..., None]
+    return np.asarray(INK, np.float32) * 0.8 + n * np.asarray(tint, np.float32) * 0.55 + L
+
+
+def space(cv, t, tint=(0.045, 0.06, 0.10)):
+    """星空底"""
+    cv[:] = _stars(tuple(tint)); 
+    L = np.zeros((H // 2, W // 2), np.float32)
+    for i, (x, y, s, ph, b) in enumerate(_ST[:26]): cv2.circle(L, (int(x / 2), int(y / 2)), 1, 0.5 * max(0, math.sin(t * 1.3 + ph)), -1, cv2.LINE_AA)
+    cv += cv2.resize(cv2.GaussianBlur(L, (0, 0), 1.1), (W, H))[..., None]
+
+
+CLIPS = {}
+def load_clips():
+    d = os.path.join(MEDIA, 'clips')
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.endswith('.mp4'):
+            c = cv2.VideoCapture(os.path.join(d, f)); w = int(c.get(cv2.CAP_PROP_FRAME_WIDTH)); c.release(); CLIPS[f[:-4]] = Clip(f, crop_w=w, cx=0.5)
+
+
+def has(k): return k in CLIPS or os.path.exists(os.path.join(MEDIA, k + '.jpg'))
+def pick(*ks):
+    for k in ks:
+        if has(k): return k
+    raise KeyError(ks)
+
+
+exec(compile(open(os.path.join(_D, 'media_meta.py'), encoding='utf-8').read(), 'media_meta.py', 'exec'))   # CAPS / FOC / OFF：素材说明、取景中心、起点
+
+
+def frame_of(k, t, t0, off=None):
+    """素材 k 在全片时刻 t 的画面（视频从 off 秒开始放；播到头停在最后一帧之前就该换镜头，审计会报）"""
+    if k in CLIPS:
+        c = CLIPS[k]; u = (OFF.get(k, 0.3) if off is None else off) + max(0.0, t - t0)
+        if u > (c.n - 1) / c.fps + 0.05: OVERRUN.append((k, round(t, 2), round(u - c.n / c.fps, 2)))
+        return grade(c.get(u), sat=0.92, contrast=1.06, gain=0.97, warm=0.06)
+    return graded(k + '.jpg', sat=0.92, warm=0.06, contrast=1.05, gain=0.95)
+
+
+OVERRUN = []
+Y0, Y1 = P(228, 0), P(1392, H)          # 竖版实拍画幅（接近 1:1 像素），上下羽化接虚化底
+_fy = np.arange(H, dtype=np.float32)
+FEATH = (np.clip((_fy - Y0) / 110, 0, 1) * np.clip((Y1 - _fy) / 110, 0, 1))[:, None, None] if VERT else None
+if VERT: FEATH = FEATH * FEATH * (3 - 2 * FEATH)
+def _smooth(x): return x * x * (3 - 2 * x)
+_gx = np.arange(W, dtype=np.float32)
+SHADE = (0.78 * _smooth(np.clip((_fy - P(1000, 560)) / P(420, 420), 0, 1)) + 0.42 * _smooth(np.clip((P(330, 190) - _fy) / P(330, 190), 0, 1)))[:, None, None]
+
+
+def blurred(f, k=0.34, s=9):
+    sm = cover(f, W // 8, H // 8, 1.12); return cv2.resize(cv2.GaussianBlur(sm, (0, 0), s * 0.6), (W, H), interpolation=cv2.INTER_LINEAR) * k
+
+
+def shot(cv, t, k, t0, t1, a=1.0, z=(1.02, 1.09), c0=None, c1=None, off=None, shade=1.0, cap=True, fit=False, gain=1.0):
+    """满幅实拍 / 照片，慢推。fit=True：完整放进画幅、两侧接虚化（竖图放横版、横幅图放竖版时用）"""
+    if a <= 0.003: return
+    f = frame_of(k, t, t0, off); u = lin(t, t0, t1); foc = FOC.get(k, {}); c0 = c0 or foc.get('v' if VERT else 'h', (0.5, 0.5)); c1 = c1 or c0
+    zz = z[0] + (z[1] - z[0]) * u; cx = c0[0] + (c1[0] - c0[0]) * u; cy = c0[1] + (c1[1] - c0[1]) * u; hh = Y1 - Y0
+    fit = fit or foc.get('fit', False)
+    if fit:
+        out = blurred(f, 0.42); s = min(W * 0.94 / f.shape[1], hh * P(0.80, 0.80) / f.shape[0]) * (0.97 + 0.05 * u); w_, h_ = int(f.shape[1] * s), int(f.shape[0] * s)
+        im = cv2.resize(f, (w_, h_), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); x0 = int(W * foc.get('x', 0.5) - w_ / 2); y0 = int((Y0 + Y1) / 2 - h_ / 2) + P(-30, -22)
+        xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w_), min(H, y0 + h_); out[ya:yb, xa:xb] = im[ya - y0:yb - y0, xa - x0:xb - x0]
+    elif VERT:
+        out = blurred(f, 0.34); im = cover(f, W, hh, zz, cx, cy); m = FEATH[Y0:Y1]; out[Y0:Y1] = out[Y0:Y1] * (1 - m) + im * m
+    else: out = cover(f, W, H, zz, cx, cy)
+    out *= gain
+    if shade: out *= 1 - SHADE * shade
+    if a >= 0.999: cv[:] = out
+    else: cv *= 1 - a; cv += out * a
+    if cap: caption(cv, k, a)
+
+
+def cut(cv, t, shots, end, a=1.0):
+    """一组硬切镜头：shots=[(起始时刻, 素材键, 参数)]；相邻镜头直接切"""
+    cur = None
+    for i, s in enumerate(shots):
+        if t >= s[0] or i == 0: cur = i
+    s = shots[cur]; t1 = shots[cur + 1][0] if cur + 1 < len(shots) else end
+    shot(cv, t, s[1], s[0], t1, a, **(s[2] if len(s) > 2 else {})); return cur
+
+
+def bgshot(cv, t, k, t0, t1, gain=0.20, off=None):
+    """动画底：同场景实拍虚化压暗"""
+    f = frame_of(k, t, t0, off); cv[:] = blurred(f, gain * 1.55, 7) + np.asarray(INK, np.float32) * 0.6
+
+
+def caption(cv, k, a=1.0, y=None):
+    """素材来源小字（竖版在画幅左下，横版在右下）"""
+    s = CAPS.get(k)
+    if s is None: c = CREDIT.get(k); s = '实拍 · Mixkit' if k in CLIPS else '%s · 维基共享资源' % (__import__('re').split(r' from | / |/|, PNG', (c or {}).get('artist', '') or '')[0].strip(' ,') or '图')[:26]
+    a = clamp((a - 0.5) * 2)
+    if not s or a <= 0.003: return
+    sz = 24; w = text_w(s, 'sans_med', sz) + 26; x0 = P(36, W - 40 - w); y = y or P(1338, 896)
+    _e.rec_box('card', x0, y - 21, x0 + w, y + 21, '', a); L = layer(); rect(L, x0, y - 21, x0 + w, y + 21, r=8); fill(cv, L, (0, 0, 0), 0.42 * a)
+    text(cv, s, x0 + 13 - sz * 0.35, y, 'sans_med', sz, (0.86, 0.87, 0.88), anchor='l', alpha=0.95 * a)
+
+
+def panel(cv, k, t, x0, y0, x1, y1, a, t0=0.0, t1=10.0, edge=None, z=(1.0, 1.07), c=None, off=None, r=18, cap=False):
+    """小画框里的实拍 / 照片（圆角）"""
+    if a <= 0.003: return
+    x0, y0, x1, y1 = map(int, (x0, y0, x1, y1)); f = frame_of(k, t, t0, off); u = lin(t, t0, t1); c = c or FOC.get(k, {}).get('p', (0.5, 0.5))
+    im = cover(f, x1 - x0, y1 - y0, z[0] + (z[1] - z[0]) * u, *c); m = np.zeros((y1 - y0, x1 - x0), np.float32); rect(m, 0, 0, x1 - x0 - 1, y1 - y0 - 1, r=r)
+    m = np.clip(m, 0, 1)[..., None] * a; reg = cv[y0:y1, x0:x1]; reg *= 1 - m; reg += im * m
+    if edge is not None: L = layer(); rect(L, x0, y0, x1, y1, fill=False, w=3, r=r); stroke_layer(cv, L, edge, 0.9 * a, glow=0.3)
+    if cap:
+        s = CAPS.get(k) or '实拍 · Mixkit'; text(cv, s, x0 + 14 - 8, y1 - 24, 'sans_med', 24, (0.88, 0.89, 0.90), anchor='l', alpha=0.95 * a, shadow=0.9)
+
+
+def source(cv, s, a=1.0, y=None):
+    """动画页的资料来源（竖版左对齐、可在“；”处折行；横版左下）"""
+    if a <= 0.003: return
+    y = P(1338, 896) if y is None else y; x = P(50, 80); lim = W - 2 * x; lines = [s]
+    if text_w(s, 'sans_med', 24) > lim:
+        ps = s.split('；'); best = min(range(1, len(ps)), key=lambda i: max(text_w('；'.join(ps[:i]), 'sans_med', 24), text_w('；'.join(ps[i:]), 'sans_med', 24)))
+        lines = ['；'.join(ps[:best]) + '；', '；'.join(ps[best:])]
+    for i, l in enumerate(lines): text(cv, l, x - 8, y + (i - (len(lines) - 1)) * 36, 'sans_med', 24, MUTE, anchor='l', alpha=0.85 * a, shadow=0.5)
+
+
+def lower(cv, a, main, kick=None, sub=None, y=None, size=None, grad=None, col=WHITE, dx=0.0):
+    """实拍上的大字（左下）：小标题 / 主文字 / 说明"""
+    if a <= 0.003: return
+    x = P(56, 96) - 30 * (1 - a) + dx; y = y or P(1208, 760); sz = size or P(76, 84)
+    big(cv, main, x - sz * 0.35, y, sz, a, col, grad, 'l')
+    if kick: label(cv, kick, x - 11, y - sz * 0.5 - P(38, 40), P(34, 34), GOLD, a, 'sans_bold', 'l', shadow=0.8)
+    if sub: label(cv, sub, x - 11, y + sz * 0.5 + P(34, 34), P(30, 30), (0.86, 0.87, 0.88), a, 'sans_bold', 'l', shadow=0.8)
+
+
+# ── 母题：灯、插头、插座 ──
+def lamp(cv, x, y, s=1.0, on=1.0, a=1.0, col=LAMP, plug=True, ic=None):
+    """一盏灯：灯泡 + 灯座 + 插头；on 是亮度。ic：灯泡里的小图标"""
+    if a <= 0.003: return
+    if on > 0.01:
+        q = int(150 * s); g = _glow(q); H_, W_ = cv.shape[:2]; x0, y0 = int(x) - q, int(y) - q; ax, ay, bx, by = max(0, x0), max(0, y0), min(W_, x0 + 2 * q + 1), min(H_, y0 + 2 * q + 1)
+        if bx > ax and by > ay: cv[ay:by, ax:bx] += g[ay - y0:by - y0, ax - x0:bx - x0, None] * np.asarray(col, np.float32) * 0.50 * on * a
+    r = 34 * s; b = int(r + 32 * s + 6); xi, yi = int(math.floor(x)), int(math.floor(y)); H_, W_ = cv.shape[:2]; ax, ay, bx, by = max(0, xi - b), max(0, yi - b), min(W_, xi + b), min(H_, yi + b)
+    if bx - ax > 2 and by - ay > 2:          # 只在灯附近的小块上画（一屏十几盏灯时快很多）
+        v = cv[ay:by, ax:bx]; G = _e.GMASK; X, Y = x - ax, y - ay
+        if G is not None: _e.GMASK = G[ay:by, ax:bx]
+        L = np.zeros(v.shape[:2], np.float32); circle(L, (X, Y), r, fill=True); fill(v, L, mix((0.13, 0.15, 0.19), mix(col, WHITE, 0.25), on), a)
+        L = np.zeros(v.shape[:2], np.float32); circle(L, (X, Y), r, max(2, 3 * s)); rect(L, X - 13 * s, Y + r - 2, X + 13 * s, Y + r + 16 * s, r=3)
+        if plug:
+            for d in (-6, 6): line(L, (X + d * s, Y + r + 16 * s), (X + d * s, Y + r + 29 * s), max(2, 4 * s))
+        stroke_layer(v, L, mix((0.46, 0.50, 0.58), mix(col, WHITE, 0.4), on), a); _e.GMASK = G
+    if ic: icon(cv, ic, x, y, 40 * s, mix((0.60, 0.64, 0.72), (0.24, 0.15, 0.04), on), a)
+
+
+@functools.lru_cache(32)
+def _glow(q):
+    g = np.arange(-q, q + 1, dtype=np.float32) / q; r2 = g[:, None] ** 2 + g[None] ** 2; return np.exp(-r2 * 7) * np.clip(1 - np.sqrt(r2), 0, 1)
+
+
+def outlet(cv, x, y, s=1.0, a=1.0, col=SKY, gap=None):
+    """插座：圆角面板 + 两个插孔"""
+    if a <= 0.003: return
+    L = layer(); rect(L, x - 30 * s, y - 24 * s, x + 30 * s, y + 24 * s, r=9 * s); fill(cv, L, mix(col, INK, 0.74), a)
+    L = layer(); rect(L, x - 30 * s, y - 24 * s, x + 30 * s, y + 24 * s, fill=False, w=max(2, 3 * s), r=9 * s)
+    for d in (-1, 1): g = gap or 6 * s; line(L, (x + d * g, y - 9 * s), (x + d * g, y + 9 * s), max(2, 4 * s))
+    stroke_layer(cv, L, col, a, glow=0.3)
+
+
+def tile(cv, x, y, s, ic, col, a=1.0, on=1.0, lab=None, lsize=24):
+    """应用图标：圆角方块 + 图标；on=0 时是暗的"""
+    if a <= 0.003: return
+    L = layer(); rect(L, x - s, y - s, x + s, y + s, r=s * 0.44); fill(cv, L, mix((0.12, 0.13, 0.16), col, on), a)
+    if on < 0.99: L = layer(); rect(L, x - s, y - s, x + s, y + s, fill=False, w=2, r=s * 0.44); stroke_layer(cv, L, (0.30, 0.33, 0.39), a * (1 - on))
+    if ic: icon(cv, ic, x, y, s * 1.16, mix((0.36, 0.39, 0.45), WHITE, on), a)
+    if lab: label(cv, lab, x, y + s + lsize * 0.95, lsize, mix(MUTE, WHITE, on), a, 'sans_bold')
+
+
+def qcard(cv, i, x0, y0, x1, y1, a, on=1.0, size=40, sub=None):
+    """问题卡：①②③ + 问题"""
+    if a <= 0.003: return
+    c = QCOL[i]; col = mix(LINE, c, on); card(cv, x0, y0, x1, y1, mix(col, INK, 0.86), 0.95 * a, col, glow=0.6 * on, w=3)
+    r = min(34, (y1 - y0) * 0.30); cy = (y0 + y1) / 2 - (22 if sub else 0); L = layer(); circle(L, (x0 + 34 + r, cy), r, fill=True); fill(cv, L, col, a)
+    label(cv, str(i + 1), x0 + 34 + r, cy - 1, r * 1.25, INK, a, 'sans_black', shadow=0)
+    label(cv, QS[i], x0 + 34 + 2 * r + 24 - size * 0.35, cy, size, mix(MUTE, WHITE, on), a, 'sans_black', 'l')
+    if sub: label(cv, sub, x0 + 34 + 2 * r + 24 - 10, cy + size * 0.5 + 30, 28, MUTE, a, 'sans_bold', 'l')
+
+
+def ticks(cv, x, y, items, t, a, size=36, gap=None, col=TEAL, ic='check'):
+    """逐条出现的要点：items=[(文字, 时刻)]"""
+    gap = gap or size * 1.9
+    for i, (s, ts) in enumerate(items):
+        k = ease(lin(t, ts, ts + 0.35)) * a
+        if k <= 0.003: continue
+        yy = y + i * gap; L = layer(); circle(L, (x, yy), size * 0.58, fill=True); fill(cv, L, col, k); icon(cv, ic, x, yy, size * 0.86, INK, k)
+        label(cv, s, x + size * 1.0 - size * 0.35 - 14 * (1 - k) + 6, yy, size, WHITE, k, 'sans_black', 'l')
+
+
+def quote(cv, x0, y0, x1, zh, en, who, a, t, t0, col=GOLD, size=None, esize=None, hl=()):
+    """大师 / 当事人原话：中文思源宋体，英文 Cormorant；逐行出现"""
+    if a <= 0.003: return
+    size = size or P(44, 42); esize = esize or P(32, 32); lh = size * 1.52; el = esize * 1.32; h = 54 + len(zh) * lh + (24 + len(en) * el if en else 0) + 78
+    card(cv, x0, y0, x1, y0 + h, (0.055, 0.06, 0.075), 0.88 * a, None, r=20); L = layer(); rect(L, x0, y0 + 26, x0 + 6, y0 + h - 26, r=3); fill(cv, L, col, a)
+    y = y0 + 40 + lh / 2
+    for i, s in enumerate(zh): label(cv, s, x0 + 44 - size * 0.35, y + i * lh, size, GOLD_HI if i in hl else WHITE, a * ease(lin(t, t0 + i * 0.30, t0 + i * 0.30 + 0.5)), 'serif_semi', 'l')
+    y += len(zh) * lh + 4
+    for i, s in enumerate(en): label(cv, s, x0 + 44 - esize * 0.35, y + i * el, esize, (0.74, 0.77, 0.82), a * ease(lin(t, t0 + 0.4 + i * 0.2, t0 + 0.9 + i * 0.2)), 'corm_med', 'l')
+    label(cv, who, x0 + 44 - 9, y0 + h - 44, 26, col, a, 'sans_bold', 'l'); return y0 + h
+
+
+exec(compile(open(os.path.join(_D, 'scenes13.py'), encoding='utf-8').read(), 'scenes13.py', 'exec'))
+
+XF = 0.36; HARD = {HIT['title']}   # 场景间：先淡出到底色再淡入；片名硬切
+
+
+def chapter_tag(cv, t):
+    cur = None; chs = tl.d['chapters']
+    for c in chs:
+        if c['name'] and t >= c['start'] - 0.2: cur = c
+    if not cur or t > HIT['logo'] - 0.3: return
+    nxt = [c['start'] for c in chs if c['start'] > cur['start']] + [HIT['logo']]; a = fade(t, cur['start'] - 0.2, nxt[0] - 0.2, 0.5, 0.4)
+    y = P(74, 66); L = layer(); rect(L, P(48, 64), y - 25, P(54, 70), y + 25, r=3); fill(cv, L, GOLD, a)
+    label(cv, cur['name'], P(72, 90) - 12, y, 34, WHITE, a, 'sans_black', anchor='l', shadow=0.85)
+
+
+# ── 字幕：白字黑描边、无底条，单行；按逐字时间戳 ──
+NOSUB = {'z2'}; PUN = '，。：；？！、'; MAXCH = P(17, 26)
+def _ln(x): return sum(0.56 if ord(ch) < 128 else 1 for ch in x.strip(PUN + ' '))
+
+
+def build_subs():
+    out = []
+    for s in tl.d['segs']:
+        if s['id'] in NOSUB: continue
+        tts, sub = s['text'], s['sub']
+        def clauses(x):
+            res = []; cur = ''
+            for i, ch in enumerate(x):
+                cur += ch
+                if ch in PUN and not (i + 1 < len(x) and x[i + 1] in '”'): res.append(cur); cur = ''
+                elif ch == '”' and len(cur) > 1 and cur[-2] in PUN: res.append(cur); cur = ''
+            if cur: res.append(cur)
+            return res
+        cs, ss = clauses(tts), clauses(sub); assert len(cs) == len(ss), s['id']
+        pos = 0; it = []
+        for c, u in zip(cs, ss):
+            a = s['chars'][pos][1]; b = s['chars'][pos + len(c) - 1][2]; it.append([u, a, b]); pos += len(c)
+        # 长分句按词切开：优先在“的 / 了 / 在 / 和”等之后
+        it2 = []
+        for u, a, b in it:
+            n = _ln(u)
+            if n <= MAXCH: it2.append([u, a, b]); continue
+            best = None
+            for j in range(4, len(u) - 4):
+                if ord(u[j - 1]) < 128 and ord(u[j]) < 128: continue
+                r = _ln(u[:j]) / n; sc = abs(r - 0.5) - (0.22 if u[j - 1] in '的了在和是把让给' else 0) + (0.12 if u[j] in '的了' else 0) - (0.1 if (ord(u[j - 1]) < 128) != (ord(u[j]) < 128) else 0) + (0 if (u[:j].count('“') == u[:j].count('”')) else 9)
+                if best is None or sc < best[0]: best = (sc, j, r)
+            _, j, r = best; m = a + (b - a) * r; it2 += [[u[:j], a, m], [u[j:], m, b]]
+        # 太短的（<1 秒）与同一句里相邻分句合并，合并后不超过一行
+        i = 0
+        while i < len(it2):
+            u, a, b = it2[i]; nx = it2[i + 1] if i + 1 < len(it2) else None; pv = it2[i - 1] if i else None
+            nxt_a = nx[1] if nx else s['dur']
+            if nxt_a - a < 1.15 or _ln(u) <= 4:
+                c = []
+                if nx and _ln(u) + _ln(nx[0]) + 0.6 <= MAXCH: c.append((0 if u[-1] in '，、：' else 1, _ln(nx[0]), 1))
+                if pv and _ln(u) + _ln(pv[0]) + 0.6 <= MAXCH: c.append((0 if pv[0][-1] in '，、：' else 1, _ln(pv[0]), 0))
+                if c:
+                    if min(c)[2]: it2[i] = [u + nx[0], a, nx[2]]; it2.pop(i + 1)
+                    else: it2[i - 1] = [pv[0] + u, pv[1], b]; it2.pop(i); i -= 1
+                    continue
+            i += 1
+        for j, (u, a, b) in enumerate(it2):
+            t1 = it2[j + 1][1] - 0.06 if j + 1 < len(it2) else s['speech'][1] + 0.28
+            x = u
+            for p in '，。：；！': x = x.strip(p).replace(p, '  ' if p != '，' else '  ')
+            x = x.replace('？', '？ ').rstrip().rstrip('、')
+            out.append((s['start'] + a - 0.06, s['start'] + t1, x))
+    return [(a, min(b, out[i + 1][0] - 0.05) if i + 1 < len(out) else b, x) for i, (a, b, x) in enumerate(out)]
+
+
+SUBS = build_subs(); SUBY = P(1470, 990)
+@functools.lru_cache(64)
+def _subpatch(s, size):
+    f = font('sans_bold', size); pad = 20; w = int(f.getlength(s)) + 2 * pad; asc, desc = f.getmetrics(); h = asc + desc + 2 * pad
+    st = Image.new('L', (w, h), 0); ImageDraw.Draw(st).text((pad, pad), s, font=f, fill=255, stroke_width=4, stroke_fill=255)
+    fi_ = Image.new('L', (w, h), 0); ImageDraw.Draw(fi_).text((pad, pad), s, font=f, fill=255)
+    st = np.asarray(st, np.float32) / 255; fi_ = np.asarray(fi_, np.float32) / 255; sh = np.clip(cv2.GaussianBlur(st, (0, 0), 7) * 0.9, 0, 0.8); return st, fi_, sh
+
+
+def subtitle(cv, t):
+    for t0, t1, s in SUBS:
+        if t0 <= t < t1:
+            size = P(56, 56); wmax = W - P(90, 300)
+            while text_w(s, 'sans_bold', size) > wmax: size -= 1
+            a = min(1.0, (t - t0) / 0.07 + 0.3); st, fi_, sh = _subpatch(s, size); z = np.zeros(st.shape + (3,), np.float32)
+            check_glyphs(s, 'sans_bold')
+            if _e.REC is not None: w_ = text_w(s, 'sans_bold', size); _e.rec_box('text', W / 2 - w_ / 2, SUBY - size * 0.5, W / 2 + w_ / 2, SUBY + size * 0.5, '字幕:' + s, 1.0)
+            blit(cv, z, sh, W / 2, SUBY + 3, 'c', a); blit(cv, z, st, W / 2, SUBY, 'c', a); blit(cv, z + 0.985, fi_, W / 2, SUBY, 'c', a); return
+
+
+def scene_weights(t):
+    act = []
+    for s0, s1, fn in SC:
+        lead = 0 if s0 in HARD or s0 == 0 else XF / 2; tail = 0 if s1 in HARD else XF / 2
+        if s0 <= t < s1:
+            w = 1.0
+            if lead and t < s0 + lead: w = min(w, ease((t - s0) / lead))
+            if tail and t > s1 - tail: w = min(w, 1 - ease((t - (s1 - tail)) / tail))
+            act.append((w, fn, s0, s1))
+    return act
+
+
+def draw_scenes(cv, t):
+    act = scene_weights(t)
+    if sum(w for w, *_ in act) < 0.999: cv += np.asarray(INK, np.float32) * (1 - sum(w for w, *_ in act))
+    for w, fn, s0, s1 in act:
+        _e.CUR_W = w
+        if _e.REC is not None: _e.SCENE_START = [len(_e.REC), len(_e.TXT_INK)]
+        if w >= 0.999: cv[:] = 0; fn(cv, t, s0, s1)
+        else: tmp = np.zeros_like(cv); fn(tmp, t, s0, s1); cv += tmp * w
+    _e.CUR_W = 1.0
+
+
+def render(fi):
+    t = fi / FPS; cv = np.zeros((H, W, 3), np.float32); draw_scenes(cv, t); chapter_tag(cv, t); finish(cv, fi, grain=0.009); subtitle(cv, t)
+    if t < HIT['logo'] - 0.2: HUD.draw(cv, t)
+    if t < 0.35: cv *= ease(t / 0.35)
+    return cv
+
+
+def to8(cv): return (np.clip(cv, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+if __name__ == '__main__':
+    mode = sys.argv[2]; load_clips()
+    if mode == 'still':
+        for x in sys.argv[3:]:
+            t = float(x)
+            try: cv2.imwrite(os.path.join(WORK, ('still_' if VERT else 'hstill_') + '%06.2f.png' % t), to8(render(int(round(t * FPS))))[..., ::-1])
+            except Exception as ex: import traceback; print('ERR', t, repr(ex), traceback.format_exc().splitlines()[-3:], flush=True)
+    elif mode == 'chunk':
+        f0, f1, out = int(sys.argv[3]), min(int(sys.argv[4]), NF), sys.argv[5]
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264',
+                              '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-threads', '1', out], stdin=subprocess.PIPE)
+        for fr in range(f0, f1):
+            p.stdin.write(to8(render(fr)).tobytes())
+            if (fr - f0) % 150 == 0: print('chunk', f0, fr, flush=True)
+        p.stdin.close(); p.wait()
+    elif mode == 'nf': print(NF)
+    elif mode == 'subs':
+        for a, b, x in SUBS: print('%7.2f %5.2f %s' % (a, b - a, x))
+    elif mode == 'audit':
+        t0, t1, step, out = float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5]), sys.argv[6]; res = []
+        for t in np.arange(t0, min(t1, TOTAL - 0.1), step):
+            _e.REC = []; _e.GMASK = np.zeros((H, W), np.float32); _e.TXT_INK = []; render(int(round(t * FPS))); hits = []
+            for s_, x0, y0, m, a in _e.TXT_INK:
+                h, w = m.shape; xa, ya = max(0, x0), max(0, y0); xb, yb = min(W, x0 + w), min(H, y0 + h)
+                if xb <= xa or yb <= ya: continue
+                mm = m[ya - y0:yb - y0, xa - x0:xb - x0]; g = _e.GMASK[ya:yb, xa:xb] > 0.3; n = int((mm & g).sum()); tot = int(mm.sum())
+                if a >= _e.AUD_MIN and (n >= 60 or n >= 0.008 * max(1, tot)) and n >= 20: hits.append(('onGraphic', s_, n, round(n / max(1, tot), 3), a))
+            res.append((round(float(t), 2), _e.REC + hits)); _e.REC = None; _e.GMASK = None; _e.TXT_INK = None
+        json.dump(res, open(out, 'w'), ensure_ascii=False)
+        if OVERRUN: print('素材播完仍在用：', sorted({(k, r) for k, _, r in OVERRUN})[-6:])
