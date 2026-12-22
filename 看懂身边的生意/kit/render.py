@@ -164,8 +164,8 @@ class Film:
         self.sub.draw(cv, t)
         if hud:                                                   # 亮画面上角标底下垫一层柔和暗角（与章节牌同款），越亮越深；暗画面不加（S01E06 起）
             h = self.hud; x0, y0, x1, y1 = h.x0, h.y0, h.x0 + h.w, h.y0 + h.h
-            k = float(np.clip((fr[y0:y1:4, x0:x1:4].mean() - 0.22) / 0.35, 0, 1))
-            if k > 0.01: cv.shadow(x0 - 6, y0 - 26, x1 + 60, y1 + 4, a=0.5 * k, sigma=26, dy=0)
+            k = float(np.clip((fr[y0:y1:4, x0:x1:4].mean() - 0.14) / 0.26, 0, 1))
+            if k > 0.01: cv.shadow(x0 - 6, y0 - 26, x1 + 60, y1 + 4, a=0.58 * k, sigma=26, dy=0)
         if t < 0.4: fr *= eo(t / 0.4)
         if hud: self.hud.draw(fr, t)
         return fr, cv

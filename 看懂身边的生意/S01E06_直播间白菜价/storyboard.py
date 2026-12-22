@@ -104,7 +104,7 @@ def build(T, F):
     foot('cv_rack_black2', c[11], t1, comps=[CarryTag('② 积压的库存', WT('L12', '积压'))])
     foot('ws_packing', t1, c[12], comps=[CarryTag('中间商打包，再成批卖出去', t1 + 0.1)])
     t1, t2 = WT('L13', '服装要'), WT('L13', '押错')
-    foot('cv_rack_black', c[12], t1, at=1.0)
+    foot('xc_stock', c[12], t1)
     foot('xc_wide', t1, t2, comps=[CarryTag('第一期说过：森马 2025 年末，库存近 37 亿元', t1 + 0.1)])
     foot('sale_bkk', t2, c[13], comps=[CarryTag('押错款式、过了季 → 只能降价', t2 + 0.1)])
     t = WT('L14', '它在')
@@ -419,8 +419,8 @@ def build(T, F):
     info('mk_seal_box', c[93], c[95], [], dark=0.38)
     t = WT('L96', '唯品会')
     foot('gz_mall', c[95], t, comps=[CarryTag('同样是卖便宜货', S('L96') + 0.1)])
-    info('gz_mall', t, c[96], [Headline('唯品会 · 2025 年', t + 0.1, y=250, size=56, color='white'),
-                               PriceTag(WT('L96', '七十二亿'), 72, '亿元', '归属股东的净利润', x=960, y=470, scale=1.35, rolling=True)], dark=0.45)
+    info('gz_mall', t, c[96], [Headline('唯品会 · 2025 年', t + 0.1, y=235, size=56, color='white'),
+                               PriceTag(WT('L96', '七十二亿'), 72, '亿元', '归属股东的净利润', x=960, y=520, scale=1.35, rolling=True)], dark=0.45)
     info('cv_wh_put', c[96], c[97], [
         Headline('不靠某一批货捡了便宜', WT('L97', '不是某'), y=220, size=48, color='white'),
         PriceTag(WT('L97', '三万多家'), '3.2', '万多家', '累计合作过的供货伙伴', prefix='', x=430, y=490, scale=1.0),

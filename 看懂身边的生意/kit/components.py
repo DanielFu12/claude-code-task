@@ -59,7 +59,9 @@ class PriceTag(Comp):
         w = max(wa + wu + 10 * s + 70 * s, wt + 88 * s)      # 小标题两侧各留 44：长标题的首字不碰挂孔
         h = (pa + (pt + 18 * s if self.title else 0)) + 44 * s
         x0, y0 = self.x - w / 2, self.y - h / 2; x1, y1 = x0 + w, y0 + h
-        if self.hang: cv.line((x0 + 26 * s, y0 - 70 * s), (x0 + 26 * s, y0 + 20 * s), PGOLD, a * 0.75, 2)
+        if self.hang:
+            cv.line((x0 + 26 * s, y0 - 70 * s), (x0 + 26 * s, y0 + 20 * s), PGOLD, a * 0.75, 2)
+            if a > 0.5: cv.boxes.append(('line', f'「{self.title}」的吊线', x0 + 26 * s - 1, y0 - 70 * s, x0 + 26 * s + 1, y0, a))   # 让机检查得到吊线压字
         cv.shadow(x0, y0, x1, y1, a=0.45 * a)
         cv.rect(x0, y0, x1, y1, DARK, a * 0.93, r=12 * s)
         cv.rect(x0, y0, x1, y1, PGOLD, a, r=12 * s, stroke=3 * s)
