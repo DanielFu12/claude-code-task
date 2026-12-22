@@ -44,7 +44,7 @@ def _runs(s, fnt, sz, tr):
     f = font(fnt, sz); fb = font(FALL[fnt], int(sz * .92)) if fnt in FALL else f
     x, R = 0.0, []
     for c in s:
-        g = fb if ord(c) > 0x2E7F else f
+        g = fb if ord(c) > 0x2E7F or (c in '→−' and fnt in FALL) else f
         R.append((c, x, g)); x += g.getlength(c) + tr * sz
     return R, x - tr * sz
 def tw(s, fnt, sz, tr=0.0): return _runs(s, fnt, int(sz), tr)[1]
@@ -163,6 +163,7 @@ class Canvas:
 CLIPS = json.load(open('work/clips.json'))
 @functools.lru_cache(None)
 def key_of(ref):
+    if ref == 'sot_losing': return dict(key=ref, w=1530, h=610, dur=SEG[ref]['dur'] + 1)
     if ref in CLIPS: return CLIPS[ref]
     k = re.sub(r'\W', '_', ref)
     for v in CLIPS.values():
@@ -190,7 +191,7 @@ class Shot:
             c = key_of(ref); self.c = c
             b = BORDER.get(c['key'], [0, 0, 0, 0]); self.bx = b
             need = t1 - t0 + .5; self.o0 = o.get('o0', 0.0); av = c['dur'] - self.o0 - .05
-            self.sp = o.get('sp', 1.0) if need * o.get('sp', 1.0) <= av else max(av / need, .3)
+            self.sp = 1.0 if 'sync' in o else o.get('sp', 1.0) if need * o.get('sp', 1.0) <= av else max(av / need, .3)
     def post(self, f):
         o = self.o
         if o.get('bl'): s = cv2.resize(f, None, fx=.125, fy=.125, interpolation=cv2.INTER_AREA); s = cv2.GaussianBlur(s, (0, 0), 1.6 * o['bl']); f = cv2.resize(s, (W, PIC_H), interpolation=cv2.INTER_CUBIC)
@@ -206,7 +207,7 @@ class Shot:
         ss = self.o0 + n / FPS * self.sp
         self.p = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-ss', f'{ss:.3f}', '-i', f"work_clips/{c['key']}.mp4", '-vf', vf, '-an', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=W * PIC_H * 3); self.n = n - 1
     def frame(self, i):
-        n = max(0, i - int(round((self.t0 - .2) * FPS)))
+        n = max(0, i - int(round((self.o['sync'] if 'sync' in self.o else self.t0 - .2) * FPS)))
         if self.img: return self.photo(i / FPS)
         if self.p is None or n < self.n or n > self.n + 45: self.close(); self.open(n)
         while self.n < n:

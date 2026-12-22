@@ -9,10 +9,277 @@
  },
  "sot_davy": {
   "source": "Kunhardt Film Foundation 巴菲特访谈 · 原声",
-  "ia": "https://www.kunhardtfilmfoundation.org/interview-archive/warren-buffett",
+  "ia": "https://archive.org/details/youtube-ieXLNVwshRU",
   "start": 1313.72,
   "dur": 21.592,
   "shot": "close",
   "note": "I came there on a Saturday and banged on the door of what was then called Government Employees Insurance, now called GEICO, and a janitor finally let me in, and he was the only one in the office, this Lorimer Davidson, and he spent four hours with me giving me an education that literally did change my life, and you’re very, very fortunate in life when you run into people like that."
+ },
+ "film_chevy55": {
+  "source": "1955 Chevrolet Screen Ads",
+  "ia": "https://archive.org/details/1955Chev1955",
+  "at": [
+   188.0,
+   205.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_bigtrain": {
+  "source": "Big Trains Rolling, 1950",
+  "ia": "https://archive.org/details/BigTrain1950",
+  "at": [
+   95.0,
+   110.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_crashfoot": {
+  "source": "Car Crash Test Footage, 1970s",
+  "ia": "https://archive.org/details/CarCrashTestFootage",
+  "at": [
+   396.0,
+   450.0,
+   470.0,
+   920.0,
+   948.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_detroit65": {
+  "source": "Detroit: City on the Move, 1965",
+  "ia": "https://archive.org/details/DetroitC1965",
+  "at": [
+   80.0,
+   93.0,
+   153.0,
+   195.0,
+   245.0,
+   340.0,
+   375.0,
+   785.0,
+   837.0,
+   1070.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_tips58": {
+  "source": "Driving Tips, 1958",
+  "ia": "https://archive.org/details/0643_Driving_Tips_Part_1_04_37_28_00",
+  "at": [
+   25.0,
+   60.0,
+   415.0,
+   490.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_crash70": {
+  "source": "Dynamics of a Crash, 1970s",
+  "ia": "https://archive.org/details/DynamicsOfACarCrash1970s",
+  "at": [
+   66.0,
+   78.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_insurance": {
+  "source": "Life Insurance Occupations, 1940s",
+  "ia": "https://archive.org/details/0122_Life_Insurance_Occupations_E00631_12_39_45_00",
+  "at": [
+   73.0,
+   75.0,
+   130.0,
+   150.0,
+   175.0,
+   190.0,
+   268.0,
+   272.0,
+   300.0,
+   302.0,
+   318.0,
+   325.0,
+   342.0,
+   345.0,
+   350.0,
+   365.0,
+   370.0,
+   385.0,
+   405.0,
+   410.0,
+   420.0,
+   430.0,
+   455.0,
+   475.0,
+   558.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_mailman": {
+  "source": "Mailman, 1947",
+  "ia": "https://archive.org/details/0168_Mailman",
+  "at": [
+   70.0,
+   85.0,
+   208.0,
+   235.0,
+   260.0,
+   330.0,
+   450.0,
+   456.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_nine76": {
+  "source": "Nine States, 1976",
+  "ia": "https://archive.org/details/6341NineStates197601402411",
+  "at": [
+   480.0,
+   500.0,
+   560.0,
+   608.0,
+   718.0,
+   730.0,
+   732.0,
+   740.0,
+   765.0,
+   775.0,
+   790.0,
+   802.0,
+   830.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_office50": {
+  "source": "Office Etiquette, 1950",
+  "ia": "https://archive.org/details/OfficeEt1950",
+  "at": [
+   40.0,
+   198.0,
+   233.0,
+   236.0,
+   240.0,
+   270.0,
+   283.0,
+   355.0,
+   490.0,
+   563.0,
+   592.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_selling": {
+  "source": "Selling as a Career, 1953",
+  "ia": "https://archive.org/details/selling_as_a_career",
+  "at": [
+   25.0,
+   28.0,
+   35.0,
+   37.0,
+   45.0,
+   145.0,
+   150.0,
+   158.0,
+   170.0,
+   320.0,
+   360.0,
+   440.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_tel70": {
+  "source": "Television and telephones, 1970",
+  "ia": "https://archive.org/details/Televisi1970",
+  "at": [
+   3.0,
+   64.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_dynam1": {
+  "source": "The Dynamic American City, 1956",
+  "ia": "https://archive.org/details/DynamicA1956",
+  "at": [
+   270.0,
+   627.0,
+   630.0,
+   690.0,
+   741.0,
+   813.0,
+   830.0,
+   855.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_train55": {
+  "source": "The Passenger Train, 1955",
+  "ia": "https://archive.org/details/Passenge1955",
+  "at": [
+   168.0,
+   212.0,
+   258.0,
+   330.0,
+   483.0,
+   535.0,
+   572.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_trans46": {
+  "source": "Transportation, 1946",
+  "ia": "https://archive.org/details/0522_Transportation_Bus_Truck_Taxi_18_32_28_15",
+  "at": [
+   192.0,
+   258.0,
+   262.0,
+   560.0,
+   566.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_vista": {
+  "source": "Vista Stock Shots, 1962",
+  "ia": "https://archive.org/details/0581_Vista_Stock_Shots_Office_Communications_and_Machines_06_12_06_00",
+  "at": [
+   112.0,
+   252.0,
+   415.0,
+   450.0,
+   735.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_dc60": {
+  "source": "Washington, DC（家庭录影，1960）",
+  "ia": "https://archive.org/details/HMWashingtonDC12316",
+  "at": [
+   3.0,
+   455.0,
+   501.0,
+   525.0,
+   567.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_wedrive": {
+  "source": "We Drivers, 1936",
+  "ia": "https://archive.org/details/WeDriver1936",
+  "at": [
+   112.0,
+   322.0,
+   338.0,
+   390.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_wheels27": {
+  "source": "Wheels of Progress, 1927",
+  "ia": "https://archive.org/details/Wheelsof1927",
+  "at": [
+   170.0,
+   285.0,
+   312.0,
+   410.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
  }
 }

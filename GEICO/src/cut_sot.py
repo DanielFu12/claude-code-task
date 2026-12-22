@@ -17,7 +17,7 @@ SRCS = {   # 片源: (文件, 文件第 0 秒对应原片的秒数, 画面裁切
               '1994 年伯克希尔·哈撒韦股东大会录像 · 原声', 'https://archive.org/details/youtube-A2J-_BNkqm8'),
     # Kunhardt Film Foundation 公开的巴菲特长访谈：只用声音，画面不用
     'kun': (os.path.join(ROOT, 'work', 'src_dl', 'davy_1280.mp4'), 1280.0, None,
-            'Kunhardt Film Foundation 巴菲特访谈 · 原声', 'https://www.kunhardtfilmfoundation.org/interview-archive/warren-buffett'),
+            'Kunhardt Film Foundation 巴菲特访谈 · 原声', 'https://archive.org/details/youtube-ieXLNVwshRU'),
 }
 BROLL = {}
 WORK = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'work')
