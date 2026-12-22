@@ -77,7 +77,8 @@ def audit(ep):
     pts = [0.0] + [a[0] for a in anchors] + [end]
     gaps = [(pts[i + 1] - pts[i], pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
     mx = max(gaps)
-    flag(mx[0] <= 30.0, f'数字锚点最大间隔 {mx[0]:.1f} 秒（{mx[1]:.1f}–{mx[2]:.1f}s），要求 ≤ 30 秒')
+    flag(mx[0] <= 30.0, f'数字锚点最大间隔 {mx[0]:.1f} 秒（{mx[1]:.1f}–{mx[2]:.1f}s），要求 ≤ 30 秒' + ''.join(
+        f'\n    - {a_:.1f}–{b_:.1f}s：{g:.1f} 秒' for g, a_, b_ in gaps if g > 30.0))      # 全部列出：只报最大的一处会盖住别处（S01E06）
     W('    屏幕数字首次出现：' + '；'.join(f'{t:.1f}s「{s}」' for t, s in anchors))
     miss = []; idioms = {tuple(x) for x in plan.get('not_numbers', [])}
     for l in T.d['lines']:
@@ -113,6 +114,16 @@ def audit(ep):
             e = p.get('at', 0.0) + (p['t1'] - p['t0']) * p.get('speed', 1.0)
             if abs(min(e, L) - s.get('at', 0.0)) > 0.05: jump.append((i, s['clip'], f'接上一镜跳了 {s.get("at", 0.0) - e:+.2f}s'))
     flag(not jump, '虚化底连续（同一素材连用不跳回，不在末尾掉头）' + ''.join(f'\n    - #{i} {c}：{r}' for i, c, r in jump))
+    blank = []                                 # 信息图 / 标题镜头里只剩虚化底、没有任何元素超过 1 秒（S01E06 审片：15 处，像画面没加载出来）
+    for i, s in enumerate(shots):
+        if s['kind'] == 'footage': continue
+        run_ = 0
+        for t, boxes in [x for x in samples if s['t0'] <= x[0] < s['t1']] + [(s['t1'], [('comp',)])]:
+            if any(b[0] == 'comp' for b in boxes):
+                if run_ > 4: blank.append((i, t - run_ * 0.25, run_ * 0.25))
+                run_ = 0
+            else: run_ += 1
+    flag(not blank, '信息图镜头没有超过 1 秒的空屏' + ''.join(f'\n    - #{i} {t:.1f}s 起空 {d:.2f}s' for i, t, d in blank))
     flag(not over, '实拍镜头素材够长（不停帧）' + ''.join(f'\n    - #{i} {c} 需要 {n:.2f}s，素材只有 {L:.2f}s' for i, c, n, L in over))
     durs = [(s['t1'] - s['t0'], i) for i, s in enumerate(shots)]
     long_ = [(d, i) for d, i in durs if shots[i]['kind'] == 'footage' and d > 8]

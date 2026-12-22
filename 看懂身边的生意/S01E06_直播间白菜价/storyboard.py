@@ -70,6 +70,7 @@ def build(T, F):
     foot('mk_shoot_wide', c[2], t, comps=[
         Chips([('大牌尾货', WT('L03', '大牌尾货')), ('撤柜清仓', WT('L03', '撤柜清仓'))], y=800, size=56)])
     info('mk_shoot_wide', t, c[3], [
+        Chips([('¥6.9', t + 0.05), ('¥9.9', t + 0.25), ('¥12.9', t + 0.45), ('“大牌尾货”', WT('L03', '和说法')), ('“撤柜清仓”', WT('L03', '和说法') + 0.25)], y=290, size=46),
         TitleCard('《法治日报》', WT('L03', '法治日报'), sub='2025 年 11 月的一篇调查', t_sub=WT('L03', '二〇二五'), size=110, sub_color='white'),
     ], kind='title', dark=0.4)
     t = WT('L04', '这点钱')
@@ -87,7 +88,7 @@ def build(T, F):
     foot('parcels_sz', t2, t3, comps=[CarryTag('③ 直播间 100 单的账', t2 + 0.2)])
     foot('cv_coins', t3, c[6], at=2.0, comps=[CarryTag('④ ¥9.9 够不够本', t3 + 0.1)])
     G4 = [('护城河', 'green', '', NEVER), ('定价权', 'green', '', NEVER), ('资本回报', 'green', '', NEVER), ('现金流', 'green', '', NEVER)]
-    info('brk_2025', c[6], c[7], [VerdictCard(G4, title='卖尾货，是不是一门好生意？', x=960, y=500, w=1000, t_in=WT('L07', '巴菲特'))], dark=0.42)
+    info('brk_2025', c[6], c[7], [VerdictCard(G4, title='卖尾货，是不是一门好生意？', x=960, y=500, w=1000, t_in=S('L07') + 0.1)], dark=0.42)
     info('mk_night_traffic', c[7], c[8], [TitleCard('看懂「身边的生意」', WT('L08', '欢迎'), sub='第 6 集 · 直播间的白菜价衣服，从哪里来的？',
                                                   y=480, size=120)], kind='title', dark=0.55, at=2.0)
 
@@ -104,11 +105,11 @@ def build(T, F):
     foot('ws_packing', t1, c[12], comps=[CarryTag('中间商打包，再成批卖出去', t1 + 0.1)])
     t1, t2 = WT('L13', '服装要'), WT('L13', '押错')
     foot('cv_rack_black', c[12], t1, at=1.0)
-    foot('xc_wide', t1, t2, comps=[CarryTag('第一期说过：服装要提前备货', t1 + 0.1)])
+    foot('xc_wide', t1, t2, comps=[CarryTag('第一期说过：森马 2025 年末，库存近 37 亿元', t1 + 0.1)])
     foot('sale_bkk', t2, c[13], comps=[CarryTag('押错款式、过了季 → 只能降价', t2 + 0.1)])
     t = WT('L14', '它在')
-    foot('cv_boutique', c[13], t, at=0.0, comps=[Headline('能降到什么程度？', S('L14') + 0.1, y=800, size=72, out=t - 0.3)])
-    info('cv_boutique', t, c[14], [
+    foot('cv_sale50', c[13], t, at=2.6, comps=[Headline('能降到什么程度？', S('L14') + 0.1, y=250, size=80, out=t - 0.3)])
+    info('cv_sale50', t, c[14], [
         TitleCard('朗姿股份 · 女装', t + 0.1, sub='2023 年的一份公告，写出了自己的规矩', t_sub=WT('L14', '写出'), size=100, sub_color='white')],
          kind='title', dark=0.42)
     a, b = WT('L15', '往后'), WT('L15', '就是全部'); st = (b - a) / 3
@@ -133,7 +134,7 @@ def build(T, F):
     foot('cv_wh_put', c[17], c[18], comps=[Headline('低于成本也要卖，图什么？', S('L18') + 0.2, y=800, size=76)])
     foot('ws_stock', c[18], c[19], comps=[CarryTag('做衣服的钱：早就花出去了', S('L19') + 0.2)])
     info('ws_stock', c[19], c[20], [
-        Headline('该比的，不是卖价和成本', WT('L20', '不是卖价'), y=230, size=50, color='white'),
+        Headline('该比的，不是卖价和成本', S('L20') + 0.1, y=230, size=50, color='white'),
         GarmentRow([('现在卖掉', '拿回多少？', 'green', 0, 'yellow', WT('L20', '现在卖掉')),
                     ('再放一年', '拿回多少？', ('cream', 0.5), 0, 'yellow', WT('L20', '再放一年'))],
                    x=960, y=600, s=130, gap=620, t_in=WT('L20', '而是'), val_size=54, name_size=40)], dark=0.42)
@@ -158,7 +159,8 @@ def build(T, F):
                      x=960, y=500, w=1500, box_h=150, title='两头碰不上面', hi=1, t_in=S('L25') + 0.1)])
     info('gd_bundles', c[25], c[26], [
         Chips([('低价成批收进来', S('L26') + 0.1), ('加价零卖出去', WT('L26', '加了价')), ('赚中间的差价', WT('L26', '赚中间'))], y=390, size=46, arrows=True),
-        TitleCard('「库存套利」', WT('L26', '库存套利'), y=640, size=130)], dark=0.42)
+        Headline('朗姿处理过季货，最低约为成本的 50%', WT('L26', '成批') , y=500, size=36, color='grey'),
+        TitleCard('「库存套利」', WT('L26', '库存套利'), y=660, size=130)], dark=0.42)
     foot('ws_porter', c[26], c[27], comps=[Headline('差价不是白拿的', S('L27') + 0.2, y=800, size=80)])
     t1, t2 = WT('L28', '收货的钱'), WT('L28', '要是卖')
     foot('cv_rack_green', c[27], t1, comps=[Chips([('尺码不齐', WT('L28', '尺码')), ('款式不全', WT('L28', '款式'))], y=820, size=50)])
@@ -169,7 +171,7 @@ def build(T, F):
                  x=960, y=500, w=1400, h=120, fmt='', note='示意 · 长短不代表真实比例', name_size=36, t_in=S('L29') + 0.1)], dark=0.42)
     t = WT('L30', '专做品牌')
     foot('mk_inventory', c[29], t, comps=[CarryTag('想做大，最怕压货', WT('L30', '最怕'))])
-    foot('cv_tablet_shop', t, c[30], comps=[CarryTag('唯品会：专做品牌特卖', WT('L30', '唯品会'))])
+    foot('cv_tablet_shop', t, c[30], comps=[CarryTag('唯品会：专做品牌特卖，2025 年营收 1,059 亿元', WT('L30', '唯品会'))])
     foot('cv_wh_pick', c[30], c[31], at=6.0, comps=[CarryTag('一部分货：直接向品牌低价买断', WT('L31', '直接向'))])
     info('mk_box_carry', c[31], c[32], [
         CrossSection([('顾客先下单', '', WT('L32', '顾客先')), ('品牌接到通知', '', WT('L32', '品牌接')), ('再把货送出来', '', WT('L32', '再把'))],
@@ -204,10 +206,11 @@ def build(T, F):
     # ================================================================ 03 一百单的账
     t = WT('L38', '没有唯品会')
     foot('mk_light_on', c[37], t, at=1.0, comps=[CarryTag('现在回到直播间', S('L38') + 0.1)])
-    foot('cv_holder', t, c[38])
+    foot('cv_holder', t, c[38], comps=[CarryTag('没有一年 1,059 亿元营收的规模', WT('L38', '这样的规模'))])
     t = WT('L39', '下面这笔')
-    info('cv_holder', c[38], t, [Headline('公开的完整账本：没有找到', WT('L39', '没有找到'), y=480, size=72, color='white')], at=3.0)
-    info('mk_count_usd', t, c[39], [TitleCard('下面是一笔「示例账」', WT('L39', '按假设'), sub='按假设算出来的，不是哪一家的真实账', t_sub=WT('L39', '不是哪'), size=100,
+    info('cv_holder', c[38], t, [Headline('卖尾货的直播间，到底赚多少？', S('L39') + 0.1, y=360, size=60),
+                                 Headline('公开的完整账本：没有找到', WT('L39', '没有找到'), y=520, size=72, color='white')], at=3.0)
+    info('mk_count_usd', t, c[39], [TitleCard('下面是一笔「示例账」', t + 0.1, sub='按假设算出来的，不是哪一家的真实账', t_sub=WT('L39', '不是哪'), size=100,
                                               sub_color='white')], kind='title', dark=0.4)
     demo(S('L40'), c[41])
     info('mk_sew_needle2', c[39], c[40], [
@@ -230,7 +233,7 @@ def build(T, F):
                       out=c[50] - 0.3, label=[('先假设退一半', t, 'white'), ('退回 50 单', WT('L44', '退回来'), 'grey'), ('真正卖掉 50 单', WT('L44', '真正收到'), 'green')])
     overlays.append(grid)
     info('mk_receive_parcel', c[43], c[44], [
-        Headline('卖的是品牌货', WT('L44', '卖的是'), y=400, size=64, color='white', out=t - 0.3),
+        Headline('森马、朗姿：卖的是品牌货', S('L44') + 0.1, y=400, size=64, color='white', out=t - 0.3),
         Headline('尾货直播间的退货率：没有查到', WT('L44', '我们没有'), y=520, size=64, color='white', out=t - 0.3),
         PriceTag(WT('L44', '一千五百'), 1500, '', '真正收到的钱', x=600, y=460, scale=1.35, out=S('L45') - 0.3)], at=2.0, dark=0.42)
     led = LedgerTable('一百单 · 真正卖掉 50 件', [
@@ -272,7 +275,7 @@ def build(T, F):
     demo(WT('L57', '进价还是'), c[59])
     o58 = c[58] - 0.3; t = WT('L57', '假如')
     overlays.extend([
-        ParcelGrid([(0, 100, S('L57') + 0.1, 'cream', 0.3), (0, 50, S('L57') + 0.3, 'green', 0.3), (50, 100, S('L57') + 0.3, 'off', 0.3), (20, 50, WT('L57', '八成'), 'off', 1.0)], x=1390, y=430, box=(36, 29), gap=(11, 11), out=o58,
+        ParcelGrid([(0, 100, c[56] + 0.1, 'cream', 0.3), (0, 50, c[56] + 0.3, 'green', 0.3), (50, 100, c[56] + 0.3, 'off', 0.3), (20, 50, WT('L57', '八成'), 'off', 1.0)], x=1390, y=430, box=(36, 29), gap=(11, 11), out=o58,
                    label=[('退五成：卖掉 50 单', S('L57') + 0.4, 'white'), ('退八成：只成交 20 单', WT('L57', '八成'), 'red')]),
         LedgerTable('一百单 · 真正卖掉 20 件', [
             ('收到：20 件 × ¥30', 600, WT('L57', '六百块')), ('衣服：20 件 × ¥8', -160, WT('L58', '一百六')), ('平台：¥600 × 5%', -30, WT('L58', '三十')),
@@ -305,6 +308,7 @@ def build(T, F):
     info('cv_dress_mirror', c[63], c[64], [
         PriceTag(WT('L64', '八块钱'), 8, '', '同一件尾货的收货价', x=560, y=470, scale=1.2, out=o64),
         PriceTag(WT('L64', '九块九'), '9.9', '包邮', '只卖', x=1360, y=470, scale=1.2, out=o64),
+        Headline('回到开头：¥9.9 包邮', S('L64') + 0.1, y=240, size=56, color='white', out=o64),
         Headline('会怎么样？', WT('L64', '还包邮'), y=740, size=72, out=o64)], dark=0.42)
     o67 = c[67] - 0.3
     overlays.extend([
@@ -328,7 +332,8 @@ def build(T, F):
     foot('cv_steam', c[68], t1, at=2.0)
     foot('cv_fold_pile', t1, t2, at=1.0, comps=[CarryTag('一种：用料简单、做得便宜', t1 + 0.2)])
     foot('mk_light_on', t2, c[69], at=4.4, comps=[Headline('还有一种，主播不会告诉你', t2 + 0.2, y=800, size=72)])
-    info('used_bags', c[69], c[70], [TitleCard('央视《财经调查》', WT('L70', '央视'), sub='2025 年 12 月曝光', t_sub=WT('L70', '曝光'), size=110, sub_color='white')], kind='title', dark=0.36)
+    info('used_bags', c[69], c[70], [Headline('2025 年 12 月', S('L70') + 0.1, y=330, size=56, color='white'),
+                                      TitleCard('央视《财经调查》', WT('L70', '央视'), sub='曝光的，就是这一种', t_sub=WT('L70', '曝光'), size=110, sub_color='white')], kind='title', dark=0.36)
     t = WT('L71', '几天以后')
     foot('used_bins', c[70], t, comps=[CarryTag('定位器装进衣服和鞋子，投进旧衣回收箱', WT('L71', '投进'))])
     info('mk_crossroads', t, c[71], [
@@ -336,7 +341,7 @@ def build(T, F):
     t1, t2 = WT('L72', '几乎都'), WT('L72', '他还')
     foot('cv_bagging', c[71], t1, comps=[CarryTag('央视报道里，直播间老板承认', WT('L72', '承认'))], label='示意 · Coverr')
     foot('cv_rack_black', t1, t2, at=5.0, label='示意 · Coverr', comps=[Chips([('不清洗', WT('L72', '不清洗'), 'red'), ('不消毒', WT('L72', '不消毒'), 'red'), ('直接挂上衣架卖', WT('L72', '直接挂'), 'cream')], y=800, size=52)])
-    info('cv_rack_black', t2, c[72], [Headline('绝不能说这是“二手的”', WT('L72', '绝不能'), y=500, size=92, color='red')], dark=0.4)
+    info('cv_rack_black', t2, c[72], [Headline('他还强调', t2 + 0.1, y=350, size=56, color='white'), Headline('绝不能说这是“二手的”', WT('L72', '绝不能'), y=500, size=92, color='red')], dark=0.4)
     o74 = c[74] - 0.3
     overlays.extend([
         LedgerTable('一件旧毛衣', [('进价', 3, WT('L73', '进价')), ('运费', 3, WT('L73', '运费')), ('主播提成', 1, WT('L73', '主播提成'))],
@@ -347,6 +352,7 @@ def build(T, F):
     info('used_racks', c[72], c[73], [Headline('红星新闻 · 2024 年的一篇报道', S('L73') + 0.1, y=420, size=60, color='white', out=WT('L73', '一件旧') - 0.3)], dark=0.36)
     info('used_racks2', c[73], c[74], [], dark=0.36)
     info('mk_shoot_rack', c[74], c[75], [
+        Headline('这类直播间，常常标着', S('L75') + 0.1, y=240, size=52, color='white'),
         Chips([('默认微瑕', WT('L75', '默认微瑕')), ('不退不换', WT('L75', '不退不换'), 'red')], y=400, size=68),
         Chips([('低价', WT('L75', '低价')), ('平台的免费流量', WT('L75', '平台的免费'), 'yellow')], y=640, size=56, arrows=True)], dark=0.4)
     info('used_jeans', c[75], c[76], [
@@ -372,9 +378,9 @@ def build(T, F):
     k0 = WT('L80', '同一款')
     info('cv_rack_floral', t, c[80], [
         GarmentRow([(z, '', 'green', 0, None, k0 + 0.15 * i) for i, z in enumerate(['S', 'M', 'L', 'XL', 'XXL'])], kind='dress', x=960, y=500, s=115, gap=270, t_in=t + 0.1, name_size=40),
-        Headline('真正的尾货：同一款，通常不止一件', t + 0.2, y=790, size=56)], dark=0.42)
+        Headline('真正的尾货：同一款，通常不止 1 件', t + 0.2, y=790, size=56)], dark=0.42)
     info('cv_rack_floral', c[80], c[81], [
-        Chips([('每件都“仅此一件”', WT('L81', '仅此')), ('不让退', WT('L81', '还不让'), 'red')], y=420, size=64, plus=True),
+        Chips([('每件都“仅此一件”', WT('L81', '每一件')), ('不让退', WT('L81', '还不让'), 'red')], y=420, size=64, plus=True),
         Headline('多留个心眼', WT('L81', '多留'), y=660, size=110)], dark=0.4)
 
     # ================================================================ 06 巴芒眼光
@@ -401,19 +407,20 @@ def build(T, F):
     k0 = WT('L89', '多放一季'); k1 = WT('L89', '又便宜')
     info('cv_wh_shelves', c[88], c[89], [
         Headline('时间不站在卖尾货的人这边', WT('L89', '恰恰不'), y=230, size=56),
-        GarmentRow([('现在', '', 'cream', 0, None, k0 - 0.5), ('多放一季', '更便宜', ('cream', 0.72), 0, 'red', k0, k1), ('再放一季', '更便宜', ('cream', 0.48), 0, 'red', k0 + 0.35, k1 + 0.25),
-                    ('又一季', '更便宜', ('cream', 0.28), 0, 'red', k0 + 0.7, k1 + 0.5)], x=960, y=610, s=115, gap=360, t_in=k0 - 0.5, val_size=40,
-                    caption='朗姿女装：放到第 5 季，预计 20% 要低于成本卖；过了第 8 季，100%')], dark=0.45)
+        GarmentRow([('现在', '', 'cream', 0, None, S('L89') + 0.1), ('多放一季', '更便宜', ('cream', 0.72), 0, 'red', k0, k1), ('再放一季', '更便宜', ('cream', 0.48), 0, 'red', k0 + 0.35, k1 + 0.25),
+                    ('又一季', '更便宜', ('cream', 0.28), 0, 'red', k0 + 0.7, k1 + 0.5)], x=960, y=610, s=115, gap=360, t_in=S('L89') + 0.1, val_size=40),
+        Headline('朗姿女装：放到第 5 季，预计 20% 要低于成本卖；过了第 8 季，100%', k1 - 0.1, y=840, size=32, color='grey')], dark=0.45)
     LV = [('护城河', 'red', '货别人也能收，直播别人也能开', WT('L91', '红灯')), ('定价权', 'red', '便宜就是最大的招牌，一涨价客人就可能走', WT('L92', '红灯')),
           ('资本回报', 'yellow', '卖得快回报不低，收错一批就可能搭进去', WT('L93', '黄灯')), ('现金流', 'yellow', '先花钱，后收钱；示例账里退货到 80%，每 100 单倒亏 ¥90', WT('L94', '黄灯'))]
-    overlays.append(VerdictCard(LV, title='巴芒判据 · 靠收尾货的直播间', x=960, y=500, w=1480, t_in=WT('L90', '看的是'), out=c[95] - 0.3))
+    overlays.append(VerdictCard(LV, title='巴芒判据 · 靠收尾货的直播间', x=960, y=500, w=1480, t_in=S('L90') + 0.1, out=c[95] - 0.3))
     info('mk_ringlight', c[89], c[91], [], dark=0.38)
     info('gd_shoppers', c[91], c[92], [], dark=0.38)
     info('ws_stack', c[92], c[93], [], dark=0.38)
     info('mk_seal_box', c[93], c[95], [], dark=0.38)
     t = WT('L96', '唯品会')
     foot('gz_mall', c[95], t, comps=[CarryTag('同样是卖便宜货', S('L96') + 0.1)])
-    info('gz_mall', t, c[96], [PriceTag(WT('L96', '七十二亿'), 72, '亿元', '唯品会 2025 年 · 归属股东的净利润', x=960, y=470, scale=1.35, rolling=True)], dark=0.45)
+    info('gz_mall', t, c[96], [Headline('唯品会 · 2025 年', t + 0.1, y=250, size=56, color='white'),
+                               PriceTag(WT('L96', '七十二亿'), 72, '亿元', '归属股东的净利润', x=960, y=470, scale=1.35, rolling=True)], dark=0.45)
     info('cv_wh_put', c[96], c[97], [
         Headline('不靠某一批货捡了便宜', WT('L97', '不是某'), y=220, size=48, color='white'),
         PriceTag(WT('L97', '三万多家'), '3.2', '万多家', '累计合作过的供货伙伴', prefix='', x=430, y=490, scale=1.0),
@@ -427,7 +434,7 @@ def build(T, F):
          kind='title', dark=0.4, at=1.0)
     foot('cv_dress_mirror', c[99], c[100], at=5.0, comps=[PriceTag(S('L100') + 0.1, '9.9', '', '开头那条连衣裙', x=520, y=500, scale=1.2)])
     info('cv_dress_mirror', c[100], c[101], [
-        GarmentRow([('清出来的库存，亏本引流', '也许', 'green', 0, 'yellow', S('L101') + 0.1), ('用料简单，做得便宜', '也许', 'cream', 0, 'yellow', WT('L101', '也许本来')),
+        GarmentRow([('¥9.9 亏本引流的库存', '也许', 'green', 0, 'yellow', S('L101') + 0.1), ('用料简单，做得便宜', '也许', 'cream', 0, 'yellow', WT('L101', '也许本来')),
                     ('换了吊牌的旧衣服', '也可能', ('grey', 0.9), 0, 'red', WT('L101', '也可能是'))], kind='dress', x=960, y=520, s=150, gap=540, val_size=54, name_size=40)], dark=0.4)
     foot('cv_rack_pink', c[101], c[102], at=4.0, comps=[Headline('它为什么便宜？', WT('L102', '它为什么'), y=800, size=88)])
     t = WT('L103', '进货的')
