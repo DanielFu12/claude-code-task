@@ -1,0 +1,4124 @@
+
+=== p1
+(AcompanyincorporatedintheCaymanIslandswithlimitedliability)
+（於開曼群島註冊成立的有限公司）
+StockCode股份代號:01364
+INTERIM  REPORT
+2026
+中期報告
+
+=== p2
+CONTENTS
+目錄
+2  CorporateInformation  公司資料
+5  FinancialHighlights  財務摘要
+6  ManagementDiscussionandAnalysis  管理層討論及分析
+26  CorporateGovernanceandOtherInformation  企業管治及其他資料
+52  IndependentReviewReport  獨立核數師報告
+54  InterimCondensedConsolidatedStatementof  中期簡明綜合損益表
+ProfitorLoss
+55  InterimCondensedConsolidatedStatementof  中期簡明綜合全面收益表
+ComprehensiveIncome
+56  InterimCondensedConsolidatedStatementof  中期簡明綜合財務狀況表
+FinancialPosition
+58  InterimCondensedConsolidatedStatementof  中期簡明綜合權益變動表
+ChangesinEquity
+60  InterimCondensedConsolidatedStatementof  中期簡明綜合現金流量表
+CashFlows
+63  NotestotheInterimCondensedConsolidated  中期簡明綜合財務資料附註
+FinancialInformation
+95  Definitions  釋義
+
+=== p3
+CorporateInformation
+公司資料
+BOARD  OF  DIRECTORS  董事會
+ExecutiveDirectors  執行董事
+Mr.Yun’anWang(Founder,ChairmanandChiefExecutiveOfficer)
+王雲安先生（創始人、主席兼首席執行官）
+Mr.XiaQi(President)
+戚俠先生（總裁）
+Mr.XiudiRuan  阮修迪先生
+Ms.YayuJin  金雅玉女士
+Mr.YunjiangCai  蔡雲江先生
+Non-executiveDirector
+非執行董事
+Mr.YaoxinHuang  黃垚鑫先生
+IndependentNon-executiveDirectors  獨立非執行董事
+Mr.YueZhuo
+卓越先生
+Ms.XiaodongZheng  鄭曉冬女士
+Mr.JianboLi  李建波先生
+AUDIT  COMMITTEE  審核委員會
+Mr.YueZhuo(Chairperson)
+卓越先生（主席）
+Mr.JianboLi  李建波先生
+Mr.YaoxinHuang  黃垚鑫先生
+REMUNERATION  COMMITTEE  薪酬委員會
+Mr.JianboLi(Chairperson)
+李建波先生（主席）
+Mr.Yun’anWang  王雲安先生
+Mr.YueZhuo  卓越先生
+NOMINATION  COMMITTEE  提名委員會
+Mr.Yun’anWang(Chairperson)
+王雲安先生（主席）
+Ms.XiaodongZheng  鄭曉冬女士
+Mr.JianboLi  李建波先生
+JOINT  COMPANY  SECRETARIES  聯席公司秘書
+Mr.SaibinWang  王賽斌先生
+Ms.YingManSham  岑影文女士
+AUTHORIZED  REPRESENTATIVES  授權代表
+Mr.Yun’anWang
+王雲安先生
+Ms.YingManSham  岑影文女士
+2  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p4
+CorporateInformation
+公司資料
+PRINCIPAL  PLACE  OF  BUSINESS  IN  THE  PRC  中國主要營業地點
+5/F,TowerA  中國浙江省杭州市
+ScienceandTechnologyInnovationCenter
+蕭山區博學路618號
+618BoxueRoad,XiaoshanDistrict
+科創中心
+Hangzhou,ZhejiangProvince,PRC  A座5樓
+PRINCIPAL  PLACE  OF  BUSINESS  IN  香港主要營業地點
+HONG  KONG
+Room1910,19/F  香港銅鑼灣
+LeeGardenOne  希慎道33號
+33HysanAvenue  利園一期
+CausewayBay,HongKong  19樓1910室
+REGISTERED  OFFICE  IN  THE  CAYMAN
+開曼群島註冊辦事處
+ISLANDS
+89NexusWay,CamanaBay
+89NexusWay,CamanaBay
+GrandCayman,KY1-9009
+GrandCayman,KY1-9009
+CaymanIslands  CaymanIslands
+HONG  KONG  SHARE  REGISTRAR  香港證券登記處
+TricorInvestorServicesLimited
+卓佳證券登記有限公司
+17/F,FarEastFinanceCentre  香港
+16HarcourtRoad  夏愨道16號
+HongKong  遠東金融中心17樓
+PRINCIPAL  SHARE  REGISTRAR  AND  主要股份過戶登記處
+TRANSFER  OFFICE
+OgierGlobal(Cayman)Limited  OgierGlobal(Cayman)Limited
+89NexusWay,CamanaBay
+89NexusWay,CamanaBay
+GrandCayman,KY1-9009
+GrandCayman,KY1-9009
+CaymanIslands  CaymanIslands
+COMPLIANCE  ADVISER  合規顧問
+AltusCapitalLimited
+浩德融資有限公司
+21WingWoStreet  香港
+Central  中環
+HongKong  永和街21號
+二零二六中期報告  古茗控股有限公司  3
+
+=== p5
+CorporateInformation
+公司資料
+AUDITOR  核數師
+Ernst&Young  安永會計師事務所
+CertifiedPublicAccountants
+執業會計師
+RegisteredPublicInterestEntityAuditor
+註冊公眾利益實體核數師
+27/F,OneTaikooPlace,979King’sRoad  香港鰂魚涌
+QuarryBay,HongKong  英皇道979號太古坊一座27樓
+HONG  KONG  LEGAL  ADVISER  香港法律顧問
+ClearyGottliebSteen&Hamilton(HongKong)
+佳利（香港）律師事務所
+37/F,HysanPlace  香港
+500HennessyRoad  銅鑼灣
+CausewayBay  軒尼詩道500號
+HongKong
+希慎廣場37樓
+COMPANY  WEBSITE  公司網站
+www.gumingnc.com  www.gumingnc.com
+STOCK  CODE  股份代號
+01364  01364
+LISTING  DATE  上市日期
+February12,2025
+2025年2月12日
+PRINCIPAL  BANKS
+主要往來銀行
+IndustrialandCommercialBankofChinaCo.,Ltd.  中國工商銀行股份有限公司
+WenlingDaxiBranch  溫嶺大溪支行
+No.141-151FangshanAvenue
+中國浙江省
+DaxiTown,Wenling
+溫嶺市大溪鎮
+ZhejiangProvince,PRC  方山大道141-151號
+ZhejiangWenlingRuralCommercialBankCo.,Ltd.  浙江溫嶺農村商業銀行股份有限公司
+DaxiBranch
+大溪支行
+No.198,FangshanAvenue  中國浙江省
+DaxiTown,Wenling  溫嶺市大溪鎮
+ZhejiangProvince,PRC  方山大道198號
+4  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p6
+FinancialHighlights
+財務摘要
+Thefollowingtablesetsforthourkeyfinancialdataforthesixmonths  下表載列截至2026年6月30日止六個月我們的關鍵
+ended  June  30,  2026,  together  with  the  comparative  figures  for  財務數據，連同截至2025年6月30日止六個月的比
+the  six  months  ended  June  30,  2025  and  the  change  (expressed  in  較數字及變動（以百分比表示）。
+percentages).
+ForthesixmonthsendedJune30,
+截至6月30日止六個月
+2026  2025  Change
+(unaudited)  (unaudited)  變動
+（未經審核）  （未經審核）  (%)
+(RMB’000)  (RMB’000)
+（人民幣千元）（人民幣千元）
+Revenue  收入  7,470,015  5,662,904  31.9%
+Grossprofit  毛利  2,492,541  1,785,968  39.6%
+Profitfortheperiod  期內利潤  1,568,203  1,626,468  (3.6%)
+Profitattributabletoownersof  母公司擁有人應佔利潤
+theparent  1,570,785  1,625,473  (3.4%)
+Adjustedprofit  經調整利潤（非國際財務
+(non-IFRSmeasure)(1)  報告準則計量）(1)  1,568,203  1,085,748  44.4%
+Adjustedcoreprofit  經調整核心利潤（非國際
+(non-IFRSmeasure)(1)  財務報告準則計量）(1)  1,730,090  1,128,390  53.3%
+Earningspershare(inRMB)  每股盈利（人民幣元）
+–Basic  －基本  0.66  0.72  (8.3%)
+–Diluted  －攤薄  0.66  0.46  43.5%
+Note:  附註：
+(1)  經調整利潤的定義為期內利潤，經加回以公允價值
+(1)  Adjusted  profit  is  defined  by  profit  for  the  period  adjusted  by  adding
+計量且其變動計入當期損益的金融負債的公允價值
+backfairvaluechangesoffinancialliabilitiesatfairvaluethroughprofitor
+變動及上市開支調整。經調整核心利潤定義為期內
+lossandlistingexpenses.Adjustedcoreprofitisdefinedbyprofitforthe
+利潤，經加回以公允價值計量且其變動計入當期損
+periodadjustedbyaddingbackfairvaluechangesoffinancialliabilitiesat
+益的金融負債的公允價值變動、上市開支及本集團
+fairvaluethroughprofitorloss,listingexpenses,withholdingtaxonthe
+中國附屬公司可分配利潤的預扣稅及匯兌差額淨額
+distributableprofitsoftheGroup’sPRCsubsidiariesandforeignexchange
+調整。該等並非按國際財務報告會計準則計量。更
+differences,net.ThesearenotIFRSAccountingStandardsmeasures.For
+多詳情請參閱本報告「非國際財務報告準則計量」一
+moredetails,pleaseseethesectionheaded“Non-IFRSMeasures”inthis
+節。
+report.
+二零二六中期報告  古茗控股有限公司  5
+
+=== p7
+ManagementDiscussionandAnalysis
+管理層討論及分析
+BUSINESS  REVIEW  業務回顧
+Overview  概況
+We  are  a  leading  and  fast-growing  freshly-made  beverage  company
+我們是中國領先及快速增長的現製飲品公司，致力
+in  China,  dedicated  to  serving  fresh,  tasty  and  value-for-money  於提供新鮮美味、口味一致、價格親民的高質量
+beverages  of  consistently  high  quality.  We  focus  on  the  mid-priced
+飲品。我們專注於中國大眾現製茶飲店市場。於
+segment  of  China’s  freshly-made  tea  store  market.  The  Group  2026年上半年，本集團錄得總收入人民幣74.7億
+recorded  total  revenue  of  RMB7,470.0  million  in  the  first  half  of
+元，按年增長31.9%；毛利為人民幣24.925億元，
+2026,  representing  a  year-on-year  growth  of  31.9%;  our  gross  profit  按年增長39.6%。
+amountedtoRMB2,492.5million,representingayear-on-yeargrowth
+of39.6%.
+StoreNetworkandStorePerformance  門店網絡及門店業績
+We  primarily  operate  under  a  franchise  model  under  the  “Good  me”
+我們主要通過加盟模式，開設門店並運營「古茗」品
+brand.  We  manage  an  extensive  network  of  stores  with  steadily  牌。我們管理著廣泛的門店網絡，同時保持穩定
+increasingGMVandatrackrecordofprofitability.Ourstorenetwork,
+增長的GMV及盈利往績記錄。截至2026年6月30
+covering  over  200  cities  across  all  city  tiers  in  China,  encompassed  日，我們的門店網絡覆蓋中國超過200個各線級城
+14,351  stores  as  of  June  30,  2026,  representing  an  increase  of
+市，包括14,351家門店，較截至2025年6月30日的
+28.4%from11,179storesasofJune30,2025.  11,179家門店增長28.4%。
+Thefollowingtablesetsforthourstorecountacrossvariouscitytiers
+下表分別載列截至2026年及2025年6月30日我們
+andasapercentageofourtotalstorecountasofJune30,2026and  在各城市線級的門店數量及佔我們總門店數量的百
+2025,respectively.
+分比。
+AsofJune30,
+截至6月30日
+2026  2025
+StoreCount  StoreCount
+門店數量  %  門店數量  %
+First-tiercities  一線城市  459  3  318  3
+Newfirst-tiercities  2,153  15  1,812  16
+新一線城市
+Second-tierandbelowcities  二線及以下城市  11,739  82  9,049  81
+–Second-tiercities  3,811  27  3,207  29
+－二線城市
+–Third-tiercities  －三線城市  4,208  29  3,063  27
+–Fourth-tierandbelowcities  3,720  26  2,779  25
+－四線及以下城市
+Total  14,351  100  11,179  100
+總計
+6  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p8
+ManagementDiscussionandAnalysis
+管理層討論及分析
+Under  our  regional  densification  strategy,  we  strategically  allocate  遵循地域加密策略，我們在目標省份策略性地調配
+resources  towards  building  store  networks  with  high  geographical  資源，以在各城市線級均實現高密度的門店網絡。
+densityacrossallcitytiersintargetprovinces.
+We  believe  that  second-tier  and  below  cities  and  towns  (鎮)  and  我們相信，二線及以下城市和各線級城市的鄉、
+townships  (鄉)  represent  large  untapped  markets  with  significant  鎮，代表龐大的尚未開發的市場，具有巨大潛力。
+potential.  Our  store  count  in  second-tier  and  below  cities  accounted  截至2026年6月30日，我們在二線及以下城市的門
+for  82%  of  our  total  store  count  as  of  June  30,  2026,  representing  店數量佔總門店數量的82%，較截至2025年6月30
+a  slight  increase  from  81%  as  of  June  30,  2025.  In  addition,  as  of  日的81%輕微增長。此外，截至2026年6月30日，
+June  30,  2026,  the  proportion  of  our  stores  located  in  towns  and  我們位於鄉、鎮，其通常是遠離市中心的行政區域
+townships,whichareadministrativeareastypicallylocatedawayfrom  的門店比例較截至2025年6月30日的43%進一步增
+downtown  urban  areas  of  cities,  further  grew  to  45%  as  compared  長至45%，表明我們有能力進一步深化在中國低線
+with  43%  as  of  June  30,  2025,  demonstrating  our  ability  to  further  市場的佈局。
+deepenourpresenceinChina’slower-tiermarkets.
+The  following  table  sets  forth  movement  in  the  number  of  our  stores  下表分別載列於截至2026年及2025年6月30日止
+forthesixmonthsendedJune30,2026and2025,respectively.  六個月我們門店數量的變動情況。
+ForthesixmonthsendedJune30,
+截至6月30日止六個月
+2026  2025
+Storecountatthebeginningoftheperiod  期初門店數量  13,554  9,914
+Storesopenedduringtheperiod  期內開業門店數量  1,318  1,570
+Storesclosedduringtheperiod  期內關閉門店數量  521  305
+Storecountattheendoftheperiod  期末門店數量  14,351  11,179
+For  the  six  months  ended  June  30,  2026,  we  opened  new  stores  at  截至2026年6月30日止六個月，我們新店的開業速
+a  slower  pace  than  we  did  in  the  six  months  ended  June  30,  2025,  度較截至2025年6月30日止六個月緩和，主要因為
+primarilybecause,aspartofourincreasingfocusonstorequality,we  我們日益注重門店質量，優先將現有門店升級為第
+prioritized  the  upgrading  of  existing  stores  to  sixth-generation  stores  六代門店，並對新門店採取更嚴格的選址標準。此
+andadoptedstrictersite-selectioncriteriafornewstores.Inaddition,  外，與2025年同期相比，截至2026年6月30日止
+agreaternumberofstoreswereclosedinthesixmonthsendedJune  六個月關閉的門店數量上升，主要由於期初門店數
+30,2026comparedtothesameperiodin2025,primarilyasaresult  量較高所致。
+ofthehigherstorecountatthebeginningoftheperiod.
+二零二六中期報告  古茗控股有限公司  7
+
+=== p9
+ManagementDiscussionandAnalysis
+管理層討論及分析
+The  following  table  sets  forth  certain  key  performance  indicators  下表分別載列截至2026年及2025年6月30日止六
+of  our  stores  for  the  six  months  ended  June  30,  2026  and  2025,  個月我們門店的若干關鍵績效指標。
+respectively.
+ForthesixmonthsendedJune30,
+截至6月30日止六個月
+2026  2025
+TotalGMV(RMBinthousands)  GMV總額（人民幣千元）  19,746,631.2  14,094,001.2
+Per-storeGMV(RMBinthousands)  單店GMV（人民幣千元）  1,417.5  1,370.5
+Per-storedailyGMV(RMBinthousands)  單店日均GMV（人民幣千元）  7.8  7.6
+Totalnumberofcupssold(inthousands)  售出總杯數（千杯）  1,109,970.6  816,894.7
+Per-storenumberofcupssold(inthousands)  單店售出杯數（千杯）  79.7  79.4
+Per-storedailynumberofcupssold  單店日均售出杯數  440  439
+截至2026年6月30日止六個月，我們的單店
+For  the  six  months  ended  June  30,  2026,  our  per-store  GMV,  per-
+store  daily  GMV,  per-store  number  of  cups  sold  and  per-store  daily  GMV、單店日均GMV、單店售出杯數及單店日均
+售出杯數較截至2025年6月30日止六個月大致保持
+number  of  cups  sold  remained  broadly  stable  compared  with  the
+six  months  ended  June  30,  2025,  primarily  due  to  the  enrichment  穩定，主要由於豐富咖啡飲品種類及我們拓展至早
+餐場景，部分被第三方餐飲外賣平台補貼減少所
+of  coffee  beverage  offerings  and  our  expansion  into  the  breakfast
+occasion,partiallyoffsetbythereductioninsubsidiesofferedbythird-  抵銷。隨著我們擴展門店網絡並開設多家新店，
+GMV總額及售出總杯數相應增長。
+partyfooddeliveryplatforms.Inlinewithourstorenetworkexpansion
+and  opening  of  new  stores,  the  total  GMV  and  total  number  of  cups
+soldincreasedaccordingly.
+8  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p10
+ManagementDiscussionandAnalysis
+管理層討論及分析
+OurFranchisees
+我們的加盟商
+We  operate  our  store  network  primarily  in  collaboration  with  our  我們主要通過與加盟商合作營運我們的門店網絡。
+franchisees.  Leveraging  our  franchisees’  local  knowledge,  including  利用加盟商對當地情況的認知，包括對當地消費者
+their  insights  into  local  consumer  preferences,  our  franchise  model  偏好的洞見，我們的加盟模式能夠帶動高效、高
+drives  efficient  and  high-quality  growth.  We  aim  to  foster  a  mutually  質量的增長。我們旨在與加盟商建立合作共贏的關
+beneficial  relationship  with  our  franchisees,  working  closely  together  係，緊密合作，為消費者提供高質量的產品及服
+to  deliver  high-quality  products  and  services  to  our  consumers.  務。從選擇加盟商開始，我們採用嚴格的流程，
+Beginning  with  franchisee  selections,  we  adopt  a  rigorous  process  以確保我們招募符合我們長期主義理念的人才。
+to  ensure  we  onboard  individuals  who  resonate  with  our  longtermist  開設新門店時，我們提供各種支持，如選址及全面
+philosophy.  When  opening  new  stores,  we  offer  various  supports,  培訓，以簡化流程。就日常營運而言，我們以具競
+such  as  site  selection  and  comprehensive  trainings,  to  ease  the  爭力的價格集中採購及供應優質原料，並承擔大部
+process.  For  day-to-day  operations,  we  help  optimize  franchisee  分倉儲及物流費用以降低其成本，從而幫助優化加
+profitability  by  centrally  sourcing  and  supplying  quality  ingredients  盟商的盈利能力。我們採取多種方法監控加盟商的
+at  competitive  prices  and  bearing  a  majority  of  the  warehousing  業務活動及日常運營。為確保遵守我們的標準，我
+and  logistics  expenses  to  reduce  their  cost.  We  take  a  variety  of  們要求我們的加盟店始終在店內攝像頭的視野下運
+approachestomonitorthebusinessactivitiesanddailyoperationsof  營，並安排門店督導定期巡訪每家門店，以督查門
+ourfranchisees.Toensurecompliancewithourprotocols,werequire  店管理及運營。
+our  franchised  stores  to  operate  under  the  view  of  in-store  cameras
+atalltimes,andarrangeforstore-specificsupervisorstovisitregularly
+toreviewthestore’smanagementandoperation.
+As  of  June  30,  2026,  we  collaborated  with  7,153  franchisees  (as  截至2026年6月30日，我們與7,153名加盟商（截至
+of  June  30,  2025:  5,875  franchisees).  The  following  table  sets  forth  2025年6月30日：5,875名加盟商）合作。下表載列
+movementinthenumberofourfranchiseesforthesixmonthsended  於截至2026年及2025年6月30日止六個月我們加
+June30,2026and2025,respectively.  盟商數量的變動情況。
+ForthesixmonthsendedJune30,
+截至6月30日止六個月
+2026
+2025
+Numberoffranchiseesatthebeginningoftheperiod  期初加盟商數量  6,675  4,868
+Numberoffranchiseesenrolledduringtheperiod  期內新增的加盟商數量  800  1,338
+Numberoffranchiseesterminatedduringtheperiod  期內退出的加盟商數量  322  331
+Numberoffranchiseesattheendoftheperiod  期末加盟商數量  7,153  5,875
+二零二六中期報告  古茗控股有限公司  9
+
+=== p11
+ManagementDiscussionandAnalysis
+管理層討論及分析
+ProductOfferings
+產品種類
+The  “Good  me”  stores  offer  three  categories  of  beverages:  (i)  fruit  「古茗」門店主要銷售三類飲品：(i)果茶飲品、(ii)奶
+tea  beverages,  (ii)  milk  tea  beverages,  and  (iii)  coffee  beverages  and  茶飲品及(iii)咖啡飲品及其他。
+others.
+We  provide  our  consumers  with  a  variety  of  product  offerings  of  我們向消費者提供多種出品一致的產品。我們的產
+consistent  quality.  Our  product  development  framework  is  firmly  品研發框架牢牢根植於對基礎食品科學知識的持
+rooted  in  continuous  research,  analysis,  and  accumulation  of  續研究、分析及積累。憑藉我們強大的產品研發
+fundamentalfoodscienceknowledge.Leveragingourstrongproduct  能力，我們定期推出新品以保持產品吸引力。截
+developmentcapabilities,weregularlylaunchnewbeveragestokeep  至2026年6月30日止六個月，我們推出了51款新
+our  offerings  appealing.  For  the  six  months  ended  June  30,  2026,  品。值得注意的是，今年我們已於豐富咖啡飲品種
+we  launched  51  new  beverages.  Notably,  we  have  made  significant  類方面取得重大進展：(i)截至2026年6月30日，約
+strides  in  enhancing  our  coffee  beverage  offerings  this  year:  (i)  as  13,500家門店已配備咖啡機；及(ii)截至2026年6月
+of  June  30,  2026,  around  13,500  stores  have  been  equipped  with  30日止六個月，我們已上新12款新咖啡飲品。
+coffeemachines;and(ii)duringthesixmonthsendedJune30,2026,
+weintroduced12newcoffeebeverages.
+Our  beverages  are  broadly  embraced  by  consumers  and  have
+我們的飲品廣受消費者歡迎，獲得了廣泛的消費者
+received  excellent  consumer  reviews.  We  had  accumulated  好評。截至2026年6月30日，我們小程序的註冊會
+approximately  236  million  registered  members  on  our  mini  programs
+員人數已達到約2.36億名，而截至2026年6月30日
+as  of  June  30,  2026,  with  approximately  59  million  quarterly  active  止三個月的季度活躍會員人數約5,900萬名。
+membersinthethreemonthsendedJune30,2026.
+SupplyChainManagement  供應鏈管理
+Substantiallyallbeveragesonourmenuaremadefromshort-shelf-life  我們通過自有的冷鏈倉儲和物流基礎設施儲存和運
+freshfruits,tealeavesand/orfreshmilkthatarestoredanddistributed  輸短保質期的鮮果、茶葉及╱或鮮奶，用以製作門
+through  our  cold-chain  warehousing  and  logistics  infrastructure.  店菜單中的大部分飲品。我們制定了精細的標準
+We  developed  sophisticated  protocols  to  manage  all  stages  of  our  來管理我們的供應鏈，從供應採購、到原料加工、
+supply  chain,  from  supply  procurement,  to  ingredient  processing,  to  到倉儲和運輸到門店的各個階段。我們的供應鏈能
+warehousing  and  then  to  transportation  to  stores.  Our  supply  chain  力，結合我們的地域加密策略，使我們能夠以具競
+capabilities,combinedwithourregionaldensificationstrategy,enable  爭力的價格向我們的過萬家門店持續提供新鮮優質
+us  to  consistently  deliver  fresh  and  quality  ingredients  to  our  more  的食材。
+thantenthousandstoresatcompetitiveprices.
+In  particular,  as  of  June  30,  2026,  we  operated  24  warehouses  for  尤其是，截至2026年6月30日，我們就業務營運
+our  business  operation.  These  warehouses  have  an  aggregate  floor  經營24個倉庫。該等倉庫的總建築面積約277,000
+areaofapproximately277,000squaremeters,includingcoldstorage  平方米，包括能支持各種溫度範圍的超過82,000
+spaces  of  over  82,000  cubic  meters  supporting  various  temperature  立方米的冷庫庫容。截至2026年6月30日，我們
+ranges.  As  of  June  30,  2026,  approximately  73%  of  our  stores  were  約73%的門店位於距離我們某一倉庫150公里範圍
+located  within  150  kilometers  of  one  of  our  warehouses.  As  a  result,  內。因此，截至2026年6月30日，我們亦可按要求
+we  could  also  provide  cold-chain  supply  delivery  to  approximately  向約99%的門店提供兩日一配的冷鏈配送。
+99%ofourstoreseverytwodaysuponrequestasofJune30,2026.
+10  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p12
+ManagementDiscussionandAnalysis
+管理層討論及分析
+We  also  possess  strong  logistics  capabilities  to  transport  products  我們亦擁有強大的物流能力，在倉庫之間以及從倉
+betweenourwarehousesandfromourwarehousestoourstores.We  庫到門店之間運送產品。我們認為，我們的冷鏈物
+believe  our  cold-chain  logistics  capabilities  set  us  apart  from  many  流能力使我們從業內眾多其他公司中脫穎而出。所
+other  players  in  the  industry.  All  vehicles  used  for  cold-chain  delivery  有用於冷鏈配送的車輛都配備了專業的溫度控制系
+are  equipped  with  professional  temperature  control  systems,  and  統，我們採用集中管理，以確保物流、倉庫及門店
+we  adopt  centralized  management  to  ensure  efficient  coordination  之間的高效協同。這有效保證了新產品上市的效率
+among  logistics,  warehouses  and  stores.  This  effectively  guarantees  及始終如一的產品質量。
+the  efficiency  of  new  product  launches  and  consistent  product
+quality.
+With  our  regional  densification  strategy,  combined  with  our  extensive  借助我們的地域加密策略，和我們龐大的倉儲和物
+warehousing  and  logistics  infrastructure,  we  supply  our  franchised  流基礎設施，我們能夠以相對經濟的成本為我們的
+storesatrelativelylowcost.ForthesixmonthsendedJune30,2026,  加盟店供貨。截至2026年6月30日止六個月，我們
+thelogisticscostfordeliveryfromourwarehousestostoreswasless  倉到店的配送成本少於GMV總額的1%。
+than1%ofourtotalGMV.
+OUTLOOK  展望
+China’s  freshly-made  tea  beverage  market  continues  to  present  在消費者對優質飲品需求不斷增加的推動下，中國
+significant  growth  opportunities,  driven  by  increasing  consumer  現製茶飲市場繼續呈現顯著增長機遇。我們相信，
+demand  for  quality  beverages.  We  believe  our  extensive  store  我們廣泛的門店網絡、強大的品牌知名度、完善的
+network,  strong  brand  recognition,  established  supply  chain  供應鏈基礎設施、產品研發及技術使我們能夠把握
+infrastructure,  product  research  and  development  and  technologies  這一增長。同時，我們亦留意市場競爭日益加劇及
+position  us  well  to  capture  this  growth.  At  the  same  time,  we  are  消費者偏好不斷變化等挑戰。於2026年下半年，
+mindful  of  challenges  including  intensifying  market  competition  and  我們將繼續推行不同策略，旨在把握市場機遇，同
+evolving  consumer  preferences.  In  the  second  half  of  2026,  we  will  時應對我們面臨的競爭及營運挑戰。我們將繼續擴
+continuetopursuedifferentstrategies,withanaimtocapitalizeonthe  張門店網絡，鞏固我們在行業中的地位。我們將繼
+marketopportunitiesavailabletouswhileaddressingthecompetitive  續提升我們的技術以改善運營效率。我們亦將繼續
+and  operational  challenges  we  face.  We  will  continue  to  expand  our  投資於產品研發，以優化及擴充我們的產品組合。
+storenetworkandsolidifyourpositionintheindustry.Wewillcontinue  此外，我們將繼續加強品牌建設及消費者互動。我
+to  enhance  our  technologies  to  improve  operating  efficiency.  We  will  們將繼續提升我們的供應鏈能力，並投資於基礎設
+alsocontinuetoinvestinproductresearchanddevelopmenttorefine  施以支持運營。
+and  expand  our  product  offerings.  Moreover,  we  will  continue  to
+strengthen  our  branding  and  consumer  engagement  efforts.  We  will
+continue  to  enhance  our  supply  chain  capabilities  and  invest  in  our
+infrastructuretosupportoperations.
+二零二六中期報告  古茗控股有限公司  11
+
+=== p13
+ManagementDiscussionandAnalysis
+管理層討論及分析
+FINANCIAL  REVIEW  財務回顧
+Revenue  收入
+DuringthesixmonthsendedJune30,2026,thevastmajorityofour
+截至2026年6月30日止六個月，我們的絕大部分收
+revenue  was  contributed  by  our  franchised  stores,  which  accounted  入來自加盟店，佔我們總收入的97.3%（截至2025
+for  97.3%  of  our  total  revenue  (six  months  ended  June  30,  2025:
+年6月30日止六個月：95.8%）。
+95.8%).
+Our  revenue  increased  by  31.9%  from  RMB5,662.9  million  for  the  我們的收入由截至2025年6月30日止六個月的人
+six  months  ended  June  30,  2025  to  RMB7,470.0  million  for  the  six  民幣56.629億元增加31.9%至截至2026年6月30日
+months  ended  June  30,  2026.  We  generate  revenue  mainly  from  止六個月的人民幣74.700億元。我們的收入主要
+the  sales  of  goods  and  equipment  and  the  provision  of  services  to  來自向加盟商銷售貨品及設備以及提供服務。我
+our  franchisees.  Our  revenue  from  sales  of  goods  and  equipment  們的銷售商品及設備收入佔本集團收入的絕大部
+accounted  for  the  majority  of  the  Group’s  revenue,  representing  分，於截至2026年及2025年6月30日止六個月分
+79.9%and79.4%ofourtotalrevenueforthesixmonthsendedJune  別佔我們總收入的79.9%及79.4%。相關收入由截
+30,  2026  and  2025,  respectively.  Such  revenue  increased  by  32.8%  至2025年6月30日止六個月的人民幣44.962億元增
+fromRMB4,496.2millionforthesixmonthsendedJune30,2025to  加32.8%至截至2026年6月30日止六個月的人民幣
+RMB5,969.3  million  for  the  six  months  ended  June  30,  2026  as  our  59.693億元，乃由於我們的門店網絡擴張及GMV
+store  network  expanded  and  the  total  GMV  increased,  which  led  to  總額增加，導致對我們的商品的需求上升。
+higherdemandsforgoodsfromus.
+CostofSales  銷售成本
+Our  cost  of  sales  increased  by  28.4%  from  RMB3,876.9  million  for
+我們的銷售成本由截至2025年6月30日止六個月的
+the  six  months  ended  June  30,  2025  to  RMB4,977.5  million  for  the  人民幣38.769億元增加28.4%至截至2026年6月30
+sixmonthsendedJune30,2026.Theincreaseinourcostofsalesis
+日止六個月的人民幣49.775億元。銷售成本增加
+generallyinlinewithourrevenuegrowth.  與我們的收入增長大致相符。
+GrossProfitandGrossProfitMargin  毛利及毛利率
+As  a  result  of  the  foregoing,  our  gross  profit  increased  by  39.6%
+基於上述原因，我們的毛利由截至2025年6月30
+from  RMB1,786.0  million  for  the  six  months  ended  June  30,  2025  日止六個月的人民幣17.860億元增加39.6%至截
+to  RMB2,492.5  million  for  the  six  months  ended  June  30,  2026.  Our
+至2026年6月30日止六個月的人民幣24.925億
+gross  profit  margin  increased  to  33.4%  for  the  six  months  ended  元。我們的毛利率由截至2025年6月30日止六個
+June30,2026from31.5%forthesixmonthsendedJune30,2025.
+月的31.5%增至截至2026年6月30日止六個月的
+33.4%。
+12  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p14
+ManagementDiscussionandAnalysis
+管理層討論及分析
+OtherIncomeandGains
+其他收入及收益
+Our  other  income  and  gains  increased  by  86.3%  from  RMB171.3  我們其他收入及收益由截至2025年6月30日止六個
+million  for  the  six  months  ended  June  30,  2025  to  RMB319.1  million  月的人民幣1.713億元增加86.3%至截至2026年6
+forthesixmonthsendedJune30,2026,primarilyduetoanincrease  月30日止六個月的人民幣3.191億元，主要是由於
+of  RMB97.7  million  in  bank  interest  income  and  an  increase  of  銀行利息收入增加人民幣9,770萬元及以公允價值
+RMB24.0  million  in  fair  value  changes  of  financial  assets  at  fair  value  計量且其變動計入當期損益的金融資產的公允價值
+throughprofitorloss.  變動增加人民幣2,400萬元。
+SellingandDistributionExpenses
+銷售及分銷開支
+Our  selling  and  distribution  expenses  increased  by  20.8%  from  我們的銷售及分銷開支由截至2025年6月30日止
+RMB312.5  million  for  the  six  months  ended  June  30,  2025  to  六個月的人民幣3.125億元增加20.8%至截至2026
+RMB377.6  million  for  the  six  months  ended  June  30,  2026.  Selling  年6月30日止六個月的人民幣3.776億元。銷售及
+and  distribution  expenses  increased  at  a  slightly  slower  rate  than  分銷開支的增長速度略低於收入，主要由於截至
+revenue,  primarily  due  to  the  different  timing  and  pace  of  major  2026年6月30日止六個月的主要營銷活動的開展時
+marketing  campaigns  in  the  six  months  ended  June  30,  2026  as  間和節奏與去年同期有所不同。
+comparedtothesameperiodlastyear.
+AdministrativeExpenses  行政開支
+Our  administrative  expenses  increased  by  12.4%  from  RMB185.3
+我們的行政開支由截至2025年6月30日止六個月的
+million  for  the  six  months  ended  June  30,  2025  to  RMB208.3  million  人民幣1.853億元增加12.4%至截至2026年6月30
+for  the  six  months  ended  June  30,  2026.  Administrative  expenses
+日止六個月的人民幣2.083億元。行政開支佔收入
+as  a  percentage  of  revenue  decreased  year-on-year  mainly  due  to  的比例較去年同期下降，主要由於經營槓桿效應。
+operatingleverage.
+ResearchandDevelopmentExpenses  研發開支
+Our  research  and  development  expenses  increased  by  9.6%  from  我們的研發開支由截至2025年6月30日止六個月的
+RMB112.8  million  for  the  six  months  ended  June  30,  2025  to  人民幣1.128億元增加9.6%至截至2026年6月30日
+RMB123.6millionforthesixmonthsendedJune30,2026.Research  止六個月的人民幣1.236億元。研發開支佔收入的
+and  development  expenses  as  a  percentage  of  revenue  decreased  比例較去年同期下降，主要由於經營槓桿效應。
+year-on-yearmainlyduetooperatingleverage.
+OtherExpenses
+其他開支
+OurotherexpensesincreasedfromRMB4.4millionforthesixmonths  我們的其他開支由截至2025年6月30日止六個月的
+ended  June  30,  2025  to  RMB86.7  million  for  the  six  months  ended  人民幣440萬元增加至截至2026年6月30日止六個
+June30,2026,primarilyduetoforeignexchangelosses.  月的人民幣8,670萬元，主要由於匯兌虧損。
+二零二六中期報告  古茗控股有限公司  13
+
+=== p15
+ManagementDiscussionandAnalysis
+管理層討論及分析
+Fair  Value  Changes  of  Financial  Liabilities  at  Fair  Value
+以公允價值計量且其變動計入當期損益的金
+throughProfitorLoss  融負債的公允價值變動
+In  2020,  we  issued  redeemable  ordinary  shares  to  certain  investors,  於2020年，我們向若干投資者發行可贖回普通
+who  have  the  right  to  mandate  us  to  repurchase  their  equity  股，該等投資者有權授權我們在若干情況下按協定
+interests  at  the  price  agreed  under  certain  circumstances.  In  2022,  價格購回其股權。於2022年，我們以認股權證及
+we  replaced  the  redeemable  ordinary  shares  with  warrants  and  可轉換可贖回A系列優先股取代可贖回普通股，該
+convertible  redeemable  Series  A  Preferred  Shares,  which  have  been  等優先股已於上市後轉換為普通股。該等投資者的
+converted  to  ordinary  shares  upon  the  Listing.  The  investments  from  投資被分類為金融負債，並指定為以公允價值計量
+theseinvestorswereclassifiedasfinancialliabilitiesanddesignatedat  且其變動計入當期損益。
+fairvaluethroughprofitorloss.
+We  recorded  nil  from  fair  value  changes  of  financial  liabilities  at  fair  截至2026年6月30日止期間，我們並無錄得以公允
+value  through  profit  or  loss  and  gains  from  fair  value  changes  of  價值計量且其變動計入當期損益的金融負債公允價
+financial  liabilities  at  fair  value  through  profit  or  loss  of  RMB556.9  值變動，而截至2025年6月30日止期間以公允價值
+million  for  the  periods  ended  June  30,  2026  and  June  30,  2025,  計量且其變動計入當期損益的金融負債公允價值變
+respectively.  As  the  preferred  shares  liabilities  have  been  re-  動收益為人民幣5.569億元。由於優先股負債已於
+designated  and  reclassified  from  liabilities  to  equity  as  a  result  of  2025年2月上市後因自動轉換為普通股而被重新指
+the  automatic  conversion  into  ordinary  shares  upon  the  Listing  in  定及由負債重新分類為權益，於上市後並無亦不會
+February  2025,  no  further  fair  value  changes  of  financial  liabilities  at  進一步錄得以公允價值計量且其變動計入當期損益
+fairvaluethroughprofitorlosshavebeenorwillberecordedafterthe  的金融負債的公允價值變動。
+Listing.
+IncomeTaxExpense  所得稅費用
+Ourincometaxexpenseincreasedby48.4%fromRMB253.3million  我們的所得稅費用由截至2025年6月30日止六個月
+forthesixmonthsendedJune30,2025toRMB375.8millionforthe  的人民幣2.533億元增加48.4%至截至2026年6月
+six  months  ended  June  30,  2026.  The  increase  in  our  income  tax  30日止六個月的人民幣3.758億元。我們的所得稅
+expense  was  primarily  due  to  the  increase  of  our  taxable  profits  and  費用增加主要是由於應課稅利潤增加及本集團中國
+theeffectofwithholdingtaxonthedistributableprofitsoftheGroup’s  附屬公司可分派利潤的預扣稅影響。
+PRCsubsidiaries.
+14  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p16
+ManagementDiscussionandAnalysis
+管理層討論及分析
+ProfitforthePeriod
+期內利潤
+Asaresultoftheforegoing,ourprofitfortheperioddecreasedslightly  基於上述原因，我們的期內利潤由截至2025年6月
+by  3.6%  from  a  net  profit  of  RMB1,626.5  million  for  the  six  months  30日止六個月的淨利潤人民幣16.265億元輕微減
+endedJune30,2025toanetprofitofRMB1,568.2millionforthesix  少3.6%至截至2026年6月30日止六個月的淨利潤
+monthsendedJune30,2026.Theyear-on-yeardecreaseinprofitfor  人民幣15.682億元。期內利潤較去年同期減少主
+theperiodwasmainlyduetothefactthatwerecordedgainsfromfair  要由於截至2025年6月30日止六個月，我們錄得以
+value  changes  of  financial  liabilities  at  fair  value  through  profit  or  loss  公允價值計量且其變動計入當期損益的金融負債公
+ofRMB556.9millionforthesixmonthsendedJune30,2025.Asthe  允價值變動收益人民幣5.569億元。由於優先股負
+preferred  shares  liabilities  have  been  re-designated  and  reclassified  債已於2025年2月上市後因自動轉換為普通股而被
+from  liabilities  to  equity  as  a  result  of  the  automatic  conversion  into  重新指定及由負債重新分類為權益，於上市後並無
+ordinary  shares  upon  the  Listing  in  February  2025,  no  further  fair  亦不會進一步錄得以公允價值計量且其變動計入當
+value  changes  of  financial  liabilities  at  fair  value  through  profit  or  loss  期損益的金融負債的公允價值變動。
+havebeenorwillberecordedaftertheListing.
+Non-IFRSMeasures
+非國際財務報告準則計量
+To  supplement  our  unaudited  interim  condensed  consolidated  為補充我們根據國際財務報告會計準則呈列的未經
+financial  statements,  which  are  presented  in  accordance  with  IFRS  審核中期簡明綜合財務報表，我們亦採用國際財務
+Accounting  Standards,  we  also  use  adjusted  profit  (non-IFRS  報告會計準則並無要求或並非根據有關準則呈列
+measure),  adjusted  core  profit  (non-IFRS  measure)  and  adjusted  的經調整利潤（非國際財務報告準則計量）、經調
+EBITDA  (non-IFRS  measure)  as  additional  financial  measures,  整核心利潤（非國際財務報告準則計量）及經調整
+which  are  not  required  by,  or  presented  in  accordance  with,  IFRS  EBITDA（非國際財務報告準則計量）作為額外財務
+Accounting  Standards.  We  believe  these  non-IFRS  measures  計量。我們認為，該等非國際財務報告準則計量通
+facilitate  comparisons  of  operating  performance  from  year  to  year  過消除若干項目的潛在影響，便於比較不同年度及
+and  company  to  company  by  eliminating  potential  impacts  of  certain  不同公司的經營表現。
+items.
+二零二六中期報告  古茗控股有限公司  15
+
+=== p17
+ManagementDiscussionandAnalysis
+管理層討論及分析
+Thefollowingtablereconcilesouradjustedprofit(non-IFRSmeasure)  下表為我們根據國際財務報告會計準則呈列的期間
+for  the  period  presented  in  accordance  with  IFRS  Accounting  經調整利潤（非國際財務報告準則計量）（即期內利
+Standards,whichisprofitfortheperiod.  潤）的對賬。
+ForthesixmonthsendedJune30,
+截至6月30日止六個月
+2026  2025
+(unaudited)  (unaudited)
+（未經審核）  （未經審核）
+(RMB’000)  (RMB’000)
+（人民幣千元）  （人民幣千元）
+Reconciliationofprofitfortheperiodto  期內利潤與經調整利潤（非國際財務
+adjustedprofit(non-IFRSmeasure):  報告準則計量）的對賬：
+Profitfortheperiod  期內利潤  1,568,203  1,626,468
+Add:  加：
+Fairvaluechangesoffinancialliabilities  以公允價值計量且其變動計入當期
+atfairvaluethroughprofitorloss(1)  損益的金融負債的公允價值變動(1)  –  (556,904)
+Listingexpenses(2)  上市開支(2)  –  16,184
+Adjustedprofit  經調整利潤
+(non-IFRSmeasure)  （非國際財務報告準則計量）  1,568,203  1,085,748
+Adjustedprofitmargin  經調整利潤率
+(non-IFRSmeasure)  （非國際財務報告準則計量）  21.0%  19.2%
+附註：
+Notes:
+(1)  Fairvaluechangesoffinancialliabilitiesatfairvaluethroughprofitorloss  (1)  以公允價值計量且其變動計入當期損益的金融負債
+mainlyrepresentchangesinthefairvalueoftheconvertibleredeemable  的公允價值變動主要指我們發行的可轉換可贖回優
+preferredsharesissuedbyusandrelatetochangesinourvaluation.As  先股的公允價值變動，並與我們的估值變動有關。
+thepreferredsharesliabilitieshavebeenre-designatedandreclassified  由於優先股負債已於2025年上市後因自動轉換為普
+fromliabilitiestoequityasaresultoftheautomaticconversionintoordinary  通股而被重新指定及由負債重新分類為權益，於上
+sharesupontheListingin2025,nofurtherfairvaluechangesoffinancial  市後並無亦不會進一步錄得以公允價值計量且其變
+liabilitiesatfairvaluethroughprofitorlosshavebeenorwillberecorded  動計入當期損益的金融負債的公允價值變動。
+aftertheListing.
+(2)  ListingexpensesrelatetotheGlobalOfferingoftheCompany.  (2)  上市開支與本公司全球發售有關。
+16  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p18
+ManagementDiscussionandAnalysis
+管理層討論及分析
+OuradjustedprofitforthesixmonthsendedJune30,2026increased  我們的經調整利潤由截至2025年6月30日止六個月
+by  44.4%  to  RMB1,568.2  million  as  compared  with  RMB1,085.7  的人民幣10.857億元增加44.4%至截至2026年6月
+million  for  the  six  months  ended  June  30,  2025.  Our  adjusted  profit  30日止六個月的人民幣15.682億元。我們的經調
+margin  for  the  six  months  ended  June  30,  2026  increased  to  21.0%  整利潤率由截至2025年6月30日止六個月的19.2%
+from19.2%forthesixmonthsendedJune30,2025.  增加至截至2026年6月30日止六個月的21.0%。
+The  following  table  reconciles  our  adjusted  core  profit  (non-  下表為我們根據國際財務報告會計準則呈列的期內
+IFRS  measure)  for  the  period  presented  in  accordance  with  IFRS  經調整核心利潤（非國際財務報告準則計量）（即期
+AccountingStandards,whichisprofitfortheperiod.  內利潤）的對賬。
+ForthesixmonthsendedJune30,
+截至6月30日止六個月
+2026  2025
+(unaudited)  (unaudited)
+（未經審核）  （未經審核）
+(RMB’000)  (RMB’000)
+（人民幣千元）  （人民幣千元）
+Reconciliationofprofitfortheperiod  期內利潤與經調整核心利潤（非國際
+toadjustedcoreprofit  財務報告準則計量）
+(non-IFRSmeasure):  的對賬：
+Profitfortheperiod  期內利潤  1,568,203  1,626,468
+Add:  加：
+Fairvaluechangesoffinancialliabilitiesat  以公允價值計量且其變動計入當期
+fairvaluethroughprofitorloss  損益的金融負債的公允價值變動  –  (556,904)
+Listingexpenses  上市開支  –  16,184
+Withholdingtaxonthedistributableprofits  本集團中國附屬公司可分配利潤的
+oftheGroup’sPRCsubsidiaries(1)  預扣稅(1)  77,166  50,000
+Foreignexchangedifferences,net(2)  匯兌差額淨額(2)  84,721  (7,358)
+Adjustedcoreprofit  經調整核心利潤
+(non-IFRSmeasure)  （非國際財務報告準則計量）  1,730,090  1,128,390
+Adjustedcoreprofitmargin  經調整核心利潤率
+(non-IFRSmeasure)  （非國際財務報告準則計量）  23.2%  19.9%
+二零二六中期報告  古茗控股有限公司  17
+
+=== p19
+ManagementDiscussionandAnalysis
+管理層討論及分析
+Notes:  附註：
+(1)  Pursuant  to  the  PRC  Corporate  Income  Tax  Law,  a  10%  withholding
+(1)  根據中國企業所得稅法，在中國內地成立的外商投
+taxisleviedondividendsdeclaredtoforeigninvestorsfromtheforeign
+資企業向外國投資者宣派的股息須繳納10%的預扣
+investment  enterprises  established  in  Chinese  Mainland.  If  a  foreign
+稅。倘於香港註冊成立的外國投資者符合中國與香
+investorincorporatedinHongKongmeetstheconditionsandrequirements
+港訂立的雙邊稅項協定安排的條件及規定，有關預
+underthedoubletaxationtreatyarrangemententeredintobetweenthe
+扣稅稅率將為5%。因此，本集團須就於中國內地成
+PRCandHongKong,therelevantwithholdingtaxratewillbe5%.The
+立的附屬公司自2008年1月1日起產生的盈利中分派
+Groupisthereforeliableforwithholdingtaxesondividendsdistributedby
+的股息繳納預扣稅。
+thosesubsidiariesestablishedinChineseMainlandinrespectofearnings
+generatedfromJanuary1,2008.
+(2)  Foreignexchangedifferences,nethasbeenincludedasanadjustment  (2)  匯兌差額淨額已納入本年度中期報告經調整核心利
+iteminthecalculationofadjustedcoreprofitinthisyear’sinterimreport.  潤計算的調整項目。該項納入通過消除非現金貨幣
+The  inclusion  facilitates  comparability  of  operating  performance  of  our  折算的潛在影響，便於比較本公司不同年度及行業
+Companyfromyeartoyearandagainstothercompaniesintheindustryby  內不同公司的經營表現。
+eliminatingpotentialimpactofnon-cashcurrencytranslationeffect.
+Our  adjusted  core  profit  for  the  six  months  ended  June  30,  2026  我們的經調整核心利潤由截至2025年6月30日止六
+increased  by  53.3%  to  RMB1,730.1  million  as  compared  with  個月的人民幣11.284億元增加53.3%至截至2026
+RMB1,128.4  million  for  the  six  months  ended  June  30,  2025.  Our  年6月30日止六個月的人民幣17.301億元。我們的
+adjusted  core  profit  margin  for  the  six  months  ended  June  30,  2026  經調整核心利潤率由截至2025年6月30日止六個
+increased  to  23.2%  from  19.9%  for  the  six  months  ended  June  30,  月的19.9%增加至截至2026年6月30日止六個月的
+2025.  23.2%。
+18  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p20
+ManagementDiscussionandAnalysis
+管理層討論及分析
+The  following  table  reconciles  our  adjusted  EBITDA  (non-IFRS  下表為我們根據國際財務報告會計準則呈列的期間
+measure)  for  the  period  presented  in  accordance  with  IFRS  經調整EBITDA（非國際財務報告準則計量）（即期內
+AccountingStandards,whichisprofitfortheperiod.  利潤）的對賬。
+ForthesixmonthsendedJune30,
+截至6月30日止六個月
+2026  2025
+(unaudited)  (unaudited)
+（未經審核）  （未經審核）
+(RMB’000)  (RMB’000)
+（人民幣千元）  （人民幣千元）
+Reconciliationofprofitfortheperiod  期內利潤與經調整EBITDA
+toadjustedEBITDA(non-IFRS  （非國際財務報告準則計量）
+measure):  的對賬：
+Profitfortheperiod  期內利潤  1,568,203  1,626,468
+Add:  加：
+Incometaxexpense  所得稅費用  375,782  253,300
+Financecosts  財務費用  71,435  19,441
+Depreciationandamortization  折舊及攤銷  83,302  82,789
+Less:  減：
+Interestincome  利息收入  (158,957)  (61,274)
+EBITDA  EBITDA  1,939,765  1,920,724
+Add:  加：
+Fairvaluechangesoffinancialliabilitiesat  以公允價值計量且其變動計入當期
+fairvaluethroughprofitorloss  損益的金融負債的公允價值變動  –  (556,904)
+Listingexpenses  上市開支  –  16,184
+Foreignexchangedifferences,net(1)  匯兌差額淨額(1)  84,721  (7,358)
+AdjustedEBITDA  經調整EBITDA
+(non-IFRSmeasure)  （非國際財務報告準則計量）  2,024,486  1,372,646
+Note:  附註：
+(1)  Foreignexchangedifferences,nethasbeenincludedasanadjustment
+(1)  匯兌差額淨額已納入本年度中期報告經調整EBITDA
+item  in  the  calculation  of  adjusted  EBITDA  in  this  year’s  interim  report.
+計算的調整項目。該項納入通過消除非現金貨幣折
+The  inclusion  facilitates  comparability  of  operating  performance  of  our
+算的潛在影響，便於比較本公司不同年度及行業內
+Companyfromyeartoyearandagainstothercompaniesintheindustryby
+不同公司的經營表現。
+eliminatingpotentialimpactofnon-cashcurrencytranslationeffect.
+二零二六中期報告  古茗控股有限公司  19
+
+=== p21
+ManagementDiscussionandAnalysis
+管理層討論及分析
+We  define  adjusted  EBITDA  (non-IFRS  measure)  as  profit  for  the  我們將經調整EBITDA（非國際財務報告準則計量）
+period,excludingincometaxexpense,financecosts,interestincome,  定義為期內利潤，但不計及所得稅費用、財務費
+depreciationandamortization,fairvaluechangesoffinancialliabilities  用、利息收入、折舊及攤銷、以公允價值計量且其
+at  fair  value  through  profit  or  loss,  listing  expenses  and  foreign  變動計入當期損益的金融負債的公允價值變動、上
+exchange  differences,  net.  For  the  same  reasons  stated  above,  we  市開支及匯兌差額淨額。基於上述相同原因，我們
+havemadetheadjustmentsoffairvaluechangesoffinancialliabilities  對以公允價值計量且其變動計入當期損益的金融負
+at  fair  value  through  profit  or  loss,  listing  expenses  and  foreign  債的公允價值變動、上市開支及匯兌差額淨額作出
+exchangedifferences,net.  調整。
+Our  adjusted  EBITDA  for  the  six  months  ended  June  30,  2026  我們的經調整EBITDA由截至2025年6月30日止六
+increased  by  47.5%  to  RMB2,024.5  million  as  compared  with  個月的人民幣13.726億元增加47.5%至截至2026
+RMB1,372.6millionforthesixmonthsendedJune30,2025.  年6月30日止六個月的人民幣20.245億元。
+We  believe  that  adjusted  profit  (non-IFRS  measure),  adjusted  core  我們認為，經調整利潤（非國際財務報告準則計
+profit  (non-IFRS  measure)  and  adjusted  EBITDA  (non-IFRS  measure)  量）、經調整核心利潤（非國際財務報告準則計量）
+provide  useful  information  to  investors  and  others  in  understanding  及經調整EBITDA（非國際財務報告準則計量）為投
+and  evaluating  our  consolidated  results  of  operations  in  the  same  資者及其他人士提供有用資料，通過協助我們管
+manner  as  they  helped  our  management.  However,  our  presentation  理層的相同方式幫助彼等了解及評估我們的綜合經
+of  adjusted  profit  (non-IFRS  measure),  adjusted  core  profit  (non-  營業績。然而，我們呈列的經調整利潤（非國際財
+IFRS  measure)  and  adjusted  EBITDA  (non-IFRS  measure)  may  務報告準則計量）、經調整核心利潤（非國際財務報
+not  be  comparable  to  similarly  titled  measures  presented  by  other  告準則計量）及經調整EBITDA（非國際財務報告準
+companies.  The  use  of  adjusted  profit  (non-IFRS  measure),  adjusted  則計量）未必可與其他公司採用類似名稱呈列的計
+core  profit  (non-IFRS  measure)  and  adjusted  EBITDA  (non-IFRS  量作比較。使用經調整利潤（非國際財務報告準則
+measure)  has  limitations  as  an  analytical  tool,  and  you  should  not  計量）、經調整核心利潤（非國際財務報告準則計
+consider  them  in  isolation  from,  or  as  a  substitute  for  an  analysis  of,  量）及經調整EBITDA（非國際財務報告準則計量）作
+ourresultsofoperationsorfinancialconditionasreportedunderIFRS  為分析工具存在局限，  閣下不應獨立考慮有關計
+AccountingStandards.  量，或以此取代分析我們根據國際財務報告會計準
+則呈報的經營業績或財務狀況。
+Inventories  存貨
+Ourinventoriesfortheperioddecreasedby14.4%fromRMB1,300.0  我們的期內存貨由截至2025年12月31日的人民幣
+million  as  of  December  31,  2025  to  RMB1,113.4  million  as  of  June  13.000億元減少14.4%至截至2026年6月30日的人
+30,  2026.  The  decrease  in  our  inventories  is  primarily  due  to  the  民幣11.134億元。我們的存貨減少主要由於季節
+reduction  of  the  finished  goods  inventory  due  to  seasonal  product  性產品變動導致製成品庫存減少。
+variations.
+20  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p22
+ManagementDiscussionandAnalysis
+管理層討論及分析
+FinancialAssetsatFairValuethroughProfitorLoss
+以公允價值計量且其變動計入當期損益的金
+融資產
+Our  financial  assets  at  fair  value  through  profit  or  loss  represent  我們的以公允價值計量且其變動計入當期損益的金
+wealth  management  products,  which  we  purchased,  issued  by  high-  融資產指我們所購買的高信用質量金融機構所發
+credit-quality  financial  institutions  with  a  maturity  period  within  one  行為期一年以內或即時到期的理財產品。我們的
+year  or  due  on  demand.  Our  financial  assets  at  fair  value  through  以公允價值計量且其變動計入當期損益的金融資
+profit  or  loss  decreased  by  29.2%  from  RMB1,347.3  million  as  of  產由截至2025年12月31日的人民幣13.473億元減
+December  31,  2025  to  RMB953.5  million  as  of  June  30,  2026.  The  少29.2%至截至2026年6月30日的人民幣9.535億
+decreaseinourfinancialassetsatfairvaluethroughprofitorlosswas  元。我們以公允價值計量且其變動計入當期損益的
+primarily  due  to  adjustments  in  our  investment  amounts  in  wealth  金融資產減少主要由於為應對理財產品風險及回報
+management  products  in  response  to  changes  in  the  risk  and  return  狀況的變化而調整我們於該等產品的投資金額。
+profilesofsuchproducts.
+Cash  and  Bank  Balances,  Restricted  Cash  and  Interest-
+現金及銀行結餘、受限制現金及計息銀行借
+bearingBankBorrowings
+款
+Ourcashandbankbalancesprimarilyconsistof(i)cashonhandand
+我們的現金及銀行結餘主要包括(i)在手現金及銀行
+cash  at  banks,  and  (ii)  short-term  bank  deposits.  Our  cash  and  bank
+現金；及(ii)短期銀行存款。我們的現金及銀行結餘
+balances  decreased  from  RMB4,320.6  million  as  of  December  31,
+由截至2025年12月31日的人民幣43.206億元減少
+2025toRMB3,295.4millionasofJune30,2026,primarilyduetothe
+至截至2026年6月30日的人民幣32.954億元，主要
+repayment  of  borrowings  and  payment  of  dividends.  Our  restricted
+由於償還借款及支付股息。我們的受限制現金由截
+cash  increased  slightly  from  RMB6,481.9  million  as  of  December
+至2025年12月31日的人民幣64.819億元輕微增加
+31,  2025  to  RMB6,525.5  million  as  of  June  30,  2026.  The  majority
+至截至2026年6月30日的人民幣65.255億元。受限
+of  the  restricted  cash  balances  were  short-term  bank  deposits  held
+制現金結餘大部分為我們境外實體持有的短期銀
+by  our  offshore  entities  and  functioned  as  collateral  to  secure  our
+行存款，並作為擔保以獲取我們的銀行融資。我
+bank  facilities.  Our  interest-bearing  bank  borrowings  decreased  from
+們的計息銀行借款由截至2025年12月31日的人民
+RMB6,461.8millionasofDecember31,2025toRMB5,639.7million
+幣64.618億元減少至截至2026年6月30日的人民幣
+as  of  June  30,  2026.  As  of  June  30,  2026,  all  of  these  borrowings
+56.397億元。截至2026年6月30日，所有該等借款
+were  short-term  bank  loans.  The  decrease  in  interest-bearing  bank
+均為短期銀行貸款。計息銀行借款的減少主要歸因
+borrowingswasprimarilyattributabletotherepaymentofborrowings
+於在期內償還借款。
+duringtheperiod.
+TradePayables
+貿易應付款項
+Our  trade  payables  remained  broadly  stable  at  RMB964.0  million  as
+截至2026年6月30日，我們的貿易應付款項大體維
+ofJune30,2026,ascomparedtoRMB992.1millionasofDecember
+持穩定為人民幣9.640億元，而截至2025年12月31
+31,  2025.  Our  trade  payable  turnover  days  remained  stable  at  36
+日則為人民幣9.921億元。我們的貿易應付款項週
+daysin2025andinthefirsthalfof2026.
+轉天數於2025年及2026年上半年保持穩定，均為
+36天。
+二零二六中期報告  古茗控股有限公司  21
+
+=== p23
+ManagementDiscussionandAnalysis
+管理層討論及分析
+LiquidityandCapitalResources
+流動資金及資本資源
+During  the  six  months  ended  June  30,  2026,  we  funded  our  cash  截至2026年6月30日止六個月，我們主要以經營活
+requirements  principally  from  cash  flows  from  operating  activities.  動所得現金流量撥付現金需求。於報告期間，經營
+Our  net  cash  flows  from  operating  activities  for  the  Reporting  Period  活動產生的現金流量淨額約為人民幣20.617億元
+wasapproximatelyRMB2,061.7million,adjustedforcertainnon-cash  （就若干非現金及非經營項目作出調整）。若干非現
+and  non-operating  items.  Adjustments  for  such  non-cash  and  non-  金及非經營性項目的調整主要包括(i)利息收入；(ii)
+operating  items  primarily  include  (i)  interest  income;  (ii)  finance  costs;  財務費用；及(iii)匯兌差額淨額。
+and(iii)foreignexchangedifferences,net.
+As  of  June  30,  2026,  we  had  cash  and  cash  equivalents  of
+截至2026年6月30日，我們的現金及現金等價物為
+RMB3,062.1million(asofDecember31,2025:RMB3,885.8million),  人民幣30.621億元（截至2025年12月31日：人民
+comprising  cash  on  hand  and  cash  at  banks,  which  were  primarily
+幣38.858億元），包括主要以人民幣及美元持有的
+held  in  Renminbi  and  USD.  As  of  June  30,  2026,  our  interest-  手頭現金及銀行現金。截至2026年6月30日，我們
+bearing  bank  borrowings  amounted  to  approximately  RMB5,639.7
+的計息銀行借款約為人民幣56.397億元（截至2025
+million  (as  of  December  31,  2025:  RMB6,461.8  million).  As  of  June  年12月31日：人民幣64.618億元）。截至2026年6
+30,  2026,  our  bank  facilities  amounted  to  RMB8,456.1  million,  of
+月30日，我們的銀行融資額度為人民幣84.561億
+which  RMB5,913.0  million  had  been  utilized  with  effective  interest  元，其中人民幣59.130億元已動用，實際年利率
+rates  of  1.62%  to  3.25%  per  annum.  All  of  these  bank  facilities  are
+為1.62%至3.25%。所有該等銀行融資額度均由本
+guaranteedbytheGroupandsecuredbythebuildingsandrestricted  集團擔保，並由樓宇及本集團持有的受限制現金抵
+cashheldbytheGroup.
+押。
+The  Group  adopts  a  prudent  financial  management  approach  for
+本集團就其財政政策採用審慎的財務管理方法，以
+its  treasury  policy  to  ensure  that  the  Group’s  liquidity  structure
+確保本集團的流動性結構（包括資產、負債及其他
+comprising  assets,  liabilities  and  other  commitments  is  able  to
+承諾）能夠始終滿足其資金需求。經計及我們可動
+always  meet  its  capital  requirements.  Taking  into  account  the
+用的財務資源（包括經營活動所得現金、現金及現
+financial  resources  available  to  us,  including  cash  generated  from
+金等價物、本公司可獲得的融資及全球發售所得款
+our  operating  activities,  cash  and  cash  equivalents,  available  facilities
+項淨額），董事認為，我們擁有充足的營運資金以
+of  the  Company  and  the  net  proceeds  from  the  Global  Offering,
+滿足本集團的業務需求。
+our  Directors  are  of  the  view  that  we  have  sufficient  working  capital
+requiredfortheGroup’soperations.
+GearingRatio
+資本負債比率
+As  of  June  30,  2026,  the  Group’s  gearing  ratio,  which  is  calculated
+截至2026年6月30日，本集團的資本負債比率（按
+astotalliabilitiesminusfinancialliabilitiesatfairvaluethroughprofitor  總負債減以公允價值計量且其變動計入當期損益的
+loss,dividedbytotalassets,was59.2%,ascomparedwith64.9%as
+金融負債除以總資產計算）為59.2%，而截至2025
+of  December  31,  2025.  The  decrease  in  gearing  ratio  was  primarily  年12月31日則為64.9%。資本負債比率減少主要
+duetotherepaymentofborrowingsandpaymentofdividends.
+是由於償還借款及支付股息。
+22  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p24
+ManagementDiscussionandAnalysis
+管理層討論及分析
+ForeignCurrencyRisk
+外幣風險
+During  the  six  months  ended  June  30,  2026,  we  operated  mainly  截至2026年6月30日止六個月，我們主要在中國經
+in  the  PRC  with  most  of  the  transactions  settled  in  Renminbi.  Our  營業務，大部分交易以人民幣結算。我們的外幣風
+foreigncurrencyexposuresmainlyarisefromtheassetsandliabilities  險主要來自以本集團各實體功能貨幣以外的外幣計
+denominatedinforeigncurrenciesotherthanthefunctionalcurrencies  值的資產及負債。外匯風險來自匯率波動。本集團
+of  the  respective  entities  in  the  Group.  Foreign  exchange  risk  arises  繼續密切跟蹤及管理本集團以外幣計值的資產及負
+from  the  fluctuations  in  exchange  rates.  The  Group  has  continued  債的匯率波動風險。
+to  closely  track  and  manage  its  exposure  to  fluctuations  in  foreign
+exchange  rates  on  the  Group’s  assets  and  liabilities  denominated  in
+foreigncurrencies.
+ContingentLiabilities  或然負債
+AsofJune30,2026,theGrouphadnomaterialcontingentliabilities.  截至2026年6月30日，本集團並無重大或然負債。
+CapitalCommitments  資本承諾
+As  of  June  30,  2026,  the  Group’s  capital  commitments  amounted  截至2026年6月30日，本集團的資本承諾為人民幣
+to  RMB717.0  million  (as  of  December  31,  2025:  RMB21.0  million),
+7.170億元（截至2025年12月31日：人民幣2,100萬
+whicharemainlyrelatedtotheongoingconstructionofournewoffice  元），主要與我們持續建設杭州新辦公樓有關。用
+building  in  Hangzhou.  The  parcel  of  land  for  the  new  office  building
+於建設新辦公樓的地塊，由本集團於2026年1月透
+was  acquired  by  the  Group  in  January  2026,  through  a  bidding  過競標程序成功購買，總價為人民幣4.5549億元。
+processforatotalconsiderationofRMB455.49million.
+Material  Acquisitions  and  Disposals  and  Significant
+重大收購及出售及重大投資
+Investments
+As  of  June  30,  2026,  the  Group  neither  had  any  significant  截至2026年6月30日，本集團並無持有任何重大投
+investments  (including  any  investments  in  an  investee  with  a  value
+資（包括截至2026年6月30日其價值佔本集團資產
+of  5%  or  more  of  the  Group’s  total  assets  as  of  June  30,  2026),  nor  總值5%或以上的被投資方的任何投資），亦無任何
+material  acquisitions  and  disposals  of  subsidiaries,  associates  and
+附屬公司、聯營公司及合營企業的重大收購及出售
+joint  ventures.  We  subscribed  for  wealth  management  products  事項。出於現金管理目的，我們於報告期間向金融
+from  financial  institutions  for  cash  management  during  the  Reporting
+機構認購理財產品。截至2026年6月30日止六個月
+Period.  For  the  six  months  ended  June  30,  2026  and  as  of  the  date  及截至本報告日期，概無與單一金融機構認購該等
+of  this  report,  there  was  no  information  in  respect  of  subscription  for
+理財產品的情況需要根據上市規則第14章、第14A
+such  wealth  management  products  from  single  financial  institution  章或附錄D2予以披露。
+required  to  be  disclosed  pursuant  to  Chapter  14,  Chapter  14A  or
+AppendixD2oftheListingRules.
+FuturePlanforMaterialInvestmentsorCapitalAssets
+未來重大投資或資本資產計劃
+AsofJune30,2026,saveasdisclosedinthesectionheaded“Future
+截至2026年6月30日，除本招股章程「未來計劃及
+Plans  and  Use  of  Proceeds”  in  the  Prospectus  and  further  explained
+所得款項用途」一節所披露者及下文「全球發售所得
+in  the  section  headed  “Use  of  Proceeds  from  the  Global  Offering”
+款項用途」一節所進一步闡述者外，本集團並無未
+below,  the  Group  had  no  future  plan  for  material  investments  or
+來重大投資或資本資產計劃。
+capitalassets.
+二零二六中期報告  古茗控股有限公司  23
+
+=== p25
+ManagementDiscussionandAnalysis
+管理層討論及分析
+PledgeofAssets
+資產質押
+AsofJune30,2026,alloftheGroup’sbankfacilitiesareguaranteed  截至2026年6月30日，本集團的所有銀行融資均由
+by  the  Group  or  secured  by  the  buildings  with  net  carrying  amounts  本集團擔保，或由賬面淨值約人民幣2.405億元的
+of  approximately  RMB240.5  million  or  restricted  cash  with  amounts  樓宇或本集團所持有約人民幣65億元的受限制現
+of  approximately  RMB6.5  billion  held  by  the  Group  (as  of  December  金作抵押（截至2025年12月31日，賬面淨值約人民
+31,  2025,  buildings  with  net  carrying  amounts  of  approximately  幣2.405億元的樓宇及本公司附屬公司所持有約人
+RMB240.5millionandrestrictedcashwithamountsofapproximately  民幣65億元的受限制現金已被質押，以取得本集
+RMB6.5billionheldbysubsidiariesoftheCompanywerepledgedfor  團的計息銀行借款）。
+theGroup’sinterest-bearingbankborrowings).
+CapitalExpenditure
+資本開支
+ForthesixmonthsendedJune30,2026,ourtotalcapitalexpenditure  截至2026年6月30日止六個月，我們的資本開支總
+was  approximately  RMB390.6  million,  compared  to  approximately  額約為人民幣3.906億元，而截至2025年6月30日
+RMB111.3  million  for  the  six  months  ended  June  30,  2025.  Our  止六個月則約為人民幣1.113億元。我們的資本開
+capital  expenditures  are  primarily  incurred  for  purchases  of  property,  支主要來自購買物業、廠房及設備以及支付租賃土
+plant  and  equipment  and  payment  for  the  right-of-use  of  a  parcel  of  地地塊的使用權。我們擬以現有現金結餘以及主要
+leaseholdland.Weintendtofundourfuturecapitalexpenditureswith  來自經營活動的現金撥付未來資本開支。有關更多
+our  existing  cash  balance,  as  well  as  cash  generated  primarily  from  詳情，請參閱招股章程「未來計劃及所得款項用途」
+operatingactivities.Seethesectionheaded“FuturePlansandUseof  一節。我們可能會根據我們的持續業務需求重新分
+Proceeds”  in  the  Prospectus  for  more  details.  We  may  reallocate  the  配用於資本開支及長期投資的資金。
+fundtobeutilizedoncapitalexpendituresandlong-terminvestments
+basedonourongoingbusinessneeds.
+EmployeesandRemunerationPolicies  僱員及薪酬政策
+As  of  June  30,  2026,  we  had  3,231  full-time  employees  (as  of
+截至2026年6月30日，我們有3,231名全職僱員（截
+December  31,  2025:  3,016  employees).  The  employee  benefit  至2025年12月31日：3,016名僱員）。截至2026年
+expense  (including  directors’  and  chief  executive’s  remuneration),
+6月30日止六個月，僱員福利開支（包括董事及最
+comprising  wages  and  salaries,  as  well  as  pension  scheme  高行政人員酬金）包括工資及薪金以及退休金計劃
+contributions  and  social  welfare,  were  approximately  RMB460.8
+供款及社會福利，約為人民幣4.608億元。
+millionforthesixmonthsendedJune30,2026.
+We  recruit  our  employees  primarily  from  the  open  market  through  我們主要通過招聘廣告、代理、線上平台及推薦在
+recruitment  advertisements,  agencies,  online  platforms  and  referrals.  公開市場上招聘僱員。我們通過提供有競爭力的薪
+We  attract  and  retain  suitable  personnel  by  offering  competitive  資及福利來吸引及留存合適的人員。本集團僱員的
+wages  and  benefits.  The  level  of  salaries  and  benefits  of  the  Group’s  薪金及福利水平參考市場及彼等各自的個人資質及
+employees  is  determined  with  reference  to  the  market  and  their  能力而定，並設立績效獎金等激勵機制。
+respective  individual  qualifications  and  abilities,  and  incentive
+mechanismssuchasperformancebonuseshavebeenestablished.
+24  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p26
+ManagementDiscussionandAnalysis
+管理層討論及分析
+We  encourage  everyone  within  our  organization  to  pursue  我們鼓勵公司內的每個人尋求職業發展機會。為實
+professional  development  opportunities.  In  furtherance  of  this  goal,  現這一目標，我們一直為僱員提供培訓和職業發展
+we  have  been  offering  trainings  and  career  development  programs  計劃，以支持他們成長和職業晉升。我們鼓勵年輕
+to  our  employees  to  support  their  growth  and  upward  mobility.  僱員擔任領導角色。我們提供多種專業發展培訓。
+We  encourage  our  young  employees  to  take  leadership  roles.  We  我們每年年底對僱員進行評估，給予意見和指導，
+provide  a  large  variety  of  professional  development  training.  We  並根據他們的表現和職責，提供晉升和培訓機會。
+conduct  employee  assessments  at  the  end  of  each  year  to  provide
+feedback  and  guidance,  and,  depending  on  their  performance  and
+responsibilities,providepromotionandtrainingopportunities.
+ThePost-IPOShareSchemewasapprovedbywayofShareholders’  首次公開發售後股份計劃已獲日期為2025年1月27
+resolutions  dated  January  27,  2025  with  effect  from  Listing  Date.  日的股東決議案批准，並自上市日期起生效。首次
+The  purpose  of  the  Post-IPO  Share  Scheme  is  to  provide  selected  公開發售後股份計劃旨在為選定參與者提供購買本
+participants  with  the  opportunity  to  acquire  shareholding  interests  in  公司股權的機會，以使選定參與者的利益與本公司
+the  Company  so  as  to  align  the  interests  of  the  selected  participants  的利益一致，並鼓勵選定參與者致力為本公司及股
+withthoseoftheCompanyandtoencourageselectedparticipantsto  東的整體利益提升本公司及其股份的價值。首次公
+worktowardsenhancingthevalueoftheCompanyanditsSharesfor  開發售後股份計劃為本公司帶來靈活挽留、激勵、
+the  benefit  of  the  Company  and  Shareholders  as  a  whole.  The  Post-  獎勵、酬報、補償及╱或提供利益予選定參與者的
+IPOShareSchemewillprovidetheCompanywithaflexiblemeansof  方式。首次公開發售後股份計劃的主要條款於招股
+retaining,  incentivizing,  rewarding,  remunerating,  compensating  and/  章程附錄四「法定及一般資料－首次公開發售後股
+or  providing  benefits  to  selected  participants.  The  principal  terms  of  份計劃」一節概述。
+the  Post-IPO  Share  Scheme  are  summarized  in  the  section  headed
+“Statutory  and  General  Information  –  Post-IPO  Share  Scheme”  in
+AppendixIVtotheProspectus.
+二零二六中期報告  古茗控股有限公司  25
+
+=== p27
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+CHANGES  IN  DIRECTORS’  INFORMATION  董事資料變更
+There  was  no  change  in  the  Directors’  information  since  the  自本公司2025年度報告刊發至本報告日期，董事
+publication  of  the  Company’s  2025  annual  report  up  to  the  date  資料概無須根據上市規則第13.51B(1)條予以披露
+of  this  report  which  is  required  to  be  disclosed  pursuant  to  Rule
+的變動。
+13.51B(1)oftheListingRules.
+INTERESTS  AND  SHORT  POSITIONS  OF  THE  本公司董事及最高行政人員於本公司
+DIRECTORS  AND  THE  CHIEF  EXECUTIVE  及其相聯法團的股份、相關股份及債
+OF  THE  COMPANY  IN  THE  SHARES,  權證中的權益及淡倉
+UNDERLYING  SHARES  AND  DEBENTURES
+OF  THE  COMPANY  AND  ITS  ASSOCIATED
+CORPORATIONS
+As  of  June  30,  2026,  the  interests  or  short  positions  of  our  Directors  截至2026年6月30日，董事及最高行政人員於本公
+and  chief  executive  in  the  Shares,  underlying  shares  and  debentures  司或其相聯法團（定義見證券及期貨條例第XV部）
+of  the  Company  or  its  associated  corporations  (within  the  meaning  的股份、相關股份及債權證中擁有須(i)根據證券及
+of  Part  XV  of  the  SFO)  which  were  required  (i)  to  be  notified  to  the
+期貨條例第XV部第7及第8分部知會本公司及聯交
+Company  and  the  Stock  Exchange  pursuant  to  Divisions  7  and  8  of  所的權益或淡倉（包括根據證券及期貨條例的該等
+Part  XV  of  the  SFO  (including  interests  or  short  positions  which  they  條文彼等被當作或視為擁有的權益或淡倉），或(ii)
+weretakenordeemedtohaveundersuchprovisionsoftheSFO),or  根據證券及期貨條例第352條須記入本公司須存置
+(ii)tobeenteredintotheregisterrequiredtobekeptbytheCompany
+的登記冊的權益或淡倉，或(iii)根據標準守則須另行
+pursuanttoSection352oftheSFO,or(iii)asotherwisenotifiedtothe  知會本公司及聯交所的權益或淡倉如下：
+CompanyandtheStockExchangepursuanttotheModelCodewere
+asfollows:
+Numberof  Approximate
+Sharesor  percentageof
+underlying  shareholding
+NameofDirector  Capacity/Natureofinterest(1)  shares  interest(2)
+股份或相關  股權概約
+董事姓名  身份╱權益性質(1)  股份數目  百分比(2)
+(4)
+Mr.Wang(3),  Founderofadiscretionarytrustwhocaninfluencehow  964,176,046  40.54%
+(4)
+王先生(3),  thetrusteeexerciseshisdiscretion
+可影響受託人如何行使其酌情權
+的酌情信託成立人
+Interestsheldjointlywithanotherperson  813,665,164  34.21%
+與另一人共同持有權益
+Sub-total  1,777,841,210  74.76%
+小計
+26  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p28
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+Numberof  Approximate
+Sharesor  percentageof
+underlying  shareholding
+NameofDirector  Capacity/Natureofinterest(1)  shares  interest(2)
+股份或相關  股權概約
+董事姓名  身份╱權益性質(1)  股份數目  百分比(2)
+(5)
+Mr.Qi(3),  Founderofadiscretionarytrustwhocaninfluencehow  443,315,173  18.64%
+戚先生(3),(5)  thetrusteeexerciseshisdiscretion
+可影響受託人如何行使其酌情權
+的酌情信託成立人
+Interestsheldjointlywithanotherperson  1,334,526,037  56.12%
+與另一人共同持有權益
+Sub-total  1,777,841,210  74.76%
+小計
+(6)
+Mr.Ruan(3),  Founderofadiscretionarytrustwhocaninfluencehow  308,250,191  12.96%
+阮先生(3),(6)  thetrusteeexerciseshisdiscretion
+可影響受託人如何行使其酌情權
+的酌情信託成立人
+Interestsheldjointlywithanotherperson  1,469,591,019  61.79%
+與另一人共同持有權益
+Sub-total  1,777,841,210  74.76%
+小計
+Ms.YayuJin(7)  Beneficiaryofatrust(otherthanadiscretionaryinterest)  579,710  0.02%
+金雅玉女士(7)  信託受益人（酌情權益除外）
+Mr.YunjiangCai(7)  Beneficiaryofatrust(otherthanadiscretionaryinterest)  724,638  0.03%
+蔡雲江先生(7)  信託受益人（酌情權益除外）
+Notes:  附註：
+(1)  Allinterestsstatedarelongpositions.  (1)  所述的所有權益均為好倉。
+(2)  Thecalculationwasbasedonthetotalnumberofissuedsharesofthe  (2)  根據本公司截至2026年6月30日的已發行股份總數
+CompanyasofJune30,2026,being2,378,185,860Shares.  （即2,378,185,860股股份）計算。
+(3)  Mr.Wang,Mr.Qi,Mr.RuanandMs.Panandtheirrespectiveintermediate  (3)  王先生、戚先生、阮先生及潘女士與彼等各自中間
+holdingcompaniesenteredintotheActing-in-ConcertArrangement.Please  控股公司訂立一致行動安排。有關進一步詳情，請
+refertonote3ofthesectionbelowheaded“SubstantialShareholders’  參閱下文「主要股東於股份及相關股份的權益及淡
+InterestsandShortPositionsinSharesandUnderlyingShares”forfurther  倉」一節中附註3。
+details.
+二零二六中期報告  古茗控股有限公司  27
+
+=== p29
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(4)  AsofJune30,2026,SharesinwhichMr.Wangwasinterestedconsisted  (4)  截至2026年6月30日，王先生擁有權益的股份包括(i)
+of(i)964,176,046SharesheldbyModernLeavesLimitedinwhichMr.  ModernLeavesLimited持有的964,176,046股股份，
+WangwasdeemedtobeinterestedundertheSFO;and(ii)anaggregate  根據證券及期貨條例，王先生被視為擁有權益；及
+of813,665,164SharesinwhichMr.Wangwasdeemedtobeinterested  (ii)在一致行動安排下，王先生因作為一致行動人士
+asaresultofbeingapartyactinginconcertpursuanttotheActing-in-
+而被視為擁有權益的合共813,665,164股股份。上
+ConcertArrangement.Theaboveinterestsincludeanaggregateinterest  述權益包括ModernLeavesLimited及一致行動安排
+in34,431,943underlyingShares(longposition)intheCompanythrough  項下其他控股公司所持有的非上市實物結算衍生工
+unlistedphysically-settledderivativesheldbyModernLeavesLimitedand  具，而透過該等工具於本公司相關股份中擁有合共
+otherholdingcompaniesoftheActing-in-ConcertArrangement.  34,431,943股的相關股份權益（好倉）。
+AsofJune30,2026,ModernLeavesLimitedwasownedby(i)Nascent  截至2026年6月30日，ModernLeavesLimited由(i)
+LeavesLimited,whichwasinturnwholly-ownedbyatrustestablishedby  NascentLeavesLimited（由王先生作為財產授予人
+Mr.Wangasthesettlorwithhisfamilymembersbeingthebeneficiaries  設立的信託（其家庭成員為受益人）（「王先生信託」）
+(“Mr.  Wang’s  Trust”),  as  to  99.0%;  and  (ii)  Ancient  Leaves  Limited,  全資擁有）擁有99.0%；及(ii)AncientLeavesLimited
+which  was  wholly  owned  by  Mr.  Wang,  as  to  1.0%.  Under  the  SFO,  （由王先生全資擁有）擁有1.0%。根據證券及期貨
+eachofMr.Wang,ModernLeavesLimited,NascentLeavesLimitedand  條例，王先生、ModernLeavesLimited、Nascent
+Ancient  Leaves  Limited  was  deemed  to  be  interested  in  the  aggregate
+LeavesLimited及AncientLeavesLimited各自被視為
+of  1,777,841,210  Shares  held  by  the  parties  to  the  Acting-in-Concert  於一致行動安排訂約方合共持有的1,777,841,210股
+Arrangement.  股份中擁有權益。
+(5)  AsofJune30,2026,SharesinwhichMr.Qiwasinterestedconsistedof  (5)  截至2026年6月30日，戚先生擁有權益的股份包括
+(i)443,315,173SharesheldbyChivalrousLancersLimitedinwhichMr.  (i)ChivalrousLancersLimited持有的443,315,173股
+Qi  was  deemed  to  be  interested  under  the  SFO;  and  (ii)  an  aggregate  股份，根據證券及期貨條例，戚先生被視為擁有權
+of1,334,526,037SharesinwhichMr.Qiwasdeemedtobeinterested  益；及(ii)在一致行動安排下，戚先生因作為一致行
+asaresultofbeingapartyactinginconcertpursuanttotheActing-in-  動人士而被視為擁有權益的合共1,334,526,037股股
+ConcertArrangement.Theaboveinterestsincludeanaggregateinterest
+份。上述權益包括ChivalrousLancersLimited及一致
+in34,431,943underlyingShares(longposition)intheCompanythrough  行動安排項下其他控股公司所持有的非上市實物結
+unlistedphysically-settledderivativesheldbyChivalrousLancersLimited  算衍生工具，而透過該等工具於本公司相關股份中
+andotherholdingcompaniesoftheActing-in-ConcertArrangement.  擁有合共34,431,943股的相關股份權益（好倉）。
+As  of  June  30,  2026,  Chivalrous  Lancers  Limited  was  owned  by  (i)  截至2026年6月30日，ChivalrousLancersLimited由(i)
+Chivalrous  Knights  Limited,  which  was  in  turn  wholly-owned  by  a  trust  ChivalrousKnightsLimited（由戚先生作為財產授予人
+established  by  Mr.  Qi  as  the  settlor  with  his  family  members  being  the  設立的信託（其家庭成員為受益人）（「戚先生信託」）全
+beneficiaries(“Mr.Qi’sTrust”),asto99.0%;and(ii)ChivalrousCavalry  資擁有）擁有99.0%；及(ii)ChivalrousCavalryLimited
+Limited,whichwaswhollyownedbyMr.Qi,asto1.0%.UndertheSFO,
+（由戚先生全資擁有）擁有1.0%。根據證券及期貨條
+eachofMr.Qi,ChivalrousLancersLimited,ChivalrousKnightsLimitedand  例，戚先生、ChivalrousLancersLimited、Chivalrous
+ChivalrousCavalryLimitedwasdeemedtobeinterestedintheaggregate  KnightsLimited及ChivalrousCavalryLimited各自被視
+of  1,777,841,210  Shares  held  by  the  parties  to  the  Acting-in-Concert  為於一致行動安排訂約方合共持有的1,777,841,210
+Arrangement.  股股份中擁有權益。
+28  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p30
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(6)  AsofJune30,2026,SharesinwhichMr.Ruanwasinterestedconsisted  (6)  截至2026年6月30日，阮先生擁有權益的股份包括
+of(i)308,250,191SharesheldbyCousinTeaLimitedinwhichMr.Ruan  (i)CousinTeaLimited持有的308,250,191股股份，
+was  deemed  to  be  interested  under  the  SFO;  and  (ii)  an  aggregate  of  根據證券及期貨條例，阮先生被視為擁有權益；及
+1,469,591,019SharesinwhichMr.Ruanwasdeemedtobeinterested  (ii)在一致行動安排下，阮先生因作為一致行動人士
+asaresultofbeingapartyactinginconcertpursuanttotheActing-in-  而被視為擁有權益的合共1,469,591,019股股份。
+ConcertArrangement.Theaboveinterestsincludeanaggregateinterest  上述權益包括CousinTeaLimited及一致行動安排
+in34,431,943underlyingShares(longposition)intheCompanythrough  項下其他控股公司所持有的非上市實物結算衍生工
+unlistedphysically-settledderivativesheldbyCousinTeaLimitedandother  具，而透過該等工具於本公司相關股份中擁有合共
+holdingcompaniesoftheActing-in-ConcertArrangement.  34,431,943股的相關股份權益（好倉）。
+AsofJune30,2026,CousinTeaLimitedwasownedby(i)NephewTea
+截至2026年6月30日，CousinTeaLimited由(i)
+Limited,  which  was  in  turn  wholly-owned  by  a  trust  established  by  Mr.
+NephewTeaLimited（由阮先生作為財產授予人設立
+Ruanasthesettlorwithhisfamilymembersbeingthebeneficiaries(“Mr.
+的信託（其家庭成員為受益人）（「阮先生信託」）全資
+Ruan’sTrust”),asto99.0%;and(ii)UncleTeaLimited,whichwaswholly
+擁有）擁有99.0%；及(ii)UncleTeaLimited（由阮先
+ownedbyMr.Ruan,asto1.0%.UndertheSFO,eachofMr.Ruan,Cousin
+生全資擁有）擁有1.0%。根據證券及期貨條例，阮
+TeaLimited,NephewTeaLimitedandUncleTeaLimitedwasdeemedto
+先生、CousinTeaLimited、NephewTeaLimited及
+beinterestedintheaggregateof1,777,841,210Sharesheldbytheparties
+UncleTeaLimited各自被視為於一致行動安排訂約
+totheActing-in-ConcertArrangement.
+方合共持有的1,777,841,210股股份中擁有權益。
+(7)  As  of  June  30,  2026,  each  of  Ms.  Yayu  Jin  and  Mr.  Yunjiang  Cai  was  (7)  截至2026年6月30日，金雅玉女士及蔡雲江先生分
+interested  in  579,710  and  724,638  Shares,  respectively,  held  via  別擁有579,710股及724,638股股份的權益，該等
+Flourishing  Leaves  Limited,  an  employee  shareholding  platform  held  股份由FlourishingLeavesLimited持有；Flourishing
+byTheCoreTrustCompanyLimitedinitscapacityastrusteeofatrust  LeavesLimited乃一個僱員持股平台，由TheCore
+establishedtoholdSharesforthebenefitof,amongothers,Ms.YayuJin  TrustCompanyLimited作為受託人以信託方式持
+andMr.YunjiangCai.  有，該信託為金雅玉女士及蔡雲江先生等人的利益
+而設立，用以持有股份。
+Saveasdisclosedabove,asofJune30,2026,sofarastheDirectors  除上文所披露者外，截至2026年6月30日，就本公
+and  the  chief  executive  of  the  Company  are  aware,  none  of  the  司董事及最高行政人員所知，本公司董事或最高行
+DirectorsorthechiefexecutiveoftheCompanyhadorweredeemed  政人員概無於或被視為於本公司或其相聯法團（定
+to  have  any  interest  or  short  position  in  any  Shares  or  underlying  義見證券及期貨條例第XV部）的任何股份或相關股
+SharesordebenturesoftheCompanyoritsassociatedcorporations  份或債權證中，擁有(i)須根據證券及期貨條例第XV
+(within  the  meaning  of  Part  XV  of  the  SFO)  which  was  required  (i)  to  部第7及8分部須知會本公司及聯交所的任何權益
+be  notified  to  the  Company  and  the  Stock  Exchange  under  Divisions  或淡倉；(ii)須記錄於本公司根據證券及期貨條例第
+7  and  8  of  Part  XV  of  the  SFO;  (ii)  to  be  recorded  in  the  register  352條須予存置的登記冊的權益或淡倉；或(iii)根據
+required  to  be  kept  by  the  Company  under  Section  352  of  the  SFO;  標準守則須知會本公司及聯交所的權益或淡倉。
+or(iii)asotherwisenotifiedtotheCompanyandtheStockExchange
+pursuanttotheModelCode.
+二零二六中期報告  古茗控股有限公司  29
+
+=== p31
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+SUBSTANTIAL  SHAREHOLDERS’  INTERESTS  主要股東於股份及相關股份的權益及
+AND  SHORT  POSITIONS  IN  SHARES  AND  淡倉
+UNDERLYING  SHARES
+As  of  June  30,  2026,  the  interests  of  relevant  persons  (other  than  a  截至2026年6月30日，於股份或相關股份中擁有根
+Director  or  the  chief  executive  of  the  Company)  who  had  interests  or  據證券及期貨條例第XV部第2及第3分部須予公佈
+short  positions  in  the  Shares  or  the  underlying  shares,  which  were  或記錄於本公司根據證券及期貨條例第336條須予
+requiredtobenotifiedunderDivisions2and3ofPartXVoftheSFO  存置的登記冊的權益或淡倉的相關人士（本公司董
+orrecordedintheregisterrequiredtobekeptbytheCompanyunder  事或最高行政人員除外）的權益如下：
+Section336oftheSFO,wereasfollows:
+Approximate
+Numberof  percentageof
+Sharesor  shareholding
+NameofShareholder  Capacity/Natureofinterest(1)  underlyingshares  interest(2)
+股份或相關  股權概約
+股東姓名╱名稱  身份╱權益性質(1)  股份數目  百分比(2)
+ModernLeavesLimited(3),(4)  Beneficialowner  964,212,748  40.54%
+實益擁有人
+Interestsheldjointlywithanotherperson  813,702,537  34.22%
+與另一人共同持有權益
+Sub-total  1,777,915,285  74.76%
+小計
+NascentLeavesLimited(3),(4)  Interestincontrolledcorporation  964,212,748  40.54%
+受控制法團權益
+Interestsheldjointlywithanotherperson  813,702,537  34.22%
+與另一人共同持有權益
+Sub-total  1,777,915,285  74.76%
+小計
+AncientLeavesLimited(3),(4)  Interestsheldjointlywithanotherperson  1,762,459,626  74.11%
+與另一人共同持有權益
+ChivalrousLancersLimited(3),(5)  Beneficialowner  439,247,968  18.47%
+實益擁有人
+Interestsheldjointlywithanotherperson  1,323,211,658  55.64%
+與另一人共同持有權益
+Sub-total  1,762,459,626  74.11%
+小計
+30  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p32
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+Approximate
+Numberof  percentageof
+Sharesor  shareholding
+NameofShareholder  Capacity/Natureofinterest(1)  underlyingshares  interest(2)
+股份或相關  股權概約
+股東姓名╱名稱  身份╱權益性質(1)  股份數目  百分比(2)
+(5)
+ChivalrousKnightsLimited(3),  Interestincontrolledcorporation  439,247,968  18.47%
+受控制法團權益
+Interestsheldjointlywithanotherperson  1,323,211,658  55.64%
+與另一人共同持有權益
+Sub-total  1,762,459,626  74.11%
+小計
+(5)
+ChivalrousCavalryLimited(3),  Interestsheldjointlywithanotherperson  1,762,459,626  74.11%
+與另一人共同持有權益
+(6)
+CousinTeaLimited(3),  Beneficialowner  305,486,955  12.85%
+實益擁有人
+Interestsheldjointlywithanotherperson  1,456,972,671  61.26%
+與另一人共同持有權益
+Sub-total  1,762,459,626  74.11%
+小計
+(6)
+NephewTeaLimited(3),  Interestincontrolledcorporation  305,486,955  12.85%
+受控制法團權益
+Interestsheldjointlywithanotherperson  1,456,972,671  61.26%
+與另一人共同持有權益
+Sub-total  1,762,459,626  74.11%
+小計
+(6)
+UncleTeaLimited(3),  Interestsheldjointlywithanotherperson  1,762,459,626  74.11%
+與另一人共同持有權益
+(7)
+Ms.Pan(3),  Founderofadiscretionarytrustwhocan  62,043,900  2.61%
+潘女士(3),(7)  influencehowthetrusteeexerciseshis
+discretion
+可影響受託人如何行使其酌情權的
+酌情信託成立人
+Interestsheldjointlywithanotherperson  1,715,694,722  72.14%
+與另一人共同持有權益
+Sub-total  1,777,738,622  74.75%
+小計
+SpringEquinoxDrinks  Beneficialowner  61,241,200  2.58%
+(7)
+Limited(3),  實益擁有人
+Interestsheldjointlywithanotherperson  1,701,218,426  71.53%
+與另一人共同持有權益
+Sub-total  1,762,459,626  74.11%
+小計
+二零二六中期報告  古茗控股有限公司  31
+
+=== p33
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+Approximate
+Numberof  percentageof
+Sharesor  shareholding
+NameofShareholder  Capacity/Natureofinterest(1)  underlyingshares  interest(2)
+股份或相關  股權概約
+股東姓名╱名稱  身份╱權益性質(1)  股份數目  百分比(2)
+SummerSolsticeDrinks  Interestincontrolledcorporation  61,241,200  2.58%
+Limited(3),(7)  受控制法團權益
+Interestsheldjointlywithanotherperson  1,701,218,426  71.53%
+與另一人共同持有權益
+Sub-total  1,762,459,626  74.11%
+小計
+WinterSolsticeDrinks  Interestsheldjointlywithanotherperson  1,762,459,626  74.11%
+Limited(3),(7)  與另一人共同持有權益
+TridentTrustCompany(HK)  Trustee  1,762,459,626  74.11%
+Limited(3),(8)
+(8)
+恒泰信託（香港）有限公司(3),  受託人
+Notes:  附註：
+(1)  Allinterestsstatedarelongpositions.  (1)  所述的所有權益均為好倉。
+(2)  Thecalculationwasbasedonthetotalnumberofissuedsharesofthe  (2)  根據本公司截至2026年6月30日的已發行股份總數
+CompanyasofJune30,2026,being2,378,185,860Shares.  （即2,378,185,860股股份）計算。
+(3)  As  of  June  30,  2026,  Mr.  Wang,  Mr.  Qi,  Mr.  Ruan,  Ms.  Pan,  Modern  (3)  截至2026年6月30日，根據一致行動安排，王先生、
+Leaves  Limited,  Ancient  Leaves  Limited,  Nascent  Leaves  Limited,  戚先生、阮先生、潘女士、ModernLeavesLimited、
+ChivalrousLancersLimited,ChivalrousCavalryLimited,ChivalrousKnights  AncientLeavesLimited、NascentLeavesLimited、
+Limited,  Cousin  Tea  Limited,  Uncle  Tea  Limited,  Nephew  Tea  Limited,  Chivalrous  Lancers  Limited、Chivalrous  Cavalry
+SpringEquinoxDrinksLimited,WinterSolsticeDrinksLimitedandSummer  Limited、Chivalrous  Knights  Limited、Cousin  Tea
+Solstice  Drinks  Limited  were  parties  acting  in  concert  with  each  other  Limited、UncleTeaLimited、NephewTeaLimited、
+pursuanttotheActing-in-ConcertArrangement.Astherelevantholding  Spring  Equinox  Drinks  Limited、Winter  Solstice
+companies  of  the  Acting-in-Concert  Arrangement  were  99.0%  owned  DrinksLimited及SummerSolsticeDrinksLimited彼
+throughMr.Wang’sTrust,Mr.Qi’sTrust,Mr.Ruan’sTrustandMs.Pan’s  此均為一致行動人士。由於該一致行動安排項下的
+Trust,  Trident  Trust  Company  (HK)  Limited,  the  trustee  of  Mr.  Wang’s  相關控股公司由王先生信託、戚先生信託、阮先生
+Trust,Mr.Qi’sTrust,Mr.Ruan’sTrustandMs.Pan’sTrust,wasdeemed  信託及潘女士信託持有99.0%的權益，而恒泰信託
+to  be  interested  in  the  Shares  held  pursuant  to  the  Acting-in-Concert  （香港）有限公司作為王先生信託、戚先生信託、阮
+Arrangement.  先生信託及潘女士信託的受託人，被視為於根據該
+一致行動安排持有的股份中擁有權益。
+32  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p34
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(4)  Modern  Leaves  Limited  was  directly  interested  in  Shares  as  beneficial  (4)  ModernLeavesLimited作為實益擁有人直接持有
+owner.ModernLeavesLimitedwasownedby(i)NascentLeavesLimited,  股份權益。ModernLeavesLimited由(i)Nascent
+whichwasinturnwholly-ownedbyMr.Wang’sTrust,asto99.0%;and  LeavesLimited（由王先生信託全資擁有）持有99.0%
+(ii)  Ancient  Leaves  Limited,  which  was  wholly  owned  by  Mr.  Wang,  as  權益；及(ii)AncientLeavesLimited（由王先生全資
+to  1.0%.  Under  the  SFO,  each  of  Mr.  Wang,  Modern  Leaves  Limited,  擁有）持有1.0%權益。根據證券及期貨條例，王
+Nascent  Leaves  Limited  and  Ancient  Leaves  Limited  was  deemed  to  先生、ModernLeavesLimited、NascentLeaves
+beinterestedintheaggregateSharesheldbythepartiestotheActing-  Limited及AncientLeavesLimited各自均被視為於
+in-Concert  Arrangement.  Based  on  the  latest  disclosure  required  to  be  一致行動安排訂約方所持有的合計股份中擁有權
+disclosed  by  Modern  Leaves  Limited  and  Nascent  Leaves  Limited  to  益。根據ModernLeavesLimited及NascentLeaves
+theCompanyunderSFOinrelationtotherelevanteventdatedJune23,  Limited就日期為2026年6月23日的有關事件根據
+2026,theinterestsincludeanaggregateinterestin34,506,018underlying  證券及期貨條例須向本公司作出的最新披露，該等
+Shares(longposition)intheCompanythroughunlistedphysically-settled  權益包括透過ModernLeavesLimited及一致行動
+derivativesheldbyModernLeavesLimitedandotherholdingcompanies  安排項下其他控股公司所持有的非上市實物結算衍
+of  the  Acting-in-Concert  Arrangement.  Based  on  the  latest  disclosure  生工具，在本公司34,506,018股相關股份（好倉）
+requiredtobedisclosedbyAncientLeavesLimitedtotheCompanyunder  中的權益總額。根據AncientLeavesLimited就日期
+SFOinrelationtotherelevanteventdatedApril10,2026,theinterests  為2026年4月10日的有關事件根據證券及期貨條例
+include  an  aggregate  interest  in  28,313,959  underlying  Shares  (long  須向本公司作出的最新披露，該等權益包括透過
+position)  in  the  Company  through  unlisted  physically-settled  derivatives  ModernLeavesLimited及一致行動安排項下其他控
+held  by  Modern  Leaves  Limited  and  other  holding  companies  of  the  股公司所持有的非上市實物結算衍生工具，在本公
+Acting-in-ConcertArrangement.Pleaserefertothedetailscontainedin  司28,313,959股相關股份（好倉）中的權益總額。有
+theprecedingsectionforthepositionasofJune30,2026,subsequentto  關截至2026年6月30日（即ModernLeavesLimited、
+thelatestdisclosurerequiredtobedisclosedbyModernLeavesLimited,  NascentLeavesLimited及AncientLeavesLimited根
+Nascent  Leaves  Limited  and  Ancient  Leaves  Limited  to  the  Company  據證券及期貨條例第XV部第2及第3分部須向本公司
+underDivisions2and3ofPartXVoftheSFO.  作出的最新披露後）的權益狀況，請參閱上節所載詳
+情。
+(5)  ChivalrousLancersLimitedwasdirectlyinterestedinSharesasbeneficial  (5)  ChivalrousLancersLimited作為實益擁有人直接
+owner.ChivalrousLancersLimitedwasownedby(i)ChivalrousKnights  持有股份權益。ChivalrousLancersLimited由(i)
+Limited,whichwasinturnwholly-ownedbyMr.Qi’sTrust,asto99.0%;  ChivalrousKnightsLimited（由戚先生的信託全資
+and(ii)ChivalrousCavalryLimited,whichwaswhollyownedbyMr.Qi,  擁有）擁有99.0%；及(ii)ChivalrousCavalryLimited
+asto1.0%.UndertheSFO,eachofMr.Qi,ChivalrousLancersLimited,  （由戚先生全資擁有）擁有1.0%。根據證券及期
+ChivalrousKnightsLimitedandChivalrousCavalryLimitedwasdeemed  貨條例，戚先生、ChivalrousLancersLimited、
+tobeinterestedintheaggregateSharesheldbythepartiestotheActing-  ChivalrousKnightsLimited及ChivalrousCavalryLimited
+in-Concert  Arrangement.  Based  on  the  latest  disclosure  required  to  be  各自被視為於一致行動安排訂約方合共持有的股
+disclosed  by  Chivalrous  Lancers  Limited,  Chivalrous  Knights  Limited  份中擁有權益。根據ChivalrousLancersLimited、
+and  Chivalrous  Cavalry  Limited  to  the  Company  under  SFO  in  relation  ChivalrousKnightsLimited及ChivalrousCavalryLimited
+to  the  relevant  event  dated  April  10,  2026,  the  interests  include  an  就日期為2026年4月10日的有關事件根據證券及期
+aggregateinterestin28,313,959underlyingShares(longposition)inthe  貨條例須向本公司作出的最新披露，該等權益包括
+Companythroughunlistedphysically-settledderivativesheldbyChivalrous  透過ChivalrousLancersLimited及一致行動安排的
+Lancers  Limited  and  other  holding  companies  of  the  Acting-in-Concert  其他控股公司持有的非上市實物結算衍生工具，在
+Arrangement.Pleaserefertothedetailscontainedintheprecedingsection  本公司28,313,959股相關股份（好倉）中的權益總
+forthepositionasofJune30,2026,subsequenttothelatestdisclosure  額。有關截至2026年6月30日（即ChivalrousLancers
+requiredtobedisclosedbyChivalrousLancersLimited,ChivalrousKnights  Limited  、ChivalrousKnightsLimited  及Chivalrous
+LimitedandChivalrousCavalryLimitedtotheCompanyunderDivisions2  CavalryLimited根據證券及期貨條例第XV部第2及第
+and3ofPartXVoftheSFO.  3分部須向本公司作出的最新披露後）的權益狀況，
+請參閱上節所載詳情。
+二零二六中期報告  古茗控股有限公司  33
+
+=== p35
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(6)  CousinTeaLimitedwasdirectlyinterestedinSharesasbeneficialowner.  (6)  CousinTeaLimited作為實益擁有人直接持有股份
+Cousin  Tea  Limited  was  owned  by  (i)  Nephew  Tea  Limited,  which  was  權益。CousinTeaLimited由(i)NephewTeaLimited
+in  turn  wholly-owned  by  Mr.  Ruan’s  Trust,  as  to  99.0%;  and  (ii)  Uncle  （由阮先生的信託全資擁有）擁有99.0%；及(ii)Uncle
+TeaLimited,whichwaswhollyownedbyMr.Ruan,asto1.0%.Under  TeaLimited（由阮先生全資擁有）擁有1.0%。根據
+the  SFO,  each  of  Mr.  Ruan,  Cousin  Tea  Limited,  Nephew  Tea  Limited  證券及期貨條例，阮先生、CousinTeaLimited、
+and  Uncle  Tea  Limited  was  deemed  to  be  interested  in  the  aggregate  NephewTeaLimited及UncleTeaLimited各自被視
+SharesheldbythepartiestotheActing-in-ConcertArrangement.Based  為於一致行動安排訂約方合共持有的股份中擁有權
+onthelatestdisclosurerequiredtobedisclosedbyCousinTeaLimited,  益。根據CousinTeaLimited、NephewTeaLimited
+NephewTeaLimitedandUncleTeaLimitedtotheCompanyunderSFO  及UncleTeaLimited就日期為2026年4月10日的有關
+inrelationtotherelevanteventdatedApril10,2026,theinterestsinclude  事件根據證券及期貨條例須向本公司作出的最新披
+an  aggregate  interest  in  28,313,959  underlying  Shares  (long  position)  露，該等權益包括透過CousinTeaLimited及一致行
+in  the  Company  through  unlisted  physically-settled  derivatives  held  by  動安排的其他控股公司持有的非上市實物結算衍生
+CousinTeaLimitedandotherholdingcompaniesoftheActing-in-Concert  工具，在本公司28,313,959股相關股份（好倉）中的
+Arrangement.Pleaserefertothedetailscontainedintheprecedingsection  權益總額。有關截至2026年6月30日（即CousinTea
+forthepositionasofJune30,2026,subsequenttothelatestdisclosure  Limited、NephewTeaLimited及UncleTeaLimited
+requiredtobedisclosedbyCousinTeaLimited,NephewTeaLimitedand  根據證券及期貨條例第XV部第2及第3分部須向本公
+UncleTeaLimitedtotheCompanyunderDivisions2and3ofPartXVof  司作出的最新披露後）的權益狀況，請參閱上節所載
+theSFO.  詳情。
+(7)  SharesinwhichMs.Panwasinterestedconsistedof(i)Sharesheldby
+(7)  潘女士擁有權益的股份包括(i)SpringEquinoxDrinks
+Spring  Equinox  Drinks  Limited,  in  which  Ms.  Pan  was  deemed  to  be
+Limited持有的股份（潘女士根據證券及期貨條例被
+interestedundertheSFO;and(ii)SharesinwhichMs.Panwasdeemedto
+視為於該等股份中擁有權益）；及(ii)在一致行動安
+beinterestedasaresultofbeingapartyactinginconcertpursuanttothe
+排下，潘女士因作為一致行動人士而被視為擁有權
+Acting-in-ConcertArrangement.BasedonthelatestdisclosurebyMs.Pan
+益的股份。根據潘女士就日期為2026年5月21日的
+totheCompanyunderSFOinrelationtotherelevanteventdatedMay21,
+有關事件根據證券及期貨條例須向本公司作出的最
+2026,theinterestsincludeanaggregateinterestin35,129,355underlying
+新披露，該等權益包括透過一致行動安排的其他控
+Shares(longposition)intheCompanythroughunlistedphysically-settled
+股公司持有的非上市實物結算衍生工具，在本公司
+derivatives  held  by  other  holding  companies  of  the  Acting-in-Concert
+35,129,355股相關股份（好倉）中的權益總額。根據
+Arrangement.  Based  on  the  latest  disclosure  required  to  be  disclosed
+SpringEquinoxDrinksLimited  、SummerSolstice
+bySpringEquinoxDrinksLimited,SummerSolsticeDrinksLimitedand
+DrinksLimited及WinterSolsticeDrinksLimited就日
+WinterSolsticeDrinksLimitedtotheCompanyunderSFOinrelationto
+期為2026年4月10日的有關事件根據證券及期貨條
+therelevanteventdatedApril10,2026,theinterestsincludeanaggregate
+例須向本公司作出的最新披露，該等權益包括透過
+interestin28,313,959underlyingShares(longposition)intheCompany
+一致行動安排的其他控股公司持有的非上市實物結
+through  unlisted  physically-settled  derivatives  held  by  other  holding
+算衍生工具，在本公司28,313,959股相關股份（好
+companiesoftheActing-in-ConcertArrangement.
+倉）中的權益總額。
+SpringEquinoxDrinksLimited由(i)SummerSolstice
+SpringEquinoxDrinksLimitedwasownedby(i)SummerSolsticeDrinks
+DrinksLimited（由潘女士作為財產授予人設立的信託
+Limited,whichwasinturnwholly-ownedbyatrustestablishedbyMs.Pan
+（其家庭成員為受益人）（「潘女士信託」）全資擁有）擁
+asthesettlorwithherfamilymembersbeingthebeneficiaries(“Ms.Pan’s
+有99.0%；及(ii)WinterSolsticeDrinksLimited（由潘
+Trust”),asto99.0%;and(ii)WinterSolsticeDrinksLimited,whichwas
+女士全資擁有）擁有1.0%。根據證券及期貨條例，
+whollyownedbyMs.Pan,asto1.0%.UndertheSFO,eachofMs.Pan,
+潘女士、SpringEquinoxDrinksLimited、Summer
+SpringEquinoxDrinksLimited,SummerSolsticeDrinksLimitedandWinter
+SolsticeDrinksLimited及WinterSolsticeDrinksLimited
+Solstice  Drinks  Limited  was  deemed  to  be  interested  in  the  aggregate
+各自被視為於一致行動安排訂約方合共持有的股份
+SharesheldbythepartiestotheActing-in-ConcertArrangement.Please
+中擁有權益。有關截至2026年6月30日（即潘女士、
+refer  to  the  details  contained  in  the  preceding  section  for  the  deemed
+SpringEquinoxDrinksLimited  、SummerSolstice
+interest  pursuant  to  the  Acting-in-Concert  Arrangement  as  of  June  30,
+DrinksLimited及WinterSolsticeDrinksLimited根據證
+2026,subsequenttothelatestdisclosurerequiredtobedisclosedbyMs.
+券及期貨條例第XV部第2及第3分部須向本公司作出
+Pan,SpringEquinoxDrinksLimited,SummerSolsticeDrinksLimitedand
+的最新披露後）根據一致行動安排被視為擁有的權
+WinterSolsticeDrinksLimitedtotheCompanyunderDivisions2and3of
+益，請參閱上節所載詳情。
+PartXVoftheSFO.
+34  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p36
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(8)  TridentTrustCompany(HK)LimitedwasthetrusteeofMr.Wang’sTrust,  (8)  恒泰信託（香港）有限公司為王先生信託、戚先生信
+Mr.Qi’sTrust,Mr.Ruan’sTrustandMs.Pan’sTrust.Therefore,underthe  託、阮先生信託及潘女士信託的受託人。因此，根
+SFO,TridentTrustCompany(HK)Limitedwasdeemedtobeinterested  據證券及期貨條例，恒泰信託（香港）有限公司被視
+in  the  aggregate  of  1,762,459,626  Shares.  Subsequent  to  the  latest  為於合共1,762,459,626股股份中擁有權益。在根據
+disclosurerequiredtobedisclosedtotheCompanyunderDivisions2and  證券及期貨條例第XV部第2及第3分部須向本公司作
+3ofPartXVoftheSFO,asofJune30,2026,TridentTrustCompany(HK)  出的最新披露後，截至2026年6月30日，恒泰信託
+Limitedwasdeemedtobeinterestedintheaggregateof1,777,841,210  （香港）有限公司被視為於合共1,777,841,210股股份
+Shares.Fordetails,pleaserefertothedetailscontainedinthepreceding  中擁有權益。詳情請參閱上節所載內容。
+section.
+Saveasdisclosedabove,asofJune30,2026,sofarastheDirectors  除上文所披露者外，截至2026年6月30日，就董事
+are  aware,  no  other  person  (not  being  a  Director  or  chief  executive  所知，概無其他人士（並非本公司董事或最高行政
+of  the  Company)  had  or  was  deemed  to  have  any  interest  or  short  人員）於或被視為於本公司股份或相關股份中擁有
+position  in  any  Shares  or  underlying  shares  of  the  Company  which  根據證券及期貨條例第XV部第2及第3分部須予公
+was  required  to  be  notified  under  Divisions  2  and  3  of  Part  XV  of  the  佈或記錄於本公司根據證券及期貨條例第336條須
+SFO  or  recorded  in  the  register  required  to  be  kept  by  the  Company  予存置的登記冊的權益或淡倉。
+pursuanttosection336oftheSFO.
+PURCHASE,  SALE  OR  REDEMPTION  OF  THE  購買、出售或贖回本公司上市證券
+COMPANY’S  LISTED  SECURITIES
+During  the  six  months  ended  June  30,  2026,  the  Company  entered
+截至2026年6月30日止六個月，本公司於2026年
+intoaprivatearrangementtorepurchaseatotalof34,000,400Shares  6月24日訂立一項私人安排，以每股20.38港元或
+onJune24,2026atapriceofHK$20.38perShareorapproximately
+合共約692,928,152港元（不包括佣金及其他開支）
+HK$692,928,152  in  aggregate  (excluding  commissions  and  other  的價格回購合共34,000,400股股份。該回購已於
+expenses).  TherepurchasewascompletedonJuly2,2026.
+2026年7月2日完成。
+The  above  repurchase  was  conducted  as  part  of  the  issuance  of  上述回購乃作為債券（定義及進一步詳情見下文「報
+the  Bonds  (as  defined  and  further  described  under  the  section  告期間後事項」一節）發行的一部分而進行。該回購
+headed  “Events  after  Reporting  Period”  below).  The  repurchase  was  旨在促進與債券發售相關的對沖安排，支持債券發
+conducted  to  facilitate  hedging  arrangements  in  connection  with  the  售的執行，並減輕該等對沖活動可能對股份市價造
+offering  of  the  Bonds,  support  execution  of  the  Bonds  offering  and  成的潛在負面影響。董事會認為，股份回購符合本
+mitigate  potential  negative  impact  on  the  market  price  of  the  Shares  公司及股東的整體利益。
+that  may  otherwise  arise  in  connection  with  such  hedging  activities.
+The  Board  considers  that  the  share  repurchase  is  in  the  interests  of
+theCompanyandtheShareholdersasawhole.
+As  of  the  date  of  this  report,  the  34,000,400  Shares  repurchased  截至本報告日期，34,000,400股回購股份已註銷。
+havebeencancelled.
+Save  as  disclosed  above,  neither  the  Company  nor  any  of  its  除上文所披露者外，截至2026年6月30日止六個
+subsidiaries  purchased,  sold  or  redeemed  any  of  the  Company’s  月，本公司或其任何附屬公司概無購買、出售或贖
+listed  securities  (including  sale  of  treasury  shares  (as  defined  under  回本公司任何上市證券（包括出售庫存股份（定義見
+the  Listing  Rules))  for  the  six  months  ended  June  30,  2026.  As  of  上市規則））。截至2026年6月30日，本公司並無持
+June  30,  2026,  no  treasury  shares  (as  defined  under  the  Listing  有任何庫存股份（定義見上市規則）。
+Rules)wereheldbytheCompany.
+二零二六中期報告  古茗控股有限公司  35
+
+=== p37
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+POST-IPO  SHARE  SCHEME  首次公開發售後股份計劃
+The  Post-IPO  Share  Scheme  was  approved  by  way  of  shareholders’  首次公開發售後股份計劃已獲日期為2025年1月27
+resolution  dated  January  27,  2025,  with  effect  from  the  Listing  Date.  日的股東決議案批准，並自上市日期起生效。以下
+The  following  is  a  summary  of  the  principal  terms  of  the  Post-IPO  為首次公開發售後股份計劃的主要條款概要。
+ShareScheme.
+(a)  Purpose  (a)  目的
+The  purpose  of  the  Post-IPO  Share  Scheme  is  to  provide  首次公開發售後股份計劃旨在為選定參與
+selected  participants  with  the  opportunity  to  acquire  者提供購買本公司股權的機會，以使選定
+shareholding  interests  in  the  Company  so  as  to  align  the  參與者的利益與本公司的利益一致，並鼓
+interests  of  the  selected  participants  with  those  of  our  勵選定參與者致力為本公司及股東的整體
+Company  and  to  encourage  selected  participants  to  work  利益提升本公司及其股份的價值。首次公
+towards  enhancing  the  value  of  our  Company  and  its  Shares  開發售後股份計劃為本公司帶來靈活挽
+for  the  benefit  of  our  Company  and  Shareholders  as  a  whole.  留、激勵、獎勵、酬報、補償及╱或提供
+The  Post-IPO  Share  Scheme  will  provide  our  Company  利益予選定參與者的方式。
+with  a  flexible  means  of  retaining,  incentivizing,  rewarding,
+remunerating,  compensating  and/or  providing  benefits  to
+selectedparticipants.
+(b)  Typesofawards  (b)  獎勵類型
+An  award  under  the  Post-IPO  Share  Scheme  may  take  the  根據首次公開發售後股份計劃授予的獎勵
+formof(i)ashareawardwhichvestsintheformoftherightto
+可採用以下形式：(i)股份獎勵，其歸屬形式
+subscribeforand/orbeissuedsuchnumberofShares;or(ii)a  為認購及╱或發行相關數量股份的權利；
+share  option  which  vests  in  the  form  of  the  right  to  subscribe
+或(ii)購股權，其歸屬形式為在行使期按行使
+for  such  number  of  Shares  during  an  exercise  period  at  an  價認購相應數量股份的權利（統稱「獎勵」）。
+exerciseprice(collectively,the“Award(s)”).
+(c)  Duration  (c)  期限
+The  Post-IPO  Share  Scheme  shall  be  valid  and  effective  for  首次公開發售後股份計劃由上市日期起至
+the  period  of  10  years  commencing  on  the  Listing  Date  and
+上市日期十週年為止十年內有效及具有效
+endingonthe10thanniversaryoftheListingDate(afterwhich,  力（其後不得再根據首次公開發售後股份計
+no  further  options  shall  be  offered  or  granted  under  the  Post-
+劃要約或授出購股權），其後若有於上述期
+IPO  Share  Scheme),  and  thereafter  for  so  long  as  there  are  間屆滿前已授出但未歸屬的獎勵，為使該
+any  unvested  Awards  granted  prior  to  the  expiration  of  the
+等獎勵的歸屬有效，或首次公開發售後股
+aforementionedperiod,inordertogiveeffecttothevestingof  份計劃的規則規定的其他情況下，首次公
+such  Awards  or  otherwise  as  may  be  required  in  accordance
+開發售後股份計劃仍然有效及具有效力。
+withtheprovisionsoftherulesofthePost-IPOShareScheme.  截至本報告日期，首次公開發售後股份計
+Asofthedateofthisreport,theremaininglifeofthePost-IPO
+劃剩餘期限約為九年。
+ShareSchemeisapproximatelynineyears.
+36  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p38
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(d)  Selectedparticipants
+(d)  選定參與者
+Anyindividual,whois:  以下任何個人：
+(a)  an  employee  (whether  full-time  or  part-time),  director  (a)  本集團任何成員公司的一名僱員
+or  officer  of  any  member  of  the  Group,  provided  that  （無論為全職或兼職）、董事或高級
+a  person  shall  not  cease  to  be  an  employee  in  the  職員，而上述人士不會因下列情況
+case  of  (a)  any  leave  of  absence  approved  by  the  不再為僱員：(a)獲本集團相關成員
+relevant  member  of  the  Group;  or  (b)  any  transfer  of  公司批准下許可缺席；或(b)於本集
+employment  amongst  members  of  the  Group  or  any  團成員公司或任何繼承公司當中轉
+successor,andprovidedfurtherthatapersonshall,for  職，且進一步規定（為免生疑問）上
+theavoidanceofdoubt,ceasetobeanemployeewith  述人士自其終止僱傭日期起（包括該
+effect  from  (and  including)  the  date  of  termination  of  日）不再為僱員；
+his/heremployment;
+(b)  an  employee  (whether  full-time  or  part-time),  director  (b)  (i)本公司為其附屬公司的一家公司
+or  officer  of  (i)  a  company  of  which  the  Company  is
+（「控股公司」）；(ii)控股公司的附屬
+a  subsidiary  (“Holding  Company”);  (ii)  subsidiaries  公司（本集團成員公司除外）；或(iii)
+of  the  Holding  Company  other  than  members  of  the
+屬本公司聯營公司的任何公司的僱
+Group;or(iii)anycompanywhichisanassociateofthe  員（不論全職或兼職）、董事或高級
+Company;
+職員；
+(c)  a  person  providing  services  to  the  Group  on  a  (c)  於本集團一般及日常業務過程持續
+continuing  or  recurring  basis  in  its  ordinary  and  usual
+或經常向其提供符合本集團長遠發
+course  of  business  which  are  in  the  interests  of  the  展利益的服務的人士，由董事會
+long  term  growth  of  the  Group  as  determined  by  the
+及╱或董事會任何委員會或董事會
+Board  and/or  any  committee  of  the  Board  or  other  授權的其他人士根據首次公開發售
+personstowhomtheBoardhasdelegateditsauthority
+後股份計劃所載標準釐定（「服務提
+pursuant  to  the  criteria  set  out  in  the  Post-IPO  Share  供商參與者」），
+Scheme(“ServiceProviderParticipants”),
+二零二六中期報告  古茗控股有限公司  37
+
+=== p39
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+asdeterminedbytheBoardoritsdelegate(s)fromtimetotime  董事會或其授權代表不時釐定為有權參與
+to  be  entitled  to  participate  in  the  Post-IPO  Share  Scheme.  首次公開發售後股份計劃的選定參與者。
+However,  no  individual  who  is  resident  in  a  place  where  the  然而，倘任何個人所處居住地之法律法規
+grant,acceptanceorvestingofoptionspursuanttothePost-  禁止根據首次公開發售後股份計劃授出、
+IPO  Share  Scheme  is  not  permitted  under  the  laws  and  接納或歸屬購股權，或董事會或其代表認
+regulationsofsuchplaceorwhere,intheviewoftheBoardor  為，該地適用法律法規令排除有關個人實
+its  delegate(s),  applicable  laws  and  regulations  in  such  place  屬必要或合適，則有關個人並無資格獲要
+makes  it  necessary  or  expedient  to  exclude  such  individual,  約或獲授購股權。為免生疑問，就集資、
+is  eligible  to  be  offered  or  granted  options.  For  the  avoidance  併購提供諮詢服務的配售代理或財務顧
+of  doubt,  placing  agents  or  financial  advisors  providing  問、提供鑒證或須不偏不倚及客觀地履約
+advisory  services  for  fundraising,  mergers  or  acquisitions,  or  服務的核數師或估值師等專業服務提供商
+professionalserviceproviderssuchasauditorsorvaluerswho  不得參與首次公開發售後股份計劃。
+provide  assurance  or  are  required  to  perform  their  services
+withimpartialityandobjectivitymaynotparticipateinthePost-
+IPOShareScheme.
+(e)  Maximumnumberofshares  (e)  最高股份數目
+Subject  to  certain  refreshment  provisions  as  set  out  in  the  在首次公開發售後股份計劃所載的若干更
+Post-IPO  Share  Scheme,  the  total  number  of  Shares  which  新條文規限下，因行使根據首次公開發售
+may  be  issued  upon  exercise  of  all  Awards  to  be  granted  後股份計劃將授出的所有獎勵而可予發行
+under  the  Post-IPO  Share  Scheme  together  with  the  number  的股份總數連同根據本公司任何其他股份
+of  Shares  which  may  be  issued  under  any  other  share  計劃而可予發行的股份數目為股份在聯交
+schemesoftheCompanyis10%oftheSharesinissueonthe  所開始買賣當日已發行股份10%（「計劃授
+date  the  Shares  commence  trading  on  the  Stock  Exchange  權限額」），即235,631,666股股份（經計及
+(the  “Scheme  Mandate  Limit”),  being  235,631,666  Shares  發售量調整權獲悉數行使），佔截至本報告
+after  taking  into  account  the  full  exercise  of  the  Offer  Size  日期本公司已發行股份總數的約10.07%。
+Adjustment  Option,  which  represent  approximately  10.07%  根據獎勵已發行但根據首次公開發售後股
+of  the  total  number  of  issued  Shares  of  the  Company  as  of  份計劃（或本公司任何其他股份計劃）的規
+thedateofthisreport.Shareswhichwouldhavebeenissued  則條款已失效的股份不得計入計劃授權限
+pursuant  to  Awards  which  have  lapsed  in  accordance  with  額。因根據首次公開發售後股份計劃向服
+the  terms  of  the  rules  of  the  Post-IPO  Share  Scheme  (or  any  務提供商參與者授出的獎勵而可予發行的
+other  share  schemes  of  the  Company)  shall  not  be  counted  股份總數為股份在聯交所開始買賣當日已
+for  the  purpose  of  calculating  the  Scheme  Mandate  Limit.  發行股份1%（「服務提供商次限額」），即
+The  total  number  of  Shares  which  may  be  issued  pursuant  23,563,166股股份（經計及發售量調整權獲
+to  Awards  granted  to  Service  Provider  Participants  under  the  悉數行使）。
+Post-IPO  Share  Scheme  is  1%  of  the  Shares  in  issue  on  the
+date  the  Shares  commence  trading  on  the  Stock  Exchange
+(the  “Service  Provider  Sublimit”),  being  23,563,166  Shares
+after  taking  into  account  the  full  exercise  of  the  Offer  Size
+AdjustmentOption.
+38  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p40
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(f)  Maximumentitlementofagrantee
+(f)  承授人的最高配額
+Unless  approved  by  our  Shareholders,  the  total  number  of  除非獲股東批准，於任何十二個月期間，
+Shares  issued  and  to  be  issued  upon  exercise  of  the  options  因根據首次公開發售後股份計劃及本公司
+grantedandtobegrantedunderthePost-IPOShareScheme  任何其他購股權計劃向每名選定參與者授
+andanyothershareoptionscheme(s)oftheCompanytoeach  出及將授出的購股權（包括已行使及尚未行
+selectedparticipant(includingbothexercisedandoutstanding  使的購股權）獲行使而發行及將發行的股份
+options)  in  any  twelve-month  period  shall  not  exceed  1%  總數不得超過已發行股份總數的1%（不包
+of  the  total  number  of  Shares  in  issue  (excluding  treasury  括庫存股）（「個別限額」）。倘向一名選定參
+shares)  (the  “Individual  Limit”).  Any  further  grant  of  options  與者進一步授出購股權將導致截至再授出
+to  a  selected  participant  which  would  result  in  the  aggregate  日期的十二個月期間（包括該日），因向該
+number  of  Shares  issued  and  to  be  issued  upon  exercise  名選定參與者已授出及將授出的全部購股
+of  all  options  granted  and  to  be  granted  to  such  selected  權（包括已行使、註銷及尚未行使的購股
+participant  (including  exercised,  cancelled  and  outstanding  權）獲行使而發行及將發行的股份總數超過
+options)  in  the  twelve  months  period  up  to  and  including  the  個別限額，則須經股東另行批准（該選定參
+date  of  such  further  grant  exceeding  the  Individual  Limit  shall  與者及其聯繫人須放棄投票）。就於該等情
+be  subject  to  separate  approval  of  our  Shareholders  (with  況下授出的任何購股權而言，提呈進一步
+suchselectedparticipantandtheirassociatesabstainingfrom  授出該等購股權的董事會會議日期，就計
+voting).Foranyoptionstobegrantedinsuchcircumstances,  算有關購股權的行使價而言，須視為購股
+thedateoftheBoardmeetingforproposingsuchfurthergrant  權授出日期。
+shall  be  the  date  of  grant  of  such  options  for  the  purpose  of
+calculatingtheexercisepriceoftheoptions.
+(g)  Performancetargets
+(g)  績效目標
+The  Post-IPO  Share  Scheme  does  not  set  out  any  首次公開發售後股份計劃並無載列任何於
+performancetargetsthatmustbeachievedbeforetheoptions  行使購股權前須達致的績效目標。然而，
+may  be  exercised.  However,  the  Board  or  its  delegate(s)  董事會或其代表可全權酌情規定於歸屬獎
+may  at  their  sole  discretion  specify,  as  part  of  the  terms  and  勵前須達成的績效目標，作為任何獎勵的
+conditions  of  any  Award,  such  performance  conditions  that  條款及條件的一部分。
+mustbesatisfiedbeforetheAwardshallbevested.
+二零二六中期報告  古茗控股有限公司  39
+
+=== p41
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(h)  Options  granted  to  directors  or  substantial  (h)  向本公司董事或主要股東授出的購股權
+shareholdersoftheCompany
+每次向本公司任何董事、最高行政人員或
+Each  grant  of  options  to  any  director,  chief  executive  or
+substantial  shareholder  of  our  Company  (or  any  of  their  主要股東（或彼等各自任何聯繫人）授出購
+股權均須獲得薪酬委員會（不包括任何擬獲
+respective  associates)  must  first  be  approved  by  the
+Remuneration  Committee  (excluding  any  member  who  授獎勵的成員）及獨立非執行董事（不包括
+擬獲授購股權的任何獨立非執行董事）的事
+is  a  proposed  recipient  of  the  grant  of  the  Award)  and
+the  independent  non-executive  Directors  (excluding  any  先批准。此外，
+independent  non-executive  Director  who  is  a  proposed
+recipientofthegrantofoptions).Inaddition,
+(a)  倘向本公司任何董事（獨立非執行董
+(a)  where  any  grant  of  share  awards  (but  not  any  grant
+of  share  options)  to  any  Director  (other  than  an  事除外）或最高行政人員或任何彼等
+聯繫人授出任何股份獎勵（而非授出
+independentnon-executiveDirector)orchiefexecutive
+oftheCompanyoranyoftheirassociateswouldresult  任何購股權）將導致截至授出日期12
+個月期間（包括該日），因該人士行
+in  the  Shares  issued  and  to  be  issued  in  respect  of
+all  Awards  granted  (excluding  any  Awards  lapsed  in  使全部獲授獎勵（不包括根據首次公
+開發售後股份計劃的條款失效的任
+accordance  with  the  terms  of  the  Post-IPO  Share
+Scheme)tosuchpersoninthe12-monthperiodupto  何獎勵）發行及將發行的股份數目合
+共超過授出日期已發行股份的0.1%
+and  including  the  date  of  such  grant  representing  in
+aggregate  over  0.1%  of  the  Shares  in  issue  (excluding  （不包括庫存股）；或
+treasuryshares)atthedateofsuchgrant;or
+(b)  where  any  grant  of  Awards  to  an  independent  non-  (b)  倘向本公司獨立非執行董事或主要
+executive  director  or  substantial  shareholder  of  the  股東（或彼等各自任何聯繫人）授出
+Company  (or  any  of  their  respective  associates)  would  任何獎勵將導致截至授出日期12個
+resultinthenumberofSharesissuedandtobeissued  月期間（包括該日），因該人士行使
+uponexerciseofallAwardsalreadygranted(excluding  全部獲授獎勵（不包括根據首次公開
+any  Awards  lapsed  in  accordance  with  the  terms  of  發售後股份計劃的條款失效的任何
+the  Post-IPO  Share  Scheme)  to  such  person  in  the  獎勵）而發行及將發行的股份數目合
+12-month  period  up  to  and  including  the  date  of  such  共超過授出日期已發行股份的0.1%
+grant  representing  in  aggregate  over  0.1%  (or  such  （不包括庫存股）（或聯交所不時指定
+other  higher  percentage  as  may  from  time  to  time  be  的其他較高百分比），
+specified  by  the  Stock  Exchange)  of  Shares  in  issue
+(excludingtreasuryshares)atthedateofsuchgrant,
+such  further  grant  of  Awards  must  be  approved  by  則進一步授出獎勵須經股東於股東會上按
+Shareholders  in  general  meeting  in  the  manner  required,  and  上市規則所規定方式批准，並須遵守上市
+subjecttotherequirementssetout,intheListingRules.  規則所載規定。
+40  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p42
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(i)  Awardletterandnotificationofgrantofoptions
+(i)  獎勵函件及授出購股權通知
+An  offer  shall  be  made  to  selected  participants  by  a  letter  要約須以函件形式向選定參與者作出，當
+which  specifies  the  terms  on  which  the  Award  is  to  be  中列明授出獎勵的條款。該等條款可包括
+granted.  Such  terms  may  include  the  number  of  Shares  in  與獎勵有關的股份數目、發行價或行使價
+respectofwhichtheAwardrelates,theissuepriceorExercise  （如適用及下文進一步定義）、歸屬標準及
+Price(asapplicableandasfurtherdefinedbelow),thevesting  條件、歸屬日期須達致的最低績效目標，
+criteria  and  conditions,  the  vesting  date,  any  minimum  且經董事會或其代表酌情決定，該等條款
+performance  targets  that  must  be  achieved,  and  may  include  可包括於個別或一般情況施加的其他條款。
+at  the  discretion  of  the  Board  or  its  delegate(s)  such  other
+termseitheronacase-by-casebasisorgenerally.
+Unless  otherwise  specified  in  the  award  letter,  a  grantee  shall  除非獎勵函件另有規定，否則承授人須自
+have  20  business  days  from  the  date  of  grant  to  accept  the  授出日期起20個營業日內接受獎勵。承授
+Award.  A  grantee  may  accept  an  Award  by  giving  written  人可通過向本公司、董事會或董事會委員
+notice  of  their  acceptance  to  our  Company,  the  Board  or  the  會或董事會授權的人士（如適用）發出接受
+committee  of  the  Board  or  person(s)  to  which  the  Board  has  獎勵的書面通知連同以本公司為受款人及
+delegateditsauthority(asapplicable),togetherwithremittance  作為購股權授出的應付對價匯款，接受獎
+in  favour  of  the  Company  of  any  consideration  payable  upon  勵。任何獎勵均可全部或部分獲接納，惟
+grant  of  the  Award.  Any  Award  may  be  accepted  in  whole  須按股份的每手買賣單位或其倍數接納。
+or  in  part  provided  that  it  must  be  accepted  in  respect  of  a  倘該獎勵未在上述時間內以上述方式接
+board  lot  for  dealing  in  Shares  or  a  multiple  thereof.  To  the  納，則該獎勵將視為被不可撤銷拒絕並自
+extent  that  an  Award  is  not  accepted  within  the  time  and  in  動失效。
+themannerindicatedabove,itshallbedeemedtohavebeen
+irrevocablydeclinedandshallautomaticallylapse.
+(j)  Timeofexerciseofanoption
+(j)  行使購股權的時間
+Ashareoptionmay,subjecttothetermsandconditionsupon  在不違反授出購股權的條款及條件的情況
+which  such  share  option  is  granted,  be  exercised  in  whole  or  下，承授人可按董事會或董事會委員會或
+in  part  by  the  grantee  giving  notice  in  writing  to  the  Company  董事會授權的人士（如適用）不時決定之形
+in  such  form  as  the  Board  or  the  committee  of  the  Board  or  式向本公司發出書面通知（當中說明藉此行
+person(s)  to  which  the  Board  has  delegated  its  authority  (as  使購股權及所行使的購股權所涉及的股份
+applicable)  may  from  time  to  time  determine  stating  that  the  數目）行使全部或部分購股權。
+shareoptionistherebyexercisedandthenumberofSharesin
+respectofwhichitisexercised.
+The  exercise  period  for  a  share  option  shall  be  determined  購股權的行使期應在獎勵函件中釐定並告
+andnotifiedtothegranteeintheawardletterandinanyevent  知承授人，且在任何情況下不得超過授出
+be  no  longer  than  10  years  from  the  date  of  grant.  A  share  日期起計十年。尚未行使的購股權將於授
+option  shall  lapse  automatically  and  shall  not  be  exercisable  出日期起計滿十週年時自動失效，且不得
+(totheextentnotalreadyexercised)ontheexpiryofthetenth  行使。
+anniversaryfromthedateofgrant.
+二零二六中期報告  古茗控股有限公司  41
+
+=== p43
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(k)  VestingofAwards
+(k)  獎勵歸屬
+The  Board  or  person(s)  to  which  the  Board  has  delegated  董事會或董事會授權的人士可在首次公開
+its  authority  may  from  time  to  time  while  the  Post-IPO  發售後股份計劃生效時及在所有適用法律
+Share  Scheme  is  in  force  and  subject  to  all  applicable  的規限下，不時釐定有關歸屬期、歸屬標
+laws,  determine  such  vesting  period,  vesting  criteria  and  準及據此擬歸屬的股份獎勵或購股權的條
+conditions  or  periods  for  the  share  award  or  option  to  be  件或期間，前提是任何股份獎勵或購股權
+vested  hereunder,  provided  however  that  the  vesting  period  的歸屬期不得少於12個月，惟授予某個僱
+for  any  share  awards  or  options  shall  not  be  less  than  12  員的任何股份獎勵或購股權的歸屬期可能
+months,  except  that  any  share  awards  or  options  granted  較短，包括以下情況：
+to  an  employee  may  be  subject  to  a  shorter  vesting  period,
+includingwhere:
+(a)  grants  of  “make  whole”  share  awards  or  options  to  (a)  向新僱員授出「提前贖回」獎勵或購
+new  employees  to  replace  awards  or  options  such  股權，以取代該等僱員離職時被沒
+employees  forfeited  when  leaving  their  previous  收的股份獎勵或購股權；
+employers;
+(b)  grants  to  an  employee  whose  employment  is
+(b)  授予因身故或殘疾或發生任何無法
+terminated  due  to  death  or  disability  or  occurrence  of  控制的事件而被終止僱傭關係的僱
+anyoutofcontrolevent;
+員；
+(c)  grantsofshareawardsoroptionswhicharesubjectto  (c)  授出的股份獎勵或購股權受達成其
+the  fulfilment  of  performance  targets  as  determined  in
+授出條件所釐定的績效目標所限；
+theconditionsofhis/hergrant;
+(d)  grants  of  share  awards  or  options  that  are  made  (d)  因行政及╱或合規要求而在一年內
+in  batches  during  a  year  for  administrative  and/or  分批授出股份獎勵或購股權，該情
+compliance  requirements,  in  which  case  the  vesting  況下，歸屬日期可參考股份獎勵或
+datemaybeadjustedtotakeaccountofthetimefrom  購股權並無因有關行政或合規要求
+which  the  share  awards  or  options  would  have  been  而授出的時間進行調整；
+granted  if  not  for  such  administrative  or  compliance
+requirements;
+(e)  授出的股份獎勵或購股權附帶混合
+(e)  grants  of  share  awards  or  options  with  a  mixed  or
+accelerated  vesting  schedule  such  that  the  share  或加速歸屬時間表，使股份獎勵或
+購股權可在12個月內平均歸屬；或
+awards  or  options  vest  evenly  over  a  period  of  12
+months;or
+(f)  授出的股份獎勵或購股權的歸屬及
+(f)  grants  of  share  awards  or  options  with  a  total  vesting
+andholdingperiodofmorethan12months.  持有期合共超過12個月。
+42  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p44
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+(l)  Basis  for  determining  the  exercise  price  and  issue
+(l)  釐定行使價及發行價的基準
+price
+ForAwardswhichtaketheformofshareoptions,theamount  就採用購股權作為獎勵而言，在行使購股
+payable  for  each  Share  to  be  subscribed  for  (the  “Exercise  權時，認購每股股份而應付的金額（「行使
+Price”)  in  the  event  of  the  share  option  being  exercised  shall  價」）由董事會或董事會委員會或董事會授
+bedeterminedbytheBoardorthecommitteeoftheBoardor  權的人士（如適用）釐定，且無論如何不得
+person(s)  to  which  the  Board  has  delegated  its  authority  (as  低於以下兩者中的較高者：
+applicable)butshallinanyeventbenolessthanthehigherof:
+(i)  the  closing  price  of  the  Shares  as  stated  in  the  daily  (i)  於授出日期由聯交所發出的每日報
+quotationssheetissuedbytheStockExchangeonthe  價表所載的股份收市價；及
+dateofgrant;and
+(ii)  theaverageclosingpriceoftheSharesasstatedinthe
+(ii)  於緊接授出日期前五個營業日由聯
+daily  quotations  sheets  issued  by  the  Stock  Exchange  交所發出的每日報價表所載的股份
+for  the  five  business  days  immediately  preceding  the
+平均收市價。
+dateofgrant.
+The  issue  price  for  Awards  which  take  the  form  of  share
+就股份獎勵形式的獎勵而言，其發行價須
+awards  shall  be  such  price  determined  by  the  Board  or  the  由董事會或董事會委員會或董事會授權的
+committee  of  the  Board  or  person(s)  to  which  the  Board
+人士（如適用）釐定，並於獎勵函件中告知
+has  delegated  its  authority  (as  applicable)  and  notified  to  the  承授人。為免生疑問，發行價可能獲釐定
+grantee  in  the  award  letter.  For  the  avoidance  of  doubt,  the
+為零對價。
+issuepricemaybedeterminedtobeatnilconsideration.
+有關首次公開發售後股份計劃其他條款的
+For  further  details  of  other  terms  of  the  Post-IPO  Share  進一步詳情，請參閱招股章程附錄四「法定
+Scheme,  please  refer  to  the  section  headed  “Statutory  and  及一般資料－首次公開發售後股份計劃」一
+General  Information  –  Post-IPO  Share  Scheme”  in  Appendix  節。
+IVtotheProspectus.
+二零二六中期報告  古茗控股有限公司  43
+
+=== p45
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+Since  the  Listing  Date  and  up  to  the  date  of  this  report,  no  自上市日期起及直至本報告日期，並無根
+Awards  had  been  granted,  agreed  to  be  granted,  exercised/  據首次公開發售後股份計劃獲授出、同意
+vested  (as  the  case  may  be),  cancelled  or  lapsed  pursuant  to  授出、行使╱歸屬（視乎情況而定）、註銷
+the  Post-IPO  Share  Scheme  and  therefore  the  total  number  或失效的獎勵。因此，於報告期初及期
+of  Shares  available  for  grant  under  the  Scheme  Mandate  末，根據首次公開發售後股份計劃的計劃
+Limit  and  Service  Provider  Sublimit  of  the  Post-IPO  Share  授權限額及服務提供商次限額可授出股份
+Scheme  were  235,631,666  Shares  and  23,563,166  Shares  總數分別為235,631,666股及23,563,166
+respectively  at  the  beginning  and  the  end  of  the  Reporting  股。由於於報告期間並無授出獎勵，故於
+Period.  As  no  Awards  had  been  granted  in  the  Reporting  報告期間根據首次公開發售後股份計劃（即
+Period,  the  number  of  shares  that  may  be  issued  in  respect  本公司唯一的股份計劃）授出的獎勵可能發
+of  Awards  granted  under  the  Post-IPO  Share  Scheme  (being  行的股份數目除以報告期間相關類別已發
+the  only  share  scheme  of  the  Company)  during  the  Reporting  行股份（不包括庫存股）的加權平均數為零。
+Period  divided  by  the  weighted  average  number  of  shares  of
+the  relevant  class  in  issue  (excluding  treasury  shares)  for  the
+ReportingPeriodisnil.
+USE  OF  PROCEEDS  FROM  THE  GLOBAL  全球發售所得款項用途
+OFFERING
+The  Shares  were  listed  on  the  Main  Board  of  the  Stock  Exchange  股份於2025年2月12日在聯交所主板上市。全球發
+on  February  12,  2025.  The  net  proceeds  received  from  the  Global  售所得款項淨額（經計及超額配股權獲部分行使，
+Offering(takingintoaccountthepartialexerciseoftheover-allotment  並扣除本公司就全球發售應付的包銷費用及佣金及
+optionandafterdeductionoftheunderwritingfeesandcommissions  其他估計發售開支）約為19.30億港元。
+and  other  estimated  offering  expenses  payable  by  the  Company  in
+connection  with  the  Global  Offering)  were  approximately  HK$1,930
+million.
+As  of  June  30,  2026,  the  net  proceeds  utilized  was  approximately  截至2026年6月30日，已動用所得款項淨額約為
+HK$566.6millionandtheremainingnetproceedswasapproximately  5.666億港元，餘下所得款項淨額約為13.634  億港
+HK$1,363.4  million.  The  Company  intends  to  continue  to  utilize  the  元。本公司擬於日後繼續將餘下所得款項淨額用作
+remaining  net  proceeds  in  the  future  for  the  purposes  as  set  out  in  招股章程所載用途。下表載列全球發售所得款項淨
+the  Prospectus.  The  table  below  sets  out  the  planned  usage  of  the  額的計劃用途及截至2026年6月30日的實際用途：
+net  proceeds  from  the  Global  Offering  and  actual  usage  up  to  June
+30,2026:
+44  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p46
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+Net  Utilized  Unutilized
+proceeds  amount  amount  Expectedtimelinefor
+fromthe  upto  asof  fullyutilizingthe
+Useofproceeds  Allocation  GlobalOffering  June30,2026  June30,2026  unutilizedamount(1)
+截至2026年  截至2026年
+全球發售  6月30日  6月30日  悉數使用未動用金額的
+所得款項用途  分配  所得款項淨額  已動用金額  未動用金額  預期時間表(1)
+(%)  (HK$inmillion)
+（百萬港元）
+Tostrengthenourinformation  25  482.5  118.4  364.1  ByDecember31,2028
+technologyteamandcontinueto  2028年12月31日前
+digitalizeourbusinessmanagement
+andstoreoperations
+擴充我們的信息技術團隊及
+繼續提升業務管理和門店運營的數字化
+Toenhanceoursupplychaincapabilities  25  482.5  134.5  348.0  ByDecember31,2028
+andimproveoursupplychain  2028年12月31日前
+managementefficiency
+加強我們的供應鏈能力和提升供應鏈
+管理效率
+Tostrengthenourbrandingandconsumer  20  386.0  138.4  247.6  ByDecember31,2028
+engagementeffortsandimplement  2028年12月31日前
+diversifiedapproachestobuildourbrand
+imageandincreaseconsumerawareness
+加強品牌建設和與消費者聯繫以及採取多元
+化方式建立品牌形象及提高消費者認知度
+Torecruitadditionalemployeesfor  10  193.0  53.3  139.7  ByDecember31,2028
+franchiseemanagementaswe  2028年12月31日前
+continuetoexecuteourregional
+densificationstrategy,strengthenour
+supportforfranchiseesandfurther
+fosteraclosefranchiseecommunity
+在我們持續推行地域加密策略的同時新招聘
+僱員負責加盟商管理，加強我們對加盟商
+的支持，並進一步建立緊密的加盟商團體
+二零二六中期報告  古茗控股有限公司  45
+
+=== p47
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+Net  Utilized  Unutilized
+proceeds  amount  amount  Expectedtimelinefor
+fromthe  upto  asof  fullyutilizingthe
+Useofproceeds  Allocation  GlobalOffering  June30,2026  June30,2026  unutilizedamount(1)
+截至2026年  截至2026年
+全球發售  6月30日  6月30日  悉數使用未動用金額的
+所得款項用途  分配  所得款項淨額  已動用金額  未動用金額  預期時間表(1)
+(%)  (HK$inmillion)
+（百萬港元）
+Torecruitexpertsinproductdevelopment  10  193.0  49.5  143.5  ByDecember31,2028
+andenhanceourproductdevelopment  2028年12月31日前
+capabilities
+聘用產品研發方面的專家及提升我們的
+產品研發能力
+Forworkingcapitalandothergeneral  10  193.0  72.5  120.5  ByDecember31,2028
+corporatepurposes  2028年12月31日前
+用作營運資金及其他一般
+企業用途
+Total總計  100%  1,930  566.6  1,363.4
+Notes:  附註：
+(1)  Theexpectedtimelineforutilizationoftheunutilizedproceedsdisclosed  (1)  上文披露的未動用所得款項的預期動用時間表乃基
+aboveisbasedonthebestestimationoftheBoardinaccordancewith  於董事會截至本報告日期根據最新資料作出的最佳
+latestinformationasofthedateofthisreport.  估計。
+(2)  Anydiscrepanciesinthistablebetweenthetotalandsumsofamountsare  (2)  本表中總額與各金額總和之間的任何差異均因約整
+duetorounding.  所致。
+46  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p48
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+DIVIDENDS  股息
+The  Board  did  not  recommend  the  payment  of  any  interim  dividend  董事會不建議派付截至2026年6月30日止六個月的
+forthesixmonthsendedJune30,2026.  任何中期股息。
+For  details  of  the  Group’s  general  dividend  policy,  see  the  section  有關本集團一般股息政策的詳情，請參閱招股章程
+headed“FinancialInformation–Dividends”intheProspectus.  「財務資料－股息」一節。
+審核委員會
+AUDIT  COMMITTEE
+The  Board  has  established  the  Audit  Committee,  which  consists  of  董事會已成立審核委員會，由兩名獨立非執行董事
+卓越先生（審核委員會主席）及李建波先生，以及一
+twoindependentnon-executiveDirectors,Mr.YueZhuo(chairperson
+of  the  Audit  Committee)  and  Mr.  Jianbo  Li,  and  one  non-executive  名非執行董事黃垚鑫先生組成。審核委員會的主
+要職責為檢查、審閱及監督本公司的財務數據及財
+Director,  Mr.  Yaoxin  Huang.  The  primary  responsibilities  of  the  Audit
+Committee  are  to  inspect,  review  and  supervise  financial  data  and  務數據的申報程序。審核委員會已審閱本集團截至
+2026年6月30日止六個月的未經審核簡明綜合中期
+reporting  process  for  financial  data  of  the  Company.  The  Audit
+Committee  has  reviewed  the  unaudited  condensed  consolidated  業績，並確認已遵守適用的會計原則、準則及規
+定，且已作出充分披露。
+interim  results  of  the  Group  for  the  six  months  ended  June  30,  2026
+and  confirmed  that  the  applicable  accounting  principles,  standards
+and  requirements  have  been  complied  with,  and  that  adequate
+disclosureshavebeenmade.
+截至2026年6月30日止六個月的中期業績未經審
+The  interim  results  for  the  six  months  ended  June  30,  2026
+are  unaudited,  but  have  been  reviewed  by  Ernst  &  Young,  the  核，但已由本公司獨立核數師安永會計師事務所
+根據香港會計師公會頒佈的香港審閱工作準則第
+independent  auditors  of  the  Company,  in  accordance  with  Hong
+Kong  Standard  on  Review  Engagements  2410  Review  of  Interim  2410號由實體的獨立核數師執行中期財務資料審
+閱進行審閱。
+Financial  Information  Performed  by  the  Independent  Auditor  of
+the  Entity  as  issued  by  the  Hong  Kong  Institute  of  Certified  Public
+Accountants.
+二零二六中期報告  古茗控股有限公司  47
+
+=== p49
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+COMPLIANCE  WITH  THE  CORPORATE  遵守企業管治守則
+GOVERNANCE  CODE
+The  Company’s  corporate  governance  practices  are  based  on  the  本公司的企業管治常規以企業管治守則所載的原則
+principlesandcodeprovisionsassetoutintheCGCode.  及守則條文為基礎。
+The  Board  is  of  the  view  that  the  Company  has  complied  with  all
+董事會認為，截至2026年6月30日止六個月，本公
+applicablecodeprovisionsassetoutinPart2oftheCGCodeforthe  司已遵守企業管治守則第二部分所載所有適用守則
+sixmonthsendedJune30,2026,exceptfordeviationfromthecode
+條文，惟偏離企業管治守則的守則條文第C.2.1條
+provisionC.2.1oftheCGCodeconcerningtheseparationoftheroles  有關區分主席及首席執行官的角色。企業管治守則
+of  chairman  and  chief  executive  officer.  Code  provision  C.2.1  of  the
+的守則條文第C.2.1條列出，主席與行政總裁的角
+CGCodestatesthattherolesofchairmanandchiefexecutiveshould  色應有區分，且不應由一人同時兼任。主席與行政
+beseparateandshouldnotbeperformedbythesameindividual.The
+總裁之間職責之分工應清楚界定並以書面列載。本
+division  of  responsibilities  between  the  chairman  and  chief  executive  公司已委任王雲安先生擔任本公司主席兼首席執行
+should  be  clearly  established  and  set  out  in  writing.  The  Company
+官。董事會認為，由同一人兼任主席及首席執行官
+has  appointed  Mr.  Yun’an  Wang  to  serve  as  both  the  chairman  and  的職位有利於使本集團內部有統一的領導權，以為
+the  chief  executive  officer  of  the  Company.  The  Board  believes  that
+本集團提供更有效及高效的整體戰略規劃。董事會
+vesting  the  roles  of  both  chairman  and  chief  executive  officer  in  the  認為，目前安排的權力及權限平衡並不會受到損
+same  person  has  the  benefit  of  ensuring  consistent  leadership  within
+害，且此架構將使本公司能夠迅速有效地制定及執
+the  Group  and  enables  more  effective  and  efficient  overall  strategic  行決策。董事會將綜合考慮本集團的整體情況持續
+planning  for  the  Group.  The  Board  considers  that  the  balance  of
+檢討，考慮適時劃分本公司董事會主席與首席執行
+powerandauthorityforthepresentarrangementwillnotbeimpaired  官的職位。
+and  this  structure  will  enable  the  Company  to  make  and  implement
+decisions  promptly  and  effectively.  The  Board  will  continue  to  review
+andconsidersplittingtherolesofchairmanoftheBoardandthechief
+executive  officer  of  the  Company  if  and  when  it  is  appropriate  taking
+intoaccountthecircumstancesoftheGroupasawhole.
+The  Board  will  periodically  review  and  enhance  its  corporate  董事會將定期審閱及加強其企業管治常規，以確保
+governancepracticestoensurethattheCompanycontinuestomeet
+本公司繼續符合企業管治守則的規定。
+therequirementsoftheCGCode.
+COMPLIANCE  WITH  THE  MODEL  CODE  FOR  遵守董事進行證券交易的標準守則
+SECURITIES  TRANSACTIONS  BY  DIRECTORS
+The  Company  has  adopted  the  Model  Code  as  its  own  code  of  本公司已採納標準守則，作為其本身就其董事及可
+conduct  regarding  the  transactions  of  securities  of  the  Company  by  能掌握本公司內幕消息的相關僱員進行本公司證券
+its  Directors  and  the  relevant  employees  who  would  likely  possess  交易的行為守則。本公司已向全體董事作出具體查
+inside  information  of  the  Company.  Specific  enquiry  has  been  詢，彼等均已確認截至2026年6月30日止六個月，
+made  to  all  Directors  and  all  of  them  have  confirmed  that  they  have  彼等已遵守標準守則。
+complied  with  the  Model  Code  for  the  six  months  ended  June  30,
+2026.
+48  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p50
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+EVENTS  AFTER  THE  REPORTING  PERIOD  報告期間後事項
+On  June  23,  2026  (after  trading  hours),  the  Company  (as  guarantor)  於2026年6月23日（交易時段結束後），本公司
+and  Guming  International  (BVI)  Limited,  a  wholly-owned  subsidiary  of  （作為擔保人）及本公司之全資附屬公司Guming
+the  Company  (the  “Issuer”),  entered  into  a  subscription  agreement  International  (BVI)  Limited（「發行人」）與高盛（亞洲）
+with  Goldman  Sachs  (Asia)  L.L.C.  (the  “Manager”),  pursuant  to  有限責任公司（「經辦人」）訂立認購協議，據此，發
+which  the  Issuer  has  conditionally  agreed  to  issue  the  Hong  Kong  行人有條件地同意向經辦人或按其指示發行本金
+dollar  denominated  zero-coupon  guaranteed  convertible  bonds  in  總額為19.60億港元（相當於2.50億美元）的2027年
+an  aggregate  principal  amount  of  HK$1,960  million  (equivalent  of  到期的港元計值零息擔保可換股債券（「債券」），經
+USD250  million)  due  2027  (the  “Bonds”)  to  the  Manager  or  as  it  辦人有條件地同意認購及支付，或促使認購及支付
+may  direct,  the  Manager  has  conditionally  agreed  to  subscribe  and  本金總額為19.60億港元（相當於2.50億美元）的債
+pay  for,  or  to  procure  subscriptions  and  payment  for  the  Bonds  in  券，而本公司已同意無條件及不可撤銷地擔保發行
+the  aggregate  principal  amount  of  HK$1,960  million  (equivalent  of  人根據債券及構成債券的信託契據應付的所有款項
+USD250million)andtheCompanyhasagreedtounconditionallyand  之到期支付，惟須遵守認購協議所載的若干條件。
+irrevocably  guarantee  the  due  payment  of  all  sums  expressed  to  be
+payablebytheIssuerundertheBondsandthetrustdeedconstituting
+the  Bonds,  subject  to  certain  conditions  set  out  in  the  subscription
+agreement.
+On  July  2,  2026,  all  conditions  precedent  to  the  issue  of  the  Bonds  於2026年7月2日，認購協議所載債券發行的所有
+as  set  out  in  the  subscription  agreement  had  been  satisfied,  and  the
+先決條件均已達成，債券的認購及發行已完成。於
+subscription  and  issuance  of  the  Bonds  was  completed.  On  July  6,  2026年7月6日，債券獲准於維也納證券交易所營
+2026,  the  Bonds  were  admitted  to  trading  and  listing  on  the  Vienna
+運的Vienna  MTF上市及買賣，並於2026年7月8日
+MTF  operated  by  the  Vienna  Stock  Exchange,  effective  from  July  8,  生效。
+2026.
+The  issue  price  of  the  Bonds  was  101%  of  the  aggregate  principal  債券的發行價為債券本金總額的101%，而債券每
+amount  of  the  Bonds  and  the  Bonds  were  in  the  denomination
+張面值為2,000,000港元，超出部分為1,000,000港
+of  HK$2,000,000  each  and  integral  multiples  of  HK$1,000,000  in  元的整數倍。初始轉換價為23.54港元，較於2026
+excessthereof.TheinitialconversionpriceisHK$23.54,representing
+年6月23日（即認購協議日期）在聯交所所報收市價
+a  premium  of  approximately  15.5%  to  the  closing  price  of  HK$20.38  每股20.38港元溢價約15.5%。債券已發售及出售
+per  Share  as  quoted  on  the  Stock  Exchange  on  June  23,  2026,
+予不少於六名獨立承配人（均為專業投資者）。董事
+being  the  date  of  the  subscription  agreement.  The  Bonds  have  been  會認為，發售債券為本集團提供籌集額外資金以支
+offered  and  sold  to  not  less  than  six  independent  placees  (who  are
+持其戰略發展的機會。因此，董事會認為發售債券
+professional  investors).  The  Board  considers  that  the  Bonds  offering  符合本公司及股東的整體利益。
+represents  an  opportunity  for  the  Group  to  raise  additional  capital  to
+support  its  strategic  development.  Accordingly,  the  Board  is  of  the
+view  that  the  Bonds  offering  is  in  the  interests  of  the  Company  and
+theShareholdersasawhole.
+二零二六中期報告  古茗控股有限公司  49
+
+=== p51
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+AssumingfullconversionoftheBondsattheinitialconversionpriceof  假設按初始轉換價每股23.54港元悉數轉換債券，
+HK$23.54perShare,theBondswillbeconvertibleintoapproximately  則債券將可轉換為約83,262,531股股份（總面值為
+83,262,531Shares(withaggregatenominalvalueofUS$832.62531).  832.62531美元）。債券所得款項淨額（經扣除相關
+The  net  proceeds  from  the  Bonds  (after  the  deduction  of  the  related  開支後）約為19.625億港元，按初始換股價計算相
+expenses)  were  approximately  HK$1,962.5  million,  representing  a  當於每股約23.57港元的淨發行價。本集團擬將債
+net  issue  price  of  approximately  HK$23.57  per  Share  based  on  the  券發售的所得款項淨額用作以下用途：(i)約20%的
+initial  conversion  price.  The  Group  intends  to  use  the  net  proceeds  所得款項淨額（相當於約3.925億港元）用於在中國
+from  the  Bonds  offering  as  follows:  (i)  procurement  of  raw  materials  及海外地區採購原材料（如鮮果、果汁、咖啡豆）及
+such  as  fresh  fruit,  fruit  juice,  coffee  beans,  and  procurement  of  設備（如咖啡機等）；(ii)約30%的所得款項淨額（相
+equipment  such  as  coffee  machines,  etc.,  in  China  and  overseas  當於約5.888億港元）用於優化資本結構，包括為現
+regions  with  approximately  20%  of  the  net  proceeds  (equivalent  to  有計息銀行及其他借款進行再融資（包括償還本金
+approximatelyHK$392.5million),(ii)enhancementofcapitalstructure  及支付利息），以及約40%的所得款項淨額（相當於
+by,  refinancing  existing  interest  bearing  bank  and  other  borrowings  約7.850億港元）用於回購股份（包括為同步進行的
+(including  repayment  of  principal  and  payment  of  interest)  with  股份回購提供資金）；(iii)約5%的所得款項淨額（相
+approximately  30%  of  the  net  proceeds  (equivalent  to  approximately  當於約9,810萬港元）用於投資研發，以進一步加強
+HK$588.8  million),  and  repurchasing  Shares  (including  funding  of  技術及數字化業務管理與門店運營；及(iv)約5%的
+the  concurrent  Share  repurchase)  with  approximately  40%  of  the  net  所得款項淨額（相當於約9,810萬港元）用於海外擴
+proceeds(equivalenttoapproximatelyHK$785.0million),(iii)investing  張及一般企業用途。
+in  research  and  development  to  further  strengthen  the  technologies
+and  digitalize  business  management  and  store  operations  with
+approximately  5%  of  the  net  proceeds  (equivalent  to  approximately
+HK$98.1  million),  and  (iv)  overseas  expansion  and  general  corporate
+purposes  with  approximately  5%  of  the  net  proceeds  (equivalent  to
+approximatelyHK$98.1million).
+TheGroupintendstoapplythenetproceedsfromtheBondsoffering  本集團擬將債券發售所得款項淨額用於與全球發售
+to  different  areas  from  those  of  the  Global  Offering  including,  but  不同的領域，包括但不限於採購原材料和設備及優
+not  limited  to,  procurement  of  raw  materials  and  equipment  and  化資本結構，合共約90%的債券發售所得款項淨額
+enhancementofcapitalstructure,towhichintotalapproximately90%  將分配至該等領域。餘下所得款項淨額將分配至新
+of  the  net  proceeds  from  the  Bonds  offering  will  be  allocated.  The  興AI驅動工具，以幫助進一步精簡加盟商及門店管
+remaining  net  proceeds  will  be  allocated  to  emerging  AI-driven  tools  理流程，並進一步實現門店營運自動化，以及進行
+which  help  to  further  streamline  franchisee  and  store  management  預測分析，以物色門店擴張的最佳位置及預測消費
+andfurtherautomatestoreoperations,aswellaspredictiveanalytics  者偏好，從而使本集團能夠開發最契合消費者口味
+tomapthebestlocationsforstoreexpansionandforecastconsumer  趨勢的產品，而該等所得款項的擬定用途亦有別於
+preferences,whichwouldinturnallowtheGrouptodevelopproducts  全球發售時擬作的研發相關用途。
+best  tailored  to  the  trends  of  consumer  taste,  and  such  intended
+use  of  proceeds  is  also  distinct  from  the  research  and  development-
+relatedpurposescontemplatedatthetimeoftheGlobalOffering.
+50  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p52
+CorporateGovernanceandOtherInformation
+企業管治及其他資料
+TheGroupexpectsthatthenetproceedsfromtheBondsofferingwill  本集團預期債券發售所得款項淨額將於2027年6月
+be  fully  utilized  by  June  30,  2027.  Such  expectations  are  based  on  30日前悉數動用。該等預期乃基於本集團目前可
+theinformationcurrentlyavailabletotheGroupandmaybeadjusted  獲得的資料，並可能根據本集團的實際發展及經營
+accordingtotheGroup’sactualdevelopmentandoperationalneeds.  需要作出調整。截至本報告日期，約12.350億港
+As  of  the  date  of  this  report,  approximately  HK$1,235.0  million  of  元的所得款項淨額已動用，餘下所得款項尚未動
+the  net  proceeds  has  been  utilized  while  the  remaining  proceeds  用。所得款項淨額已並將按照本公司先前披露的擬
+remain  unutilized.  The  net  proceeds  has  been  and  will  be  used  in  定用途使用，而本公司將根據上市規則的規定作出
+accordance  with  the  intended  purposes  previously  disclosed  by  the  進一步更新。
+Company,andtheCompanywillprovidefurtherupdateaccordingto
+therequirementsoftheListingRules.
+In  connection  with  the  Bonds  offering,  the  Company  completed  the  就債券發售而言，本公司根據一項同步股份回購，
+repurchase  of  34,000,400  Shares  at  a  price  of  HK$20.38  per  Share  以每股20.38港元的價格完成回購34,000,400股股
+pursuant  to  a  concurrent  share  repurchase  to  facilitate  hedging  份，以促進與債券有關的對沖安排、支持債券發售
+arrangements  in  connection  with  the  Bonds,  support  execution  of  的執行，並減輕對股份市價的負面影響，而該等回
+the  Bonds  offering  and  mitigate  negative  impact  on  the  market  price  購股份已予註銷。該同步股份回購乃由同步delta
+of  the  Shares,  and  such  repurchased  Shares  have  been  cancelled.  配售促成，據此，經辦人促成有意通過有擔保賣空
+The  concurrent  share  repurchase  was  facilitated  by  a  concurrent  出售現有股份的專業投資者出售有關股份。有關債
+delta  placement  whereby  the  Manager  facilitated  sales  of  existing  券發售及同步股份回購的進一步詳情，請參閱本公
+Shares  by  professional  investors  who  wished  to  sell  such  Shares  司日期為2026年6月23日、2026年6月24日及2026
+in  covered  short  sales.  For  further  details  of  the  Bonds  offering  and  年7月2日的公告。
+concurrent  share  repurchase,  please  refer  to  the  announcements  of
+theCompanydatedJune23,2026,June24,2026andJuly2,2026.
+Saveasdisclosedabove,noimportanteventaffectingtheGrouphas  除上文所披露者外，自報告期末及直至本報告日
+occurredsincetheendoftheReportingPeriodanduptothedateof  期，概無發生對本集團有影響的重大事件。
+thisreport.
+ByOrderoftheBoard
+承董事會命
+GumingHoldingsLimited  古茗控股有限公司
+古茗控股有限公司
+Mr.Yun’anWang  董事會主席
+ChairmanoftheBoard  王雲安先生
+August26,2026  2026年8月26日
+二零二六中期報告  古茗控股有限公司  51
+
+=== p53
+IndependentReviewReport
+獨立核數師報告
+TotheshareholdersofGumingHoldingsLimited  致古茗控股有限公司股東
+(IncorporatedintheCaymanIslandswithlimitedliability)  （於開曼群島註冊成立的有限公司）
+INTRODUCTION  引言
+我們已審閱第54至94頁所載中期財務資料，包括
+We  have  reviewed  the  interim  financial  information  set  out  on  pages
+54  to  94,  which  comprises  the  condensed  consolidated  statement  古茗控股有限公司（「貴公司」）及其附屬公司（統稱
+為「貴集團」）的於2026年6月30日的簡明綜合財務
+of  financial  position  of  Guming  Holdings  Limited  (the  “Company”)
+and  its  subsidiaries  (together,  the  “Group”)  as  at  30  June  2026  狀況表與截至該日止六個月的相關簡明綜合損益
+表、全面收益表、權益變動表及現金流量表以及解
+and  the  related  condensed  consolidated  statement  of  profit  or  loss,
+comprehensive  income,  changes  in  equity  and  cash  flows  for  the  釋附註。香港聯合交易所有限公司證券上市規則規
+定，編製中期財務資料報告須符合當中相關條文及
+six-month  period  then  ended,  and  explanatory  notes.  The  Rules
+Governing  the  Listing  of  Securities  on  The  Stock  Exchange  of  Hong  國際會計準則理事會（「國際會計準則理事會」）頒佈
+的國際會計準則第34號中期財務報告（「國際會計
+Kong  Limited  require  the  preparation  of  a  report  on  interim  financial
+information  to  be  in  compliance  with  the  relevant  provisions  thereof  準則第34號」）。  貴公司董事負責根據國際會計準
+則第34號編製及呈列本中期財務資料。我們的責
+andInternationalAccountingStandard34InterimFinancialReporting
+(“IAS  34”)  as  issued  by  the  International  Accounting  Standards  任是在審閱的基礎上對本中期財務資料發表結論，
+再根據協定的委聘條款僅向  閣下整體報告，除此
+Board(“IASB”).ThedirectorsoftheCompanyareresponsibleforthe
+preparation  and  presentation  of  this  interim  financial  information  in  之外別無其他目的。我們不會就本報告的內容對任
+何其他人士負責或承擔責任。
+accordancewithIAS34.Ourresponsibilityistoexpressaconclusion
+on  this  interim  financial  information  based  on  our  review.  Our  report
+is  made  solely  to  you,  as  a  body,  in  accordance  with  our  agreed
+terms  of  engagement,  and  for  no  other  purpose.  We  do  not  assume
+responsibility  towards  or  accept  liability  to  any  other  person  for  the
+contentsofthisreport.
+審閱範圍
+SCOPE  OF  REVIEW
+我們已根據香港會計師公會（「香港會計師公會」）頒
+We  conducted  our  review  in  accordance  with  Hong  Kong  Standard
+佈的《香港審閱工作準則》第2410號實體之獨立核
+onReviewEngagements2410ReviewofInterimFinancialInformation
+數師對中期財務資料之審閱進行審閱。中期財務資
+Performed  by  the  Independent  Auditor  of  the  Entity  as  issued  by  the
+料的審閱工作包括向主要負責財務會計事項人員作
+Hong  Kong  Institute  of  Certified  Public  Accountants  (“HKICPA”).  A
+出詢問，並實施分析和其他審閱程序。由於審閱的
+review  of  interim  financial  information  consists  of  making  inquiries,
+範圍遠較按香港審計準則進行審核的範圍小，故無
+primarilyofpersonsresponsibleforfinancialandaccountingmatters,
+法保證我們會注意到在審核中可能會發現的所有重
+and  applying  analytical  and  other  review  procedures.  A  review  is
+大事項。因此，我們不會發表審核意見。
+substantially  less  in  scope  than  an  audit  conducted  in  accordance
+with  Hong  Kong  Standards  on  Auditing  and  consequently  does  not
+enable  us  to  obtain  assurance  that  we  would  become  aware  of  all
+significant  matters  that  might  be  identified  in  an  audit.  Accordingly,
+wedonotexpressanauditopinion.
+52  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p54
+IndependentReviewReport
+獨立核數師報告
+CONCLUSION  結論
+Basedonourreview,nothinghascometoourattentionthatcausesus  根據我們的審閱，我們並未發現任何事項致使我們
+to  believe  that  the  interim  financial  information  is  not  prepared,  in  all  相信中期財務資料在所有重大方面未按照國際會計
+materialrespects,inaccordancewithIAS34.  準則第34號編製。
+Ernst&Young
+安永會計師事務所
+CertifiedPublicAccountants  執業會計師
+HongKong  香港
+26August2026  2026年8月26日
+二零二六中期報告  古茗控股有限公司  53
+
+=== p55
+InterimCondensedConsolidatedStatementofProfitorLoss
+中期簡明綜合損益表
+Forthesixmonthsended30June2026截至2026年6月30日止六個月
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+Notes  RMB’000  RMB’000
+附註  人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+REVENUE  收入  4  7,470,015  5,662,904
+Costofsales  銷售成本  (4,977,474)  (3,876,936)
+Grossprofit  毛利  2,492,541  1,785,968
+Otherincomeandgains  其他收入及收益  4  319,135  171,345
+Sellinganddistributionexpenses  銷售及分銷開支  (377,607)  (312,479)
+Administrativeexpenses  行政開支  (208,296)  (185,285)
+Researchanddevelopmentexpenses  研發開支  (123,606)  (112,811)
+Otherexpenses  其他開支  (86,747)  (4,433)
+OPERATINGPROFIT  經營利潤  2,015,420  1,342,305
+Financecosts  財務費用  (71,435)  (19,441)
+Fairvaluechangesoffinancialliabilities  以公允價值計量且其變動計入
+atfairvaluethroughprofitorloss  當期損益的金融負債的
+公允價值變動  –  556,904
+PROFITBEFORETAX  除稅前利潤  5  1,943,985  1,879,768
+Incometaxexpense  所得稅費用  6  (375,782)  (253,300)
+PROFITFORTHEPERIOD  期內利潤  1,568,203  1,626,468
+Attributableto:  以下各項應佔：
+Ownersoftheparent  母公司擁有人  1,570,785  1,625,473
+Non-controllinginterests  非控股權益  (2,582)  995
+1,568,203  1,626,468
+EARNINGSPERSHAREATTRIBUTABLE  母公司普通權益持有人應佔
+TOORDINARYEQUITYHOLDERSOF  每股盈利
+THEPARENT
+Basic(RMB)  基本（人民幣元）  8  0.66  0.72
+Diluted(RMB)  攤薄（人民幣元）  8  0.66  0.46
+54  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p56
+InterimCondensedConsolidatedStatementof
+ComprehensiveIncome
+中期簡明綜合全面收益表
+Forthesixmonthsended30June2026截至2026年6月30日止六個月
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+PROFITFORTHEPERIOD  期內利潤  1,568,203  1,626,468
+OTHERCOMPREHENSIVEINCOME  其他全面收益
+Othercomprehensiveincome/(loss)that  於後續期間可能重新分類至損益的
+maybereclassifiedtoprofitorlossin  其他全面收益╱（虧損）：
+subsequentperiods:
+Exchangedifferencesontranslationof  換算海外業務產生的匯兌差額
+foreignoperations  (71,825)  329
+Netothercomprehensiveincome/(loss)  於後續期間可能重新分類至損益的
+thatmaybereclassifiedtoprofitorloss  其他全面收益╱（虧損）淨額
+insubsequentperiods  (71,825)  329
+Othercomprehensiveincome/(loss)  於後續期間不會重新分類至損益的
+thatwillnotbereclassifiedtoprofitor  其他全面收益╱（虧損）：
+lossinsubsequentperiods:
+Equityinvestmentdesignatedatfairvalue  以公允價值計量且其變動計入
+throughothercomprehensiveincome:  其他全面收益的股權投資：
+Changeinfairvalue  公允價值變動  13,404  (24,244)
+Incometaxeffect  所得稅影響  (2,212)  4,001
+Netothercomprehensiveincome/(loss)that  於後續期間不會重新分類至損益的
+willnotbereclassifiedtoprofitorlossin  其他全面收益╱（虧損）淨額
+subsequentperiods  11,192  (20,243)
+OTHERCOMPREHENSIVELOSS  期內其他全面虧損（扣除稅項）
+FORTHEPERIOD,NETOFTAX  (60,633)  (19,914)
+TOTALCOMPREHENSIVEINCOME  期內全面收益總額
+FORTHEPERIOD  1,507,570  1,606,554
+Attributableto:  以下各項應佔：
+Ownersoftheparent  母公司擁有人  1,510,152  1,605,559
+Non-controllinginterests  非控股權益  (2,582)  995
+1,507,570  1,606,554
+二零二六中期報告  古茗控股有限公司  55
+
+=== p57
+InterimCondensedConsolidatedStatementof
+FinancialPosition
+中期簡明綜合財務狀況表
+30June20262026年6月30日
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+Notes  RMB’000  RMB’000
+附註  人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+NON-CURRENTASSETS  非流動資產
+Property,plantandequipment  物業、廠房及設備  9  1,070,142  1,005,231
+Right-of-useassets  使用權資產  664,129  167,161
+Otherintangibleassets  其他無形資產  528  636
+Equityinvestmentdesignatedatfairvalue
+以公允價值計量且其變動計入
+throughothercomprehensiveincome  其他全面收益的股權投資  254,173  240,769
+Othernon-currentassets  其他非流動資產  20,996  32,600
+Deferredtaxassets  遞延稅項資產  61,214  53,761
+Long-termtradereceivables  長期貿易應收款項  10  83,092  164,141
+Contractassets  合約資產  6,394  12,165
+Long-termbankdeposits  長期銀行存款  14  360,452  411,860
+Totalnon-currentassets  非流動資產總值  2,521,120  2,088,324
+CURRENTASSETS
+流動資產
+Inventories  存貨  11  1,113,365  1,300,023
+Tradereceivables  貿易應收款項  12  631,816  587,990
+Contractassets  合約資產  113,257  133,631
+Prepayments,otherreceivablesand  預付款項、其他應收款項及
+otherassets  其他資產  13  330,826  390,631
+Financialassetsatfairvaluethrough  以公允價值計量且其變動計入
+profitorloss  當期損益的金融資產  953,529  1,347,282
+Restrictedcash  14  6,525,460  6,481,855
+受限制現金
+Cashandbankbalances  現金及銀行結餘  14  3,295,409  4,320,595
+Totalcurrentassets  流動資產總值  12,963,662  14,562,007
+CURRENTLIABILITIES  流動負債
+Tradepayables  貿易應付款項  15  964,006  992,105
+Otherpayablesandaccruals  其他應付款項及應計費用  16  1,949,203  2,827,832
+Taxpayables  應付稅項  359,022  293,098
+Contractliabilities  合約負債  40,555  47,822
+Interest-bearingbankborrowings  5,639,736  6,322,423
+計息銀行借款
+Leaseliabilities  租賃負債  41,296  28,682
+Totalcurrentliabilities  流動負債總額  8,993,818  10,511,962
+NETCURRENTASSETS  流動資產淨值  3,969,844  4,050,045
+TOTALASSETSLESSCURRENT  總資產減流動負債
+LIABILITIES  6,490,964  6,138,369
+56  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p58
+InterimCondensedConsolidatedStatementofFinancialPosition
+中期簡明綜合財務狀況表
+30June20262026年6月30日
+30June
+31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+Note  RMB’000  RMB’000
+附註  人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+NON-CURRENTLIABILITIES  非流動負債
+Deferredtaxliabilities  遞延稅項負債  99,137  95,280
+Contractliabilities  合約負債  4,517  11,133
+Interest-bearingbankborrowings  計息銀行借款  –  139,349
+Deferredincome  遞延收入  22,987  21,349
+Leaseliabilities  租賃負債  50,711  29,003
+Totalnon-currentliabilities  非流動負債總額  177,352  296,114
+NETASSETS  資產淨值  6,313,612  5,842,255
+EQUITY  權益
+Equityattributabletoowners  母公司擁有人應佔權益
+oftheparent
+Sharecapital  股本  17  162  162
+Reserves  儲備  6,299,843  5,823,667
+6,300,005  5,823,829
+Non-controllinginterests  非控股權益  13,607  18,426
+TOTALEQUITY  權益總額  6,313,612  5,842,255
+二零二六中期報告  古茗控股有限公司  57
+
+=== p59
+InterimCondensedConsolidatedStatementof
+ChangesinEquity
+中期簡明綜合權益變動表
+Forthesixmonthsended30June2026截至2026年6月30日止六個月
+Attributabletoownersoftheparent
+母公司擁有人應佔
+Fairvalue
+reserveof
+financial
+assetsat
+fairvalue
+Statutory  throughother  Exchange  Non-
+Share  Capital  surplus  comprehensive  fluctuation  Retained  controlling  Total
+capital
+reserve  reserve  income  reserve  earnings  Subtotal  interests  equity
+以公允價值
+計量且其變動
+計入其他
+全面收益的
+金融資產的
+股本  資本儲備  法定盈餘儲備  公允價值儲備  匯兌波動儲備  保留盈利  小計  非控股權益  權益總額
+RMB’000  RMB’000  RMB’000  RMB’000  RMB’000  RMB’000  RMB’000  RMB’000  RMB’000
+人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)
+（未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）
+At1January2026  於2026年1月1日  162  2,485,111  352,482  (5,620)  (10,695)  3,002,389  5,823,829  18,426  5,842,255
+期內利潤
+Profitfortheperiod  –  –  –  –  –  1,570,785  1,570,785  (2,582)  1,568,203
+Othercomprehensiveincome  期內其他全面收益：
+fortheperiod:
+Changeinfairvalueofequity  以公允價值計量且其變動
+計入其他全面收益的股
+investmentatfairvalue
+throughothercomprehensive  權投資的公允價值變動
+income,netoftax  （扣除稅項）  –  –  –  11,192  –  –  11,192  –  11,192
+Exchangedifferenceson  換算海外業務產生的匯兌
+差額
+translationofforeign
+operations  –  –  –  –  (71,825)  –  (71,825)  –  (71,825)
+期內全面收益總額
+Totalcomprehensiveincome
+fortheperiod  –  –  –  11,192  (71,825)  1,570,785  1,510,152  (2,582)  1,507,570
+Dividenddeclared(note7)  宣派股息（附註7）
+–  –  –  –  –  (1,033,976)  (1,033,976)  (2,308)  (1,036,284)
+Capitalcontributionfrom  非控股權益出資
+non-controllinginterests  –  –  –  –  –  –  –  3,000  3,000
+Capitalreductionfrom  非控股權益減資
+non-controllinginterests
+–  –  –  –  –  –  –  (2,929)  (2,929)
+Transferfromretainedearnings  轉撥自保留盈利  –  –  22,140  –  –  (22,140)  –  –  –
+At30June2026  於2026年6月30日
+162  2,485,111  374,622  5,572  (82,520)  3,517,058  6,300,005  13,607  6,313,612
+58  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p60
+InterimCondensedConsolidatedStatementofChangesinEquity
+中期簡明綜合權益變動表
+Forthesixmonthsended30June2026截至2026年6月30日止六個月
+Attributabletoownersoftheparent
+母公司擁有人應佔
+Fairvalue
+reserveof
+financial
+assetsat
+fairvalue
+Statutory  throughother  Exchange  Non-
+Share  Capital  surplus  comprehensive  fluctuation  Retained  controlling
+capital  reserve  reserve  income  reserve  earnings  Subtotal  interests  Totalequity
+以公允價值
+計量且其變動
+計入其他
+全面收益的
+金融資產的
+股本  資本儲備  法定盈餘儲備  公允價值儲備  匯兌波動儲備  保留盈利  小計  非控股權益  權益總額
+RMB’000  RMB’000  RMB’000  RMB’000  RMB’000  RMB’000  RMB’000  RMB’000  RMB’000
+人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)  (Unaudited)
+（未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）  （未經審核）
+At1January2025  於2025年1月1日  127  475,128  282,525  8,793  (3,508)  1,303,228  2,066,293  45,725  2,112,018
+Profitfortheperiod  期內利潤  –  –  –  –  –  1,625,473  1,625,473  995  1,626,468
+Othercomprehensiveincome  期內其他全面收益：
+fortheperiod:
+Changeinfairvalueof  以公允價值計量且其變動
+equityinvestmentat  計入其他全面收益的股
+fairvaluethroughother  權投資的公允價值變動
+comprehensiveincome,  （扣除稅項）
+netoftax  –  –  –  (20,243)  –  –  (20,243)  –  (20,243)
+Exchangedifferenceson  換算海外業務產生的匯兌
+translationofforeign  差額
+operations  –  –  –  –  329  –  329  –  329
+Totalcomprehensiveincome  期內全面收益總額
+fortheperiod  –  –  –  (20,243)  329  1,625,473  1,605,559  995  1,606,554
+Issuanceofnewsharesuponthe  於首次公開發售（「首次公開
+initialpublicoffering(the“IPO”)  發售」）時發行新股份及超額
+andthepartialexercise  配股權獲部分行使
+oftheover-allotmentoption  15  1,795,491  –  –  –  –  1,795,506  –  1,795,506
+Conversionofconvertible  於首次公開發售時將可轉換
+redeemablepreferredshares  可贖回優先股轉換為普通股
+intoordinarysharesupon
+theIPO  20  2,624,739  –  –  –  –  2,624,759  –  2,624,759
+Dividenddeclared(note7)  宣派股息（附註7）  –  (400,000)  –  –  –  (1,340,000)  (1,740,000)  (33,000)  (1,773,000)
+Capitalreductionrepaidto  向非控股權益償還的減資
+non-controllinginterests  –  –  –  –  –  –  –  (670)  (670)
+Transferfromretainedearnings  轉撥自保留盈利  –  –  6,372  –  –  (6,372)  –  –  –
+At30June2025  於2025年6月30日  162  4,495,358  288,897  (11,450)  (3,179)  1,582,329  6,352,117  13,050  6,365,167
+二零二六中期報告  古茗控股有限公司  59
+
+=== p61
+InterimCondensedConsolidatedStatementofCashFlows
+中期簡明綜合現金流量表
+Forthesixmonthsended30June2026截至2026年6月30日止六個月
+Sixmonthsended30June
+截至6月30日止六個月
+2026
+2025
+Notes  RMB’000  RMB’000
+附註  人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+CASHFLOWSFROMOPERATING  經營活動產生的現金流量
+ACTIVITIES
+Profitbeforetax  除稅前利潤  1,943,985  1,879,768
+Adjustmentsfor:  就以下各項作出調整：
+Depreciationofproperty,  物業、廠房及設備折舊
+plantandequipment  5  53,842  54,166
+Depreciationofright-of-useassets  使用權資產折舊  5  29,352  28,515
+Amortisationofotherintangibleassets  其他無形資產攤銷  5  108  108
+Amortisationofdeferredincome  遞延收入攤銷  4  (608)  (306)
+Losses/(gains)ondisposalofitemsof  出售物業、廠房及設備項目的
+property,plantandequipment  虧損╱（收益）  9  (1,556)  1,681
+Fairvaluechangesoffinancialassets  以公允價值計量且其變動計入
+atfairvaluethroughprofitorloss  當期損益的金融資產的公允
+價值變動  4  (39,558)  (15,593)
+Fairvaluechangesoffinancialliabilities  以公允價值計量且其變動計入
+atfairvaluethroughprofitorloss  當期損益的金融負債的公允
+價值變動  5  –  (556,904)
+Interestincome  利息收入  4  (158,957)  (61,274)
+Imputedinterestforlong-termtrade  長期貿易應收款項及合約資產
+receivablesandnon-currentportion  非流動部分的估算利息
+ofcontractassets  4  (9,895)  (6,091)
+Financecosts  財務費用  71,435  19,441
+Foreignexchangedifferences,net  匯兌差額淨額  5  84,721  (7,358)
+1,972,869  1,336,153
+Decrease/(increase)inlong-termtrade  長期貿易應收款項減少╱
+receivables  （增加）  89,931  (32,986)
+Decreaseininventories  存貨減少  186,658  54,635
+Increaseintradereceivables  貿易應收款項增加  (43,826)  (106,472)
+Decrease/(increase)incontractassets  合約資產減少╱（增加）  27,158  (49,300)
+Decreaseinprepayments,otherreceivables  預付款項、其他應收款項及
+andotherassets  其他資產減少  59,805  86,942
+Increase/(decrease)intradepayables  貿易應付款項增加╱（減少）  (28,099)  160,610
+Increaseinotherpayablesandaccruals  其他應付款項及應計費用增加  126,723  71,709
+Decreaseincontractliabilities  合約負債減少  (13,883)  (16,939)
+Cashgeneratedfromoperations  經營活動產生的現金  2,377,336  1,504,352
+Incometaxpaid  已付所得稅  (315,666)  (164,208)
+Netcashflowsgeneratedfrom  經營活動產生的現金流量淨額
+operatingactivities  2,061,670  1,340,144
+60  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p62
+InterimCondensedConsolidatedStatementofCashFlows
+中期簡明綜合現金流量表
+Forthesixmonthsended30June2026截至2026年6月30日止六個月
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+CASHFLOWSFROMINVESTING  投資活動產生的現金流量
+ACTIVITIES
+Purchasesofitemsofproperty,
+購買物業、廠房及設備項目
+plantandequipment  (162,862)  (111,336)
+Proceedsfromdisposalofitemsofproperty,  出售物業、廠房及設備項目
+plantandequipment  所得款項  29,908  14,660
+Paymentfortheright-of-useofaparcelof
+支付租賃土地地塊的使用權
+leaseholdland  (227,745)  –
+Purchaseoffinancialassetsatfairvalue  購買以公允價值計量且其變動
+throughprofitorloss  計入當期損益的金融資產  (9,295,501)  (10,135,200)
+Proceedsfromdisposaloffinancialassets
+出售以公允價值計量且其變動
+atfairvaluethroughprofitorloss  計入當期損益的金融資產所
+得款項  9,728,812  10,562,091
+Purchaseofbankdepositswithoriginal  購買購入時原到期日超過三個
+maturityofmorethanthreemonthswhen
+月的銀行存款
+acquired  (1,790,514)  (2,336,203)
+Proceedsfrombankdepositswithoriginal  提取購入時原到期日超過三個
+maturityofmorethanthreemonthswhen  月的銀行存款
+acquired  2,025,855  1,214,575
+Receiptofgovernmentgrantsforproperty,  收取物業、廠房及設備的政府
+plantandequipment  補助  2,246  1,125
+Interestreceived  已收利息  176,470  48,286
+Netcashflowsgeneratedfrom/(usedin)  投資活動產生╱（所用）的現金
+investingactivities  流量淨額  486,669  (742,002)
+CASHFLOWSFROMFINANCING  融資活動產生的現金流量
+ACTIVITIES
+Proceedsfromissuanceofnewshares
+首次公開發售后發行新股份及
+upontheIPOandthepartialexercise  超額配股權獲部分行使所得
+oftheover-allotmentoption  款項  –  1,868,998
+Paymentsforlistingexpenses  上市開支付款  –  (72,934)
+Capitalreductionrepaidtonon-controlling
+向非控股權益償還的減資
+interests  (2,929)  (670)
+Capitalcontributionfromnon-controlling  非控股權益出資
+interests  3,000  –
+Proceedsfrominterest-bearingbank
+計息銀行借款所得款項
+borrowings  3,450,090  2,441,315
+Repaymentofinterest-bearingbank  償還計息銀行借款
+borrowings  (4,257,822)  (896,391)
+Increaseinrestrictedcash  (43,605)  (1,613,824)
+受限制現金增加
+Interestpaid  已付利息  (84,291)  (17,166)
+Dividendpaid  已付股息  (2,241,070)  (888,708)
+Principalportionofleasepayments  租賃付款的本金部分  (37,458)  (32,087)
+Interestportionofleasepayments
+租賃付款的利息部分  (1,448)  (2,245)
+Netcashflowsgenerated  融資活動產生╱（所用）的現金
+from/(usedin)financingactivities  (3,215,533)
+流量淨額  786,288
+二零二六中期報告  古茗控股有限公司  61
+
+=== p63
+InterimCondensedConsolidatedStatementofCashFlows
+中期簡明綜合現金流量表
+Forthesixmonthsended30June2026截至2026年6月30日止六個月
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+Note  RMB’000  RMB’000
+附註  人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+NETINCREASE/(DECREASE)INCASH
+現金及現金等價物增加╱
+ANDCASHEQUIVALENTS  （減少）淨額  (667,194)  1,384,430
+Cashandcashequivalentsatbeginningof
+期初現金及現金等價物
+period  3,885,797  1,865,238
+Effectofforeignexchangeratechanges,net  外匯匯率變動的影響淨額  (156,546)  7,687
+CASHANDCASHEQUIVALENTS  期末現金及現金等價物
+ATENDOFPERIOD  3,062,057  3,257,355
+ANALYSISOFBALANCESOF  現金及現金等價物結餘分析
+CASHANDCASHEQUIVALENTS
+Cashandbankbalances
+現金及銀行結餘  14  3,295,409  4,269,293
+Non-pledgedlong-termbankdeposits  非質押長期銀行存款  14  360,452  694,292
+Cashandbankbalancesandnon-pledged  中期簡明綜合財務狀況表所列
+long-termbankdepositsasstatedinthe
+現金及銀行結餘及非質押長
+interimcondensedconsolidatedstatement
+期銀行存款
+offinancialposition  3,655,861  4,963,585
+Less:bankdepositswithoriginalmaturity  減：購入時原到期日超過三個
+ofmorethanthreemonthswhen
+月的銀行存款
+acquired  (593,804)  (1,706,230)
+Cashandcashequivalentsasstatedin  中期簡明綜合現金流量表所列
+theinterimcondensedconsolidated
+現金及現金等價物
+statementofcashflows  3,062,057  3,257,355
+62  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p64
+NotestotheInterimCondensedConsolidated
+FinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+1.  CORPORATE  AND  GROUP  INFORMATION  1.  公司及集團資料
+Guming  Holdings  Limited  (the  “Company”)  is  an  exempted  古茗控股有限公司（「本公司」）為一家於
+company  incorporated  in  the  Cayman  Islands  with  limited  2021年8月31日在開曼群島註冊成立的獲
+liability  on  31  August  2021.  The  registered  office  address  of  豁免有限責任公司。本公司註冊辦事處地
+theCompanyis89NexusWay,CamanaBay,GrandCayman,  址為89  Nexus  Way,  Camana  Bay,  Grand
+KY1–9009,CaymanIslands.  Cayman,KY1–9009,CaymanIslands。
+The  Company  is  an  investment  holding  company.  The
+本公司為投資控股公司。本公司的附屬公
+Company’s  subsidiaries  were  principally  engaged  in  the  司於中華人民共和國（「中國」）主要從事經
+operation  of  a  franchised  retail  network  and  trading  of
+營加盟零售網絡以及買賣現製飲品的配料
+ingredients  and  other  related  products  of  freshly-made  及其他相關產品及設備。
+beverages  and  equipment  in  the  People’s  Republic  of  China
+(the“PRC”).
+In  the  opinion  of  the  directors  of  the  Company,  the  ultimate
+本公司董事認為本公司的最終控股股東為
+controlling  shareholders  of  the  Company  are  Mr.  Wang  王雲安先生、戚俠先生、阮修迪先生及潘
+Yun’an,Mr.QiXia,Mr.RuanXiudiandMs.PanPingping.
+萍萍女士。
+TheCompany’sshareshavebeenlistedontheMainBoardof  本公司股份自2025年2月12日起透過首次公
+TheStockExchangeofHongKongLimitedsince12February
+開發售（「首次公開發售」）於香港聯合交易
+2025(the“Listing”)bywayofitsinitialpublicoffering(“IPO”).  所有限公司主板上市（「上市」）。
+二零二六中期報告  古茗控股有限公司  63
+
+=== p65
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+2.1  BASIS  OF  PREPARATION  2.1  編製基準
+The  interim  condensed  consolidated  financial  information  of  本公司及其附屬公司（統稱「本集團」）截至
+the  Company  and  its  subsidiaries  (collectively,  the  “Group”)  2026年6月30日止六個月的中期簡明綜合
+for  the  six  months  ended  30  June  2026  has  been  prepared  財務資料，乃按照國際會計準則第34號中
+in  accordance  with  IAS  34  Interim  Financial  Reporting.  This  期財務報告編製。本中期財務資料未經審
+interim  financial  information  is  unaudited  and  was  authorised  核，並於2026年8月26日獲本公司董事會授
+for  issue  by  the  board  of  directors  of  the  Company  on  權刊發。本中期簡明綜合財務資料並未包
+26  August  2026.  The  interim  condensed  consolidated  含年度歷史財務資料所須具備的全部資料
+financial  information  does  not  include  all  the  information  及披露，應與本集團截至2025年12月31日
+and  disclosures  required  in  the  annual  historical  financial  止年度的年度綜合財務報表一併閱讀。
+information  and  should  be  read  in  conjunction  with  the
+Group’s  annual  consolidated  financial  statements  for  the  year
+ended31December2025.
+The  interim  condensed  consolidated  financial  information  本中期簡明綜合財務資料乃按歷史成本法
+has  been  prepared  under  the  historical  cost  convention,
+編製，惟以公允價值計量且其變動計入當
+except  for  financial  assets  at  fair  value  through  profit  or  期損益的金融資產、指定以公允價值計量
+loss  and  equity  investment  designated  at  fair  value  through
+且其變動計入其他全面收益（「其他全面收
+other  comprehensive  income  (“OCI”).  This  interim  financial  益」）的股權投資除外。除另有說明外，本
+information  is  presented  in  Renminbi  (“RMB”)  and  all  values
+中期財務資料以人民幣（「人民幣」）呈列，
+areroundedtothenearestthousand(RMB’000)exceptwhen  所有金額均約整至最接近的千元（人民幣千
+otherwiseindicated.
+元）。
+64  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p66
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+2.2  CHANGES  IN  ACCOUNTING  POLICIES  2.2  會計政策變更及披露
+AND  DISCLOSURES
+The  accounting  policies  adopted  in  the  preparation  of  the  編製本中期簡明綜合財務資料所採用的會
+interim  condensed  consolidated  financial  information  are  計政策，與編製本集團截至2025年12月31
+consistentwiththoseappliedinthepreparationoftheGroup’s  日止年度的年度綜合財務報表所採用者一
+annual  consolidated  financial  statements  for  the  year  ended  致，惟於當期財務資料首次採用下列經修
+31  December  2025,  except  for  the  adoption  of  the  following  訂國際財務報告會計準則除外。
+amendedIFRSAccountingStandardsforthefirsttimeforthe
+currentperiod’sfinancialinformation.
+AmendmentstoIFRS9and  Amendmentstothe  國際財務報告準則第9  金融工具的分類
+IFRS7  Classificationand  號及國際財務報告準  與計量（修訂
+Measurementof  則第7號（修訂本）  本）
+FinancialInstruments
+AmendmentstoIFRS9and  ContractsReferencing  國際財務報告準則第9  涉及依賴自然能
+IFRS7  Nature-dependent  號及國際財務報告準  源生產電力的
+Electricity  則第7號（修訂本）  合約
+AnnualImprovementstoIFRS  AmendmentstoIFRS1,  國際財務報告會計準則  國際財務報告準
+AccountingStandards–  IFRS7,IFRS9,IFRS10  年度改進－第11卷  則第1號、國際
+Volume11  andIAS7  財務報告準則
+第7號、國際財
+務報告準則第9
+號、國際財務
+報告準則第10
+號及國際會計
+準則第7號（修
+訂本）
+二零二六中期報告  古茗控股有限公司  65
+
+=== p67
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+2.2  CHANGES  IN  ACCOUNTING  POLICIES  2.2  會計政策變更及披露（續）
+AND  DISCLOSURES  (Continued)
+The  nature  and  impact  of  the  amended  IFRS  Accounting  經修訂國際財務報告會計準則的性質及影
+Standardsaredescribedbelow:  響描述如下：
+(a)  Amendments  to  IFRS  9  and  IFRS  7  Amendments
+(a)  國際財務報告準則第9號及國際財務
+to  the  Classification  and  Measurement  of  Financial  報告準則第7號（修訂本）－金融工
+Instrumentsclarifythatafinancialassetisderecognised
+具的分類與計量（修訂本），釐清當
+when  the  entity’s  rights  to  the  contractual  cash  flows  實體對合約現金流量的權利屆滿或
+expire  or  are  transferred,  while  a  financial  liability  is
+已轉移時，金融資產即終止確認，
+derecognisedonthesettlementdate.Theamendments  而金融負債則於結算日終止確認。
+introduce  an  accounting  policy  option  to  derecognise
+該等修訂引入一項會計政策選項，
+a  financial  liability  that  is  settled  through  an  electronic  若符合特定條件，允許在結算日前
+paymentsystembeforethesettlementdateifspecified
+透過電子支付系統結算的金融負債
+criteriaaremet.Theamendmentsclarifyhowtoassess  予以終止確認。該等修訂釐清如何
+the  contractual  cash  flow  characteristics  of  financial
+評估具有環境、社會及管治及其他
+assets  with  environmental,  social  and  governance  類似或然條款的金融資產的合約現
+and  other  similar  contingent  features.  Moreover,  the
+金流量特徵。此外，該等修訂釐清
+amendments  clarify  the  requirements  for  classifying  對具有無追索權特徵及合約聯結工
+financial  assets  with  non-recourse  features  and
+具的金融資產進行分類的規定。該
+contractuallylinkedinstruments.Theamendmentsalso  等修訂亦包括對指定為以公允價值
+include  additional  disclosures  for  investments  in  equity
+計量且其變動計入其他全面收益的
+instruments  designated  at  fair  value  through  other  權益工具投資及具有或然條款的金
+comprehensive  income  and  financial  instruments  with
+融工具的額外披露。由於本集團過
+contingent  features.  Since  the  Group’s  accounting  往年度對金融資產及負債終止確認
+policy  for  the  derecognition  of  financial  assets  and
+的會計政策與該等修訂一致，且本
+liabilities  in  prior  years  aligned  with  the  amendments  集團並無該等修訂所涵蓋的金融資
+and  the  Group  did  not  have  the  financial  assets  that
+產，因此該等修訂對中期簡明綜合
+wereaddressedbytheamendments,theamendments  財務資料並無任何影響。
+did  not  have  any  impact  on  the  interim  condensed
+consolidatedfinancialinformation.
+66  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p68
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+2.2  CHANGES  IN  ACCOUNTING  POLICIES  2.2  會計政策變更及披露（續）
+AND  DISCLOSURES  (Continued)
+(b)  Amendments  to  IFRS  9  and  IFRS  7  Contracts  (b)  國際財務報告準則第9號及國際財務
+Referencing  Nature-dependent  Electricity  clarify  the  報告準則第7號（修訂本）－涉及依賴
+applicationofthe“own-use”requirementsforin-scope  自然能源生產電力的合約，釐清對
+contracts  and  amend  the  designation  requirements  適用範圍內合約應用「自身使用」規
+for  a  hedged  item  in  a  cash  flow  hedging  relationship  定的要求，並修訂了適用範圍內合
+for  in-scope  contracts.  The  amendments  also  include  約在現金流量對沖關係中對沖項目
+additional  disclosures  that  enable  users  of  financial  的指定規定。該等修訂亦包括額外
+statements  to  understand  the  effects  these  contracts  披露，使財務報表使用者能了解該
+have  on  an  entity’s  financial  performance  and  future  等合約對實體財務表現及未來現金
+cash  flows.  As  the  Group  did  not  have  any  contracts  流量的影響。由於本集團並無屬於
+that  are  in  the  scope  of  the  amendments,  the  該等修訂範圍的任何合約，因此該
+amendments  did  not  have  any  impact  on  the  interim  等修訂對中期簡明綜合財務資料並
+condensedconsolidatedfinancialinformation.  無任何影響。
+(c)  Annual  Improvements  to  IFRS  Accounting  Standards  (c)  國際財務報告會計準則年度改進－
+–  Volume  11  set  out  narrow  scope  amendments  to
+第11卷載列對國際財務報告準則第
+IFRS  1,  IFRS  7  (and  the  accompanying  Guidance  on  1號、國際財務報告準則第7號（及随
+implementing  IFRS  7),  IFRS  9,  IFRS  10  and  IAS  7.
+附的國際財務報告準則第7號實施指
+The  amendments  include  clarifications,  simplifications,  引）、國際財務報告準則第9號、國
+corrections  or  changes  to  improve  consistency  in
+際財務報告準則第10號及國際會計
+the  corresponding  IFRS  Accounting  Standards.  The  準則第7號（修訂本）的狹義修訂。該
+amendments  did  not  have  any  impact  on  the  interim
+等修訂包括澄清、簡化、更正或更
+condensedconsolidatedfinancialinformation.  改，以提升相應國際財務報告會計
+準則的一致性。該等修訂對中期簡
+明綜合財務資料並無任何影響。
+二零二六中期報告  古茗控股有限公司  67
+
+=== p69
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+3.  OPERATING  SEGMENT  INFORMATION  3.  經營細分市場資料
+Management  has  determined  the  operating  segments  based  管理層根據由主要經營決策者審閱的報告
+on  the  reports  reviewed  by  the  chief  operating  decision  釐定經營細分市場。主要經營決策者為本
+maker.Thechiefoperatingdecisionmaker,whoisresponsible  公司的執行董事，負責分配資源及評估經
+for  allocating  resources  and  assessing  performance  of  the  營細分市場的表現。於報告期間，本集團
+operating  segment,  has  been  identified  as  the  executive  主要從事經營加盟零售網絡以及買賣現製
+directors  of  the  Company.  During  the  reporting  period,  the  飲品的配料及其他相關產品及設備。管理
+Group  is  principally  engaged  in  the  operation  of  a  franchised  層按一個經營細分市場審閱本集團業務的
+retail  network  and  the  trading  of  ingredients  and  other  經營業績，以作出資源分配決策及表現評
+related  products  of  freshly-made  beverages  and  equipment.  估。因此，本公司主要經營決策者認為，
+Management  reviews  the  operating  results  of  the  Group’s  僅有一個細分市場用於作出戰略決策。
+business  as  one  operating  segment  for  the  purpose  of
+making  decisions  about  resource  allocation  and  performance
+assessment.  Therefore,  the  chief  operating  decision  maker  of
+theCompanyregardsthatthereisonlyonesegmentwhichis
+usedtomakestrategicdecisions.
+Geographicalinformation
+地區資料
+No  geographical  information  is  presented  as  the  Group’s  並無呈列地區資料，因為本集團來自外部
+revenue  from  the  external  customers  is  derived  solely  from  its  客戶的收入僅源自其中國內地的業務且並
+operationsintheChinesemainlandandnonon-financiallong-  無本集團非金融長期資產位於中國內地境
+term  assets  of  the  Group  are  located  outside  the  Chinese  外。
+mainland.
+Informationaboutmajorcustomers  有關主要客戶的資料
+No  revenue  from  sales  to  a  single  customer  or  a  group  of
+截至2026年及2025年6月30日止六個月，
+customersundercommoncontrolaccountedfor10%ormore  各期間並無來自向單一客戶或一組共同控
+of  the  Group’s  revenue  for  each  of  the  six  months  ended  30
+制客戶作出的銷售所得收入佔本集團收入
+June2026and2025.  10%或以上。
+68  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p70
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+4.  REVENUE,  OTHER  INCOME  AND  GAINS  4.  收入、其他收入及收益
+Ananalysisofrevenueisasfollows:  收入分析如下：
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Revenuefromcontractswithcustomers  來自客戶合約的收入
+Saleofgoodsandequipment  銷售商品及設備  5,969,286  4,496,216
+Franchisemanagementservices  加盟管理服務  1,493,455  1,158,851
+Salesfromcompany-operatedstores  直營門店銷售  7,274  7,837
+7,470,015  5,662,904
+Geographicalmarket  地區市場
+Chinesemainland  中國內地  7,470,015  5,662,904
+Timingofrevenuerecognition  收入確認時間
+Revenuerecognisedovertime  隨時間確認的收入  1,493,455  1,158,851
+Revenuerecognisedatapointintime  於某一時點確認的收入  5,976,560  4,504,053
+7,470,015  5,662,904
+二零二六中期報告  古茗控股有限公司  69
+
+=== p71
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+4.  REVENUE,  OTHER  INCOME  AND  GAINS  4.  收入、其他收入及收益（續）
+(Continued)
+Performanceobligations
+履約責任
+Information  about  the  Group’s  performance  obligations  is
+有關本集團履約責任的資料概述如下：
+summarisedbelow:
+Saleofgoodsandequipment  銷售商品及設備
+The  performance  obligation  of  the  sale  of  goods  and  銷售商品及設備的履約責任於交付商品及
+equipment  is  satisfied  upon  delivery  of  the  goods  and
+設備時達成，且通常須預先付款，惟分期
+equipment  and  payment  in  advance  is  normally  required,  付款的銷售及具信貸期的客戶除外，一般
+exceptforsaleswithpaymentsbyinstalmentsandcustomers
+於交付或出具票據起計2日至90日內付款。
+with  credit  terms,  where  payment  is  generally  due  within  2  部分合約給予客戶退貨權，從而產生可變
+days  to  90  days  from  delivery  or  issuance  of  billings.  Some
+代價。
+contractsprovidecustomerswitharightofreturnwhichgives
+risetovariableconsideration.
+There  is  unsatisfied  performance  obligation  for  the  sale  of  截至2026年及2025年6月30日止六個月
+goods  and  equipment  at  the  end  of  the  six  months  ended
+末，銷售商品及設備有未履行的履約責
+30  June  2026  and  2025.  As  permitted  under  IFRS  15,  the  任。誠如國際財務報告準則第15號所允
+Group  applies  the  practical  expedient  and  does  not  disclose
+許，本集團應用可行權宜法且並無披露分
+the  transaction  price  allocated  to  the  unsatisfied  performance  配至產品銷售合約的未履行履約責任的交
+obligations  for  contracts  of  the  sale  of  products,  which  are
+易價格，而該等合約的初始預期期限通常
+generallywithanoriginalexpectedlengthofoneyearorless.  為一年或更短。
+Franchisemanagementservices  加盟管理服務
+For  franchise  management  services,  the  Group  recognises
+就加盟管理服務而言，本集團於提供服務
+revenue  over  time  as  services  are  rendered.  Some  initial  時隨時間確認收入。部分初始加盟費安排
+franchise  fee  arrangements  contain  variable  consideration.
+包含可變代價。截至2026年及2025年6月
+There  was  unsatisfied  performance  obligation  for  franchise  30日止六個月末，加盟管理服務有未履行
+management  services  at  the  end  of  the  six  months  ended  30
+的履約責任。
+June2026and2025.
+Salesfromcompany-operatedstores
+直營門店的銷售
+The  performance  obligation  of  sales  from  company-operated  直營門店的銷售履約責任於產品交付時達
+storesissatisfiedupondeliveryoftheproductsandpaymentis  成，並於交付時收到付款。截至2026年及
+receivedupondelivery.Therewasnounsatisfiedperformance  2025年6月30日止六個月末，直營門店的銷
+obligationforsalesfromcompany-operatedstoresattheend  售並無未履行的履約責任。
+ofthesixmonthsended30June2026and2025.
+70  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p72
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+4.  REVENUE,  OTHER  INCOME  AND  GAINS  4.  收入、其他收入及收益（續）
+(Continued)
+Otherincomeandgains
+其他收入及收益
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Otherincome  其他收入
+Governmentgrants  政府補助
+–relatedtoincome*  76,531  70,315
+－與收入有關*
+–relatedtoassets**  －與資產有關**  608  306
+Bankinterestincome  銀行利息收入  158,957  61,274
+Imputedinterestincomeforlong-termtrade  長期貿易應收款項及合約
+receivablesandnon-currentportionof  資產非流動部分的估算
+contractassets  利息收入  9,895  6,091
+Transportationandstorageincome  運輸及倉儲收入  16,053  4,480
+Additionaltaxdeduction***  稅項加計抵減***  –  341
+Saleofscraps  627  855
+廢品銷售
+Others  其他  15,350  4,732
+278,021  148,394
+Gains  收益
+Foreignexchangedifferences,net  匯兌差額，淨額  –  7,358
+Fairvaluechangesoffinancialassets  以公允價值計量且其變動
+atfairvaluethroughprofitorloss  計入當期損益的金融
+資產的公允價值變動  39,558  15,593
+Gainsondisposalofitemsofproperty,
+出售物業、廠房及設備
+plantandequipment  項目的收益  1,556  –
+41,114  22,951
+Totalotherincomeandgains  其他收入及收益總額  319,135  171,345
+*  The  government  grants  related  to  income  mainly  represent  *  與收入有關的政府補助主要指從當地政府
+incentivesreceivedfromthelocalgovernmentinconnectionwith  為鼓勵業務發展而給予當地商業企業若干
+certain  financial  support  to  local  business  enterprises  for  the  財政支持獲得的獎勵。該等補助於收到該
+purposeofencouragingbusinessdevelopment.Thesegrantsare  等補助後在損益中確認。概無與該等補助
+recognisedinprofitorlossuponreceiptofthesegrants.Thereare  有關的未達成條件或或然事項。
+nounfulfilledconditionsorcontingenciesrelatingtothesegrants.
+**  TheGrouphasreceivedcertaingovernmentgrantsrelatedtothe
+**  本集團已收到若干與生產廠房投資有關的
+investments  in  production  plants.  The  grants  related  to  assets
+政府補助。與資產有關的補助於相關資產
+wererecognisedinprofitorlossovertheusefullivesofrelevant  可使用年期內於損益中確認。
+assets.
+***  The  amounts  represent  the  additional  input  value  added
+***  根據自2019年4月1日起生效的國家稅務總
+tax  deduction,  pursuant  to  the  announcement  of  the  State
+局的公告，該等金額指增值稅進項稅額加
+AdministrationofTaxation,whichbecameeffectivefrom1April
+2019onwards.  計抵減。
+二零二六中期報告  古茗控股有限公司  71
+
+=== p73
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+5.  PROFIT  BEFORE  TAX  5.  除稅前利潤
+The  Group’s  profit  before  tax  is  arrived  at  after  charging/  本集團的除稅前利潤乃經扣除╱（計入）以
+(crediting):  下各項後得出：
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+Notes  RMB’000  RMB’000
+附註  人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Costofservicesprovidedand  所提供服務及已售存貨的
+inventoriessold*  成本*  4,977,474  3,876,936
+Depreciationofproperty,
+物業、廠房及設備折舊
+plantandequipment  53,842  54,166
+Depreciationofright-of-useassets  使用權資產折舊  30,302  28,515
+Less:capitalisedinproperty,
+減：於物業、廠房及
+plantandequipment  設備資本化  950  –
+Depreciationchargedtoprofitorloss  29,352  28,515
+於損益中扣除的折舊
+Amortisationofotherintangibleassets**  其他無形資產攤銷**  108  108
+Leasepaymentsnotincludedinthe  未計入租賃負債計量的
+measurementofleaseliabilities  租賃付款  10,454  11,073
+Researchanddevelopmentexpenses***  123,606  112,811
+研發開支***
+Employeebenefitexpense(including  僱員福利開支（包括董事
+directors’andchiefexecutive’s  及最高行政人員
+remuneration):  酬金）：
+Wagesandsalaries  389,789  341,894
+工資及薪金
+Pensionschemecontributionsand  退休金計劃供款及社會
+socialwelfare****  福利****  70,991  57,902
+460,780  399,796
+Foreignexchangedifferences,net  84,721  (7,358)
+匯兌差額，淨額
+Fairvaluechangesoffinancialassets  以公允價值計量且其變動
+atfairvaluethroughprofitorloss  計入當期損益的金融資
+產的公允價值變動  4  (39,558)  (15,593)
+Fairvaluechangesoffinancialliabilities
+以公允價值計量且其變動
+atfairvaluethroughprofitorloss  計入當期損益的金融負
+債的公允價值變動  –  (556,904)
+Losses/(gains)ondisposalofitemsof  出售物業、廠房及設備項目
+property,plantandequipment,net  9  (1,556)  1,681
+的虧損╱（收益），淨額
+Listingexpenses  上市開支  –  16,184
+Auditor’sremuneration  核數師薪酬  1,200  1,200
+72  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p74
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+5.  PROFIT  BEFORE  TAX  (Continued)  5.  除稅前利潤（續）
+*  Costofservicesprovidedandinventoriessoldincludesexpenses  *  所提供服務及已售存貨成本包括與物業、
+relating  to  depreciation  of  property,  plant  and  equipment,  廠房及設備折舊、使用權資產折舊及員工
+depreciationofright-of-useassetsandstaffcosts,whicharealso  成本有關的開支，該等開支亦計入上文就
+included  in  the  respective  total  amounts  disclosed  separately  各類開支單獨披露的相關總額內。
+aboveforeachofthesetypesofexpenses.
+**  The  amortisation  of  other  intangible  assets  is  included  in  **  其他無形資產攤銷計入損益內的行政開支。
+administrativeexpensesinprofitorloss.
+***  Researchanddevelopmentexpensesincludeexpensesrelating  ***  研發開支包括與物業、廠房及設備折舊、
+todepreciationofproperty,plantandequipment,depreciationof  使用權資產折舊及員工成本有關的開支，
+right-of-useassetsandstaffcosts,whicharealsoincludedinthe  該等開支亦計入上文就各類開支單獨披露
+respectivetotalamountsdisclosedseparatelyaboveforeachof  的相關總額內。
+thesetypesofexpenses.
+****  There  are  no  forfeited  contributions  that  may  be  used  by  ****  概無本集團（作為僱主）可能用於減少現有
+the  Group  as  the  employer  to  reduce  the  existing  level  of  供款水平的已沒收供款。
+contributions.
+6.
+6.  INCOME  TAX  EXPENSE  所得稅費用
+The  Group  is  subject  to  income  tax  on  an  entity  basis  on  本集團須按實體基準就本集團成員公司所
+profits  arising  in  or  derived  from  the  tax  jurisdictions  in  which  在及經營所在稅務司法權區產生或錄得的
+members  of  the  Group  are  domiciled  and  operated.  Pursuant  利潤繳納所得稅。根據開曼群島及英屬處
+to  the  rules  and  regulations  of  the  Cayman  Islands  and  BVI,  女群島的規則及規例，本公司及本集團於
+theCompanyandtheGroup’ssubsidiariesincorporatedinBVI  英屬處女群島註冊成立的附屬公司毋須繳
+arenotsubjecttoanyincometax.FortheGroup’ssubsidiaries  納任何所得稅。就本集團於香港註冊成立
+incorporated  in  Hong  Kong,  pursuant  to  the  two-tiered  profit  的附屬公司而言，根據兩級制利得稅率制
+taxratesregime,thefirstHKD2,000,000ofassessableprofits  度，報告期間內根據香港利得稅計算的首
+underHongKongprofitstaxduringthereportingperiodwere  200萬港元的應課稅利潤按8.25%稅率繳
+subject  to  a  tax  rate  of  8.25%.  The  remaining  assessable  納。報告期間內餘下超出200萬港元的應課
+profits  above  HKD2,000,000  will  continue  to  be  subject  to  a  稅利潤則繼續按16.5%稅率繳納。
+taxrateof16.5%duringthereportingperiod.
+PRC  corporate  income  tax  has  been  provided  at  the  rate  of  於報告期間，本集團就中國附屬公司的應
+課稅利潤按25%的稅率計提中國企業所得
+25%onthetaxableprofitsoftheGroup’sPRCsubsidiariesfor
+thereportingperiod.  稅。
+二零二六中期報告  古茗控股有限公司  73
+
+=== p75
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+6.  INCOME  TAX  EXPENSE  (Continued)  6.  所得稅費用（續）
+According  to  the  notices  (Zhe  Zheng  Ban  [2015]  No.  66,  根據浙江省人民政府辦公廳、景寧畬族自
+Jing  Wei  Fa  [2017]  No.  13  and  Jing  Zheng  Ban  Investment  治縣人民政府以及景寧畬族自治縣人民政
+Memorandum  [2020]  No.  22)  on  the  economic  development  府辦公廳分別發出的關於景寧畬族自治縣
+of  Jingning  She  Autonomous  County  issued  by  the  General  經濟發展的通知（浙政辦[2015]66號、景委
+Office  of  the  People’s  Government  of  Zhejiang  Province,  the  發[2017]13號、景政辦投資備忘錄[2020]22
+People’s  Government  of  Jingning  She  Autonomous  County,  號），於景寧畬族自治縣註冊的投資企業有
+andtheGeneralOfficeofthePeople’sGovernmentofJingning  權享有自登記日期起計10年的優惠所得稅
+SheAutonomousCounty,respectively,investmententerprises  政策。因此，於報告期間，本集團於景寧
+registered  in  the  Jingning  She  Autonomous  County  are  畬族自治縣註冊的若干中國附屬公司有權
+entitled  to  a  preferential  income  tax  policy  for  10  years  since  享有優惠所得稅減免。
+the  date  of  registration.  Accordingly,  certain  of  the  Group’s
+PRC  subsidiaries  registered  in  the  Jingning  She  Autonomous
+County  are  entitled  to  a  preferential  income  tax  exemption  for
+thereportingperiod.
+According  to  the  Notice  of  the  Ministry  of  Finance  and  the  根據財政部稅務總局關於橫琴粵澳深度
+State  Administration  of  Taxation  on  the  Preferential  Enterprise
+合作區企業所得稅優惠政策的通知（財稅
+Income  Tax  Policies  of  the  Guangdong-Macao  In-Depth  [2022]19號），對設在橫琴粵澳深度合作區
+Cooperation  Zone  in  Hengqin  (Cai  Shui  [2022]  No.  19),
+符合條件的產業企業，減按15%的稅率徵
+qualified  industrial  enterprises  located  in  the  Guangdong-  收企業所得稅。因此，本集團一間於橫琴
+Macao  In-depth  Cooperation  Zone  of  Hengqin  will  be  subject
+粵澳深度合作區註冊的中國附屬公司，於
+to  a  reduced  enterprise  income  tax  rate  of  15%.  Accordingly,  報告期間享有15%的優惠所得稅率。
+one  of  the  Group’s  PRC  subsidiaries  registered  in  the
+Guangdong-Macao  In-Depth  Cooperation  Zone  in  Hengqin
+is  entitled  to  a  preferential  income  tax  rate  of  15%  for  the
+reportingperiod.
+Certain  of  the  Group’s  PRC  subsidiaries  are  accredited  as
+於報告期間，本集團若干中國附屬公司獲
+“High  and  New  Technology  Enterprises”  and  were  therefore  認定為「高新技術企業」，享有15%的優惠
+entitled  to  a  preferential  income  tax  rate  of  15%  during  the
+所得稅稅率。有關資格由中國相關稅務機
+reporting  period.  Such  qualifications  are  subject  to  review  by  關每三年審核一次。
+therelevanttaxauthorityinthePRCforeverythreeyears.
+OneoftheGroup’sPRCsubsidiariesisengagedinbusinesses  本集團其中一家中國附屬公司從事「西部地
+inthe“EncouragedIndustriesintheWesternRegion”andwas
+區鼓勵類產業」的業務，並於報告期間享有
+entitled  to  a  preferential  corporate  income  tax  rate  of  15%  for  15%的優惠企業所得稅稅率。
+thereportingperiod.
+CertainoftheGroup’sPRCsubsidiariesarequalifiedassmall  本集團的若干中國附屬公司合資格為小微
+and  micro  enterprises  and  were  entitled  to  a  preferential
+企業，於報告期間享有5%的優惠企業所得
+corporateincometaxrateof5%forthereportingperiod.  稅稅率。
+74  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p76
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+6.  INCOME  TAX  EXPENSE  (Continued)  6.  所得稅費用（續）
+According  to  the  applicable  PRC  tax  regulations,  dividends  根據適用的中國稅務法規，於中國成立的
+distributed  by  a  company  established  in  the  PRC  to  a  foreign  公司就2008年1月1日之後賺取的利潤向境
+investorwithrespecttoprofitderivedafter1January2008are  外投資者分派股息通常須繳納10%的中國
+generally  subject  to  a  10%  PRC  withholding  tax.  If  a  foreign  預扣稅。倘於香港註冊成立的境外投資者
+investorincorporatedinHongKongmeetstheconditionsand  符合中國與香港訂立的雙邊稅務條約安排
+requirements  under  the  double  taxation  treaty  arrangement  項下的條件及規定，則相關預扣稅稅率將
+entered  into  between  the  PRC  and  Hong  Kong,  the  relevant  為5%。
+withholdingtaxratewillbe5%.
+TheincometaxexpenseoftheGroupforthereportingperiodis  本集團於報告期間的所得稅費用分析如下：
+analysedasfollows:
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Current–PRCincometaxes  即期－中國所得稅
+Chargefortheperiod  期內扣除  378,072  265,395
+Current–HongKongprofitstax  即期－香港利得稅
+Chargefortheperiod  期內扣除  3,518  6,030
+Deferred  遞延  (5,808)  (18,125)
+Total  總計  375,782  253,300
+二零二六中期報告  古茗控股有限公司  75
+
+=== p77
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+6.  INCOME  TAX  EXPENSE  (Continued)  6.  所得稅費用（續）
+A  reconciliation  of  the  tax  expense  applicable  to  profit  before  按本公司及其大部分附屬公司所在及╱或
+tax  at  the  statutory  tax  rates  for  the  jurisdictions  in  which  the  經營的司法權區的法定稅率計算適用於除
+Company  and  the  majority  of  its  subsidiaries  are  domiciled  稅前利潤的稅項開支，與按實際稅率計算
+and/or  operate  to  the  tax  expense  at  the  effective  tax  rates,  的稅項開支的對賬，以及適用稅率（即法定
+and  a  reconciliation  of  the  applicable  rates  (i.e.,  the  statutory  稅率）與實際稅率的對賬如下：
+taxrates)totheeffectivetaxrates,areasfollows:
+Sixmonthsended30June
+截至6月30日止六個月
+2026
+2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Profitbeforetax  除稅前利潤  1,943,985  1,879,768
+TaxatthePRCcorporateincometaxrateof  按中國企業所得稅稅率
+25%  25%計算的稅項  485,996  469,942
+Effectofwithholdingtaxonthedistributable  預扣稅對本集團中國附屬
+profitsoftheGroup’sPRCsubsidiaries  公司可分配利潤的影響  77,166  50,000
+Effectoftaxconcessionsanddifferingtaxrates  稅務優惠及不同司法權區
+indifferentjurisdictions  的不同稅率的影響  (157,286)  (112,354)
+Incomenotsubjecttotax  不可課稅收入  (7,401)  (139,226)
+Expensesnotdeductiblefortax  不可扣稅開支  1,577  779
+Researchanddevelopmentsuperdeduction  研發加計扣除  (17,714)  (14,567)
+Taxlossesandtemporarydifferences  已動用稅項虧損及
+utilized  暫時性差異  (6,556)  (1,274)
+TaxchargeattheGroup’seffectiverate  按本集團實際稅率計算的
+稅項開支  375,782  253,300
+76  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p78
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+7.  DIVIDENDS  7.  股息
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Dividendsdeclaredtoexistingshareholders  向上市前現有股東宣派
+priortotheListing  股息  –  1,740,000
+1,033,976
+Dividendsdeclaredtoexistingshareholders  向現有股東宣派股息  –
+Dividendsdeclaredtonon-controllinginterests  向非控股權益宣派股息  2,308  33,000
+1,036,284  1,773,000
+On  22  June  2026,  the  Company  passed  a  shareholders  於2026年6月22日，本公司通過股東決議
+resolution  to  declare  a  dividend  of  RMB1.03  billion  to  existing  案，向現有股東宣派股息人民幣10.3億
+shareholders,  which  will  be  settled  in  batches  in  August  and  元，將於2026年8月及12月分批結算。該股
+December  2026.  The  dividend  was  recommended  by  the  息乃由本公司董事會於2026年3月25日舉行
+Company’s  board  of  directors  at  the  board  meeting  held  on  的董事會會議上建議。
+25March2026.
+On  17  April  2026,  one  subsidiary  of  the  Company  passed  於2026年4月17日，本公司一間附屬公司通
+a  shareholders  resolution  to  declare  a  dividend  to  its
+過股東決議，向其股東宣派股息人民幣230
+shareholders,  with  RMB2.3  million  to  its  non-controlling  萬元予其非控股權益，悉數已於2026年5月
+interests,  all  of  which  had  been  settled  by  cash  on  14  May
+14日以現金結算。
+2026.
+二零二六中期報告  古茗控股有限公司  77
+
+=== p79
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+8.  EARNINGS  PER  SHARE  ATTRIBUTABLE  8.  母公司普通股權益持有人應佔每
+TO  ORDINARY  EQUITY  HOLDERS  OF  THE  股盈利
+PARENT
+(a)  Basic  (a)  基本
+The  calculation  of  the  basic  earnings  per  share
+就計算每股基本盈利而言，每股基本
+amounts  is  based  on  the  profit  for  the  period  盈利金額乃根據母公司普通股權益持
+attributable  to  ordinary  equity  holders  of  the  parent,
+有人應佔期內利潤以及期內發行在外
+and  the  weighted  average  number  of  ordinary  shares  普通股加權平均數目2,378,185,860
+of  2,378,185,860  (2025:  2,260,163,805)  outstanding
+股（2025年：2,260,163,805股）計算。
+duringtheperiod.
+The  calculation  of  basic  earnings  per  share  is  based
+計算每股基本盈利乃基於：
+on:
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Earnings  盈利
+Profitattributabletoordinaryequityholders  母公司普通股權益持有
+oftheparent(RMB’000)
+人應佔利潤
+（人民幣千元）  1,570,785  1,625,473
+Shares  股份
+Weightedaveragenumberofordinary  期內發行在外普通股的
+sharesoutstandingduringtheperiod  加權平均數  2,378,185,860  2,260,163,805
+Basicearningspershare(RMB)  每股基本盈利
+（人民幣元）  0.66  0.72
+78  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p80
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+8.  EARNINGS  PER  SHARE  ATTRIBUTABLE  8.  母公司普通股權益持有人應佔每
+TO  ORDINARY  EQUITY  HOLDERS  OF  THE  股盈利（續）
+PARENT  (Continued)
+(b)  Diluted
+(b)  攤薄
+The  calculation  of  the  diluted  earnings  per  share
+每股攤薄盈利金額乃基於母公司普
+amounts  is  based  on  the  profit  for  the  period
+通股權益持有人應佔期內利潤計
+attributable  to  ordinary  equity  holders  of  the  parent,
+算，經調整以反映以公允價值計量
+adjustedtoreflectthechangesinfairvalueoffinancial
+且其變動計入當期損益的金融負債
+liabilities  at  fair  value  through  profit  or  loss,  where
+的公允價值變動（如適用）。計算所
+applicable.  The  weighted  average  number  of  ordinary
+用的普通股加權平均數目為計算每
+sharesusedinthecalculationisthenumberofordinary
+股基本盈利所用的期內發行在外的
+shares  outstanding  during  the  period,  as  used  in  the
+普通股數目以及假設所有潛在攤薄
+basicearningspersharecalculation,andtheweighted
+普通股在視作行使或轉換為普通股
+average  number  of  ordinary  shares  assumed  to  have
+時以零代價發行的普通股的加權平
+been  issued  at  no  consideration  on  the  deemed
+均數目。
+exercise  or  conversion  of  all  dilutive  potential  ordinary
+sharesintoordinaryshares.
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Earnings
+盈利
+Profitattributabletoordinaryequity  母公司普通股權益持有人
+holdersoftheparent(RMB’000)  應佔利潤（人民幣千元）  1,570,785  1,625,473
+Less:Fairvaluechangesoffinancial  減：以公允價值計量且其
+liabilitiesatfairvaluethrough  變動計入當期損益的
+profitorloss(RMB’000)  金融負債的公允價值
+變動（人民幣千元）  –  556,904
+Profitattributabletoordinaryequity  用於計算每股攤薄盈利的
+holdersoftheparentusedinthe  母公司普通股權益持有
+dilutedearningspersharecalculation  人應佔利潤
+(RMB’000)  （人民幣千元）  1,570,785  1,068,569
+Shares  股份
+Weightedaveragenumberofordinary  用於計算每股基本盈利的
+sharesoutstandingduringtheperiod  期內發行在外普通股加
+usedinthebasicearningspershare  權平均數目
+calculation  2,378,185,860  2,260,163,805
+Adjustmentfor:  就以下作出調整：
+Convertibleredeemablepreferredshares  可轉換可贖回優先股  –  66,956,526
+Adjustedweightedaveragenumberof  用於計算每股攤薄盈利的
+ordinarysharesoutstandingduringthe  期內發行在外普通股經
+periodusedinthedilutedearningsper  調整加權平均數目
+sharecalculation  2,378,185,860  2,327,120,331
+Dilutedearningspershare(RMB)  每股攤薄盈利（人民幣元）  0.66  0.46
+二零二六中期報告  古茗控股有限公司  79
+
+=== p81
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+9.  PROPERTY,  PLANT  AND  EQUIPMENT  9.  物業、廠房及設備
+During  the  six  months  ended  30  June  2026,  the  Group  截至2026年6月30日止六個月，本集團收購
+acquiredassetsatacostofRMB146,155,000(30June2025:  資產的成本為人民幣1.46155億元（2025年6
+RMB75,873,000).  月30日：人民幣7,587.3萬元）。
+Assets  with  a  net  book  value  of  RMB28,352,000  were
+截至2026年6月30日止六個月，本集團出售
+disposed  of  by  the  Group  during  the  six  months  ended  30  賬面淨值為人民幣2,835.2萬元（2025年6月
+June2026(30June2025:RMB16,341,000),resultinginanet
+30日：人民幣1,634.1萬元）的資產，導致
+gainondisposalofRMB1,556,000(30June2025:netlossof  出售淨收益人民幣155.6萬元（2025年6月30
+RMB1,681,000).
+日：淨虧損人民幣168.1萬元）。
+As  at  30  June  2026,  the  buildings  held  by  subsidiaries  of  於2026年6月30日，本公司附屬公司持有
+the  Company  with  net  carrying  amounts  of  approximately
+的賬面淨值約為人民幣2.4045億元的樓宇
+RMB240,450,000  were  pledged  to  secure  bank  facilities  已抵押，作為本集團獲授銀行融資的擔保
+grantedtotheGroup(31December2025:RMB240,450,000).
+（2025年12月31日：人民幣2.4045億元）。
+10.  LONG-TERM  TRADE  RECEIVABLES  10.  長期貿易應收款項
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Grosslong-termtradereceivables  506,764  591,804
+長期貿易應收款項總額
+Less:Duewithinoneyear  減：一年內到期  (423,672)  (427,663)
+Netlong-termtradereceivables  長期貿易應收款項淨額  83,092  164,141
+80  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p82
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+11.  INVENTORIES  11.  存貨
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Rawmaterials  原材料  143,527  151,258
+Workinprogress  在製品  110,509  95,987
+Finishedgoods  製成品  859,329  1,052,778
+1,113,365
+Total  總計  1,300,023
+12.  TRADE  RECEIVABLES  12.  貿易應收款項
+An  ageing  analysis  of  the  trade  receivables  as  at  the  end  of  於報告期末，貿易應收款項的賬齡分析（基
+the  reporting  period,  based  on  the  dates  of  delivery  of  goods  於交付貨物及設備╱提供加盟服務的日期）
+andequipment/renderingoffranchisingservices,isasfollows:  如下：
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Within1month  1個月內  163,763  169,170
+1to3months  1至3個月  65,901  69,959
+3to6months  3至6個月  48,320  113,224
+6monthsto1year  6個月至1年  210,111  131,044
+Over1year  1年以上  143,721  104,593
+631,816  587,990
+二零二六中期報告  古茗控股有限公司  81
+
+=== p83
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+13.  PREPAYMENTS,  OTHER  RECEIVABLES  13.  預付款項、其他應收款項及其他
+AND  OTHER  ASSETS  資產
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Prepaymentstosuppliers  向供應商支付的預付款項  111,717  161,884
+Prepaidexpenses  預付開支  60,097  54,377
+Deposits  按金  21,898  15,226
+Value-addedtaxrecoverable  待抵扣增值稅  107,009  134,787
+Others  其他  30,105  24,357
+330,826  390,631
+82  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p84
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+14.  CASH  AND  BANK  BALANCES,  14.  現金及銀行結餘、受限制現金以
+RESTRICTED  CASH  AND  LONG-TERM  及長期銀行存款
+BANK  DEPOSITS
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Cashonhandandcashatbanks  手頭現金及銀行現金  3,062,057  3,885,797
+Short-termbankdeposits  短期銀行存款  233,352  434,798
+Cashandbankbalances  現金及銀行結餘  3,295,409  4,320,595
+Restrictedcash  受限制現金  6,525,460  6,481,855
+Long-termbankdeposits  長期銀行存款  360,452  411,860
+Asat30June2026,restrictedcashofRMB6,525,460,000(31  於2026年6月30日，受限制現金人民幣
+December  2025:  RMB6,481,855,000)  was  pledged  for  the  65.2546億元（2025年12月31日：人民幣
+Group’sbankfacilities.  64.81855億元）已被質押，以取得本集團的
+銀行融資。
+二零二六中期報告  古茗控股有限公司  83
+
+=== p85
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+15.  TRADE  PAYABLES  15.  貿易應付款項
+An  ageing  analysis  of  the  trade  payables  as  at  the  end  of  the  於報告期末，貿易應付款項按發票日期的
+reportingperiod,basedontheinvoicedate,isasfollows:  賬齡分析如下：
+30June  31December
+2026
+2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Within3months  3個月內  922,243  966,722
+3to6months  3至6個月  35,531  24,405
+6monthsto1year  6個月至1年  6,232  978
+964,006  992,105
+As  at  30  June  2026,  included  in  the  Group’s  trade  payables  於2026年6月30日，本集團貿易應付款項中
+wereamountsduetotherelatedpartiesofRMB4,300,000(31
+應付關聯方的款項為人民幣430萬元（2025
+December2025:RMB4,057,000)(note19(b)).  年12月31日：人民幣405.7萬元）（附註
+19(b)）。
+84  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p86
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+16.  OTHER  PAYABLES  AND  ACCRUALS  16.  其他應付款項及應計費用
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Payrollandwelfarepayable  應付工資及福利  114,376  143,017
+Taxpayableotherthancorporateincometax  除企業所得稅外的應付
+稅項  56,748  30,305
+Depositsreceived  已收按金  175,143  109,134
+Otherpayablesforproperty,plantand  物業、廠房及設備的其他
+equipment  應付款項  42,185  70,496
+Accruedexpenses  應計費用  242,494  178,586
+Payablesforacquisitionoflanduseright  與收購土地所有權的應付
+款項  227,745  –
+Dividendpayables  應付股息  1,085,238  2,290,024
+Otherpayables  其他應付款項  5,274  6,270
+1,949,203
+2,827,832
+二零二六中期報告  古茗控股有限公司  85
+
+=== p87
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+17.  SHARE  CAPITAL  17.  股本
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Authorised:  法定：
+NumberofordinarysharesofUS$0.00001each  每股面值0.00001美元的
+普通股數目  5,000,000,000  5,000,000,000
+Issuedandfullypaid:  已發行及繳足：
+NumberofordinarysharesofUS$0.00001each  每股面值0.00001美元的
+2,378,185,860
+普通股數目  2,378,185,860
+Parvalueofordinaryshares(RMB’000)  普通股面值（人民幣千元）  162  162
+18.  COMMITMENTS  18.  承擔
+The  Group  had  the  following  contractual  commitments  at  the  於各報告期末，本集團有以下合約承擔：
+endofthereportingperiod:
+30June  31December
+2026  2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Contracted,butnotprovidedforpurchaseof  已訂約但未撥備：購置
+property,plantandequipment  物業、廠房及設備  716,992  21,020
+86  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p88
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+19.  RELATED  PARTY  TRANSACTIONS  19.  關聯方交易
+(a)  Transactionswithrelatedparties  (a)  與關聯方的交易
+The  Group  had  the  following  transactions  with  related
+於期內，本集團與關聯方進行以下
+partiesduringtheperiod:  交易：
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Purchaseofgoods:  採購貨品：
+CompaniescontrolledbyMr.WangYun’an
+由本公司執行董事王雲
+andMr.QiXia,executivedirectorsofthe
+安先生及戚俠先生控
+Company(i)(ii)
+9,055  4,532
+制的公司(i)(ii)
+Notes:  附註：
+(i)  Thepurchasesfromtherelatedpartieswereconducted  (i)  關聯方採購乃於日常業務過程中按
+in  the  ordinary  course  of  business  and  based  on  對手方共同協定的商業條款進行。
+commercialtermsmutuallyagreedbythecounterparties.
+(ii)  The  above  related  party  transactions  also  constitute  (ii)  上述關聯方交易亦構成上市規則第
+connected  transactions  or  continuing  connected  14A章所界定的關連交易或持續關
+transactions  as  defined  in  Chapter  14A  of  the  Listing  連交易。
+Rules.
+二零二六中期報告  古茗控股有限公司  87
+
+=== p89
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+19.  RELATED  PARTY  TRANSACTIONS  19.  關聯方交易（續）
+(Continued)
+(b)  Outstandingbalanceswithrelatedparties
+(b)  與關聯方的未償還結餘
+30June  31December
+2026
+2025
+2026年  2025年
+6月30日  12月31日
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Audited)
+（未經審核）  （經審核）
+Traderelated:  貿易相關：
+Tradepayables  貿易應付款項
+CompaniescontrolledbyMr.WangYun’an  由本公司執行董事王雲
+andMr.QiXia,executivedirectorsofthe  安先生及戚俠先生控
+Company  制的公司  4,300  4,057
+As  at  30  June  2026  and  31  December  2025,  the  於2026年6月30日及2025年12月31
+Group’soutstandingbalanceswithrelatedpartieswere  日，本集團與關聯方的未償還結餘
+allunsecured,interest-freeandrepayableondemand.  均為無抵押、免息及須按要求償還。
+(c)  Compensation  of  key  management  (c)  本集團主要管理人員的薪酬
+personneloftheGroup
+Sixmonthsended30June
+截至6月30日止六個月
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Short-termemployeebenefits  3,325
+短期僱員福利  4,309
+88  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p90
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+20.  FAIR  VALUE  AND  FAIR  VALUE  20.  金融工具的公允價值及公允價值
+H  I  E  R  A  R  C  H  Y  O  F  F  I  N  A  N  C  I  A  L  層級
+INSTRUMENTS
+Management  has  assessed  that  the  fair  values  of  cash  and
+管理層已評估現金及銀行結餘、受限制現
+bank  balances,  restricted  cash,  trade  receivables,  trade
+金、貿易應收款項、貿易應付款項、計入
+payables,  financial  assets  included  in  prepayments,  other
+預付款項、其他應收款項及其他資產的金
+receivables  and  other  assets,  financial  liabilities  included
+融資產、計入其他應付款項及應計費用的
+in  other  payables  and  accruals  and  interest-bearing  bank
+金融負債以及計息銀行借款的公允價值與
+borrowings  approximate  to  their  carrying  amounts  largely  due
+其賬面值相若，主要是由於該等工具短期
+totheshort-termmaturitiesoftheseinstruments.
+內到期。
+Thefairvaluesofthefinancialassetsandliabilitiesareincluded
+金融資產及負債的公允價值以自願交易方
+at  the  amount  at  which  the  instrument  could  be  exchanged
+（非強迫或清盤出售）當前交易中該工具的
+in  a  current  transaction  between  willing  parties,  other  than
+可交易金額入賬。以下方法及假設用於估
+in  a  forced  or  liquidation  sale.  The  following  methods  and
+算公允價值：
+assumptionswereusedtoestimatethefairvalues:
+The  fair  values  of  long-term  bank  deposits,  long-term  trade
+長期銀行存款、長期貿易應收款項及長期
+receivables  and  long-term  interest-bearing  bank  borrowings
+計息銀行借款的公允價值按現時適用於具
+have  been  calculated  by  discounting  the  expected  future
+有類似條款、信貸風險及餘下年期的工具
+cash  flows  using  rates  currently  available  for  instruments
+的比率貼現預期未來現金流量計算。長期
+with  similar  terms,  credit  risk  and  remaining  maturities.  The
+銀行存款、長期貿易應收款項及長期計息
+carryingamountsoflong-termbankdeposits,long-termtrade
+銀行借款的賬面值與其公允價值相若。
+receivables  and  long-term  interest-bearing  bank  borrowings
+approximatetotheirfairvalues.
+二零二六中期報告  古茗控股有限公司  89
+
+=== p91
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+20.  FAIR  VALUE  AND  FAIR  VALUE  20.  金融工具的公允價值及公允價值
+H  I  E  R  A  R  C  H  Y  O  F  F  I  N  A  N  C  I  A  L  層級（續）
+INSTRUMENTS  (Continued)
+The  fair  values  of  wealth  management  products  included  in  計入以公允價值計量且其變動計入當期損
+financial  assets  at  fair  value  through  profit  or  loss  has  been  益的金融資產的理財產品的公允價值乃基
+estimated  using  a  discounted  cash  flow  valuation  model  於具有類似條款及風險的工具的市場利率
+based  on  the  market  interest  rates  of  instruments  with  similar  使用貼現現金流量估值模型進行估計。
+termsandrisks.
+The  fair  value  of  unlisted  equity  investment  designated  at
+指定為以公允價值計量且其變動計入其他
+fair  value  through  other  comprehensive  income,  has  been  全面收益的非上市股權投資的公允價值，
+estimated  using  a  market-based  valuation  technique  based
+是基於未得到可觀察市場價格或利率支持
+onassumptionsthatarenotsupportedbyobservablemarket  的假設，採用基於市場的估值技術估算。
+prices  or  rates.  Management  has  estimated  the  potential
+管理層已估計使用合理可能的替代項目作
+effect  of  using  reasonably  possible  alternatives  as  inputs  to  為估值模型的輸入數據的潛在影響。
+thevaluationmodel.
+The  Group’s  finance  department  headed  by  the  finance  本集團以財務經理為首的財務部門負責釐
+manager  is  responsible  for  determining  the  policies  and
+定金融工具公允價值計量的政策及程序。
+procedures  for  the  fair  value  measurement  of  financial  財務經理直接向財務總監報告。於各報告
+instruments.  The  finance  manager  reports  directly  to  the
+日期，財務部門分析金融工具的價值變動
+chief  financial  officer.  At  each  reporting  date,  the  finance  並釐定估值所適用的主要輸入數據。估值
+departmentanalysesthemovementsinthevaluesoffinancial
+由財務總監審閱並批准。
+instruments  and  determines  the  major  inputs  applied  in  the
+valuation.Thevaluationisreviewedandapprovedbythechief
+financialofficer.
+90  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p92
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+20.  FAIR  VALUE  AND  FAIR  VALUE  20.  金融工具的公允價值及公允價值
+H  I  E  R  A  R  C  H  Y  O  F  F  I  N  A  N  C  I  A  L  層級（續）
+INSTRUMENTS  (Continued)
+Below  is  a  summary  of  significant  unobservable  inputs  to  the  以下載列於2026年6月30日及2025年12月
+valuation  of  financial  instruments  together  with  a  quantitative  31日金融工具估值的重大不可觀察輸入數
+sensitivity  analysis  as  at  30  June  2026  and  31  December  據的概要，連同量化敏感度分析：
+2025:
+Valuation  Significant  Sensitivityoffair
+technique  unobservableinput  valuetotheinput
+估值技術  重大不可觀察輸入數據  公允價值對輸入數據的敏感度
+Equityinvestment  Valuationmultiples  AverageP/S  30June2026  5%increase/decreaseinthe
+designatedatfair  multipleofpeers  (unaudited):1.61  multiplewouldresultin
+valuethroughOCI  increase/decreaseinfair
+valuebyRMB12,709,000/
+RMB12,709,000
+指定為以公允價值計量  估值倍數  同業平均市銷率  2026年6月30日  倍數上升╱下降5%將導致
+且其變動計入其他全面  倍數  （未經審核）：1.61  公允價值增加╱減少人民
+收益的股權投資  幣1,270.9萬元╱人民幣
+1,270.9萬元
+31December  5%increase/decreaseinthe
+2025:1.75  multiplewouldresultin
+increase/decreaseinfair
+valuebyRMB12,038,000/
+RMB12,038,000
+2025年12月31日：  倍數上升╱下降5%將導致
+1.75  公允價值增加╱減少人民
+幣1,203.8萬元╱人民幣
+1,203.8萬元
+DLOM  30June2026  5%increase/decreaseinthe
+(unaudited):24.0%  multiplewouldresultin
+decrease/increaseinfair
+valuebyRMB4,013,000/
+RMB4,013,000
+缺乏市場流通性的  2026年6月30日（未  倍數上升╱下降5%將導致公
+折讓  經審核）：24.0%  允價值減少╱增加人民幣
+401.3萬元╱人民幣401.3萬
+元
+31December  5%increase/decreaseinthe
+2025:25.0%  multiplewouldresultin
+decrease/increaseinfair
+valuebyRMB4,013,000/
+RMB4,013,000
+2025年12月31日：  倍數上升╱下降5%將導致公
+25.0%  允價值減少╱增加人民幣
+401.3萬元╱人民幣401.3萬
+元
+二零二六中期報告  古茗控股有限公司  91
+
+=== p93
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+20.  FAIR  VALUE  AND  FAIR  VALUE  20.  金融工具的公允價值及公允價值
+H  I  E  R  A  R  C  H  Y  O  F  F  I  N  A  N  C  I  A  L  層級（續）
+INSTRUMENTS  (Continued)
+The  discount  for  lack  of  marketability  represents  the  amounts  缺乏市場流通性的折讓指本集團所釐定市
+of  premiums  and  discounts  determined  by  the  Group  that  場參與者就有關投資定價時會考慮的溢價
+market  participants  would  take  into  account  when  pricing  the  及折讓金額。
+investments.
+Fairvaluehierarchy  公允價值層級
+The  following  tables  illustrate  the  fair  value  measurement  下表載列本集團金融工具的公允價值計量
+hierarchyoftheGroup’sfinancialinstruments:  層級：
+Assetsmeasuredatfairvalue  以公允價值計量的資產
+Fairvaluemeasurementusing
+使用以下各項進行的公允價值計量
+Quoted
+pricesin  Significant  Significant
+active  observable  unobservable
+markets  inputs  inputs
+(Level1)  (Level2)  (Level3)  Total
+重大可觀察  重大不可觀察
+於活躍市場
+輸入數據  輸入數據
+的報價
+（第1級）  （第2級）  （第3級）  總計
+RMB’000  RMB’000  RMB’000  RMB’000
+人民幣千元  人民幣千元  人民幣千元  人民幣千元
+Asat30June2026(Unaudited)  於2026年6月30日（未經審核）
+Equityinvestmentdesignatedatfair  指定為以公允價值計量且其
+valuethroughOCI  變動計入其他全面收益的
+股權投資  –  –  254,173  254,173
+Financialassetsatfairvaluethrough  以公允價值計量且其變動計入
+profitorloss  當期損益的金融資產  –  953,529  –  953,529
+Total  總計  –  953,529  254,173  1,207,702
+Asat31December2025(Audited)  於2025年12月31日（經審核）
+Equityinvestmentdesignatedatfair  指定為以公允價值計量且其變
+|valuethroughOCI  動計入其他全面收益的股權
+投資  –  –  240,769  240,769
+Financialassetsatfairvaluethrough  以公允價值計量且其變動計入
+profitorloss  當期損益的金融資產  –  1,347,282  –  1,347,282
+Total  總計  –  1,347,282  240,769  1,588,051
+92  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p94
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+20.  FAIR  VALUE  AND  FAIR  VALUE  20.  金融工具的公允價值及公允價值
+H  I  E  R  A  R  C  H  Y  O  F  F  I  N  A  N  C  I  A  L  層級（續）
+INSTRUMENTS  (Continued)
+Fairvaluehierarchy(Continued)
+公允價值層級（續）
+Assetsmeasuredatfairvalue(Continued)
+以公允價值計量的資產（續）
+The  movements  in  fair  value  measurements  within  Level  3
+於期內，第3級公允價值計量變動如下：
+duringtheperiodsareasfollows:
+2026  2025
+RMB’000  RMB’000
+人民幣千元  人民幣千元
+(Unaudited)  (Unaudited)
+（未經審核）  （未經審核）
+Equityinvestmentdesignatedatfair  指定為以公允價值計量且其變動
+valuethroughOCI:  計入其他全面收益的股權投資：
+At1January  於1月1日  240,769  258,031
+Totalgains/(losses)recognisedinOCI  於其他全面收益確認的收益╱
+（虧損）總額  13,404  (24,244)
+At30June  於6月30日  254,173  233,787
+Duringtheperiod,therewerenotransfersintooroutofLevel  於期內，金融資產及金融負債的第3級並
+3  for  both  financial  assets  and  financial  liabilities  (six  months  無轉入或轉出（截至2025年6月30日止六個
+ended30June2025:Nil).  月：零）。
+21.  CONTINGENT  LIABILITIES  21.  或然負債
+As  of  30  June  2026  and  31  December  2025,  the  Group  did
+截至2026年6月30日及2025年12月31日，
+nothaveanysignificantcontingentliabilities.  本集團並無任何重大或然負債。
+二零二六中期報告  古茗控股有限公司  93
+
+=== p95
+NotestotheInterimCondensedConsolidatedFinancialInformation
+中期簡明綜合財務資料附註
+30June20262026年6月30日
+22.  EVENTS  AFTER  THE  REPORTING  PERIOD  22.  報告期間後事項
+On  2  July  2026,  the  Group  completed  the  subscription  and  於2026年7月2日，本集團完成了可轉換債
+issuance  of  convertible  bonds  in  an  aggregate  principal  券的認購與發行，總本金金額共計19.6億
+amount  of  HK$1,960  million.  The  initial  conversion  price  is  港元。初始轉換價為23.54港元，假設該
+HK$23.54,assumingfullconversionofthebondsattheinitial  等債券悉數按初步轉換價每股23.54港元轉
+conversion  price  of  HK$23.54  per  share,  the  bonds  will  be  換，該批債券可轉換為約83,262,531股轉
+convertibleintoapproximately83,262,531conversionshares.  換股份。
+On  2  July  2026,  the  Group  also  repurchased  34,000,400  於2026年7月2日，本集團亦於香港聯合交
+of  its  shares  on  The  Stock  Exchange  of  Hong  Kong  Limited
+易所有限公司以每股20.38港元的價格回購
+at  HK$20.38  per  share,  with  a  total  consideration  of  其34,000,400股股份，總代價約為6.93億
+approximatelyHK$693million.
+港元。
+On  13  July  2026,  the  Group  repurchased  5,000,000  of  於2026年7月13日，本集團於香港聯合交易
+its  shares  on  The  Stock  Exchange  of  Hong  Kong  Limited
+所有限公司以每股20.02港元的價格回購其
+at  HK$20.02  per  share,  with  a  total  consideration  of  5,000,000股股份，總代價約為1億港元。
+approximatelyHK$100million.
+On  14  July  2026,  the  Group  repurchased  288,000  of  its  於2026年7月14日，本集團於香港聯合交易
+shares  on  The  Stock  Exchange  of  Hong  Kong  Limited
+所有限公司以每股19.99港元的價格回購其
+at  HK$19.99  per  share,  with  a  total  consideration  of  288,000股股份，總代價約為576萬港元。
+approximatelyHK$5.76million.
+94  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p96
+Definitions
+釋義
+Inthisinterimreport,thefollowingexpressionshavethemeaningsset  於本中期報告中，除文義另有所指外，下列詞彙具
+outbelowunlessthecontextrequiresotherwise:  有下文所載涵義：
+“Acting-in-ConcertArrangement”  the  acting-in-concert  agreement  entered  into  by  Mr.  Wang,  Mr.  Qi,  Mr.
+Ruan,  Ms.  Pan,  Modern  Leaves  Limited,  Ancient  Leaves  Limited,  Chivalrous
+Lancers  Limited,  Chivalrous  Cavalry  Limited,  Cousin  Tea  Limited,  Uncle  Tea
+Limited,  Spring  Equinox  Drinks  Limited  and  Winter  Solstice  Drinks  Limited
+on  April  14,  2022  acknowledging  and  confirming  that,  among  other  things,
+they  are  parties  acting  in  concert  since  April  14,  2022  at  any  meeting  of  our
+Groupwhereeachofthemand/orthedirectorsappointedbythemisentitled
+to  vote  on  corporate  matters  as  shareholders  or  directors  and  the  deed
+of  adherence  to  the  acting-in-concert  agreement  entered  into  by  Nascent
+Leaves  Limited,  Chivalrous  Knights  Limited,  Nephew  Tea  Limited  and
+SummerSolsticeDrinksLimiteddatedDecember27,2023,detailsofwhich
+are  set  out  in  the  section  headed  “History,  Reorganization  and  Corporate
+Structure–Acting-in-ConcertArrangement”oftheProspectus
+「一致行動安排」  指  由王先生、戚先生、阮先生、潘女士、Modern  Leaves  Limited、Ancient
+Leaves  Limited、Chivalrous  Lancers  Limited、Chivalrous  Cavalry  Limited、
+Cousin  Tea  Limited、Uncle  Tea  Limited、Spring  Equinox  Drinks  Limited及
+Winter  Solstice  Drinks  Limited於2022年4月14日訂立的一致行動協議（確認
+並同意彼等自2022年4月14日起為於本集團任何會議上的一致行動人士，
+而彼等各自及╱或彼等委任的董事均有權作為股東或董事就公司事宜投票
+及其他相關事項）及Nascent  Leaves  Limited、Chivalrous  Knights  Limited、
+NephewTeaLimited及SummerSolsticeDrinksLimited所訂立日期為2023年
+12月27日的一致行動協議的守約契據，詳情載於招股章程「歷史、重組及公
+司架構－一致行動安排」一節
+“activemembers”  membersthatplacedatleastoneorderthroughoneofourminiprogramsor
+overthecounterinagivenperiod
+「活躍會員」  指  於指定期間內通過我們的小程序或門店櫃檯至少下過一筆訂單的會員
+“AuditCommittee”  theauditcommitteeoftheBoard
+「審核委員會」  指  董事會審核委員會
+“Board”  theboardofDirectors
+「董事會」  指  董事會
+二零二六中期報告  古茗控股有限公司  95
+
+=== p97
+Definitions
+釋義
+“CGCode”  the  Corporate  Governance  Code  as  set  out  in  Appendix  C1  to  the  Listing
+Rules
+「企業管治守則」  指  上市規則附錄C1所載企業管治守則
+“Company”
+GumingHoldingsLimited(古茗控股有限公司),acompanywithlimitedliability
+incorporatedintheCaymanIslandsonAugust31,2021
+「本公司」  指  古茗控股有限公司，一家於2021年8月31日在開曼群島註冊成立的有限公司
+“ControllingShareholders”  hasthemeaningascribedtoitundertheListingRulesandunlessthecontext
+otherwise  requires,  refers  to  Mr.  Wang,  Mr.  Qi,  Mr.  Ruan,  Ms.  Pan,  and  the
+intermediate  holding  companies  through  which  they  are  interested  in  our
+Shares,  namely  Modern  Leaves  Limited,  Ancient  Leaves  Limited,  Nascent
+Leaves  Limited,  Chivalrous  Lancers  Limited,  Chivalrous  Cavalry  Limited,
+ChivalrousKnightsLimited,CousinTeaLimited,UncleTeaLimited,Nephew
+Tea  Limited,  Spring  Equinox  Drinks  Limited,  Winter  Solstice  Drinks  Limited
+andSummerSolsticeDrinksLimited
+「控股股東」  指  具有上市規則所賦予的涵義，除文義另有所指外，指王先生、戚先生、阮
+先生、潘女士以及彼等透過其於本公司擁有股份權益的中間控股公司，即
+ModernLeavesLimited、AncientLeavesLimited、NascentLeavesLimited、
+ChivalrousLancersLimited、ChivalrousCavalryLimited、ChivalrousKnights
+Limited、Cousin  Tea  Limited、Uncle  Tea  Limited、Nephew  Tea  Limited、
+Spring  Equinox  Drinks  Limited、Winter  Solstice  Drinks  Limited及Summer
+SolsticeDrinksLimited
+“Director(s)”  thedirector(s)oftheCompany
+「董事」  指  本公司董事
+“GlobalOffering”  hasthemeaningascribedtoitintheProspectus
+「全球發售」  指  具有招股章程所賦予的涵義
+“GMV”  grossmerchandisevalue
+「GMV」  指  商品銷售額
+96  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p98
+Definitions
+釋義
+“Group”,“theGroup”,  theCompanyanditssubsidiariesfromtimetotime
+“we”,“us”,or“our”
+「本集團」或「我們」  指  本公司及其不時附屬公司
+“HK$”or“HKD”  HongKongdollars,thelawfulcurrencyofHongKong
+「港元」  指  香港法定貨幣港元
+“HongKong”  theHongKongSpecialAdministrativeRegionofthePRC
+「香港」  指  中國香港特別行政區
+“Listing”  the  listing  of  Shares  on  the  Main  Board  of  the  Stock  Exchange  on  February
+12,2025
+「上市」  指  2025年2月12日股份於聯交所主板上市
+“ListingDate”  February  12,  2025,  being  the  date  on  which  the  Shares  were  listed  on  the
+MainBoardoftheStockExchange
+「上市日期」  指  2025年2月12日，即股份於聯交所主板上市的日期
+“ListingRules”  the  Rules  Governing  the  Listing  of  Securities  on  The  Stock  Exchange  of
+HongKongLimited,asamended,supplementedorotherwisemodifiedfrom
+timetotime
+「上市規則」  指  《香港聯合交易所有限公司證券上市規則》，經不時修訂或補充或以其他方式
+修改
+“MainBoard”  theMainBoardoftheStockExchange
+「主板」  指  聯交所主板
+“ModelCode”  the  Model  Code  for  Securities  Transactions  by  Directors  of  Listed  Issuers
+containedinAppendixC3totheListingRules
+「標準守則」  指  上市規則附錄C3所載《上市發行人董事進行證券交易的標準守則》
+二零二六中期報告  古茗控股有限公司  97
+
+=== p99
+Definitions
+釋義
+“Mr.Qi”
+Mr.  Xia  Qi  (戚俠先生),  an  executive  Director,  the  president  of  our  Company
+andoneofourControllingShareholders
+「戚先生」  指  戚俠先生，執行董事、本公司總裁及我們的控股股東之一
+“Mr.Ruan”  Mr.XiudiRuan(阮修迪先生),anexecutiveDirectorandoneofourControlling
+Shareholders
+「阮先生」  指  阮修迪先生，執行董事及我們的控股股東之一
+“Mr.Wang”  Mr.  Yun’an  Wang  (王雲安先生),  founder  of  our  Group,  Chairman  of  the
+Board,anexecutiveDirector,thechiefexecutiveofficerofourCompanyand
+oneofourControllingShareholders
+「王先生」  指  王雲安先生，本集團的創始人、董事會主席、執行董事、本公司首席執行官
+及我們的控股股東之一
+“Ms.Pan”  Ms.PingpingPan(潘萍萍女士),oneofourControllingShareholders
+「潘女士」  指  潘萍萍女士，我們的控股股東之一
+“NominationCommittee”  thenominationcommitteeoftheBoard
+「提名委員會」  指  董事會提名委員會
+“per-storeGMV”  calculated  by  multiplying  the  per-store  daily  GMV  by  the  number  of  days  in
+the  relevant  period.  The  number  of  days  for  the  six  months  ended  June  30,
+2026andJune30,2025is181days.Theper-storedailyGMViscalculated
+by  dividing  the  total  GMV  generated  by  our  stores  in  a  given  period  by  the
+aggregate  of  the  number  of  days  that  each  of  our  stores  could  be  open  for
+businessinthegivenperiod,whichismeasuredbythenumberofdaysfrom
+(i)  the  latter  of  a  store’s  launch  day  and  the  first  day  of  the  period,  to  (ii)  the
+earlier  of  a  store’s  closure  day  and  the  last  day  of  the  period.  Launch  day
+referstothefirstdayanewlylaunchedstoreopensforbusiness
+「單店GMV」  指  按單店日均GMV乘以相關期間的天數計算。截至2026年6月30日及2025年6
+月30日止六個月的天數為181天。單店日均GMV的計算方法為將我們門店於
+某期產生的GMV總額除以我們每家門店於該期可營業的天數總和，天數按(i)
+店舖的開業日與當期的第一天孰晚至(ii)門店關閉日與當期最後一天孰早的天
+數計算。開業日指新開門店營業首日
+98  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p100
+Definitions
+釋義
+“per-storenumberofcupssold”  calculated  by  multiplying  the  per-store  daily  number  of  cups  sold  by  the
+numberofdaysintherelevantperiod.Thenumberofdaysforthesixmonths
+ended  June  30,  2026  and  June  30,  2025  is  181  days.  The  per-store  daily
+number  of  cups  sold  is  calculated  by  dividing  the  total  number  of  cups  sold
+by  our  stores  in  a  given  period  by  the  aggregate  of  the  number  of  days  that
+each  of  our  stores  could  be  open  for  business  in  the  given  period,  which  is
+measured  by  the  number  of  days  from  (i)  the  latter  of  a  store’s  launch  day
+and  the  first  day  of  the  period,  to  (ii)  the  earlier  of  a  store’s  closure  day  and
+thelastdayoftheperiod.Launchdayreferstothefirstdayanewlylaunched
+storeopensforbusiness
+「單店售出杯數」  指  按單店日均售出杯數乘以相關期間的天數計算。截至2026年6月30日及
+2025年6月30日止六個月的天數為181天。單店日均售出杯數的計算方法為
+將我們門店於某期的售出總杯數除以我們每家門店於該期可營業的天數總
+和，天數按(i)店舖的開業日與當期的第一天孰晚至(ii)門店關閉日與當期最後
+一天孰早的天數計算。開業日指新開門店營業首日
+“Post-IPOShareScheme”  theshareincentiveplanapprovedandadoptedbytheCompanyonJanuary
+27,  2025,  and  amended  from  time  to  time,  the  principal  terms  of  which  are
+set  out  in  “Statutory  and  General  Information  –  Post-IPO  Share  Scheme”  in
+AppendixIVoftheProspectus
+「首次公開發售後股份計劃」  指  本公司於2025年1月27日批准及採納並經不時修訂的股份激勵計劃，其主要
+條款載於招股章程附錄四「法定及一般資料－首次公開發售後股份計劃」
+“PRC”,“China”or“Chinese  thePeople’sRepublicofChina,excluding,forthepurposesofthisreport,the
+Mainland”  HongKongSpecialAdministrativeRegion,theMacauSpecialAdministrative
+RegionandTaiwan
+「中國」或「中國內地」  指  中華人民共和國，就本報告而言，不包括香港特別行政區、澳門特別行政區
+及台灣
+“presence”  in  the  context  of  discussing  our  regional  densification  strategy,  establishing
+“presence”  in  a  province  refers  to  at  least  10  “Good  me”  stores  opened  in
+theprovince
+「佈局」  指  在討論我們的地域加密策略時，在一個省份建立「佈局」是指在該省開設至少
+10家「古茗」門店
+“Prospectus”  the  prospectus  issued  by  the  Company  on  February  4,  2025  in  connection
+withtheHongKongpublicofferingoftheShares
+「招股章程」  指  本公司於2025年2月4日就股份的香港公開發售刊發的招股章程
+“RemunerationCommittee”  theremunerationcommitteeoftheBoard
+「薪酬委員會」  指  董事會薪酬委員會
+二零二六中期報告  古茗控股有限公司  99
+
+=== p101
+Definitions
+釋義
+“ReportingPeriod”  thesixmonthsfromJanuary1,2026toJune30,2026
+「報告期間」  指  2026年1月1日至2026年6月30日六個月
+“RMB”or“Renminbi”  Renminbi,thelawfulcurrencyofthePRC
+「人民幣」  指  中國法定貨幣人民幣
+“SeriesAPreferredShares”  series  A  preferred  shares  with  par  value  of  US$0.00001  each  in  the  share
+capitaloftheCompany,comprisingofseriesA-1,seriesA-2,seriesA-3and
+seriesA-4preferredsharesoftheCompany
+「A系列優先股」  指  本公司股本中每股面值0.00001美元的A系列優先股，包括本公司A-1系列、
+A-2系列、A-3系列及A-4系列優先股
+“SFO”  the  Securities  and  Futures  Ordinance,  Chapter  571  of  the  Laws  of  Hong
+Kong,asamended,supplementedorotherwisemodifiedfromtimetotime
+「證券及期貨條例」  指  香港法例第571章《證券及期貨條例》（經不時修訂、補充或以其他方式修改）
+“Share(s)”  ordinary  share(s)  in  the  share  capital  of  the  Company  with  nominal  value  of
+US$0.00001each
+「股份」  指  本公司股本中每股面值0.00001美元的普通股
+“Shareholder(s)”  holder(s)ofShare(s)
+「股東」  指  股份持有人
+“StockExchange”  TheStockExchangeofHongKongLimited
+「聯交所」  指  香港聯合交易所有限公司
+“townsandtownships”
+when  used  together,  towns  (鎮)  and  townships  (鄉)  refer  to  all  of  China’s
+township-level  administrative  areas  excluding  subdistricts  (街道),  which  are
+typicallylocatedinrelativelydeveloped,downtownurbanareas
+「鄉、鎮」  指  為詞語時，鄉、鎮指中國所有鄉級行政區（街道除外，街道通常位於已相對
+發展的城區）
+“US$”or“USD”  UnitedStatesdollar(s),thelawfulcurrencyoftheUnitedStatesofAmerica
+「美元」  指  美利堅合眾國法定貨幣美元
+“%”  percent.
+「%」  指  百分比
+100  GUMINGHOLDINGSLIMITED  INTERIMREPORT2026
+
+=== p102

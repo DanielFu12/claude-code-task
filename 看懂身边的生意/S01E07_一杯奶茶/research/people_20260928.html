@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	<meta http-equiv="Content-Language" content="utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	
+		<title> 茶饮品牌跨界容易，深耕难 </title>
+		<meta name="author" content='第008版' />
+
+	<meta name="robots" content="all" />
+	<meta name="copyright" content="" />
+	<meta name="description" content="" />
+	<meta name="keywords" content="" />
+	<META name='filetype' content='1'>
+	<meta name='publishedtype' content='1'>
+	<meta name='pagetype' content='1'>
+	<meta name='catalogs' content='rmrbdzb'>
+	<meta name='contentid' content='rmrbdzb_xxxxxxxx'>
+	<meta name='publishdate' content='2013-07-17'>
+	<!--优先使用 IE 最新版本和 Chrome-->
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+	<!--360 使用Google Chrome Frame-->
+	<meta name="renderer" content="webkit">
+	<link href="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/default.css" rel="stylesheet">
+	<script language=Javascript
+		src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/prototype.js"></script>
+	<script language=Javascript
+		src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/zgcsb/mp.js"></script>
+	<script language=Javascript
+		src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/calendar2.js"></script>
+	<script language=Javascript
+		src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/range.js"></script>
+	<script type="text/javascript"
+		src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/app.js"></script>
+	<script src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/swiper.min.js"></script>
+	<link href="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/swiper.min.css" rel="stylesheet">
+	<script type="text/javascript">
+		function nTabs (tabObj, obj) {
+			var tabList = document.getElementById(tabObj).getElementsByTagName("li");
+			for (i = 0; i < tabList.length; i++) {
+				if (tabList[i].id == obj.id) {
+					document.getElementById(tabObj + "_Title" + i).className = "active";
+					document.getElementById(tabObj + "_Content" + i).style.display = "block";
+				} else {
+					document.getElementById(tabObj + "_Title" + i).className = "normal";
+					document.getElementById(tabObj + "_Content" + i).style.display = "none";
+				}
+			}
+		}
+		function CopyAll () {
+
+			var obj = document.getElementById("articleContent");
+
+			if (obj != null) {
+
+				var content = obj.innerText;
+
+				window.clipboardData.setData("Text", content);
+
+				alert("复制成功");
+
+			}
+
+		}
+
+		function zoomIn () {
+			newZoom = parseInt(ozoom.style.zoom) + 10 + '%'
+			ozoom.style.zoom = newZoom;
+		}
+		function zoomOut () {
+			newZoom = parseInt(ozoom.style.zoom) - 10 + '%'
+			ozoom.style.zoom = newZoom;
+		}
+
+	</script>
+	<script type="text/javascript">
+		var focus_width = 260;
+		var focus_height = 180;
+		var text_height = 20;
+		var swf_height = focus_height + text_height;
+		var pics = "";
+		var links = "";
+		var texts = "";
+		var resCount = 0;
+		function showArtPics () {
+			if (resCount > 0) {
+				pics = pics.substring(0, pics.length - 1);
+				links = links.substring(0, links.length - 1);
+				texts = texts.substring(0, texts.length - 1);
+				var content = "";
+				content += '<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,0,0" width="' + focus_width + '" height="' + swf_height + '">';
+				content += '<param name="allowScriptAccess" value="sameDomain"><param name="movie" value="../../../tplimg/picflash.swf"><param name="quality" value="high"><param name="bgcolor" value="#ffffff">';
+				content += '<param name="menu" value="false"/><param name="wmode" value="opaque"/>';
+				content += '<param name="FlashVars" value="pics=' + pics + '&links=' + links + '&texts=' + texts + '&borderwidth=' + focus_width + '&borderheight=' + focus_height + '&textheight=' + text_height + '">';
+				content += '<embed src="../../../tplimg/picflash.swf" wmode="opaque" FlashVars="pics=' + pics + '&links=' + links + '&texts=' + texts + '&borderwidth=' + focus_width + '&borderheight=' + focus_height + '&textheight=' + text_height + '" menu="false" bgcolor="#ffffff" quality="high" width="' + focus_width + '" height="' + focus_height + '" allowScriptAccess="sameDomain" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer" />';
+				content += '<\/object>';
+				document.getElementById("showArtPicsDiv").innerHTML = content;
+			}
+		}
+	</script>
+	<style>
+		body,
+		div {
+			font-family: '宋体';
+		}
+
+		.main .article-box .article h1,
+		.main .article-box .article h2,
+		.main .article-box .article h3 {
+			font-family: Microsoft YaHei, SimSun, sans-serif, '宋体';
+		}
+
+		.main .right-main .title {
+			font-weight: bold;
+		}
+
+		.pci_c {
+			margin: 10px auto;
+			width: 410px
+		}
+
+		table {
+			border-spacing: 0;
+		}
+
+		table td {
+			text-align: center;
+			border-spacing: 0;
+		}
+
+		.pci_c td img {
+			width: auto;
+		}
+
+		.top img {
+			padding-top: 15px;
+			margin-left: 0px;
+		}
+
+		.nav {
+			margin-right: 0;
+		}
+
+		.pci_c td {
+			width: 100%;
+		}
+
+		.pci_c td p {
+			text-align: left;
+			font-size: 14px;
+			width: auto;
+			padding-top: 15px;
+			line-height: 160%;
+		}
+
+		.main .swiper-box .swiper-container .swiper-slide {
+			text-align: center;
+			background: #d00;
+			color: #fff;
+			width: 19.5%;
+			float: left;
+			margin-bottom: 1px;
+			margin-right: 1px;
+			text-indent: 0;
+			height: 34px;
+			line-height: 34px;
+		}
+
+		.main .swiper-box .swiper-container .swiper-slide a {
+			color: #fff;
+		}
+
+		.curr-news span {
+			display: inline-block;
+			color: #fff;
+			background: #d00;
+			padding: 5px 15px;
+			font-size: 16px;
+			height: 25px;
+			line-height: 25px;
+		}
+
+		.main .right-main .date-box span {
+			cursor: pointer;
+		}
+
+		.ribao,
+		.zhoubao,
+		.zazhi {
+			background: none;
+			padding: 10px 15px;
+			width: 140px;
+			z-index: 3;
+			position: absolute;
+			top: 60px;
+			left: -30px;
+			display: none;
+		}
+
+		.ribao li,
+		.zhoubao li,
+		.zazhi li {
+			border: 1px solid #e2e2e2;
+			color: #333;
+			padding: 3px 10px;
+			border-top: none;
+			width: 150px;
+			background: #fff;
+		}
+
+		.ribao li:nth-child(1),
+		.zhoubao li:nth-child(1),
+		.zazhi li:nth-child(1) {
+			border-top: 1px solid #e2e2e2;
+		}
+
+		.nav li {
+			cursor: pointer;
+		}
+
+		.ribao li a,
+		.zhoubao li a,
+		.zazhi li a {
+			color: #333;
+		}
+
+		.main .news .news-list li span {
+			font-size: 20px;
+			margin-right: 5px;
+		}
+
+		.main .article-box .art-btn span {
+			padding: 0 15px;
+		}
+
+		.main .article-box .art-btn strong {
+			font-weight: normal;
+			float: right;
+			margin-right: 15px;
+		}
+
+		.main .article-box .art-btn strong span {
+			padding: 0px;
+		}
+
+		.main .swiper-box .swiper-container .swiper-slide {
+			font-size: 12px;
+			width: 24.5%;
+		}
+		#ozoom p{
+    line-height: 170%;
+    padding: 5px 0;
+}
+
+		/* .main .swiper-box .swiper-container .swiper-slide:nth-child(4){
+        line-height:129%;padding:8px 1% 0 1%;height:36px;width:22.5%
+    } */
+		@media (min-device-width: 320px) and (max-width: 689px),
+		(max-device-width: 480px) {
+			body {
+				overflow: auto;
+			}
+		}
+	</style>
+</head>
+
+
+	<body onLoad="initialize();initMPPage();showArtPics();">
+		<!--题图-->
+		<div class="top">
+			<div class="w1000">
+				<a href="http://www.people.com.cn" target="_blank"><img class="left"
+						src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/logo.png" alt=""></a>
+				<ul class="right nav">
+					<li id="ribao">日报
+						<ul class="ribao" id="ribaobox">
+							<li><a href='http://paper.people.com.cn/paperindex.htm' target='_blank'>人民日报</a></li>
+							<li><a href="http://paper.people.com.cn/rmrbhwb/paperindex.htm" target="_blank">人民日报海外版</a>
+							</li>
+							<li><a href="http://www.huanqiu.com/" target="_blank">环球时报</a></li>
+							<li><a href="http://epaper.stcn.com/" target="_blank">证券时报</a></li>
+						</ul>
+					</li>
+					<li id="zhoubao">周报
+						<ul class="zhoubao" id="zhoubaobox">
+							<li><a href="http://paper.people.com.cn/gjjrb/paperindex.htm" target="_blank">国际金融报</a></li>
+							<li><a href="http://paper.people.com.cn/zgnyb/paperindex.htm" target="_blank">中国能源报</a></li>
+							<li><a href="http://paper.people.com.cn/jksb/paperindex.htm" target="_blank">健康时报</a></li>
+							<li><a href="http://paper.people.com.cn/fcyym/paperindex.htm" target="_blank">讽刺与幽默</a></li>
+							<li><a href="http://paper.people.com.cn/zgcsb/paperindex.htm" target="_blank">中国城市报</a></li>
+						</ul>
+
+					</li>
+					<li id="zazhi">杂志
+						<ul class="zazhi" id="zazhibox">
+							<li><a href="http://paper.people.com.cn/xwzx/paperindex.htm" target="_blank">新闻战线</a></li>
+							<li><a href="http://paper.people.com.cn/rmlt/paperindex.htm" target="_blank">人民论坛</a></li>
+							<li><a href="http://paper.people.com.cn/rmzk/paperindex.htm" target="_blank">人民周刊</a></li>
+							<li><a href="http://paper.people.com.cn/zgjjzk/paperindex.htm" target="_blank">中国经济周刊</a>
+							</li>
+							<li><a href="http://paper.people.com.cn/mszk/paperindex.htm" target="_blank">民生周刊</a></li>
+							<li><a href="https://www.gjrwls.com/" target="_blank">国家人文历史</a>
+							</li>
+							<li><a href="http://paper.people.com.cn/zgby/paperindex.htm" target="_blank">中国报业</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+
+		</div>
+		<div class="main w1000">
+			<div class="left paper-box">
+				<div class="paper">
+					<MAP NAME="PagePicMap"><Area coords="28.988887999999996,61.9911985,370.553608,61.9911985,370.553608,373.21232325000005,28.988887999999996,373.21232325000005" shape="polygon" href="content_30183524.html"><Area coords="28.988887999999996,379.53795575000004,370.553608,379.53795575000004,370.553608,547.7997802499999,28.988887999999996,547.7997802499999" shape="polygon" href="content_30183525.html"></MAP>
+					<img width="400" height="575" src="../../../pic/202609/28/d99a0296-74a2-4c48-8447-0627ae78d241.jpg.2" border="0" USEMAP=#PagePicMap>
+				</div>
+				<div class="paper-bot">
+					<p class="left ban">
+						第08版：产经
+					</p>
+					<!-- <p class="right btn">PDF下载</p> -->
+				</div>
+				<div class="news">
+					<p class="curr-news"><span>本版新闻</span></p>
+					<!--新样式-->
+					<ul class='news-list'>
+								<li>
+									<span>·</span>
+									<a href="content_30183524.html"> 茶饮品牌跨界容易，深耕难 </a>
+								</li>
+								<li>
+									<span>·</span>
+									<a href="content_30183525.html"> 中关村“十五五”规划发布 </a>
+								</li>
+					</ul>
+				</div>
+
+			</div>
+			<div class="right right-main">
+				<div class="date-box">
+					<p class="date left">
+						中国城市报 <span class="newstime">2026年09月28日
+							Mon</span>
+						<span>
+							<img onClick="autoShowDate();"
+								src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/images/down.png"
+								alt="">
+						</span>
+					</p>
+					<p class="right">
+
+					</p>
+					<!-------rqdh版面导航------>
+					<div id=daydh
+						style="display:none; position:absolute; left:140px;top:30px;z-index:1000; filter:alpha(opacity=90);"
+						onmouseover="document.getElementById('daydh').style.display='block';">
+						<form name=CLD style="padding:0px;margin:0px;">
+							<table width="210" border="0" cellpadding="0" cellspacing="1" bordercolor="#007CD2"
+								bgcolor="#e0e0e0">
+								<tr>
+									<td bgcolor="#D8EFFF" style="padding: 3px;">
+										<table cellspacing=0 cellpadding=0 width="100%" align=center border=0
+											bgcolor="#D8EFFF">
+											<tr>
+												<td>
+													<table width="100%" align=center border="0" cellpadding="1"
+														cellspacing="1">
+														<tr class="default" align=center>
+															<td height=15 colspan=7 bgcolor="#FFFFFF">
+																<table width="100%" border="0" cellpadding="2"
+																	cellspacing="0">
+																	<tr align="center">
+																		<td align="left" nowrap><img
+																				src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/d1.gif"
+																				width="7" height="11"
+																				style="cursor:hand;"
+																				onClick="turnpage(SY,0)" /></td>
+																		<td><select class=jumpmenu
+																				onChange=changeMPCld() name=SY>
+																				<script language=JavaScript>
+																					for (i = 2006; i < 2051; i++)
+																						document.write('<option>' + i + '</option>')
+																				</script>
+																			</select>
+																		</td>
+																		<td><img src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/d.gif"
+																				width="7" height="11"
+																				style="cursor:hand;"
+																				onClick="turnpage(SY,1)" /></td>
+																		<td align="center" nowrap><img
+																				src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/d1.gif"
+																				width="7" height="11"
+																				style="cursor:hand;"
+																				onClick="turnpage(SM,0)" /></td>
+																		<td><select class=jumpmenu
+																				onChange=changeMPCld() name=SM>
+																				<script language="JavaScript">
+																					for (i = 1; i < 13; i++) document.write('<option>' + i + '</option>')
+																				</script>
+																			</select>
+																		</td>
+																		<td><img src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/d.gif"
+																				width="7" height="11"
+																				style="cursor:hand;"
+																				onClick="turnpage(SM,1)" /></td>
+																		<td align="right" nowrap><strong>
+																				<font id=GZ
+																					fface="Arial, Helvetica, sans-serif">
+																				</font>
+																			</strong></td>
+																	</tr>
+																</table>
+															</td>
+														</tr>
+														<tr align=middle bgcolor="#FFFFFF" class="default">
+															<td style="color: #fff;background: #d00;" align="center"
+																class="fontstyle01"><b>
+																	<font face="Arial, Helvetica, sans-serif">日</font>
+																</b></td>
+															<td style="color: #fff;background: #d00;" align="center"
+																class="fontstyle01"><b>
+																	<font face="Arial, Helvetica, sans-serif">一</font>
+																</b></td>
+															<td style="color: #fff;background: #d00;" align="center"
+																class="fontstyle01"><b>
+																	<font face="Arial, Helvetica, sans-serif">二</font>
+																</b></td>
+															<td style="color: #fff;background: #d00;" align="center"
+																class="fontstyle01"><b>
+																	<font face="Arial, Helvetica, sans-serif">三</font>
+																</b></td>
+															<td style="color: #fff;background: #d00;" align="center"
+																class="fontstyle01"><b>
+																	<font face="Arial, Helvetica, sans-serif">四</font>
+																</b></td>
+															<td style="color: #fff;background: #d00;" align="center"
+																class="fontstyle01"><b>
+																	<font face="Arial, Helvetica, sans-serif">五</font>
+																</b></td>
+															<td style="color: #fff;background: #d00;" align="center"
+																class="fontstyle01"><b>
+																	<font face="Arial, Helvetica, sans-serif">六</font>
+																</b> </td>
+														</tr>
+														<script type="text/JavaScript">
+															var gNum;
+															for(i=0;i<6;i++)
+															{
+																document.write('<tr align=center>');
+																for(j=0;j<7;j++)
+																{
+																	gNum = i*7+j;
+																	document.write('<td  bgcolor="#FFFFFF" class="default" align=center id="GD' + gNum +'" style="cursor: default;" width="14%"><a href="" id="CD' + gNum + '"><span class="date" style="font-family:Verdana, Arial;font-size:11px;"><font _onMouseOver="mOvr(' + gNum +')" onMouseOut="mOut()" id="SD' + gNum +'"');
+																	document.write('></font></span></a><br><font id="LD' + gNum + '" size=2 class=pt9 style=display:none></font></td>');
+																}
+																document.write('</tr>');
+															}
+														</script>
+													</table>
+												</td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+								<tr>
+									<td align="center" height="22"><a href="#" onClick="autoShowDate();">关闭</a></td>
+								</tr>
+							</table>
+						</form>
+					</div>
+					<!-------rqdh版面导航END------>
+				</div>
+				<div class="swiper-box">
+					<div class="swiper-container">
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_01.html">01版：要闻</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_02.html">02版：要闻</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_03.html">03版：经济</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_04.html">04版：经济</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_05.html">05版：能源</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_06.html">06版：民生</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_07.html">07版：品牌</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_08.html">08版：产经</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_09.html">09版：产经</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_10.html">10版：地方</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_11.html">11版：地方</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_12.html">12版：社会</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_13.html">13版：乡村振兴</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_15.html">15版：政务热线</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_16.html">16版：一线治语</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_17.html">17版：案例思考</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_18.html">18版：案例思考</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_19.html">19版：城市教育</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_20.html">20版：特色教育</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_21.html">21版：时代艺术</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_22.html">22版：大观</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_23.html">23版：理论</a>
+							</div>
+							<div class="swiper-slide">
+								<a id="pageLink" href="../../../layout/202609/28/node_24.html">24版：文旅</a>
+							</div>
+					</div>
+					<!-- <div class="swiper-button-prev"></div>
+					<div class="swiper-button-next"></div> -->
+				</div>
+				<div class="article-box">
+					<div class="art-btn">
+						<span>
+							<a href="../../../layout/202609/28/node_08.html">返回目录</a>
+						</span>
+						&nbsp;&nbsp;
+						<a href="#" onclick="zoomIn();">
+							<span class="big">放大</span>
+						</a>
+						<a href="#" onclick="zoomOut();">
+							<span class="small">缩小</span>
+						</a>
+						<a href="#" onclick="CopyAll();">
+							<span>全文复制</span>
+						</a>
+						&nbsp;&nbsp;&nbsp;
+						<strong>
+							&nbsp;&nbsp;
+								<a class="preart" href="content_30183525.html">
+									<span>下一篇 </span>
+								</a>
+						</strong>
+						<div style="display:none" id="articleContent">
+							<!--enpcontent--><html>
+ <head></head>
+ <body>
+  <p> 　　9月24日上午，中国城市报记者在霸王茶姬小程序上看到，上海部分门店菜单里，白雾红尘茶叶蛋仍在售，单枚5元，搭正价饮品加购2.5元。10点30分前买指定早餐套餐，还可以打八折。古茗小程序上，杭州湖滨银泰in77 B区店的经典生啤也还挂着，折后12元一杯。</p>
+  <p>　　此前，霸王茶姬给茶叶蛋定的试点期是两周，9月21日到期。截至发稿前，该产品还留在菜单上，上海只放了7家门店。古茗的啤酒开设在湖滨银泰一家景区商圈店，并没有另起品牌和大幅铺开。</p>
+  <p>　　窄门餐眼监测显示，截至2026年上半年末，全国茶饮门店约38.31万家，近一年净减少4.32万家。据中国新闻网9月8日报道，六家上市茶饮企业上半年合计营收约367.8亿元，同比增长约9.0%，合计归母净利润约53.4亿元，同比下滑约2%。</p>
+  <p>　　两家推新品的落点，都在门店一天里最闲的几个小时。</p>
+  <p>　　全时段经营</p>
+  <p>　　增量没那么好拿</p>
+  <p>　　据霸王茶姬财报，2026年二季度总GMV（商品交易总额）为76.60亿元，同比下滑5.50%。大中华区GMV同比下滑9.00%，同店GMV增速为-16.10%。公司把2026年定为“调整与企稳之年”，二季度总经营费用同比下降10.40%。</p>
+  <p>　　古茗半年报显示，上半年营收74.70亿元，同比增长31.90%，门店数14351家。单店日均GMV为7800元，上年同期7600元，加盟商退出率由5.33%降至4.31%。</p>
+  <p>　　一家靠压缩费用保住利润，另一家则靠单店微增托住增速。蜜雪冰城2025年11月底也在大连、西安、南宁、杭州的部分门店试过早餐，五红奶、五黑奶、玉米奶等四款早餐奶单价5元；配面包的组合卖7.9元，一些消费者觉得偏贵。据公开报道，该系列已在2026年4月撤出菜单。奈雪的茶6月也更新了早餐产品线，8.8元起。</p>
+  <p>　　“茶饮门店拓展全时段多品类，本质上是原有店型的资源再利用优先，伴随局部店型升级。”中国商业经济学会副会长宋向清接受中国城市报记者采访时分析，新式茶饮门店本身就有后厨、操作台、人员和客流。以往只在下午茶时段集中发力，早间和晚间的资源大量闲置。要引入现打啤酒一类需要新增硬件、资质和仓储的品类，才涉及店型改造。</p>
+  <p>　　在北京一家互联网公司做产品的王萌，奶茶消费集中在下午2点到4点，3点前后最密集。她上午基本不喝，晚上7点以后也很少，八成单量压在一个半小时的窗口里。早上不买，还有一个现实原因。她告诉中国城市报记者，家附近的奶茶店早上9点半才营业，她8点前就出门赶地铁，店不在她的早餐动线上。</p>
+  <p>　　宋向清提醒，靠增加品类提高坪效有明确的天花板。空间、操作台、员工处理订单的能力都是硬约束。品类一多，出餐时间拉长，操作复杂度上升，反倒拖累茶饮主业的效率。管理、损耗、库存成本一旦超过新增营收，坪效就触顶。</p>
+  <p>　　跨界的门槛不在于</p>
+  <p>　　产品好不好卖</p>
+  <p>　　早餐摊和便利店的茶叶蛋的售价一般在2元和2.5元，霸王茶姬定在5元。“茶叶蛋的问题在于价格太透明，谁都知道它值多少钱。”王萌给自己划的线是3元，“3.5元如果真卤得入味，我可以试一次。超过4元我就去楼下便利店买两个了。”</p>
+  <p>　　宋向清判断，跨界能否成立，最核心的变量是新增品类与门店现有硬件、供应链、证照、人力负荷以及品牌客群的匹配度，产品本身好不好卖排在后面。</p>
+  <p>　　霸王茶姬的茶叶蛋复用茶底、现有煮制设备和员工操作能力，证照无需大幅变更。古茗的现打啤酒要新增设备、冷链库存和酒类经营资质。夜里还要多一套运营和酒水管控，加盟商的固定投入陡增。</p>
+  <p>　　茶百道2025年起推“茶咖协同”，咖啡业务覆盖门店从年初约200家增至超2700家。据公开报道，一台咖啡机的采购成本约8万元，有加盟商因为设备投入，至今没有上架咖啡品类。</p>
+  <p>　　据公开报道，喜茶2020年在指定门店卖过金凤茶叶蛋，5元一枚，属限时试水。这款产品目前已下架，制作与熟食管理成本是它没有做成常驻产品的原因。茶颜悦色的泡汤茶叶蛋留了下来，除门店堂食外，还做成100克袋装即食产品在电商渠道销售。一位上海网友在小红书上记录了试吃过程，卤得入味，茶香浓郁，蛋黄的咸度让人意外。不过，她有一点不满意：“蛋白给我的感觉没有很新鲜。”</p>
+  <p>　　广东省食品安全保障促进会副会长朱丹蓬接受中国城市报记者采访时表示，新中式奶茶的重度消费人群是年轻人，他们对冰激凌、对零食的刚需高。多数新茶饮企业跨界首选冰激凌和零食，与此吻合。至于跨界能走多远，他认为专业运营团队、品质管控与创新迭代能力共同决定成功率。</p>
+  <p>　　品牌认知的边界</p>
+  <p>　　9月19日，古茗全国首家鲜享店在南京雨花万象天地开业，主打4款手工Gelato，奶茶、咖啡和HPP瓶装饮料全线供应。一个月前，古茗8月14日在江宁景枫中心开出南京首店，开业前三日单日最高营收超过15万元。据公开报道，该店创下了古茗全国单店单日营收新高。</p>
+  <p>　　“跨品类拓展确实存在稀释品牌原有客群认知的风险。”宋向清表示，划边界的关键是守住品牌核心用户画像，新增品类要服务同一批人的不同时段需求。茶叶蛋属于轻早餐配套，与霸王茶姬原有客群重合度高。啤酒是夜间社交消费品，与下午茶场景差得远，大规模铺开容易造成品牌形象割裂。</p>
+  <p>　　茶颜悦色9月7日晚间发布公告，旗下昼夜诗酒茶艺文小酒馆将在10月底前关停全部门店。公告写得很直白：“想喝酒的人来了，觉得这里不够酒吧；不喝酒的人来了，却要面对一半的酒类菜单。”茶颜悦色坦言，“情绪下消费的堂食酒水和第三微醺空间并不是刚需，无法形成持续性的健康流水。”</p>
+  <p>　　奈雪的茶旗下BlaBlaBar2019年起在深圳、上海、杭州等城市开出20余家门店，比茶颜悦色更早退潮，现已全部关闭。据中国烹饪协会2024年餐饮业态监测数据，全国传统小酒馆的闭店率超过30%。</p>
+  <p>　　蜜雪集团2025年10月以约2.97亿元获得现打鲜啤品牌福鹿家53%的股权，酒水生意放在了主品牌之外。据公开报道，该品牌门店从2025年初的260家增至2026年7月底的超3500家。另有加盟商反映，福鹿家门店日流水只有约1000元，蜜雪冰城主品牌门店的日均水平在4000元左右。</p>
+  <p>　　实际上，朱丹蓬早在2018年就提出过五多战略，即多品牌、多品类、多场景、多渠道，对跨界的态度比宋向清更乐观。原有的核心市场到了天花板，只能靠新品类去突破。</p>
+  <p>　　“功能上不排斥，情感上有阈值。”王萌坦言，她能理解房租太贵、一天只做几个小时生意不划算，但奶茶店对她的全部价值就是专门喝奶茶的地方。一旦变成什么都卖的杂货铺，她下次想喝奶茶时脑子里跳出来的就不会是它了。</p>
+  <p>　　宋向清预计，一店多时段会走向差异化试点、精细化管控和业态分层。头部品牌不会全部转型成全能便利店，核心商圈店更可能守住主业，只配少量轻食，社区门店才有条件往早间和夜间的便民品类上延伸。 </p>
+ </body>
+</html><!--/enpcontent--><!--enpproperty <date>2026-09-28 00:00:00:0</date><author>■中国城市报记者 张亚欣</author><subtitle></subtitle><introtitle><p> 门店一年净减4.32万家 </p></introtitle><keyword></keyword><paperarticleid>30183524</paperarticleid><channel>1</channel><nodeid>0</nodeid><nodename></nodename><url>http://paper.people.com.cn/zgcsb/pc/content/202609/28/content_30183524.html</url><urlpad>http://paper.people.com.cn/zgcsb/pad/content/202609/28/content_30183524.html</urlpad><siteid>1</siteid><paperid>2462</paperid><title><p> 茶饮品牌跨界容易，深耕难 </p></title><liability></liability>/enpproperty-->
+						</div>
+					</div>
+					<div class="article">
+						<h3><p> 门店一年净减4.32万家 </p></h3>
+						<h1><p> 茶饮品牌跨界容易，深耕难 </p></h1>
+						<h2></h2>
+						<p class="sec">
+							<!-- <span class="origin">人民日报</span>
+							<span class="date">(2020年02月06日 01版)</span> -->
+							■中国城市报记者 张亚欣
+							<span class="date">
+								《中国城市报》（<span
+									class="newstime">2026年09月28日</span>&nbsp;第&nbsp;08&nbsp;版）
+							</span>
+						</p>
+						<style>
+							.attachment {
+								margin-top: 20px;
+								text-align: center;
+							}
+							.attachment img{
+								margin:0 auto;
+							}
+							.attachment .att-content{
+								text-align:justify;
+								line-height: 140%;
+								width:90%;
+								font-size: 14px;
+								width:400px;
+								margin:10px auto 15px auto;
+							}
+						</style>
+						<div class="attachment">
+							<!--高级资源列表-->
+						</div>
+						<div id="ozoom">
+							<!--enpcontent--><html>
+ <head></head>
+ <body>
+  <p> 　　9月24日上午，中国城市报记者在霸王茶姬小程序上看到，上海部分门店菜单里，白雾红尘茶叶蛋仍在售，单枚5元，搭正价饮品加购2.5元。10点30分前买指定早餐套餐，还可以打八折。古茗小程序上，杭州湖滨银泰in77 B区店的经典生啤也还挂着，折后12元一杯。</p>
+  <p>　　此前，霸王茶姬给茶叶蛋定的试点期是两周，9月21日到期。截至发稿前，该产品还留在菜单上，上海只放了7家门店。古茗的啤酒开设在湖滨银泰一家景区商圈店，并没有另起品牌和大幅铺开。</p>
+  <p>　　窄门餐眼监测显示，截至2026年上半年末，全国茶饮门店约38.31万家，近一年净减少4.32万家。据中国新闻网9月8日报道，六家上市茶饮企业上半年合计营收约367.8亿元，同比增长约9.0%，合计归母净利润约53.4亿元，同比下滑约2%。</p>
+  <p>　　两家推新品的落点，都在门店一天里最闲的几个小时。</p>
+  <p>　　全时段经营</p>
+  <p>　　增量没那么好拿</p>
+  <p>　　据霸王茶姬财报，2026年二季度总GMV（商品交易总额）为76.60亿元，同比下滑5.50%。大中华区GMV同比下滑9.00%，同店GMV增速为-16.10%。公司把2026年定为“调整与企稳之年”，二季度总经营费用同比下降10.40%。</p>
+  <p>　　古茗半年报显示，上半年营收74.70亿元，同比增长31.90%，门店数14351家。单店日均GMV为7800元，上年同期7600元，加盟商退出率由5.33%降至4.31%。</p>
+  <p>　　一家靠压缩费用保住利润，另一家则靠单店微增托住增速。蜜雪冰城2025年11月底也在大连、西安、南宁、杭州的部分门店试过早餐，五红奶、五黑奶、玉米奶等四款早餐奶单价5元；配面包的组合卖7.9元，一些消费者觉得偏贵。据公开报道，该系列已在2026年4月撤出菜单。奈雪的茶6月也更新了早餐产品线，8.8元起。</p>
+  <p>　　“茶饮门店拓展全时段多品类，本质上是原有店型的资源再利用优先，伴随局部店型升级。”中国商业经济学会副会长宋向清接受中国城市报记者采访时分析，新式茶饮门店本身就有后厨、操作台、人员和客流。以往只在下午茶时段集中发力，早间和晚间的资源大量闲置。要引入现打啤酒一类需要新增硬件、资质和仓储的品类，才涉及店型改造。</p>
+  <p>　　在北京一家互联网公司做产品的王萌，奶茶消费集中在下午2点到4点，3点前后最密集。她上午基本不喝，晚上7点以后也很少，八成单量压在一个半小时的窗口里。早上不买，还有一个现实原因。她告诉中国城市报记者，家附近的奶茶店早上9点半才营业，她8点前就出门赶地铁，店不在她的早餐动线上。</p>
+  <p>　　宋向清提醒，靠增加品类提高坪效有明确的天花板。空间、操作台、员工处理订单的能力都是硬约束。品类一多，出餐时间拉长，操作复杂度上升，反倒拖累茶饮主业的效率。管理、损耗、库存成本一旦超过新增营收，坪效就触顶。</p>
+  <p>　　跨界的门槛不在于</p>
+  <p>　　产品好不好卖</p>
+  <p>　　早餐摊和便利店的茶叶蛋的售价一般在2元和2.5元，霸王茶姬定在5元。“茶叶蛋的问题在于价格太透明，谁都知道它值多少钱。”王萌给自己划的线是3元，“3.5元如果真卤得入味，我可以试一次。超过4元我就去楼下便利店买两个了。”</p>
+  <p>　　宋向清判断，跨界能否成立，最核心的变量是新增品类与门店现有硬件、供应链、证照、人力负荷以及品牌客群的匹配度，产品本身好不好卖排在后面。</p>
+  <p>　　霸王茶姬的茶叶蛋复用茶底、现有煮制设备和员工操作能力，证照无需大幅变更。古茗的现打啤酒要新增设备、冷链库存和酒类经营资质。夜里还要多一套运营和酒水管控，加盟商的固定投入陡增。</p>
+  <p>　　茶百道2025年起推“茶咖协同”，咖啡业务覆盖门店从年初约200家增至超2700家。据公开报道，一台咖啡机的采购成本约8万元，有加盟商因为设备投入，至今没有上架咖啡品类。</p>
+  <p>　　据公开报道，喜茶2020年在指定门店卖过金凤茶叶蛋，5元一枚，属限时试水。这款产品目前已下架，制作与熟食管理成本是它没有做成常驻产品的原因。茶颜悦色的泡汤茶叶蛋留了下来，除门店堂食外，还做成100克袋装即食产品在电商渠道销售。一位上海网友在小红书上记录了试吃过程，卤得入味，茶香浓郁，蛋黄的咸度让人意外。不过，她有一点不满意：“蛋白给我的感觉没有很新鲜。”</p>
+  <p>　　广东省食品安全保障促进会副会长朱丹蓬接受中国城市报记者采访时表示，新中式奶茶的重度消费人群是年轻人，他们对冰激凌、对零食的刚需高。多数新茶饮企业跨界首选冰激凌和零食，与此吻合。至于跨界能走多远，他认为专业运营团队、品质管控与创新迭代能力共同决定成功率。</p>
+  <p>　　品牌认知的边界</p>
+  <p>　　9月19日，古茗全国首家鲜享店在南京雨花万象天地开业，主打4款手工Gelato，奶茶、咖啡和HPP瓶装饮料全线供应。一个月前，古茗8月14日在江宁景枫中心开出南京首店，开业前三日单日最高营收超过15万元。据公开报道，该店创下了古茗全国单店单日营收新高。</p>
+  <p>　　“跨品类拓展确实存在稀释品牌原有客群认知的风险。”宋向清表示，划边界的关键是守住品牌核心用户画像，新增品类要服务同一批人的不同时段需求。茶叶蛋属于轻早餐配套，与霸王茶姬原有客群重合度高。啤酒是夜间社交消费品，与下午茶场景差得远，大规模铺开容易造成品牌形象割裂。</p>
+  <p>　　茶颜悦色9月7日晚间发布公告，旗下昼夜诗酒茶艺文小酒馆将在10月底前关停全部门店。公告写得很直白：“想喝酒的人来了，觉得这里不够酒吧；不喝酒的人来了，却要面对一半的酒类菜单。”茶颜悦色坦言，“情绪下消费的堂食酒水和第三微醺空间并不是刚需，无法形成持续性的健康流水。”</p>
+  <p>　　奈雪的茶旗下BlaBlaBar2019年起在深圳、上海、杭州等城市开出20余家门店，比茶颜悦色更早退潮，现已全部关闭。据中国烹饪协会2024年餐饮业态监测数据，全国传统小酒馆的闭店率超过30%。</p>
+  <p>　　蜜雪集团2025年10月以约2.97亿元获得现打鲜啤品牌福鹿家53%的股权，酒水生意放在了主品牌之外。据公开报道，该品牌门店从2025年初的260家增至2026年7月底的超3500家。另有加盟商反映，福鹿家门店日流水只有约1000元，蜜雪冰城主品牌门店的日均水平在4000元左右。</p>
+  <p>　　实际上，朱丹蓬早在2018年就提出过五多战略，即多品牌、多品类、多场景、多渠道，对跨界的态度比宋向清更乐观。原有的核心市场到了天花板，只能靠新品类去突破。</p>
+  <p>　　“功能上不排斥，情感上有阈值。”王萌坦言，她能理解房租太贵、一天只做几个小时生意不划算，但奶茶店对她的全部价值就是专门喝奶茶的地方。一旦变成什么都卖的杂货铺，她下次想喝奶茶时脑子里跳出来的就不会是它了。</p>
+  <p>　　宋向清预计，一店多时段会走向差异化试点、精细化管控和业态分层。头部品牌不会全部转型成全能便利店，核心商圈店更可能守住主业，只配少量轻食，社区门店才有条件往早间和夜间的便民品类上延伸。 </p>
+ </body>
+</html><!--/enpcontent--><!--enpproperty <date>2026-09-28 00:00:00:0</date><author>■中国城市报记者 张亚欣</author><subtitle></subtitle><introtitle><p> 门店一年净减4.32万家 </p></introtitle><keyword></keyword><paperarticleid>30183524</paperarticleid><channel>1</channel><nodeid>0</nodeid><nodename></nodename><url>http://paper.people.com.cn/zgcsb/pc/content/202609/28/content_30183524.html</url><urlpad>http://paper.people.com.cn/zgcsb/pad/content/202609/28/content_30183524.html</urlpad><siteid>1</siteid><paperid>2462</paperid><title><p> 茶饮品牌跨界容易，深耕难 </p></title><liability></liability>/enpproperty-->
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="bottom">
+			<div class=" clearfix w1000">
+				<div class="copyright">
+					人 民 网 版 权 所 有 ，未 经 书 面 授 权 禁 止 使 用<br>
+					Copyright &copy; 1997-2026 by www.people.com.cn all rights reserved
+				</div>
+			</div>
+		</div>
+		<div class="go-top" id="go-top">
+			<img src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/go_top.png" alt="">
+		</div>
+		<script language=JavaScript>
+			document.write("<div id=detail style=position:absolute;width:300px;></div>");
+		</script>
+		<script language=Javascript
+			src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/disname2.js"></script>
+		<script language=Javascript
+			src="../../../../../../testx/template/amucsite/projectPaper/rmPaper/files/new.js"></script>
+		<script>
+			// var swiperBox = document.getElementById('swiperBox').getElementsByTagName('div');
+
+			// if(swiperBox.length <= 4){
+			//     var mySwiper = new Swiper('.swiper-container', {
+			//     slidesPerView:swiperBox.length,
+			//     slidesPerColumnFill : 'row',
+			//     spaceBetween : 3,
+			//     navigation: {
+			//         nextEl: '.swiper-button-next',
+			//         prevEl: '.swiper-button-prev',
+			//     },
+
+			//   })
+			// }else{
+			//     var mySwiper = new Swiper('.swiper-container', {
+			//     slidesPerView:4,
+			//     slidesPerColumnFill : 'row',
+			//     spaceBetween : 3,
+			//     navigation: {
+			//         nextEl: '.swiper-button-next',
+			//         prevEl: '.swiper-button-prev',
+			//     },
+			//   })
+			// }
+
+
+			; (function () {
+				var _global;
+				let duration = 500;//时间参数
+				var plugin = {
+					tipNav: function (tipmain, tipsub) {
+						tipmain.addEventListener('mouseover', function () {
+							tipsub.style.display = 'block'
+						}, false);
+						tipmain.addEventListener('mouseout', function () {
+							tipsub.style.display = 'none'
+						}, false);
+					},
+					replayTop: function (tipmain) {
+						tipmain.addEventListener('click', function () {
+							let topSzie = document.documentElement.scrollTop;
+							let s = topSzie / 600 * 25;  //路程/时间=s *25每隔25ms秒 动的路程
+							let st = setInterval(function () {
+								topSzie -= s;
+								if (topSzie <= 0) {
+									topSzie = 0; //当l<=0时，设置l=0
+									clearInterval(st);
+								}
+								document.documentElement.scrollTop = topSzie;
+							}, 25)
+						}, false);
+
+					}
+				}
+				//赋值全局
+				_global = (function () { return this || (0, eval)('this'); }());
+				!('plugin' in _global) && (_global.plugin = plugin);
+
+			})(window)
+
+
+			var ribaoButton = document.getElementById('ribao');
+			var ribaoBox = document.getElementById('ribaobox');
+			var zhoubaoButton = document.getElementById('zhoubao');
+			var zhoubaoBox = document.getElementById('zhoubaobox');
+			var zazhiButton = document.getElementById('zazhi');
+			var zaizhiBox = document.getElementById('zazhibox');
+			var goTop = document.getElementById('go-top');
+
+			plugin.tipNav(ribaoButton, ribaoBox);
+			plugin.tipNav(zhoubaoButton, zhoubaoBox);
+			plugin.tipNav(zazhiButton, zaizhiBox);
+			plugin.replayTop(goTop);
+
+
+		</script>
+
+
+		<input type="hidden" id="paperID" value="2,462">
+		<input type="hidden" id="siteID" value="1">
+	</body>
+
+
+</html>
