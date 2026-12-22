@@ -2,7 +2,7 @@
 
 片尾与发布说明按此署名。素材明细（时段、裁切、审片结论）见 `素材清单.md`，逐句用途见 `docs/素材需求表.md`。
 
-下表列出已登记的全部 138 条素材（同一来源的多个片段合并一行）。成片用到哪些，等分镜定了再标。
+下表列出已登记的全部 133 条素材（同一来源的多个片段合并一行）。成片用到哪些，等分镜定了再标。
 
 - 深圳服装批发市场、孟加拉国和泰国的制衣厂、浙江许村的服装厂，都只作行业场景，**与本集谈到的公司和直播间无关**，片尾同样说明。
 - 布拉格、赫尔辛基、荷兰、美国的二手店都是正经卖二手的，**与“旧衣冒充新衣”无关**，片尾同样说明。
@@ -38,7 +38,6 @@
 | `cv_fold_shop` | [Cashier folding a jacket](https://coverr.co/videos/cashier-folding-a-jacket-iewlyvjcbo) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_shelf_fold` | [Retail worker adjusts clothes](https://coverr.co/videos/retail-worker-adjusts-clothes-4ct8468xlv) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_fold_pile` | [Folding baby clothes](https://coverr.co/videos/folding-baby-clothes-5mxpnit1bk) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
-| `cv_phone_bed` | [Person in bed on their iPhone](https://coverr.co/videos/person-in-bed-on-their-iphone-prmnnhapxd) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_phone_dark` | [Timelapse using social media](https://coverr.co/videos/timelapse-using-social-media-gwxyhd7ofn) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_phone_scroll` | [Scrolling on a phone ](https://coverr.co/videos/scrolling-on-a-phone-1kvfraqt7y) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_phone_top` | [Overhead Shot of a Woman Using the Phone](https://coverr.co/videos/overhead-shot-of-a-woman-using-the-phone) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
@@ -70,15 +69,12 @@
 | `mk_studio_vlog2` | [Girl recording a influencer sitting at a desk](https://mixkit.co/free-stock-video/girl-recording-a-influencer-sitting-at-a-desk-34485/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_shoot_wide` | [Model poses in front of a photographer for a fashion shoot](https://mixkit.co/free-stock-video/model-poses-in-front-of-a-photographer-for-a-fashion-50634/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_shoot_rack` | [Creative studio for a fashion shoot with a photographer and model](https://mixkit.co/free-stock-video/creative-studio-for-a-fashion-shoot-with-a-photographer-and-50639/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
-| `mk_shoot_model` | [A costume designer chooses earrings and jewellery for a model before a photoshoot](https://mixkit.co/free-stock-video/a-costume-designer-chooses-earrings-and-jewellery-for-a-model-50624/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_mirror_dress` | [Fashion model in front of multiple mirrors](https://mixkit.co/free-stock-video/fashion-model-in-front-of-multiple-mirrors-809/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_flea_wide` | [Antiques and second-hand market](https://mixkit.co/free-stock-video/antiques-and-second-hand-market-4147/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_shopbags` | [Market shoppers](https://mixkit.co/free-stock-video/market-shoppers-992/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_shutters` | [Urban girls in a closed market](https://mixkit.co/free-stock-video/urban-girls-in-a-closed-market-3559/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_fabric_dump` | [Dirty and damaged fabrics thrown in the street](https://mixkit.co/free-stock-video/dirty-and-damaged-fabrics-thrown-in-the-street-25550/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
-| `mk_trash_street` | [Rubbish piled up on a street sidewalk](https://mixkit.co/free-stock-video/rubbish-piled-up-on-a-street-sidewalk-25546/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_box_carry` | [Courier worker preparing boxes on a loading truck](https://mixkit.co/free-stock-video/courier-worker-preparing-boxes-on-a-loading-truck-31346/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
-| `mk_buyclothes2` | [Person buying clothes](https://mixkit.co/free-stock-video/person-buying-clothes-1384/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_filler` | [Smiling girl putting packing filler in a box](https://mixkit.co/free-stock-video/smiling-girl-putting-packing-filler-in-a-box-42126/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_count_usd` | [Person counting money](https://mixkit.co/free-stock-video/person-counting-money-18302/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `ws_cart_pull` | [SZ 深圳 Shenzhen 羅湖 Luohu 老街 LaoJie Dongmen 寶華樓 BaoHua Lau 新白馬服裝批發商場 New White Horse Clothing Wholesale Market logistics bags n hand carts September 2025 R12S 06](https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E8%80%81%E8%A1%97_LaoJie_Dongmen_%E5%AF%B6%E8%8F%AF%E6%A8%93_BaoHua_Lau_%E6%96%B0%E7%99%BD%E9%A6%AC%E6%9C%8D%E8%A3%9D%E6%89%B9%E7%99%BC%E5%95%86%E5%A0%B4_New_White_Horse_Clothing_Wholesale_Market_logistics_bags_n_hand_carts_September_2025_R12S_06.jpg) | FALINSAM HU MMOPPY | CC0 |
@@ -99,7 +95,6 @@
 | `used_racks2` | [Kledingrekken Kringloopwinkel Woerden 02](https://commons.wikimedia.org/wiki/File:Kledingrekken_Kringloopwinkel_Woerden_02.JPG) | Onderwijsgek | CC BY-SA 3.0 |
 | `used_jeans` | [Rack of used jeans at 2nd ave thrift superstore in Union, NJ 01](https://commons.wikimedia.org/wiki/File:Rack_of_used_jeans_at_2nd_ave_thrift_superstore_in_Union%2C_NJ_01.jpg) | Magpieturtle | CC BY 4.0 |
 | `used_vintage` | [Digging through vintage clothing (3148383882)](https://commons.wikimedia.org/wiki/File:Digging_through_vintage_clothing_%283148383882%29.jpg) | Rex Roof | CC BY 2.0 |
-| `street_pile` | [Second hand clothes at Sabon Tasha market, Kaduna](https://commons.wikimedia.org/wiki/File:Second_hand_clothes_at_Sabon_Tasha_market%2C_Kaduna.jpg) | Babe, Ishaku | CC BY 4.0 |
 | `parcels_sz` | [Parcels crowded near the gate of one community in Suzhou-20201107](https://commons.wikimedia.org/wiki/File:Parcels_crowded_near_the_gate_of_one_community_in_Suzhou-20201107.jpg) | Shwangtianyuan | CC BY-SA 4.0 |
 | `factory_bd`、`fa_line` | [Garment factory in Bangladesh Women working](https://commons.wikimedia.org/wiki/File:Garment_factory_in_Bangladesh_Women_working.jpg) | Tareq Salahuddin | CC BY 2.0 |
 | `factory_th` | [Garment Factory Workers in Thailand](https://commons.wikimedia.org/wiki/File:Garment_Factory_Workers_in_Thailand.jpg) | Greg Walters | CC BY 2.0 |

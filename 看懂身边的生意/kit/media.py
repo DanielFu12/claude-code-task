@@ -82,7 +82,8 @@ def prepare(ep):
 
 
 def listing(ep):
-    rows = ['# 素材清单', '', '由 `kit/media.py list` 从 `media.json` 生成。只收 CC0 / 公有领域 / CC BY / CC BY-SA 和 Mixkit 免费许可（逐条核对）；每条都已抽帧审过，只用下表的干净时段。', '',
+    sites = 'Mixkit、Coverr' if any('Coverr' in m['license'] for m in load(ep).values()) else 'Mixkit'
+    rows = ['# 素材清单', '', f'由 `kit/media.py list` 从 `media.json` 生成。只收 CC0 / 公有领域 / CC BY / CC BY-SA 和 {sites} 免费许可（逐条核对）；每条都已抽帧审过，只用下表的干净时段。', '',
             '| id | 资料 | 作者 / 机构 | 授权 | 可用时段（秒） | 裁切 | 画质 | 用途 | 画面标注 | 审片结论 |', '|---|---|---|---|---|---|---|---|---|---|']
     for cid, m in load(ep).items():
         rows.append(f"| `{cid}` | [{m['title']}]({m['url']}) | {m['author']} | {m['license']} | {m['in']}–{m['out']} | "

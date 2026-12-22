@@ -217,10 +217,15 @@
    "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
    "in": 0.3,
    "out": 12.3,
-   "crop": null,
+   "crop": [
+    0,
+    150,
+    1650,
+    1080
+   ],
    "label": "实拍 · Coverr",
    "quality": "1080p 原生",
-   "notes": "街边手写“SALE 50%”牌子（纽约）；L13 / L16 降价"
+   "notes": "街边手写“SALE 50%”牌子（纽约）；右侧店旗已裁掉；L13 / L16 降价"
   },
   "cv_sale_yearend": {
    "src": "work/src_dl/coverr/year-end-sale-sign-9942.mp4",
@@ -316,7 +321,8 @@
    "crop": null,
    "label": "实拍 · Coverr",
    "quality": "1080p 原生",
-   "notes": "店员整理台面上叠好的裤子；L37"
+   "notes": "店员整理台面上叠好的裤子；L37；吊牌、球鞋上有品牌标，只作虚化底",
+   "use": "blur_only"
   },
   "cv_fold_pile": {
    "src": "work/src_dl/coverr/folding-baby-clothes-9894.mp4",
@@ -330,19 +336,6 @@
    "label": "实拍 · Coverr",
    "quality": "1080p 原生",
    "notes": "双手把一叠衣服摆整齐（特写）；L42 重新装袋备选"
-  },
-  "cv_phone_bed": {
-   "src": "work/src_dl/coverr/person-in-bed-on-their-iphone-3025.mp4",
-   "url": "https://coverr.co/videos/person-in-bed-on-their-iphone-prmnnhapxd",
-   "title": "Person in bed on their iPhone",
-   "author": "Coverr",
-   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
-   "in": 0.3,
-   "out": 12.3,
-   "crop": null,
-   "label": "实拍 · Coverr",
-   "quality": "1080p 原生",
-   "notes": "床上拿手机的手部特写；L01"
   },
   "cv_phone_dark": {
    "src": "work/src_dl/coverr/timelapse-using-social-media-1556.mp4",
@@ -583,11 +576,11 @@
    "author": "Coverr",
    "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
    "in": 0.3,
-   "out": 10.54,
+   "out": 5.0,
    "crop": null,
    "label": "实拍 · Coverr",
    "quality": "1080p 原生",
-   "notes": "夜晚大楼顶上的时钟“19:50”；L99 备选"
+   "notes": "夜晚大楼顶上的时钟“19:50”；L99 备选（后半段灯牌转成公司名，不用）"
   },
   "mk_phone_bed2": {
    "src": "work/src_dl/mixkit/39782.mp4",
@@ -613,7 +606,8 @@
    "crop": null,
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
-   "notes": "趴在床上刷手机、笑起来；L01"
+   "notes": "趴在床上刷手机、笑起来；L01；手机背面标志清楚，只作虚化底",
+   "use": "blur_only"
   },
   "mk_phone_sofa": {
    "src": "work/src_dl/mixkit/43381.mp4",
@@ -744,8 +738,8 @@
    "title": "Model poses in front of a photographer for a fashion shoot",
    "author": "Mixkit",
    "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
-   "in": 0.3,
-   "out": 12.3,
+   "in": 4.5,
+   "out": 16.5,
    "crop": null,
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
@@ -757,25 +751,12 @@
    "title": "Creative studio for a fashion shoot with a photographer and model",
    "author": "Mixkit",
    "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
-   "in": 5.0,
+   "in": 7.0,
    "out": 13.46,
    "crop": null,
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
    "notes": "第二集同条目（Mixkit 50639）：镜头扫过衣架和补光灯；L23 / L38"
-  },
-  "mk_shoot_model": {
-   "src": "work/src_dl/mixkit/50624.mp4",
-   "url": "https://mixkit.co/free-stock-video/a-costume-designer-chooses-earrings-and-jewellery-for-a-model-50624/",
-   "title": "A costume designer chooses earrings and jewellery for a model before a photoshoot",
-   "author": "Mixkit",
-   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
-   "in": 0.3,
-   "out": 12.3,
-   "crop": null,
-   "label": "实拍 · Mixkit",
-   "quality": "1080p 原生",
-   "notes": "衣架前造型师给模特整理；L02 备选"
   },
   "mk_mirror_dress": {
    "src": "work/src_dl/mixkit/809.mp4",
@@ -785,10 +766,15 @@
    "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
    "in": 0.3,
    "out": 12.3,
-   "crop": null,
+   "crop": [
+    0,
+    0,
+    1766,
+    992
+   ],
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
-   "notes": "黑白：多面镜子前试穿连衣裙；L02 / L100 备选"
+   "notes": "黑白：多面镜子前试穿连衣裙；右下角水印已裁掉；L02 / L100 备选"
   },
   "mk_flea_wide": {
    "src": "work/src_dl/mixkit/4147.mp4",
@@ -827,7 +813,8 @@
    "crop": null,
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
-   "notes": "夜里关了门的市场卷帘门；不配“倒闭”旁白；L77 空场"
+   "notes": "夜里关了门的市场卷帘门；不配“倒闭”旁白；L77 空场；门头有电器店店名，只作虚化底",
+   "use": "blur_only"
   },
   "mk_fabric_dump": {
    "src": "work/src_dl/mixkit/25550.mp4",
@@ -840,20 +827,8 @@
    "crop": null,
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
-   "notes": "路边丢弃的旧布料；L17 / L69"
-  },
-  "mk_trash_street": {
-   "src": "work/src_dl/mixkit/25546.mp4",
-   "url": "https://mixkit.co/free-stock-video/rubbish-piled-up-on-a-street-sidewalk-25546/",
-   "title": "Rubbish piled up on a street sidewalk",
-   "author": "Mixkit",
-   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
-   "in": 0.3,
-   "out": 8.57,
-   "crop": null,
-   "label": "实拍 · Mixkit",
-   "quality": "1080p 原生",
-   "notes": "路边垃圾袋、货车开过；L17 备选"
+   "notes": "路边丢弃的旧布料；L17；只作虚化底",
+   "use": "blur_only"
   },
   "mk_box_carry": {
    "src": "work/src_dl/mixkit/31346.mp4",
@@ -867,20 +842,6 @@
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
    "notes": "快递员把纸箱码上推车；L47 / L98"
-  },
-  "mk_buyclothes2": {
-   "src": "work/src_dl/mixkit/1384.mp4",
-   "url": "https://mixkit.co/free-stock-video/person-buying-clothes-1384/",
-   "title": "Person buying clothes",
-   "author": "Mixkit",
-   "license": "Mixkit Stock Video Free License（已逐条核对，非 Restricted）",
-   "in": 0.3,
-   "out": 8.2,
-   "crop": null,
-   "label": "实拍 · Mixkit",
-   "quality": "1080p 原生",
-   "notes": "服装店里翻看牛仔裤，画面很暗、外套背后有字，只作虚化底",
-   "use": "blur_only"
   },
   "mk_filler": {
    "src": "work/src_dl/mixkit/42126.mp4",
@@ -1059,15 +1020,15 @@
    "kb": [
     [
      250,
-     800,
-     2400,
-     2010
+     900,
+     2080,
+     1929
     ],
     [
-     400,
-     885,
-     2250,
-     1925
+     330,
+     945,
+     2000,
+     1884
     ]
    ]
   },
@@ -1112,16 +1073,16 @@
    "notes": "批发市场里拉着货包的人（只取腰部以下，不露脸；竖图）；L27",
    "kb": [
     [
-     250,
-     2477,
-     3000,
-     4023
+     600,
+     2600,
+     2900,
+     3894
     ],
     [
-     442,
-     2585,
-     2808,
-     3915
+     700,
+     2656,
+     2800,
+     3837
     ]
    ]
   },
@@ -1339,33 +1300,6 @@
    "quality": "取维基缩略图 3840×2560",
    "notes": "古着店过道，有人蹲着翻找；L78"
   },
-  "street_pile": {
-   "src": "work/src_dl/commons/ndolo.jpg",
-   "url": "https://commons.wikimedia.org/wiki/File:Second_hand_clothes_at_Sabon_Tasha_market%2C_Kaduna.jpg",
-   "title": "Second hand clothes at Sabon Tasha market, Kaduna",
-   "author": "Babe, Ishaku",
-   "license": "CC BY 4.0",
-   "in": 0,
-   "out": 6,
-   "crop": null,
-   "label": "实拍 · 尼日利亚卡杜纳 · 维基共享资源 Babe, Ishaku",
-   "quality": "取维基缩略图 3840×2880",
-   "notes": "街边地上几堆旧衣服；L05 备选（不配“冒充”旁白）",
-   "kb": [
-    [
-     268,
-     1100,
-     3112,
-     2700
-    ],
-    [
-     467,
-     1212,
-     2913,
-     2588
-    ]
-   ]
-  },
   "parcels_sz": {
    "src": "work/src_dl/commons/suzhou_parcels.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Parcels_crowded_near_the_gate_of_one_community_in_Suzhou-20201107.jpg",
@@ -1380,16 +1314,16 @@
    "notes": "小区门口堆成一片的快递（2020-11）；面单、箱上小字看不清，横幅用框避开；L41 / L47",
    "kb": [
     [
-     250,
-     997,
+     900,
+     1262,
      3000,
-     2543
+     2443
     ],
     [
-     442,
-     1105,
-     2808,
-     2435
+     1000,
+     1318,
+     2900,
+     2387
     ]
    ]
   },
@@ -1444,7 +1378,7 @@
    "crop": null,
    "label": "实拍 · 维基共享资源 Santeri Viinamäki",
    "quality": "取维基缩略图 3840×2883",
-   "notes": "路面上一截烟蒂；L84“街上捡来的烟蒂”",
+   "notes": "路面上一截烟蒂；L84“街上捡来的烟蒂”；烟嘴上有香烟牌子字样，只作虚化底",
    "kb": [
     [
      700,
