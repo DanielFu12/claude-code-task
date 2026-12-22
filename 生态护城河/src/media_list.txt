@@ -1,4 +1,3 @@
-iphone_mw1=First iPhone Macworld 2007 DSCF1283.agr.jpg
 iphone_mw2=First iPhone Macworld 2007 DSCF1285.agr.jpg
 iphone_mw3=First iPhone Macworld 2007 DSCF1286.agr.jpg
 iphone1_b=Original iPhone docked.jpg
@@ -38,7 +37,6 @@ ibm_ms1=Personal computer - Museo scienza tecnologia Milano 14617 03.jpg
 ibm_ms3=Personal computer - Museo scienza tecnologia Milano 14617.jpg
 ibm_fd=Floppy discs IBM BASF makffm.jpg
 compaq1=Compaq portable.jpg
-compaq2=Compaq Portable 1.jpg
 compaq3=Compaq Portable and Wordperfect.JPG
 compaq_dos=Compaq mddos ver1-12.jpg
 thinkpads=3 ThinkPads laptops show casing the logo.jpg

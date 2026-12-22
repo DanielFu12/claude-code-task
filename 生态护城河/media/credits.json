@@ -1,12 +1,4 @@
 {
- "iphone_mw1": {
-  "file": "File:First iPhone Macworld 2007 DSCF1283.agr.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:First_iPhone_Macworld_2007_DSCF1283.agr.jpg",
-  "license": "CC BY-SA 4.0",
-  "artist": "ArnoldReinhold",
-  "desc": "English: First public showing of the Apple iPhone at the 2007 MacWorld show in San Fransisco. Note: time is EST. See File:Albert S. Samuels street clock SFO.agr.jpg taken same day with same camera for",
-  "site": "Wikimedia Commons"
- },
  "iphone_mw2": {
   "file": "File:First iPhone Macworld 2007 DSCF1285.agr.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:First_iPhone_Macworld_2007_DSCF1285.agr.jpg",
@@ -317,14 +309,6 @@
   "license": "Public domain",
   "artist": "Tiziano Garuti ( 1000Bit",
   "desc": "Español: Compaq Portable el primer Compatible PC portable. English: Compaq Portable the first portable IBM PC compatible",
-  "site": "Wikimedia Commons"
- },
- "compaq2": {
-  "file": "File:Compaq Portable 1.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Compaq_Portable_1.jpg",
-  "license": "CC BY-SA 4.0",
-  "artist": "Dmitry Brant",
-  "desc": "English: Compaq Portable computer from 1983",
   "site": "Wikimedia Commons"
  },
  "compaq3": {

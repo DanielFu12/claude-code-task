@@ -289,10 +289,23 @@ def source(cv, s, a=1.0, y=None):
     for i, l in enumerate(lines): text(cv, l, x - 8, y + (i - (len(lines) - 1)) * 36, 'sans_med', 24, MUTE, anchor='l', alpha=0.85 * a, shadow=0.5)
 
 
+@functools.lru_cache(64)
+def _shade_mask(w, h):
+    m = np.zeros((h // 8 + 24, w // 8 + 24), np.float32); m[12:-12, 12:-12] = 1; m = cv2.GaussianBlur(m, (0, 0), 6.0, borderType=cv2.BORDER_CONSTANT)
+    return cv2.resize(m, (m.shape[1] * 8, m.shape[0] * 8), interpolation=cv2.INTER_CUBIC)
+
+
+def _shade(cv, x0, y0, x1, y1, a):
+    """亮画面上的大字：背后垫一层边缘柔和的暗影，看不出框，字更清楚"""
+    m = _shade_mask(int(x1 - x0) // 8 * 8, int(y1 - y0) // 8 * 8); X, Y = int(x0) - 96, int(y0) - 96; h, w = m.shape; ax, ay, bx, by = max(0, X), max(0, Y), min(W, X + w), min(H, Y + h)
+    if bx > ax and by > ay: cv[ay:by, ax:bx] *= 1 - a * np.clip(m[ay - Y:by - Y, ax - X:bx - X, None], 0, 1)
+
+
 def lower(cv, a, main, kick=None, sub=None, y=None, size=None, grad=None, col=WHITE, dx=0.0):
     """实拍上的大字（左下）：小标题 / 主文字 / 说明"""
     if a <= 0.003: return
     x = P(56, 96) - 30 * (1 - a) + dx; y = y or P(1208, 760); sz = size or P(76, 84)
+    w = max(text_w(main, 'sans_black', sz), text_w(kick, 'sans_bold', P(34, 34)) if kick else 0) + 40; yt = y - sz * (1.0 if kick else 0.55) - (P(38, 40) if kick else 0); _shade(cv, x - 40, yt, x + w, y + sz * 0.62 + (60 if sub else 0), 0.46 * a)
     big(cv, main, x - sz * 0.35, y, sz, a, col, grad, 'l')
     if kick: label(cv, kick, x - 11, y - sz * 0.5 - P(38, 40), P(34, 34), GOLD, a, 'sans_bold', 'l', shadow=0.8)
     if sub: label(cv, sub, x - 11, y + sz * 0.5 + P(34, 34), P(30, 30), (0.86, 0.87, 0.88), a, 'sans_bold', 'l', shadow=0.8)
@@ -332,10 +345,15 @@ def outlet(cv, x, y, s=1.0, a=1.0, col=SKY, gap=None):
 
 
 def tile(cv, x, y, s, ic, col, a=1.0, on=1.0, lab=None, lsize=24):
-    """应用图标：圆角方块 + 图标；on=0 时是暗的"""
+    """应用图标：圆角方块 + 图标；on=0 时是暗的（只在图标所在的小块上画，几百个图标也不慢）"""
     if a <= 0.003: return
-    L = layer(); rect(L, x - s, y - s, x + s, y + s, r=s * 0.44); fill(cv, L, mix((0.12, 0.13, 0.16), col, on), a)
-    if on < 0.99: L = layer(); rect(L, x - s, y - s, x + s, y + s, fill=False, w=2, r=s * 0.44); stroke_layer(cv, L, (0.30, 0.33, 0.39), a * (1 - on))
+    b = int(s) + 6; H_, W_ = cv.shape[:2]; ax, ay, bx, by = max(0, int(x) - b), max(0, int(y) - b), min(W_, int(x) + b), min(H_, int(y) + b)
+    if bx - ax > 2 and by - ay > 2:
+        v = cv[ay:by, ax:bx]; G = _e.GMASK; X, Y = x - ax, y - ay
+        if G is not None: _e.GMASK = G[ay:by, ax:bx]
+        L = np.zeros(v.shape[:2], np.float32); rect(L, X - s, Y - s, X + s, Y + s, r=s * 0.44); fill(v, L, mix((0.12, 0.13, 0.16), col, on), a)
+        if on < 0.99: L = np.zeros(v.shape[:2], np.float32); rect(L, X - s, Y - s, X + s, Y + s, fill=False, w=2, r=s * 0.44); stroke_layer(v, L, (0.30, 0.33, 0.39), a * (1 - on))
+        _e.GMASK = G
     if ic: icon(cv, ic, x, y, s * 1.16, mix((0.36, 0.39, 0.45), WHITE, on), a)
     if lab: label(cv, lab, x, y + s + lsize * 0.95, lsize, mix(MUTE, WHITE, on), a, 'sans_bold')
 
@@ -388,7 +406,7 @@ def chapter_tag(cv, t):
 
 
 # ── 字幕：白字黑描边、无底条，单行；按逐字时间戳 ──
-NOSUB = {'z2'}; PUN = '，。：；？！、'; MAXCH = P(17, 26)
+NOSUB = {'z2'}; HANG = {'可用户和开发者'}; PUN = '，。：；？！、'; MAXCH = P(17, 26)
 def _ln(x): return sum(0.56 if ord(ch) < 128 else 1 for ch in x.strip(PUN + ' '))
 
 
@@ -413,27 +431,30 @@ def build_subs():
         it2 = []
         for u, a, b in it:
             n = _ln(u)
-            if n <= MAXCH: it2.append([u, a, b]); continue
+            if n <= MAXCH + 1.5: it2.append([u, a, b]); continue          # 略超一点就整句缩小半号，不拆开
             best = None
             for j in range(4, len(u) - 4):
                 if ord(u[j - 1]) < 128 and ord(u[j]) < 128: continue
                 r = _ln(u[:j]) / n; sc = abs(r - 0.5) - (0.22 if u[j - 1] in '的了在和是把让给' else 0) + (0.12 if u[j] in '的了' else 0) - (0.1 if (ord(u[j - 1]) < 128) != (ord(u[j]) < 128) else 0) + (0 if (u[:j].count('“') == u[:j].count('”')) else 9)
                 if best is None or sc < best[0]: best = (sc, j, r)
-            _, j, r = best; m = a + (b - a) * r; it2 += [[u[:j], a, m], [u[j:], m, b]]
+            _, j, r = best; m = a + (b - a) * r; it2 += [[u[:j], a, m], [u[j:], m, b, 'tail']]
         # 太短的（<1 秒）与同一句里相邻分句合并，合并后不超过一行
-        i = 0
-        while i < len(it2):
-            u, a, b = it2[i]; nx = it2[i + 1] if i + 1 < len(it2) else None; pv = it2[i - 1] if i else None
-            nxt_a = nx[1] if nx else s['dur']
-            if nxt_a - a < 1.15 or _ln(u) <= 4:
-                c = []
-                if nx and _ln(u) + _ln(nx[0]) + 0.6 <= MAXCH: c.append((0 if u[-1] in '，、：' else 1, _ln(nx[0]), 1))
-                if pv and _ln(u) + _ln(pv[0]) + 0.6 <= MAXCH: c.append((0 if pv[0][-1] in '，、：' else 1, _ln(pv[0]), 0))
-                if c:
-                    if min(c)[2]: it2[i] = [u + nx[0], a, nx[2]]; it2.pop(i + 1)
-                    else: it2[i - 1] = [pv[0] + u, pv[1], b]; it2.pop(i); i -= 1
-                    continue
-            i += 1
+        # 合并短分句：动态规划。尽量不跨句号（。；？！），不留太短、一闪而过的行，不在顿号处断开
+        n = len(it2); best = [(0.0, 0)] + [None] * n
+        end = lambda k: it2[k + 1][1] if k + 1 < n else s['dur']
+        for j in range(1, n + 1):
+            for i in range(j - 1, -1, -1):
+                L = sum(_ln(it2[k][0]) for k in range(i, j)) + 0.6 * (j - i - 1)
+                if i < j - 1 and L > MAXCH + 0.7: break
+                d_ = end(j - 1) - it2[i][1]; c = 0.35 + max(0.0, 1.15 - d_) * 9 + max(0.0, d_ - 2.7) * 1.8 + (1.2 if L <= 4 else 0)
+                if j < n and j - i > 1 and (_ln(it2[j - 1][0]) <= 2 or it2[j - 1][0].strip(PUN) in HANG): c += 2.5          # “不过”“从此”不挂在行尾
+                if j - i > 1 and len(it2[i]) > 3: c += 1.8          # 切开的后半句不再和下一分句连成一行
+                for k in range(i, j - 1): c += 5.0 if it2[k][0][-1] in '。；？！' else 2.5 if it2[k][0][-1] == '：' else 0.0
+                if j < n: c += 6.0 if it2[j - 1][0][-1] == '、' else 0.3 if it2[j - 1][0][-1] == '，' else 0.0
+                if best[j] is None or best[i][0] + c < best[j][0]: best[j] = (best[i][0] + c, i)
+        g, j = [], n
+        while j > 0: i = best[j][1]; g.append([''.join(x[0] for x in it2[i:j]), it2[i][1], it2[j - 1][2]]); j = i
+        it2 = g[::-1]
         for j, (u, a, b) in enumerate(it2):
             t1 = it2[j + 1][1] - 0.06 if j + 1 < len(it2) else s['speech'][1] + 0.28
             x = u

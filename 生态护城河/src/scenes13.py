@@ -31,7 +31,7 @@ def vs(cv, x, y, a, s='对', size=40): label(cv, s, x, y, size, MUTE, a, 'sans_b
 def s_o1(cv, t, t0, t1):
     g = WT('o1', '屏幕上只有') - 0.25
     if t < g:
-        a = 1 - ease(lin(t, g - 0.2, g)); cut(cv, t, [(0, 'iphone_mw2', dict(z=(1.0, 1.10))), (WT('o1', '第一代') - 0.05, 'iphone_mw1', dict(z=(1.02, 1.12)))], g)
+        a = 1 - ease(lin(t, g - 0.2, g)); cut(cv, t, [(0, 'iphone_mw2', dict(z=(1.0, 1.10))), (WT('o1', '第一代') - 0.05, 'iphone1_b', dict(z=(1.02, 1.12)))], g)
         k = ease(lin(t, WT('o1', '二零') - 0.1, WT('o1', '二零') + 0.35)) if False else ease(lin(t, 1.45, 1.8)); lower(cv, k, '第一代 iPhone 开卖', '2007 年 6 月'); cv *= a if a < 1 else 1; return
     bgshot(cv, t, 'iphone_mw3', g, t1, 0.16); a = ease(lin(t, g, g + 0.25)); cx, cy, h = P(CX, 620), P(700, 500), P(880, 720)
     x0, y0, x1, y1 = phone(cv, cx, cy, h, a); w = x1 - x0; s = w * 0.092; gx = w / 4; n = WT('o1', '十六个')
@@ -58,7 +58,7 @@ def _wall(cv, z, a, t, cy, nmax=None):
         h_ = (r * 7 + c * 13) % 97; ic = APPS[j % 16][1] if j < 16 else MORE[h_ % len(MORE)]; col = APPS[j % 16][2] if j < 16 else MCOL[h_ % 7]
         fa = a * clamp((y - yb0) / 90 + 0.3) * clamp((yb1 - y) / 90 + 0.3)
         if s > 11: tile(cv, x, y, s, ic, mix(col, INK, 0.12), fa)
-        else: L = layer(); rect(L, x - s, y - s, x + s, y + s, r=s * 0.4); fill(cv, L, mix(col, INK, 0.12), fa)
+        else: tile(cv, x, y, s, None, mix(col, INK, 0.12), fa)
 
 
 def s_o2(cv, t, t0, t1):
@@ -97,10 +97,10 @@ def s_o4(cv, t, t0, t1):
         if k > 0.01: L = layer(); rect(L, x0, y - h / 2, x0 + w2, y + h / 2, r=min(14, w2 / 2)); fill(cv, L, (0.52, 0.13, 0.12), en)
         if k > 0.3: L = layer(); [line(L, (x0 + i, y + h / 2 - 6), (x0 + i + h - 12, y - h / 2 + 6), 3) for i in range(10, int(w2 - h), 34)]; _g = _e.GMASK; _e.GMASK = None; stroke_layer(cv, L, (0.75, 0.24, 0.20), 0.45 * en * lin(k, 0.3, 0.6)); _e.GMASK = _g
         kk = reveal(t, 'o4', '七十五', 0.35); num(cv, CX, y + P(280, 230), '75', '亿美元', a * kk, P(180, 170), grad=REDG, col=RED, pre='亏掉约')
-        label(cv, '几乎全打了水漂', CX, y + P(430, 370), P(48, 48), WHITE, a * reveal(t, 'o4', '几乎全'), 'sans_black'); source(cv, '微软 2015 财年年报（收购成本已扣除随公司带来的现金）', a)
+        label(cv, '约为收购成本的 95%', CX, y + P(430, 370), P(48, 48), WHITE, a * ease(lin(t, WT('o4', '七十五') + 0.75, WT('o4', '七十五') + 1.1)), 'sans_black'); source(cv, '微软 2015 财年年报（收购成本已扣除随公司带来的现金）', a)
     if b > 0.003:
         shot(cv, t, 'belfiore', m, t1, 1.0, (1.0, 1.06)); cv *= b; t2 = WT('o4', '我们给开发者') - 0.1
-        quote(cv, P(56, 96), P(806, 440), P(1024, 1130), ['我们给开发者付过钱，', '也替他们写过应用，', '可用户太少，大多数公司', '觉得不值得投入。'], ['“Paid money.. wrote apps 4 them.. but volume', 'of users is too low for most companies to invest.”'], '微软副总裁 乔·贝尔菲奥雷，2017 年 10 月（推文）', b * ease(lin(t, t2 - 0.5, t2)), t, t2, size=P(46, 40), esize=P(33, 28), hl=(2,))
+        quote(cv, P(56, 96), P(764, 440), P(1024, 1130), ['我们给开发者付过钱，', '也替他们写过应用，', '可用户太少，大多数公司', '觉得不值得投入。'], ['“Paid money.. wrote apps 4 them.. but volume', 'of users is too low for most companies to invest.”'], '微软副总裁 乔·贝尔菲奥雷，2017 年 10 月（推文）', b * ease(lin(t, t2 - 0.5, t2)), t, t2, size=P(46, 40), esize=P(33, 28), hl=(2,))
 
 
 def s_o5(cv, t, t0, t1):
@@ -136,14 +136,14 @@ def s_p1(cv, t, t0, t1):
         bgshot(cv, t, 'wp_various', m, t1, 0.15); py, ph = P(560, 430), P(560, 540); px = P(CX, 960 - 440 * ease(lin(t, WT('p1', '另一部分') - 0.5, WT('p1', '另一部分') + 0.1))); phone(cv, px, py, ph, b); label(cv, '9:41', px, py - ph * 0.26, P(76, 72), WHITE, b, 'sans_light', shadow=0); L = layer(); rect(L, px - ph * 0.07, py + ph * 0.44, px + ph * 0.07, py + ph * 0.44 + 6, r=3); fill(cv, L, MUTE, b)
         label(cv, '手机本身', px, py + ph / 2 + 50, 44, WHITE, b, 'sans_black'); its = [('应用', 'apps', '应用', SKY), ('配件', 'headphones', '配件', TEAL), ('服务', 'support_agent', '各种服务', GOLD)]
         k0 = reveal(t, 'p1', '另一部分')
-        if VERT: label(cv, '＋', CX, 965, 60, GOLD, b * k0, 'sans_black'); label(cv, '别人为它做的东西', CX, 1250, 48, GOLD, b * k0, 'sans_black')
+        if VERT: label(cv, '＋', CX, 965, 60, GOLD, b * k0, 'sans_black'); label(cv, '别人为它做的东西', CX, 1312, 50, GOLD, b * k0, 'sans_black')
         else: label(cv, '＋', 860, 430, 70, GOLD, b * k0, 'sans_black'); label(cv, '别人为它做的东西', 1310, py + ph / 2 + 50, 44, GOLD, b * k0, 'sans_black')
         for i, (s, ic, w, c) in enumerate(its):
-            sc, k = pop(t, WT('p1', w) - 0.1); x, y = P(CX + (i - 1) * 290, 1310), P(1100, 225 + i * 205)
+            sc, k = pop(t, WT('p1', w) - 0.1); x, y = P(CX + (i - 1) * 290, 1310), P(1100, 215 + i * 188)
             if VERT: tile(cv, x, y, 70 * sc, ic, mix(c, INK, 0.25), b * k)
             else: tile(cv, 1130, y, 70 * sc, ic, mix(c, INK, 0.25), b * k)
             label(cv, s, x if VERT else 1240, y + P(0, 0) if not VERT else 1100, 48, WHITE, 0 if VERT else b * k, 'sans_black', 'l')
-            if VERT: label(cv, s, x, 995 + 0, 40, WHITE, b * k, 'sans_black') if False else None
+            if VERT: label(cv, s, x, 1212, 42, WHITE, b * k, 'sans_black')
 
 
 def s_p2(cv, t, t0, t1):
@@ -161,12 +161,12 @@ def s_p3(cv, t, t0, t1):
     lower(cv, fade(t, t0 + 0.3, a1, 0.3, 0.2), '五十年前的录像机大战'); lower(cv, fade(t, a1 + 0.1, a2, 0.3, 0.2), 'Betamax', '1975 年 · 索尼'); lower(cv, fade(t, a2 + 0.1, a3, 0.3, 0.2), 'VHS', '1976 年 · JVC')
     b = fade(t, a3 + 0.2, t1, 0.3, 0.1)
     if t > a3:
-        if VERT: chip(cv, 'Betamax', 210, 330, b, GOLD, 36); chip(cv, 'VHS', 210, 1130, b, SKY, 36); lower(cv, reveal(t, 'p3', '不能混着用'), '大小不同，不能混用', y=1262)
-        else: chip(cv, 'Betamax', 420, 300, b, GOLD, 40); chip(cv, 'VHS', 420, 640, b, SKY, 40); lower(cv, reveal(t, 'p3', '不能混着用'), '大小不同，不能混用', y=810)
+        if VERT: chip(cv, '上：Betamax', 604, 262, b, GOLD, 40); chip(cv, '下：VHS', 604, 1296, b, SKY, 40)
+        else: chip(cv, 'Betamax', 420, 300, b, GOLD, 40); chip(cv, 'VHS', 420, 640, b, SKY, 40)
 
 
 def s_p4(cv, t, t0, t1):
-    m1, m2 = WT('p4', '几年下来') - 0.1, WT('p4', '更关键的') - 0.1; a, b, c = seq(t, [m1 + 0.15, m2 + 0.15])
+    m1, m2, m3 = WT('p4', '几年下来') - 0.1, WT('p4', '更关键的') - 0.1, WT('p4', '一九八四') - 0.45; a, b, d, c = seq(t, [m1 + 0.15, m2 + 0.15, m3 + 0.15])
     if a > 0.003:
         cut(cv, t, [(t0, 'beta_vcr', dict(z=(1.12, 1.04))), (WT('p4', 'VHS') - 0.1, 'jvc_vcr', dict(z=(1.12, 1.03)))], m1); cv *= a; w = WT('p4', 'VHS')
         lower(cv, a * fade(t, t0 + 0.2, w - 0.1, 0.3, 0.2), '起步早，一开始画质也更好', '索尼 Betamax', size=P(70, 80)); lower(cv, a * ease(lin(t, w, w + 0.3)), '录得更久', 'JVC VHS')
@@ -175,14 +175,15 @@ def s_p4(cv, t, t0, t1):
         for i in range(61):
             s = i / 60; x = x0 + (x1 - x0) * s; base = yb - P(560, 460) * (0.12 + 0.80 * s); w_ = 26 * math.sin(s * 15); A.append((x, base - w_ - 8)); B.append((x, base + w_ + 8))
         L = layer(); line(L, (x0, yb), (x1, yb), 2); line(L, (x0, yb), (x0, yb - P(620, 520)), 2); stroke_layer(cv, L, LINE, b); path(cv, A, GOLD, b, u, 7); path(cv, B, SKY, b, u, 7)
-        chip(cv, 'Betamax', x0 + 170, yb - P(480, 400), b, GOLD, 34); chip(cv, 'VHS', x0 + 330, yb - P(480, 400), b, SKY, 34) if not VERT else chip(cv, 'VHS', x0 + 400, yb - 480, b, SKY, 34)
-        label(cv, '技术你追我赶，谁也甩不开谁', CX, yb + 70, P(48, 50), WHITE, b, 'sans_black'); label(cv, '示意', x1, yb - 30, 26, MUTE, b, anchor='r')
+        chip(cv, 'Betamax', x0 + 170, yb - P(480, 400), b, GOLD, 34); chip(cv, 'VHS', x0 + 362, yb - P(480, 400), b, SKY, 34) if not VERT else chip(cv, 'VHS', x0 + 362, yb - 480, b, SKY, 34)
+        label(cv, '两边的技术，互有领先', CX, yb + 70, P(48, 50), WHITE, b, 'sans_black'); label(cv, '示意', x1, yb - 30, 26, MUTE, b, anchor='r')
+    if d > 0.003: shot(cv, t, 'vhs_play', m2, m3, 1.0, off=6.0); cv *= d; lower(cv, d * ease(lin(t, m2 + 0.35, m2 + 0.7)), '一起做、一起卖的公司', '伙伴', size=P(74, 84))
     if c > 0.003:
-        bgshot(cv, t, 'jvc_vcr', m2, t1, 0.15); label(cv, '1984 年，谁的伙伴多？', CX, P(260, 170), P(52, 54), WHITE, c, 'sans_black'); k = lin(t, WT('p4', '一九八四') - 0.1, WT('p4', '四十') + 0.6); k2 = lin(t, WT('p4', '十来') - 0.4, WT('p4', '十来') + 0.3)
+        bgshot(cv, t, 'jvc_vcr', m3, t1, 0.15); label(cv, '1984 年，谁的伙伴多？', CX, P(260, 170), P(52, 54), WHITE, c, 'sans_black'); k = lin(t, WT('p4', '一九八四') - 0.1, WT('p4', '四十') + 0.6); k2 = lin(t, WT('p4', '十来') - 0.4, WT('p4', '十来') + 0.3)
         def fac(x, y, s, col, aa):
             L = layer(); rect(L, x - s, y - s * 0.3, x + s, y + s); fpoly(L, [(x - s, y - s * 0.3), (x - s, y - s), (x - s * 0.3, y - s * 0.3), (x - s * 0.3, y - s), (x + s * 0.4, y - s * 0.3), (x + s * 0.4, y - s), (x + s, y - s * 0.3)]); fill(cv, L, col, aa)
         for i in range(40):
-            r, q = divmod(i, P(8, 10)); x, y = P(155 + q * 110, 210 + q * 74), P(480 + r * 96, 430 + r * 92); kk = clamp(k * 40 - i); fac(x, y + 6 * (1 - kk), P(32, 26), SKY, c * kk)
+            r, q = divmod(i, P(8, 10)); x, y = P(155 + q * 110, 210 + q * 74), P(508 + r * 94, 430 + r * 92); kk = clamp(k * 40 - i); fac(x, y + 6 * (1 - kk), P(32, 26), SKY, c * kk)
         for i in range(12):
             r, q = divmod(i, P(8, 6)); x, y = P(155 + q * 110, 1190 + q * 74), P(1140 + r * 96, 430 + r * 92); kk = clamp(k2 * 12 - i); fac(x, y + 6 * (1 - kk), P(32, 26), GOLD, c * kk)
         num(cv, P(140, 180), P(390, 310), '%d' % round(40 * k), '家公司', c * ease(lin(k, 0.05, 0.2)), P(92, 100), anchor='l', grad=BLUEG, col=SKY, pre='VHS '); num(cv, P(140, 1160), P(1050, 310), '12', '家', c * ease(lin(k2, 0.2, 0.6)), P(92, 100), anchor='l', pre='Betamax ')
@@ -193,13 +194,13 @@ def s_p5(cv, t, t0, t1):
     m = WT('p5', '一九八八') - 0.15; a, b = xfade(t, m + 0.1, 0.4)
     if a > 0.003:
         bgshot(cv, t, 'rental_sc', t0, m, 0.16); N = [('厂家多', None, '厂家多了', 'factory'), ('录像机多', 'jvc_vcr', '录像机就多', None), ('电影多', 'rental_sc', '就多进', None), ('买的人多', 'rental_bw', '就更愿意', None)]
-        pw, ph = P(400, 430), P(330, 262); pos = [(P(290, 480), P(440, 300)), (P(790, 1440), P(440, 300)), (P(790, 1440), P(1010, 690)), (P(290, 480), P(1010, 690))]
+        pw, ph = P(400, 430), P(330, 262); pos = [(P(290, 480), P(440, 290)), (P(790, 1440), P(440, 290)), (P(790, 1440), P(1010, 704)), (P(290, 480), P(1010, 704))]
         for i, (s, im, w, ic) in enumerate(N):
             sc, k = pop(t, WT('p5', w) - 0.12); x, y = pos[i]; k *= a; yy = y - P(26, 24)
             if im: panel(cv, im, t, x - pw / 2, yy - ph / 2, x + pw / 2, yy + ph / 2, k, t0, m, mix(GOLD, INK, 0.3))
             else: card(cv, x - pw / 2, yy - ph / 2, x + pw / 2, yy + ph / 2, (0.09, 0.11, 0.15), k, mix(GOLD, INK, 0.3)); icon(cv, ic, x, yy, 150, SKY, k)
             label(cv, s, x, yy + ph / 2 + 40, 44, WHITE, k, 'sans_black')
-        cxs = [((pos[0][0] + pw / 2 + 14, pos[0][1] - 24), (pos[1][0] - pw / 2 - 14, pos[1][1] - 24)), ((pos[1][0], pos[1][1] + ph / 2 + P(56, 48)), (pos[2][0], pos[2][1] - ph / 2 - P(44, 36))), ((pos[2][0] - pw / 2 - 14, pos[2][1] - 24), (pos[3][0] + pw / 2 + 14, pos[3][1] - 24)), ((pos[3][0], pos[3][1] - ph / 2 - P(44, 36)), (pos[0][0], pos[0][1] + ph / 2 + P(56, 48)))]
+        cxs = [((pos[0][0] + pw / 2 + 14, pos[0][1] - 24), (pos[1][0] - pw / 2 - 14, pos[1][1] - 24)), ((pos[1][0], pos[1][1] + ph / 2 + P(58, 60)), (pos[2][0], pos[2][1] - ph / 2 - P(44, 36))), ((pos[2][0] - pw / 2 - 14, pos[2][1] - 24), (pos[3][0] + pw / 2 + 14, pos[3][1] - 24)), ((pos[3][0], pos[3][1] - ph / 2 - P(44, 36)), (pos[0][0], pos[0][1] + ph / 2 + P(58, 60)))]
         ws = [WT('p5', '录像机就多') - 0.4, WT('p5', '就多进') - 0.4, WT('p5', '电影多了') - 0.1, WT('p5', '就更愿意') + 0.7]
         for (p0, p1), tt in zip(cxs, ws): garrow(cv, p0, p1, ease(lin(t, tt, tt + 0.4)), a, GOLD, 6, 20)
         big(cv, 'VHS', P(CX, 960), P(712, 480), P(76, 100), a * reveal(t, 'p5', '就更愿意'), GOLD, GOLDG) if not VERT else None
@@ -209,7 +210,7 @@ def s_p5(cv, t, t0, t1):
         bgshot(cv, t, 'beta_vcr', m, t1, 0.16); y = P(860, 580); xl, xr = P(270, 480), P(810, 1440); sc = P(2.2, 2.3); u = ease(lin(t, WT('p5', '连索尼') + 0.2, WT('p5', '也开始') + 0.6)); label(cv, '1988 年', CX, P(300, 170), P(56, 54), GOLD, b, 'sans_black')
         for x, nm, c in ((xl, 'Betamax', GOLD), (xr, 'VHS', SKY)): outlet(cv, x, y, sc, b, c); label(cv, nm, x, y + P(120, 116), P(56, 56), c, b, 'sans_black')
         lx = xl + (xr - xl) * u; ly = y - (34 + 29) * sc - 6 - P(210, 140) * math.sin(math.pi * u); lamp(cv, lx, ly, sc, 1 - 0.8 * math.sin(math.pi * u), b, ic=None); label(cv, '索尼', lx, ly, 34 * sc * 0.62, INK, b, 'sans_black', shadow=0)
-        label(cv, '连索尼自己，也生产 VHS 了', CX, P(1130, 830), P(54, 54), WHITE, b * ease(lin(u, 0.7, 1)), 'sans_black')
+        label(cv, 'Betamax 的东家，也加入了 VHS', CX, P(1130, 830), P(54, 54), WHITE, b * ease(lin(u, 0.7, 1)), 'sans_black')
 
 
 def sockets(cv, y, xs, s, a, col=SKY): [outlet(cv, x, y, s, a, col) for x in xs]
@@ -252,7 +253,7 @@ def s_p8(cv, t, t0, t1):
 SEVEN = [('视频', 'movie'), ('电视', 'tv'), ('手机', 'call'), ('体育', 'sports_soccer'), ('汽车', 'directions_car'), ('云', 'cloud'), ('金融', 'account_balance')]
 def s_p9(cv, t, t0, t1):
     m0, m = WT('p9', '当年的') - 0.1, WT('p9', '从视频') - 0.2; a, b = xfade(t, m + 0.1, 0.4)
-    if a > 0.003: cut(cv, t, [(t0, 'leeco1', dict(z=(1.02, 1.12))), (m0 + 1.1, 'leeco_tv', dict(z=(1.02, 1.10)))], m); cv *= a; lower(cv, a * fade(t, t0 + 0.2, m0 + 0.9, 0.3, 0.2), '最容易看错的一点'); lower(cv, a * ease(lin(t, m0 + 1.1, m0 + 1.5)), '把“生态”挂在嘴边', '当年的乐视')
+    if a > 0.003: cut(cv, t, [(t0, 'leeco1', dict(z=(1.02, 1.12))), (m0 + 1.1, 'leeco_tv', dict(z=(1.02, 1.10)))], m); cv *= a; lower(cv, a * fade(t, t0 + 0.2, m0 + 0.9, 0.3, 0.2), '最容易看错的一点'); lower(cv, a * ease(lin(t, m0 + 1.1, m0 + 1.5)), '当年的乐视')
     if b > 0.003:
         bgshot(cv, t, 'leeco_sp', m, t1, 0.17); x, y, R = CX, P(720, 470), P(210, 190); planet(cv, x, y, R, t * 0.04, 0.22, b, (0.75, 0.42, 0.42), seed=9, t=t); big(cv, '乐视', x, y, P(80, 76), b)
         ks = ['视频', '电视', '手机', '体育', '汽车']; tw = [WT('p9', k_) for k_ in ks] + [WT('p9', '七个'), WT('p9', '七个') + 0.25]; st = WT('p9', '大多是自己') - 0.05
@@ -260,18 +261,18 @@ def s_p9(cv, t, t0, t1):
             an = -math.pi / 2 + i / 7 * 2 * math.pi; rr = P((350, 420), (560, 290)); lx, ly = x + rr[0] * math.cos(an), y + rr[1] * math.sin(an); sc, k = pop(t, tw[i] - 0.1)
             L = layer(); p0 = (x + (R + 12) * math.cos(an), y + (R + 12) * math.sin(an)); 
             tile(cv, lx, ly - 14, P(62, 54) * sc, ic, (0.52, 0.22, 0.22), b * k, 1.0); label(cv, s, lx, ly + P(76, 66), 38, WHITE, b * k, 'sans_black')
-        label(cv, '七个“子生态”，大多是自己的业务', CX, P(1290, 850), P(48, 48), GOLD, b * ease(lin(t, st, st + 0.4)), 'sans_black')
+        label(cv, '七个“子生态”，大多是自己的业务', CX, P(1290, 884), P(48, 48), GOLD, b * ease(lin(t, st, st + 0.4)), 'sans_black')
 
 
 def s_p10(cv, t, t0, t1):
     m1, m2, m3 = WT('p10', '二零二零') - 0.12, WT('p10', '乐视的失败') - 0.12, WT('p10', '东西主要靠') - 0.12
     if t < m1:
         mq = WT('p10', '资金跟不上') - 0.35; qa, qb = xfade(t, mq + 0.1, 0.4)
-        if qa > 0.003: shot(cv, t, 'leeco_tv', t0, mq, 1.0, (1.12, 1.02)); cv *= qa; lower(cv, qa * ease(lin(t, t0 + 0.3, t0 + 0.6)), '创始人发出内部信', '2016 年 11 月')
+        if qa > 0.003: shot(cv, t, 'leeco_tv', t0, mq, 1.0, (1.12, 1.02)); cv *= qa; lower(cv, qa * ease(lin(t, t0 + 0.3, t0 + 0.6)), '一封内部信')
         if qb > 0.003: bgshot(cv, t, 'leeco_sp', mq, m1, 0.24); cv *= qb; quote(cv, P(70, 300), P(560, 280), P(1010, 1620), ['资金跟不上，各个业务各跑各的，', '“没有形成真正的生态化反”。'], [], '贾跃亭内部信，2016 年 11 月（前半句为转述）', qb, t, mq + 0.3, RED, P(54, 60), hl=(1,))
         return
     if t < m2: shot(cv, t, 'szse_bell', m1, m2, 1.0, (1.04, 1.12)); lower(cv, ease(lin(t, m1 + 0.1, m1 + 0.5)), '乐视网从深交所摘牌', '2020 年 7 月', size=P(74, 84)); return
-    a = ease(lin(t, m2, m2 + 0.35)); space(cv, t); k3 = ease(lin(t, m3, m3 + 0.4)); xl, xr, y, R = P(CX, 540), P(CX, 1380), P((440, 990), (420, 420)), P(185, 215); f0 = 1 - ease(lin(t, m3 - 0.35, m3 - 0.05))
+    a = ease(lin(t, m2, m2 + 0.35)); space(cv, t); k3 = ease(lin(t, m3, m3 + 0.4)); xl, xr, y, R = P(CX, 540), P(CX, 1380), P((420, 1010), (420, 420)), P(180, 215); f0 = 1 - ease(lin(t, m3 - 0.35, m3 - 0.05))
     big(cv, '失败的原因，不止一个', CX, P(620, 420), P(80, 92), a * f0); label(cv, '可有一点很清楚', CX, P(770, 560), 48, GOLD, reveal(t, 'p10', '可有一点') * f0, 'sans_black')
     if k3 > 0.003:
         planet(cv, xl, y[0], R, t * 0.05, 0.12, k3, (0.75, 0.42, 0.42), seed=9, t=t)
@@ -336,12 +337,12 @@ def s_a3(cv, t, t0, t1):
     m1, m2, m3 = WT('a3', '它上市时') - 0.1, WT('a3', '用户少') - 0.12, WT('a3', '当时很火') - 0.12; a, b, c, d = seq(t, [m1 + 0.1, m2 + 0.1, m3 + 0.1], 0.4)
     if a > 0.003: cut(cv, t, [(t0, 'wp7_street', dict(z=(1.12, 1.03)))], m1); cv *= a; lower(cv, a * ease(lin(t, t0 + 0.2, t0 + 0.5)), '这笔账，却算不过来', 'Windows Phone')
     if b > 0.003:
-        bgshot(cv, t, 'wp_htc', m1, m2, 0.16); x0, x1, y = P(130, 380), P(950, 1540), P(700, 470); k = ease(lin(t, m1 + 0.2, WT('a3', '两年多') + 0.3)); L = layer(); line(L, (x0, y), (x1, y), 4); stroke_layer(cv, L, LINE, b); path(cv, [(x0, y), (x1, y)], GOLD, b, k, 8)
+        bgshot(cv, t, 'wp_htc', m1, m2, 0.16); x0, x1, y = P(130, 380), P(950, 1540), P(700, 470); k = ease(lin(t, m1 + 0.2, m1 + 1.7)); L = layer(); line(L, (x0, y), (x1, y), 4); stroke_layer(cv, L, LINE, b); path(cv, [(x0, y), (x1, y)], GOLD, b, k, 8)
         for x, s, s2, kk, col in ((x0, '2008 年 7 月', '苹果应用商店', 1, APPLE), (x1, '2010 年 10 月', 'Windows Phone', ease(lin(k, 0.85, 1)), WINC)):
             L = layer(); circle(L, (x, y), 16, fill=True); fill(cv, L, col, b * kk); an = 'l' if x == x0 else 'r'; dx = -12 if an == 'l' else 12; label(cv, s2, x + dx - (16 if an == 'l' else -16), y - 84, P(42, 46), WHITE, b * kk, 'sans_black', an); label(cv, s, x + dx - (16 if an == 'l' else -16), y + 66, 36, MUTE, b * kk, 'sans_bold', an)
         num(cv, CX, y + P(230, 200), '2', '年多', b * ease(lin(k, 0.8, 1)), P(150, 150), pre='晚了')
     if c > 0.003:
-        space(cv, t); x, y, r = CX, P(700, 480), P(300, 265); A, B = (x, y - r), (x, y + r); kk = [reveal(t, 'a3', '用户少'), reveal(t, 'a3', '开发者不愿意来'), reveal(t, 'a3', '应用少'), reveal(t, 'a3', '用户更不')]
+        space(cv, t); x, y, r = CX, P(700, 480), P(300, 265); A, B = (x, y - r), (x, y + r); kk = [reveal(t, 'a3', '用户少'), reveal(t, 'a3', '开发者不愿意来'), reveal(t, 'a3', '应用少'), reveal(t, 'a3', '用户更不', pre=0.35)]
         planet(cv, x, y, P(125, 140), t * 0.05, 0.05, c, (0.45, 0.48, 0.56), seed=9, t=t); w = P(215, 230)
         pts = lambda a0, a1: [(x + P(1.15, 1.7) * r * math.sin(math.radians(q)), y - r * math.cos(math.radians(q))) for q in np.linspace(a0, a1, 30)]
         path(cv, pts(P(42, 35), P(138, 145)), RED, c, kk[1], 6); path(cv, pts(P(222, 215), P(318, 325)), RED, c, kk[3], 6)
@@ -351,7 +352,7 @@ def s_a3(cv, t, t0, t1):
             for j_, w_ in enumerate((u, v)): label(cv, w_, x + sd * (xa + P(-24, 40)), y - 30 + 54 * j_, P(34, 38), WHITE, c * kq, 'sans_black', P('r', 'l') if sd > 0 else P('l', 'r'))
     if d > 0.003:
         shot(cv, t, 'wp_ru', m3, t1, 1.0, (1.04, 1.12)); cv *= 0.55 * d; x, y = CX, P(560, 330); sc, k = pop(t, m3 + 0.1); tile(cv, x, y, P(92, 84) * sc, 'photo_camera', (0.80, 0.32, 0.52), d * k); label(cv, 'Instagram', x, y + P(150, 140), P(62, 64), WHITE, d * k, 'sans_black')
-        chip(cv, '测试版', x + P(150, 140), y - P(96, 90), d * reveal(t, 'a3', '测试版'), GOLD, 34, solid=True); label(cv, '2013 年 11 月，才上 Windows Phone', x, y + P(250, 240), P(46, 48), GOLD, d * reveal(t, 'a3', '到二零一三'), 'sans_black')
+        chip(cv, '测试版', x + P(150, 140), y - P(96, 90), d * reveal(t, 'a3', '才给它'), GOLD, 34, solid=True); label(cv, '2013 年 11 月，才上 Windows Phone', x, y + P(250, 240), P(46, 48), GOLD, d * reveal(t, 'a3', '到二零一三'), 'sans_black')
 
 
 def s_a4(cv, t, t0, t1):
@@ -367,7 +368,7 @@ def s_a5(cv, t, t0, t1):
     m0, m = WT('a5', 'Unity') - 0.1, WT('a5', '从第二年') - 0.15
     if t < m:
         cut(cv, t, [(t0, 'gamer_kb', {}), (m0, 'gdc1', dict(z=(1.03, 1.12))), (WT('a5', '二零二三') - 0.1, 'gdc2', dict(z=(1.12, 1.04)))], m); lower(cv, fade(t, t0 + 0.2, m0, 0.3, 0.2), '来了，也可能被气走')
-        lower(cv, fade(t, m0 + 0.1, WT('a5', '二零二三') - 0.1, 0.3, 0.2), 'Unity', '很多游戏公司都在用的开发工具'); lower(cv, ease(lin(t, WT('a5', '二零二三'), WT('a5', '二零二三') + 0.3)), 'Unity 突然宣布', '2023 年 9 月'); return
+        lower(cv, fade(t, m0 + 0.1, WT('a5', '二零二三') - 0.1, 0.3, 0.2), 'Unity', '游戏引擎'); lower(cv, ease(lin(t, WT('a5', '二零二三'), WT('a5', '二零二三') + 0.3)), 'Unity 突然宣布', '2023 年 9 月'); return
     bgshot(cv, t, 'code_back', m, t1, 0.18); a = ease(lin(t, m, m + 0.3)); ks = WT('a5', '每多一次') - 0.2; n = int(max(0, (t - ks) * 9)); y = P(440, 330)
     label(cv, '达到一定规模后', CX, P(290, 180), 46, WHITE, a, 'sans_black'); xl, xr = P(290, 560), P(790, 1360); pw, ph = P(400, 460), P(420, 370); yc = P(640, 455)
     card(cv, xl - pw / 2, yc - ph / 2, xl + pw / 2, yc + ph / 2, (0.08, 0.10, 0.14), a, SKY); icon(cv, 'download', xl, yc - P(90, 76), 120, SKY, a); label(cv, '游戏多一次安装', xl, yc + P(30, 24), 40, WHITE, a, 'sans_black'); num(cv, xl, yc + P(130, 112), '+%d' % n, '次', a * ease(lin(t, ks, ks + 0.3)), 76, grad=BLUEG, col=SKY)
@@ -392,7 +393,7 @@ def move_lamps(cv, t, u, a, y=None, n=6, dim2=False):
     """灯从左边星球拔下，插到右边星球照样亮"""
     y = y or P(700, 470); R = P(165, 185); xl, xr = P(260, 480), P(820, 1440); planet(cv, xl, y, R, t * 0.05, 0.9 - 0.8 * u, a, t=t); planet(cv, xr, y, R, t * 0.05, 0.08 + 0.85 * u, a, (0.55, 0.50, 0.85), seed=9, t=t)
     for i in range(n):
-        an = -math.pi / 2 + (i - (n - 1) / 2) * 0.46; f = ease(lin(u * 1.35, i * 0.06, i * 0.06 + 0.7)); p0 = (xl + R * 1.42 * math.cos(an), y + R * 1.42 * math.sin(an)); p2 = (xr + R * 1.42 * math.cos(an), y + R * 1.42 * math.sin(an))
+        an = -math.pi / 2 + (i - (n - 1) / 2) * 0.46; f = ease(lin(u * 1.35, (n - 1 - i) * 0.06, (n - 1 - i) * 0.06 + 0.7)); p0 = (xl + R * 1.42 * math.cos(an), y + R * 1.42 * math.sin(an)); p2 = (xr + R * 1.42 * math.cos(an), y + R * 1.42 * math.sin(an))
         px, py = bez(p0, ((p0[0] + p2[0]) / 2, min(p0[1], p2[1]) - P(170, 130)), p2, 41)[int(f * 40)]; lamp(cv, px, py, P(0.78, 0.8), 1 - 0.75 * math.sin(math.pi * f), a, plug=False, ic=MORE[i])
     return xl, xr, y, R
 
@@ -411,20 +412,20 @@ def s_b2(cv, t, t0, t1):
     if a > 0.003:
         bgshot(cv, t, 'phone_boy', t0, m1, 0.15); two(a, 0, 0); k = reveal(t, 'b2', '安卓和苹果')
         for x, kk in ((P(270, 560), ease(lin(t, WT('b2', '微信') - 0.1, WT('b2', '微信') + 0.3))), (P(810, 1360), k)): tile(cv, x, P(530, 350), P(66, 60), 'chat', WXC, a * kk, lab='微信', lsize=32); tile(cv, x, P(760, 540), P(66, 60), 'music_note', (0.20, 0.22, 0.28), a * kk, lab='抖音', lsize=32)
-        label(cv, '两边都有，换了手机照样用', CX, P(1130, 850), P(50, 46), TEAL, a * reveal(t, 'b2', '照样能用'), 'sans_black')
+        label(cv, '搬得走', CX, P(1130, 850), P(62, 60), TEAL, a * reveal(t, 'b2', '照样能用'), 'sans_black')
     if b > 0.003:
         cut(cv, t, [(m1, 'watch1', dict(z=(1.0, 1.08))), (m2 + 0.2, 'watch_ip', dict(z=(1.05, 1.13)))], m3); cv *= b; lower(cv, b * fade(t, m1 + 0.1, m2 + 0.1, 0.3, 0.2), '难搬的，是另一些'); lower(cv, b * ease(lin(t, m2 + 0.3, m2 + 0.6)), '要配 iPhone 才能用', '苹果手表')
     if c > 0.003:
         bgshot(cv, t, 'iphone1_b', m3, t1, 0.15); two(c, 0, 0); xl, xr = P(270, 560), P(810, 1360); u = ease(lin(t, WT('b2', '换到安卓') - 0.1, WT('b2', '换到安卓') + 0.7)); y = P(610, 430)
         tile(cv, xl, y, P(76, 70), 'menu_book', (0.90, 0.64, 0.26), c); label(cv, '已付费', xl, y + P(130, 116), 38, GOLD, c, 'sans_black'); k = reveal(t, 'b2', '一般要重新买')
-        garrow(cv, (P(425, 740), y), (P(655, 1180), y), u, c, RED, 6); tile(cv, xr, y, P(76, 70), 'menu_book', (0.90, 0.64, 0.26), c * ease(lin(u, 0.7, 1)), 0.0); label(cv, '重新买', xr, y + P(130, 116), 42, RED, c * k, 'sans_black'); label(cv, '买过的付费应用，一般要重新买', CX, P(1130, 850), P(50, 46), WHITE, c * k, 'sans_black')
+        garrow(cv, (P(425, 740), y), (P(655, 1180), y), u, c, RED, 6); tile(cv, xr, y, P(76, 70), 'menu_book', (0.90, 0.64, 0.26), c * ease(lin(u, 0.7, 1)), 0.0); label(cv, '重新买', xr, y + P(130, 116), 42, RED, c * k, 'sans_black'); label(cv, '搬不走', CX, P(1130, 850), P(62, 60), RED, c * k, 'sans_black')
 
 
 def s_b3(cv, t, t0, t1):
     m = WT('b3', '这里面') - 0.12; a, b = xfade(t, m + 0.1, 0.4)
     if a > 0.003:
         shot(cv, t, 'buffett_2015', t0, m, 1.0, (1.0, 1.07), c0=(0.48, 0.3), fit=not VERT); cv *= a; t2 = WT('b3', '给一个') - 0.1
-        quote(cv, P(56, 1130), P(790, 230), P(1024, 1860), ['给一个苹果用户 1 万美元，', '条件是收走他的 iPhone，', '以后再也不能买，', '他是不会答应的。'], ['“If you’re an Apple user and somebody offers', 'you $10,000 … you’re not going to take it.”'], '巴菲特，2023 年 4 月接受 CNBC 采访（大意）', a * ease(lin(t, t2 - 0.4, t2 + 0.1)), t, t2, size=P(48, 46), esize=P(34, 32), hl=(3,))
+        quote(cv, P(56, 1130), P(872, 230), P(1024, 1860), ['给一个苹果用户 1 万美元，', '条件是收走他的 iPhone，以后再也不能买，', '他是不会答应的。'] if VERT else ['给一个苹果用户 1 万美元，', '条件是收走他的 iPhone，', '以后再也不能买，', '他是不会答应的。'], ['“If you’re an Apple user and somebody offers', 'you $10,000 … you’re not going to take it.”'], '巴菲特，2023 年 4 月接受 CNBC 采访（大意）', a * ease(lin(t, t2 - 0.4, t2 + 0.1)), t, t2, size=P(44, 46), esize=P(32, 32), hl=(2,) if VERT else (3,))
     if b > 0.003:
         bgshot(cv, t, 'moving', m, t1, 0.24); y = P(560, 380)
         for i, (s, w, ic, c) in enumerate((('产品好用', '有产品好用', 'thumb_up', TEAL), ('搬家太麻烦', '也有搬家', 'local_shipping', GOLD))):
@@ -466,10 +467,10 @@ def s_b6(cv, t, t0, t1):
 
 
 def s_b7(cv, t, t0, t1):
-    m = WT('b7', '英伟达的芯片') - 0.12; a, b = xfade(t, m + 0.1, 0.4)
-    if a > 0.003: shot(cv, t, 'gh200v', t0, m); cv *= 0.40 * a; k = lin(t, WT('b7', '用库达') - 0.1, WT('b7', '一千一百万') + 0.3); label(cv, '用 CUDA 的开发者', CX, P(560, 330), P(50, 52), WHITE, a, 'sans_black'); num(cv, CX, P(740, 500), '{:,}'.format(int(1100 * ease(k))), '万', a * ease(lin(k, 0.0, 0.12)), P(200, 220), P(84, 90), pre='超过'); label(cv, '英伟达公布，2026 年 11 月', CX, P(890, 660), 30, (0.82, 0.84, 0.86), a, 'sans_med')
+    m = WT('b7', '英伟达的芯片') - 0.12; a, b = xfade(t, m + 0.12, 0.3)
+    if a > 0.003: shot(cv, t, 'gh200v', t0, m); cv *= 0.40 * a; k = lin(t, WT('b7', '用库达') - 0.1, WT('b7', '用库达') + 0.9); label(cv, '用 CUDA 的开发者', CX, P(560, 330), P(50, 52), WHITE, a, 'sans_black'); num(cv, CX, P(740, 500), '{:,}'.format(int(1100 * ease(k))), '万', a * ease(lin(k, 0.0, 0.12)), P(200, 220), P(84, 90), pre='超过'); label(cv, '英伟达公布，2026 年 11 月', CX, P(918, 690), 30, (0.82, 0.84, 0.86), a, 'sans_med')
     if b > 0.003:
-        bgshot(cv, t, 'gh200v', m, t1, 0.17); k1, k2 = reveal(t, 'b7', '芯片本身够强'), reveal(t, 'b7', '可有了')
+        bgshot(cv, t, 'gh200v', m, t1, 0.17); k1, k2 = reveal(t, 'b7', '芯片本身够强'), reveal(t, 'b7', '可有了'); label(cv, '芯片好卖，靠什么？', CX, P(270, 166), P(56, 54), WHITE, b, 'sans_black')
         for i, (h, s, ic, c, k) in enumerate((('首先', '芯片本身够强', 'memory', NVC, k1), ('再加上', '有 CUDA，更难换走', 'lock', GOLD, k2))):
             y = P(470 + i * 340, 330 + i * 250); w = P(920, 1120); card(cv, CX - w / 2, y - P(120, 96), CX + w / 2, y + P(120, 96), mix(c, INK, 0.85), b * k, c); icon(cv, ic, CX - w / 2 + 110, y, 120, c, b * k); label(cv, h, CX - w / 2 + 200, y - 48, 36, c, b * k, 'sans_black', 'l'); label(cv, s, CX - w / 2 + 194, y + 24, P(62, 66), WHITE, b * k, 'sans_black', 'l')
         source(cv, '英伟达 2026 财年：收入 2,159 亿美元，毛利率 71.1%', b)
@@ -490,7 +491,7 @@ def s_b9(cv, t, t0, t1):
     space(cv, t, (0.03, 0.04, 0.07)); a = ease(lin(t, m, m + 0.35)); k = ease(lin(t, m2, m2 + 1.0)); x, y = CX, P(700, 470); w, h = P(230, 210), P(620, 540); gap = 34 * k
     g = np.exp(-((_gx - x) / (18 + 90 * k)) ** 2)[None, :, None] * np.clip(1 - np.abs(_fy - y) / (h * 0.75), 0, 1)[:, None, None]; cv += g * np.array([1.0, 0.82, 0.5], np.float32) * 0.9 * k * a
     for d in (-1, 1): x0, x1 = (x - gap / 2 - w, x - gap / 2) if d < 0 else (x + gap / 2, x + gap / 2 + w); card(cv, x0, y - h / 2, x1, y + h / 2, (0.08, 0.11, 0.17), a, WINC, r=6); L = layer(); circle(L, ((x1 - 30) if d < 0 else (x0 + 30), y), 10, fill=True); fill(cv, L, GOLD, a)
-    label(cv, '绝大多数玩家，还是用 Windows', CX, P(290, 158), P(48, 46), WHITE, a, 'sans_black'); label(cv, '可门已经开了一条缝', CX, P(1110, 830), P(56, 54), GOLD, a * k, 'sans_black')
+    label(cv, 'Steam 玩家：约 93% 用 Windows', CX, P(290, 158), P(48, 46), WHITE, a, 'sans_black'); label(cv, '门，开了一条缝', CX, P(1110, 830), P(56, 54), GOLD, a * k, 'sans_black')
 
 
 def s_b10(cv, t, t0, t1):
@@ -551,8 +552,14 @@ def s_c3(cv, t, t0, t1):
 
 def s_c4(cv, t, t0, t1):
     m = WT('c4', '二零零五') - 0.12
-    if t >= m: cut(cv, t, [(m, 'thinkpads', dict(z=(1.04, 1.12))), (WT('c4', '卖给了') - 0.1, 'lenovo_hq', dict(z=(1.03, 1.10)))], t1); lower(cv, ease(lin(t, m + 0.15, m + 0.5)), '电脑业务卖给联想', '2005 年 · 连同债务约 17.5 亿美元'); return
-    bgshot(cv, t, 'compaq2', t0, m, 0.13); a = ease(lin(t, t0, t0 + 0.35)); x0, x1, y0, yb = P(170, 380), P(940, 1540), P(480, 270), P(1090, 740); label(cv, 'IBM 在个人电脑市场的份额', CX, P(330, 175), P(48, 48), WHITE, a, 'sans_black'); L = layer(); line(L, (x0, yb), (x1 + 30, yb), 3); stroke_layer(cv, L, LINE, a)
+    if t >= m: cut(cv, t, [(m, 'thinkpads', dict(z=(1.04, 1.12))), (WT('c4', '卖给了') - 0.1, 'lenovo_hq', dict(z=(1.0, 1.05), fit=VERT))], t1); lower(cv, fade(t, m + 0.15, WT('c4', '卖给了') - 0.1, 0.35, 0.2), 'IBM 卖掉个人电脑业务', '2005 年 · 连同债务约 17.5 亿美元'); return
+    mc = WT('c4', 'IBM在') - 0.12
+    if t < mc:
+        bgshot(cv, t, 'compaq3', t0, mc, 0.12); a = ease(lin(t, t0, t0 + 0.2)); C, R_ = P(5, 9), P(5, 4); gx, gy = P(176, 176), P(150, 160); q = lin(t, t0 + 0.15, mc - 0.35) ** 1.5 * (C * R_ - 1)
+        for i in range(C * R_):
+            r, c = divmod(i, C); k = 1.0 if i == 0 else clamp(q - i + 1.4); icon(cv, 'computer', CX + (c - (C - 1) / 2) * gx, P(420, 230) + r * gy, P(118, 118), IBMC if i == 0 else TEAL, a * k)
+        L_ = P(1190, 870); label(cv, '■ IBM', CX - 210, L_, P(48, 48), IBMC, a, 'sans_black'); label(cv, '■ 做兼容机的公司', CX + 150, L_, P(48, 48), TEAL, a, 'sans_black'); source(cv, '示意：一个图标代表一家公司', a); return
+    bgshot(cv, t, 'compaq3', mc, m, 0.13); a = ease(lin(t, mc, mc + 0.35)); x0, x1, y0, yb = P(170, 380), P(940, 1540), P(480, 270), P(1090, 740); label(cv, 'IBM 在个人电脑市场的份额', CX, P(330, 175), P(48, 48), WHITE, a, 'sans_black'); L = layer(); line(L, (x0, yb), (x1 + 30, yb), 3); stroke_layer(cv, L, LINE, a)
     f = lambda v: yb - (yb - y0) * v / 100; pts = [(x0 + (x1 - x0) * u, f(80 - 60 * (u ** 0.85))) for u in np.linspace(0, 1, 40)]; k = ease(lin(t, WT('c4', '从八成') - 0.1, WT('c4', '十年后') + 0.5)); path(cv, pts, IBMC, a, k, 9); p = ppos(pts, k); L = layer(); circle(L, p, 13, fill=True); fill(cv, L, WHITE, a)
     num(cv, x0 + 110, f(80) - P(80, 72), '80%', '', a, P(84, 84), grad=BLUEG, col=SKY, pre='约'); ka = a * ease(lin(k, 0.93, 1)); num(cv, x1 - P(90, 110), f(20) + P(66, 50), '20%', '', ka, P(84, 84), grad=REDG, col=RED, pre='约'); label(cv, '1982—1983 年', x0 + 70, yb + 44, 32, MUTE, a, 'sans_bold'); label(cv, '十年后', x1, yb + 44, 32, MUTE, a, 'sans_bold'); source(cv, 'IEEE Spectrum；曲线为示意', a)
 
@@ -618,7 +625,7 @@ def s_g2(cv, t, t0, t1):
     if t < m1:
         space(cv, t); a = ease(lin(t, t0, t0 + 0.35)); x, y = CX, P(640, 420); planet(cv, x, y, P(240, 230), t * 0.05, 0.75, a, (0.30, 0.72, 0.45), t=t); big(cv, '微信', x, y, P(88, 88), a); an = -0.6; qx, qy = x + P(330, 440), y - P(250, 180); path(cv, [(x + P(170, 190), y - P(130, 100)), (qx - 60, qy + 50)], GOLD, a, reveal(t, 'g2', '小程序'), 5); qrcode(cv, qx, qy, 84, a); label(cv, '码打开的，是微信里的小程序', CX, P(1060, 780), P(54, 54), WHITE, a * reveal(t, 'g2', '小程序'), 'sans_black'); return
     if t < m2: shot(cv, t, 'typing_phone', m1, m2); lower(cv, ease(lin(t, m1 + 0.2, m1 + 0.5)), '主要用来聊天', '微信刚推出时'); return
-    if t < m3: shot(cv, t, P('tencent1', 'tencent2'), m2, m3, 1.0, (1.03, 1.12)); lower(cv, fade(t, m2 + 0.2, WT('g2', '从此') - 0.05, 0.3, 0.2), '小程序正式上线', '2017 年 1 月 9 日'); lower(cv, ease(lin(t, WT('g2', '从此'), WT('g2', '从此') + 0.3)), '别人可以来做小应用', '在微信里'); return
+    if t < m3: cut(cv, t, [(m2, 'tencent1' if VERT else 'tencent2', dict(z=(1.0, 1.05))), (WT('g2', '从此') - 0.1, 'tencent1', dict(z=(1.02, 1.10)))][:1 if VERT else 2], m3); lower(cv, fade(t, m2 + 0.2, WT('g2', '从此') - 0.05, 0.3, 0.2), '小程序正式上线', '2017 年 1 月 9 日'); lower(cv, ease(lin(t, WT('g2', '从此'), WT('g2', '从此') + 0.3)), '别人可以来做小应用', '在微信里'); return
     if t < m4:
         bgshot(cv, t, 'tencent2', m3, m4, 0.22); a = ease(lin(t, m3, m3 + 0.35)); w, h = P(860, 980), P(420, 380); x, y = CX, P(640, 420); card(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, (0.95, 0.955, 0.95), a, None, r=26); L = layer(); rect(L, x - w / 2 + 50, y - h / 2 + 56, x - w / 2 + 150, y - h / 2 + 156, r=16); fill(cv, L, WXC, a); icon(cv, 'person', x - w / 2 + 100, y - h / 2 + 106, 76, WHITE, a)
         label(cv, '张小龙', x - w / 2 + 170, y - h / 2 + 84, 44, (0.24, 0.34, 0.52), a, 'sans_black', 'l', shadow=0); s = '2007.1.9'; n = int(lin(t, WT('g2', '二零零七') - 0.15, WT('g2', '二零零七') + 0.9) * len(s) + 0.01); 
@@ -664,13 +671,15 @@ def s_g5(cv, t, t0, t1):
     if t < m2:
         bgshot(cv, t, 'yonghe', m1, m2, 0.18); a = ease(lin(t, m1, m1 + 0.3)); x0, x1, y = P(110, 330), P(970, 1590), P(640, 400); w = x1 - x0; k = ease(lin(t, WT('g5', '绝大部分') - 0.3, WT('g5', '绝大部分') + 0.5)); label(cv, '一顿饭钱', CX, y - P(150, 130), 50, WHITE, a, 'sans_black'); cutx = x0 + w * 0.965
         card(cv, x0, y - 66, cutx - 6, y + 66, mix(GOLD, INK, 0.22), a, None, r=14); label(cv, '归小饭馆（绝大部分）', (x0 + cutx) / 2, y, 50, INK, a * k, 'sans_black', shadow=0); L = layer(); rect(L, cutx + 2, y - 66, x1, y + 66, r=8); fill(cv, L, WXC, a)
-        its = [('付款手续费', '付款时的一点手续费', 'payments'), ('商家的广告费', '还有商家来打', 'campaign')]; kq = reveal(t, 'g5', '微信收的'); label(cv, '微信收的', P(CX, CX), y + P(190, 150), 46, WXC, a * kq, 'sans_black'); path(cv, [((cutx + x1) / 2, y + 76), ((cutx + x1) / 2, y + P(190, 150)), (CX + 140, y + P(190, 150))], WXC, a, kq, 4)
+        its = [('付款手续费', '付款时的一点手续费', 'payments'), ('另有商家广告费', '还有商家来打', 'campaign')]; kq = reveal(t, 'g5', '微信收的'); label(cv, '微信收的', P(CX, CX), y + P(190, 150), 46, WXC, a * kq, 'sans_black'); path(cv, [((cutx + x1) / 2, y + 76), ((cutx + x1) / 2, y + P(190, 150)), (CX + 140, y + P(190, 150))], WXC, a, kq, 4)
         for i, (s, wd, ic) in enumerate(its): sc, kk = pop(t, WT('g5', wd) - 0.1); xx, yy = CX + (2 * i - 1) * P(235, 290), y + P(360, 300); ww = P(215, 260); card(cv, xx - ww, yy - 80, xx + ww, yy + 80, mix(WXC, INK, 0.82), a * kk, WXC); icon(cv, ic, xx - ww + 66, yy, 80, WXC, a * kk); label(cv, s, xx - ww + 116 - 14, yy, P(42, 48), WHITE, a * kk, 'sans_black', 'l')
         label(cv, '比例为示意', P(970, 1590), y - 96, 26, MUTE, a, anchor='r'); return
     space(cv, t); a = ease(lin(t, m2, m2 + 0.35)); x, y = CX, P(700, 470); L = layer(); dw, dh = P(150, 140), P(300, 260); card(cv, x - dw, y - dh, x + dw, y + dh, mix(WXC, INK, 0.75), a, WXC, r=20, glow=1.0, w=5); big(cv, '微信', x, y - P(40, 34), 80, a); label(cv, '这扇门', x, y + 50, 44, WHITE, a, 'sans_black'); n = int(2 + 58 * ease(lin(t, m3, m3 + 2.2))); r = np.random.default_rng(5)
+    sp = []
     for i in range(60):
-        sd = -1 if i % 2 else 1; q = r.random(2); jj = (i // 2) * 7 % 30; cc, rr_ = divmod(jj, P(10, 6)); px, py = x + sd * (dw + P(66, 130) + (cc + 0.5 + (q[0] - 0.5) * 0.4) * P(96, 112)), y + (rr_ - P(4.5, 2.5) + (q[1] - 0.5) * 0.4) * P(88, 106)
-        if i < n: k = a; tile(cv, px, py, P(30, 33), ['restaurant', 'local_cafe', 'content_cut', 'local_hospital', 'storefront'][i % 5], mix(MCOL[i % 7], INK, 0.2), k); flow(cv, [(px - sd * 30, py), (x + sd * (dw + 10), y + (py - y) * 0.35)], t + i * 0.37, GOLD, 0.8 * k, 1, 0.55, 5)
+        sd = -1 if i % 2 else 1; q = r.random(2); cc, rr_ = divmod((i // 2) * 7 % 30, P(10, 6)); px, py = x + sd * (dw + P(66, 130) + (cc + 0.5 + (q[0] - 0.5) * 0.26) * P(96, 112)), y + (rr_ - P(4.5, 2.5) + (q[1] - 0.5) * 0.26) * P(88, 106); sp.append((sd, px, py, (cc * 2 + rr_ + i % 2) % 5))
+    for i in range(n): sd, px, py, _ = sp[i]; flow(cv, [(px - sd * 30, py), (x + sd * (dw + 10), y + (py - y) * 0.35)], t + i * 0.37, GOLD, 0.8 * a, 1, 0.55, 5)      # 先画光点，再画店铺，光点不压在图标上
+    for i in range(n): sd, px, py, ic = sp[i]; tile(cv, px, py, P(30, 33), ['restaurant', 'local_cafe', 'content_cut', 'local_hospital', 'storefront'][ic], mix(MCOL[i % 7], INK, 0.2), a)
     label(cv, '一次很少，加在一起就不少', CX, P(1220, 850), P(54, 50), GOLD, a * reveal(t, 'g5', '加在一起'), 'sans_black')
 
 
@@ -714,9 +723,8 @@ def s_f2(cv, t, t0, t1):
     q0, q1 = seq(t, [m3 + 0.1], 0.4)
     if q0 > 0.003: x0, x1 = xl + R + 30, xr - R - 30; k = ease(lin(t, m2 + 0.3, m2 + 1.0)); garrow(cv, (x0, y), (x1, y), k, a * q0, RED, 7, 22); xx = (x0 + x1) / 2; kk = ease(lin(t, WT('f2', '不能直接') - 0.1, WT('f2', '不能直接') + 0.2)); L = layer(); line(L, (xx - 34, y - 34), (xx + 34, y + 34), 10); line(L, (xx - 34, y + 34), (xx + 34, y - 34), 10); stroke_layer(cv, L, RED, a * q0 * kk, glow=0.5); label(cv, '给电脑做的软件，不能直接搬过来', CX, P(1050, 800), P(50, 50), WHITE, a * q0 * kk, 'sans_black')
     if q1 > 0.003:
-        r = np.random.default_rng(8)
-        for i in range(26):
-            q = r.random(3); st = ease(lin(u * 1.6, q[2] * 0.6, q[2] * 0.6 + 1.0)); stay = i % 4 == 0; f = 0 if stay else st; p0 = (xl + (q[0] - 0.5) * R * 2.1, y + R + P(70, 60) + q[1] * P(120, 70)); p1 = (xr + (q[0] - 0.5) * R * 2.1, p0[1]); px, py = bez(p0, (CX, p0[1] + P(110, 40)), p1, 31)[int(f * 30)]; icon(cv, 'person', px, py, P(48, 46), LAMP if not stay else SKY, a * q1)
+        for i in range(27):
+            d = (8 - i % 9) * 0.1; st = ease(lin(u * 1.6, d, d + 1.0)); stay = i % 9 < 2; f = 0 if stay else st; gx, gy = ((i % 9) - 4) * P(50, 54), y + R + P(78, 58) + (i // 9) * P(58, 48); p0, p1 = (xl + gx, gy), (xr + gx, gy); px, py = bez(p0, (CX, gy + P(30, 14)), p1, 301)[int(f * 300)]; icon(cv, 'person', px, py, P(48, 42), LAMP if not stay else SKY, a * q1)
         kz = reveal(t, 'f2', '微软几乎'); label(cv, '用户和开发者，把心思放到了手机上' if t < WT('f2', '在那里') - 0.1 else '在那里，微软几乎从零开始', CX, P(1130, 868), P(48, 48), WHITE if t < WT('f2', '在那里') - 0.1 else GOLD, a * q1 * (fade(t, WT('f2', '可用户和') - 0.1, WT('f2', '在那里') - 0.1, 0.3, 0.2) if t < WT('f2', '在那里') - 0.1 else ease(lin(t, WT('f2', '在那里') - 0.05, WT('f2', '在那里') + 0.3))), 'sans_black')
 
 
@@ -757,7 +765,7 @@ def s_v1(cv, t, t0, t1):
 # ───────────────── 08 答案 ─────────────────
 def s_z1(cv, t, t0, t1):
     m1, m2, m3 = WT('z1', '靠的不是') - 0.12, WT('z1', '而是让') - 0.12, WT('z1', '东西越多') - 0.12
-    if t < m1: shot(cv, t, 'iphone_mw1', t0, m1, 1.0, (1.0, 1.08)); lower(cv, ease(lin(t, t0 + 0.2, t0 + 0.6)), '如何变成一个世界？', '一件产品', size=P(86, 104)); return
+    if t < m1: shot(cv, t, 'iphone1_b', t0, m1, 1.0, (1.0, 1.08)); lower(cv, ease(lin(t, t0 + 0.2, t0 + 0.6)), '如何变成一个世界？', '一件产品', size=P(86, 104)); return
     space(cv, t); a = ease(lin(t, m1, m1 + 0.35)); q0, q1 = xfade(t, m3 + 0.1, 0.4); g = ease(lin(t, m2, m3)); x, y, R = CX, P(680, 440), P(250, 230); lit = 0.10 + 0.5 * g + 0.4 * ease(lin(t, m3, t1 - 0.5)); planet(cv, x, y, R, t * 0.06, lit, a, t=t); ring_lamps(cv, x, y, R, 16, 9 * g + 7 * ease(lin(t, m3, t1 - 1.0)), a, t, P(0.74, 0.72), 1.34, MORE)
     label(cv, '不是自己多做几样', CX, P(250, 0), 48, MUTE, 0); s = '让别人愿意来，在它上面造东西'
     if t < m2: label(cv, '不是自己多做几样产品', CX, P(1130, 846), P(54, 52), MUTE, a * fade(t, m1 + 0.1, m2, 0.3, 0.2), 'sans_black')
