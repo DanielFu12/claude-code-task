@@ -2,7 +2,7 @@
 
 片尾与发布说明按此署名。素材明细（时段、裁切、审片结论）见 `素材清单.md`，逐句用途见 `docs/素材需求表.md`。
 
-下表列出已登记的全部 133 条素材（同一来源的多个片段合并一行）。成片用到哪些，等分镜定了再标。
+下表列出已登记的全部 133 条素材（同一来源的多个片段合并一行）。成片用到 98 条，逐条署名见 `发布包.md`；其余是备选，没有上屏。
 
 - 深圳服装批发市场、孟加拉国和泰国的制衣厂、浙江许村的服装厂，都只作行业场景，**与本集谈到的公司和直播间无关**，片尾同样说明。
 - 布拉格、赫尔辛基、荷兰、美国的二手店都是正经卖二手的，**与“旧衣冒充新衣”无关**，片尾同样说明。
@@ -136,3 +136,19 @@
 - Coverr：https://coverr.co/license （下载的视频可商用、不强制署名；不得原样转卖，不得用于训练 AI）
 - Mixkit：https://mixkit.co/license/#videoFree
 - CC BY / CC BY-SA：片尾和发布说明都要写作者名、授权名；CC BY-SA 的照片做了裁切和推拉，要写“有改动”
+
+## 配乐
+
+从 incompetech.com 直接下载，许可均为 **CC BY 4.0**，作者 Kevin MacLeod。未改编，只做了截取、淡入淡出与音量；前五期没有用过。
+
+| 段落 | 曲目 | 下载地址 | 许可 |
+|---|---|---|---|
+| 00 九块九的裙子 | Opportunity Walks | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Opportunity%20Walks.mp3 | CC BY 4.0 |
+| 01 怎么剩下的 – 02 两头的差价 | Backed Vibes Clean | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Backed%20Vibes%20Clean.mp3 | CC BY 4.0 |
+| 03 一百单的账 – 04 流量要花钱 | Covert Affair | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Covert%20Affair.mp3 | CC BY 4.0 |
+| 05 九块九的真相（从曲中 1:37.8 起） | Interloper | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Interloper.mp3 | CC BY 4.0 |
+| 06 巴芒眼光 + 署名卡 | Shades of Spring | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shades%20of%20Spring.mp3 | CC BY 4.0 |
+
+署名（片尾署名卡同此）：`"<曲名>" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0`。
+
+片尾品牌动画的配乐用仓库现成的 `brand/outro_sting.wav`。

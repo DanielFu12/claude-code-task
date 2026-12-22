@@ -61,6 +61,16 @@ PUNCT = '，。？！；：、,.?!;:'
 SENT_END = set('。？！；…')
 
 
+def _soft_cut(s):
+    """超长分句对半拆：优先在书名号 / 引号的外沿、“的”字后面断开，不拆散《…》（S01E06 出现过“……施行的《”）"""
+    mid = len(s) / 2; best = (1e9, len(s) // 2)
+    for k in range(4, len(s) - 3):
+        if s[:k].count('《') > s[:k].count('》') or s[:k].count('“') > s[:k].count('”'): continue
+        d = abs(k - mid) + (0 if s[k] in '《“' or s[k - 1] in '》”' else 2 if s[k - 1] == '的' else 8)
+        if d < best[0]: best = (d, k)
+    return best[1]
+
+
 def split_cues(text, max_chars=24, merge=18):
     """一句旁白 → 字幕分句。按标点断，标点不上屏；逗号隔开的短分句合并成一屏（中间空一格），
     合并后不超过 merge 字（18 字约 1000px）——避免“四块”这种不到 1 秒的闪屏；超过 max_chars 再对半断。
@@ -77,7 +87,9 @@ def split_cues(text, max_chars=24, merge=18):
     if buf.strip(): out.append([buf, start, True])
     merged = []
     for s, k, end in out:
-        if merged and not merged[-1][2] and len(merged[-1][0]) + 1 + len(s) <= merge:
+        lim = merge
+        if merged and merged[-1][0].count('“') > merged[-1][0].count('”'): lim = max_chars      # 引号没收口：放宽到一屏上限，不让后半截引语单独闪过
+        if merged and not merged[-1][2] and len(merged[-1][0]) + 1 + len(s) <= lim:
             merged[-1][0] += '\u3000' + s; merged[-1][2] = end
         else:
             merged.append([s, k, end])
@@ -85,7 +97,7 @@ def split_cues(text, max_chars=24, merge=18):
     for s, k, _ in merged:
         s2 = s
         while len(s2) > max_chars:
-            cut = len(s2) // 2
+            cut = _soft_cut(s2)
             res.append((s2[:cut], k)); k += cut; s2 = s2[cut:]
         res.append((s2, k))
     return res

@@ -9,7 +9,7 @@ from style import W, H, SERIES
 from canvas import Canvas
 from chrome import ChapterTag, Subtitle, SourceLabel
 from media import Footage
-from components import (StackBar, PriceTag, LedgerTable, ProfitPool, DotMatrix, MapArc, Timeline, SliderGauge, CompareTable,
+from components import (GarmentRow, ParcelGrid, SignalPath, Chips, StackBar, PriceTag, LedgerTable, ProfitPool, DotMatrix, MapArc, Timeline, SliderGauge, CompareTable,
                         CrossSection, QuoteCard, VerdictCard, TitleCard, Headline, CarryTag)
 from brand import Hud
 
@@ -43,6 +43,13 @@ def cases():
         '12_VerdictCard': [VerdictCard([('护城河', 'red', '谁都能开，没有门槛', 0.3), ('定价权', 'yellow', '涨一块，客人就走', 0.9),
                                         ('资本回报', 'green', '投入小，回本快', 1.5), ('现金流', 'green', '现收现付', 2.1)])],
         '13_TitleCard': [TitleCard('看懂「身边的生意」', 0.3, sub='组件样张 · 数字均为演示值', t_sub=0.9)],
+        '15_GarmentRow': [GarmentRow([('第 1 季', '20%', 'cream', 0.2, 'red', 0.3), ('第 2 季', '60%', 'cream', 0.6, 'red', 0.8), ('第 3 季', '100%', 'cream', 1.0, 'red', 1.3)],
+                                     x=960, y=540, s=130, gap=400, title='要折价处理的比例（演示）', title_dy=66)],
+        '16_ParcelGrid': [ParcelGrid([(0, 100, 0.2, 'cream', 0.4), (50, 100, 0.9, 'off', 0.8), (0, 50, 1.8, 'green', 0.6)], x=960, y=480,
+                                     label=[('卖出 100 单（演示）', 0.3, 'white'), ('真正卖掉 50 单（演示）', 1.8, 'green')])],
+        '17_SignalPath': [SignalPath('起点', '终点', 0.3, 2.0, 60, x=960, y=640, w=1100, title='信号出现在哪里（演示）')],
+        '18_Chips': [Chips([('收货', 0.3), ('卖货', 0.8), ('赚差价', 1.3, 'yellow')], x=960, y=420, size=60, arrows=True),
+                     Chips([('衣服', 0.5), ('快递', 0.9), ('人工', 1.3)], x=960, y=640, size=60, plus=True)],
         '14_Headline_CarryTag': [Headline('每碗留下 ¥3', 0.3), CarryTag('每碗留下 ¥3（演示）', 0.6),
                                  SourceLabel('示意')],
     }

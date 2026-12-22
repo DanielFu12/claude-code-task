@@ -56,7 +56,7 @@ class PriceTag(Comp):
         pa, pu, pt = 76 * s, 40 * s, 26 * s
         wa = text_width(full, 'sans_k', int(pa)); wu = text_width(self.unit, 'sans_b', int(pu)) if self.unit else 0
         wt = text_width(self.title, 'sans_b', int(pt)) if self.title else 0
-        w = max(wa + wu + 10 * s, wt) + 70 * s
+        w = max(wa + wu + 10 * s + 70 * s, wt + 88 * s)      # 小标题两侧各留 44：长标题的首字不碰挂孔
         h = (pa + (pt + 18 * s if self.title else 0)) + 44 * s
         x0, y0 = self.x - w / 2, self.y - h / 2; x1, y1 = x0 + w, y0 + h
         if self.hang: cv.line((x0 + 26 * s, y0 - 70 * s), (x0 + 26 * s, y0 + 20 * s), PGOLD, a * 0.75, 2)
@@ -697,3 +697,145 @@ class CarryTag(Comp):
 REGISTRY = dict(StackBar=StackBar, BarChart=BarChart, PriceTag=PriceTag, LedgerTable=LedgerTable, ProfitPool=ProfitPool, DotMatrix=DotMatrix, MapArc=MapArc,
                 Timeline=Timeline, SliderGauge=SliderGauge, CompareTable=CompareTable, CrossSection=CrossSection,
                 QuoteCard=QuoteCard, VerdictCard=VerdictCard, TitleCard=TitleCard, Headline=Headline, CarryTag=CarryTag)
+
+# ====================================================================== 15 小图形（S01E06 起）：衣服、包裹、信号路径、词牌
+_GARM = {   # 归一化轮廓（中心 0,0，高约 2）；领口、下摆都用直线，扁平剪影
+    'tee': [(-.30, -.92), (-.12, -.80), (.12, -.80), (.30, -.92), (.98, -.52), (.72, -.02), (.50, -.16), (.50, .95), (-.50, .95), (-.50, -.16),
+            (-.72, -.02), (-.98, -.52)],
+    'dress': [(-.34, -1.0), (-.20, -1.0), (-.12, -.72), (.12, -.72), (.20, -1.0), (.34, -1.0), (.40, -.50), (.27, -.12), (.80, 1.0), (-.80, 1.0),
+              (-.27, -.12), (-.40, -.50)],
+}
+
+
+def garment(cv, kind, x, y, s, c, a=1.0, frac=0.0, c2=None):
+    """画一件衣服剪影：s = 半高（像素），c 底色；frac>0 时从下摆往上按高度填成 c2（用来表示“多少比例”）"""
+    P = [(x + px * s, y + py * s) for px, py in _GARM[kind]]
+    cv.poly(P, c, a)
+    if frac > 0.002 and c2 is not None:
+        ys = [p[1] for p in P]; cut = max(ys) - (max(ys) - min(ys)) * min(frac, 1.0)
+        q = []                                                # 半平面裁剪：只留 y >= cut 的部分
+        for (xa, ya), (xb, yb) in zip(P, P[1:] + P[:1]):
+            if ya >= cut: q.append((xa, ya))
+            if (ya - cut) * (yb - cut) < 0:
+                u = (cut - ya) / (yb - ya); q.append((xa + (xb - xa) * u, cut))
+        if len(q) > 2: cv.poly(q, c2, a)
+    cv.line((x, y + _GARM[kind][1][1] * s - s * .02), (x, y - s * 1.14), GREY, a * 0.9, 3)       # 衣架钩
+    cv.circle((x, y - s * 1.20), s * 0.07, GREY, a * 0.9, stroke=3)
+
+
+class GarmentRow(Comp):
+    """一排衣服剪影：items=[(下方名称, 上方文字, 颜色, 填充比例 0..1, 填充色, 时刻[, 上方文字时刻])]。
+    颜色可写 ('cream', 0.5) 表示变暗；填充从下摆往上涨，表示“这一季有多少比例要折价处理”。"""
+
+    def __init__(self, items, kind='tee', x=960, y=520, s=92, gap=290, t_in=None, out=None, title=None, val_size=46, name_size=32, caption=None,
+                 title_dy=90, name_c='white'):
+        self.items, self.kind, self.x, self.y, self.s, self.gap, self.title = items, kind, x, y, s, gap, title
+        self.vs, self.ns, self.caption, self.tdy, self.nc = val_size, name_size, caption, title_dy, name_c
+        self.t_in = t_in if t_in is not None else items[0][5]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.items); x0 = self.x - (n - 1) * self.gap / 2; s = self.s
+        if self.title: cv.text(self.title, self.x, self.y - s * 1.3 - self.vs - self.tdy, 40, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        for i, it in enumerate(self.items):
+            name, val, c, fr, c2, ts = it[:6]; tv = it[6] if len(it) > 6 else ts
+            ai = a * prog(t, ts)
+            if ai <= 0.003: continue
+            c, k = c if isinstance(c, tuple) else (c, 1.0)
+            X = x0 + i * self.gap
+            garment(cv, self.kind, X, self.y, s, col(c), ai * k, fr * prog(t, tv, 0.8), col(c2) if c2 else None)
+            if val: cv.text(val, X, self.y - s * 1.3 - self.vs * 0.75, self.vs, 'sans_k', col(c2) if c2 else YELLOW, a * prog(t, tv), 'm', shadow=0.5, kind='comp')
+            if name: cv.text(name, X, self.y + s + 44, self.ns, 'sans_b', col(self.nc), ai, 'm', shadow=0.5, kind='comp')
+        if self.caption: cv.text(self.caption, self.x, self.y + s + 110, 26, 'sans_m', GREY, a, 'm', kind='comp')
+
+
+class ParcelGrid(Comp):
+    """一百个包裹：rows×cols 个小纸箱（扁平：箱体 + 一道胶带）。
+    fills=[(起, 止, 时刻, 颜色[, 用时])]：第 起..止 个在“用时”秒内逐个变成该颜色（后写的盖住先写的）；颜色写 'off' 表示退回（压成暗灰）。
+    label=[(文字, 时刻, 颜色)]：下方文字，后一条顶掉前一条。"""
+
+    def __init__(self, fills, rows=10, cols=10, x=960, y=500, box=(40, 32), gap=(12, 12), t_in=None, out=None, label=(), label_size=36):
+        self.fills, self.rows, self.cols, self.x, self.y, self.box, self.gap = fills, rows, cols, x, y, box, gap
+        self.t_in = t_in if t_in is not None else fills[0][2]; self.out, self.label, self.ls = out, list(label), label_size
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        bw, bh = self.box; gx, gy = self.gap
+        W_, H_ = self.cols * (bw + gx) - gx, self.rows * (bh + gy) - gy
+        x0, y0 = self.x - W_ / 2, self.y - H_ / 2; n = self.rows * self.cols
+        st = [None] * n
+        for f in self.fills:
+            i0, i1, ts, c = f[:4]; d = f[4] if len(f) > 4 else 0.9
+            if t < ts: continue
+            for i in range(i0, i0 + int(round((i1 - i0) * fill(t, ts, d)))): st[i] = c
+        for i in range(n):
+            r_, c_ = divmod(i, self.cols); X, Y = x0 + c_ * (bw + gx), y0 + r_ * (bh + gy); c = st[i]
+            if c is None: cv.rect(X, Y, X + bw, Y + bh, GREY, a * 0.35, r=4, stroke=2); continue
+            k = 0.30 if c == 'off' else 1.0
+            cc = GREY if c == 'off' else col(c)
+            cv.rect(X, Y, X + bw, Y + bh, cc, a * k, r=4)
+            cv.rect(X + bw * 0.42, Y, X + bw * 0.58, Y + bh, BLACK, a * 0.22)
+        for j, (s, ts, c) in enumerate(self.label):
+            nx = self.label[j + 1][1] if j + 1 < len(self.label) else None
+            ai = a * life(t, ts, nx - XFADE if nx else None)
+            if ai > 0.003: cv.text(s, self.x, y0 + H_ + 48, self.ls, 'sans_b', col(c), ai, 'm', shadow=0.5, kind='comp')
+
+
+class SignalPath(Comp):
+    """定位信号示意：左端点 → 弧线生长 → 右端点；弧线头部是一枚闪动的信号点；中间是滚动的距离。"""
+
+    def __init__(self, a_name, b_name, t0, t1, dist, unit='公里', t_b=None, x=960, y=560, w=1100, out=None, title=None, suffix='多', prefix=''):
+        self.an, self.bn, self.t_in, self.t1, self.dist, self.unit, self.tb = a_name, b_name, t0, t1, dist, unit, t_b or t1
+        self.x, self.y, self.w, self.out, self.title, self.suf, self.pre = x, y, w, out, title, suffix, prefix
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        xa, xb = self.x - self.w / 2, self.x + self.w / 2; h = 210
+        if self.title: cv.text(self.title, self.x, self.y - h - 90, 40, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        cv.text('示意', xb + 60, self.y - h - 90, 24, 'sans_m', GREY, a, 'r', kind='comp')
+        pt = lambda u: (xa + (xb - xa) * u, self.y - 4 * h * u * (1 - u))
+        for k in range(0, 40, 2):                                                       # 暗虚线：全程
+            cv.line(pt(k / 40), pt((k + 1) / 40), GREY, a * 0.35, 3)
+        p = arc(t, self.t1, 2.0)
+        if p > 0.01:
+            m = max(2, int(60 * p)); cv.poly([pt(p * i / m) for i in range(m + 1)], YELLOW, a, stroke=5, closed=False)
+        hx, hy = pt(p); pulse = (t * 1.2) % 1.0
+        cv.circle((hx, hy), 14 + 26 * pulse, RED, a * 0.55 * (1 - pulse), stroke=4); cv.circle((hx, hy), 13, RED, a)
+        for X, s, ts in ((xa, self.an, self.t_in), (xb, self.bn, self.tb)):
+            ai = a * prog(t, ts); w = text_width(s, 'sans_b', 36) + 56
+            cv.rect(X - w / 2, self.y + 40, X + w / 2, self.y + 112, CREAM, ai * 0.95, r=14); cv.text(s, X, self.y + 76, 36, 'sans_b', BLACK, ai, 'm', kind='comp')
+        if p > 0.01:
+            v = int(round(self.dist * p)); done = p > 0.985
+            cv.text(f'{self.pre}{v}{" " + self.suf if done and self.suf else ""} {self.unit}'.replace('  ', ' '), self.x, self.y - h + 80, 84, 'sans_k', YELLOW, a * prog(t, self.t1), 'm', shadow=0.6,
+                    kind='comp')
+
+
+class Chips(Comp):
+    """一排词牌：items=[(文字, 时刻[, 颜色])]，说到哪个词哪枚亮出来；arrows=True 时中间画箭头（流程），plus=True 时画“+”。"""
+
+    def __init__(self, items, x=960, y=700, size=44, gap=36, t_in=None, out=None, arrows=False, plus=False):
+        self.items, self.x, self.y, self.size, self.gap = items, x, y, size, gap + (46 if arrows or plus else 0)
+        self.arrows, self.plus = arrows, plus
+        self.t_in = t_in if t_in is not None else min(i[1] for i in items); self.out = out
+        self.ws = [text_width(i[0], 'sans_b', size) + size * 1.2 for i in items]
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x = self.x - (sum(self.ws) + self.gap * (len(self.ws) - 1)) / 2; h = self.size * 0.86
+        for i, (it, w) in enumerate(zip(self.items, self.ws)):
+            c = it[2] if len(it) > 2 else 'cream'; ai = a * prog(t, it[1])
+            if i and (self.arrows or self.plus) and ai > 0.003:
+                cx = x - self.gap / 2
+                if self.plus:
+                    cv.line((cx - 13, self.y), (cx + 13, self.y), YELLOW, ai, 6); cv.line((cx, self.y - 13), (cx, self.y + 13), YELLOW, ai, 6)
+                else:
+                    cv.line((cx - 26, self.y), (cx + 12, self.y), YELLOW, ai, 5); cv.poly([(cx + 28, self.y), (cx + 10, self.y - 12), (cx + 10, self.y + 12)], YELLOW, ai)
+            if ai > 0.003:
+                cv.shadow(x, self.y - h, x + w, self.y + h, a=0.3 * ai)
+                cv.rect(x, self.y - h, x + w, self.y + h, col(c), ai * 0.96, r=h * 0.45)
+                cv.text(it[0], x + w / 2, self.y, self.size, 'sans_b', WHITE if c == 'red' else BLACK, ai, 'm', kind='comp')
+            x += w + self.gap

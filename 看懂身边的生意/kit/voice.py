@@ -38,6 +38,37 @@ def synth(ep):
     build_timeline(ep)
 
 
+def _db(raw, sr, step=0.01, win=0.03):
+    m = raw if raw.ndim == 1 else raw.mean(1); h = int(step * sr); w = int(win * sr)
+    e = np.convolve(m.astype(np.float64) ** 2, np.ones(w) / w, 'same')[::h]
+    return 10 * np.log10(e + 1e-12), step
+
+
+def quiet_point(raw, sr, a, b, thr=-42.0):
+    """原始音频 a–b 秒之间最长一段安静处的中点。TTS 的字时间戳偶尔比声音早收几百毫秒，直接取中点会切进尾音（S01E06 L102）。"""
+    db, st = _db(raw[int(a * sr):int(b * sr)], sr); q = db < thr
+    best = (0, None); i = 0
+    while i < len(q):
+        if q[i]:
+            j = i
+            while j < len(q) and q[j]: j += 1
+            if j - i > best[0]: best = (j - i, (i + j) / 2)
+            i = j
+        else: i += 1
+    k = best[1] if best[1] is not None else int(np.argmin(db))
+    return a + k * st
+
+
+def fix_times(lines, raw, sr, ct_fix):
+    """script.py 的 CT_FIX = {句号: (起始字下标, [每个字推迟的秒数])}：TTS 时间戳有误的字，按 kit/listen.py 听写出来的时间改正。"""
+    for l in lines:
+        if l['id'] in ct_fix:
+            i, ds = ct_fix[l['id']]
+            for j, d in enumerate(ds): l['ct'][i + j] += d
+            for j in range(i + len(ds), len(l['ct'])): l['ct'][j] = max(l['ct'][j], l['ct'][j - 1] + 0.02)
+            l['end'] = max(l['end'], l['ct'][-1] + 0.12)
+
+
 def build_timeline(ep):
     S = script(ep); work = os.path.join(ep, 'work')
     words = json.load(open(os.path.join(work, 'voice_align.json')))
@@ -62,13 +93,14 @@ def build_timeline(ep):
     # 呼吸停顿（script.py 的 PAUSES = {句号: 秒}）：在这句和下一句之间的停顿中点插入静音，只加留白、不改语速
     import soundfile as sf
     raw, sr = sf.read(os.path.join(work, 'voice_raw.wav'))
+    fix_times(lines, raw, sr, getattr(S, 'CT_FIX', {}))
     pauses = getattr(S, 'PAUSES', {}); segs = []; prev = 0; shift = 0.0; cuts = []
     for k, l in enumerate(lines):
         l['start'] += shift + LEAD; l['end'] += shift + LEAD; l['ct'] = [round(c + shift + LEAD, 3) for c in l['ct']]
         l['start'] = round(l['start'], 3); l['end'] = round(l['end'], 3)
         add = pauses.get(l['id'], 0.0)
         if add and k + 1 < len(lines):
-            cut = (l['end'] - shift - LEAD + lines[k + 1]['start']) / 2       # 原始音频里的停顿中点
+            cut = quiet_point(raw, sr, l['end'] - shift - LEAD, lines[k + 1]['start'])   # 两句之间最静的一处（不能落在尾音上）
             i = int(round(cut * sr)); segs += [raw[prev:i], np.zeros(int(round(add * sr)))]; prev = i
             cuts.append((l['id'], round(cut + shift + LEAD, 3), add)); shift += add
     segs.append(raw[prev:])

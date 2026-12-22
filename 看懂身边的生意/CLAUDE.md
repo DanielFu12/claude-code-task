@@ -177,6 +177,7 @@ build.sh         # 一键：旁白 → 对齐 → 混音 → 渲染 → 审查 �
 **渲染管线**（`kit/`，沿用仓库现有的逐帧 numpy 渲染方式：float32 帧 → 每帧 `Hud().draw` → 分块并行喂 ffmpeg → 拼接 → 混音封装）：
 ```bash
 python3 kit/voice.py EP synth      # 整篇一次合成 → EP/work/voice.wav + timeline.json（逐字时间）
+python3 kit/listen.py EP           # 听写核对：两个离线识别模型逐句听一遍，查读错字、字时间戳偏差、停顿切在尾音上（S01E06 起）
 python3 kit/render.py EP stills OUTDIR 3.5 12 …   # 抽帧（PNG）
 python3 kit/media.py EP prepare    # 按 media.json 裁切成片段；python3 kit/media.py EP list → 素材清单.md
 python3 kit/gallery.py             # 组件样张 → docs/组件样张/
