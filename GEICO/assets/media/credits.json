@@ -39,7 +39,8 @@
   "artist": "Anthony Quintano",
   "date": "2010-09-20",
   "desc": "Warren Buffett Wall Street Money Never Sleeps Premiere, New York City, 2010",
-  "reused_from": "美国运通/assets/media"
+  "reused_from": "美国运通/assets/media",
+  "use": "沃伦·巴菲特（2010 年）"
  },
  "buffett15": {
   "title": "File:Warren Buffett at the 2015 SelectUSA Investment Summit.jpg",
@@ -48,14 +49,15 @@
   "artist": "USA International Trade Administration",
   "date": "2015-04-17",
   "desc": "Warren Buffett at the 2015 SelectUSA Investment Summit",
-  "reused_from": "美国运通/assets/media"
+  "reused_from": "美国运通/assets/media",
+  "use": "沃伦·巴菲特（2015 年）"
  },
  "buffett_ku": {
   "file": "Warren Buffett KU Visit.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg",
   "artist": "Mark Hirschey",
   "license": "CC BY-SA 2.0",
-  "use": "巴菲特",
+  "use": "沃伦·巴菲特（2005 年）",
   "date": "6 May 2005"
  },
  "coke": {
@@ -64,7 +66,8 @@
   "license": "CC0",
   "artist": "Rowanswiki",
   "date": "2010-09-03 19:53:19",
-  "desc": "Some Coca-Cola bottles at a grocery store in Alaska, USA."
+  "desc": "Some Coca-Cola bottles at a grocery store in Alaska, USA.",
+  "use": "可口可乐玻璃瓶（阿拉斯加一家杂货店）"
  },
  "costco": {
   "file": "Costco SSF interior.JPG",
@@ -72,7 +75,7 @@
   "artist": "BrokenSphere",
   "license": "CC BY-SA 3.0",
   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "use": "下期预告：Costco 卖场（南旧金山）",
+  "use": "Costco 卖场（南旧金山，2008 年）",
   "date": "Taken on 19 January 2008",
   "reused_from": "喜诗糖果/assets/media"
  },
@@ -170,7 +173,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sees_Candies_headquarters.jpg",
   "license": "CC BY-SA 3.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "use": "旧金山总部外景",
+  "use": "喜诗糖果旧金山总部外景（2008 年）",
   "date": "2008-02-28",
   "artist": "Coolcaesar at English Wikipedia"
  },
@@ -261,5 +264,71 @@
   "use": "查理·芒格（2010）",
   "date": "5 May 2010, 20:57",
   "note": "由 munger 裁切，左侧补黑底，供横版排字"
+ },
+ "article_head": {
+  "file": "The Security I Like Best, The Commercial and Financial Chronicle",
+  "artist": "Warren E. Buffett",
+  "date": "1951-12-06",
+  "use": "1951 年文章裁片：刊头与版面（横版，由 article1951 裁切）",
+  "license": "引用"
+ },
+ "article_head_v": {
+  "file": "The Security I Like Best, The Commercial and Financial Chronicle",
+  "artist": "Warren E. Buffett",
+  "date": "1951-12-06",
+  "use": "1951 年文章裁片：刊头与版面（竖版，由 article1951 裁切）",
+  "license": "引用"
+ },
+ "article_profit": {
+  "file": "The Security I Like Best, The Commercial and Financial Chronicle",
+  "artist": "Warren E. Buffett",
+  "date": "1951-12-06",
+  "use": "1951 年文章裁片：承保利润率一段（横版，由 article1951 裁切）",
+  "license": "引用"
+ },
+ "article_profit_v": {
+  "file": "The Security I Like Best, The Commercial and Financial Chronicle",
+  "artist": "Warren E. Buffett",
+  "date": "1951-12-06",
+  "use": "1951 年文章裁片：承保利润率一段（竖版，由 article1951 裁切）",
+  "license": "引用"
+ },
+ "article_end": {
+  "file": "The Security I Like Best, The Commercial and Financial Chronicle",
+  "artist": "Warren E. Buffett",
+  "date": "1951-12-06",
+  "use": "1951 年文章裁片：结尾一段（横版，由 article1951 裁切）",
+  "license": "引用"
+ },
+ "article_end_v": {
+  "file": "The Security I Like Best, The Commercial and Financial Chronicle",
+  "artist": "Warren E. Buffett",
+  "date": "1951-12-06",
+  "use": "1951 年文章裁片：结尾一段（竖版，由 article1951 裁切）",
+  "license": "引用"
+ },
+ "article_face": {
+  "file": "The Security I Like Best, The Commercial and Financial Chronicle",
+  "artist": "Warren E. Buffett",
+  "date": "1951-12-06",
+  "use": "1951 年文章裁片：作者照片一栏（横版，由 article1951 裁切）",
+  "license": "引用"
+ },
+ "article_face_v": {
+  "file": "The Security I Like Best, The Commercial and Financial Chronicle",
+  "artist": "Warren E. Buffett",
+  "date": "1951-12-06",
+  "use": "1951 年文章裁片：作者照片一栏（竖版，由 article1951 裁切）",
+  "license": "引用"
+ },
+ "buffett15_v": {
+  "title": "File:Warren Buffett at the 2015 SelectUSA Investment Summit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg",
+  "license": "Public domain",
+  "artist": "USA International Trade Administration",
+  "date": "2015-04-17",
+  "desc": "Warren Buffett at the 2015 SelectUSA Investment Summit",
+  "reused_from": "美国运通/assets/media",
+  "use": "引语卡肖像（竖版，由 buffett15 缩小、边缘淡出）"
  }
 }

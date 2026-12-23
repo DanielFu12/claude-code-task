@@ -82,6 +82,7 @@ for c in sorted(CU, key=lambda c: c['T']):
 w('\n## 版式审查\n\n`src/audit.py` 对竖版、横版各按每秒 8 次检查文字互压、停留时间、出界、压角标、闯字幕带、字号、线穿字，并每秒一次实测文字与底图的对比度；报告存在 `work/audit_v|h/report.txt`，两版均已清零。唯一保留项：片名前的“凭什么？”上屏 1.0 秒，它同时也是旁白和字幕，是刻意的停顿。')
 open('docs/SOURCES.md', 'w').write('\n'.join(out) + '\n')
 if os.path.exists(f'{work}/music/curve.png'): shutil.copy(f'{work}/music/curve.png', 'docs/配乐能量曲线.png')
+tab = list(dict.fromkeys(x for x in tab if '缩小、边缘淡出' not in x[0] and '裁片' not in x[0]))
 T = '| 图片内容 | 作者与授权 |\n|---|---|\n' + '\n'.join(f'| {a} | {b} |' for a, b in tab)
 art = re.sub(r'(## 配图与署名\n\n).*?(\n\n\*本文不构成)', lambda m: m[1] + T + m[2], art, flags=re.S); open('公众号长文.md', 'w').write(art)
 print('SOURCES', len(out), '影片', len(films), 'Mixkit', len(mix), '有链接', len([k for k in mix if k in slug]), '沿用', len(rep), '照片', len(ims))
