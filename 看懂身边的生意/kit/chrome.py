@@ -126,7 +126,8 @@ class SourceLabel:
 
     def __init__(self, text):
         assert text.split(' · ')[0] in LABEL_OK, '来源标注必须是 实拍 / AI 复原示意 / 示意：%s' % text
-        bad = [w for w in ('.md', 'docs/', 'research', '本片', '同上', '_') if w in text]
+        bad = [w for w in ('.md', 'docs/', 'research', '本片', '同上') if w in text]
+        if '_' in text.split('Flickr ')[0]: bad.append('_')      # Flickr 作者名里可以有下划线（署名要照原样写）
         assert not bad, '来源小字里不能出现制作备注或文件名：%s' % text
         self.s = text
 

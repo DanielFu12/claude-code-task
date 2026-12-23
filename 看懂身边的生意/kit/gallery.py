@@ -9,7 +9,7 @@ from style import W, H, SERIES
 from canvas import Canvas
 from chrome import ChapterTag, Subtitle, SourceLabel
 from media import Footage
-from components import (GarmentRow, ParcelGrid, SignalPath, Chips, StackBar, PriceTag, LedgerTable, ProfitPool, DotMatrix, MapArc, Timeline, SliderGauge, CompareTable,
+from components import (CupStack, BreakEven, CupGrid, Payback, GarmentRow, ParcelGrid, SignalPath, Chips, StackBar, PriceTag, LedgerTable, ProfitPool, DotMatrix, MapArc, Timeline, SliderGauge, CompareTable,
                         CrossSection, QuoteCard, VerdictCard, TitleCard, Headline, CarryTag)
 from brand import Hud
 
@@ -50,6 +50,11 @@ def cases():
         '17_SignalPath': [SignalPath('起点', '终点', 0.3, 2.0, 60, x=960, y=640, w=1100, title='信号出现在哪里（演示）')],
         '18_Chips': [Chips([('收货', 0.3), ('卖货', 0.8), ('赚差价', 1.3, 'yellow')], x=960, y=420, size=60, arrows=True),
                      Chips([('衣服', 0.5), ('快递', 0.9), ('人工', 1.3)], x=960, y=640, size=60, plus=True)],
+        '19_CupStack': [CupStack([dict(name='剩下的', v=8, c='green', t=2.0), dict(name='服务费', v=1, c='grey', t=1.5), dict(name='材料', v=6, c='cream', t=1.0), dict(name='没收到的钱', v=5, c='red', t=0.4, empty=0.8)],
+                                 title='一杯 ¥20 的奶茶（演示）', t_in=0.2, spans=[(0, 2, '实收 ¥15', 1.0)], x=800, y=610, h=530)],
+        '20_BreakEven': [BreakEven(0.1, 0.4, 1.0, 1.8, cups=400, t_cups=2.5, be_text=lambda b: f'{b:.0f} 杯/天', caption='演示数据')],
+        '21_CupGrid': [CupGrid(300, [(0, 300, 0.3, 'cream', 2.5)], y=430, title='今天的第 {n} 杯（演示）', extra=(3.2, 'yellow', '第 301 杯'))],
+        '22_Payback': [Payback([('400 杯/天', '演示', 10.6, 0.3, '10.6 个月'), ('300 杯/天', '演示', 36, 1.2, '36 个月')], title='本钱多久收回来（演示）', limit=(36, '合同到期', 3.2))],
         '14_Headline_CarryTag': [Headline('每碗留下 ¥3', 0.3), CarryTag('每碗留下 ¥3（演示）', 0.6),
                                  SourceLabel('示意')],
     }

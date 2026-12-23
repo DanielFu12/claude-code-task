@@ -169,7 +169,8 @@ class StackBar(Comp):
     LV = 46          # 错层间距
 
     def __init__(self, title, parts, x=960, y=540, w=1600, h=108, total=None, fmt='¥{:.1f}', spans=(), t_in=None, out=None, note=None,
-                 val_size=46, name_size=32):
+                 val_size=46, name_size=32, mark=None):
+        self.mark = mark               # (金额, 文字, 时刻)：条上的红色竖线，如“收入只有 ¥100”（S01E07 起）
         self.title, self.parts, self.x, self.y, self.w, self.h, self.fmt = title, parts, x, y, w, h, fmt
         self.total = total if total is not None else sum(p[1] for p in parts)
         self.spans, self.note, self.vs, self.ns = list(spans), note, val_size, name_size
@@ -217,9 +218,15 @@ class StackBar(Comp):
             cv.line((s0, span_y + 14), (s0, span_y), YELLOW, asp, 3); cv.line((s1, span_y + 14), (s1, span_y), YELLOW, asp, 3)
             cv.line((s0, span_y), (s1, span_y), YELLOW, asp, 3)
             cv.text(lab, (s0 + s1) / 2, span_y - 30, 36, 'sans_b', YELLOW, asp, 'm', shadow=0.5, kind='comp')
+        if self.mark:
+            mv, ms, mt = self.mark; am = a * prog(t, mt)
+            if am > 0.003:
+                X = x0 + self.w * mv / self.total; ln = max([g[5] for g in self.geo] + [0])
+                cv.rect(X - 3, yt - 16, X + 3, yb + 10, RED, am, r=2); cv.rect(X - 3, yb + 56 + self.LV * ln, X + 3, yb + 50 + self.LV * (ln + 1), RED, am, r=2)
+                cv.text(ms, X, yb + 74 + self.LV * (ln + 1), 38, 'sans_k', RED, am, 'm', shadow=0.5, kind='comp')
         if self.note:
             ln_max = max([g[5] for g in self.geo] + [0])
-            cv.text(self.note, x1, yb + 32 + self.LV * (ln_max + 1) + 10, 26, 'sans_m', GREY, a * 0.95, 'r', shadow=0.5, kind='comp')
+            cv.text(self.note, x0 if self.mark else x1, yb + 32 + self.LV * (ln_max + 1) + 10, 26, 'sans_m', GREY, a * 0.95, 'l' if self.mark else 'r', shadow=0.5, kind='comp')
 
 
 # ====================================================================== 5 DotMatrix
@@ -531,7 +538,8 @@ class CompareTable(Comp):
 class CrossSection(Comp):
     """剖面 / 流程示意：steps=[(名称, 说明, 时刻)]，横向圆角方块，箭头随下一步弧线生长；caption 默认“示意”。"""
 
-    def __init__(self, steps, x=960, y=520, w=1600, box_h=150, t_in=None, out=None, title=None, caption='示意', hi=None):
+    def __init__(self, steps, x=960, y=520, w=1600, box_h=150, t_in=None, out=None, title=None, caption='示意', hi=None, cut=None):
+        self.cut = cut                 # (第几个箭头, 时刻)：箭头上打红叉，表示这一环断了（S01E07 起）
         self.steps, self.x, self.y, self.w, self.bh, self.title, self.caption, self.hi = steps, x, y, w, box_h, title, caption, hi
         self.t_in = t_in if t_in is not None else steps[0][2]; self.out = out
 
@@ -550,6 +558,7 @@ class CrossSection(Comp):
                     xe = ax0 + (ax1 - ax0) * p
                     cv.line((ax0, self.y), (xe, self.y), YELLOW, a, 4)
                     if p > 0.95: cv.poly([(ax1, self.y), (ax1 - 16, self.y - 11), (ax1 - 16, self.y + 11)], YELLOW, a)
+                    if self.cut and self.cut[0] == i: tri_check(cv, (ax0 + ax1) / 2, self.y, 62, RED, a * prog(t, self.cut[1]), '×')
             if ai <= 0.003: continue
             c = YELLOW if self.hi == i else CREAM
             cv.rect(bx, self.y - self.bh / 2, bx + bw, self.y + self.bh / 2, c, ai * 0.95, r=16)
@@ -841,3 +850,238 @@ class Chips(Comp):
                 cv.rect(x, self.y - h, x + w, self.y + h, col(c), ai * 0.96, r=h * 0.45)
                 cv.text(it[0], x + w / 2, self.y, self.size, 'sans_b', WHITE if c == 'red' else BLACK, ai, 'm', kind='comp')
             x += w + self.gap
+
+
+# ====================================================================== 16 奶茶店组件（S01E07 起）：分层杯、盈亏平衡图、小杯阵、回本进度格
+def kv(v, t):
+    """数值或关键帧 [(时刻, 值), ...]（相邻关键帧在后一个时刻之后 0.9 秒内滑到位）"""
+    if not isinstance(v, (list, tuple)): return v
+    r = v[0][1]
+    for t0, x in v[1:]: r = r + (x - r) * prog(t, t0, 0.9)
+    return r
+
+
+class CupStack(Comp):
+    """分层杯：一只外带杯代表一杯的钱，从下往上叠层，层高按金额比例。
+    layers=[dict(name, v, c, t, [empty=时刻], [val=显示文字])]，从下往上；v 可写关键帧（层高、金额一起滑动）。
+    t 之前这一层是“还没拆开”的奶茶色；empty：到这个时刻这一层变成空的（虚线框，表示没收到的钱）。
+    标签在杯子右侧，spans=[(下层下标, 上层下标, 文字或关键帧函数, 时刻)] 在左侧用括号标出（如“实收 ¥15”）。"""
+
+    def __init__(self, layers, x=760, y=560, h=620, total=20, title=None, spans=(), t_in=None, out=None, w=(300, 420), size=46, label_dx=70, note=None, foot=None):
+        self.L, self.x, self.y, self.h, self.total, self.title, self.spans = layers, x, y, h, total, title, list(spans)
+        self.w, self.size, self.dx, self.note, self.foot = w, size, label_dx, note, foot
+        self.t_in = t_in if t_in is not None else min(l['t'] for l in layers); self.out = out
+
+    def half(self, f):                                          # f：离杯底的高度比例 0..1 → 半宽
+        return (self.w[0] + (self.w[1] - self.w[0]) * f) / 2
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        yb = self.y + self.h / 2; Y = lambda f: yb - self.h * f; X = self.x; w1 = self.w[1] / 2
+        quad = lambda f0, f1, s=0: [(X - self.half(f0) + s, Y(f0) - 0), (X - self.half(f1) + s, Y(f1)), (X + self.half(f1) - s, Y(f1)), (X + self.half(f0) - s, Y(f0))]
+        if self.title: cv.text(self.title, X, self.y - self.h / 2 - 122, 40, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        cv.poly([(X + 36, Y(1) - 78), (X + 68, Y(1) - 78), (X + 52, Y(1) - 20), (X + 20, Y(1) - 20)], CREAM, a * 0.9)   # 吸管
+        cv.poly(quad(0, 1), DARK, a * 0.55)
+        edges = [0.0]
+        for l in self.L: edges.append(edges[-1] + kv(l['v'], t) / self.total)
+        vals = [kv(l['v'], t) for l in self.L]
+        ps = [prog(t, l['t'], 0.5) for l in self.L]; i = 0
+        while i < len(self.L):                                      # 还没拆开的相邻几层画成一整块，不露出层与层的接缝
+            j = i
+            while ps[i] <= 0 and j + 1 < len(self.L) and ps[j + 1] <= 0: j += 1
+            if edges[j + 1] - edges[i] > 0.002: cv.poly(quad(edges[i], edges[j + 1]), CREAM, a * 0.42 * (1 - ps[i]))
+            i = j + 1
+        for l, f0, f1, v in zip(self.L, edges, edges[1:], vals):
+            if f1 - f0 < 0.002: continue
+            p = prog(t, l['t'], 0.5); em = prog(t, l['empty'], 0.6) if l.get('empty') is not None else 0.0
+            cc, ca = StackBar._col(l['c'])
+            if p > 0: cv.poly(quad(f0 + 0.003, f1 - 0.003, 3), cc, a * ca * p * (1 - 0.90 * em))
+            if em > 0.02:                                                                                                # 空层：斜虚线
+                for k in range(0, 24, 2):
+                    u0, u1 = k / 24, (k + 1) / 24; hw = self.half(f0)
+                    cv.line((X - hw + 2 * hw * u0, Y(f0)), (X - hw + 2 * hw * u1, Y(f0)), cc, a * em, 3)
+        cv.poly(quad(0, 1), WHITE, a * 0.85, stroke=5)
+        cv.rect(X - w1 - 16, Y(1) - 22, X + w1 + 16, Y(1) + 2, WHITE, a * 0.95, r=8)                                    # 杯盖
+        ly = []                                                                                                          # 标签：太挤就上下错开
+        for l, f0, f1 in zip(self.L, edges, edges[1:]): ly.append(Y((f0 + f1) / 2))
+        gap = self.size * 1.32
+        vis = [i for i, l in enumerate(self.L) if l.get('name') and vals[i] > 0.05]
+        for a_, b_ in zip(vis, vis[1:]): ly[b_] = min(ly[b_], ly[a_] - gap)
+        for i in vis:
+            l = self.L[i]; ap = a * prog(t, l['t'])
+            if l.get('gone') is not None: ap *= fade_out(t, l['gone'])
+            if ap <= 0.003: continue
+            f = (edges[i] + edges[i + 1]) / 2; x0 = X + self.half(f) + 8; x1 = X + w1 + self.dx
+            cc, _ = StackBar._col(l['c']); cc = l_c = WHITE if cc is GREY else cc
+            cv.line((x0, Y(f)), (x1 - 34, ly[i]), WHITE, ap * 0.6, 2); cv.line((x1 - 34, ly[i]), (x1 - 12, ly[i]), WHITE, ap * 0.6, 2)
+            sv = l['val'] if l.get('val') is not None else f'¥{vals[i]:.0f}'
+            r = cv.text(sv, x1, ly[i], self.size, 'sans_k', l_c, ap, 'l', shadow=0.6, kind='comp')
+            cv.text(l['name'], x1 + max(text_width(sv, 'sans_k', self.size), self.size * 1.25) + 18, ly[i], int(self.size * 0.78), 'sans_b', WHITE, ap, 'l', shadow=0.6, kind='comp')
+        for i0, i1, lab, ts in self.spans:
+            ap = a * prog(t, ts)
+            if ap <= 0.003: continue
+            s = lab(sum(vals[i0:i1 + 1])) if callable(lab) else lab
+            y0, y1 = Y(edges[i0]) - 3, Y(edges[i1 + 1]) + 3; bx = X - w1 - 44
+            cv.line((bx, y0), (bx, y1), YELLOW, ap, 4); cv.line((bx, y0), (bx + 16, y0), YELLOW, ap, 4); cv.line((bx, y1), (bx + 16, y1), YELLOW, ap, 4)
+            cv.text(s, bx - 24, (y0 + y1) / 2, 52, 'sans_k', YELLOW, ap, 'r', shadow=0.6, kind='comp')
+        if self.note: cv.text(self.note, X, yb + 44, 28, 'sans_m', GREY, a, 'm', shadow=0.5, kind='comp')
+
+
+class BreakEven(Comp):
+    """盈亏平衡图：横轴 = 每天卖多少杯，纵轴 = 每月多少钱；横线是固定成本，斜线是“每杯剩下的钱 × 杯数”，交点就是平衡线。
+    fixed / margin / cups 都可写关键帧（线和点一起滑动）；cups 是当前销量，在两条线之间画出赚 / 亏的高度，并滚动显示每月盈亏。
+    ghost=[(杯数, 文字, 时刻)]：原来的平衡点留一枚灰色刻记。be_text(x)：平衡点下方文字，None 表示先不说出数字。"""
+
+    def __init__(self, t_axis, t_fixed, t_line, t_be, fixed=72000, margin=8, cups=None, t_cups=None, x=960, y=480, w=1180, h=560, xmax=500, ymax=120000,
+                 be_text=None, t_num=None, ghost=(), out=None, fixed_label='固定成本', line_label='每杯剩下的钱 × 杯数', days=30, show_be=True, caption=None, t_in=None):
+        self.ta, self.tf, self.tl, self.tb, self.fx, self.mg, self.cp, self.tc = t_axis, t_fixed, t_line, t_be, fixed, margin, cups, t_cups
+        self.x0, self.x1, self.y0, self.y1 = x - w / 2, x + w / 2, y - h / 2, y + h / 2
+        self.xmax, self.ymax, self.bt, self.tn, self.ghost, self.out = xmax, ymax, be_text, t_num, list(ghost), out
+        self.fl, self.ll, self.days, self.caption = fixed_label, line_label, days, caption
+        self.t_in = t_axis if t_in is None else t_in
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        X = lambda c: self.x0 + (self.x1 - self.x0) * c / self.xmax; Y = lambda v: self.y1 - (self.y1 - self.y0) * v / self.ymax
+        fx, mg = kv(self.fx, t), kv(self.mg, t) * self.days; be = fx / mg
+        cv.shadow(self.x0 - 60, self.y0 - 40, self.x1 + 60, self.y1 + 100, a=0.35 * a)
+        cv.rect(self.x0 - 110, self.y0 - 56, self.x1 + 110, self.y1 + 104, DARK, a * 0.80, r=18)
+        cv.line((self.x0, self.y1), (self.x1 + 30, self.y1), WHITE, a * 0.9, 3); cv.line((self.x0, self.y1), (self.x0, self.y0 - 16), WHITE, a * 0.9, 3)
+        cv.text('每天卖多少杯', self.x1 + 80, self.y1 + 78, 26, 'sans_m', GREY, a, 'r', kind='comp'); cv.text('每月多少钱', self.x0 - 90, self.y0 - 28, 26, 'sans_m', GREY, a, 'l', kind='comp')
+        for c in range(100, self.xmax + 1, 100):
+            cv.line((X(c), self.y1), (X(c), self.y1 + 8), WHITE, a * 0.7, 2)
+            hide = self.tb is not None and t > self.tb and abs(c - be) < 42 or any(abs(c - g[0]) < 42 and t > g[2] for g in self.ghost) or (self.cp is not None and self.tc is not None and t > self.tc and abs(c - kv(self.cp, t)) < 52)
+            if not hide: cv.text(str(c), X(c), self.y1 + 34, 26, 'sans_m', GREY, a, 'm', kind='comp')
+        xe = min(self.xmax, self.ymax / mg); p = arc(t, self.tl, 1.0) if self.tl is not None else 0.0; cx = xe * p
+        if p > 0 and self.tb is not None:                                                           # 红 / 绿区：平衡点说出来之后才上色
+            q = a * prog(t, self.tb)
+            cv.poly([(X(0), Y(0)), (X(0), Y(fx)), (X(be), Y(fx))], RED, q * 0.26)
+            if cx > be: cv.poly([(X(be), Y(fx)), (X(cx), Y(cx * mg)), (X(cx), Y(fx))], GREEN, q * 0.26)
+        pf = arc(t, self.tf, 0.8) if self.tf is not None else 0.0
+        if pf > 0:
+            cv.line((X(0), Y(fx)), (X(self.xmax * pf), Y(fx)), WHITE, a, 5)
+            cv.text(f'{self.fl} ¥{int(round(fx / 100.0)) * 100:,}', X(0) + 18, Y(fx) - 30, 32, 'sans_b', WHITE, a * prog(t, self.tf), 'l', shadow=0.5, kind='comp')
+        if p > 0:
+            cv.line((X(0), Y(0)), (X(cx), Y(cx * mg)), YELLOW, a, 6)
+            al = a * prog(t, self.tl + 0.5)
+            cv.text(self.ll.replace('钱', f' ¥{kv(self.mg, t):.0f}') if t >= self.tl else self.ll, X(0) + 18, self.y0 + 26, 32, 'sans_b', YELLOW, al, 'l', shadow=0.5, kind='comp')
+        for g, lab, tg in self.ghost:
+            ag = a * prog(t, tg)
+            if ag <= 0.003: continue
+            cv.line((X(g), self.y1), (X(g), Y(fx)), GREY, ag * 0.8, 3); hw = text_width(self.bt(be) if self.bt else '平衡线', 'sans_k', 40) / 2; near = X(be) - X(g) < hw + 40      # 离新平衡点太近：字挪到左边
+            cv.text(lab, min(X(g), X(be) - hw - 18) if near else X(g), self.y1 + 36, 30, 'sans_b', GREY, ag, 'r' if near else 'm', kind='comp')
+        if self.tb is not None:
+            q = a * prog(t, self.tb)
+            if q > 0.003:
+                n = 14; ya, yb_ = Y(fx), self.y1
+                for k in range(0, n, 2): cv.line((X(be), ya + (yb_ - ya) * k / n), (X(be), ya + (yb_ - ya) * (k + 1) / n), YELLOW, q, 4)
+                cv.circle((X(be), Y(fx)), 24, YELLOW, q * 0.25); cv.circle((X(be), Y(fx)), 13, YELLOW, q)
+                num = self.tn is None or t >= self.tn
+                s = self.bt(be) if (self.bt and num) else '平衡线'
+                cv.text(s, X(be), self.y1 + 38, 40, 'sans_k', YELLOW, q * (prog(t, self.tn) if (self.bt and self.tn is not None and num) else 1), 'm', shadow=0.5, kind='comp')
+        if self.cp is not None and self.tc is not None:
+            q = a * prog(t, self.tc)
+            if q > 0.003:
+                c = kv(self.cp, t); prof = c * mg - fx; cc = GREEN if prof >= -1 else RED; ya, yb_ = Y(c * mg), Y(fx)
+                cv.line((X(c), self.y1), (X(c), min(ya, yb_)), cc, q * 0.5, 3)
+                if abs(ya - yb_) > 3: cv.line((X(c), ya), (X(c), yb_), cc, q, 14)
+                cv.circle((X(c), ya), 12, cc, q)
+                r = int(round(prof / 100.0)) * 100
+                s = f'{"+" if r > 0 else "−" if r < 0 else ""}¥{abs(r):,}/月'; w = text_width(s, 'sans_k', 46)
+                cv.text(s, X(c) - w / 2 - (14 if prof >= 0 else 34), ya - 36 if prof >= 0 else yb_ + 40, 46, 'sans_k', cc, q, 'm', shadow=0.6, kind='comp')
+                if abs(c - be) > 30: cv.text(f'{c:.0f} 杯', X(c) + (4 if be - 90 < c < be else 0), self.y1 + 38, 40, 'sans_k', cc, q, 'r' if be - 90 < c < be else 'm', shadow=0.5, kind='comp')
+        if self.caption: cv.text(self.caption, self.x1 + 80, self.y0 - 28, 24, 'sans_m', GREY, a, 'r', kind='comp')
+
+
+def _cup_icon(h):
+    """小杯子图标蒙版（杯身梯形 + 盖 + 吸管），高 h 像素"""
+    from canvas import SS
+    import cv2
+    k = 8; H_ = int(h * k); W_ = int(h * 0.78 * k); m = np.zeros((H_, W_), np.uint8); f = lambda P: np.array([[int(x * W_), int(y * H_)] for x, y in P], np.int32)
+    cv2.fillPoly(m, [f([(.12, .30), (.88, .30), (.74, .99), (.26, .99)])], 255); cv2.fillPoly(m, [f([(.04, .20), (.96, .20), (.96, .28), (.04, .28)])], 255)
+    cv2.fillPoly(m, [f([(.54, .0), (.66, .0), (.58, .20), (.46, .20)])], 255)
+    return cv2.resize(m, (int(h * 0.78), int(h)), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+
+
+class CupGrid(Comp):
+    """小杯阵：n 个小杯子，每行 cols 个。fills=[(起, 止, 时刻, 颜色, 用时)] 逐个变色；没轮到的只有很淡的灰影。
+    extra=(时刻, 颜色, 文字)：第 n+1 杯单独站在下一行，旁边写字（如“第 301 杯 +¥8”）。"""
+
+    def __init__(self, n, fills, cols=30, x=960, y=470, h=36, gap=(40, 44), t_in=None, out=None, title=None, label=(), extra=None, label_size=44):
+        self.n, self.fills, self.cols, self.x, self.y, self.g, self.title, self.label, self.extra, self.ls = n, fills, cols, x, y, gap, title, list(label), extra, label_size
+        self.m = _cup_icon(h); self.big = _cup_icon(h * 2.1); self.t_in = t_in if t_in is not None else fills[0][2]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        rows = -(-self.n // self.cols); gx, gy = self.g; mh, mw = self.m.shape
+        x0 = self.x - (self.cols - 1) * gx / 2 - mw / 2; y0 = self.y - (rows - 1) * gy / 2 - mh / 2
+        st = [None] * self.n; cnt = 0
+        for i0, i1, ts, c, d in self.fills:
+            if t < ts: continue
+            k = i0 + int(round((i1 - i0) * cl((t - ts) / d))); cnt = max(cnt, k)                 # 匀速，一杯接一杯
+            for i in range(i0, k): st[i] = c
+        layer = {}
+        for i, c in enumerate(st):
+            r_, c_ = divmod(i, self.cols); X, Y = int(x0 + c_ * gx), int(y0 + r_ * gy)
+            if c not in layer: layer[c] = np.zeros((int(rows * gy + mh), int(self.cols * gx + mw)), np.float32)
+            yy, xx = Y - int(y0), X - int(x0); layer[c][yy:yy + mh, xx:xx + mw] = self.m
+        for c, m in layer.items(): cv.over(m, GREY if c is None else col(c), a * (0.28 if c is None else 1.0), int(x0), int(y0))
+        if self.title: cv.text(self.title.replace('{n}', f'{cnt}'), self.x, y0 - 62, 48, 'sans_k', YELLOW, a, 'm', shadow=0.6, kind='comp')
+        by = y0 + rows * gy + 50
+        for j, (s, ts, c) in enumerate(self.label):
+            nx = self.label[j + 1][1] if j + 1 < len(self.label) else None
+            ai = a * life(t, ts, nx - XFADE if nx else None)
+            if ai > 0.003: cv.text(s, self.x, by, self.ls, 'sans_b', col(c), ai, 'm', shadow=0.6, kind='comp')
+        if self.extra:
+            ts, c, s = self.extra; ai = a * prog(t, ts)
+            if ai > 0.003:
+                bh, bw = self.big.shape; w = bw + 24 + text_width(s, 'sans_k', 64); xx = self.x - w / 2
+                cv.over(self.big, col(c), ai, xx, by - bh / 2 + 4); cv.text(s, xx + bw + 24, by + 8, 64, 'sans_k', col(c), ai, 'l', shadow=0.6, kind='comp')
+
+
+class Payback(Comp):
+    """回本进度格：每行 n 格 = n 个月，黄格 = 还在回本，绿框 = 回本以后；rows=[(行名, 副标题, 月数, 时刻, 右侧文字)]。
+    limit=(月数, 文字, 时刻)：红色竖线（如“首个合同期 3 年”）。"""
+
+    def __init__(self, rows, n=36, x=960, y=470, cell=(25, 58), gap=4, row_h=150, title=None, t_in=None, out=None, limit=None, caption=None, dur=1.4):
+        self.rows, self.n, self.x, self.y, self.c, self.gap, self.rh, self.title, self.limit, self.caption, self.dur = rows, n, x, y, cell, gap, row_h, title, limit, caption, dur
+        self.t_in = t_in if t_in is not None else rows[0][3]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        cw, ch = self.c; gw = self.n * (cw + self.gap) - self.gap; LW, RW = 330, 250; tw = LW + gw + RW; h = 120 + len(self.rows) * self.rh + 40
+        x0 = self.x - tw / 2; y0 = self.y - h / 2; gx = x0 + LW
+        cv.shadow(x0 - 30, y0, x0 + tw + 10, y0 + h, a=0.4 * a); cv.rect(x0 - 30, y0, x0 + tw + 10, y0 + h, DARK, a * 0.82, r=18)
+        if self.title: cv.text(self.title, x0 + 14, y0 + 54, 38, 'sans_b', YELLOW, a, 'l', kind='comp')
+        for yy in range(12, self.n, 12):
+            X = gx + yy * (cw + self.gap) - self.gap / 2; cv.line((X, y0 + 108), (X, y0 + h - 34), WHITE, a * 0.35, 2)
+        for k in range(self.n // 12): cv.text(f'第 {"一二三四五"[k]} 年', gx + (k * 12 + 6) * (cw + self.gap), y0 + 110, 24, 'sans_m', GREY, a, 'm', kind='comp')
+        y = y0 + 130 + self.rh / 2
+        for name, sub, m, tr, txt in self.rows:
+            ar = a * prog(t, tr)
+            for i in range(self.n):
+                X = gx + i * (cw + self.gap); cv.rect(X, y - ch / 2, X + cw, y + ch / 2, GREY, a * 0.16, r=4)
+            if ar > 0.003:
+                cv.text(name, x0 + 14, y - 20, 38, 'sans_k', WHITE, ar, 'l', kind='comp'); cv.text(sub, x0 + 14, y + 26, 27, 'sans_m', GREY, ar, 'l', kind='comp')
+                d = self.dur * m / self.n + 0.4; k = m * cl((t - tr) / d)
+                for i in range(int(math.ceil(k - 1e-6))):
+                    X = gx + i * (cw + self.gap); cv.rect(X, y - ch / 2, X + cw * min(1.0, k - i), y + ch / 2, YELLOW, a * 0.95, r=4)
+                pg = prog(t, tr + d, 0.6)
+                if pg > 0:
+                    for i in range(int(math.ceil(m - 1e-6)), self.n):
+                        X = gx + i * (cw + self.gap); cv.rect(X, y - ch / 2, X + cw, y + ch / 2, GREEN, a * pg * 0.85, r=4)
+                    cv.text(txt, gx + gw + 24, y, 40, 'sans_k', YELLOW, a * pg, 'l', kind='comp')
+            y += self.rh
+        if self.limit:
+            m, s, tl = self.limit; al = a * prog(t, tl)
+            if al > 0.003:
+                X = gx + m * (cw + self.gap) - self.gap / 2 + 3; cv.rect(X - 3, y0 + 92, X + 3, y0 + h - 34, RED, al, r=2)
+                cv.text(s, X + 14, y0 + 64, 30, 'sans_b', RED, al, 'r', shadow=0.5, kind='comp')
+        if self.caption: cv.text(self.caption, x0 + tw - 14, y0 + h - 24, 23, 'sans_m', GREY, a, 'r', kind='comp')
+
+
+REGISTRY.update(CupStack=CupStack, BreakEven=BreakEven, CupGrid=CupGrid, Payback=Payback)

@@ -188,3 +188,19 @@
 - Mixkit：https://mixkit.co/license/#videoFree
 - CC BY 2.0：https://creativecommons.org/licenses/by/2.0/ ；CC BY-SA 2.0：https://creativecommons.org/licenses/by-sa/2.0/ ；CC BY 3.0：https://creativecommons.org/licenses/by/3.0/ ；CC BY 4.0：https://creativecommons.org/licenses/by/4.0/ ；CC0 1.0：https://creativecommons.org/publicdomain/zero/1.0/
 - Flickr 照片的许可逐张在照片原页核对过。CC BY / CC BY-SA 要写作者名、授权名，并注明“有裁切、调色、补边或打码”。
+
+## 配乐
+
+从 incompetech.com 直接下载，许可均为 **CC BY 4.0**，作者 Kevin MacLeod。未改编，只做了截取、淡入淡出与音量；前六期没有用过。
+
+| 段落 | 曲目 | 下载地址 | 许可 |
+|---|---|---|---|
+| 00 一杯二十块 | Groove Grove | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Groove%20Grove.mp3 | CC BY 4.0 |
+| 01 拆开一杯 – 02 第三百杯 | Airport Lounge | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Airport%20Lounge.mp3 | CC BY 4.0 |
+| 03 少收两块 | Intractable | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Intractable.mp3 | CC BY 4.0 |
+| 04 三十六万 – 05 两种老板 | Vibing Over Venus | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Vibing%20Over%20Venus.mp3 | CC BY 4.0 |
+| 06 巴芒眼光 + 署名卡 | Bossa Antigua | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bossa%20Antigua.mp3 | CC BY 4.0 |
+
+署名（片尾署名卡同此）：`"<曲名>" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0`。
+
+片尾品牌动画的配乐用仓库现成的 `brand/outro_sting.wav`。
