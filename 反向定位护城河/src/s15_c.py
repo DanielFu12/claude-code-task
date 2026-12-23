@@ -144,7 +144,7 @@ def s_g5(cv, t, t0, t1):
 
 def s_g6(cv, t, t0, t1):
     m1, m2, m3 = WT('g6', '这就是反向') - 0.1, WT('g6', '小店不用') - 0.1, WT('g6', '小店只要') - 0.1
-    if t < m1: shot(cv, t, 'sal_stylist', t0, m1, off=5.0); low(cv, t, t0 + 0.2, '不是没看见', te=WT('g6', '是看见') - 0.05); low(cv, t, WT('g6', '是看见') + 0.02, '看见了，也很难跟'); return
+    if t < m1: shot(cv, t, 'sal_stylist', t0, m1, off=4.5); low(cv, t, t0 + 0.2, '不是没看见', te=WT('g6', '是看见') - 0.05); low(cv, t, WT('g6', '是看见') + 0.02, '看见了，也很难跟'); return
     if t < m2: deep(cv, t); k = on(t, m1, 0.25); big(cv, '反向定位', CX, P(680, 460), P(200, 240), k, GOLD, GOLDG); return
     if t < m3: cut(cv, t, [(m2, 'bar_clip', {}), (WT('g6', '想烫染') - 0.1, 'sal_dry', dict(off=5.0))], m3); low(cv, t, m2 + 0.1, '小店，不用样样强', te=WT('g6', '想烫染') - 0.1); low(cv, t, WT('g6', '想烫染') + 0.05, '照样会去大店', '想烫染、做造型的人'); return
     tbg(cv, t); a = on(t, m3, 0.25); tower(cv, t, 'g6', t0, 1.0); k1, k2 = reveal(t, 'g6', '客人喜欢'), reveal(t, 'g6', '而大店'); xl, xr = P((280, 800), (260, 1670))
