@@ -1,0 +1,916 @@
+{
+ "sot_pricing": {
+  "source": "美国金融危机调查委员会（FCIC）工作人员访谈巴菲特录音，2010-05-26 · 原声",
+  "ia": "https://fcic-static.law.stanford.edu/cdn_media/fcic-audio/2010-05-26%20FCIC%20staff%20audiotape%20of%20interview%20with%20Warren%20Buffett,%20Berkshire%20Hathaway.mp3",
+  "start": 170.97,
+  "dur": 13.765,
+  "shot": "close",
+  "note": "You’ve got the power to raise prices without losing business to a competitor, and you’ve got a very good business. And if you have to have a prayer session before raising the price by a tenth of a cent, then you’ve got a terrible business. I’ve been in both and I know the difference."
+ },
+ "sot_mcoke": {
+  "source": "Kunhardt Film Foundation：HBO《Becoming Warren Buffett》芒格访谈 · 原声",
+  "ia": "https://archive.org/details/youtube-F6s2HAzMeL0",
+  "start": 761.43,
+  "dur": 13.196,
+  "shot": "close",
+  "note": "It just was eye-opening how important these brands were. I don’t think that Warren would have made all the money that Berkshire made in Coca-Cola if he hadn’t bought See’s."
+ },
+ "sot_davy": {
+  "source": "Kunhardt Film Foundation 巴菲特访谈 · 原声（只用声音）",
+  "ia": "https://archive.org/details/youtube-ieXLNVwshRU",
+  "start": 1326.17,
+  "dur": 9.142,
+  "shot": "close",
+  "note": "He spent four hours with me giving me an education that literally did change my life, and you’re very, very fortunate in life when you run into people like that."
+ },
+ "bf_circ": {
+  "id": "CircuitBoardroyaltyFreeStockVideo",
+  "file": "CircuitBoardFinal.mp4",
+  "title": "Circuit Board (Royalty Free Stock Video)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/CircuitBoardroyaltyFreeStockVideo",
+  "at": [
+   3.0
+  ]
+ },
+ "bf_corp": {
+  "id": "CorporateCloudTimeLapse",
+  "file": "CorporateCloudH264.mp4",
+  "title": "Corporate Cloud Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/CorporateCloudTimeLapse",
+  "at": [
+   3.0,
+   8.0,
+   15.0,
+   25.0
+  ]
+ },
+ "bf_day": {
+  "id": "DaytimeTrafficTimeLapse",
+  "file": "Daytime Traffic PhotoJPEG.mov",
+  "title": "Daytime Traffic Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/DaytimeTrafficTimeLapse",
+  "at": [
+   8.0,
+   20.0
+  ]
+ },
+ "bf_dial": {
+  "id": "Sundial",
+  "file": "Sundial.mp4",
+  "title": "Sundial Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/Sundial",
+  "at": [
+   2.0,
+   6.0
+  ]
+ },
+ "bf_dock": {
+  "id": "DockHdrTimeLapse",
+  "file": "DockHdr.mpeg",
+  "title": "Dock HDR Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/DockHdrTimeLapse",
+  "at": [
+   8.0,
+   14.0,
+   18.0
+  ]
+ },
+ "bf_epic": {
+  "id": "FreeStockFootageCloudTimeLapse",
+  "file": "Epic Clouds H264.mp4",
+  "title": "Epic Clouds Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/FreeStockFootageCloudTimeLapse",
+  "at": [
+   8.0,
+   18.0,
+   24.0
+  ]
+ },
+ "bf_fallc": {
+  "id": "CemetaryInTheFall",
+  "file": "FallCemetary.mp4",
+  "title": "Cemetary in the Fall (Royalty Free Stock Video)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/CemetaryInTheFall",
+  "at": [
+   10.0
+  ]
+ },
+ "bf_fog": {
+  "id": "EarlyMorningMountainFogStockFootage",
+  "file": "Early Morning Mountain Fog H264.mp4",
+  "title": "Early Morning Mountain Fog",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/EarlyMorningMountainFogStockFootage",
+  "at": [
+   3.0,
+   8.0,
+   14.0,
+   19.0
+  ]
+ },
+ "bf_leaf": {
+  "id": "FreeStockFootage_Last_Leaf",
+  "file": "Last Leaf H.264.mp4",
+  "title": "Last Leaf in Winter (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/FreeStockFootage_Last_Leaf",
+  "at": [
+   10.0,
+   45.0
+  ]
+ },
+ "bf_light": {
+  "id": "LightningPhotoJPEG",
+  "file": "Lightning H264.mp4",
+  "title": "Lightning Storm (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/LightningPhotoJPEG",
+  "at": [
+   24.0
+  ]
+ },
+ "bf_match": {
+  "id": "SlowMotionMatchStrikeHorizontal",
+  "file": "Horizontal Match Strike H264.mp4",
+  "title": "Slow Motion Match Strike - Horizontal (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/SlowMotionMatchStrikeHorizontal",
+  "at": [
+   6.0,
+   30.0
+  ]
+ },
+ "bf_moon": {
+  "id": "MoonAndCloudsTimeLapse",
+  "file": "MoonAndClouds.mp4",
+  "title": "Moon and Clouds Time Lapse (Free to Use HD Stock Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/MoonAndCloudsTimeLapse",
+  "at": [
+   4.0,
+   6.0
+  ]
+ },
+ "bf_night": {
+  "id": "NightTrafficTimeLapse",
+  "file": "NightTrafficPhotojpeg.mov",
+  "title": "Night Traffic Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/NightTrafficTimeLapse",
+  "at": [
+   2.0,
+   7.0
+  ]
+ },
+ "bf_nyc": {
+  "id": "NycTrafficTimeLapse",
+  "file": "NycTrafficH264.mp4",
+  "title": "NYC Traffic Time Lapse (Free to Use HD Stock Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/NycTrafficTimeLapse",
+  "at": [
+   1.0,
+   4.0
+  ]
+ },
+ "bf_nyc2": {
+  "id": "NycTrafficTimeLapse2",
+  "file": "NycTraffic2H264.mp4",
+  "title": "NYC Traffic Time Lapse 2",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/NycTrafficTimeLapse2",
+  "at": [
+   3.0,
+   7.0
+  ]
+ },
+ "bf_smoke": {
+  "id": "IndustrySmokeHdr",
+  "file": "IndustrySmokeFire.mp4",
+  "title": "Industry Smoke HDR (Royalty Free Stock Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/IndustrySmokeHdr",
+  "at": [
+   8.0
+  ]
+ },
+ "bf_star": {
+  "id": "Starry_Sky_Time_Lapse",
+  "file": "Stars H264.mp4",
+  "title": "Starry Sky Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/Starry_Sky_Time_Lapse",
+  "at": [
+   20.0,
+   40.0
+  ]
+ },
+ "bf_storm": {
+  "id": "MorningMountainStormClouds_Free_Footage",
+  "file": "Morning Storm H264.mp4",
+  "title": "Morning Mountain Storm Clouds",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/MorningMountainStormClouds_Free_Footage",
+  "at": [
+   5.0,
+   14.0,
+   22.0,
+   26.0
+  ]
+ },
+ "bf_sunpow": {
+  "id": "SunsetPowerlinesTimeLapse",
+  "file": "Sunset Powerlines Time Lapse.mp4",
+  "title": "Sunset Powerlines Time Lapse (Free to Use Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/SunsetPowerlinesTimeLapse",
+  "at": [
+   2.0,
+   6.0,
+   12.0,
+   24.0
+  ]
+ },
+ "bf_sunr": {
+  "id": "SunriseTimeLapse",
+  "file": "SunriseH264_final_1.mp4",
+  "title": "Sunrise Time Lapse",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/SunriseTimeLapse",
+  "at": [
+   1.0,
+   6.0,
+   10.0,
+   20.0,
+   48.0,
+   62.0
+  ]
+ },
+ "bf_sunw": {
+  "id": "SunsetWavesWideShot",
+  "file": "SunsetWavesWideH264.mp4",
+  "title": "Sunset Waves Wide Shot",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/SunsetWavesWideShot",
+  "at": [
+   6.0,
+   20.0,
+   40.0,
+   55.0
+  ]
+ },
+ "bf_typ2": {
+  "id": "TypewriterCloseUp-RegularSpeed",
+  "file": "Regular Speed H264.mp4",
+  "title": "Typewriter Close Up - Regular Speed (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/TypewriterCloseUp-RegularSpeed",
+  "at": [
+   6.0
+  ]
+ },
+ "bf_waves": {
+  "id": "WavesCrashingWide",
+  "file": "WavesCrashingWideH264.mp4",
+  "title": "Waves Crashing Wide",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/WavesCrashingWide",
+  "at": [
+   6.0,
+   40.0,
+   60.0
+  ]
+ },
+ "bf_waves2": {
+  "id": "WavesCrashingClose",
+  "file": "WavesCrashingCloseH264.mp4",
+  "title": "Waves Crashing Close",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/WavesCrashingClose",
+  "at": [
+   20.0,
+   50.0
+  ]
+ },
+ "bf_wind": {
+  "id": "WindshieldDrops",
+  "file": "WindshieldDrops.mp4",
+  "title": "Windshield Drops (Free to Use HD Stock Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/WindshieldDrops",
+  "at": [
+   8.0
+  ]
+ },
+ "bf_wint": {
+  "id": "WinterTrafficStockFootage",
+  "file": "Winter Traffic H264.mp4",
+  "title": "Winter Traffic (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "2013",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/WinterTrafficStockFootage",
+  "at": [
+   10.0,
+   50.0
+  ]
+ },
+ "by_atto": {
+  "id": "youtube-gxuZIn2RMtg",
+  "file": "gxuZIn2RMtg.webm",
+  "title": "BYD ATTO 3 Test Drive @Wanlopmahakaew",
+  "creator": "Wanlop Mahakaew",
+  "year": "2022",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-gxuZIn2RMtg",
+  "at": [
+   9.0,
+   376.0
+  ]
+ },
+ "by_u8": {
+  "id": "youtube-YoATxxCY4JU",
+  "file": "YoATxxCY4JU.webm",
+  "title": "BYD Yangwang U8 Real Car First Impression!!",
+  "creator": "EVnow",
+  "year": "2023",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-YoATxxCY4JU",
+  "at": [
+   50.0,
+   57.0,
+   62.5,
+   85.0,
+   99.0,
+   117.0,
+   118.1,
+   135.0
+  ]
+ },
+ "by_yuan": {
+  "id": "youtube-XtSfwrss1e8",
+  "file": "XtSfwrss1e8.mp4",
+  "title": "BYD YUAN PLUS EV ⚡ Un sofisticado SUV compacto eléctrico 🔋 Prueba - Reseña (4K)",
+  "creator": "Autosdeprimera",
+  "year": "2022",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-XtSfwrss1e8",
+  "at": [
+   62.0,
+   71.0,
+   128.1,
+   160.0,
+   250.0,
+   352.0,
+   543.0,
+   634.0,
+   712.0,
+   768.0,
+   782.0,
+   958.0,
+   970.0,
+   982.0,
+   1000.0,
+   1018.0,
+   1032.0,
+   1052.0
+  ]
+ },
+ "fl_tok": {
+  "id": "Flickr-14236604936",
+  "file": "Sunset_Timelapse_in_Tokyo-14236604936.mp4",
+  "title": "Sunset Timelapse in Tokyo",
+  "creator": "Shun Endo",
+  "year": "2014",
+  "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "url": "https://archive.org/details/Flickr-14236604936",
+  "at": [
+   20.0,
+   44.0
+  ]
+ },
+ "mj_books": {
+  "id": "mariojrmatosoldbooksfreestockfootage",
+  "file": "mariojrmatos old books free stock footage.mp4",
+  "title": "4K Free Stock Footage: Old Books on a Bookshelf (Book Spine Close-up)",
+  "creator": "Mário J.R. Matos",
+  "year": "",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://archive.org/details/mariojrmatosoldbooksfreestockfootage",
+  "at": [
+   3.0,
+   6.0,
+   9.0
+  ]
+ },
+ "mj_note": {
+  "id": "man-taking-notes-woman-4k-free-stock-footage",
+  "file": "man-taking-notes-woman-4k-free-stock-footage.mp4",
+  "title": "4K Free Stock Footage: Man and Woman Taking Notes (3 videos)",
+  "creator": "Mário J.R. Matos",
+  "year": "",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://archive.org/details/man-taking-notes-woman-4k-free-stock-footage",
+  "at": [
+   2.0,
+   9.0,
+   14.0
+  ]
+ },
+ "pdx_take": {
+  "id": "youtube-gjFasQY1kSo",
+  "file": "gjFasQY1kSo.mkv",
+  "title": "United Airlines N75858 757-300 Takeoff Portland Airport (PDX)",
+  "creator": "PDX Aviation",
+  "year": "2013",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-gjFasQY1kSo",
+  "at": [
+   6.0,
+   62.0
+  ]
+ },
+ "voa_argonne": {
+  "id": "33749",
+  "file": "33749.mp4",
+  "title": "Chicago’s Argonne Lab Developing Battery of the Future",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33749",
+  "at": [
+   5.0,
+   8.5,
+   10.0,
+   15.0,
+   18.0,
+   23.0,
+   27.2,
+   33.8,
+   36.5,
+   42.0,
+   56.0,
+   77.0,
+   131.0,
+   135.0,
+   140.0,
+   145.0
+  ]
+ },
+ "voa_det14": {
+  "id": "33695",
+  "file": "33695.mp4",
+  "title": "Detroit Showcases Dramatic Turnaround at Auto Show",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33695",
+  "at": [
+   58.0
+  ]
+ },
+ "andrew": {
+  "id": "nps-video-ever-reflecting-on-hurricane-andrew",
+  "file": "04a47952-2e9b-4dde-a4a3-fd9c0a7fe3461080p.mp4",
+  "title": "Reflecting on Hurricane Andrew (Everglades National Park, NPS video)",
+  "creator": "NPS film",
+  "year": "",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/nps-video-ever-reflecting-on-hurricane-andrew"
+ },
+ "bank47": {
+  "id": "Usingthe1947",
+  "file": "Usingthe1947.mpeg",
+  "title": "Using the Bank",
+  "creator": "Encyclopaedia Britannica Films",
+  "year": "1947",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Usingthe1947"
+ },
+ "bldhw": {
+  "id": "Building1948",
+  "file": "Building1948.mpeg",
+  "title": "Building a Highway",
+  "creator": "Encyclopaedia Britannica Films, Inc.",
+  "year": "1948",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Building1948"
+ },
+ "blinds": {
+  "id": "WindowBlinds",
+  "file": "WindowBlinds.mp4",
+  "title": "Window Blinds (Royalty Free Stock Video)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/WindowBlinds"
+ },
+ "boat": {
+  "id": "4kfreestockfootageboatfloatinginthesea",
+  "file": "4k free stock footage boat floating in the sea.mp4",
+  "title": "4K Free Stock Footage: Boat Floating in the Sea",
+  "creator": "Mário J.R. Matos",
+  "year": "",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://archive.org/details/4kfreestockfootageboatfloatinginthesea"
+ },
+ "chevy55": {
+  "id": "1955Chev1955",
+  "file": "1955Chev1955.mpeg",
+  "title": "1955 Chevrolet Screen Ads",
+  "creator": "Handy (Jam) Organization",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/1955Chev1955"
+ },
+ "choc": {
+  "id": "great_american_chocolate_factory",
+  "file": "great_american_chocolate_factory.ogv",
+  "title": "Great American Chocolate Factory, The",
+  "creator": "",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/great_american_chocolate_factory"
+ },
+ "clock43": {
+  "id": "Conquerb1943",
+  "file": "Conquerb1943.mpeg",
+  "title": "Conquer by the Clock",
+  "creator": "RKO-Pathe",
+  "year": "1943",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Conquerb1943"
+ },
+ "cokeAR": {
+  "id": "coca_cola_arabic",
+  "file": "coca_cola_arabic.mpeg",
+  "title": "[Coca-Cola Bottling Plant, Arabia/North Africa]",
+  "creator": "",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/coca_cola_arabic"
+ },
+ "credit": {
+  "id": "wise_use_of_credit",
+  "file": "wise_use_of_credit.mpeg",
+  "title": "Wise Use of Credit, The",
+  "creator": "",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/wise_use_of_credit"
+ },
+ "daff": {
+  "id": "Stock_Footage_of_Daffodil_Blooming",
+  "file": "Daffodil PhotoJPEG.mov",
+  "title": "Daffodil Blooming Time Lapse",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/Stock_Footage_of_Daffodil_Blooming"
+ },
+ "detroit65": {
+  "id": "DetroitC1965",
+  "file": "DetroitC1965.mpeg",
+  "title": "Detroit: City on the Move",
+  "creator": "Handy (Jam) Organization",
+  "year": "1965",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/DetroitC1965"
+ },
+ "dynam1": {
+  "id": "DynamicA1956",
+  "file": "DynamicA1956.mpeg",
+  "title": "Dynamic American City, The (Part I)",
+  "creator": "Baskaw (Frederick J).",
+  "year": "ca. ",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/DynamicA1956"
+ },
+ "flw8": {
+  "id": "IMB_SF_C8",
+  "file": "IMB_SF_C8.mpg",
+  "title": "Stock Footage - Time Lapse Blooming Flowers - Camera One",
+  "creator": "Ivan Bridgewater",
+  "year": "2006",
+  "license": "http://creativecommons.org/licenses/by/2.5/",
+  "url": "https://archive.org/details/IMB_SF_C8"
+ },
+ "flw9": {
+  "id": "IMB_SF_C9",
+  "file": "IMB_SF_C9.mpg",
+  "title": "Stock Footage - Time Lapse Blooming Flowers - Camera Two",
+  "creator": "Ivan Bridgewater",
+  "year": "2006",
+  "license": "http://creativecommons.org/licenses/by/2.5/",
+  "url": "https://archive.org/details/IMB_SF_C9"
+ },
+ "garden": {
+  "id": "GardenWiseA",
+  "file": "GardenWiseA.mpeg",
+  "title": "Garden Wise (Pt 1)",
+  "creator": "",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/GardenWiseA"
+ },
+ "grail42": {
+  "id": "GreatRai1942",
+  "file": "GreatRai1942.mpeg",
+  "title": "Great Railroad at Work, A (Part I)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1942",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/GreatRai1942"
+ },
+ "kid21": {
+  "id": "Brzdac1921",
+  "file": "Brzdąc (1921).mp4",
+  "title": "Brzdąc (The Kid - 1921) - reż. Charlie Chaplin",
+  "creator": "Charles Spencer Chaplin",
+  "year": "1921",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/Brzdac1921"
+ },
+ "lifeins": {
+  "id": "LifeInsu1948",
+  "file": "LifeInsu1948.mpeg",
+  "title": "Life Insurance Occupations",
+  "creator": "Holmes (Burton) Films, Inc.",
+  "year": "1948",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/LifeInsu1948"
+ },
+ "magic": {
+  "id": "612Magic1958",
+  "file": "612Magic1958.mpeg",
+  "title": "6 1/2 Magic Hours",
+  "creator": "Kahlenberg",
+  "year": "1958",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/612Magic1958"
+ },
+ "metro": {
+  "id": "MontrealMetro3",
+  "file": "3 Lasalle Station.mp4",
+  "title": "Montreal Metro - Lasalle Station and Train Arrivals and Departures",
+  "creator": "Nazmus Shakib Khandaker",
+  "year": "2014",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/MontrealMetro3"
+ },
+ "midw": {
+  "id": "MidwestH1952_2",
+  "file": "MidwestH1952_2.mpeg",
+  "title": "Midwest Holiday (Part II)",
+  "creator": "Wilding Picture Productions, Inc.",
+  "year": "1952",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/MidwestH1952_2"
+ },
+ "mkt06": {
+  "id": "TripDown1905",
+  "file": "TripDown1905.mpeg",
+  "title": "[Trip Down Market Street Before the Fire, A]",
+  "creator": "Miles Brothers",
+  "year": "1906",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/TripDown1905"
+ },
+ "money47": {
+  "id": "WhatIsMo1947",
+  "file": "WhatIsMo1947.mpeg",
+  "title": "What Is Money?",
+  "creator": "Coronet Instructional Films",
+  "year": "1947",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/WhatIsMo1947"
+ },
+ "news50": {
+  "id": "NewspaperSto",
+  "file": "NewspaperSto.mpeg",
+  "title": "Newspaper Story",
+  "creator": "Encyclopedia Britannica Films, Inc.",
+  "year": "1950",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/NewspaperSto"
+ },
+ "office50": {
+  "id": "OfficeEt1950",
+  "file": "OfficeEt1950.mpeg",
+  "title": "Office Etiquette",
+  "creator": "Encyclopaedia Britannica Films",
+  "year": "1950",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/OfficeEt1950"
+ },
+ "parNO": {
+  "id": "Paradeof1941",
+  "file": "Paradeof1941.mpeg",
+  "title": "[Amateur film: Parade of Krewe of Rex,  New Orleans, February 25, 1941]",
+  "creator": "Unknown",
+  "year": "1941",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Paradeof1941"
+ },
+ "plane65": {
+  "id": "PlaneTal1965",
+  "file": "PlaneTal1965.mpeg",
+  "title": "Plane Talk",
+  "creator": "Fairbanks (Jerry) Productions",
+  "year": "1965",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/PlaneTal1965"
+ },
+ "rest46": {
+  "id": "Restaura1946",
+  "file": "01032.MPG",
+  "title": "Restaurant Operator, The",
+  "creator": "Holmes (Burton) Films, Inc.",
+  "year": "1946",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Restaura1946"
+ },
+ "selling": {
+  "id": "selling_as_a_career",
+  "file": "selling_as_a_career.mpeg",
+  "title": "Selling as a Career",
+  "creator": "",
+  "year": "1953",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/selling_as_a_career"
+ },
+ "shoe2": {
+  "id": "story_of_shoes_2",
+  "file": "story_of_shoes_2.mpeg",
+  "title": "Story of Shoes, A  (Part II)",
+  "creator": "",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/story_of_shoes_2"
+ },
+ "super58": {
+  "id": "BehindTheScenesAtTheSupermarket",
+  "file": "BehindTheScenesAtTheSupermarket.m4v",
+  "title": "Behind The Scenes At The Supermarket",
+  "creator": "Film Associates",
+  "year": "1958",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/BehindTheScenesAtTheSupermarket"
+ },
+ "tele46": {
+  "id": "Telephon1946",
+  "file": "Telephon1946.mpeg",
+  "title": "Telephone and Telegraph",
+  "creator": "Holmes (Burton) Films, Inc.",
+  "year": "1946",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Telephon1946"
+ },
+ "thrift1": {
+  "id": "American1962",
+  "file": "American1962.mpeg",
+  "title": "American Thrift (Part I)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1962",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/American1962"
+ },
+ "thrift2": {
+  "id": "American1962_2",
+  "file": "American1962_2.mpeg",
+  "title": "American Thrift (Part II)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1962",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/American1962_2"
+ },
+ "trade51": {
+  "id": "Introduc1951",
+  "file": "Introduc1951.mpeg",
+  "title": "Introduction to Foreign Trade",
+  "creator": "Coronet Instructional Films",
+  "year": "1951",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Introduc1951"
+ },
+ "train55": {
+  "id": "Passenge1955",
+  "file": "Passenge1955.mpeg",
+  "title": "Passenger Train, The (Second Edition)",
+  "creator": "Encyclopaedia Britannica Films",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Passenge1955"
+ },
+ "tx24": {
+  "id": "Californ1924",
+  "file": "Californ1924.mpeg",
+  "title": "[California Cotton Mills]",
+  "creator": "",
+  "year": "1924",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Californ1924"
+ },
+ "tx48": {
+  "id": "HowTexti1948",
+  "file": "HowTexti1948.mpeg",
+  "title": "How Textile Mills Are Modernizing",
+  "creator": "Wolff (Raphael G.) Studios",
+  "year": "1948",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/HowTexti1948"
+ },
+ "valley": {
+  "id": "ValleyTo1940",
+  "file": "ValleyTo1940.mpeg",
+  "title": "Valley Town",
+  "creator": "Educational Film Institute of New York University and Documentary Film Producers, Inc.",
+  "year": "1940",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/ValleyTo1940"
+ },
+ "bf_bulb": {
+  "id": "LightBulbroyaltyFreeStockVideo",
+  "file": "x.mp4",
+  "title": "Light Bulb (Royalty Free Stock Video)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/LightBulbroyaltyFreeStockVideo"
+ },
+ "bf_typ3": {
+  "id": "Typewriter-SlowMotionSideShot",
+  "file": "x.mp4",
+  "title": "Typewriter - Slow Motion Side Shot (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/Typewriter-SlowMotionSideShot"
+ },
+ "voa_phone": {
+  "id": "33527",
+  "file": "33527.mp4",
+  "title": "Cell Phone Use Increasing Pedestrian Danger",
+  "creator": "Voice of America News",
+  "year": "2013",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33527"
+ }
+}
