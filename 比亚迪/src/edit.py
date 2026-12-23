@@ -57,7 +57,7 @@ V = [
  ('c2e', [C('dl_24@6'), C('pd_styl@371', '遇到难题'), C('pd_styl@399', '再用工程师'), C('nw_cr10@66', '他也肯'), C('nw_jlc@860', '他拿出自己', d=.55, bl=.5), C('pd_autol@1053', '分给了', d=.35)]),
  ('c2f', [C('mj_note@2'), C('voa_argonne@15', '那时候')]),
  ('@ch3', [C('pd_hpark@396', d=.5)]),
- ('c3a', [C('pd_road2@920'), C('gl_xian@0.5!', '二零零三年'), C('gl_xian2@0.5!', '买下西安'), C('bf_epic@18', '开场说到', d=.35)]),
+ ('c3a', [C('pd_road2@920'), C('gl_xian@0.5!', '二零零三年'), C('gl_xian2@0.5!', '买下西安'), C('bf_epic@18', '开场说到', d=.25)]),
  ('c3b', [C('voa_detroit@4'), C('pd_autol@765', '造车又费钱'), C('voa_detroit@54', '厂房'), C('dl_mh2@125', '模具'), C('voa_shop@154', '销售网'), C('by_yuan@1000', '有投资者', d=.45, bl=.3), C('bf_match@6', '这是拉着', d=.2)]),
  ('c3c', [C('dl_24@570'), C('dl_24@102', '中国煤多'), C('voa_carpool@42', '汽车一旦'), C('dl_24@354', '石油就得'), C('pd_ford@156', '跟在外国'), C('voa_argonne@5', '可电池'), C('voa_ev@147', '所以他认定'), C('voa_ev@166', '出路是'), C('pd_dawn@357', '先学会造'), C('voa_argonne@131', '等电池成熟'), C('voa_nyshow@80', '再把电池')]),
  ('c3d', [C('mj_note@14'), C('pd_hpark@470', '他也说'), C('pd_hpark@502', '倒下的'), C('bf_wint@10', '不过'), C('pd_styl@217', '只关心'), C('bf_storm@5', '后来股价')]),
