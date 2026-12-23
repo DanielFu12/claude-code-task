@@ -68,7 +68,7 @@ def build(T, F):
     foot('fl_four', t2, h[2])
     w1 = WT('H02', '玩成')
     overlays.append(Danmaku([(BYE, t2 - 0.5, 1), ('先转一圈，看看周围', t2 - 0.1, 4), (BYE, t2 + 0.35, 6, 'yellow'), ('奶茶店？', t2 + 0.6, 0), (BYE, t2 + 0.9, 3), ('房租多少？', t2 + 1.25, 5), (BYE, t2 + 1.6, 2, 'yellow'),
-                             (BYE, t2 + 1.9, 0), (BYE, t2 + 2.2, 7), (BYE, t2 + 2.5, 4), (BYE, t2 + 2.7, 1)], out=h[2] - 0.25, dur=5.0))
+                             (BYE, t2 + 1.9, 0), (BYE, t2 + 2.2, 3), (BYE, t2 + 2.5, 4), (BYE, t2 + 2.7, 1)], out=h[2] - 0.25, dur=5.0))
     overlays.append(H('弹幕为示意', t2, x=1770, y=868, size=24, color='white', out=h[2] - 0.25))
     foot('cv_coins', h[2], h[3], at=1.5, comps=[H('亏掉的，都是真金白银', WT('H03', '亏掉'), y=830, size=88)])
     a, b, d = WT('L01', '茶叶'), WT('L01', '水果'), WT('L01', '再加上')
