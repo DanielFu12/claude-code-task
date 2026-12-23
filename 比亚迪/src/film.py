@@ -1,0 +1,219 @@
+"""主程序：影像铺底 → 压暗 → 叠层 → 字幕 → 章名、角标。
+python3 src/film.py WORK frame 12.3s,45s out#.jpg | chunk a b out.mp4；ORIENT=v / h 两版各自渲染"""
+import re, sys
+from ov import *
+from kit import _SAY, _sprite
+import scenes
+from edit import cut_list
+from prep import FILMS
+from script import LINES
+from brand import Hud, GOLD_STOPS
+NFRAMES = NF
+KIND = {l[0]: l for l in LINES}
+TXT = {l[0]: l[2] for l in LINES}
+
+# ---------------------------------------------------------------- 镜头排程
+SH = []
+for a, b, r, o in cut_list():
+    SH.append((a, b, r, o))
+def soft(k):
+    """第 k 个切点：任一侧是压暗 / 静照 / 换章 → 叠化，否则硬切"""
+    if k <= 0: return 0
+    A, B = SH[k - 1], SH[k]
+    if any(x[2].startswith('i:') or x[3].get('d') or x[3].get('bl') or x[3]['id'].startswith('@') for x in (A, B)): return min(.18, (A[1] - A[0]) * .3, (B[1] - B[0]) * .3)
+    return 0
+SOFT = [soft(k) for k in range(len(SH))] + [0]
+LIVE = {}
+def shot(k, i):
+    if k not in LIVE:
+        a, b, r, o = SH[k]; LIVE[k] = Shot(a, b, r, o)
+        for j in [j for j in LIVE if j < k - 1 or j > k + 1]: LIVE.pop(j).close()
+    f = LIVE[k].frame(i); o = SH[k][3]; d = o.get('d', 0)
+    return cv2.addWeighted(f, 1 - d, np.full_like(f, BG), d, 0) if d else f
+STARTS = [s[0] for s in SH]
+def backdrop(im, i):
+    t = i / FPS; k = max(0, int(np.searchsorted(STARTS, t, 'right')) - 1)
+    f = shot(k, i); h = SOFT[k]; h2 = SOFT[k + 1]
+    if h and t < SH[k][0] + h: u = .5 + .5 * (t - SH[k][0]) / h; f = cv2.addWeighted(shot(k - 1, i), 1 - eio(u), f, eio(u), 0)
+    elif h2 and k + 1 < len(SH) and t > SH[k][1] - h2: u = .5 * (1 - (SH[k][1] - t) / h2); f = cv2.addWeighted(f, 1 - eio(u), shot(k + 1, i), eio(u), 0)
+    im[:PIC_H] = f
+
+# ---------------------------------------------------------------- 影像署名（年代 / 照片说明），相同的相邻镜头合并
+CAP = {'doj_hall': '美国司法部大楼内景，2007 年摄', 'doj_hall2': '美国司法部大楼内景，2007 年摄', 'doj_corr': '美国司法部大楼内景，2007 年摄', 'aon_skyline': '芝加哥，图左最高处为怡安中心大楼', 'aon_19': '怡安中心大楼，芝加哥', 'aon_up2': '怡安中心大楼，芝加哥',
+       'n_chicago': '国际空间站拍摄的芝加哥夜景', 'jonathan': '伦敦乔纳森咖啡馆，1763 年版画', 'lloyds_1914': '劳合社，1914 年', 'lloyds_atrium': '劳合社大楼，伦敦', 'lloyds_in': '劳合社大楼内景', 'lloyds_in2': '劳合社大楼内景', 'lloyds_in3': '劳合社大楼内景',
+       'dv_8410125': '巴尔的摩，2024 年 5 月', 'dv_8462872': '巴尔的摩，2024 年 6 月', 'dv_8462877': '巴尔的摩，2024 年 6 月', 'news4': '街头报童，1909 年', 'news2': '七岁的报童，1910 年', 'n_andrew': '安德鲁飓风卫星影像，1992 年 8 月', 'n_hurricane': '国际空间站拍摄的飓风，2017 年', 'n_blackmarble': '夜间地球，NASA',
+       'n_shenzhen2': '深圳卫星影像，NASA', 'n_shenzhen': '国际空间站拍摄的深圳、香港夜景，2024 年',
+       'GEICO/buffett_ku': '巴菲特，2005 年', 'GEICO/buffett10': '巴菲特，2010 年', 'GEICO/buffett15': '巴菲特，2015 年', 'GEICO/agm15': '伯克希尔股东会，2015 年', 'GEICO/agm25': '伯克希尔股东会，2025 年', 'GEICO/agm25b': '伯克希尔股东会，2025 年', '台积电/c_bh2025_stage': '伯克希尔股东会，2025 年', '台积电/c_bh2025': '伯克希尔股东会，2025 年',
+       '精密铸件/c_kiewit': '伯克希尔总部所在的大楼，奥马哈', 'abel_h': '格雷格·阿贝尔', 'abel_v': '格雷格·阿贝尔', 'buffett10_h': '巴菲特，2010 年', 'buffett10_v': '巴菲特，2010 年', '巴菲特与苹果/omaha_2026': '奥马哈，2026 年 8 月', '巴菲特与苹果/omaha_river': '奥马哈', '巴菲特与苹果/kiewit': '伯克希尔总部所在的大楼，奥马哈', '巴菲特与可口可乐/coke_ad_1890s': '可口可乐广告，1890 年代', 'BNSF/c_munger': '芒格，2010 年', 'GEICO/geico_hq': 'GEICO 总部，2014 年摄', 'GEICO/amex1958': '美国运通柜台，1958 年', 'GEICO/coke': '可口可乐', '穆迪/c_7wtc': '穆迪总部所在的大楼，纽约',
+       '巴菲特与苹果/apple_5th': '苹果第五大道店，纽约', '巴菲特与苹果/apple_park_aerial': '苹果总部', '巴菲特与苹果/apple_park_dusk': '苹果总部', '巴菲特与苹果/coke_bottles': '可口可乐', '台积电/c_fab18': '台积电晶圆厂，台南'}
+DVC = dict(span='2024 年 4 月', tow='2024 年 5 月', lift='2024 年 6 月', lift2='2024 年 6 月', pier='2024 年 6 月', frame='2024 年 6 月', far='2024 年 6 月')
+def cap(r):
+    if r.startswith('i:'): return '' if r.startswith('i:doc_') else CAP[r[2:]] if r[2:] in CAP else ''
+    if '/dv_' in r: return '巴尔的摩大桥清障，' + DVC[re.search(r'dv_(\w+)\.', r)[1]]
+    y = re.search(r'(1[89]\d)\d', FILMS.get(r.split('@')[0], ('', ''))[1])
+    if r.startswith('andrew'): return '安德鲁飓风过后，1992 年'
+    if y: return f'资料影像，{y[1]}0 年代'
+    if re.search(r'GEICO/work_clips/(selling)', r): return '资料影像，1950 年代'
+    if '穆迪/work_clips/cx' in r: return '资料影像，1940 年代'
+    if '穆迪/work_clips/ny' in r: return '资料影像，纽约证券交易所'
+    if 'BNSF/work_clips' in r: return '铁路资料影像'
+    return ''
+CAPS = []
+for a, b, r, o in SH:
+    s = '' if o.get('bl') and not r.startswith('i:') else cap(r)
+    if s and CAPS and CAPS[-1][2] == s and a - CAPS[-1][1] < .05: CAPS[-1][1] = b
+    else: CAPS.append([a, b, s])
+CAPS = [c for c in CAPS if c[2] and c[1] - c[0] > 1.5]
+
+# ---------------------------------------------------------------- 字幕：逐短语，一行放不下才分两行
+P0 = '，。；：？！'
+def _parts(s):
+    out, cur = [], ''
+    for x in re.split('([' + P0 + '])', s):
+        if not x: continue
+        if x in P0: out.append((cur + (x if x in '？！' else ''), x)); cur = ''
+        else: cur += x
+    if cur: out.append((cur, ''))
+    return [q for q in out if q[0].strip()]
+def _split2(txt, say):
+    """按屏幕文字决定短语怎么并，读音文字跟着同样分组（数字写法不同，长短会变）"""
+    A, B = _parts(txt), _parts(say); assert len(A) == len(B), (A, B); m = []
+    for (x, p), (y, _) in zip(A, B):
+        if m and ((len(m[-1][0].strip('“”')) < 5 and m[-1][1] not in '。？！') or (len(x.strip('“”')) < 5 and p in '。？！' and m[-1][1] not in '。？！')): m[-1] = [m[-1][0] + ' ' + x, p, m[-1][2] + ' ' + y]
+        else: m.append([x, p, y])
+    return [q[0] for q in m], [q[2] for q in m]
+SSZ, SW = HV(56, 50), HV(980, 1560)
+SUBS = []
+for g in TL['segs']:
+    i = g['id']
+    if i.startswith('sot'): continue
+    tc, sc = _split2(TXT[i], _SAY[i]); pos, st = 0, []
+    for c in sc: k = _SAY[i].find(c.split(' ')[0].rstrip('？！'), pos); k = pos if k < 0 else k; st.append(next((S(i) + tt for idx, tt in g['ct'] if idx >= k), S(i))); pos = k + len(c)
+    en = st[1:] + [E(i)]
+    for j, (x, u, v) in enumerate(zip(tc, st, en)):
+        last = j == len(tc) - 1; SUBS.append((u - (.05 if j == 0 else 0), v + (.22 if last else 0), x))
+def subtitles(cv, t):
+    cv.tag = 'sub'
+    for u, v, s in SUBS:
+        if u <= t < v:
+            a = cl(min((t - u) / .10, (v - t) / .08)); L = wrap_zh(s, 'sans_bold', SSZ, SW); y = HV(1562, 986) - (HV(0, 34) if len(L) > 1 else 0)
+            for j, l in enumerate(L): cv.text(l, W / 2, y + j * SSZ * 1.32, SSZ, 'sans_bold', WHITE, a, stroke=3, shadow=.9)
+            break
+
+# ---------------------------------------------------------------- 章名、片名、片尾
+CHN = ['一张大保单', '不赔钱的生意', '抢不走的生意', '中间人替谁干活', '三家变两家？', '五年以后', '带走什么']
+def chapter(cv, t):
+    cv.tag = 'chap'
+    for j, s in enumerate(CHN):
+        a = CH[f'ch{j + 1}'][0]; b = a + 2.05; e = CH[f'ch{j + 2}'][0] if j < 6 else S('p1')
+        if a - .1 < t < b + .15:
+            k = on(t, a, .6); q = env(t, a - .1, b + .15, .3, .3); cx, y = W / 2, HV(800, 500); z = fit(s, 'serif_black', HV(100, 118), HV(940, 1500)); w = tw(s, 'serif_black', z)
+            cv.text(s, cx, y + 14 * (1 - k), z, 'serif_black', CREAM, q * k); cv.box(cx - w / 2 * k, y + z * .95, cx + w / 2 * k, y + z * .95 + 4, GOLD, q); cv.text('第' + '一二三四五六七'[j] + '章', cx, y - z * 1.15, HV(42, 42), 'sans_med', GOLD2, q * k, tr=.3)
+        elif b + .15 <= t < e - .1:
+            q = env(t, b + .15, e - .1, .4, .3); x, y = HV(60, 70), HV(120, 66); cv.box(x, y - 20, x + 5, y + 20, GOLD, q * .95); cv.text(s, x + 20, y, HV(36, 32), 'sans_bold', CREAM, q * .92, 'l')
+def title(cv, t):
+    a, b = CH['title']
+    if not a - .1 < t < b + .1: return
+    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.42 * q); cx, y = W / 2, HV(720, 460); k = on(t, a, .5); z = HV(134, 210)
+    cv.text('离不开的中间人', cx, y, z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03); w = HV(420, 560) * on(t, a + .25, .6); cv.box(cx - w, y + z * .72, cx + w, y + z * .72 + 4, GOLD, q); cv.text('伯克希尔与怡安', cx, y + z * .72 + HV(90, 84), HV(72, 72), 'serif_semi', CREAM, q * on(t, a + .35, .5))
+_logo = None
+def ending(cv, t):
+    global _logo
+    a = CH['end'][0] + 2.0
+    if t < a: return
+    cv.tag = 'end'; k = on(t, a, .8); q = 1.0; cx, y = W / 2, HV(760, 440); z = HV(300, 280)
+    if _logo is None:
+        g = Image.open('../brand/logo_baman.png').convert('RGBA').resize((z, z), Image.LANCZOS); g = np.asarray(g); _logo = (g[..., :3], g[..., 3])
+    if cv.im is not None:
+        r = z; gl = np.zeros((3 * r, 3 * r), np.uint8); cv2.circle(gl, (3 * r // 2, 3 * r // 2), int(r * .5), 255, -1); gl = cv2.GaussianBlur(cv2.resize(gl, None, fx=.25, fy=.25), (0, 0), r * .06); gl = cv2.resize(gl, (3 * r, 3 * r)); cv.paint(cx - 1.5 * r, y - 1.5 * r, gl, (70, 120, 190), .30 * k)
+        cv.paint(cx - z / 2, y - z / 2, _logo[1], _logo[0], k)
+    k2 = on(t, a + .5, .8); cv.text('巴芒价值', cx, y + z * .5 + HV(120, 110), HV(130, 124), 'serif_black', GOLD2, k2, tr=.08); cv.text('BUFFETT · MUNGER', cx, y + z * .5 + HV(232, 214), HV(44, 42), 'sans_med', CREAM, k2 * .9, tr=.22)
+    k3 = on(t, a + 1.1, .8); ly = y + z * .5 + HV(306, 278); w = HV(300, 300) * k3; cv.box(cx - w, ly, cx + w, ly + 2, GOLD, k3 * .9)
+    gold_line(cv, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', cx, ly + HV(66, 58), HV(40, 38), on(t, a + 1.4, .6), t - a - 2.5)
+_gl = {}
+def gold_line(cv, s, x, y, sz, a, ts):
+    """片尾关注语：品牌金竖向渐变，ts 秒起扫过一次 1.4 秒流光（与各期片尾同一句、同一质感）"""
+    if a <= .004: return
+    cv.text(s, x, y, sz, 'serif_semi', GOLD2, a, tr=.04)                # 登记版式、铺阴影
+    if cv.im is None: return
+    m, _, p, base = _sprite(s, 'serif_semi', sz, .04, 0, .8)
+    if s not in _gl:
+        r = np.nonzero(m.max(1) > 8)[0]; u = np.clip((np.arange(m.shape[0]) - r[0]) / (r[-1] - r[0]), 0, 1)
+        _gl[s] = np.repeat(np.stack([np.interp(u, [q[0] for q in GOLD_STOPS], [q[1][c] for q in GOLD_STOPS]) for c in range(3)], 1)[:, None], m.shape[1], 1).astype(np.float32)
+    col = _gl[s]; u = ts / 1.4
+    if 0 <= u <= 1:
+        xs = np.arange(m.shape[1])[None] + np.arange(m.shape[0])[:, None] * .6; col = np.clip(col + np.exp(-((xs - (-60 + eio(u) * (m.shape[1] + 120))) / 30) ** 2)[..., None] * 150, 0, 255)
+    cv.paint(x - tw(s, 'serif_semi', sz, .04) / 2 - p, y + sz * .36 - base, m, col, a)
+# 正片中途的关注条：一句话说完时浮出，避开引语卡、图表、章节卡；最后一次多带一行品牌语
+FOLLOWS = [E(k) for k in ('c1g', 'c2i', 'c4b', 'c6d')]; _lg = None
+def follow_pill(cv, t):
+    global _lg
+    for j, t0 in enumerate(FOLLOWS):
+        if not t0 < t < t0 + 4.5: continue
+        cv.tag = 'pill'; q = env(t, t0, t0 + 4.5, .4, .4); last = j == len(FOLLOWS) - 1; z = 52; z1, z2 = HV(34, 32), HV(26, 24)
+        s1, s2 = '关注 @巴芒价值', '传承大师智慧，领悟投资真谛'; w = 22 + z + 16 + max(tw(s1, 'sans_bold', z1), tw(s2, 'sans_med', z2) if last else 0) + 34; h = 104 if last else 80
+        x1 = W - HV(44, 44); x0 = x1 - w; y = HV(1838, 830) + 16 * (1 - eo((t - t0) / .4)); x = x0 + 22 + z + 16
+        cv.box(x0, y - h / 2, x1, y + h / 2, (8, 9, 15), q * .82, r=h // 2); cv.frame(x0, y - h / 2, x1, y + h / 2, GOLD, q * .6, r=h // 2 - 1)
+        if _lg is None: g = np.asarray(Image.open('../brand/logo_baman.png').convert('RGBA').resize((z, z), Image.LANCZOS)); _lg = (g[..., :3], g[..., 3])
+        cv.paint(x0 + 22, y - z / 2, _lg[1], _lg[0], q)
+        cv.text(s1, x, y - (19 if last else 0), z1, 'sans_bold', WHITE, q, 'l', shadow=0)
+        if last: cv.text(s2, x, y + 25, z2, 'sans_med', GOLD2, q, 'l', shadow=0)
+HUD = Hud(scale=1, frame_w=W)
+if not HZ: HUD.y0 += 58
+
+# ---------------------------------------------------------------- 合成
+OVS = sorted(scenes.OV, key=lambda o: o['t0'])
+for o in OVS:                                        # 文件原页的标亮和引语只属于那一页：切镜头前退完，不浮到下一个画面上
+    if o['name'] in ('文件', '引语'): o['t1'] = min([o['t1']] + [b for a, b, r, _ in SH if (o['name'] == '引语' or r.startswith('i:doc_')) and a - .2 < o['t0'] < b]); o['fo'] = .2
+SCR = {'low': (.86, .0), 'mid': (.92, .22), 'full': (.80, .44), 'left': (.97, .22), 'doc': (0, 0)}
+def compose(cv, t):
+    end = t >= CH['end'][0] + 1.7
+    act = [(o, env(t, o['t0'], o['t1'], o['fi'], o['fo'])) for o in OVS if o['t0'] < t < o['t1']]
+    # 常驻压暗：竖版画面底边化入黑色字幕区；横版字幕带
+    if HZ: cv.grad(0, 760, W, 1080, 0, .80); cv.grad(0, 0, W, 230, .74, 0)
+    else: cv.grad(0, 1130, W, 1471, 0, 1.0); cv.grad(0, 0, W, 330, .80, 0)
+    low_, dim_ = 0, 0
+    for o, a in act: l, d = SCR[o['scr']]; low_, dim_ = max(low_, l * a), max(dim_, d * a)
+    if dim_: cv.dim(dim_, 0, PIC_H)
+    if low_:
+        if HZ: cv.grad(0, 0, 1500, H, low_, 0, vert=False); cv.grad(0, 430, W, 1080, 0, low_ * .55)
+        else: cv.grad(0, 760 if act[0][0]['scr'] == 'left' else 620, W, 1030 if act[0][0]['scr'] == 'left' else 1290, 0, low_ * .92); _k = low_ * .92; cv.dim(_k * _k * (3 - 2 * _k), 1030 if act[0][0]['scr'] == 'left' else 1290, PIC_H)
+    if end: cv.dim(eio((t - CH['end'][0] - 1.7) / .7))
+    for o, a in act: cv.tag = 'ov:' + o['name']; o['fn'](cv, t, a)
+    cv.tag = 'src'
+    for o, a in act:
+        if o['src']:
+            q = a * on(t, o['t0'] + .3, .4)
+            cv.text(o['src'], HV(W / 2, W - 60), HV(1704, 1046), fit(o['src'], 'sans_med', HV(28, 24), HV(960, 900)), 'sans_med', GREY, q * .95, HV('m', 'r'), shadow=.6)
+    if not end:
+        cv.tag = 'cap'
+        for a, b, s in CAPS:
+            if a < t < b: cv.text(s, HV(W / 2, 70), HV(1758, 1046), HV(26, 24), 'sans_med', GREY, env(t, a, b, .2, .15) * .75, HV('m', 'l'), shadow=.6)
+    title(cv, t); chapter(cv, t); subtitles(cv, t); follow_pill(cv, t); ending(cv, t)
+def render(i):
+    t = i / FPS; im = np.empty((H, W, 3), np.uint8); im[:] = BG; backdrop(im, i); cv = Canvas(im); compose(cv, t)
+    if t < .5: cv.dim(1 - eio(t / .5))
+    x0, y0, x1, y1 = W - 420, 0, W, HV(260, 200); q = im[y0:y1, x0:x1].astype(np.float32) / 255; full = HUD.x0; HUD.x0 -= x0
+    try: HUD.draw(q, t, 1 - cl((t - CH['end'][0] - 1.7) / .5))
+    finally: HUD.x0 = full
+    im[y0:y1, x0:x1] = (q.clip(0, 1) * 255 + .5).astype(np.uint8)
+    if t > TOTAL - 1.0: cv.dim(eio((t - TOTAL + 1.0) / .9))
+    return im
+
+if __name__ == '__main__':
+    mode = sys.argv[2]
+    if mode == 'frame':
+        for k in sys.argv[3].split(','):
+            i = int(round(float(k.rstrip('s')) * FPS)) if k.endswith('s') else int(k); cv2.imwrite(sys.argv[4].replace('#', k), render(min(i, NF - 1))[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 90])
+    elif mode == 'speeds':
+        for a, b, r, o in SH:
+            if not r.startswith('i:'):
+                s = Shot(a, b, r, o)
+                if s.sp < .8: print(f'{o["id"]} {r} {b - a:.1f}s ×{s.sp:.2f}' + ('（虚化底图）' if o.get('bl') else ''))
+    elif mode == 'chunk':
+        a, b, path = int(sys.argv[3]), min(int(sys.argv[4]), NF), sys.argv[5]
+        pv = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', '-g', '60', '-threads', '1', path], stdin=subprocess.PIPE)
+        for i in range(a, b):
+            pv.stdin.write(render(i).tobytes())
+            if (i - a) % 150 == 0: print(path, i, flush=True)
+        pv.stdin.close(); sys.exit(pv.wait())

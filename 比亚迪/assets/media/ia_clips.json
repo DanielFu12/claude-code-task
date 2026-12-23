@@ -1,0 +1,482 @@
+{
+ "voa_lux": {
+  "id": "33540",
+  "file": "33540.mp4",
+  "title": "Automakers Capitalize on Chinese Appetite for Luxury Cars",
+  "creator": "Voice of America News",
+  "year": "2013",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33540"
+ },
+ "voa_bus": {
+  "id": "33709",
+  "file": "33709.mp4",
+  "title": "Chinese Electric Bus Company Charges into US",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33709"
+ },
+ "voa_carpool": {
+  "id": "33639",
+  "file": "33639.mp4",
+  "title": "Beijing Rolls Out Carpool Campaign",
+  "creator": "Voice of America News",
+  "year": "2013",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33639"
+ },
+ "voa_newyear": {
+  "id": "33698",
+  "file": "33698.mp4",
+  "title": "Chinese Try Carpooling During Busy New Year Holiday",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33698"
+ },
+ "voa_argonne": {
+  "id": "33749",
+  "file": "33749.mp4",
+  "title": "Chicago’s Argonne Lab Developing Battery of the Future",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33749"
+ },
+ "voa_detroit": {
+  "id": "33635",
+  "file": "33635.mp4",
+  "title": "Detroit’s Financial Slide Linked to Exodus of Auto Industry",
+  "creator": "Voice of America News",
+  "year": "2013",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33635"
+ },
+ "voa_combust": {
+  "id": "combustionautomobile",
+  "file": "combustionautomobile_1080p.mp4",
+  "title": "Researchers Working for the End of the Internal Combustion Automobile",
+  "creator": "VOA News",
+  "year": "2017",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/combustionautomobile"
+ },
+ "voa_nyshow18": {
+  "id": "newyorkinternationalautoshow02",
+  "file": "newyorkinternationalautoshow02_1080p.mp4",
+  "title": "NY Auto Show Features Electric, Self-Driving Cars",
+  "creator": "VOA News",
+  "year": "2018",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/newyorkinternationalautoshow02"
+ },
+ "voa_nyshow": {
+  "id": "33770",
+  "file": "33770.mp4",
+  "title": "At NY Auto Show Electric Cars Coming On Strong",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33770"
+ },
+ "voa_det14": {
+  "id": "33695",
+  "file": "33695.mp4",
+  "title": "Detroit Showcases Dramatic Turnaround at Auto Show",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33695"
+ },
+ "voa_fuyao": {
+  "id": "39105",
+  "file": "39105_1080p.mp4",
+  "title": "Chinese Investor Faces Union Organizers in Ohio",
+  "creator": "VOA News",
+  "year": "2017",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/39105"
+ },
+ "voa_solar": {
+  "id": "vehiclessolar",
+  "file": "vehiclessolar_1080p.mp4",
+  "title": "Vehicles Powered By Solar, Electric Moving Into the Market",
+  "creator": "Voice of America News",
+  "year": "2017",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/vehiclessolar"
+ },
+ "voa_ev": {
+  "id": "39047",
+  "file": "39047_1080p.mp4",
+  "title": "Electric Vehicles Poised for Mainstream, Experts Say",
+  "creator": "Voice of America News",
+  "year": "2017",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/39047"
+ },
+ "voa_paymin": {
+  "id": "paybyminute",
+  "file": "paybyminute.mp4",
+  "title": "Pay-by-Minute Electric Cars",
+  "creator": "Voice of America News",
+  "year": "2017",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/paybyminute"
+ },
+ "pd_china72": {
+  "id": "KevinMurphyChina1972AVisualMemoir_0",
+  "file": "China__1972__A_Visual_Memoir_of_the_Peoples_Republic.AVI",
+  "title": "China 1972: A Visual Memoir of the People's Republic",
+  "creator": "Kevin Murphy",
+  "year": [
+   "1972",
+   "2006"
+  ],
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/KevinMurphyChina1972AVisualMemoir_0"
+ },
+ "pd_ford": {
+  "id": "HenryFor1962",
+  "file": "HenryFor1962.mp4",
+  "title": "Henry Ford's Mirror of America (Part I)",
+  "creator": "U.S. National Archives and Records Service",
+  "year": "1962",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/HenryFor1962"
+ },
+ "nw_cre": {
+  "id": "youtube-4YVabBn_gnk",
+  "file": "Shenzhen_Creality3D_s_New_Factory_Tour_Moza_Mini_Mi_Gimbal_Review-4YVabBn_gnk.mkv",
+  "title": "Shenzhen Creality3D's New Factory Tour & Moza Mini Mi Gimbal Review",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2018",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-4YVabBn_gnk"
+ },
+ "pd_edison": {
+  "id": "loc-film-00694187-a-day-with-thomas-a-edison",
+  "file": "00826721.mp4",
+  "title": "A day with Thomas A. Edison",
+  "creator": "United States. Library of Congress",
+  "year": "1922",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/loc-film-00694187-a-day-with-thomas-a-edison"
+ },
+ "nw_alley": {
+  "id": "youtube-HOZUBk4ETO0",
+  "file": "Shenzhen_Electronics_Markets-_Back_Alley_Walking_Tour-HOZUBk4ETO0.mkv",
+  "title": "Shenzhen Electronics Markets- Back Alley Walking Tour",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2017",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-HOZUBk4ETO0"
+ },
+ "nw_weld": {
+  "id": "youtube-OOCtksrr8QE",
+  "file": "No_need_for_goggles-_he_s_got_oil_paper_welding_in_my_neighborhood_in_Shenzhen-OOCtksrr8QE.mkv",
+  "title": "No need for goggles- he's got oil paper (welding in my neighborhood in Shenzhen)",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2019",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-OOCtksrr8QE"
+ },
+ "nw_haul": {
+  "id": "youtube-JOfpG37WCLk",
+  "file": "Shenzhen_Electronics_Market_Haul-JOfpG37WCLk.mp4",
+  "title": "Shenzhen Electronics Market Haul!",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2019",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-JOfpG37WCLk"
+ },
+ "nw_ebike": {
+  "id": "youtube-tfUA9wFV86o",
+  "file": "tfUA9wFV86o.webm",
+  "title": "Himo H1 Micro E-Bike- Test Drive at the World's Largest Electronics Market!",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2021",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-tfUA9wFV86o"
+ },
+ "nw_hqb360": {
+  "id": "youtube-y5AlFZYDmE4",
+  "file": "Shenzhen_360_-_Walk_down_the_newly_reopened_Huaqiangbei_electronics_street-y5AlFZYDmE4.mp4",
+  "title": "Shenzhen 360º: Walk down the newly reopened Huaqiangbei (electronics street)",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2017",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-y5AlFZYDmE4"
+ },
+ "nw_food": {
+  "id": "youtube-20sr17ULVVU",
+  "file": "Chinese_Food_Street_Test_of_the_Moza_AirCross_Gimbal-20sr17ULVVU.mkv",
+  "title": "Chinese Food Street Test of the Moza AirCross Gimbal",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2018",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-20sr17ULVVU"
+ },
+ "nw_depu": {
+  "id": "youtube-XF75c6396wU",
+  "file": "Shenzhen_360_-_Depu_Industrial_Market-XF75c6396wU.mp4",
+  "title": "Shenzhen 360º: Depu Industrial Market",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2016",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-XF75c6396wU"
+ },
+ "pd_hpark": {
+  "id": "highland_park_ford_plant",
+  "file": "highland_park_ford_plant.mpeg",
+  "title": "Highland Park Ford Plant",
+  "creator": "",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/highland_park_ford_plant"
+ },
+ "nw_cr10": {
+  "id": "youtube-gPKpHBZ5yqY",
+  "file": "CR-10_Factory_Tour-gPKpHBZ5yqY.mkv",
+  "title": "CR-10 Factory Tour!",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2017",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-gPKpHBZ5yqY"
+ },
+ "nw_pcb360": {
+  "id": "youtube-lvcP1cMUcVQ",
+  "file": "lvcP1cMUcVQ.ia.mp4",
+  "title": "Chinese PCB Factory in 360º VR! Courtesy JLCPCB",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2020",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-lvcP1cMUcVQ"
+ },
+ "pd_barefoot": {
+  "id": "gov.archives.arc.46549",
+  "file": "gov.archives.arc.46549.ogv",
+  "title": "THE BAREFOOT DOCTORS OF RURAL CHINA",
+  "creator": "National Archives and Records Administration",
+  "year": "1975",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/gov.archives.arc.46549"
+ },
+ "nw_seg3": {
+  "id": "youtube-jH1VcqVgGRE",
+  "file": "Shenzhen_360_-_HQB_Electronics_Markets_SEG_3rd_Floor-jH1VcqVgGRE.mp4",
+  "title": "Shenzhen 360º: HQB Electronics Markets, SEG 3rd Floor",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2016",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-jH1VcqVgGRE"
+ },
+ "by_yuan": {
+  "id": "youtube-XtSfwrss1e8",
+  "file": "XtSfwrss1e8.mp4",
+  "title": "BYD YUAN PLUS EV ⚡ Un sofisticado SUV compacto eléctrico 🔋 Prueba - Reseña (4K)",
+  "creator": "Autosdeprimera",
+  "year": "2022",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-XtSfwrss1e8"
+ },
+ "nw_cnc360": {
+  "id": "youtube-_VdBFibh0EI",
+  "file": "_VdBFibh0EI.mp4",
+  "title": "China Machine Tool Expo Pt.1- Giant CNC Machines! 360ºVR",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2020",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-_VdBFibh0EI"
+ },
+ "by_u8turn": {
+  "id": "youtube-b4kD_PdZVz8",
+  "file": "b4kD_PdZVz8.webm",
+  "title": "#YANGWANG U8 U-turn in place #BYD #YANGWANG",
+  "creator": "311AUTO",
+  "year": "2024",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-b4kD_PdZVz8"
+ },
+ "by_rever": {
+  "id": "youtube-KhxZZnrzEX0",
+  "file": "KhxZZnrzEX0.mp4",
+  "title": "BYD x Rêver Automotive เข้ามาเปิดแบรนด์ในไทยอย่างเป็นทางการแล้ว!",
+  "creator": "iMoD Official",
+  "year": "2022",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-KhxZZnrzEX0"
+ },
+ "nw_jlc": {
+  "id": "youtube-r5hrP5iMTmM",
+  "file": "Hardware_Manufacturing_LED_Rings_Pt.2-_A_Visit_to_JLCPCB-r5hrP5iMTmM.mp4",
+  "title": "Hardware Manufacturing, LED Rings Pt.2- A Visit to JLCPCB!",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2019",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-r5hrP5iMTmM"
+ },
+ "nw_hqb": {
+  "id": "youtube-voDulww5Cg4",
+  "file": "voDulww5Cg4.mkv",
+  "title": "IdolCam vs Osmo Pocket- Part 1, Shenzhen Electronic Markets at Huaqiangbei",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2020",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-voDulww5Cg4"
+ },
+ "by_dolphin": {
+  "id": "youtube-C6V7XNJE_Xs",
+  "file": "C6V7XNJE_Xs.webm",
+  "title": "Byd Dolphin EV",
+  "creator": "Sport cars 88",
+  "year": "2022",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-C6V7XNJE_Xs"
+ },
+ "by_dmo": {
+  "id": "youtube-bKmHSde5TJI",
+  "file": "bKmHSde5TJI.mkv",
+  "title": "The new DMO platform from BYD",
+  "creator": "CN Auto Explained",
+  "year": "2023",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-bKmHSde5TJI"
+ },
+ "nw_test": {
+  "id": "youtube-ROUyqHh-rkQ",
+  "file": "ROUyqHh-rkQ.webm",
+  "title": "Shenzhen Lockdown and Mass Testing!",
+  "creator": "Naomi 'SexyCyborg' Wu",
+  "year": "2022",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-ROUyqHh-rkQ"
+ },
+ "by_atto": {
+  "id": "youtube-gxuZIn2RMtg",
+  "file": "gxuZIn2RMtg.webm",
+  "title": "BYD ATTO 3 Test Drive @Wanlopmahakaew",
+  "creator": "Wanlop Mahakaew",
+  "year": "2022",
+  "license": "https://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/youtube-gxuZIn2RMtg"
+ },
+ "tl_city": {
+  "id": "pexels-amit-1654216-1920x1080-30fps",
+  "file": "pexels-amit-1654216-1920x1080-30fps.mp4",
+  "title": "City Night - timelapse",
+  "creator": "Amit",
+  "year": "",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://archive.org/details/pexels-amit-1654216-1920x1080-30fps"
+ },
+ "tl_gz": {
+  "id": "Flickr-38242362556",
+  "file": "On_Top_of_Guangzhou-38242362556.mp4",
+  "title": "On Top of Guangzhou",
+  "creator": "https://www.flickr.com/photos/44251652@N08/",
+  "year": "2017",
+  "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "url": "https://archive.org/details/Flickr-38242362556"
+ },
+ "tl_ru": {
+  "id": "Mrtimelapsehero-RussianTimelapseVideos",
+  "file": "Mrtimelapsehero_yt__autumnSunset-720p___cc-by-sa.mp4",
+  "title": "MrTimelapseHero - Russian Timelapse Videos",
+  "creator": "MrTimelapseHero",
+  "year": "2015",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/Mrtimelapsehero-RussianTimelapseVideos"
+ },
+ "bf_nyc": {
+  "id": "NycTrafficTimeLapse",
+  "file": "NycTrafficH264.mp4",
+  "title": "NYC Traffic Time Lapse (Free to Use HD Stock Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/NycTrafficTimeLapse"
+ },
+ "bf_typ2": {
+  "id": "TypewriterCloseUp-RegularSpeed",
+  "file": "Regular Speed H264.mp4",
+  "title": "Typewriter Close Up - Regular Speed (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/TypewriterCloseUp-RegularSpeed"
+ },
+ "voa_belt": {
+  "id": "39720",
+  "file": "39720.mp4",
+  "title": "Britain Buys Into China's 'One Belt' Initiative, but Washington Offers Warning",
+  "creator": "VOA News",
+  "year": "2018",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/39720"
+ },
+ "bf_nyc2": {
+  "id": "NycTrafficTimeLapse2",
+  "file": "NycTraffic2H264.mp4",
+  "title": "NYC Traffic Time Lapse 2",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/NycTrafficTimeLapse2"
+ },
+ "voa_belt2": {
+  "id": "39083",
+  "file": "39083.mp4",
+  "title": "China to Spend Billions More on 'One Belt' Initiative; Campaigners Want Focus on Poverty",
+  "creator": "Voice of America News",
+  "year": "2017",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/39083"
+ },
+ "bf_day": {
+  "id": "DaytimeTrafficTimeLapse",
+  "file": "Daytime Traffic PhotoJPEG.mov",
+  "title": "Daytime Traffic Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/DaytimeTrafficTimeLapse"
+ },
+ "bf_traf": {
+  "id": "TrafficTimeLapse",
+  "file": "TrafficTimeLapse.mp4",
+  "title": "Traffic Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/TrafficTimeLapse"
+ },
+ "bf_night": {
+  "id": "NightTrafficTimeLapse",
+  "file": "NightTrafficPhotojpeg.mov",
+  "title": "Night Traffic Time Lapse (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/NightTrafficTimeLapse"
+ },
+ "bf_typ3": {
+  "id": "Typewriter-SlowMotionSideShot",
+  "file": "Slow Motion Side H264.mp4",
+  "title": "Typewriter - Slow Motion Side Shot (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/Typewriter-SlowMotionSideShot"
+ },
+ "bf_circ": {
+  "id": "CircuitBoardroyaltyFreeStockVideo",
+  "file": "CircuitBoardFinal.mp4",
+  "title": "Circuit Board (Royalty Free Stock Video)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/CircuitBoardroyaltyFreeStockVideo"
+ }
+}
