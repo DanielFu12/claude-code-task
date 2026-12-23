@@ -35,14 +35,20 @@ def _tmask(s, fx, fy):
 
 @functools.lru_cache(4)
 def _tframe(nm, i):
-    d = os.path.join(R3, nm); im = cv2.imread(os.path.join(d, '%05d.jpg' % i)); 
+    d = os.path.join(R3, nm); pv = os.environ.get('R3P')      # R3P：低清预览帧目录（每 15 帧一张），正片没渲完时先看构图
+    if pv and nm not in PVOK: d = os.path.join(pv, nm); i = i // 15 * 15
+    im = cv2.imread(os.path.join(d, '%05d.jpg' % i))
     return None if im is None else im[..., ::-1].astype(np.float32) / 255
 
 
 @functools.lru_cache(32)
 def _tedge(nm):
     """镜头首帧左右两边的颜色（竖直方向抹匀）：用来把墙和桌面向画面外延伸，看不出方图的边"""
-    f = _tframe(nm, 0); b = lambda c: cv2.GaussianBlur(np.ascontiguousarray(c.mean(1, keepdims=True)), (0, 0), 1.0, sigmaY=5.0); return b(f[:, 4:40]), b(f[:, -40:-4])
+    f = _tframe(nm, 0); r = np.percentile(f, 12, axis=1)[:, None]; k = f.shape[1] / 864.0; out = []      # r：每一行墙 / 桌面的颜色（积木比它亮）
+    for c in (f[:, int(4 * k):int(40 * k)], f[:, int(-40 * k):int(-4 * k)]):
+        e = c.mean(1, keepdims=True); bad = (e.sum(2) > 1.7 * r.sum(2) + 0.02).astype(np.float32); bad = np.clip(cv2.dilate(bad, np.ones((int(41 * k) | 1, 1), np.uint8)), 0, 1)
+        bad = cv2.GaussianBlur(bad, (0, 0), 1.0, sigmaY=max(1.0, 10 * k)).reshape(-1, 1, 1); e = e * (1 - bad) + r * bad; out.append(cv2.GaussianBlur(np.ascontiguousarray(e), (0, 0), 1.0, sigmaY=max(1.0, 5 * k)))
+    return out
 
 
 @functools.lru_cache(2)
@@ -56,16 +62,17 @@ def _text(nm, y0, s1, xm, g):
     return (c[0] * (1 - u) + c[1] * u) * g * _tvig(0)
 
 
-_TN = {}; MISS = set()
+_TN = {}; MISS = set(); PVOK = set(os.environ.get('R3OK', '').split())
 def tower(cv, t, nm, base, a=1.0, x=None, y=None, s=None, dx=0.0, zoom=(1.0, 1.04), dur=None, gain=1.14):
     """把三维镜头 nm 贴进画面：base 是该镜头 t=0 对应的全片时刻；(x, y) 方图中心，s 边长"""
     if a <= 0.003: return
     if nm not in _TN: _TN[nm] = len(os.listdir(os.path.join(R3, nm))) if os.path.isdir(os.path.join(R3, nm)) else 0
     n = _TN[nm]
+    if os.environ.get('R3P') and nm not in PVOK: n = 15 * len(os.listdir(os.path.join(os.environ['R3P'], nm)))
     if not n: MISS.add(nm); return
     i = int(clamp(round((t - base) * FPS), 0, n - 1)); f = _tframe(nm, i)
     if f is None: return
-    u = lin(t, base, base + (dur or n / FPS)); z = zoom[0] + (zoom[1] - zoom[0]) * u; s = s or P(1080, 1060); two = x is None; x = CX + dx if x is None else x; y = P(790, 640 if two else 560) if y is None else y
+    u = lin(t, base, base + (dur or n / FPS)); z = zoom[0] + (zoom[1] - zoom[0]) * u; two = x is None; s = s or P(1080, 1060 if two else 1000); x = CX + dx if two else x; y = P(790, 640 if two else 604) if y is None else y
     s1 = int(s * z); x0, y0 = int(round(x - s1 / 2)), int(round(y - s1 * 0.56)); cv *= 1 - a; cv += _text(nm, y0, s1, x, gain) * a
     im = cv2.resize(f, (s1, s1), interpolation=cv2.INTER_CUBIC if s1 > f.shape[0] else cv2.INTER_AREA) * gain; m = _tmask(s1, P(0.03, 0.12), P(0.10, 0.03)) * a; ax, ay, bx, by = max(0, x0), max(0, y0), min(W, x0 + s1), min(H, y0 + s1)
     if bx <= ax or by <= ay: return
@@ -300,7 +307,7 @@ def s_p7(cv, t, t0, t1):
 def s_p8(cv, t, t0, t1):
     m0 = WT('p8', '难看清') - 0.1
     if t < m0: shot(cv, t, 'phone_boy', t0, m0); low(cv, t, t0 + 0.15, '去问客户，就知道', '第一样：对客户真的更好'); return
-    tbg(cv, t); a = on(t, m0, 0.25); tower(cv, t, 'p8', t0, a, x=P(CX, 1390)); ks = [reveal(t, 'p8', w) for w in ('会碰到', '丢不丢', '谁会站')]
+    tbg(cv, t); a = on(t, m0, 0.25); tower(cv, t, 'p8', t0, a, x=P(CX, 1440)); ks = [reveal(t, 'p8', w) for w in ('会碰到', '丢不丢', '谁会站')]
     if VERT:
         label(cv, '三个问题，看它疼不疼', CX, 262, 56, WHITE, a, 'sans_black')
         for i in range(3): L_ = ks[i]; q = 1.0 if i == 2 else 1 - on(t, WT('p8', ('丢不丢', '谁会站')[i]) - 0.42, 0.2); qcard(cv, i, 90, 1180, 990, 1320, a * L_ * q, 1.0, 58)

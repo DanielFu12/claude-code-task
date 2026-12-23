@@ -1,5 +1,5 @@
 # 第 15 期分镜 · 04 谁会反对 + 05 楼下的快剪店
-def s_c1(cv, t, t0, t1): qtower(cv, t, t0, 2, 'c1', '谁会站', 'c1', '公司里，', '谁会反对？'); k = reveal(t, 'c1', '不是一个人'); label(cv, '一家公司，不是一个人', P(CX, 120 - 20), P(1290, 800), P(54, 52), GOLD, k, 'sans_black', P('c', 'l'))
+def s_c1(cv, t, t0, t1): qtower(cv, t, t0, 2, 'c1', '谁会站', 'c1', '公司里，', '谁会反对？', 640, 1080); k = reveal(t, 'c1', '不是一个人'); label(cv, '一家公司，不是一个人', P(CX, 120 - 20), P(1348, 800), P(54, 52), GOLD, k, 'sans_black', P('c', 'l'))
 
 
 def s_c2(cv, t, t0, t1):
@@ -81,8 +81,8 @@ def s_c9(cv, t, t0, t1):
 
 
 def s_c10(cv, t, t0, t1):
-    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'c10', t0, a, x=P(CX, 1370)); k1, k2 = reveal(t, 'c10', '谁的收入'), reveal(t, 'c10', '这个人')
-    if VERT: label(cv, '谁的收入会变少？', CX, 290, 72, WHITE, k1, 'sans_black'); label(cv, '他说话，管不管用？', CX, 396, 68, GOLD, k2, 'sans_black')
+    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'c10', t0, a, x=P(CX, 1330), y=P(694, 536), s=P(1240, 1000)); k1, k2 = reveal(t, 'c10', '谁的收入'), reveal(t, 'c10', '这个人')
+    if VERT: label(cv, '谁的收入会变少？', CX, 1160, 72, WHITE, k1, 'sans_black'); label(cv, '他说话，管不管用？', CX, 1290, 68, GOLD, k2, 'sans_black')
     else: label(cv, '谁的收入', 110 - 32, 340, 92, WHITE, k1, 'sans_black', 'l'); label(cv, '会变少？', 110 - 32, 460, 92, WHITE, k1, 'sans_black', 'l'); label(cv, '他说话，', 110 - 30, 640, 84, GOLD, k2, 'sans_black', 'l'); label(cv, '管不管用？', 110 - 30, 750, 84, GOLD, k2, 'sans_black', 'l')
 
 
@@ -112,8 +112,8 @@ def s_g3(cv, t, t0, t1):
         ys = P(1040, 690)
         for i, (s, w_, c) in enumerate((('办卡、烫染', '办卡和', GOLD), ('剪头发', '剪头发本身', MUTE))): k = reveal(t, 'g3', w_); x = P((330, 790), (800, 1330))[i]; hh = P((150, 96), (110, 74))[i]; ww = P((210, 180), (270, 220))[i]; card(cv, x - ww, ys - hh, x + ww, ys + hh, mix(c, INK, 0.86), 0.95 * k, c, r=24, w=3, glow=0.3); label(cv, s, x, ys - P(34, 26), P((68, 54), (68, 52))[i], WHITE, k, 'sans_black'); label(cv, '提成主要来自这里' if i == 0 else '提成不多', x, ys + P((60, 36), (50, 36))[i], P(38, 38), c, k, 'sans_bold')
         source(cv, '据凤凰网 2026 年 11 月报道，单一媒体来源', a); return
-    tbg(cv, t); a = on(t, m3, 0.25); tower(cv, t, 'g3', t0, a, x=P(CX, 1370)); k1, k2, k3 = reveal(t, 'g3', '剪头发是把'), reveal(t, 'g3', '才是塔底'), on(t, m4); q = xfade(t, WT('g3', '而快剪店') + 0.1, 0.36)
-    if VERT: label(cv, '剪头发：把客人请进门', CX, 272, 58, TEAL, k1 * q[0], 'sans_black'); label(cv, '办卡、烫染：才是塔底', CX, 372, 62, GOLD, k2 * q[0], 'sans_black'); label(cv, '快剪店的卖点，恰恰是', CX, 272, 58, WHITE, q[1], 'sans_black'); label(cv, '不办卡，不推销', CX, 378, 80, GOLD, k3, 'sans_black')
+    tbg(cv, t); a = on(t, m3, 0.25); tower(cv, t, 'g3', t0, a, x=P(CX, 1370), y=P(716, 604)); k1, k2, k3 = reveal(t, 'g3', '剪头发是把'), reveal(t, 'g3', '才是塔底'), on(t, m4); q = xfade(t, WT('g3', '而快剪店') + 0.1, 0.36)
+    if VERT: label(cv, '剪头发：把客人请进门', CX, 1172, 58, TEAL, k1 * q[0], 'sans_black'); label(cv, '办卡、烫染：才是塔底', CX, 1288, 62, GOLD, k2 * q[0], 'sans_black'); label(cv, '快剪店的卖点，恰恰是', CX, 1172, 58, WHITE, q[1], 'sans_black'); label(cv, '不办卡，不推销', CX, 1288, 80, GOLD, k3, 'sans_black')
     else: label(cv, '剪头发：', 88, 330, 60, TEAL, k1 * q[0], 'sans_black', 'l'); label(cv, '把客人请进门', 85, 415, 68, WHITE, k1 * q[0], 'sans_black', 'l'); label(cv, '办卡、烫染：', 88, 560, 60, GOLD, k2 * q[0], 'sans_black', 'l'); label(cv, '才是塔底', 85, 650, 72, WHITE, k2 * q[0], 'sans_black', 'l'); label(cv, '快剪店的卖点，恰恰是', 88, 380, 56, WHITE, q[1], 'sans_black', 'l'); label(cv, '不办卡，', 78, 510, 92, GOLD, k3, 'sans_black', 'l'); label(cv, '不推销', 78, 630, 92, GOLD, k3, 'sans_black', 'l')
 
 
@@ -157,7 +157,7 @@ def s_g7(cv, t, t0, t1):
     if t < m0: cut(cv, t, [(t0, 'cn_gd', dict(z=(1.10, 1.02))), (WT('g7', '却挡不住') - 0.1, 'qb_10', dict(z=(1.02, 1.12)))], m0); low(cv, t, t0 + 0.2, '挡得住对面的大店', te=WT('g7', '却挡不住') - 0.1); low(cv, t, WT('g7', '却挡不住') + 0.05, '挡不住隔壁的快剪', size=P(82, 104)); return
     if t < m1:
         tbg(cv, t); a = on(t, m0, 0.25); tower(cv, t, 'g7', t0, a, y=P(760, 560), s=P(1080, 1080), zoom=(1.0, 1.0)); q = xfade(t, WT('g7', '有媒体') + 0.1, 0.36); y = P(300, 140); label(cv, '桌子也是空的，不心疼' if VERT else '隔壁新来的，桌子也是空的，一点都不心疼', CX, y, P(66, 58), WHITE, a * q[0], 'sans_black'); k = on(t, WT('g7', '三万两千') - 0.2)
-        num(cv, CX, y + P(10, 14), '3.2 万', '家', q[1] * k, P(150, 120), pre='超过'); label(cv, '全国快剪连锁店 · 据媒体报道', P(CX, 1890), P(1290, 850), P(40, 30), MUTE, q[1], 'sans_bold', P('c', 'r')); return
+        num(cv, CX, P(1080, 800), '3.2 万', '家', q[1] * k, P(150, 120), pre='超过'); label(cv, '全国快剪连锁店 · 据媒体报道', CX, P(1216, 896), P(40, 34), MUTE, q[1], 'sans_bold'); return
     bgshot(cv, t, 'bar_tools', m1, t1, 0.24); a = on(t, m1, 0.2)
     for i, (s, w_, ic) in enumerate((('手艺', '手艺', 'content_cut'), ('位置', '位置', 'storefront'), ('成本', '成本', 'payments'))): k = reveal(t, 'g7', w_); x, y = P((CX, 470 + i * 270), (450 + i * 510, 470)); card(cv, x - P(330, 200), y - P(110, 190), x + P(330, 200), y + P(110, 190), mix(TEAL, INK, 0.90 - 0.04 * k), 0.95 * a, mix(MUTE, TEAL, k), r=26, w=3, glow=0.3 * k); icon(cv, ic, x - P(170, 0), y - P(0, 60), P(110, 130), WHITE, k); label(cv, s, x + P(80, 0), y + P(0, 90), P(84, 76), WHITE, k, 'sans_black')
 
