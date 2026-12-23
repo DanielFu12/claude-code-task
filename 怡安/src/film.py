@@ -2,12 +2,12 @@
 python3 src/film.py WORK frame 12.3s,45s out#.jpg | chunk a b out.mp4；ORIENT=v / h 两版各自渲染"""
 import re, sys
 from ov import *
-from kit import _SAY
+from kit import _SAY, _sprite
 import scenes
 from edit import cut_list
 from prep import FILMS
 from script import LINES
-from brand import Hud
+from brand import Hud, GOLD_STOPS
 NFRAMES = NF
 KIND = {l[0]: l for l in LINES}
 TXT = {l[0]: l[2] for l in LINES}
@@ -128,6 +128,36 @@ def ending(cv, t):
         r = z; gl = np.zeros((3 * r, 3 * r), np.uint8); cv2.circle(gl, (3 * r // 2, 3 * r // 2), int(r * .5), 255, -1); gl = cv2.GaussianBlur(cv2.resize(gl, None, fx=.25, fy=.25), (0, 0), r * .06); gl = cv2.resize(gl, (3 * r, 3 * r)); cv.paint(cx - 1.5 * r, y - 1.5 * r, gl, (70, 120, 190), .30 * k)
         cv.paint(cx - z / 2, y - z / 2, _logo[1], _logo[0], k)
     k2 = on(t, a + .5, .8); cv.text('巴芒价值', cx, y + z * .5 + HV(120, 110), HV(130, 124), 'serif_black', GOLD2, k2, tr=.08); cv.text('BUFFETT · MUNGER', cx, y + z * .5 + HV(232, 214), HV(44, 42), 'sans_med', CREAM, k2 * .9, tr=.22)
+    k3 = on(t, a + 1.1, .8); ly = y + z * .5 + HV(306, 278); w = HV(300, 300) * k3; cv.box(cx - w, ly, cx + w, ly + 2, GOLD, k3 * .9)
+    gold_line(cv, '关注「巴芒价值」，传承大师智慧，领悟投资真谛', cx, ly + HV(66, 58), HV(40, 38), on(t, a + 1.4, .6), t - a - 2.5)
+_gl = {}
+def gold_line(cv, s, x, y, sz, a, ts):
+    """片尾关注语：品牌金竖向渐变，ts 秒起扫过一次 1.4 秒流光（与各期片尾同一句、同一质感）"""
+    if a <= .004: return
+    cv.text(s, x, y, sz, 'serif_semi', GOLD2, a, tr=.04)                # 登记版式、铺阴影
+    if cv.im is None: return
+    m, _, p, base = _sprite(s, 'serif_semi', sz, .04, 0, .8)
+    if s not in _gl:
+        r = np.nonzero(m.max(1) > 8)[0]; u = np.clip((np.arange(m.shape[0]) - r[0]) / (r[-1] - r[0]), 0, 1)
+        _gl[s] = np.repeat(np.stack([np.interp(u, [q[0] for q in GOLD_STOPS], [q[1][c] for q in GOLD_STOPS]) for c in range(3)], 1)[:, None], m.shape[1], 1).astype(np.float32)
+    col = _gl[s]; u = ts / 1.4
+    if 0 <= u <= 1:
+        xs = np.arange(m.shape[1])[None] + np.arange(m.shape[0])[:, None] * .6; col = np.clip(col + np.exp(-((xs - (-60 + eio(u) * (m.shape[1] + 120))) / 30) ** 2)[..., None] * 150, 0, 255)
+    cv.paint(x - tw(s, 'serif_semi', sz, .04) / 2 - p, y + sz * .36 - base, m, col, a)
+# 正片中途的关注条：一句话说完时浮出，避开引语卡、图表、章节卡；最后一次多带一行品牌语
+FOLLOWS = [E(k) for k in ('c1g', 'c2i', 'c4b', 'c6d')]; _lg = None
+def follow_pill(cv, t):
+    global _lg
+    for j, t0 in enumerate(FOLLOWS):
+        if not t0 < t < t0 + 4.5: continue
+        cv.tag = 'pill'; q = env(t, t0, t0 + 4.5, .4, .4); last = j == len(FOLLOWS) - 1; z = 52; z1, z2 = HV(34, 32), HV(26, 24)
+        s1, s2 = '关注 @巴芒价值', '传承大师智慧，领悟投资真谛'; w = 22 + z + 16 + max(tw(s1, 'sans_bold', z1), tw(s2, 'sans_med', z2) if last else 0) + 34; h = 104 if last else 80
+        x1 = W - HV(44, 44); x0 = x1 - w; y = HV(1838, 830) + 16 * (1 - eo((t - t0) / .4)); x = x0 + 22 + z + 16
+        cv.box(x0, y - h / 2, x1, y + h / 2, (8, 9, 15), q * .82, r=h // 2); cv.frame(x0, y - h / 2, x1, y + h / 2, GOLD, q * .6, r=h // 2 - 1)
+        if _lg is None: g = np.asarray(Image.open('../brand/logo_baman.png').convert('RGBA').resize((z, z), Image.LANCZOS)); _lg = (g[..., :3], g[..., 3])
+        cv.paint(x0 + 22, y - z / 2, _lg[1], _lg[0], q)
+        cv.text(s1, x, y - (19 if last else 0), z1, 'sans_bold', WHITE, q, 'l', shadow=0)
+        if last: cv.text(s2, x, y + 25, z2, 'sans_med', GOLD2, q, 'l', shadow=0)
 HUD = Hud(scale=1, frame_w=W)
 if not HZ: HUD.y0 += 58
 
@@ -159,7 +189,7 @@ def compose(cv, t):
         cv.tag = 'cap'
         for a, b, s in CAPS:
             if a < t < b: cv.text(s, HV(W / 2, 70), HV(1758, 1046), HV(26, 24), 'sans_med', GREY, env(t, a, b, .2, .15) * .75, HV('m', 'l'), shadow=.6)
-    title(cv, t); chapter(cv, t); subtitles(cv, t); ending(cv, t)
+    title(cv, t); chapter(cv, t); subtitles(cv, t); follow_pill(cv, t); ending(cv, t)
 def render(i):
     t = i / FPS; im = np.empty((H, W, 3), np.uint8); im[:] = BG; backdrop(im, i); cv = Canvas(im); compose(cv, t)
     if t < .5: cv.dim(1 - eio(t / .5))
