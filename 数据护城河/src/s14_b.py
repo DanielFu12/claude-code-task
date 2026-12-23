@@ -33,7 +33,7 @@ def s_a1(cv, t, t0, t1): qopen(cv, t, t0, t1, 0, 'a1', '会不会留下', 'ph_si
 
 def s_a2(cv, t, t0, t1):
     m1, m2, m3 = WT('a2', '短视频十几秒') - 0.12, WT('a2', '刷上一个') - 0.12, WT('a2', '它要猜的') - 0.12
-    if t < m1: cut(cv, t, [(t0, 'ph_bed', {}), (WT('a2', '一部两个') - 0.05, 'cin_aud', dict(z=(1.02, 1.1))), (WT('a2', '很可能') - 0.1, 'cin_scr', {})], m1); lower(cv, fade(t, WT('a2', '一部两个') + 0.1, m1, 0.3, 0.2), '一部电影，两个小时', '评价：很可能一条也没有', size=P(68, 80)); return
+    if t < m1: cut(cv, t, [(t0, 'ph_bed', {}), (WT('a2', '一部两个') - 0.05, 'cin_aud', dict(z=(1.02, 1.1))), (WT('a2', '很可能') - 0.1, 'cin_scr', {})], m1); kn = WT('a2', '很可能'); label(cv, '还没有人评价', CX, 420, 76, (0.30, 0.32, 0.36), 0.0 if VERT else ease(lin(t, kn + 0.2, kn + 0.6)), 'sans_black', shadow=0); lower(cv, fade(t, WT('a2', '一部两个') + 0.1, P(m1, kn - 0.12), 0.3, 0.2), '一部电影，两个小时', '评价：很可能一条也没有', size=P(68, 80)); return
     if t < m2: cut(cv, t, [(m1, P('ph_woman', 'ph_cafe'), {}), (WT('a2', '马上就是') - 0.6, 'ph_night', {})], m2); k = reveal(t, 'a2', '看完') * (1 - ease(lin(t, m2 - 0.25, m2 - 0.05))); lower(cv, k, '看完，还是划走', '十几秒，一个回答'); return
     bgshot(cv, t, 'ph_bed', m2, t1, 0.18); a = ease(lin(t, m2, m2 + 0.25)); x0, x1 = P(90, 220), P(990, 1700); ya, yb = P(530, 340), P(870, 620); n = int(240 * ease(lin(t, m2 + 0.1, WT('a2', '上百个', end=True) + 0.2)))
     label(cv, '同样是一个小时', CX, P(330, 166), P(60, 58), WHITE, a, 'sans_black'); icon(cv, 'movie', x0 + 26, ya - P(74, 70), P(60, 58), MUTE, a); label(cv, '看电影：还没看完', x0 + 74, ya - P(74, 70), P(44, 42), MUTE, a, 'sans_black', 'l'); axisline(cv, x0, x1, ya, a, w=8)

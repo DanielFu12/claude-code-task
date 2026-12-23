@@ -207,7 +207,7 @@ def s_o5(cv, t, t0, t1):
                 r_, c = divmod(i, 8); k = clamp(n * 24 - (i * 7 % 24)); icon(cv, 'person', x + (c - 3.5) * P(46, 52), y + R + P(86, 74) + r_ * P(58, 58), P(50, 52), (OAC, ANC)[j], a * k)
         kq = a * ease(lin(t, m3, m3 + 0.3))
         if VERT: label(cv, '就没人追得上了吗？', CX, 1110, 66, WHITE, kq, 'sans_black')
-        else: label(cv, '就没人', CX, 362, 62, WHITE, kq, 'sans_black'); label(cv, '追得上了吗？', CX, 446, 62, WHITE, kq, 'sans_black')
+        else: label(cv, '就没人', CX, 372, 46, WHITE, kq, 'sans_black'); label(cv, '追得上了吗？', CX, 438, 46, WHITE, kq, 'sans_black')
     if b > 0.003:
         ring(cv, CX, P(690, 490), P(420, 390), t * 0.35, b * 0.55, 0.35, w=P(20, 18))
         if VERT: big(cv, '数据越多，', CX, 620, 132, b); big(cv, 'AI 就越强吗？', CX, 780, 112, b * reveal(t, 'o5', 'AI就越强'), GOLD, GOLDG)
