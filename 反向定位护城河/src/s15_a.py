@@ -214,7 +214,10 @@ def s_o4(cv, t, t0, t1):
             label(cv, '自绘示意', X, 800, 26, MUTE, a, 'sans_med')
         if VERT: label(cv, '自绘示意', 1040, 1370, 24, MUTE, a, 'sans_med', 'r')
         return
-    if t < m6: shot(cv, t, 'es_1', m5, m6, z=(1.02, 1.10)); low(cv, t, m5 + 0.2, 'Snapchat：先做出来的', '创始人埃文·斯皮格尔', size=P(66, 84)); return
+    if t < m6:
+        if VERT: shot(cv, t, 'es_1', m5, m6, z=(1.02, 1.10))
+        else: bgshot(cv, t, 'es_1', m5, m6, 0.30); panel(cv, 'es_1', t, 1130, 130, 1720, 850, 1.0, m5, m6, LINE, c=(0.5, 0.35)); caption(cv, 'es_1', 1.0)
+        low(cv, t, m5 + 0.2, 'Snapchat：先做出来的', '创始人埃文·斯皮格尔', size=P(66, 84)); return
     if t < m7: shot(cv, t, 'ks_1', m6, m7, z=(1.02, 1.08)); low(cv, t, m6 + 0.15, '凯文·斯特罗姆', 'Instagram 创始人、时任 CEO'); return
     shot(cv, t, 'ks_1', m6, t1, z=(1.02, 1.08), gain=0.42, cap=False); quote(cv, P(70, 380), P(560, 300), P(1010, 1540), ['“功劳都该归他们。”'], ['“They deserve all the credit.”'], '凯文·斯特罗姆，2016 年 8 月接受 TechCrunch 采访', on(t, m7, 0.3), t, m7, size=P(84, 96), esize=P(52, 60), hl=(0,))
 
