@@ -26,7 +26,7 @@ def s_f3(cv, t, t0, t1):
 def s_f4(cv, t, t0, t1):
     m1, m2 = WT('f4', '满街的') - 0.1, WT('f4', '所以，趁') - 0.1
     if t < m2: cut(cv, t, [(t0, 'shibuya', dict(off=1.0)), (m1, 'cn_gd', dict(z=(1.03, 1.12))), (WT('f4', '却挡不住') - 0.1, 'qb_just', dict(z=(1.03, 1.12)))], m2); low(cv, t, t0 + 0.2, '一样的新人，越来越多', '第二种过期', te=m1, size=P(74, 94)); low(cv, t, m1 + 0.4, '挡得住老巨头', te=WT('f4', '却挡不住') - 0.1); low(cv, t, WT('f4', '却挡不住') + 0.05, '挡不住彼此'); return
-    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'f4', t0, 1.0, y=P(780, 540)); label(cv, '趁大公司没还手', CX, P(272, 120), P(60, 56), WHITE, a, 'sans_black'); k = reveal(t, 'f4', '攒下别的'); label(cv, '攒下别的本事', CX, P(376, 200), P(76, 70), GOLD, k, 'sans_black')
+    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'f4', t0, 1.0, y=P(780, 540), top=P(430, 246)); label(cv, '趁大公司没还手', CX, P(272, 120), P(60, 56), WHITE, a, 'sans_black'); k = reveal(t, 'f4', '攒下别的'); label(cv, '攒下别的本事', CX, P(376, 200), P(76, 70), GOLD, k, 'sans_black')
 
 
 def s_f5(cv, t, t0, t1):
@@ -46,7 +46,8 @@ def s_f6(cv, t, t0, t1):
 def s_f7(cv, t, t0, t1):
     m1, m2, m3 = WT('f7', '一个季度') - 0.1, WT('f7', '这个数字') - 0.1, WT('f7', '这一步走') - 0.1
     if t < m1:
-        bgshot(cv, t, 'couple_tv', t0, m1, 0.24); a = on(t, t0, 0.3); q = ease(lin(t, WT('f7', '涨到十六') - 0.1, WT('f7', '涨到十六') + 0.5)); y = P(700, 460); label(cv, '影碟 ＋ 在线，两样都要', CX, y - P(220, 220), P(58, 62), WHITE, a, 'sans_black'); k = on(t, WT('f7', '月费从') - 0.1)
+        bgshot(cv, t, 'couple_tv', t0, m1, 0.24); a = on(t, t0, 0.3); q = ease(lin(t, WT('f7', '涨到十六') - 0.1, WT('f7', '涨到十六') + 0.5)); y = P(700, 460); fr = xfade(t, WT('f7', '两样都要') - 0.05, 0.3); k = on(t, WT('f7', '月费从') - 0.1); label(cv, '影碟、在线，分开收费', CX, y - P(270, 250), P(66, 66), WHITE, a * fr[0], 'sans_black'); label(cv, '影碟 ＋ 在线，两样都要', CX, y - P(220, 220), P(58, 62), WHITE, fr[1], 'sans_black')
+        for i, (u, ic) in enumerate((('影碟', 'album'), ('在线', 'smart_display'))): sx = P(150, 190) * (-1 + 2 * i) + P(90, 130) * ease(lin(t, WT('f7', '分开收费') - 0.2, WT('f7', '分开收费') + 0.5)) * (-1 + 2 * i); card(cv, CX + sx - P(140, 180), y - 140, CX + sx + P(140, 180), y + 160, mix(BBB if i == 0 else NFR, INK, 0.86), 0.95 * a * fr[0], BBB if i == 0 else NFR, r=26, w=4, glow=0.3); icon(cv, ic, CX + sx, y - 40, 120, WHITE, a * fr[0]); label(cv, u, CX + sx, y + 90, 60, WHITE, a * fr[0], 'sans_black')
         num(cv, P(290, 640), y, '10', '美元', k, P(150, 190), P(60, 70), ((0.86, 0.88, 0.92), (0.62, 0.66, 0.74)), WHITE); garrow(cv, (P(500, 900), y), (P(585, 1010), y), q, k, RED, 7, 24); num(cv, P(795, 1290), y, '16', '美元', q, P(190, 230), P(70, 80), REDG, RED); label(cv, '每月（精确为 9.99 → 15.98 美元）', CX, y + P(210, 210), P(38, 38), MUTE, k, 'sans_bold'); return
     if t < m3:
         cut(cv, t, [(m1, 'remote', dict(off=6.0, gain=0.42, cap=False)), (m2, 'sk_fall', dict(gain=0.62))], m3); y = P(660, 460)
@@ -87,7 +88,7 @@ def s_v1(cv, t, t0, t1):
 
 # ───────────────── 08 答案 ─────────────────
 def s_z1(cv, t, t0, t1):
-    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'z1', t0, 1.0); xl, xr = P((280, 820), (690, 1240)); y = P(290, 150); k1, k2 = reveal(t, 'z1', 'Instagram'), reveal(t, 'z1', '百视达学'); label(cv, 'Instagram', xl, y, P(58, 58), SKY, k1, 'sans_black'); label(cv, '百视达', xr, y, P(62, 60), GOLD, k2, 'sans_black'); u, v = reveal(t, 'z1', '所以学得快'), reveal(t, 'z1', '塔就晃'); w = reveal(t, 'z1', '伸手拦')
+    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'z1', t0, 1.0, top=P(338, 195)); xl, xr = P((280, 820), (690, 1240)); y = P(290, 150); k1, k2 = reveal(t, 'z1', 'Instagram'), reveal(t, 'z1', '百视达学'); label(cv, 'Instagram', xl, y, P(58, 58), SKY, k1, 'sans_black'); label(cv, '百视达', xr, y, P(62, 60), GOLD, k2, 'sans_black'); u, v = reveal(t, 'z1', '所以学得快'), reveal(t, 'z1', '塔就晃'); w = reveal(t, 'z1', '伸手拦')
     if VERT: label(cv, '加一块，学得快', xl - 10, 1262, 54, SKY, u, 'sans_black'); q = xfade(t, WT('z1', '塔里的人') + 0.1, 0.36); label(cv, '抽一下，晃一下', xr - 10, 1262, 54, GOLD, v * q[0], 'sans_black'); label(cv, '还有人伸手拦', xr - 10, 1262, 54, GOLD, w * q[1], 'sans_black')
     else: label(cv, '加一块，', 250, 500, 64, SKY, u, 'sans_black'); label(cv, '学得快', 250, 595, 64, SKY, u, 'sans_black'); label(cv, '抽一下，', 1680, 440, 60, GOLD, v, 'sans_black'); label(cv, '晃一下', 1680, 530, 60, GOLD, v, 'sans_black'); label(cv, '还有人拦', 1680, 650, 60, RED, w, 'sans_black')
 
@@ -101,7 +102,7 @@ def s_z2(cv, t, t0, t1):
 
 
 def s_z3(cv, t, t0, t1):
-    deep(cv, t); a = on(t, t0, 0.3); k1, k2, k3 = reveal(t, 'z3', '别只问'), reveal(t, 'z3', '巨头想学'), reveal(t, 'z3', '什么代价'); y = P(520, 300); label(cv, '别只问：新不新', CX, y, P(70, 76), MUTE, k1, 'sans_black'); label(cv, '要问：巨头想学', CX, y + P(200, 190), P(84, 92), WHITE, k2, 'sans_black'); big(cv, '要付出什么代价？', CX, y + P(350, 350), P(120, 150), k3, GOLD, GOLDG)
+    deep(cv, t); a = on(t, t0, 0.3); k1, k2, k3 = reveal(t, 'z3', '别只问'), reveal(t, 'z3', '巨头想学'), reveal(t, 'z3', '什么代价'); y = P(520, 300); fr = 1 - on(t, WT('z3', '别只问') - 0.5, 0.3); big(cv, '看一个新模式', CX, y + P(180, 170), P(130, 150), a * fr, WHITE); label(cv, '别只问：新不新', CX, y, P(70, 76), MUTE, k1, 'sans_black'); label(cv, '要问：巨头想学', CX, y + P(200, 190), P(84, 92), WHITE, k2, 'sans_black'); big(cv, '要付出什么代价？', CX, y + P(350, 350), P(120, 150), k3, GOLD, GOLDG)
 
 
 def s_z4(cv, t, t0, t1):

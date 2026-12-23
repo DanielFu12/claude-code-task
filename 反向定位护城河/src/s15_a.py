@@ -63,7 +63,7 @@ def _text(nm, y0, s1, xm, g):
 
 
 _TN = {}; MISS = set(); PVOK = set(os.environ.get('R3OK', '').split())
-def tower(cv, t, nm, base, a=1.0, x=None, y=None, s=None, dx=0.0, zoom=(1.0, 1.04), dur=None, gain=1.14):
+def tower(cv, t, nm, base, a=1.0, x=None, y=None, s=None, dx=0.0, zoom=(1.0, 1.04), dur=None, gain=1.14, top=None):
     """把三维镜头 nm 贴进画面：base 是该镜头 t=0 对应的全片时刻；(x, y) 方图中心，s 边长"""
     if a <= 0.003: return
     a = min(1.0, a * 5)      # 接在实拍后面时直接切进来，不留一段空底
@@ -77,6 +77,7 @@ def tower(cv, t, nm, base, a=1.0, x=None, y=None, s=None, dx=0.0, zoom=(1.0, 1.0
     s1 = int(s * z); x0, y0 = int(round(x - s1 / 2)), int(round(y - s1 * 0.56)); cv *= 1 - a; cv += _text(nm, y0, s1, x, gain) * a
     im = cv2.resize(f, (s1, s1), interpolation=cv2.INTER_CUBIC if s1 > f.shape[0] else cv2.INTER_AREA) * gain; m = _tmask(s1, P(0.03, 0.12), P(0.10, 0.03)) * a; ax, ay, bx, by = max(0, x0), max(0, y0), min(W, x0 + s1), min(H, y0 + s1)
     if bx <= ax or by <= ay: return
+    if top is not None: m = m * np.clip((np.arange(s1, dtype=np.float32) + y0 - top) / 36, 0, 1).reshape((-1,) + (1,) * (m.ndim - 1))      # 标题下方的“幕线”：下落的积木从这里才淡入，不擦过文字
     sl = np.s_[ay - y0:by - y0, ax - x0:bx - x0]; reg = cv[ay:by, ax:bx]; reg *= 1 - m[sl]; reg += im[sl] * m[sl] * _tvig(0)[ay:by, ax:bx]
 
 
@@ -268,7 +269,7 @@ def s_p3(cv, t, t0, t1): deep(cv, t); a = on(t, t0, 0.3); twobox(cv, a, 1, on(t,
 def s_p4(cv, t, t0, t1):
     m = WT('p4', '新公司的桌子') - 0.1
     if t < m: shot(cv, t, 'jenga', t0, m, z=(1.02, 1.08)); low(cv, t, t0 + 0.3, '打个比方：积木塔'); return
-    tbg(cv, t); tower(cv, t, 'p4', t0, 1.0); a = on(t, m, 0.3); k = reveal(t, 'p4', '大公司的'); xl, xr = P((250, 800), (640, 1250)); y = P(286, 150); label(cv, '新公司', xl, y, P(62, 60), SKY, a, 'sans_black'); label(cv, '大公司', xr, y, P(62, 60), GOLD, k, 'sans_black'); q = seq(t, [WT('p4', '大公司的') - 0.05, WT('p4', '它想学') - 0.05, WT('p4', '新塔还没') - 0.05], 0.3); yb = P(1270, 0)
+    tbg(cv, t); tower(cv, t, 'p4', t0, 1.0, top=P(338, 195)); a = on(t, m, 0.3); k = reveal(t, 'p4', '大公司的'); xl, xr = P((250, 800), (640, 1250)); y = P(286, 150); label(cv, '新公司', xl, y, P(62, 60), SKY, a, 'sans_black'); label(cv, '大公司', xr, y, P(62, 60), GOLD, k, 'sans_black'); q = seq(t, [WT('p4', '大公司的') - 0.05, WT('p4', '它想学') - 0.05, WT('p4', '新塔还没') - 0.05], 0.3); yb = P(1270, 0)
     if VERT:
         for s, u in zip(('放一块，就多一块', '已经有一座高塔', '想学，先从自己的塔里抽', '新塔没起来，老塔先晃了'), q): label(cv, s, CX, yb, 56, WHITE, u * a, 'sans_black')
     else:

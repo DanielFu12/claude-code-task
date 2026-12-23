@@ -60,7 +60,7 @@ def s_a5(cv, t, t0, t1):
 
 
 def s_a6(cv, t, t0, t1):
-    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'a6', t0, 1.0); m = WT('a6', '所以第一问') - 0.1; q = xfade(t, m + 0.1, 0.36); xl, xr = P((280, 810), (690, 1235)); u, v = reveal(t, 'a6', '塔顶加一块'), reveal(t, 'a6', '塔底抽一块')
+    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'a6', t0, 1.0, top=P(346, 200)); m = WT('a6', '所以第一问') - 0.1; q = xfade(t, m + 0.1, 0.36); xl, xr = P((280, 810), (690, 1235)); u, v = reveal(t, 'a6', '塔顶加一块'), reveal(t, 'a6', '塔底抽一块')
     label(cv, '网飞的两个卖点，都碰到塔底', CX, P(292, 150), P(56, 58), WHITE, a * q[0], 'sans_black'); label(cv, '塔顶加，还是塔底抽？', CX, P(292, 150), P(72, 68), GOLD, a * q[1], 'sans_black')
     if VERT: label(cv, '塔顶加一块', xl, 1262, 56, SKY, u, 'sans_black'); label(cv, '塔底抽一块', xr, 1262, 56, GOLD, v, 'sans_black')
     else: label(cv, '塔顶', 260, 470, 72, SKY, u, 'sans_black'); label(cv, '加一块', 260, 570, 72, SKY, u, 'sans_black'); label(cv, '塔底', 1660, 470, 72, GOLD, v, 'sans_black'); label(cv, '抽一块', 1660, 570, 72, GOLD, v, 'sans_black')
