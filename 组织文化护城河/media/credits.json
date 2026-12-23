@@ -1,0 +1,783 @@
+{
+ "fre_pano": {
+  "file": "File:NUMMIplantMissionPeakPanorama 3199.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:NUMMIplantMissionPeakPanorama_3199.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Ellen Levy Finch ( Elf )",
+  "desc": "English: NUMMI plant in Fremont with Mission Peak behind it. (Joint venture between General Motors and Toyota .) Deutsch: NUMMI Fabrik im kalifornischen Fremont mit dem Mission Peak im Hintergrund. (J",
+  "site": "Wikimedia Commons"
+ },
+ "fre_ext1": {
+  "file": "File:Tesla Factory, Fremont (CA, USA) (8763129679).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_Factory%2C_Fremont_%28CA%2C_USA%29_%288763129679%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Maurizio Pesce from Milan, Italia",
+  "desc": "Tesla Factory, Fremont (CA, USA) (8763129679) 2011",
+  "site": "Wikimedia Commons"
+ },
+ "fre_ext2": {
+  "file": "File:Tesla Factory, Fremont (CA, USA) (8765031876).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_Factory%2C_Fremont_%28CA%2C_USA%29_%288765031876%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Maurizio Pesce from Milan, Italia",
+  "desc": "Alpha Prototype, Engineering Test Vehicle, Tesla Model S, Tesla Factory, Fremont (CA, USA) 2011",
+  "site": "Wikimedia Commons"
+ },
+ "fre_ext3": {
+  "file": "File:Warm Springs Court 0921.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Warm_Springs_Court_0921.JPG",
+  "license": "CC0",
+  "artist": "Pedro Xing",
+  "desc": "English: Union Pacific rolling stock parked next to Warm Springs Court (road visible on left) in Fremont, California, USA. The eastern side of the Tesla Factory is visible on the right. View is lookin",
+  "site": "Wikimedia Commons"
+ },
+ "fre_floor": {
+  "file": "File:Tesla factory floor.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_factory_floor.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Steve Jurvetson",
+  "desc": "The place was crawling with Autobots !",
+  "site": "Wikimedia Commons"
+ },
+ "fre_line": {
+  "file": "File:Tesla Motors Assembly Line (6858583426).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_Motors_Assembly_Line_%286858583426%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Steve Jurvetson from Los Altos, USA",
+  "desc": "with the stereoscopic hum and whir of an alien dreadnaught That's actually Elon's description of the former NUMMI plant, now modernized and bright... from the factory tour today.",
+  "site": "Wikimedia Commons"
+ },
+ "fre_empty": {
+  "file": "File:Inside Tesla’s New Manufacturing Plant (5122738856).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Inside_Tesla%E2%80%99s_New_Manufacturing_Plant_%285122738856%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Steve Jurvetson from Los Altos, USA",
+  "desc": "The former NUMMI site. 5.5 million square feet is just cavernous. I think they should set up an indoor race course (something the gas burners can’t consider doing). We marveled with Elon Musk at the F",
+  "site": "Wikimedia Commons"
+ },
+ "fre_work": {
+  "file": "File:Tesla Factory work (5123881010).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_Factory_work_%285123881010%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Steve Jurvetson from Menlo Park, USA",
+  "desc": "Tesla Factory work",
+  "site": "Wikimedia Commons"
+ },
+ "fre_bots": {
+  "file": "File:Tesla auto bots.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tesla_auto_bots.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Steve Jurvetson",
+  "desc": "a factory tour after the Model S drive on the track. This one installs the laminated glass roof. It's amazing how much brighter the factory looks after the floor has been epoxied white, just like they",
+  "site": "Wikimedia Commons"
+ },
+ "cad_trans": {
+  "file": "File:INSTALLING TRANSMISSION ON THE CADILLAC ASSEMBLY LINE - NARA - 549720.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:INSTALLING_TRANSMISSION_ON_THE_CADILLAC_ASSEMBLY_LINE_-_NARA_-_549720.jpg",
+  "license": "Public domain",
+  "artist": "Joe Clark / 美国国家档案馆 NARA",
+  "desc": "",
+  "site": "Wikimedia Commons"
+ },
+ "cad_axle": {
+  "file": "File:ON THE CADILLAC ASSEMBLY LINE-ATTACHING AXLE TO FRAME - NARA - 549722.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ON_THE_CADILLAC_ASSEMBLY_LINE-ATTACHING_AXLE_TO_FRAME_-_NARA_-_549722.jpg",
+  "license": "Public domain",
+  "artist": "Joe Clark / 美国国家档案馆 NARA",
+  "desc": "",
+  "site": "Wikimedia Commons"
+ },
+ "cad_axles": {
+  "file": "File:ON THE CADILLAC ASSEMBLY LINE-AXLES READY TO BE MATCHED TO FRAMES - NARA - 549723.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ON_THE_CADILLAC_ASSEMBLY_LINE-AXLES_READY_TO_BE_MATCHED_TO_FRAMES_-_NARA_-_549723.jpg",
+  "license": "Public domain",
+  "artist": "Joe Clark / 美国国家档案馆 NARA",
+  "desc": "",
+  "site": "Wikimedia Commons"
+ },
+ "cad_wire": {
+  "file": "File:INSTALLING BODY WIRING ON THE CADILLAC ASSEMBLY LINE - NARA - 549719.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:INSTALLING_BODY_WIRING_ON_THE_CADILLAC_ASSEMBLY_LINE_-_NARA_-_549719.jpg",
+  "license": "Public domain",
+  "artist": "Joe Clark / 美国国家档案馆 NARA",
+  "desc": "",
+  "site": "Wikimedia Commons"
+ },
+ "gm_dora": {
+  "file": "File:Doraville Assembly - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Doraville_Assembly_-_panoramio.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Thomson M",
+  "desc": "Doraville Assembly",
+  "site": "Wikimedia Commons"
+ },
+ "nova": {
+  "file": "File:1988 Chevrolet Nova liftback when new, front left.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1988_Chevrolet_Nova_liftback_when_new%2C_front_left.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Joe Haupt from USA",
+  "desc": "English: The 1988 Chevy Nova was built at California’s NUMMI plant, a joint venture with Toyota. The Nova was really a rebadged AE82 Corolla.",
+  "site": "Wikimedia Commons"
+ },
+ "corolla": {
+  "file": "File:1988 Toyota Corolla FX (AE82) front.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1988_Toyota_Corolla_FX_%28AE82%29_front.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Mr.choppers",
+  "desc": "English: Front right 3/4 view of a 1988 Toyota Corolla FX (AE82), built at the NUMMI plant in Fremont, California. 1.6 litre engine and \"active\" seatbelts.",
+  "site": "Wikimedia Commons"
+ },
+ "gm_hq1": {
+  "file": "File:GM Renaissance Center (8603485583).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:GM_Renaissance_Center_%288603485583%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "BriYYZ from Toronto, Canada",
+  "desc": "English: Original 5 tower Renaissance Center complex, in Detroit, in 1977. Designed by architect John Portman .",
+  "site": "Wikimedia Commons"
+ },
+ "gm_hq2": {
+  "file": "File:Detroit GM headquarters.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Detroit_GM_headquarters.jpg",
+  "license": "Public domain",
+  "artist": "美国海岸警卫队",
+  "desc": "Español: Rascacielos en Detroit PORT HURON, Mich, (Nov. 8, 2003) -- The Coast Guard Cutter Hollyhock (WLB-214) passes in front of downtown Detroit ( Renaissance Center ) on its way home to Port Huron,",
+  "site": "Wikimedia Commons"
+ },
+ "toy_moto": {
+  "file": "File:Toyota-Motomachi-Plant-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Toyota-Motomachi-Plant-1.jpg",
+  "license": "CC0",
+  "artist": "Evelyn-rose",
+  "desc": "日本語: トヨタ自動車元町工場",
+  "site": "Wikimedia Commons"
+ },
+ "toy_kami": {
+  "file": "File:Toyota-Kamigo-Plant-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Toyota-Kamigo-Plant-1.jpg",
+  "license": "CC0",
+  "artist": "Evelyn-rose",
+  "desc": "日本語: トヨタ自動車上郷物流センター",
+  "site": "Wikimedia Commons"
+ },
+ "toy_hq": {
+  "file": "File:Headquarter of Toyota Motor Corporation 3.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Headquarter_of_Toyota_Motor_Corporation_3.JPG",
+  "license": "CC0",
+  "artist": "Tokumeigakarinoaoshima",
+  "desc": "日本語: トヨタ自動車本社を撮影 Toyota headquarters building",
+  "site": "Wikimedia Commons"
+ },
+ "geely": {
+  "file": "File:Geely assembly line in Beilun, Ningbo.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Geely_assembly_line_in_Beilun%2C_Ningbo.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Siyuwj",
+  "desc": "中文： ​吉利汽车位于宁波北仑的装配线 English: Car assembly line of Geely in Beilun District, Ningbo",
+  "site": "Wikimedia Commons"
+ },
+ "hyundai": {
+  "file": "File:Hyundai car assembly line.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hyundai_car_assembly_line.jpg",
+  "license": "GFDL",
+  "artist": "User: Anonyme",
+  "desc": "Assembly line at Hyundai Motor Company’s car factory in Ulsan , South Korea.",
+  "site": "Wikimedia Commons"
+ },
+ "or_oman": {
+  "file": "File:Royal Oman Symphony Orchestra by Khalid AlBusaidi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Royal_Oman_Symphony_Orchestra_by_Khalid_AlBusaidi.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Khalidalbusaidi",
+  "desc": "English: Pipe Organ concert with the Royal Oman Symphony Orchestra by Khalid AlBusaidi",
+  "site": "Wikimedia Commons"
+ },
+ "or_bris": {
+  "file": "File:Bristol-Ensemble-Matt-Lincoln-Photography.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bristol-Ensemble-Matt-Lincoln-Photography.jpg",
+  "license": "CC0",
+  "artist": "Arts301",
+  "desc": "English: Bristol Ensemble by Matt Lincoln Photography",
+  "site": "Wikimedia Commons"
+ },
+ "or_bows": {
+  "file": "File:Bows after Mahler 5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bows_after_Mahler_5.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Snowviola",
+  "desc": "English: In a ivory concert hall, a stage full of classical musicians and conductor are standing at the end of a performance",
+  "site": "Wikimedia Commons"
+ },
+ "or_abbey": {
+  "file": "File:Abbey Road Studios 2010-04-08 - orchestral recording in Studio 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Abbey_Road_Studios_2010-04-08_-_orchestral_recording_in_Studio_2.jpg",
+  "license": "CC BY 2.0",
+  "artist": "David Boyle",
+  "desc": "Abbey Road Studios 2010-04-08 - orchestral recording in Studio 2",
+  "site": "Wikimedia Commons"
+ },
+ "or_before": {
+  "file": "File:Before the concert (48200704331).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Before_the_concert_%2848200704331%29.jpg",
+  "license": "CC0",
+  "artist": "Mustang Joe",
+  "desc": "Waiting for the concert to start in the Salon Gustave Eiffel, on the first level of the Eiffel tower.",
+  "site": "Wikimedia Commons"
+ },
+ "or_reh1": {
+  "file": "File:Rehearsal (3553204471).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rehearsal_%283553204471%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Jorge Franganillo",
+  "desc": "Rehearsal",
+  "site": "Wikimedia Commons"
+ },
+ "or_reh2": {
+  "file": "File:Rehearsal (3553205015).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rehearsal_%283553205015%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Jorge Franganillo",
+  "desc": "Rehearsal",
+  "site": "Wikimedia Commons"
+ },
+ "or_reh3": {
+  "file": "File:Rehearsal (3660988367).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rehearsal_%283660988367%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Jorge Franganillo",
+  "desc": "Rehearsal",
+  "site": "Wikimedia Commons"
+ },
+ "or_la": {
+  "file": "File:LA Virtuosi rehearsal.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:LA_Virtuosi_rehearsal.jpg",
+  "license": "CC BY 4.0",
+  "artist": "LA Virtuosi",
+  "desc": "English: At Napa Valley Festival del Sole",
+  "site": "Wikimedia Commons"
+ },
+ "or_wald": {
+  "file": "File:Waldschlösschen Orchester 2022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Waldschl%C3%B6sschen_Orchester_2022.jpg",
+  "license": "CC BY 4.0",
+  "artist": "James Steakley",
+  "desc": "Deutsch: Orchesterprobe, Akademie Waldschlösschen",
+  "site": "Wikimedia Commons"
+ },
+ "or_bing": {
+  "file": "File:Binghamtpn Philharmonic 2020.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Binghamtpn_Philharmonic_2020.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Htetrasme",
+  "desc": "English: The Binghamton Philharmonic before a performance at the Forum Theater in 2021",
+  "site": "Wikimedia Commons"
+ },
+ "or_roch": {
+  "file": "File:UofR Symphony Orchestra 112818-0097.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:UofR_Symphony_Orchestra_112818-0097.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Alexander Kordzaia",
+  "desc": "English: Alexander Kordzaia conductor",
+  "site": "Wikimedia Commons"
+ },
+ "or_pit": {
+  "file": "File:Orchestra pit at NCPA Opera House (20160909203503).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Orchestra_pit_at_NCPA_Opera_House_%2820160909203503%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "N509FZ",
+  "desc": "English: Taken during the intermission of Macbeth.",
+  "site": "Wikimedia Commons"
+ },
+ "or_empty": {
+  "file": "File:Orkestret er gået.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Orkestret_er_g%C3%A5et.jpg",
+  "license": "CC0",
+  "artist": "Taken",
+  "desc": "Dansk: Tomt orkesterpodie - orkestret er gået English: View on an orchestra pit, Puccini’s “Tosca” is on the plan.",
+  "site": "Wikimedia Commons"
+ },
+ "or_guy": {
+  "file": "File:GuyFarleyAirStudios.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:GuyFarleyAirStudios.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Tamborina23",
+  "desc": "English: Music composer Guy Farley conducting orchestra at Air Studios in London, UK",
+  "site": "Wikimedia Commons"
+ },
+ "or_stand": {
+  "file": "File:Atril solitario (5285154552).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Atril_solitario_%285285154552%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "juantiagues",
+  "desc": "Atril solitario",
+  "site": "Wikimedia Commons"
+ },
+ "wf_hq": {
+  "file": "File:Wellsfargohq.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wellsfargohq.jpg",
+  "license": "GFDL",
+  "artist": "Laimerpramer",
+  "desc": "Wellsfargohq",
+  "site": "Wikimedia Commons"
+ },
+ "wf_map": {
+  "file": "File:Wells Fargo - Maplewood, MN - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_-_Maplewood%2C_MN_-_panoramio.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Gabriel Vanslette",
+  "desc": "Wells Fargo - Maplewood, MN",
+  "site": "Wikimedia Commons"
+ },
+ "wf_sun": {
+  "file": "File:Wells Fargo Bank at Sunset - Los Angeles - California (52943228128).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Bank_at_Sunset_-_Los_Angeles_-_California_%2852943228128%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Tony Webster",
+  "desc": "A Wells Fargo Bank branch at sunset in Los Angeles, California.",
+  "site": "Wikimedia Commons"
+ },
+ "wf_chey": {
+  "file": "File:Wells Fargo Bank in Cheyenne Wyoming (54000011678).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Bank_in_Cheyenne_Wyoming_%2854000011678%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Tony Webster",
+  "desc": "Wells Fargo Bank in downtown Cheyenne, Wyoming, on 29 June 2024.",
+  "site": "Wikimedia Commons"
+ },
+ "wf_phi": {
+  "file": "File:Wells Fargo - Philadelphia (53590617700).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_-_Philadelphia_%2853590617700%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "ajay_suresh",
+  "desc": "Corporate Headquarters, Philadelphia, Wells Fargo, Wells Fargo Headquarters",
+  "site": "Wikimedia Commons"
+ },
+ "yh_cq": {
+  "file": "File:Yonghui Superstore at Caoqiao (20201019165131).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yonghui_Superstore_at_Caoqiao_%2820201019165131%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "N509FZ",
+  "desc": "English: Actually in Majiapu - 700m west of Jiaomen West Station.",
+  "site": "Wikimedia Commons"
+ },
+ "yh_wd": {
+  "file": "File:Bravo YH at Beijing Xitieying Wanda Plaza (20210920182540).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bravo_YH_at_Beijing_Xitieying_Wanda_Plaza_%2820210920182540%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "N509FZ",
+  "desc": "English: Mid and east of B2 floor.",
+  "site": "Wikimedia Commons"
+ },
+ "yh_db": {
+  "file": "File:Bravo YH at Dongbai Center, Fuzhou (20190511181018).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bravo_YH_at_Dongbai_Center%2C_Fuzhou_%2820190511181018%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "N509FZ",
+  "desc": "English: After all, Yonghui is based in Fuzhou.",
+  "site": "Wikimedia Commons"
+ },
+ "yh_in": {
+  "file": "File:Yonghui Superstores Co., Ltd. 202112022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yonghui_Superstores_Co.%2C_Ltd._202112022.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Huangdan2060",
+  "desc": "English: Yonghui Superstores Co., Ltd. near Nanjiao Park in Changsha, Hunan, China. 中文（简体）： ​湖南省长沙市南郊公园旁的永辉超市。",
+  "site": "Wikimedia Commons"
+ },
+ "yh_in3": {
+  "file": "File:Yonghui Superstores Co., Ltd. 202112023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yonghui_Superstores_Co.%2C_Ltd._202112023.jpg",
+  "license": "CC BY 3.0",
+  "artist": "Huangdan2060",
+  "desc": "English: Yonghui Superstores Co., Ltd. near Nanjiao Park in Changsha, Hunan, China. 中文（简体）： ​湖南省长沙市南郊公园旁的永辉超市。",
+  "site": "Wikimedia Commons"
+ },
+ "yh_cash": {
+  "file": "File:Cashier counters.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cashier_counters.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "維基小霸王",
+  "desc": "English: Cashier counters in a Yonghui Supermarket in Tongzhou, Beijing.",
+  "site": "Wikimedia Commons"
+ },
+ "dl_store": {
+  "file": "File:20260111 DL Supermarket Xuchang Beihai Store.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20260111_DL_Supermarket_Xuchang_Beihai_Store.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Windmemories",
+  "desc": "中文： ​胖东来超市许昌北海店 English: DL Supermarket Xuchang Beihai Store",
+  "site": "Wikimedia Commons"
+ },
+ "dl_city": {
+  "file": "File:20240703 DL Angel City.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20240703_DL_Angel_City.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Windmemories",
+  "desc": "中文： ​许昌胖东来天使城 English: DL Angel City",
+  "site": "Wikimedia Commons"
+ },
+ "dl_shelf": {
+  "file": "File:20240802 Shelves for DL brand products at Yonghui Superstore in Xinwan Plaza.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20240802_Shelves_for_DL_brand_products_at_Yonghui_Superstore_in_Xinwan_Plaza.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Windmemories",
+  "desc": "中文： ​永辉超市信万广场店内胖东来自有品牌专区 English: Shelves for DL brand products at Yonghui Superstore in Xinwan Plaza",
+  "site": "Wikimedia Commons"
+ },
+ "bc_hq": {
+  "file": "File:Beckmancoulterheadquarters.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beckmancoulterheadquarters.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Coolcaesar",
+  "desc": "English: Beckman Coulter headquarters in Brea, California.",
+  "site": "Wikimedia Commons"
+ },
+ "bc_cent": {
+  "file": "File:Beckman-Coulter ultracentrifuge XL-100K 02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beckman-Coulter_ultracentrifuge_XL-100K_02.jpg",
+  "license": "GFDL",
+  "artist": "real name: Matylda Sęk pl.wiki: Cygaretka commons: Cygaretka",
+  "desc": "English: Beckman-Coulter ultracentrifuge, XL-100K with rotor inside",
+  "site": "Wikimedia Commons"
+ },
+ "wh_rack": {
+  "file": "File:Modern warehouse with pallet rack storage system.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Axisadman",
+  "desc": "English: modern warehouse with pallet rack storage system",
+  "site": "Wikimedia Commons"
+ },
+ "wh_pal": {
+  "file": "File:Pallet racks.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pallet_racks.jpg",
+  "license": "Public domain",
+  "artist": "en:User:Jandrinov",
+  "desc": "High altitude pallet racks in a foodstock warehouse",
+  "site": "Wikimedia Commons"
+ },
+ "brk_hq": {
+  "file": "File:OmahaKiewitPlaza.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:OmahaKiewitPlaza.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "JonClee86",
+  "desc": "English: Kiewit Plaza in midtown Omaha, Nebraska, USA.",
+  "site": "Wikimedia Commons"
+ },
+ "brk_25": {
+  "file": "File:Berkshire Hathaway Annual Meeting 2025.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg",
+  "license": "CC0",
+  "artist": "Good-investing",
+  "desc": "English: Berkshire Hathaway Annual Meeting 2025",
+  "site": "Wikimedia Commons"
+ },
+ "pe_737": {
+  "file": "File:PEOPLExpress Boeing 737-100 Groves.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:PEOPLExpress_Boeing_737-100_Groves.jpg",
+  "license": "GFDL 1.2",
+  "artist": "Clinton H. Groves",
+  "desc": "PEOPLExpress Boeing 737-100",
+  "site": "Wikimedia Commons"
+ },
+ "pe_747": {
+  "file": "File:People Express Boeing 747 N602PE (25261396143).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:People_Express_Boeing_747_N602PE_%2825261396143%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "MercerMJ",
+  "desc": "N602PE Gatwick",
+  "site": "Wikimedia Commons"
+ },
+ "pe_747b": {
+  "file": "File:Boeing 747-143, PEOPLExpress AN1040695.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Boeing_747-143%2C_PEOPLExpress_AN1040695.jpg",
+  "license": "GFDL 1.2",
+  "artist": "Tim Rees",
+  "desc": "English: PE1 approaching the holding point for a 08R departure to Newark. Del as I-DEMA to AZ 13/05/70. RT Boeing as N355AS 11/81 and LT Hawaii Express 08/82 and then Flying Tigers 06/83 before del to",
+  "site": "Wikimedia Commons"
+ },
+ "sw_85": {
+  "file": "File:6-10-85 Las Vegas N82SW (52732605315).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:6-10-85_Las_Vegas_N82SW_%2852732605315%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Pete Macklin",
+  "desc": "6-10-85 Las Vegas N82SW",
+  "site": "Wikimedia Commons"
+ },
+ "sw_ramp": {
+  "file": "File:SWAirlinesramp.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SWAirlinesramp.jpg",
+  "license": "Public domain",
+  "artist": "AuburnPilot ( en.wiki )",
+  "desc": "Southwest Airlines ramp operations at William P. Hobby Airport in Houston , Texas , United States . A Boeing 737-500 (N521SW) can be seen in the background parked at gate 45.",
+  "site": "Wikimedia Commons"
+ },
+ "sw_equip": {
+  "file": "File:Southwest Airlines Equipment, Long Island MacArthur Airport, February 20, 2023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Southwest_Airlines_Equipment%2C_Long_Island_MacArthur_Airport%2C_February_20%2C_2023.jpg",
+  "license": "CC0",
+  "artist": "AITFFan1",
+  "desc": "English: Southwest Airlines ground handling equipment at Long Island MacArthur Airport on February 20, 2023, as seen from the airport terminal.",
+  "site": "Wikimedia Commons"
+ },
+ "sw_nose": {
+  "file": "File:Frontiers of Flight Museum December 2015 123 (Southwest Airlines Boeing 737-200 nose).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frontiers_of_Flight_Museum_December_2015_123_%28Southwest_Airlines_Boeing_737-200_nose%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Michael Barera",
+  "desc": "English: A Southwest Airlines Boeing 737-200 nose on display at the Frontiers of Flight Museum at Dallas Love Field in Dallas , Texas ( United States ).",
+  "site": "Wikimedia Commons"
+ },
+ "sw_retro": {
+  "file": "File:Southwest 737 Max 8 in Desert Gold Retro Livery (52595206673).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Southwest_737_Max_8_in_Desert_Gold_Retro_Livery_%2852595206673%29.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Glenn Beltz from Goleta, CA, USA",
+  "desc": "N871HK. Off the assembly line in Fall 2022.",
+  "site": "Wikimedia Commons"
+ },
+ "sw_front": {
+  "file": "File:Boeing 737 Southwest Airlines almost straight-on. (8653734101).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Boeing_737_Southwest_Airlines_almost_straight-on._%288653734101%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Bill Abbott",
+  "desc": "98-19-35 straightened.",
+  "site": "Wikimedia Commons"
+ },
+ "sw_gag": {
+  "file": "File:Gaggle of Southwest 737s at Santa Barbara.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gaggle_of_Southwest_737s_at_Santa_Barbara.jpg",
+  "license": "CC BY 2.0",
+  "artist": "Glenn Beltz",
+  "desc": "English: On a normal day, there are 6 arrivals and 6 departures and rarely more than one 737 at the airport at the same time. Here is the view on December 27: five planes (one not visible here because",
+  "site": "Wikimedia Commons"
+ },
+ "sw_hq": {
+  "file": "File:Southwest airlines hq from north 2009-06-22.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Southwest_airlines_hq_from_north_2009-06-22.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Mang9",
+  "desc": "English: Headquarters building of Southwest Airlines, located at 2702 Love Field Dr, Dallas, TX , taken from Love Field Drive to the North of the building. Although this remains the mailing address fo",
+  "site": "Wikimedia Commons"
+ },
+ "sw_91": {
+  "file": "File:Southwest 737-200 N702ML.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Southwest_737-200_N702ML.jpg",
+  "license": "GFDL 1.2",
+  "artist": "Torsten Maiwald",
+  "desc": "Southwest Airlines Boeing Boeing 737-2T4/Adv N702ML at Los Angeles International Airport",
+  "site": "Wikimedia Commons"
+ },
+ "bag_las": {
+  "file": "File:BaggagehandlerLAS.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:BaggagehandlerLAS.JPG",
+  "license": "CC BY-SA 3.0",
+  "artist": "Saskjon",
+  "desc": "English: Baggage handlers loading a Northwest Airlines airplane at LAS (Las Vegas Airport).",
+  "site": "Wikimedia Commons"
+ },
+ "ua_sh": {
+  "file": "File:Boeing 737-522, Shuttle by United (United Airlines) AN0482790.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Boeing_737-522%2C_Shuttle_by_United_%28United_Airlines%29_AN0482790.jpg",
+  "license": "GFDL 1.2",
+  "artist": "Konstantin von Wedelstaedt",
+  "desc": "",
+  "site": "Wikimedia Commons"
+ },
+ "hdl_sz": {
+  "file": "File:Haidilao in Suzhou.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Haidilao_in_Suzhou.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Shwangtianyuan",
+  "desc": "English: A Haidilao Hot Pot Store in Suzhou 中文（中国大陆）： ​海底捞火锅位于苏州的门店",
+  "site": "Wikimedia Commons"
+ },
+ "hdl_gr": {
+  "file": "File:Haidilao Hot Pot at GR Shopping Mall (20200829181143).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Haidilao_Hot_Pot_at_GR_Shopping_Mall_%2820200829181143%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "N509FZ",
+  "desc": "English: Just opened.",
+  "site": "Wikimedia Commons"
+ },
+ "hdl_tab": {
+  "file": "File:Haidilao hot pot table.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Haidilao_hot_pot_table.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Angelsu52",
+  "desc": "English: Haidilao hot pot table.",
+  "site": "Wikimedia Commons"
+ },
+ "hdl_dsh": {
+  "file": "File:Haidilao Hotpot at Dongshahu Neighborhood Center.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Haidilao_Hotpot_at_Dongshahu_Neighborhood_Center.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Shwangtianyuan",
+  "desc": "English: I think this store is opened newly.",
+  "site": "Wikimedia Commons"
+ },
+ "sen_room": {
+  "file": "File:Flickr - USCapitol - Caucus Room in the Russell Senate Office Building.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Caucus_Room_in_the_Russell_Senate_Office_Building.jpg",
+  "license": "Public domain",
+  "artist": "USCapitol",
+  "desc": "This official Architect of the Capitol photograph is being made available for educational, scholarly, news or personal purposes (not advertising or any other commercial use). When any of these images ",
+  "site": "Wikimedia Commons"
+ },
+ "sen_com": {
+  "file": "File:Committee room in the Russell Building (28017909643).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Committee_room_in_the_Russell_Building_%2828017909643%29.jpg",
+  "license": "Public domain",
+  "artist": "USCapitol",
+  "desc": "Committee room in the Russell Building",
+  "site": "Wikimedia Commons"
+ },
+ "sen_bld": {
+  "file": "File:Russell Senate Office Building Entrance.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Russell_Senate_Office_Building_Entrance.jpg",
+  "license": "CC0",
+  "artist": "Patrick Hills",
+  "desc": "English: View of the Russell Senate Office Building",
+  "site": "Wikimedia Commons"
+ },
+ "bz_shop": {
+  "file": "File:The most popular bun shop in Changzhou city.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:The_most_popular_bun_shop_in_Changzhou_city.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Fumikas Sagisavas",
+  "desc": "中文： ​“乐购迎桂馒头店”是当地最受欢迎的馒头/包子店，位于麻巷的入口处。",
+  "site": "Wikimedia Commons"
+ },
+ "bz_sd": {
+  "file": "File:Baozi as a fast food(2026, Shandong).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baozi_as_a_fast_food%282026%2C_Shandong%29.jpg",
+  "license": "CC0",
+  "artist": "Cartonfox",
+  "desc": "English: Baozi as a fast food(2026, Shandong)",
+  "site": "Wikimedia Commons"
+ },
+ "bz_bz": {
+  "file": "File:Binzhou-Baozi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Binzhou-Baozi.jpg",
+  "license": "GFDL",
+  "artist": "Xuthoria at en.wikipedia",
+  "desc": "English: Baozi (包子), ones of the staple foods in Binzhou.",
+  "site": "Wikimedia Commons"
+ },
+ "bz_bj": {
+  "file": "File:Baozi - Beijing.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baozi_-_Beijing.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "6-A04-W96-K38-S41-V38",
+  "desc": "English: Baozi street restaurant - Beijing - around 2005 Français : Petit restaurant servant des Baozi à Pékin - environ 2005",
+  "site": "Wikimedia Commons"
+ },
+ "bz_xs": {
+  "file": "File:Zhang Xiaosheng baozi 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zhang_Xiaosheng_baozi_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "我乃野云鹤",
+  "desc": "English: Zhang Xiaosheng baozi.",
+  "site": "Wikimedia Commons"
+ },
+ "bz_dh": {
+  "file": "File:德华包子, Wuhan - panoramio.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%BE%B7%E5%8D%8E%E5%8C%85%E5%AD%90%2C_Wuhan_-_panoramio.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "fading",
+  "desc": "德华包子, Wuhan",
+  "site": "Wikimedia Commons"
+ },
+ "bz_tp": {
+  "file": "File:Mantou and Baozi Seller at Lane 72, Yanshoui Street, Taipei in Night 20170508.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mantou_and_Baozi_Seller_at_Lane_72%2C_Yanshoui_Street%2C_Taipei_in_Night_20170508.jpg",
+  "license": "CC0",
+  "artist": "玄史生",
+  "desc": "中文（臺灣）： ​臺北市松山區延壽街72巷與三民路80巷巷口，晚間叫賣饅頭與包子的小販。北國高沆鄉音，響徹夜空。",
+  "site": "Wikimedia Commons"
+ },
+ "bz_que": {
+  "file": "File:Queue of Buying Mantou in Ziqiang Community Center, Songshan District, Taipei 20160307b.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Queue_of_Buying_Mantou_in_Ziqiang_Community_Center%2C_Songshan_District%2C_Taipei_20160307b.JPG",
+  "license": "CC0",
+  "artist": "玄史生",
+  "desc": "中文（臺灣）： ​臺北市松山區三民路35巷9號自強區民活動中心入口前，健安新城居民清晨排隊買饅頭。",
+  "site": "Wikimedia Commons"
+ },
+ "bz_4895": {
+  "file": "File:Chinese-Dumplings-BoaZi-4895.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chinese-Dumplings-BoaZi-4895.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Loadmaster (David R. Tribble)",
+  "desc": "English: Chinese steamed dumplings ( bāozi ) being prepared for cooking.",
+  "site": "Wikimedia Commons"
+ },
+ "bz_4914": {
+  "file": "File:Chinese-Dumplings-BoaZi-4914.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chinese-Dumplings-BoaZi-4914.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Loadmaster (David R. Tribble)",
+  "desc": "English: Chinese steamed dumplings ( bāozi ) being prepared for cooking.",
+  "site": "Wikimedia Commons"
+ },
+ "bz_bowl": {
+  "file": "File:包子.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%8C%85%E5%AD%90.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "美食美刻",
+  "desc": "中文（中国大陆）： ​baozi",
+  "site": "Wikimedia Commons"
+ },
+ "bz_stack": {
+  "file": "File:Steamers on the stall by saturnism in Taipei.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Steamers_on_the_stall_by_saturnism_in_Taipei.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "saturnism",
+  "desc": "中文（臺灣）： ​臺北市街頭的小籠包攤。",
+  "site": "Wikimedia Commons"
+ },
+ "bz_steam": {
+  "file": "File:Bamboo steamers in Tiong Bahru, Singapore - 20060414.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bamboo_steamers_in_Tiong_Bahru%2C_Singapore_-_20060414.jpg",
+  "license": "CC BY 2.0",
+  "artist": "etoile from Tiong Bahru, Singapore .",
+  "desc": "English: Bamboo steamers in Tiong Bahru , Singapore. 日本語: 蒸籠 . Steam baskets",
+  "site": "Wikimedia Commons"
+ },
+ "bz_mt": {
+  "file": "File:Handmade mantou.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Handmade_mantou.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "SoHome Jacaranda Lilau",
+  "desc": "English: a handmade mantou 中文： ​手作 饅頭",
+  "site": "Wikimedia Commons"
+ },
+ "bz_mak": {
+  "file": "File:Making Xiao Long Bao at Nanxiang Mantou Dian, Roppongi Hills.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Making_Xiao_Long_Bao_at_Nanxiang_Mantou_Dian%2C_Roppongi_Hills.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "luckypines from Roppongi Hills, Tokyo",
+  "desc": "English: Making Xiao Long Bao at Nanxiang Mantou Dian (Nanxiang Steamed Buns Restaurant) in Roppongi Hills , Tokyo from Shanghai . 日本語: ja:小籠包 を作るコック（ 南翔饅頭店 六本木ヒルズ 店で）。 Steamed Buns",
+  "site": "Wikimedia Commons"
+ },
+ "ford_kc": {
+  "file": "File:Kansas City Assembly.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Kansas_City_Assembly.png",
+  "license": "CC BY 2.0",
+  "artist": "Ford Motor Co",
+  "desc": "English: A worker installs a seat into a Ford F-150 at the w:Ford Kansas City Assembly Plant , Claycomo, Missouri, USA.",
+  "site": "Wikimedia Commons"
+ },
+ "buffett_2015": {
+  "file": "File:Warren Buffett at the 2015 SelectUSA Investment Summit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg",
+  "artist": "USA International Trade Administration",
+  "license": "Public domain"
+ },
+ "munger": {
+  "file": "File:Charlie Munger (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Charlie_Munger_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "artist": "Nick",
+  "date": "2010-05-05 20:57"
+ }
+}
