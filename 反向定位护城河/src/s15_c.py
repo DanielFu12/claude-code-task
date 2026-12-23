@@ -75,6 +75,9 @@ def s_c8(cv, t, t0, t1):
 
 def s_c9(cv, t, t0, t1):
     m1, m2, m3 = WT('c9', '芒格提醒过') - 0.1, WT('c9', '该想激励') - 0.1, WT('c9', '说白了') - 0.1
+    if not VERT and m1 <= t < m3:      # 横版：完整人像放右边，原话放左边，不裁脸
+        bgshot(cv, t, 'munger', m1, m3, 0.22); panel(cv, 'munger', t, 1200, 130, 1770, 850, 1.0, m1, m3, LINE, c=(0.5, 0.30)); caption(cv, 'munger', 1.0); low(cv, t, m1 + 0.1, '查理·芒格', '提醒过', te=m2)
+        quote(cv, 96, 190, 1130, ['“该想激励的时候，', '千万别去想别的。”'], ['“Never, ever, think about something else when', 'you should be thinking about the', 'power of incentives.”'], '查理·芒格《人类误判心理学》', on(t, m2), t, m2, size=94, esize=46, hl=(1,)); return
     if t < m2: cut(cv, t, [(t0, 'of_woman', {}), (WT('c9', '你会一心') - 0.1, 'laptop', dict(off=1.0)), (m1, 'munger', dict(z=(1.02, 1.08)))], m2); low(cv, t, WT('c9', '你会一心') - 0.0, '盼着网上卖得更好？', '换成你是代理人', te=m1, size=P(76, 92)); low(cv, t, m1 + 0.1, '查理·芒格', '提醒过'); return
     if t < m3: shot(cv, t, 'munger', m1, m3, z=(1.02, 1.10), gain=0.36, cap=False); quote(cv, P(56, 340), P(430, 220), P(1024, 1610), ['“该想激励的时候，', '千万别去想别的。”'], ['“Never, ever, think about something else when', 'you should be thinking about the', 'power of incentives.”'], '查理·芒格《人类误判心理学》', on(t, m2), t, m2, size=P(82, 94), esize=P(42, 48), hl=(1,)); return
     shot(cv, t, 'shop_pay', m3, t1, gain=0.62); low(cv, t, m3 + 0.1, '先看他能得到什么', '想让人使劲', size=P(82, 100), grad=GOLDG, col=GOLD)
@@ -129,6 +132,7 @@ def s_g4(cv, t, t0, t1):
     if t < m3:
         deep(cv, t); a = on(t, m2, 0.2); k = reveal(t, 'g4', '现在要来'); y1, y2 = P((500, 900), (300, 600)); xl = P(CX, 560)
         label(cv, '以前', P(CX, 330), P(y1 - 130, y1), P(52, 56), MUTE, a, 'sans_black'); icon(cv, 'person', P(330, 640), y1, P(170, 170), GOLD, a); num(cv, P(690, 1200), y1, '68', '元', a, P(150, 150)); label(cv, '现在', P(CX, 330), P(y2 - 130, y2), P(52, 56), MUTE, k, 'sans_black'); heads(cv, P(330, 640), y2, 5, P(100, 104), k, [SKY, SKY, SKY, SKY, mix(SKY, INK, 0.55)], P(82, 88)); num(cv, P(800, 1240), y2, '15×4.5', '元', k, P(98, 130)); L = layer(); line(L, (P(110, 260), P(710, 450)), (P(970, 1660), P(710, 450)), 3); stroke_layer(cv, L, LINE, a); label(cv, '要来四五个人，才收得回来', CX, P(1140, 780), P(62, 64), GOLD, on(t, WT('g4', '四五个') - 0.1), 'sans_black'); return
+    if not VERT and t >= m5: bgshot(cv, t, 'bar_face', m5, t1, 0.22); panel(cv, 'bar_face', t, 1200, 130, 1770, 850, 1.0, m5, t1, LINE, c=(0.5, 0.40)); caption(cv, 'bar_face', 1.0); low(cv, t, m5 + 0.15, '抢走的是自己的客人', '很可能', size=P(76, 96)); return
     cut(cv, t, [(m3, 'nj_street', dict(off=2.0)), (WT('g4', '头发也不会') - 0.1, 'sal_comb', {}), (m4, 'qb_hk', dict(z=(1.02, 1.10))), (m5, 'bar_face', {})], t1); low(cv, t, m3 + 0.1, '附近，就这么多人', te=WT('g4', '头发也不会') - 0.1); low(cv, t, WT('g4', '头发也不会') + 0.05, '头发不会长得更快', te=m4, size=P(82, 104)); low(cv, t, m4 + 0.1, '另开一家快剪？', '换个招牌，在附近', te=m5); low(cv, t, m5 + 0.15, '抢走的是自己的客人', '很可能', size=P(76, 96))
 
 

@@ -11,3 +11,4 @@ FOC.update(cn_gd=dict(v=(0.5, 0.30), h=(0.5, 0.16)), cn_zs=dict(v=(0.35, 0.4), h
 FOC.update(q_hqb=dict(v=(0.12, 0.30), h=(0.4, 0.3)), q_hqa=dict(v=(0.62, 0.40), h=(0.5, 0.40)), qb_hk=dict(v=(0.5, 0.12), h=(0.5, 0.08)))
 FOC.update(meta2=dict(v=(0.97, 0.70), h=(1.0, 0.74)))
 FOC.update(meta2=dict(v=(0.90, 0.66), h=(0.78, 0.66)), girls_tv=dict(v=(0.47, 0.5), h=(0.5, 0.4)))
+for _k, _h in dict(blk_77=(0.5, 0.25)).items(): FOC.setdefault(_k, {})['h'] = _h
