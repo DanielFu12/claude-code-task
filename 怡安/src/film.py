@@ -133,6 +133,8 @@ if not HZ: HUD.y0 += 58
 
 # ---------------------------------------------------------------- 合成
 OVS = sorted(scenes.OV, key=lambda o: o['t0'])
+for o in OVS:                                        # 文件原页的标亮和引语只属于那一页：切镜头前退完，不浮到下一个画面上
+    if o['name'] in ('文件', '引语'): o['t1'] = min([o['t1']] + [b for a, b, r, _ in SH if (o['name'] == '引语' or r.startswith('i:doc_')) and a - .2 < o['t0'] < b]); o['fo'] = .2
 SCR = {'low': (.86, .0), 'mid': (.92, .22), 'full': (.80, .44), 'left': (.97, .22), 'doc': (0, 0)}
 def compose(cv, t):
     end = t >= CH['end'][0] + 1.7

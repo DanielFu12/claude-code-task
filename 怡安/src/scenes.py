@@ -158,7 +158,7 @@ def _c4f():
         cv.text('起诉书里的一次报价（示意）', LX, y - HV(116, 108), HV(42, 38), 'sans_med', CREAM, a * on(t, t0), 'l')
         for j, (at, s, w, col, m) in enumerate(((t0 + .3, '保险公司的报价', .52, BLUE, lo), (hi, '怡安建议的报价', .82, RED, None))):
             if t < at: continue
-            yy = y + j * HV(136, 128); k = eo((t - at) / .7); cv.box(LX, yy - HV(40, 38), LX + LW * w * k, yy + HV(40, 38), col, a * .92, 8); cv.text(s, LX + 24, yy, HV(44, 42), 'sans_bold', WHITE, a * on(t, at + .15), 'l', shadow=.4)
+            yy = y + j * HV(136, 128); k = eo((t - at) / .7); cv.box(LX, yy - HV(40, 38), LX + LW * w * k, yy + HV(40, 38), tuple(int(c * .74) for c in col), a * .95, 8); cv.text(s, LX + 24, yy, HV(44, 42), 'sans_bold', WHITE, a * on(t, at + .15), 'l', shadow=.4)
             if m and t > m: cv.text('嫌低', LX + LW * w + 30, yy, HV(52, 50), 'serif_black', CREAM, a * on(t, m), 'l')
             if not m: cv.text('报高一点', LX + LW * w * k - 20, yy + 0, HV(0, 0) or 1, 'serif_black', RED, 0, 'r')
     add(t0, t1, f, 'mid', '资料：纽约州总检察长起诉书，2005 年', name='报价')
@@ -174,7 +174,7 @@ low(WT('c4i', '中间人到底'), E('c4i') + .5, '这个问题，还在', '中�
 
 # ---------------------------------------------------------------- 第五章
 low(S('c5a') + .2, WT('c5a', '司法部的') - .1, '能管住经纪人的', '监管，还有竞争', bigat=WT('c5a', '还有竞争'), sz=100)
-doc(WT('c5a', '司法部的') + .05, WT('c5a', '最后只剩') + .22, 'bid', WT('c5a', '一家大客户') - .2, '', '一家大客户，花了九个月招标。', '')
+doc(WT('c5a', '司法部的') + .05, WT('c5a', '最后只剩') + .22, 'bid', WT('c5a', '一家大客户') - .2, '', '一家大客户，花了九个月招标。', '', zhat=WT('c5a', '一家大客户') - .1)
 def _c5a():
     t0, t1 = WT('c5a', '最后只剩') + .25, E('c5a') + .4; ct, lose = WT('c5a', '砍掉'), WT('c5a', '还是输了'); y = LB - HV(250, 236)
     def f(cv, t, a):
