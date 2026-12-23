@@ -12,7 +12,7 @@ def s_a1(cv, t, t0, t1): qtower(cv, t, t0, 0, 'a1', '会碰到', 'a1', '会碰�
 def s_a2(cv, t, t0, t1):
     m1, m2, m3 = WT('a2', '原来的照片') - 0.1, WT('a2', '五个月后') - 0.1, WT('a2', '它几乎') - 0.1
     if t < m3:
-        deep(cv, t); a = on(t, t0, 0.3); h = P(960, 800); x, y = P(CX, 620), P(630, 475); kr = lin(t, WT('a2', '多加了') - 0.1, WT('a2', '小圆圈') + 0.3); x0, y0, x1, y1, yr, rr = feed(cv, t, x, y, h, a, kr)
+        deep(cv, t); a = on(t, t0, 0.3); h = P(960, 760); x, y = P(CX, 620), P(640, 505); kr = lin(t, WT('a2', '多加了') - 0.1, WT('a2', '小圆圈') + 0.3); x0, y0, x1, y1, yr, rr = feed(cv, t, x, y, h, a, kr)
         kh = fade(t, WT('a2', '多加了') + 0.3, m1 + 0.6, 0.3, 0.3); g = _e.GMASK; _e.GMASK = None; L = layer(); rect(L, x0 - 8, yr - rr - 14, x1 + 8, yr + rr + 14, fill=False, w=6, r=20); stroke_layer(cv, L, GOLD, a * kh, glow=0.8); _e.GMASK = g
         IT = [('add', '最上面，多一排小圆圈', GOLD, WT('a2', '多加了')), ('check', '照片照发，广告照卖', GRN, m1), ('check', '5 个月后，快拍里也有了广告', GRN, m2)]
         if VERT: q = seq(t, [m1 + 0.05, m2 + 0.05], 0.3); [label(cv, s, CX, 1256, 54 if i < 2 else 50, c if i else GOLD, a * q[i] * (on(t, ts) if i == 0 else 1), 'sans_black') for i, (ic, s, c, ts) in enumerate(IT)]

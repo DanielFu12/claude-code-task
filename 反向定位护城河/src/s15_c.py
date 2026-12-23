@@ -75,7 +75,7 @@ def s_c8(cv, t, t0, t1):
 
 def s_c9(cv, t, t0, t1):
     m1, m2, m3 = WT('c9', '芒格提醒过') - 0.1, WT('c9', '该想激励') - 0.1, WT('c9', '说白了') - 0.1
-    if t < m2: cut(cv, t, [(t0, 'counter_w', dict(off=7.0)), (WT('c9', '你会一心') - 0.1, 'laptop', dict(off=1.0)), (m1, 'munger', dict(z=(1.02, 1.08)))], m2); low(cv, t, WT('c9', '你会一心') - 0.0, '盼着网上卖得更好？', '换成你是代理人', te=m1, size=P(76, 92)); low(cv, t, m1 + 0.1, '查理·芒格', '提醒过'); return
+    if t < m2: cut(cv, t, [(t0, 'of_woman', {}), (WT('c9', '你会一心') - 0.1, 'laptop', dict(off=1.0)), (m1, 'munger', dict(z=(1.02, 1.08)))], m2); low(cv, t, WT('c9', '你会一心') - 0.0, '盼着网上卖得更好？', '换成你是代理人', te=m1, size=P(76, 92)); low(cv, t, m1 + 0.1, '查理·芒格', '提醒过'); return
     if t < m3: shot(cv, t, 'munger', m1, m3, z=(1.02, 1.10), gain=0.36, cap=False); quote(cv, P(56, 340), P(430, 220), P(1024, 1610), ['“该想激励的时候，', '千万别去想别的。”'], ['“Never, ever, think about something else when', 'you should be thinking about the', 'power of incentives.”'], '查理·芒格《人类误判心理学》', on(t, m2), t, m2, size=P(82, 94), esize=P(42, 48), hl=(1,)); return
     shot(cv, t, 'shop_pay', m3, t1, gain=0.62); low(cv, t, m3 + 0.1, '先看他能得到什么', '想让人使劲', size=P(82, 100), grad=GOLDG, col=GOLD)
 

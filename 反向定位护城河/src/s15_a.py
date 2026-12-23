@@ -222,7 +222,7 @@ def s_o6(cv, t, t0, t1):
     if t < m3:
         cv[:] = np.asarray(INK, np.float32); a = 1; B = [(0, 228, 1080, 800), (0, 812, 1080, 1384)] if VERT else [(0, 0, 954, 1080), (966, 0, 1920, 1080)]
         for i, (k, s1, s2, ts, c) in enumerate((('meta2', '8 个月', '追了上来', m1, GRN), ('blk_wise', '10 年', '走进破产法院', m2, RED))):
-            x0, y0, x1, y1 = B[i]; q = on(t, ts); panel(cv, k, t, x0, y0, x1, y1, 1.0, t0, m3, None, c=(P(1.0, 0.905), P(0.72, 1.0)) if i == 0 else None, z=((P(1.9, 1.7), P(2.0, 1.8)) if i == 0 else (1.02, 1.10)), r=0); cv[y0:y1, x0:x1] *= 1 - 0.30 - 0.28 * q; xm = (x0 + x1) / 2; ym = P((y0 + y1) / 2 + 62, 640)
+            x0, y0, x1, y1 = B[i]; q = on(t, ts); panel(cv, k, t, x0, y0, x1, y1, 1.0, t0, m3, None, c=(P(1.0, 0.825), P(0.72, 1.0)) if i == 0 else None, z=((P(1.9, 1.7), P(2.0, 1.8)) if i == 0 else (1.02, 1.10)), r=0); cv[y0:y1, x0:x1] *= 1 - 0.30 - 0.28 * q; xm = (x0 + x1) / 2; ym = P((y0 + y1) / 2 + 62, 640)
             label(cv, ('Instagram', '百视达')[i], xm, ym - P(160, 190), P(44, 48), WHITE, 1, 'sans_black'); num(cv, xm, ym - P(20, 20), *s1.split(' '), q, P(170, 200)); label(cv, s2, xm, ym + P(124, 150), P(62, 68), c, q, 'sans_black')
         return
     if t < m6: cut(cv, t, [(m3, 'blk_80', dict(z=(1.02, 1.10))), (m4, 'blk_int', dict(z=(1.03, 1.12))), (m5, 'blk_24', dict(z=(1.02, 1.08)))], m6); low(cv, t, m3 + 0.1, '难道没看见？', '百视达', te=m4); low(cv, t, WT('o6', '真的反击') - 0.1, '看见了，也反击过', te=m5); low(cv, t, m5 + 0.1, '没能坚持到底'); return
@@ -232,9 +232,9 @@ def s_o6(cv, t, t0, t1):
 
 
 def s_title(cv, t, t0, t1):
-    tbg(cv, t); tower(cv, t, 'title', t0, x=P(CX, 1400), y=P(930, 520), s=P(1080, 1080), zoom=(1.0, 1.08)); k = on(t, t0 + 0.02, 0.23)
+    tbg(cv, t); tower(cv, t, 'title', t0, x=P(CX, 1285), y=P(1160, 580), s=P(920, 1020), zoom=(1.0, 1.08)); k = on(t, t0 + 0.02, 0.23)
     if VERT:
-        label(cv, '企业的护城河 · 第 15 期', CX, 262, 40, GOLD_HI, k, 'sans_bold'); big(cv, '巨头明明看见了，', CX, 372, 104, k); big(cv, '为什么无法反击？', CX, 508, 112, k, GOLD, GOLDG); label(cv, '反向定位', CX, 1296, 56, WHITE, on(t, t0 + 0.5, 0.4), 'sans_black')
+        label(cv, '企业的护城河 · 第 15 期', CX, 262, 40, GOLD_HI, k, 'sans_bold'); big(cv, '巨头明明看见了，', CX, 372, 104, k); big(cv, '为什么无法反击？', CX, 508, 112, k, GOLD, GOLDG); label(cv, '反向定位', CX, 632, 56, WHITE, on(t, t0 + 0.5, 0.4), 'sans_black')
     else:
         label(cv, '企业的护城河 · 第 15 期', 110 - 14, 276, 42, GOLD_HI, k, 'sans_bold', 'l'); big(cv, '巨头明明看见了，', 110 - 36, 408, 104, k, anchor='l'); big(cv, '为什么无法反击？', 110 - 39, 556, 112, k, GOLD, GOLDG, 'l'); label(cv, '反向定位', 110 - 20, 700, 58, WHITE, on(t, t0 + 0.5, 0.4), 'sans_black', 'l')
 
@@ -298,8 +298,10 @@ def s_p7(cv, t, t0, t1):
 
 
 def s_p8(cv, t, t0, t1):
-    m = WT('p8', '把自己当成') - 0.1; tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'p8', t0, a, x=P(CX, 1390)); ks = [reveal(t, 'p8', w) for w in ('会碰到', '丢不丢', '谁会站')]
+    m0 = WT('p8', '难看清') - 0.1
+    if t < m0: shot(cv, t, 'phone_boy', t0, m0); low(cv, t, t0 + 0.15, '去问客户，就知道', '第一样：对客户真的更好'); return
+    tbg(cv, t); a = on(t, m0, 0.25); tower(cv, t, 'p8', t0, a, x=P(CX, 1390)); ks = [reveal(t, 'p8', w) for w in ('会碰到', '丢不丢', '谁会站')]
     if VERT:
-        label(cv, '三个问题，看它疼不疼', CX, 262, 56, WHITE, a, 'sans_black'); [chip(cv, s, CX, 1130 + 0 * i, 0) for i, s in enumerate(())]
+        label(cv, '三个问题，看它疼不疼', CX, 262, 56, WHITE, a, 'sans_black')
         for i in range(3): L_ = ks[i]; q = 1.0 if i == 2 else 1 - on(t, WT('p8', ('丢不丢', '谁会站')[i]) - 0.42, 0.2); qcard(cv, i, 90, 1180, 990, 1320, a * L_ * q, 1.0, 58)
     else: title(cv, '三个问题，看它疼不疼', a, WHITE, 190, 56, 590); three(cv, t, a, ks, 280, None, 58, 110, 1000, 150, 186)
