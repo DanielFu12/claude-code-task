@@ -314,7 +314,7 @@
 - [Slow Motion Match Strike - Horizontal (Free to Use HD Stock Video Footage)](https://archive.org/details/SlowMotionMatchStrikeHorizontal)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 2 个镜头，约 0:06、0:30）
 - [Starry Sky Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/Starry_Sky_Time_Lapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 2 个镜头，约 0:20、0:40）
 - [Sundial Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/Sundial)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 2 个镜头，约 0:02、0:06）
-- [Sunrise Time Lapse](https://archive.org/details/SunriseTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 6 个镜头，约 0:06、0:10、0:20、0:30、0:48、1:02）
+- [Sunrise Time Lapse](https://archive.org/details/SunriseTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 6 个镜头，约 0:01、0:06、0:10、0:20、0:48、1:02）
 - [Sunset Powerlines Time Lapse (Free to Use Stock Video Footage)](https://archive.org/details/SunsetPowerlinesTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 4 个镜头，约 0:02、0:06、0:12、0:24）
 - [Sunset Timelapse in Tokyo](https://archive.org/details/Flickr-14236604936)，Shun Endo，CC BY-SA 2.0（取 2 个镜头，约 0:20、0:44）
 - [Sunset Waves Wide Shot](https://archive.org/details/SunsetWavesWideShot)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 4 个镜头，约 0:06、0:20、0:40、0:55）

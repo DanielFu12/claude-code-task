@@ -75,7 +75,7 @@ V = [
  ('c4d', [PV('munger'), C('pdx_take@62', '就鼓动'), C('bf_sunpow@2', '索科尔是', d=.1), C('nw_cre@260', '看完回来'), C('nw_cr10@1325', '他对巴菲特', d=.4, bl=.8)]),
  ('c4e', [C('bf_traf@5'), C('bf_fog@14', '比亚迪的股价', d=.4, bl=.4), C('by_yuan@970', '公司要继续'), P('精密铸件/c_omaha_harrah', '也需要一位', zz=(1.02, 1.12), vx=.42, hy=.35), C('voa_ev@113.05!', '来替它的')]),
  ('c4f', [C('bf_corp@8', d=.45, bl=.5), PV('buffett15', '巴菲特听了')]),
- ('c4g', [P('BNSF/c_lehman', zz=(1.02, 1.12)), P('伊斯卡/c_f_lehman_ts', '全球股市', zz=(1.02, 1.12), hy=.7), P('精密铸件/c_kiewit', '就在这时候', zz=(1.02, 1.12), hy=.3), C('pd_edison@456', '由中美能源', d=.55, bl=.7), C('nw_jlc@628', '认购比亚迪', d=.55, bl=.5), C('bf_sunr@30', '消息公布', d=.35)]),
+ ('c4g', [P('BNSF/c_lehman', zz=(1.02, 1.12)), P('伊斯卡/c_f_lehman_ts', '全球股市', zz=(1.02, 1.12), hy=.7), P('精密铸件/c_kiewit', '就在这时候', zz=(1.02, 1.12), hy=.3), C('pd_edison@456', '由中美能源', d=.55, bl=.7), C('nw_jlc@628', '认购比亚迪', d=.55, bl=.5), C('bf_sunr@1', '消息公布', d=.4)]),
  ('c4h', [P('GEICO/agm25b', zz=(1.02, 1.12)), P('GEICO/agm25', '巴菲特把', zz=(1.02, 1.16), hy=.3), PV('munger', '芒格说', d=.25)]),
  ('c4i', [C('tl_ru@2', d=.3, bl=.5), C('bf_sunw@40', '二零零八年', d=.3, bl=.5), C('bf_storm@14', '这里头', d=.3, bl=.5)]),
  ('c4j', [PV('buffett15', '巴菲特把功劳'), PV('munger', '这么多年'), C('by_yuan@782', '一次是'), P('GEICO/costco_ext', '另一次', zz=(1.02, 1.12)), P('GEICO/costco', '他说，这两家', zz=(1.02, 1.12))]),

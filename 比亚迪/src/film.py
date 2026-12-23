@@ -23,12 +23,13 @@ def soft(k):
     if any(x[2].startswith('i:') or x[3].get('d') or x[3].get('bl') or x[3]['id'].startswith('@') for x in (A, B)): return min(.18, (A[1] - A[0]) * .3, (B[1] - B[0]) * .3)
     return 0
 SOFT = [soft(k) for k in range(len(SH))] + [0]
-LIVE = {}
+LIVE = {}; WARM = np.diag([1., .7, .3]).astype(np.float32)
 def shot(k, i):
     if k not in LIVE:
         a, b, r, o = SH[k]; LIVE[k] = Shot(a, b, r, o)
         for j in [j for j in LIVE if j < k - 1 or j > k + 1]: LIVE.pop(j).close()
     f = LIVE[k].frame(i); o = SH[k][3]; d = o.get('d', 0)
+    if d and SH[k][2].startswith('bf_sunr'): f = cv2.transform(f, WARM)                     # 压暗后的白太阳会变成灰盘：染成暖色
     return cv2.addWeighted(f, 1 - d, np.full_like(f, BG), d, 0) if d else f
 STARTS = [s[0] for s in SH]
 def mix(a, b, u, dip):
