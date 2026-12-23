@@ -74,7 +74,7 @@ def build(T, F):
     info('fl_juicebar', t, c[3], [StackBar('奈雪的茶 · 2025 年 · 每收入 ¥100', [('茶叶、牛奶、水果、包装等材料', 34, 'cream', WT('L03', '材料只')), ('其他', 66, 'grey', WT('L03', '三十四块') + 0.5)],
                                                 x=960, y=520, w=1400, h=130, fmt='¥{:.0f}', t_in=t + 0.1, note='奈雪的茶 2025 年年报 · 集团口径', val_size=64)])
     info('cv_bw_bar', c[3], c[4], [H('奈雪的茶 · 2025 年', WT('L04', '可这一年') + 0.1, y=330, size=52, color='white'), H('−2.43 亿元', WT('L04', '亏了'), y=490, size=150, color='red'),
-                                   H('净亏损', WT('L04', '两亿'), y=630, size=48, color='white')])
+                                   H('全年净利润', WT('L04', '两亿'), y=630, size=48, color='white')])
     t = WT('L05', '同一年') - 0.3
     foot('fl_reefer', c[4], t, comps=[tag('古茗：主要给加盟店供货', WT('L05', '古茗'))])
     info('fl_counter', t, c[5], [BarChart('2025 年，两家公司赚了多少（亿元）', [
@@ -315,7 +315,7 @@ def build(T, F):
     # ================================================================ 05 两种老板
     t = WT('L74', '同样卖') - 0.2
     foot('fl_night_cup', c[73], t, comps=[tag('回到开头的疑问', S('L74') + 0.2)])
-    info('fl_queue_st', t, c[74], [H('同样卖奶茶', t + 0.1, y=270, size=56, color='white'), PriceTag(WT('L74', '奈雪亏'), '−2.43', '亿元', '奈雪 · 2025 年', prefix='', x=560, y=520, scale=1.25), PriceTag(WT('L74', '古茗却'), '+25.7', '亿元', '古茗 · 2025 年', prefix='', x=1360, y=520, scale=1.25)])
+    info('fl_queue_st', t, c[74], [H('同样卖奶茶', t + 0.1, y=270, size=56, color='white'), PriceTag(WT('L74', '奈雪亏'), '−2.43', '亿元', '奈雪 · 2025 年净利润', prefix='', x=560, y=520, scale=1.25), PriceTag(WT('L74', '古茗却'), '+25.7', '亿元', '古茗 · 2025 年经调整利润', prefix='', x=1360, y=520, scale=1.25)])
     t = WT('L75', '奶茶生意') - 0.2
     foot('fl_cart', c[74], t)
     info('fl_juice_hk', t, c[75], [TitleCard('两种「老板」', WT('L75', '两种'), sub='自己开店的　·　给店里供货的', t_sub=WT('L75', '两种') + 0.5, size=150, sub_color='white')], kind='title', dark=0.4)
@@ -364,7 +364,7 @@ def build(T, F):
     t = WT('L89', '餐饮数据')
     foot('cv_night_city', c[88], t, comps=[tag('再看全国', S('L89') + 0.05)])
     info('cv_night_city', t, c[89], [H('窄门餐眼 · 到 2026 年上半年末', t + 0.1, y=250, size=48, color='white'), PriceTag(WT('L89', '三十八万'), '38.3', '万家', '全国茶饮店，大约', prefix='', x=560, y=500, scale=1.3),
-                                     PriceTag(WT('L89', '四万三'), '−4.3', '万家', '一年净减少', prefix='', x=1360, y=500, scale=1.3), H('《中国城市报》2026 年 9 月引用', t + 0.4, y=760, size=28, color='grey')], dark=0.6)
+                                     PriceTag(WT('L89', '四万三'), '4.3', '万家', '一年净减少', prefix='', x=1360, y=500, scale=1.3), H('《中国城市报》2026 年 9 月引用', t + 0.4, y=760, size=28, color='grey')], dark=0.6)
     t = WT('L90', '看来')
     foot('cv_rush', c[89], t, comps=[H('关掉的 ＞ 新开的', WT('L90', '关掉的'), y=830, size=88)])
     foot('mk_night_traffic', t, c[90], at=3.0, comps=[H('一直守在平衡线上面，并不容易', WT('L90', '一直'), y=830, size=76)])

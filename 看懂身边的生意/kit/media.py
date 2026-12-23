@@ -132,21 +132,28 @@ class Reader:
 
 class Footage:
     def __init__(self, ep):
-        self.ep = ep; self.meta = load(ep); self.readers = {}; self.slow = []
+        self.ep = ep; self.meta = load(ep); self.readers = {}; self.slow = []; self.uniqs = {}
 
     def length(self, cid):
         return self.meta[cid]['out'] - self.meta[cid]['in']
 
+    def reader(self, cid):
+        """只留最近用过的 4 条素材开着：每条解码器加帧缓存约 60–100 MB，全开着 4 个进程会把内存占满（S01E07 第 1 版渲染因此中断）"""
+        r = self.readers.pop(cid, None)
+        if r is None: r = Reader(clip_path(self.ep, cid)); r._uniq = self.uniqs.get(cid)
+        self.readers[cid] = r
+        while len(self.readers) > 4:
+            k = next(iter(self.readers)); o = self.readers.pop(k); self.uniqs[k] = o._uniq; o.cap.release()
+        return r
+
     def frame(self, cid, sec):
         """片段内第 sec 秒的画面 → float32 RGB"""
-        if cid not in self.readers: self.readers[cid] = Reader(clip_path(self.ep, cid))
-        fr = self.readers[cid].get(round(sec * FPS))
+        fr = self.reader(cid).get(round(sec * FPS))
         return fr[..., ::-1].astype(np.float32) / 255
 
     def frame_smooth(self, cid, sec):
         """放慢的虚化底用：按小数帧位置混合前后两帧，推镜匀速滑动，不会一格一格地跳（四舍五入取帧时 0.3 倍速会同一帧连放 3 帧）"""
-        if cid not in self.readers: self.readers[cid] = Reader(clip_path(self.ep, cid))
-        r = self.readers[cid]; u = r.uniq()
+        r = self.reader(cid); u = r.uniq()
         x = sec * FPS * len(u) / max(1, r.n); k = int(np.floor(x)); w = x - k     # 只在不重复的帧之间插值，24p 素材按原始节奏匀速走
         k = min(k, len(u) - 1); a = r.get(u[k]).astype(np.float32)
         if w > 1e-3 and k + 1 < len(u):

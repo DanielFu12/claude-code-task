@@ -6,7 +6,7 @@
 python3 kit/render.py EP stills OUTDIR 3.5 12 40 …   # 抽帧（PNG，含角标）
 python3 kit/render.py EP chunks 4                    # 全片 → EP/work/video.mp4（无音轨）+ work/audit/boxes_*.json
 """
-import importlib.util, json, os, subprocess, sys
+import glob, importlib.util, json, os, subprocess, sys, time
 import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from style import W, H, FPS, XFADE, cl, eo
@@ -212,8 +212,44 @@ def chunks(ep, n):
     print('video', os.path.join(work, 'video.mp4'), round(f.dur, 2), 's')
 
 
+SEG = 30          # 秒：分段渲染的段长
+
+
+def segs(ep, n, only=None):
+    """按 30 秒一段渲染，n 个进程同时跑；段文件留在 work/segs/。
+    only = 时刻列表时，只重渲这些时刻所在的段，其余沿用上次的段文件（改几处画面不必整片重来，S01E07 起）。"""
+    f = Film(ep); N = int(round(f.dur * FPS)); step = SEG * FPS
+    work = os.path.join(ep, 'work'); os.makedirs(os.path.join(work, 'segs'), exist_ok=True); os.makedirs(os.path.join(work, 'audit'), exist_ok=True)
+    K = (N + step - 1) // step
+    seg = lambda k: os.path.join(work, 'segs', f's{k:03d}.mp4')
+    box = lambda k: os.path.join(work, 'audit', f'boxes_{k}.json')
+    old = json.load(open(os.path.join(work, 'render.json')))['frames'] if os.path.exists(os.path.join(work, 'render.json')) else None
+    if only is not None and old != N: raise SystemExit(f'总帧数变了（{old} → {N}），后面的画面都会移位，要整片重渲')
+    todo = [k for k in range(K) if only is None or not os.path.exists(seg(k)) or any(int(t * FPS) // step == k for t in only)]
+    if only is None:                                              # 整片重渲：清掉上次的文字框采样，免得机检读到旧的
+        for b in glob.glob(os.path.join(work, 'audit', 'boxes_*.json')): os.remove(b)
+    env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1'); run = {}
+    q = list(todo)
+    while q or run:
+        while q and len(run) < n:
+            k = q.pop(0)
+            run[k] = subprocess.Popen([sys.executable, os.path.abspath(__file__), ep, '_chunk', str(k * step), str(min(N, (k + 1) * step)), seg(k), box(k)], env=env)
+        k = next((k for k, p in run.items() if p.poll() is not None), None)
+        if k is None: time.sleep(0.5); continue
+        if run.pop(k).returncode != 0:
+            for p in run.values(): p.terminate()
+            raise SystemExit(f'seg {k} failed')
+        print('seg', k, 'ok', flush=True)
+    lst = os.path.join(work, 'segs', 'list.txt')
+    open(lst, 'w').write(''.join(f"file '{os.path.abspath(seg(k))}'\n" for k in range(K)))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', os.path.join(work, 'video.mp4')], check=True)
+    json.dump(dict(dur=f.dur, end=f.end, frames=N), open(os.path.join(work, 'render.json'), 'w'))
+    print('video', os.path.join(work, 'video.mp4'), round(f.dur, 2), 's', f'重渲 {len(todo)}/{K} 段')
+
+
 if __name__ == '__main__':
     ep, mode = sys.argv[1], sys.argv[2]
     if mode == 'stills': stills(ep, sys.argv[3], sys.argv[4:])
     elif mode == 'chunks': chunks(ep, int(sys.argv[3]))
+    elif mode == 'segs': segs(ep, int(sys.argv[3]), [float(x) for x in sys.argv[4:]] or None)      # segs 4 [时刻…]：给时刻就只重渲那几段
     elif mode == '_chunk': chunk(ep, int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6])

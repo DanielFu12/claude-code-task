@@ -12,7 +12,7 @@ from style import W, H, font, cl
 SS = 4  # cv2 抗锯齿子像素位数（shift）
 
 
-@lru_cache(4096)
+@lru_cache(768)          # 大字一张蒙版就有 1 MB 上下，数字滚动时每帧一张；存太多会占满内存
 def text_mask(s, fname, size, stroke=0, track=0.0):
     """返回 (fill_mask, stroke_mask 或 None, 左上偏移 ox, oy, 墨迹框宽高 w, h, 基线 y)。
     track：字距（字号倍数）。"""
