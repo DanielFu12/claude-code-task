@@ -110,7 +110,7 @@ def s_b5(cv, t, t0, t1):
 def s_b6(cv, t, t0, t1):
     m1, m2 = WT('b6', '二零零九年底') - 0.1, WT('b6', '一年之间') - 0.1
     if t < m2: cut(cv, t, [(t0, 'jenga', dict(off=6.0, z=(1.06, 1.12))), (m1, pick('zhy_25', 'zhy_24', 'q_hqb'), dict(z=(1.02, 1.08)))], m2); low(cv, t, t0 + 0.1, '可它，还是抽了', te=m1); low(cv, t, m1 + 0.2, '免费杀毒正式推开', '2009 年底', size=P(78, 96)); return
-    deep(cv, t); a = on(t, m2, 0.25); k = ease(lin(t, WT('b6', '从一千') - 0.2, WT('b6', '从一千') + 0.4)); k2 = ease(lin(t, WT('b6', '掉到了') - 0.1, WT('b6', '四百万') + 0.2)); title(cv, '代卖软件的收入', a, WHITE, P(290, 170), P(64, 64)); bars(cv, [(1629, '1,629 万', '2009 年', GOLD, k), (388, '388 万', '2010 年', RED, k2)], P(130, 480), P(950, 1440), P(1120, 770), P(600, 420), 1629, a, P(92, 92), P(52, 50), 0.56); source(cv, '单位：美元。来源：奇虎 360 招股书', a)
+    deep(cv, t); a = on(t, m2, 0.25); k = ease(lin(t, m2 + 0.1, m2 + 0.8)); k2 = ease(lin(t, WT('b6', '掉到了') - 0.1, WT('b6', '四百万') + 0.2)); title(cv, '代卖软件的收入', a, WHITE, P(290, 170), P(64, 64)); bars(cv, [(1629, '1,629 万', '2009 年', GOLD, k), (388, '388 万', '2010 年', RED, k2)], P(130, 480), P(950, 1440), P(1120, 770), P(600, 420), 1629, a, P(92, 92), P(52, 50), 0.56); source(cv, '单位：美元。来源：奇虎 360 招股书', a)
 
 
 def s_b7(cv, t, t0, t1):
@@ -141,8 +141,8 @@ def s_b8(cv, t, t0, t1):
 def s_b9(cv, t, t0, t1):
     tbg(cv, t); a = on(t, t0, 0.3); m = WT('b9', '三六零抽掉') - 0.1; b = on(t, m, 0.3); q = 1 - on(t, m - 0.35, 0.3)
     if q > 0.003:
-        IT = [('丢掉的', '占你多少？', GOLD, '丢掉的'), ('换回来的', '补不补得上？', GRN, '换回来的')]
-        for i, (u, s, c, w_) in enumerate(IT): k = reveal(t, 'b9', w_) * q; x0, y0, x1, y1 = (90, 420 + i * 400, 990, 740 + i * 400) if VERT else (160 + i * 830, 270, 930 + i * 830, 690); card(cv, x0, y0, x1, y1, mix(c, INK, 0.87), 0.95 * k, c, r=26, w=4, glow=0.4); x = (x0 + x1) / 2; ym = (y0 + y1) / 2; label(cv, u, x, ym - P(60, 76), P(60, 62), c, k, 'sans_black'); label(cv, s, x, ym + P(50, 50), P(90, 94), WHITE, k, 'sans_black')
+        label(cv, '丢不丢得起？要看两头', CX, P(300, 170), P(76, 70), WHITE, a * q, 'sans_black'); IT = [('丢掉的', '占你多少？', GOLD, '丢掉的'), ('换回来的', '补不补得上？', GRN, '换回来的')]
+        for i, (u, s, c, w_) in enumerate(IT): k = reveal(t, 'b9', w_) * q; kc = 0.4 * a * q + 0.6 * k; x0, y0, x1, y1 = (90, 420 + i * 400, 990, 740 + i * 400) if VERT else (160 + i * 830, 270, 930 + i * 830, 690); card(cv, x0, y0, x1, y1, mix(c, INK, 0.87), 0.95 * kc, c, r=26, w=4, glow=0.4); x = (x0 + x1) / 2; ym = (y0 + y1) / 2; label(cv, u, x, ym - P(60, 76), P(60, 62), c, k, 'sans_black'); label(cv, s, x, ym + P(50, 50), P(90, 94), WHITE, k, 'sans_black')
     if b > 0.003:
         tower(cv, t, 'b9', t0, b); xl, xr = P((300, 830), (700, 1270)); y = P(330, 180); k = reveal(t, 'b9', '主要靠'); label(cv, '360', xl, y, P(66, 62), SKY, b, 'sans_black'); label(cv, '主要靠卖软件的公司' if not VERT else '主要卖软件的', xr, y, P(54, 54), GOLD, k, 'sans_black')
         k1, k2 = reveal(t, 'b9', '有广告'), reveal(t, 'b9', '拿什么')
@@ -153,7 +153,7 @@ def s_b9(cv, t, t0, t1):
 def s_b10(cv, t, t0, t1):
     m1, m2 = WT('b10', '换回来的') - 0.1, WT('b10', '所以每一年') - 0.1
     if t < m2: cut(cv, t, [(t0, 'coins', {}), (m1, 'cal_5', {})], m2); low(cv, t, WT('b10', '丢掉的') - 0.1, '今天，看得见的钱', '丢掉的', te=m1); low(cv, t, m1 + 0.1, '明天，说不准的钱', '换回来的'); return
-    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'b10', t0, 1.0); q = xfade(t, WT('b10', '新来的已经') + 0.05, 0.3); y = P(292, 150); n = 1 + int(clamp(lin(t, m2 + 0.3, WT('b10', '新来的已经'))) * 6.99); label(cv, '“再等一年，更划算”', CX, y, P(66, 64), WHITE, a * q[0], 'sans_black'); label(cv, '新来的，已经长大了', CX, y, P(68, 66), SKY, a * q[1], 'sans_black'); label(cv, '第 %d 年' % n, P(CX, 240), P(1262, 540), P(64, 78), GOLD, a, 'sans_black')
+    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'b10', t0, 1.0, dx=P(0, -100)); q = xfade(t, WT('b10', '新来的已经') + 0.05, 0.3); y = P(1260, 520); xt = P(CX, 1600); n = 1 + int(clamp(lin(t, m2 + 0.3, WT('b10', '新来的已经'))) * 6.99); label(cv, '“再等一年，更划算”', xt, y, P(66, 62), WHITE, a * q[0], 'sans_black'); label(cv, '新来的，已经长大了', xt, y, P(68, 62), SKY, a * q[1], 'sans_black'); label(cv, '第 %d 年' % n, P(810, 235), P(400, 520), P(84, 100), GOLD, a, 'sans_black')
 
 
 def s_b11(cv, t, t0, t1):
@@ -163,5 +163,5 @@ def s_b11(cv, t, t0, t1):
         if VERT: label(cv, '克莱顿·克里斯坦森', CX, 1050, 64, WHITE, a, 'sans_black'); label(cv, '哈佛商学院教授', CX, 1130, 42, GOLD, a, 'sans_bold')
         else: label(cv, '克莱顿·克里斯坦森', 1290, 400, 72, WHITE, a, 'sans_black'); label(cv, '哈佛商学院教授', 1290, 500, 46, GOLD, a, 'sans_bold')
         return
-    if t < m2: shot(cv, t, 'mt_screen', m1, m2, gain=0.55, cap=False); big(cv, '因为管得好，', CX, P(640, 400), P(124, 140), reveal(t, 'b11', '恰恰是'), WHITE); big(cv, '才输的', CX, P(810, 580), P(150, 160), reveal(t, 'b11', '才输的'), GOLD, GOLDG); return
+    if t < m2: kd = on(t, WT('b11', '很多公司') - 0.15, 0.4); shot(cv, t, 'mt_screen', m1, m2, gain=1.0 - 0.45 * kd, cap=False); low(cv, t, m1 + 0.2, '一个反常识的结论', te=WT('b11', '很多公司') - 0.15); big(cv, '因为管得好，', CX, P(640, 400), P(124, 140), reveal(t, 'b11', '恰恰是'), WHITE); big(cv, '才输的', CX, P(810, 580), P(150, 160), reveal(t, 'b11', '才输的'), GOLD, GOLDG); return
     cut(cv, t, [(m2, 'counter_w', dict(off=5.0)), (m3, 'mt_talk', dict(off=6.0)), (m4, 'office_night', {})], t1); low(cv, t, m2 + 0.1, '听老客户的话', te=m3); low(cv, t, m3 + 0.1, '投给最赚钱的业务', te=m4); low(cv, t, m4 + 0.1, '每一步，都算得对', te=WT('b11', '最后却') - 0.05); low(cv, t, WT('b11', '最后却') + 0.05, '最后，却输了', col=(1.0, 0.72, 0.68))
