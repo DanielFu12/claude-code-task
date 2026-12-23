@@ -1,4 +1,4 @@
-"""旁白录音完整、但语音服务只返回了前 2,157 字的逐字时间（之后账号额度用完，不能重合成）时的补救：
+"""旁白录音完整、但语音服务只返回了前一段逐字时间时的补救（新稿 2026-12-23 只返回 1,300 / 3,685 字）：
 用 kit/listen.py 的两个离线听写模型逐字听写，取两者平均、减去系统偏差（第六期实测：SenseVoice +0.040 秒、Paraformer +0.050 秒，标准差 0.06 秒），
 分句首字对齐到声音真正开始的位置 → work/voice_align.json（格式与 kit/tts.py 返回的一致），再跑 kit/voice.py EP timeline。
 用法：python3 research/重建时间轴.py <听写结果 hear.json>"""
@@ -21,12 +21,15 @@ idx = np.where(~np.isnan(t))[0]; t = np.interp(np.arange(len(T)), idx, t[idx]); 
 S = [tuple(s) for s in J['sil']]; end = np.r_[t[1:], J['dur']].copy(); snap = 0
 for k in range(len(T)):
     if k == 0 or pos[k] - pos[k - 1] > 1:                              # 分句首字：对齐到静音结束处
-        c = [b for a, b in S if abs(b - t[k]) < 0.25]
+        lo = t[k - 1] + 0.05 if k else -1; hi = t[k + 1] - 0.03 if k + 1 < len(T) else 1e9
+        c = [b for a, b in S if abs(b - t[k]) < 0.25 and lo < b < hi]     # 不能越过前后两个字
         if c: t[k] = min(c, key=lambda b: abs(b - t[k])); snap += 1
 for k in range(len(T)):
     if k + 1 == len(T) or pos[k + 1] - pos[k] > 1:                     # 分句末字：到静音开始处为止
         c = [a for a, b in S if t[k] < a < t[k] + 0.8]; end[k] = c[0] if c else min(t[k] + 0.3, end[k])
     else: end[k] = t[k + 1]
+for k in range(1, len(T)):                                            # 两个模型都给了同一时刻的个别字：顺延 0.04 秒
+    if t[k] <= t[k - 1]: print('顺延', ''.join(T[max(0, k - 4):k + 3]), round(float(t[k - 1] - t[k]), 3)); assert t[k - 1] - t[k] < 0.1; t[k] = t[k - 1] + 0.04
 assert (np.diff(t) > 0).all(), '时间不单调'
 print('分句首字对齐', snap)
 json.dump([[full[p], round(float(a), 3), round(float(b), 3)] for p, a, b in zip(pos, t, end)], open(os.path.join(HERE, 'work', 'voice_align.json'), 'w'), ensure_ascii=False)

@@ -9,7 +9,8 @@ EP=S01E07_一杯奶茶
 python3 kit/media.py $EP prepare
 python3 kit/media.py $EP list
 [ -f $EP/work/voice.wav ] || python3 kit/voice.py $EP synth
-# 这一期接口返回的字时间戳只覆盖前 2,157 字，时间轴由离线听写重建：见 research/重建时间轴.py
+# 加了“好好告个别”热点的新稿整篇重合成；接口返回的字时间戳只覆盖前 1,300 字（全文 3,685 字，音频完整），时间轴由离线听写重建：见 research/重建时间轴.py
+# 连麦镜头里“原地转一圈”的画面由一张 360° 照片生成：python3 S01E07_一杯奶茶/research/全景转一圈.py 3.9 8.3 11
 python3 kit/voice.py $EP check
 python3 kit/listen.py $EP
 rm -rf $EP/work/segs $EP/work/audit

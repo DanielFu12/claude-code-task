@@ -6,8 +6,9 @@
 ChapterTag 在 kit/chrome.py，BrandEnding 在 kit/ending.py。
 """
 import json, math, os
+import cv2
 import numpy as np
-from style import (W, H, KIT, YELLOW, GREEN, RED, PGOLD, WHITE, GREY, DARK, CREAM, BLACK, SEM, DUR, XFADE,
+from style import (W, H, FPS, KIT, YELLOW, GREEN, RED, PGOLD, WHITE, GREY, DARK, CREAM, BLACK, SEM, DUR, XFADE,
                    prog, life, fade_out, fill, slide, arc, roll, fmt_num, cl)
 from canvas import text_width
 
@@ -1105,3 +1106,110 @@ class Payback(Comp):
 
 
 REGISTRY.update(CupStack=CupStack, BreakEven=BreakEven, CupGrid=CupGrid, Payback=Payback)
+
+
+# ====================================================================== 17 直播间组件（S01E07 v2 起）：连麦框、手机竖屏视频、弹幕。都是自制示意，不放任何主播的形象、截图或声音
+def rounded(w, h, r):
+    m = np.zeros((h, w), np.uint8); cv2.rectangle(m, (r, 0), (w - r - 1, h - 1), 255, -1); cv2.rectangle(m, (0, r), (w - 1, h - r - 1), 255, -1)
+    for x, y in ((r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)): cv2.circle(m, (x, y), r, 255, -1, cv2.LINE_AA)
+    return m.astype(np.float32) / 255
+
+
+class ClipBox:
+    """把一段素材放进圆角小窗：F = Footage，clip 从 t0 起按原速播放（at 为素材内起点），取画面中间铺满小窗；cx 是取景中心（0..1）。"""
+
+    def __init__(self, F, clip, x, y, w, h, t0, at=0.0, cx=0.5, r=26, dark=1.0, zoom=1.0):
+        self.F, self.clip, self.x, self.y, self.w, self.h, self.t0, self.at, self.cx, self.dark, self.zoom = F, clip, x, y, w, h, t0, at, cx, dark, zoom
+        self.m = rounded(w, h, r)
+
+    def draw(self, cv, t, a):
+        L = self.F.length(self.clip) - 1 / FPS; fr = self.F.frame(self.clip, min(L, max(0.0, self.at + t - self.t0)))
+        s = max(self.w / W, self.h / H) * self.zoom; cw, ch = self.w / s, self.h / s
+        x0 = min(max(self.cx * W - cw / 2, 0), W - cw); y0 = (H - ch) / 2
+        im = cv2.resize(fr[int(y0):int(y0 + ch), int(x0):int(x0 + cw)], (self.w, self.h), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+        cv.shadow(self.x, self.y, self.x + self.w, self.y + self.h, a=0.45 * a)
+        cv.image(np.clip(im, 0, 1) * self.dark, self.m, self.x, self.y, a)
+
+
+class LiveCall(Comp):
+    """连麦示意：左格主播（只拍话筒，不出现人）、右格店主举着手机拍到的画面，最右一列是主播追问的话，说到哪句出哪句。
+    host / guest = (素材 id, 起点秒)；asks=[(文字, 时刻)]，一条最多两行（用 \\n 分行）；turn=(开始, 转完)：右格上方画一圈进度，表示原地转一圈。"""
+
+    def __init__(self, F, host, guest, asks, t_in, out=None, turn=None, note='连麦画面为示意', title='主播追问', x=150, y=176, w=500, h=690, size=50, gx=0.5, t_title=None):
+        self.asks, self.t_in, self.out, self.turn, self.note, self.title = asks, t_in, out, turn, note, title
+        self.x, self.y, self.w, self.h, self.size = x, y, w, h, size; self.t_title = t_title if t_title is not None else asks[0][1] - 0.2
+        self.a_ = ClipBox(F, host[0], x, y, w, h, t_in, host[1], dark=0.8); self.b_ = ClipBox(F, guest[0], x + w + 24, y, w, h, t_in, guest[1], cx=gx)
+
+    def last(self): return max(q[1] for q in self.asks)
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x, y, w, h = self.x, self.y, self.w, self.h; xb = x + w + 24
+        self.a_.draw(cv, t, a); self.b_.draw(cv, t, a)
+        for X, s in ((x, '主播'), (xb, '连麦的店主')):                                                             # 名牌
+            tw = text_width(s, 'sans_b', 30) + 36
+            cv.rect(X + 22, y + h - 72, X + 22 + tw, y + h - 22, BLACK, a * 0.62, r=12); cv.text(s, X + 22 + tw / 2, y + h - 47, 30, 'sans_b', WHITE, a, 'm', kind='comp')
+        cv.rect(x + 22, y + 22, x + 178, y + 72, RED, a * 0.95, r=12); cv.circle((x + 48, y + 47), 8, WHITE, a); cv.text('连麦中', x + 112, y + 47, 30, 'sans_b', WHITE, a, 'm', kind='comp')
+        for i in range(17):                                                                                         # 主播在说话：音量条
+            on = max([cl((t - q[1] + 0.05) / 0.2) * cl((q[1] + 1.5 - t) / 0.4) for q in self.asks] + [0.12])
+            v = 8 + 46 * on * abs(math.sin(t * (5.1 + 0.7 * (i % 5)) + i * 1.9)); X = x + w / 2 + (i - 8) * 18
+            cv.rect(X - 5, y + h - 130 - v, X + 5, y + h - 130 + v, YELLOW, a * 0.9, r=5)
+        if self.turn:                                                                                               # 转一圈的进度环
+            u = cl((t - self.turn[0]) / (self.turn[1] - self.turn[0])); u = u * u * (3 - 2 * u); ap = a * prog(t, self.turn[0] - 0.3); X, Y, R = xb + w - 74, y + 76, 40
+            if ap > 0.003:
+                cv.circle((X, Y), R + 14, BLACK, ap * 0.55); cv.circle((X, Y), R, WHITE, ap * 0.35, stroke=6)
+                if u > 0.01:
+                    ps = [(X + R * math.sin(2 * math.pi * u * k / 48), Y - R * math.cos(2 * math.pi * u * k / 48)) for k in range(49)]
+                    cv.poly(ps, YELLOW, ap, stroke=7, closed=False)
+                cv.text('360°' if u > 0.995 else f'{int(u * 360)}°', X, Y + 1, 25, 'sans_b', WHITE, ap, 'm', kind='comp')
+        X = xb + w + 56; Y = y + 66
+        if self.title: cv.text(self.title, X, Y, 40, 'sans_b', YELLOW, a * prog(t, self.t_title), 'l', shadow=0.5, kind='comp')
+        Y += 66
+        for s, tq in self.asks:                                                                                     # 气泡
+            ap = a * prog(t, tq); L = s.split('\n'); bh = self.size * 1.32 * len(L) + 44; bw = max(text_width(l, 'sans_b', self.size) for l in L) + 64
+            if ap > 0.003:
+                dx = 18 * (1 - prog(t, tq)); cv.shadow(X + dx, Y, X + dx + bw, Y + bh, a=0.35 * ap)
+                cv.poly([(X + dx + 6, Y + 30), (X + dx - 20, Y + 44), (X + dx + 6, Y + 60)], CREAM, ap); cv.rect(X + dx, Y, X + dx + bw, Y + bh, CREAM, ap, r=22)
+                for k, l in enumerate(L): cv.text(l, X + dx + 32, Y + 22 + self.size * 1.32 * (k + 0.5), self.size, 'sans_b', BLACK, ap, 'l', kind='comp')
+            Y += bh + 34
+        if self.note: cv.text(self.note, x + 2, y + h + 28, 24, 'sans_m', (0.86, 0.86, 0.86), a, 'l', shadow=0.6, kind='comp')
+
+
+class PhoneClip(Comp):
+    """手机竖屏视频示意：一台手机里播一段素材，下方一行大字幕（caption 可带时刻）。"""
+
+    def __init__(self, F, clip, caption, t_in, t_cap=None, out=None, x=960, y=535, h=760, at=0.0, cx=0.5, size=46, dark=0.85, zoom=1.0):
+        self.w, self.h = int(h * 0.52), h; self.x0, self.y0 = int(x - self.w / 2), int(y - h / 2); self.cap, self.tc, self.size = caption, t_cap if t_cap is not None else t_in, size
+        self.t_in, self.out = t_in, out; self.b = ClipBox(F, clip, self.x0, self.y0, self.w, self.h, t_in, at, cx, r=40, dark=dark, zoom=zoom)
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x, y, w, h = self.x0, self.y0, self.w, self.h
+        cv.rect(x - 14, y - 14, x + w + 14, y + h + 14, BLACK, a, r=52); cv.rect(x - 14, y - 14, x + w + 14, y + h + 14, WHITE, a * 0.75, r=52, stroke=3)
+        self.b.draw(cv, t, a); cv.rect(x + w / 2 - 52, y + 18, x + w / 2 + 52, y + 42, BLACK, a, r=12)
+        ap = a * prog(t, self.tc)
+        for k, l in enumerate(self.cap.split('\n')):
+            cv.text(l, x + w / 2, y + h * 0.70 + k * self.size * 1.35, self.size, 'sans_k', WHITE, ap, 'm', stroke=3, shadow=0.7, kind='comp')
+        cv.rect(x + 30, y + h - 40, x + w - 30, y + h - 34, WHITE, a * 0.35, r=3); u = cl((t - self.t_in) / 9.0); cv.rect(x + 30, y + h - 40, x + 30 + (w - 60) * u, y + h - 34, WHITE, a * 0.9, r=3)
+
+
+class Danmaku(Comp):
+    """弹幕示意：items=[(文字, 时刻, 行号[, 颜色])]，从右向左匀速飘过；行从 y0 起、行高 row；避开角标（y ≥ 150）和字幕带。同一行前后两条自动检查不追尾。"""
+
+    def __init__(self, items, t_in=None, out=None, y0=190, row=92, size=50, dur=6.0):
+        self.y0, self.row, self.size, self.dur, self.out = y0, row, size, dur, out; self.it = []
+        for it in items: self.it.append((it[0], it[1], it[2], it[3] if len(it) > 3 else 'white', text_width(it[0], 'sans_b', size)))
+        self.t_in = t_in if t_in is not None else min(i[1] for i in self.it)
+        for i in self.it:
+            assert self.y0 + i[2] * row <= 900, '弹幕进了字幕带'
+            for j in self.it:
+                if j[2] == i[2] and i[1] < j[1]: assert j[1] - i[1] > (i[4] + 80) / ((W + i[4]) / dur), f'同一行弹幕追尾：{i[0]} {j[0]}'
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        for s, t0, k, c, w in self.it:
+            u = (t - t0) / self.dur
+            if 0 < u < 1: cv.text(s, W - (W + w) * u, self.y0 + k * self.row, self.size, 'sans_b', col(c), a * 0.95, 'l', stroke=2, shadow=0.6, kind='danmaku')

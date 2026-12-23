@@ -3205,6 +3205,89 @@
    "label": "实拍 · Mixkit",
    "quality": "1080p 原生",
    "notes": "第六集同条目沿用：快递员把纸箱码上推车；用于 L101"
+  },
+  "cv_bulb": {
+   "src": "work/src_dl/coverr/light-bulb-turning-on-and-off-mdxdjcu8x9.mp4",
+   "url": "https://coverr.co/videos/light-bulb-turning-on-and-off-mdxdjcu8x9",
+   "title": "Light bulb turning on and off",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "crop": [
+    430,
+    60,
+    1920,
+    898
+   ],
+   "label": "实拍 · Coverr",
+   "quality": "1080p，裁切后放大约 1.29 倍",
+   "notes": "灯泡亮起、熄灭；用于 H01 / H08（告别）",
+   "in": 0.0,
+   "out": 13.2
+  },
+  "cv_closed": {
+   "src": "work/src_dl/coverr/sorry-were-closed-sign-llwqyyd9zv.mp4",
+   "url": "https://coverr.co/videos/sorry-were-closed-sign-llwqyyd9zv",
+   "title": "'Sorry, we're closed' sign",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "一块“Sorry, we're closed”挂牌，看不出是哪家店；用于 H02 手机竖屏示意",
+   "in": 0.3,
+   "out": 13.8
+  },
+  "cv_mic": {
+   "src": "work/src_dl/coverr/microphone-near-a-laptop-jruztp1pnk.mp4",
+   "url": "https://coverr.co/videos/microphone-near-a-laptop-jruztp1pnk",
+   "title": "Microphone near a laptop",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "桌上的话筒特写；用于 H04 / H06 连麦画面的主播一格",
+   "in": 0.3,
+   "out": 17.6
+  },
+  "cv_terrace": {
+   "src": "work/src_dl/coverr/an-empty-terrace-ir1kqejuvm.mp4",
+   "url": "https://coverr.co/videos/an-empty-terrace-ir1kqejuvm",
+   "title": "An empty terrace",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "没有客人的露天座位，店名看不清；用于 H06 连麦画面的店主一格",
+   "in": 0.3,
+   "out": 20.3
+  },
+  "cv_calcphone": {
+   "src": "work/src_dl/coverr/calculating-expenses-on-smartphone.mp4",
+   "url": "https://coverr.co/videos/calculating-expenses-on-smartphone",
+   "title": "Calculating Monthly Expenses on Smartphone at Desk",
+   "author": "Coverr",
+   "license": "Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目）",
+   "crop": null,
+   "label": "实拍 · Coverr",
+   "quality": "1080p 原生",
+   "notes": "用手机计算器算账；用于 H07",
+   "in": 0.3,
+   "out": 14.0
+  },
+  "fl_pano": {
+   "src": "work/src_dl/flickr/pano_turn.mp4",
+   "url": "https://www.flickr.com/photos/heiwa4126/4230153427/",
+   "title": "Tsukiji outer market: Namiyoke street",
+   "author": "heiwa4126",
+   "license": "CC BY 2.0",
+   "in": 0,
+   "out": 11,
+   "crop": null,
+   "label": "示意 · Flickr heiwa4126",
+   "quality": "原图 1024×512（作者公开的最大尺寸），只放进小窗",
+   "notes": "360° 全景照片，由 research/全景转一圈.py 做成手机转一圈的画面，能认出的招牌已虚化；用于 H04 连麦画面的店主一格"
   }
  }
 }
