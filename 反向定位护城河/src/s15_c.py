@@ -31,25 +31,25 @@ def s_c3(cv, t, t0, t1):
 def s_c4(cv, t, t0, t1):
     m1 = WT('c4', '二零零七年') - 0.1
     if t < m1: shot(cv, t, 'nf_env', t0, m1, z=(1.04, 1.14)); low(cv, t, t0 + 0.2, '真的打疼了网飞'); return
-    deep(cv, t); a = on(t, m1, 0.25); label(cv, '2007 年第二季度', CX, P(262, 160), P(56, 58), GOLD, a, 'sans_black'); B = [(70, 330, 1010, 700), (70, 750, 1010, 1300)] if VERT else [(110, 240, 900, 800), (1020, 240, 1810, 800)]; k1, k2 = on(t, WT('c4', '网飞的用户') - 0.1), on(t, WT('c4', '同一时间') - 0.1)
+    deep(cv, t); a = on(t, m1, 0.25); label(cv, '2007 年第二季度', CX, P(262, 160), P(56, 58), GOLD, a, 'sans_black'); B = [(70, 330, 1010, 700), (70, 750, 1010, 1300)] if VERT else [(110, 240, 900, 800), (1020, 240, 1810, 800)]; k1, k2 = 0.35 * a + 0.65 * on(t, WT('c4', '网飞的用户') - 0.1), 0.35 * a + 0.65 * on(t, WT('c4', '同一时间') - 0.1)
     x0, y0, x1, y1 = B[0]; card(cv, x0, y0, x1, y1, mix(NFR, INK, 0.88), 0.95 * k1, NFR, r=26, w=3, glow=0.3); xm = (x0 + x1) / 2; label(cv, '网飞用户', xm, y0 + 66, 50, WHITE, k1, 'sans_black'); num(cv, xm, y0 + P(196, 280), '−5.5', '万', on(t, WT('c4', '五万五千') - 0.2), P(140, 170), grad=REDG, col=RED); icon(cv, 'trending_down', xm, y0 + P(308, 450), P(86, 130), RED, on(t, WT('c4', '五万五千') - 0.1))
     x0, y0, x1, y1 = B[1]; card(cv, x0, y0, x1, y1, mix(BBB, INK, 0.88), 0.95 * k2, BBB, r=26, w=3, glow=0.3); xm = (x0 + x1) / 2; label(cv, '百视达网上用户', xm, y0 + 66, 50, WHITE, k2, 'sans_black'); q1, q2 = ease(lin(t, WT('c4', '涨到了') - 0.1, WT('c4', '三百六十') + 0.4)), on(t, WT('c4', '一年前') - 0.1)
-    bars(cv, [(140, '140 万', '一年前', (0.46, 0.54, 0.68), q2), (360, '360 万', '这个季度', BBB, q1)], x0 + 90, x1 - 90, y1 - 90, P(250, 270), 360, k2, P(54, 58), P(38, 38), 0.52)
+    bars(cv, [(140, '140 万', '一年前', (0.46, 0.54, 0.68), q2), (360, '360 万', '这个季度', BBB, q1)], x0 + 90, x1 - 90, y1 - 90, P(250, 270), 360, on(t, WT('c4', '同一时间') - 0.1), P(54, 58), P(38, 38), 0.52)
 
 
 def s_c5(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('c5', w) - 0.1 for w in ('免费换碟', '公司内部', '安蒂奥科后来', '二零零七年')]
     if t < m1: shot(cv, t, 'blk_76', t0, m1, z=(1.02, 1.10)); low(cv, t, t0 + 0.2, '自己也疼', '每一拳打出去'); return
     if t < m2:
-        bgshot(cv, t, 'pos', m1, m2, 0.20); a = on(t, m1, 0.2); y = P(660, 440); label(cv, '这个季度，百视达', CX, y - P(180, 190), P(56, 60), WHITE, on(t, WT('c5', '这个季度') - 0.1), 'sans_black'); k = on(t, WT('c5', '营业亏损') - 0.1); num(cv, CX, y, '1,370 万', '美元', k, P(170, 210), P(76, 88), REDG, RED); label(cv, '营业亏损', CX, y + P(180, 200), P(70, 76), RED, k, 'sans_black'); return
-    cut(cv, t, [(m2, 'mt_sil', dict(off=6.0)), (m3, 'mt_screen', {}), (m4, 'hall', {})], t1); low(cv, t, m2 + 0.1, '早有分歧', '公司内部', te=m3); low(cv, t, WT('c5', '董事会想') - 0.1, '董事会想恢复滞纳金', '据安蒂奥科 2011 年撰文', te=m4, size=P(70, 88)); low(cv, t, WT('c5', '离开了') - 0.2, '安蒂奥科离开', '2007 年 · 奖金谈不拢', size=P(88, 104))
+        bgshot(cv, t, 'pos', m1, m2, 0.20); a = on(t, m1, 0.2); y = P(660, 440); fr = xfade(t, WT('c5', '这个季度') - 0.05, 0.3); label(cv, '免费换碟', CX, y - P(70, 80), P(96, 112), WHITE, a * fr[0], 'sans_black'); label(cv, '每换一张，都是成本', CX, y + P(60, 70), P(54, 58), GOLD, a * fr[0], 'sans_black'); label(cv, '这个季度，百视达', CX, y - P(180, 190), P(56, 60), WHITE, fr[1], 'sans_black'); k = on(t, WT('c5', '营业亏损') - 0.1); num(cv, CX, y, '1,370 万', '美元', k, P(170, 210), P(76, 88), REDG, RED); label(cv, '营业亏损', CX, y + P(180, 200), P(70, 76), RED, k, 'sans_black'); return
+    cut(cv, t, [(m2, 'mt_sil', dict(off=6.0)), (m3, 'mt_screen', {}), (m4, 'hall', {})], t1); low(cv, t, m2 + 0.1, '早有分歧', '公司内部', te=m3); low(cv, t, WT('c5', '董事会想') - 0.1, '董事会想恢复滞纳金', '据安蒂奥科 2011 年撰文', te=m4, size=P(70, 88)); low(cv, t, WT('c5', '奖金') - 0.1, '奖金，谈不拢', '2007 年', te=WT('c5', '离开了') - 0.2); low(cv, t, WT('c5', '离开了') - 0.15, '安蒂奥科，离开', '2007 年', size=P(88, 104))
 
 
 def s_c6(cv, t, t0, t1):
     m1, m2 = WT('c6', '一个季度') - 0.1, WT('c6', '百视达的解释') - 0.1
     if t < m1: shot(cv, t, 'blk_77', t0, m1, z=(1.02, 1.10)); low(cv, t, WT('c6', '涨价') - 0.1, '涨价，少做宣传', '新 CEO 上任'); return
-    deep(cv, t); a = on(t, m1, 0.2); q = xfade(t, m2 + 0.1, 0.36)
-    if q[0] > 0.003: u = ease(lin(t, WT('c6', '三百六十') + 0.2, WT('c6', '三百一十') + 0.3)); y = P(620, 440); label(cv, '百视达网上用户', CX, y - P(200, 210), P(58, 60), WHITE, a * q[0], 'sans_black'); num(cv, CX, y, '%d' % round(360 - 50 * u), '万', a * q[0], P(230, 260), None, REDG if u > 0.05 else GOLDG, RED if u > 0.05 else GOLD); label(cv, '一个季度，少了 50 万', CX, y + P(210, 220), P(62, 64), RED, q[0] * on(t, WT('c6', '三百一十')), 'sans_black')
+    deep(cv, t); a = on(t, m1, 0.2); q = xfade(t, m2 + 0.3, 0.3)
+    if q[0] > 0.003: u = ease(lin(t, WT('c6', '三百六十') + 0.6, WT('c6', '三百一十') + 0.05)); y = P(620, 440); label(cv, '百视达网上用户', CX, y - P(200, 210), P(58, 60), WHITE, a * q[0], 'sans_black'); num(cv, CX, y, '%d' % round(360 - 50 * u), '万', a * q[0], P(230, 260), None, REDG if u > 0.05 else GOLDG, RED if u > 0.05 else GOLD); label(cv, '一个季度，少了 50 万', CX, y + P(210, 220), P(62, 64), RED, q[0] * on(t, WT('c6', '三百一十') - 0.05), 'sans_black')
     if q[1] > 0.003:
         IT = [('百视达说', ('减掉的，主要是', '不赚钱的用户'), BBB, m2), ('网飞说', ('对手涨价、少宣传，', '帮我们增长加快了'), NFR, WT('c6', '网飞却在') - 0.1)]
         for i, (u, ss, c, ts) in enumerate(IT): k = on(t, ts + (0.1 if i == 0 else 0)) * (q[1] if i == 0 else 1); x0, y0, x1, y1 = (70, 300 + i * 500, 1010, 740 + i * 500) if VERT else (110 + i * 880, 220, 930 + i * 880, 740); card(cv, x0, y0, x1, y1, mix(c, INK, 0.87), 0.95 * k, c, r=26, w=3, glow=0.3); label(cv, u, x0 + 60 - 18, y0 + P(90, 110), 52, mix(c, WHITE, 0.35), k, 'sans_black', 'l'); [label(cv, s, x0 + 60 - 23, y0 + P(216, 260) + j * P(104, 110), P(70, 68), WHITE, k, 'sans_black', 'l') for j, s in enumerate(ss)]
@@ -67,9 +67,9 @@ def s_c7(cv, t, t0, t1):
 def s_c8(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('c8', w) - 0.1 for w in ('它正是', '一九九九年', '那客户', '网上来的')]
     if t < m4: cut(cv, t, [(t0, 'all_store', dict(z=(1.02, 1.10))), (m1, 'counter_w', dict(off=0.5)), (m2, 'laptop', dict(off=5.0)), (WT('c8', '代理人也') - 0.1, 'all_broome', dict(z=(1.02, 1.08))), (m3, 'ph_scroll', {}), (WT('c8', '代理人怎么办') - 0.1, 'think', {})], m4); low(cv, t, WT('c8', '美国的') - 0.1, '好事达保险', 'Allstate · 美国', te=m1); low(cv, t, m1 + 0.1, '靠代理人卖车险', te=m2); low(cv, t, m2 + 0.1, '网上、电话，直接卖', '1999 年宣布', te=WT('c8', '代理人也') - 0.1, size=P(78, 94)); low(cv, t, WT('c8', '代理人也') + 0.05, '代理人，也留着', te=m3); low(cv, t, m3 + 0.1, '客户自己上网买了', te=WT('c8', '代理人怎么办') - 0.1); low(cv, t, WT('c8', '代理人怎么办') + 0.02, '代理人怎么办？'); return
-    deep(cv, t); a = on(t, m4, 0.25); title(cv, '代理人能拿多少佣金？', a, WHITE, P(290, 160), P(60, 62)); k1, k2 = on(t, WT('c8', '网上来的') - 0.1), on(t, WT('c8', '代理人自己') - 0.1); g1, g2 = ease(lin(t, WT('c8', '百分之二') - 0.2, WT('c8', '百分之二') + 0.4)), ease(lin(t, WT('c8', '百分之十') - 0.2, WT('c8', '百分之十') + 0.6)); xs = P((300, 780), (620, 1300)); yb = P(1120, 750); w = P(300, 340)
+    deep(cv, t); a = on(t, m4, 0.25); title(cv, '代理人能拿多少佣金？', a, WHITE, P(290, 160), P(60, 62)); k1, k2 = 0.35 * a + 0.65 * on(t, WT('c8', '网上来的') - 0.1), 0.35 * a + 0.65 * on(t, WT('c8', '代理人自己') - 0.1); g1, g2 = ease(lin(t, WT('c8', '百分之二') - 0.2, WT('c8', '百分之二') + 0.4)), ease(lin(t, WT('c8', '百分之十') - 0.2, WT('c8', '百分之十') + 0.6)); xs = P((300, 780), (620, 1300)); yb = P(1120, 750); w = P(300, 340)
     for x, k, g, h, s, nm, c in ((xs[0], k1, g1, P(110, 84), '2%', ('网上来的', '单子'), RED), (xs[1], k2, g2, P(550, 420), '10% 以上', ('自己谈来的', '单子'), GRN)):
-        L = layer(); rect(L, x - w / 2, yb - h * g, x + w / 2, yb, r=12); fill(cv, L, c, k); label(cv, nm[0] + (nm[1] if not VERT else ''), x, yb + 58, P(48, 48), WHITE, k, 'sans_black'); (label(cv, nm[1], x, yb + 120, 48, WHITE, k, 'sans_black') if VERT else None); big(cv, s, x, yb - h * g - P(72, 70), P(92, 96), min(1, 2 * g) * k, c)
+        L = layer(); rect(L, x - w / 2, yb - h * g, x + w / 2, yb, r=12); fill(cv, L, c, min(1, 4 * g)); label(cv, nm[0] + (nm[1] if not VERT else ''), x, yb + 58, P(48, 48), WHITE, k, 'sans_black'); (label(cv, nm[1], x, yb + 120, 48, WHITE, k, 'sans_black') if VERT else None); big(cv, s, x, yb - h * g - P(72, 70), P(92, 96), min(1, 2 * g), c)
     L = layer(); line(L, (P(110, 380), yb), (P(970, 1540), yb), 4); stroke_layer(cv, L, LINE, a); source(cv, '来源：Computerworld，2001 年', a)
 
 
