@@ -246,7 +246,7 @@ def s_p2(cv, t, t0, t1):
 
 def results(cv, x0, y0, x1, y1, a, sel=None, back=0.0, stay=0.0, q='牛角包怎么做', rows=4, size=30):
     """自绘的一页搜索结果。第 2 条：点开又退回（变暗）；第 3 条：留下来看（变亮）"""
-    if a <= 0.003: return
+    if a <= 0.003: hh = P(92, 84); top = y0 + hh + 56; return top, (y1 - top - 14) / rows   # 看不见也要返回版面位置，调用处会解包
     card(cv, x0, y0, x1, y1, PAPER, a, None, r=22); w = x1 - x0; hh = P(92, 84); sbar(cv, x0 + 26, x1 - 26, y0 + 26 + hh / 2, hh, q, a, size=hh * 0.44, col=(0.84, 0.86, 0.90)); top = y0 + hh + 56; rh = (y1 - top - 14) / rows; r = np.random.default_rng(4)
     for i in range(rows):
         ya = top + i * rh; c = (0.20, 0.38, 0.74); k = 1.0
