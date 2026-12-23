@@ -13,6 +13,6 @@ python3 kit/media.py $EP list
 python3 kit/voice.py $EP check
 python3 kit/listen.py $EP
 rm -rf $EP/work/segs $EP/work/audit
-python3 kit/render.py $EP chunks ${JOBS:-4}
+python3 kit/render.py $EP segs ${JOBS:-4}          # 每 30 秒一段，内存占用小
 python3 kit/mix.py $EP
 python3 kit/audit.py $EP

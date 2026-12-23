@@ -103,7 +103,7 @@ def build(T, F):
     info('mk_notes', t, c[11], [TitleCard('下面是一本「示例账」', t + 0.05, sub='数字参照上市公司的公开资料来设定，不是哪一家真实店铺的账', t_sub=WT('L11', '数字参照'), size=110, sub_color='white')], kind='title', dark=0.4)
     demo(c[11] + 0.1, c[14])
     t = WT('L12', '菜单上')
-    foot('fl_street_town', c[11], t, comps=[tag2('假设：一家加盟奶茶店', S('L12') + 0.1)])
+    foot('fl_street_town', c[11], t, comps=[tag2('假设：一家加盟奶茶店，6 个店员', S('L12') + 0.1)])
     foot('mk_menu_point', t, c[12], comps=[PriceTag(WT('L12', '二十块'), 20, '', '菜单价', x=1500, y=770, scale=1.2)])
     info('fl_table', c[12], c[13], [CupStack([dict(name='', v=15, c='cream', t=NEVER), dict(name='根本没收到的钱', v=5, c='red', t=WT('L13', '而是'), val='?', empty=WT('L13', '没收到'))],
                                              title='一杯 ¥20 的奶茶', t_in=c[12] + 0.05, **CUPX)])
@@ -192,7 +192,7 @@ def build(T, F):
         ('示例店的平衡线', 300, 'grey', t + 0.2, '300 杯'), ('古茗 · 2025 年', 456, 'green', WT('L40', '四百五十六'), '456 杯', WT('L40', '古茗'))],
         lo=0, hi=540, x=960, y=500, w=1440, label_w=360, row_h=120, t_in=t + 0.1, fmt='{:g}', caption='古茗 2025 年年报 · 示例店为按假设估算')])
     t, t2 = WT('L41', '不过这些'), WT('L41', '各家的')
-    info('fl_counter', c[40], t, [H('奈雪的直营店 · 2025 年 · 平均每家', c[40] + 0.1, y=290, size=56, color='white'), PriceTag(WT('L41', '三百一十三'), 313, '单/天', '', prefix='', x=960, y=480, scale=1.6), H('一单，可能不止一杯', WT('L41', '一单可能'), y=690, size=64, color='white')])
+    info('fl_counter', c[40], t, [H('奈雪的直营店 · 2025 年 · 平均每家', c[40] + 0.1, y=290, size=56, color='white'), PriceTag(WT('L41', '三百一十三'), 313, '单/天', '', prefix='', x=960, y=480, scale=1.6, hang=False), H('一单，可能不止一杯', WT('L41', '一单可能'), y=690, size=64, color='white')])
     foot('mk_shibuya', t, t2, comps=[tag('平均数：有的店高，有的店低', t + 0.2)])
     foot('fl_street_cs', t2, c[41], comps=[Chips([('价格不一样', WT('L41', '价格')), ('成本不一样', WT('L41', '成本')), ('平衡线也不一样', WT('L41', '平衡线'), 'yellow')], y=820, size=50)])
 
@@ -271,7 +271,7 @@ def build(T, F):
     foot('cv_handyman', t, c[59], comps=[PriceTag(WT('L59', '三十六万'), 360000, '', '当初投进去的本钱', x=1400, y=420, scale=1.1), H('多久才能回来？', WT('L59', '多久'), y=830, size=84)])
     t = WT('L60', '新加盟商')
     foot('mk_contract', c[59], t, comps=[tag('有参照：古茗的招股书', WT('L60', '古茗'))])
-    info('mk_contract', t, c[60], [H('新加盟商开第一家店，前期投资预计', t + 0.1, y=280, size=52, color='white'), PriceTag(WT('L60', '三十三万'), '330,000', '以上', '不包括房租', x=960, y=500, scale=1.5),
+    info('mk_contract', t, c[60], [H('新加盟商开第一家店，前期投资预计', t + 0.1, y=280, size=52, color='white'), PriceTag(WT('L60', '三十三万'), '330,000', '以上', '不包括房租', x=960, y=500, scale=1.5, hang=False),
                                    H('古茗招股书 · 其中含可退还的保证金和首批原料', t + 0.4, y=770, size=28, color='grey')])
     demo(c[60] + 0.1, c[64])
     t = WT('L61', '账上每月')
@@ -352,7 +352,7 @@ def build(T, F):
     t, t2 = WT('L83', '它怎么'), WT('L83', '后面会')
     foot('mk_trailers', c[82], t, comps=[tag('不守柜台，也能从每一杯里赚到钱', WT('L83', '也能'))])
     foot('fl_docks', t, c[83], comps=[tag('它的供应链：后面专门讲一期', WT('L83', '供应链'))])
-    info('fl_docks', c[83], c[84], [CrossSection(FL(c[83], c[83], c[83] + 0.05), x=960, y=500, w=1500, box_h=160, title='品牌也离不开加盟商', hi=0, t_in=c[83] + 0.05, cut=(1, WT('L84', '店要是')))])
+    info('fl_docks', c[83], c[84], [CrossSection(FL(c[83], c[83], c[83] + 0.05), x=960, y=500, w=1500, box_h=160, title='古茗 2025 年底有 13,554 家店，几乎都是加盟商开的', hi=0, t_in=c[83] + 0.05, cut=(1, WT('L84', '店要是')))])
     t = WT('L85', '两家公司')
     foot('cv_crosswalk', c[84], t, comps=[Chips([('加盟 ≠ 一定赚', WT('L85', '做加盟')), ('直营 ≠ 一定亏', WT('L85', '开直营'))], y=820, size=54)])
     foot('cv_interchange', t, c[85], comps=[Chips([('价格', WT('L85', '价格')), ('城市', WT('L85', '城市')), ('店型', WT('L85', '店型')), ('本来就不一样', WT('L85', '本来'), 'yellow')], y=820, size=54)])
@@ -443,7 +443,7 @@ def build(T, F):
     chapters = [
         dict(no='00', name='一杯二十块', beats=[('材料¥6–7', WT('L01', '六七块')), ('一亏一赚', WT('L05', '二十五亿')), ('老板赚多少', WT('L06', '到底')), ('是好生意吗', S('L08'))]),
         dict(no='01', name='拆开一杯', beats=[('一本示例账', WT('L11', '示例账')), ('没收到的钱', WT('L13', '没收到')), ('七五折', WT('L16', '七五折')), ('剩下¥8', s20), ('单位经济模型', WT('L22', '单位经济'))]),
-        dict(no='02', name='第三百杯', beats=[('每月¥72,000', WT('L28', '七万二')), ('盈亏平衡线', WT('L29', '盈亏平衡')), ('每天300杯', WT('L31', '三百杯')), ('第301杯', WT('L34', '第三百零一')), ('赚2元亏1.6元', WT('L38', '赚两块'))]),
+        dict(no='02', name='第三百杯', beats=[('每月7.2万', WT('L28', '七万二')), ('盈亏平衡线', WT('L29', '盈亏平衡')), ('每天300杯', WT('L31', '三百杯')), ('第301杯', WT('L34', '第三百零一')), ('赚2元亏1.6元', WT('L38', '赚两块'))]),
         dict(no='03', name='少收两块', beats=[('房租+21杯', WT('L43', '二十一杯')), ('变成400杯', WT('L46', '每天四百')), ('白忙一场', WT('L48', '白忙')), ('单多了钱没多', WT('L53', '百分之五')), ('补贴退了', WT('L55', '补贴减少'))]),
         dict(no='04', name='三十六万', beats=[('多久回本', WT('L59', '多久')), ('10.6个月', WT('L62', '三万四')), ('整整三年', WT('L64', '整整')), ('多问一句', WT('L67', '要多问')), ('扣了没有', WT('L73', '扣了'))]),
         dict(no='05', name='两种老板', beats=[('自己开店', WT('L76', '一千二百')), ('收100花108', WT('L78', '一百零八')), ('给店里供货', WT('L80', '另一条路')), ('风险归谁', WT('L86', '这个风险')), ('一年关3千家', WT('L87', '三千家'))]),
@@ -475,7 +475,7 @@ def build(T, F):
             if isinstance(cp, Headline):
                 if cp.s == 'MUSIC_CREDITS': cp.s = ' · '.join(TR)
                 if cp.s.startswith('CREDITS_'): cp.s = credits(F, shots)[int(cp.s[-1]) - 1]
-    not_numbers = []
+    not_numbers = [('L24', '一分钱'), ('L94', '二天')]            # “一分钱都没付”“第二天”是说法，不是数据
     return dict(hold=1.8, hold_rows=1.5, not_numbers=not_numbers, name='一杯20块的奶茶，老板到底赚多少？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
 
 
