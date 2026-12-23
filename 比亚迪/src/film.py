@@ -5,7 +5,7 @@ from ov import *
 from kit import _SAY, _sprite
 import scenes
 from edit import cut_list
-from prep import FILMS
+from prep import META
 from script import LINES
 from brand import Hud, GOLD_STOPS
 NFRAMES = NF
@@ -31,36 +31,37 @@ def shot(k, i):
     f = LIVE[k].frame(i); o = SH[k][3]; d = o.get('d', 0)
     return cv2.addWeighted(f, 1 - d, np.full_like(f, BG), d, 0) if d else f
 STARTS = [s[0] for s in SH]
+def mix(a, b, u, dip):
+    if dip: v = abs(2 * u - 1); f = a if u < .5 else b; return cv2.addWeighted(f, v, np.full_like(f, BG), 1 - v, 0)      # dip：先压黑再亮起，两张画面不叠在一起
+    return cv2.addWeighted(a, 1 - u, b, u, 0)
 def backdrop(im, i):
     t = i / FPS; k = max(0, int(np.searchsorted(STARTS, t, 'right')) - 1)
     f = shot(k, i); h = SOFT[k]; h2 = SOFT[k + 1]
-    if h and t < SH[k][0] + h: u = .5 + .5 * (t - SH[k][0]) / h; f = cv2.addWeighted(shot(k - 1, i), 1 - eio(u), f, eio(u), 0)
-    elif h2 and k + 1 < len(SH) and t > SH[k][1] - h2: u = .5 * (1 - (SH[k][1] - t) / h2); f = cv2.addWeighted(f, 1 - eio(u), shot(k + 1, i), eio(u), 0)
+    if h and t < SH[k][0] + h: u = .5 + .5 * (t - SH[k][0]) / h; f = mix(shot(k - 1, i), f, eio(u), SH[k][3].get('dip'))
+    elif h2 and k + 1 < len(SH) and t > SH[k][1] - h2: u = .5 * (1 - (SH[k][1] - t) / h2); f = mix(f, shot(k + 1, i), eio(u), SH[k + 1][3].get('dip'))
     im[:PIC_H] = f
 
 # ---------------------------------------------------------------- 影像署名（年代 / 照片说明），相同的相邻镜头合并
-CAP = {'doj_hall': '美国司法部大楼内景，2007 年摄', 'doj_hall2': '美国司法部大楼内景，2007 年摄', 'doj_corr': '美国司法部大楼内景，2007 年摄', 'aon_skyline': '芝加哥，图左最高处为怡安中心大楼', 'aon_19': '怡安中心大楼，芝加哥', 'aon_up2': '怡安中心大楼，芝加哥',
-       'n_chicago': '国际空间站拍摄的芝加哥夜景', 'jonathan': '伦敦乔纳森咖啡馆，1763 年版画', 'lloyds_1914': '劳合社，1914 年', 'lloyds_atrium': '劳合社大楼，伦敦', 'lloyds_in': '劳合社大楼内景', 'lloyds_in2': '劳合社大楼内景', 'lloyds_in3': '劳合社大楼内景',
-       'dv_8410125': '巴尔的摩，2024 年 5 月', 'dv_8462872': '巴尔的摩，2024 年 6 月', 'dv_8462877': '巴尔的摩，2024 年 6 月', 'news4': '街头报童，1909 年', 'news2': '七岁的报童，1910 年', 'n_andrew': '安德鲁飓风卫星影像，1992 年 8 月', 'n_hurricane': '国际空间站拍摄的飓风，2017 年', 'n_blackmarble': '夜间地球，NASA',
-       'n_shenzhen2': '深圳卫星影像，NASA', 'n_shenzhen': '国际空间站拍摄的深圳、香港夜景，2024 年',
-       'GEICO/buffett_ku': '巴菲特，2005 年', 'GEICO/buffett10': '巴菲特，2010 年', 'GEICO/buffett15': '巴菲特，2015 年', 'GEICO/agm15': '伯克希尔股东会，2015 年', 'GEICO/agm25': '伯克希尔股东会，2025 年', 'GEICO/agm25b': '伯克希尔股东会，2025 年', '台积电/c_bh2025_stage': '伯克希尔股东会，2025 年', '台积电/c_bh2025': '伯克希尔股东会，2025 年',
-       '精密铸件/c_kiewit': '伯克希尔总部所在的大楼，奥马哈', 'abel_h': '格雷格·阿贝尔', 'abel_v': '格雷格·阿贝尔', 'buffett10_h': '巴菲特，2010 年', 'buffett10_v': '巴菲特，2010 年', '巴菲特与苹果/omaha_2026': '奥马哈，2026 年 8 月', '巴菲特与苹果/omaha_river': '奥马哈', '巴菲特与苹果/kiewit': '伯克希尔总部所在的大楼，奥马哈', '巴菲特与可口可乐/coke_ad_1890s': '可口可乐广告，1890 年代', 'BNSF/c_munger': '芒格，2010 年', 'GEICO/geico_hq': 'GEICO 总部，2014 年摄', 'GEICO/amex1958': '美国运通柜台，1958 年', 'GEICO/coke': '可口可乐', '穆迪/c_7wtc': '穆迪总部所在的大楼，纽约',
-       '巴菲特与苹果/apple_5th': '苹果第五大道店，纽约', '巴菲特与苹果/apple_park_aerial': '苹果总部', '巴菲特与苹果/apple_park_dusk': '苹果总部', '巴菲特与苹果/coke_bottles': '可口可乐', '台积电/c_fab18': '台积电晶圆厂，台南'}
-DVC = dict(span='2024 年 4 月', tow='2024 年 5 月', lift='2024 年 6 月', lift2='2024 年 6 月', pier='2024 年 6 月', frame='2024 年 6 月', far='2024 年 6 月')
+CAP = {'GEICO/buffett10': '巴菲特，2010 年', 'buffett10_h': '巴菲特，2010 年', 'buffett10_v': '巴菲特，2010 年', 'buffett15_h': '巴菲特，2015 年', 'buffett15_v': '巴菲特，2015 年', 'GEICO/buffett15': '巴菲特，2015 年', '精密铸件/c_omaha_harrah': '奥马哈', 'agm15l_h': '巴菲特，伯克希尔股东会，2015 年', 'GEICO/agm15': '巴菲特与盖茨，伯克希尔股东会，2015 年', 'GEICO/agm25': '伯克希尔股东会，2025 年', 'GEICO/agm25b': '伯克希尔股东会，2025 年', '台积电/c_bh2025_stage': '伯克希尔股东会，2025 年', '台积电/c_bh2025': '伯克希尔股东会，2025 年', '精密铸件/c_brk2015': '伯克希尔股东会，2015 年',
+       'munger_h': '查理·芒格，2010 年', 'munger_v': '查理·芒格，2010 年', 'BNSF/c_munger': '查理·芒格，2010 年', 'abel_h': '格雷格·阿贝尔', 'abel_v': '格雷格·阿贝尔', '精密铸件/c_kiewit': '伯克希尔总部所在的大楼，奥马哈', '巴菲特与苹果/kiewit': '伯克希尔总部所在的大楼，奥马哈', 'GEICO/kiewit': '伯克希尔总部所在的大楼，奥马哈',
+       '巴菲特与苹果/omaha_2026': '奥马哈，2026 年 8 月', '巴菲特与苹果/omaha_river': '奥马哈', '伊斯卡/c_g_omaha_snow': '奥马哈', '怡安/aon_skyline': '芝加哥', '怡安/n_shenzhen2': '深圳卫星影像，NASA', '怡安/n_shenzhen': '国际空间站拍摄的深圳、香港夜景，2024 年', '台积电/c_tokyo': '东京', '台积电/c_fab18': '台积电晶圆厂，台南', '台积电/c_fab14b': '台积电晶圆厂，台南', '台积电/c_wafer_ff': '晶圆',
+       '巴菲特与苹果/flip_moto': '摩托罗拉手机', 'GEICO/columbia': '哥伦比亚大学', 'GEICO/columbia_lib': '哥伦比亚大学图书馆', '穆迪/c_nyse_floor': '纽约证券交易所', 'BNSF/c_lehman': '雷曼兄弟总部，2008 年 9 月', '伊斯卡/c_f_lehman_ts': '雷曼兄弟总部，纽约', 'GEICO/costco': 'Costco', 'GEICO/costco_ext': 'Costco', 'GEICO/nfm': '内布拉斯加家具城', 'GEICO/nfm_floor': '内布拉斯加家具城',
+       '巴菲特与苹果/apple_5th': '苹果第五大道店，纽约', '巴菲特与苹果/apple_park_aerial': '苹果总部', '巴菲特与可口可乐/coke_ad_1890s': '可口可乐广告，1890 年代', 'GEICO/geico_hq': 'GEICO 总部', '喜诗糖果/sees_hq': '喜诗糖果', 'BNSF/c_bnsf_im': 'BNSF 铁路'}
+VC = dict(voa_bus='比亚迪电动大巴，美国洛杉矶，2014 年', voa_argonne='美国阿贡国家实验室，电池研究', voa_lux='上海车展，2013 年', voa_carpool='北京街头，2013 年', voa_newyear='北京', voa_nyshow='纽约车展', voa_nyshow18='纽约车展，2018 年', voa_det14='底特律车展，2014 年', voa_detroit='美国底特律', voa_fuyao='福耀玻璃美国工厂', voa_wash='华盛顿车展', voa_shop='汽车修理厂，美国',
+          nw_cr10='深圳一家 3D 打印机工厂', nw_cre='深圳一家 3D 打印机工厂', nw_jlc='深圳一家电路板工厂', nw_hqb='深圳华强北', nw_haul='深圳街头', nw_food='深圳街头', nw_ebike='深圳街头', by_yuan='比亚迪元 PLUS', by_dolphin='比亚迪海豚', by_atto='比亚迪 ATTO 3，泰国', by_u8='比亚迪仰望 U8', pd_china72='中国，1972 年', pd_hk57='香港，1957 年', pd_edison='爱迪生和他的实验室，1922 年', pd_hpark='福特高地公园工厂拆除', pd_ford='福特汽车资料影像',
+          fl_tolo='香港', fl_nyc='纽约', bf_nyc='纽约', bf_nyc2='纽约', gl_xian='西安火车站，2013 年', gl_xian2='西安火车站，2013 年', tl_gz='广州', nc_drive='', pdx_take='')
+SPEC = {'voa_ev@113.05!': '比亚迪 e6', 'nw_test@506': '深圳，2022 年', 'nw_cr10@70': '深圳', 'pd_road2@450': '福特造第一辆汽车，影片重现', 'voa_bus@83': '洛杉矶的电动公交'}
 def cap(r):
-    if r.startswith('i:'): return '' if r.startswith('i:doc_') else CAP[r[2:]] if r[2:] in CAP else ''
-    if '/dv_' in r: return '巴尔的摩大桥清障，' + DVC[re.search(r'dv_(\w+)\.', r)[1]]
-    y = re.search(r'(1[89]\d)\d', FILMS.get(r.split('@')[0], ('', ''))[1])
-    if r.startswith('andrew'): return '安德鲁飓风过后，1992 年'
-    if y: return f'资料影像，{y[1]}0 年代'
-    if re.search(r'GEICO/work_clips/(selling)', r): return '资料影像，1950 年代'
-    if '穆迪/work_clips/cx' in r: return '资料影像，1940 年代'
-    if '穆迪/work_clips/ny' in r: return '资料影像，纽约证券交易所'
-    if 'BNSF/work_clips' in r: return '铁路资料影像'
+    if r.startswith('i:'): return CAP.get(r[2:], '')
+    n = r.split('@')[0]
+    if r in SPEC: return SPEC[r]
+    if n in VC: return VC[n]
+    y = str(META.get(n, {}).get('year') or '')[:4]
+    if n[:3] in ('pd_', 'dl_'): return f'资料影像，{y[:3]}0 年代' if y[:2] == '19' else '资料影像'
     return ''
 CAPS = []
 for a, b, r, o in SH:
-    s = '' if o.get('bl') and not r.startswith('i:') else cap(r)
+    s = '' if (o.get('bl') or o.get('d', 0) > .4) and not r.startswith('i:') else cap(r)
     if s and CAPS and CAPS[-1][2] == s and a - CAPS[-1][1] < .05: CAPS[-1][1] = b
     else: CAPS.append([a, b, s])
 CAPS = [c for c in CAPS if c[2] and c[1] - c[0] > 1.5]
@@ -101,21 +102,21 @@ def subtitles(cv, t):
             break
 
 # ---------------------------------------------------------------- 章名、片名、片尾
-CHN = ['一张大保单', '不赔钱的生意', '抢不走的生意', '中间人替谁干活', '三家变两家？', '五年以后', '带走什么']
+CHN = ['电池厂里的人', '机场边的小旅馆', '千万别干这种傻事', '三次推荐', '涨到八十八，跌到十一', '自己造', '一股不留', '带走什么']
 def chapter(cv, t):
     cv.tag = 'chap'
     for j, s in enumerate(CHN):
-        a = CH[f'ch{j + 1}'][0]; b = a + 2.05; e = CH[f'ch{j + 2}'][0] if j < 6 else S('p1')
+        a = CH[f'ch{j + 1}'][0]; b = a + 2.05; e = CH[f'ch{j + 2}'][0] if j < 7 else S('p1')
         if a - .1 < t < b + .15:
             k = on(t, a, .6); q = env(t, a - .1, b + .15, .3, .3); cx, y = W / 2, HV(800, 500); z = fit(s, 'serif_black', HV(100, 118), HV(940, 1500)); w = tw(s, 'serif_black', z)
-            cv.text(s, cx, y + 14 * (1 - k), z, 'serif_black', CREAM, q * k); cv.box(cx - w / 2 * k, y + z * .95, cx + w / 2 * k, y + z * .95 + 4, GOLD, q); cv.text('第' + '一二三四五六七'[j] + '章', cx, y - z * 1.15, HV(42, 42), 'sans_med', GOLD2, q * k, tr=.3)
+            cv.text(s, cx, y + 14 * (1 - k), z, 'serif_black', CREAM, q * k); cv.box(cx - w / 2 * k, y + z * .95, cx + w / 2 * k, y + z * .95 + 4, GOLD, q); cv.text('第' + '一二三四五六七八'[j] + '章', cx, y - z * 1.15, HV(42, 42), 'sans_med', GOLD2, q * k, tr=.3)
         elif b + .15 <= t < e - .1:
             q = env(t, b + .15, e - .1, .4, .3); x, y = HV(60, 70), HV(120, 66); cv.box(x, y - 20, x + 5, y + 20, GOLD, q * .95); cv.text(s, x + 20, y, HV(36, 32), 'sans_bold', CREAM, q * .92, 'l')
 def title(cv, t):
     a, b = CH['title']
     if not a - .1 < t < b + .1: return
     cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.42 * q); cx, y = W / 2, HV(720, 460); k = on(t, a, .5); z = HV(134, 210)
-    cv.text('离不开的中间人', cx, y, z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03); w = HV(420, 560) * on(t, a + .25, .6); cv.box(cx - w, y + z * .72, cx + w, y + z * .72 + 4, GOLD, q); cv.text('伯克希尔与怡安', cx, y + z * .72 + HV(90, 84), HV(72, 72), 'serif_semi', CREAM, q * on(t, a + .35, .5))
+    cv.text('不听劝的人', cx, y, z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03); w = HV(420, 560) * on(t, a + .25, .6); cv.box(cx - w, y + z * .74, cx + w, y + z * .72 + 4, GOLD, q); cv.text('芒格、巴菲特与比亚迪', cx, y + z * .72 + HV(90, 84), HV(72, 72), 'serif_semi', CREAM, q * on(t, a + .35, .5))
 _logo = None
 def ending(cv, t):
     global _logo
@@ -145,7 +146,7 @@ def gold_line(cv, s, x, y, sz, a, ts):
         xs = np.arange(m.shape[1])[None] + np.arange(m.shape[0])[:, None] * .6; col = np.clip(col + np.exp(-((xs - (-60 + eio(u) * (m.shape[1] + 120))) / 30) ** 2)[..., None] * 150, 0, 255)
     cv.paint(x - tw(s, 'serif_semi', sz, .04) / 2 - p, y + sz * .36 - base, m, col, a)
 # 正片中途的关注条：一句话说完时浮出，避开引语卡、图表、章节卡；最后一次多带一行品牌语
-FOLLOWS = [E(k) for k in ('c1g', 'c2i', 'c4b', 'c6d')]; _lg = None
+FOLLOWS = [E(k) for k in ('c1f', 'c3d', 'c5f', 'c6g')]; _lg = None
 def follow_pill(cv, t):
     global _lg
     for j, t0 in enumerate(FOLLOWS):

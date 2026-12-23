@@ -3,7 +3,7 @@
 # ONLY=v / h 只做一版；分 12 小段、4 进程并行，已渲染好的小段（seg*.ok）跳过，可断点续跑；FRESH=1 全部重渲；TWOPASS=1 直接按目标体积两遍编码（省磁盘）
 set -euo pipefail
 cd "$(dirname "$0")"; W=work; mkdir -p deliver $W/seg
-N=$(python3 -c "import json;print(int(round(json.load(open('$W/timeline.json'))['total']*30)))"); K=12; STEP=$(( (N + K - 1) / K )); NAME="离不开的中间人_伯克希尔与怡安"
+N=$(python3 -c "import json;print(int(round(json.load(open('$W/timeline.json'))['total']*30)))"); K=12; STEP=$(( (N + K - 1) / K )); NAME="不听劝的人_芒格巴菲特与比亚迪"
 for O in ${ONLY:-v h}; do
   [ -n "${FRESH:-}" ] && rm -f work/seg/${O}_*.ok
   if [ -z "${SKIP_RENDER:-}" ]; then

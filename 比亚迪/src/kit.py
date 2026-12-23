@@ -13,7 +13,7 @@ FPS = 30
 PIC_H = 1080 if HZ else 1470                       # 影像区高度（竖版下方留给字幕）
 BG = np.array([11, 14, 20], np.uint8)
 GOLD, GOLD2, CREAM, WHITE = (232, 193, 122), (255, 221, 158), (243, 236, 222), (255, 255, 255)
-GREY, RED, BLUE, GREEN = (178, 176, 170), (232, 96, 78), (122, 168, 214), (134, 196, 146)
+GREY, RED, BLUE, GREEN = (178, 176, 170), (242, 116, 96), (122, 168, 214), (134, 196, 146)
 def HV(v, h): return h if HZ else v
 
 # ---------------------------------------------------------------- 时间
@@ -160,7 +160,7 @@ class Canvas:
         self.paint(x, y, m, im, a)
 
 # ---------------------------------------------------------------- 影像
-CLIPS = json.load(open('work/clips.json'))
+CLIPS = json.load(open('work/clips.json')) if os.path.exists('work/clips.json') else {}
 @functools.lru_cache(None)
 def key_of(ref):
     if ref == 'sot_losing': return dict(key=ref, w=1530, h=610, dur=SEG[ref]['dur'] + 1)

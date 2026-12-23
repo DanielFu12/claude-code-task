@@ -1,7 +1,7 @@
 """archive.org 检索，只列可商用授权（公有领域 / CC0 / CC BY / CC BY-SA），完整标题。python3 src/ia_titles.py '查询' …"""
 import sys, json, urllib.request, urllib.parse, concurrent.futures as cf
 def q(s):
-    u = 'https://archive.org/advancedsearch.php?' + urllib.parse.urlencode({'q': f'({s}) AND mediatype:movies AND licenseurl:[* TO *] AND NOT licenseurl:*-nc* AND NOT licenseurl:*-nd* AND NOT collection:naomiwuarchive AND NOT collection:feature_films', 'rows': 300, 'output': 'json'}) + ''.join('&fl[]=' + f for f in ('identifier', 'title', 'year', 'licenseurl', 'creator'))
+    u = 'https://archive.org/advancedsearch.php?' + urllib.parse.urlencode({'q': f'({s}) AND mediatype:movies AND licenseurl:[* TO *] AND NOT licenseurl:*-nc* AND NOT licenseurl:*-nd* AND NOT collection:naomiwuarchive AND NOT collection:feature_films', 'rows': 90, 'output': 'json'}) + ''.join('&fl[]=' + f for f in ('identifier', 'title', 'year', 'licenseurl', 'creator'))
     for k in range(3):
         try: return s, json.loads(urllib.request.urlopen(u, timeout=50).read())['response']
         except Exception as e: err = e
