@@ -1,7 +1,7 @@
 # 第 15 期分镜 · 02 碰到哪一块 + 03 丢不丢得起
 def qtower(cv, t, t0, i, lid, word, nm, s1, s2, vy=694, vs=1240):
     """三问的开场：题号 + 大字问题 + 塔"""
-    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, nm, t0, a, x=P(CX - 50, 1290), y=P(vy, 536), s=P(vs, 1000)); k = reveal(t, lid, word); c = QCOL[i]
+    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, nm, t0, 1.0, x=P(CX - 50, 1290), y=P(vy, 536), s=P(vs, 1000)); k = reveal(t, lid, word); c = QCOL[i]
     if VERT: chip(cv, '第%s问' % '一二三'[i], CX, 1116, a, c, 44); big(cv, s1 + s2, CX, 1232, P(100, 100) if len(s1 + s2) < 9 else 92, k, WHITE)
     else: chip(cv, '第%s问' % '一二三'[i], 120, 330, a, c, 48, anchor='l'); big(cv, s1, 120 - 42, 480, 120, k, WHITE, anchor='l'); big(cv, s2, 120 - 42, 640, 120, k, WHITE, anchor='l')
 
@@ -18,7 +18,7 @@ def s_a2(cv, t, t0, t1):
         if VERT: q = seq(t, [m1 + 0.05, m2 + 0.05], 0.3); [label(cv, s, CX, 1256, 54 if i < 2 else 50, c if i else GOLD, a * q[i] * (on(t, ts) if i == 0 else 1), 'sans_black') for i, (ic, s, c, ts) in enumerate(IT)]
         else: label(cv, 'Instagram 首页', 900 - 16, 260, 46, MUTE, a, 'sans_black', 'l'); [(icon(cv, ic, 930, 400 + i * 140, 64, c, on(t, ts)), label(cv, s, 990, 400 + i * 140, 56, WHITE, on(t, ts), 'sans_black', 'l')) for i, (ic, s, c, ts) in enumerate(IT)]
         label(cv, '自绘示意', P(1040, 900 - 8), P(1370, 830), 24, MUTE, a, 'sans_med', P('r', 'l')); return
-    tbg(cv, t); a = on(t, m3, 0.25); tower(cv, t, 'a2', t0, a, x=P(CX, 1330), y=P(730, 604)); k = reveal(t, 'a2', '只是在塔顶')
+    tbg(cv, t); a = on(t, m3, 0.25); tower(cv, t, 'a2', t0, 1.0, x=P(CX, 1330), y=P(730, 604)); k = reveal(t, 'a2', '只是在塔顶')
     if VERT: label(cv, '几乎不用抽积木', CX, 1180, 60, WHITE, a, 'sans_black'); label(cv, '只在塔顶，加一块', CX, 1294, 68, GOLD, k, 'sans_black')
     else: label(cv, '几乎不用抽积木', 110 - 24, 420, 68, WHITE, a, 'sans_black', 'l'); label(cv, '只在塔顶，', 110 - 32, 560, 92, GOLD, k, 'sans_black', 'l'); label(cv, '加一块', 110 - 32, 680, 92, GOLD, k, 'sans_black', 'l')
 
@@ -39,7 +39,7 @@ def s_a3(cv, t, t0, t1):
 
 
 def s_a4(cv, t, t0, t1):
-    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'a4', t0, a, x=P(CX, 1370), y=P(716, 604)); k = on(t, WT('a4', '就要少') - 0.1); u = 1.0
+    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'a4', t0, 1.0, x=P(CX, 1370), y=P(716, 604)); k = on(t, WT('a4', '就要少') - 0.1); u = 1.0
     if VERT: label(cv, '取消滞纳金，2005 年营业利润', CX, 1130, 50, WHITE, on(t, WT('a4', '光是') - 0.1), 'sans_black'); num(cv, CX, 1244, '2.5 亿～3 亿', '美元', k, 118, 56, REDG, RED, pre='少'); label(cv, '百视达自己的估算', CX, 1350, 38, MUTE, a, 'sans_bold')
     else: label(cv, '取消滞纳金，', 110 - 20, 330, 58, WHITE, on(t, WT('a4', '光是') - 0.1), 'sans_black', 'l'); label(cv, '2005 年营业利润，要少', 110 - 20, 420, 58, WHITE, on(t, WT('a4', '二零零五年') - 0.1), 'sans_black', 'l'); num(cv, 110, 580, '2.5 亿～3 亿', '美元', k, 118, 54, REDG, RED, 'l'); label(cv, '百视达自己的估算', 110 - 13, 720, 38, MUTE, a, 'sans_bold', 'l')
 
@@ -60,7 +60,7 @@ def s_a5(cv, t, t0, t1):
 
 
 def s_a6(cv, t, t0, t1):
-    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'a6', t0, a); m = WT('a6', '所以第一问') - 0.1; q = xfade(t, m + 0.1, 0.36); xl, xr = P((280, 810), (690, 1235)); u, v = reveal(t, 'a6', '塔顶加一块'), reveal(t, 'a6', '塔底抽一块')
+    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'a6', t0, 1.0); m = WT('a6', '所以第一问') - 0.1; q = xfade(t, m + 0.1, 0.36); xl, xr = P((280, 810), (690, 1235)); u, v = reveal(t, 'a6', '塔顶加一块'), reveal(t, 'a6', '塔底抽一块')
     label(cv, '网飞的两个卖点，都碰到塔底', CX, P(292, 150), P(56, 58), WHITE, a * q[0], 'sans_black'); label(cv, '塔顶加，还是塔底抽？', CX, P(292, 150), P(72, 68), GOLD, a * q[1], 'sans_black')
     if VERT: label(cv, '塔顶加一块', xl, 1262, 56, SKY, u, 'sans_black'); label(cv, '塔底抽一块', xr, 1262, 56, GOLD, v, 'sans_black')
     else: label(cv, '塔顶', 260, 470, 72, SKY, u, 'sans_black'); label(cv, '加一块', 260, 570, 72, SKY, u, 'sans_black'); label(cv, '塔底', 1660, 470, 72, GOLD, v, 'sans_black'); label(cv, '抽一块', 1660, 570, 72, GOLD, v, 'sans_black')
@@ -93,7 +93,7 @@ def s_b3(cv, t, t0, t1):
 
 
 def s_b4(cv, t, t0, t1):
-    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'b4', t0, a, x=P(CX, 1270), y=P(740, 604), s=P(1080, 1040)); k = reveal(t, 'b4', '免费，'); k0 = reveal(t, 'b4', '要是主要')
+    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'b4', t0, 1.0, x=P(CX, 1270), y=P(740, 604), s=P(1080, 1040)); k = reveal(t, 'b4', '免费，'); k0 = reveal(t, 'b4', '要是主要')
     if VERT: label(cv, '主要靠卖杀毒软件过日子', CX, 1176, 58, WHITE, k0, 'sans_black'); label(cv, '免费 ＝ 自己抽掉塔底', CX, 1292, 72, GOLD, k, 'sans_black')
     else: label(cv, '主要靠卖', 110 - 24, 340, 68, WHITE, k0, 'sans_black', 'l'); label(cv, '杀毒软件过日子', 110 - 24, 430, 68, WHITE, k0, 'sans_black', 'l'); label(cv, '免费，就等于', 110 - 26, 590, 72, GOLD, k, 'sans_black', 'l'); label(cv, '自己抽掉塔底', 110 - 26, 690, 72, GOLD, k, 'sans_black', 'l')
 
@@ -153,7 +153,7 @@ def s_b9(cv, t, t0, t1):
 def s_b10(cv, t, t0, t1):
     m1, m2 = WT('b10', '换回来的') - 0.1, WT('b10', '所以每一年') - 0.1
     if t < m2: cut(cv, t, [(t0, 'coins', {}), (m1, 'cal_5', {})], m2); low(cv, t, WT('b10', '丢掉的') - 0.1, '今天，看得见的钱', '丢掉的', te=m1); low(cv, t, m1 + 0.1, '明天，说不准的钱', '换回来的'); return
-    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'b10', t0, a); q = xfade(t, WT('b10', '新来的已经') + 0.05, 0.3); y = P(292, 150); n = 1 + int(clamp(lin(t, m2 + 0.3, WT('b10', '新来的已经'))) * 6.99); label(cv, '“再等一年，更划算”', CX, y, P(66, 64), WHITE, a * q[0], 'sans_black'); label(cv, '新来的，已经长大了', CX, y, P(68, 66), SKY, a * q[1], 'sans_black'); label(cv, '第 %d 年' % n, P(CX, 240), P(1262, 540), P(64, 78), GOLD, a, 'sans_black')
+    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'b10', t0, 1.0); q = xfade(t, WT('b10', '新来的已经') + 0.05, 0.3); y = P(292, 150); n = 1 + int(clamp(lin(t, m2 + 0.3, WT('b10', '新来的已经'))) * 6.99); label(cv, '“再等一年，更划算”', CX, y, P(66, 64), WHITE, a * q[0], 'sans_black'); label(cv, '新来的，已经长大了', CX, y, P(68, 66), SKY, a * q[1], 'sans_black'); label(cv, '第 %d 年' % n, P(CX, 240), P(1262, 540), P(64, 78), GOLD, a, 'sans_black')
 
 
 def s_b11(cv, t, t0, t1):

@@ -16,7 +16,7 @@ def s_f2(cv, t, t0, t1):
 def s_f3(cv, t, t0, t1):
     m1, m2 = WT('f3', '几个小时') - 0.1, WT('f3', '罗宾汉最') - 0.1
     if t < m1:
-        tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'f3', t0, a, x=P(CX, 1370), y=P(716, 604)); k1, k2, k3 = reveal(t, 'f3', '利息'), on(t, WT('f3', '百分之四') - 0.2), on(t, WT('f3', '降到零') - 0.15); q = xfade(t, WT('f3', '二零一九年十月') + 0.1, 0.36)
+        tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'f3', t0, 1.0, x=P(CX, 1370), y=P(716, 604)); k1, k2, k3 = reveal(t, 'f3', '利息'), on(t, WT('f3', '百分之四') - 0.2), on(t, WT('f3', '降到零') - 0.15); q = xfade(t, WT('f3', '二零一九年十月') + 0.1, 0.36)
         if VERT: label(cv, '嘉信赚钱，主要靠利息和管理费', CX, 1172, 54, WHITE, a * k1 * q[0], 'sans_black'); label(cv, '佣金，不到收入的 4%', CX, 1288, 66, GOLD, k2 * q[0], 'sans_black'); label(cv, '2019 年 10 月，嘉信宣布', CX, 1172, 54, WHITE, q[1], 'sans_black'); label(cv, '佣金，降到 0', CX, 1288, 92, GOLD, k3, 'sans_black')
         else: label(cv, '嘉信赚钱，主要靠', 90, 330, 56, WHITE, k1 * q[0], 'sans_black', 'l'); label(cv, '利息和资产管理费', 88, 416, 64, WHITE, k1 * q[0], 'sans_black', 'l'); label(cv, '佣金，不到', 88, 570, 64, GOLD, k2 * q[0], 'sans_black', 'l'); label(cv, '总收入的 4%', 82, 670, 82, GOLD, k2 * q[0], 'sans_black', 'l'); label(cv, '2019 年 10 月，嘉信宣布', 90, 400, 54, WHITE, q[1], 'sans_black', 'l'); label(cv, '佣金，降到 0', 78, 530, 104, GOLD, k3, 'sans_black', 'l')
         return
@@ -26,7 +26,7 @@ def s_f3(cv, t, t0, t1):
 def s_f4(cv, t, t0, t1):
     m1, m2 = WT('f4', '满街的') - 0.1, WT('f4', '所以，趁') - 0.1
     if t < m2: cut(cv, t, [(t0, 'shibuya', dict(off=1.0)), (m1, 'cn_gd', dict(z=(1.03, 1.12))), (WT('f4', '却挡不住') - 0.1, 'qb_just', dict(z=(1.03, 1.12)))], m2); low(cv, t, t0 + 0.2, '一样的新人，越来越多', '第二种过期', te=m1, size=P(74, 94)); low(cv, t, m1 + 0.4, '挡得住老巨头', te=WT('f4', '却挡不住') - 0.1); low(cv, t, WT('f4', '却挡不住') + 0.05, '挡不住彼此'); return
-    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'f4', t0, a, y=P(780, 540)); label(cv, '趁大公司没还手', CX, P(272, 120), P(60, 56), WHITE, a, 'sans_black'); k = reveal(t, 'f4', '攒下别的'); label(cv, '攒下别的本事', CX, P(376, 200), P(76, 70), GOLD, k, 'sans_black')
+    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'f4', t0, 1.0, y=P(780, 540)); label(cv, '趁大公司没还手', CX, P(272, 120), P(60, 56), WHITE, a, 'sans_black'); k = reveal(t, 'f4', '攒下别的'); label(cv, '攒下别的本事', CX, P(376, 200), P(76, 70), GOLD, k, 'sans_black')
 
 
 def s_f5(cv, t, t0, t1):
@@ -61,7 +61,7 @@ def s_f8(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('f8', w) - 0.1 for w in ('二零二三年', '它从自己', '百视达没能', '开头说的')]
     if t < m2: cut(cv, t, [(t0, 'couple_tv', dict(off=2.6, z=(1.02, 1.08))), (m1, 'nf_ad', dict(z=(1.12, 1.02)))], m2); low(cv, t, t0 + 0.2, '方向，没有变', te=m1); low(cv, t, m1 + 0.1, '寄出最后一张影碟', '2023 年 9 月', size=P(80, 98)); return
     if t < m4:
-        tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'f8', t0, a, x=P(CX, 1370), y=P(716, 604)); q = xfade(t, m3 + 0.1, 0.36); k = reveal(t, 'f8', '最早的'); k2 = reveal(t, 'f8', '网飞对自己')
+        tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'f8', t0, 1.0, x=P(CX, 1370), y=P(716, 604)); q = xfade(t, m3 + 0.1, 0.36); k = reveal(t, 'f8', '最早的'); k2 = reveal(t, 'f8', '网飞对自己')
         if VERT: label(cv, '从自己的塔里', CX, 1172, 58, WHITE, a * q[0], 'sans_black'); label(cv, '抽掉最早的那一块', CX, 1288, 72, GOLD, a * k * q[0], 'sans_black'); label(cv, '百视达没能做到底', CX, 1172, 58, WHITE, q[1], 'sans_black'); label(cv, '网飞，做到底了', CX, 1288, 76, GOLD, k2, 'sans_black')
         else: label(cv, '从自己的塔里', 88, 420, 62, WHITE, a * q[0], 'sans_black', 'l'); label(cv, '抽掉最早的', 82, 540, 84, GOLD, k * q[0], 'sans_black', 'l'); label(cv, '那一块', 82, 645, 84, GOLD, k * q[0], 'sans_black', 'l'); label(cv, '百视达没能做到底', 88, 430, 62, WHITE, q[1], 'sans_black', 'l'); label(cv, '网飞，做到底了', 82, 560, 84, GOLD, k2, 'sans_black', 'l')
         return
@@ -87,7 +87,7 @@ def s_v1(cv, t, t0, t1):
 
 # ───────────────── 08 答案 ─────────────────
 def s_z1(cv, t, t0, t1):
-    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'z1', t0, a); xl, xr = P((280, 820), (690, 1240)); y = P(290, 150); k1, k2 = reveal(t, 'z1', 'Instagram'), reveal(t, 'z1', '百视达学'); label(cv, 'Instagram', xl, y, P(58, 58), SKY, k1, 'sans_black'); label(cv, '百视达', xr, y, P(62, 60), GOLD, k2, 'sans_black'); u, v = reveal(t, 'z1', '所以学得快'), reveal(t, 'z1', '塔就晃'); w = reveal(t, 'z1', '伸手拦')
+    tbg(cv, t); a = on(t, t0, 0.3); tower(cv, t, 'z1', t0, 1.0); xl, xr = P((280, 820), (690, 1240)); y = P(290, 150); k1, k2 = reveal(t, 'z1', 'Instagram'), reveal(t, 'z1', '百视达学'); label(cv, 'Instagram', xl, y, P(58, 58), SKY, k1, 'sans_black'); label(cv, '百视达', xr, y, P(62, 60), GOLD, k2, 'sans_black'); u, v = reveal(t, 'z1', '所以学得快'), reveal(t, 'z1', '塔就晃'); w = reveal(t, 'z1', '伸手拦')
     if VERT: label(cv, '加一块，学得快', xl - 10, 1262, 54, SKY, u, 'sans_black'); q = xfade(t, WT('z1', '塔里的人') + 0.1, 0.36); label(cv, '抽一下，晃一下', xr - 10, 1262, 54, GOLD, v * q[0], 'sans_black'); label(cv, '还有人伸手拦', xr - 10, 1262, 54, GOLD, w * q[1], 'sans_black')
     else: label(cv, '加一块，', 250, 500, 64, SKY, u, 'sans_black'); label(cv, '学得快', 250, 595, 64, SKY, u, 'sans_black'); label(cv, '抽一下，', 1680, 440, 60, GOLD, v, 'sans_black'); label(cv, '晃一下', 1680, 530, 60, GOLD, v, 'sans_black'); label(cv, '还有人拦', 1680, 650, 60, RED, w, 'sans_black')
 
@@ -95,7 +95,7 @@ def s_z1(cv, t, t0, t1):
 def s_z2(cv, t, t0, t1):
     m1, m2 = WT('z2', '很多时候') - 0.1, WT('z2', '而是新公司') - 0.1
     if t < m2: cut(cv, t, [(t0, 'blk_mn', dict(z=(1.02, 1.10))), (m1, 'blk_front', dict(z=(1.10, 1.02)))], m2); low(cv, t, t0 + 0.2, '为什么无法反击？', '巨头明明看见了', te=m1); low(cv, t, m1 + 0.2, '不是看不懂', te=WT('z2', '也不是') - 0.05); low(cv, t, WT('z2', '也不是') + 0.02, '也不是学不会'); return
-    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'z2', t0, a, x=P(CX, 1330), y=P(694, 536), s=P(1240, 1000)); q = xfade(t, WT('z2', '想反击') + 0.05, 0.36); k = reveal(t, 'z2', '正好是')
+    tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'z2', t0, 1.0, x=P(CX, 1330), y=P(694, 536), s=P(1240, 1000)); q = xfade(t, WT('z2', '想反击') + 0.05, 0.36); k = reveal(t, 'z2', '正好是')
     if VERT: label(cv, '新公司赢得客户的地方', CX, 1172, 58, WHITE, a * q[0], 'sans_black'); label(cv, '正好是它的塔底', CX, 1288, 78, GOLD, k * q[0], 'sans_black'); label(cv, '想反击，就要', CX, 1172, 58, WHITE, q[1], 'sans_black'); label(cv, '先抽自己的积木', CX, 1288, 78, GOLD, q[1], 'sans_black')
     else: label(cv, '新公司赢得客户的地方', 90, 400, 54, WHITE, a * q[0], 'sans_black', 'l'); label(cv, '正好是', 80, 530, 88, GOLD, k * q[0], 'sans_black', 'l'); label(cv, '它的塔底', 80, 645, 88, GOLD, k * q[0], 'sans_black', 'l'); label(cv, '想反击，就要', 88, 400, 60, WHITE, q[1], 'sans_black', 'l'); label(cv, '先抽自己的', 80, 530, 88, GOLD, q[1], 'sans_black', 'l'); label(cv, '积木', 80, 645, 88, GOLD, q[1], 'sans_black', 'l')
 

@@ -268,7 +268,7 @@ def s_p3(cv, t, t0, t1): deep(cv, t); a = on(t, t0, 0.3); twobox(cv, a, 1, on(t,
 def s_p4(cv, t, t0, t1):
     m = WT('p4', '新公司的桌子') - 0.1
     if t < m: shot(cv, t, 'jenga', t0, m, z=(1.02, 1.08)); low(cv, t, t0 + 0.3, '打个比方：积木塔'); return
-    tbg(cv, t); tower(cv, t, 'p4', t0, on(t, m, 0.2)); a = on(t, m, 0.3); k = reveal(t, 'p4', '大公司的'); xl, xr = P((250, 800), (640, 1250)); y = P(286, 150); label(cv, '新公司', xl, y, P(62, 60), SKY, a, 'sans_black'); label(cv, '大公司', xr, y, P(62, 60), GOLD, k, 'sans_black'); q = seq(t, [WT('p4', '大公司的') - 0.05, WT('p4', '它想学') - 0.05, WT('p4', '新塔还没') - 0.05], 0.3); yb = P(1270, 0)
+    tbg(cv, t); tower(cv, t, 'p4', t0, 1.0); a = on(t, m, 0.3); k = reveal(t, 'p4', '大公司的'); xl, xr = P((250, 800), (640, 1250)); y = P(286, 150); label(cv, '新公司', xl, y, P(62, 60), SKY, a, 'sans_black'); label(cv, '大公司', xr, y, P(62, 60), GOLD, k, 'sans_black'); q = seq(t, [WT('p4', '大公司的') - 0.05, WT('p4', '它想学') - 0.05, WT('p4', '新塔还没') - 0.05], 0.3); yb = P(1270, 0)
     if VERT:
         for s, u in zip(('放一块，就多一块', '已经有一座高塔', '想学，先从自己的塔里抽', '新塔没起来，老塔先晃了'), q): label(cv, s, CX, yb, 56, WHITE, u * a, 'sans_black')
     else:
@@ -308,7 +308,7 @@ def s_p7(cv, t, t0, t1):
 def s_p8(cv, t, t0, t1):
     m0 = WT('p8', '难看清') - 0.1
     if t < m0: shot(cv, t, 'phone_boy', t0, m0); low(cv, t, t0 + 0.15, '去问客户，就知道', '第一样：对客户真的更好'); return
-    tbg(cv, t); a = on(t, m0, 0.25); tower(cv, t, 'p8', t0, a, x=P(CX, 1440)); ks = [reveal(t, 'p8', w) for w in ('会碰到', '丢不丢', '谁会站')]
+    tbg(cv, t); a = on(t, m0, 0.25); tower(cv, t, 'p8', t0, 1.0, x=P(CX, 1440)); ks = [reveal(t, 'p8', w) for w in ('会碰到', '丢不丢', '谁会站')]
     if VERT:
         label(cv, '三个问题，看它疼不疼', CX, 262, 56, WHITE, a, 'sans_black')
         for i in range(3): L_ = ks[i]; q = 1.0 if i == 2 else 1 - on(t, WT('p8', ('丢不丢', '谁会站')[i]) - 0.42, 0.2); qcard(cv, i, 90, 1180, 990, 1320, a * L_ * q, 1.0, 58)
