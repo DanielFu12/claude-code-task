@@ -1,0 +1,175 @@
+{
+ "lloyds_in": {
+  "file": "Inside Lloyd's of London.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Inside_Lloyd%27s_of_London.jpg",
+  "artist": "phogel from germany",
+  "license": "CC BY-SA 2.0",
+  "use": "劳合社大楼内的承保大厅",
+  "date": "10 October 2006, 13:05"
+ },
+ "lloyds_in2": {
+  "file": "Lloyd's building interior 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lloyd%27s_building_interior_2.jpg",
+  "artist": "Lloyd's of London",
+  "license": "CC BY 2.5",
+  "use": "劳合社大楼内景",
+  "date": "2011"
+ },
+ "lloyds_in3": {
+  "file": "Lloyd's building interior.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lloyd%27s_building_interior.jpg",
+  "artist": "Lloyd's of London",
+  "license": "CC BY 2.5",
+  "use": "劳合社大楼中庭",
+  "date": "2011"
+ },
+ "lloyds_atrium": {
+  "file": "Lloyd's Building - Atrium looking up.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lloyd%27s_Building_-_Atrium_looking_up.jpg",
+  "artist": "Colin",
+  "license": "CC BY-SA 4.0",
+  "use": "劳合社中庭仰视",
+  "date": "20 September 2014, 10:11:14"
+ },
+ "lloyds_1914": {
+  "file": "Ocean trade and shipping (1914) (14595450940).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ocean_trade_and_shipping_%281914%29_%2814595450940%29.jpg",
+  "artist": "Sir Douglas Owen, 1850-1920. Illustration by artist Frédéric de Haenen.",
+  "license": "No restrictions",
+  "use": "劳合社，1914 年出版物插图",
+  "date": "1914"
+ },
+ "aon_19": {
+  "file": "Aon Center 2019.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aon_Center_2019.jpg",
+  "artist": "Chris6d",
+  "license": "CC BY-SA 4.0",
+  "use": "芝加哥怡安中心",
+  "date": "20 April 2019"
+ },
+ "aon_skyline": {
+  "file": "20180517 190507 Chicago.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20180517_190507_Chicago.jpg",
+  "artist": "SecretName101",
+  "license": "CC BY-SA 4.0",
+  "use": "芝加哥与怡安中心",
+  "date": "17 May 2018, 19:05:07"
+ },
+ "aon_up2": {
+  "file": "Aon Center 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aon_Center_2.jpg",
+  "artist": "Peter Fitzgerald",
+  "license": "CC BY-SA 4.0",
+  "use": "芝加哥怡安中心",
+  "date": "17 October 2007"
+ },
+ "news2": {
+  "page": "https://www.loc.gov/item/2018675893/",
+  "artist": "Lewis W. Hine",
+  "license": "No known restrictions on publication",
+  "use": "七岁的报童，1910 年",
+  "date": "1910"
+ },
+ "news4": {
+  "page": "https://www.loc.gov/item/2018675089/",
+  "artist": "Lewis W. Hine",
+  "license": "No known restrictions on publication",
+  "use": "街头报童，1909 年",
+  "date": "1909-01"
+ },
+ "jonathan": {
+  "page": "https://www.loc.gov/item/2006683091/",
+  "artist": "佚名版画",
+  "license": "No known restrictions on publication",
+  "use": "伦敦乔纳森咖啡馆，1763 年版画（十八世纪伦敦咖啡馆的样子，不是劳埃德咖啡馆）",
+  "date": "1763"
+ },
+ "doj_hall2": {
+  "page": "https://www.loc.gov/resource/highsm.02972/",
+  "artist": "Carol M. Highsmith",
+  "license": "No known restrictions on publication",
+  "use": "美国司法部大楼内景，2007 年摄",
+  "date": "2007"
+ },
+ "doj_corr": {
+  "page": "https://www.loc.gov/resource/highsm.02974/",
+  "artist": "Carol M. Highsmith",
+  "license": "No known restrictions on publication",
+  "use": "美国司法部大楼内景，2007 年摄",
+  "date": "2007"
+ },
+ "doj_hall": {
+  "page": "https://www.loc.gov/resource/highsm.02976/",
+  "artist": "Carol M. Highsmith",
+  "license": "No known restrictions on publication",
+  "use": "美国司法部大楼内景，2007 年摄",
+  "date": "2007"
+ },
+ "n_chicago": {
+  "page": "https://images.nasa.gov/details/iss070e099645",
+  "artist": "NASA",
+  "license": "公有领域（NASA 影像）",
+  "use": "国际空间站拍摄的芝加哥夜景",
+  "date": "2024-02-23"
+ },
+ "n_shenzhen": {
+  "page": "https://images.nasa.gov/details/iss072e399613",
+  "artist": "NASA",
+  "license": "公有领域（NASA 影像）",
+  "use": "国际空间站拍摄的深圳、香港夜景",
+  "date": "2024-12-20"
+ },
+ "n_london": {
+  "page": "https://images.nasa.gov/details/iss042e230335",
+  "artist": "NASA",
+  "license": "公有领域（NASA 影像）",
+  "use": "国际空间站拍摄的伦敦夜景",
+  "date": "2015-02-06"
+ },
+ "n_hurricane": {
+  "page": "https://images.nasa.gov/details/iss053e002408",
+  "artist": "NASA",
+  "license": "公有领域（NASA 影像）",
+  "use": "国际空间站拍摄的飓风“艾尔玛”",
+  "date": "2017-09-05"
+ },
+ "n_shenzhen2": {
+  "page": "https://images.nasa.gov/details/PIA12304",
+  "artist": "NASA",
+  "license": "公有领域（NASA 影像）",
+  "use": "深圳卫星影像",
+  "date": ""
+ },
+ "n_blackmarble": {
+  "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001591",
+  "artist": "NASA",
+  "license": "公有领域（NASA 影像）",
+  "use": "夜间地球（Black Marble）",
+  "date": "2017-12-08"
+ },
+ "n_andrew": {
+  "page": "https://images.nasa.gov/details/PIA01462",
+  "artist": "NASA",
+  "license": "公有领域（NASA 影像）",
+  "use": "安德鲁飓风卫星影像",
+  "date": "1992-08"
+ },
+ "dv_8410125": {
+  "page": "https://www.dvidshub.net/image/8410125",
+  "artist": "美国陆军工程兵团 / DVIDS",
+  "license": "公有领域",
+  "use": "巴尔的摩大桥残骸清理，2024 年 5 月"
+ },
+ "dv_8462872": {
+  "page": "https://www.dvidshub.net/image/8462872",
+  "artist": "马里兰州警航空队 / DVIDS",
+  "license": "公有领域",
+  "use": "巴尔的摩大桥航拍，2024 年 6 月"
+ },
+ "dv_8462877": {
+  "page": "https://www.dvidshub.net/image/8462877",
+  "artist": "马里兰州警航空队 / DVIDS",
+  "license": "公有领域",
+  "use": "巴尔的摩大桥航拍，2024 年 6 月"
+ }
+}

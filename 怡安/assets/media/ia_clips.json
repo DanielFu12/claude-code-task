@@ -1,0 +1,160 @@
+{
+ "film_berkfire": {
+  "source": "Berkeley Fire, 1923",
+  "ia": "https://archive.org/details/berkeley_fire",
+  "at": [
+   74.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_clock43": {
+  "source": "Conquer by the Clock, 1943",
+  "ia": "https://archive.org/details/Conquerb1943",
+  "at": [
+   364.0,
+   390.0,
+   410.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_dataproc": {
+  "source": "Data Processing Division, 1970s",
+  "ia": "https://archive.org/details/0766_Data_Processing_Division_M05911_22_00_58_00",
+  "at": [
+   312.0,
+   375.0,
+   406.0,
+   509.0,
+   527.0,
+   532.0,
+   600.0,
+   612.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py；页面未写明授权"
+ },
+ "film_andrew": {
+  "source": "Ever Reflecting on Hurricane Andrew（美国国家公园管理局）, 1992",
+  "ia": "https://archive.org/details/nps-video-ever-reflecting-on-hurricane-andrew",
+  "at": [
+   155.0,
+   170.0,
+   214.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_trade51": {
+  "source": "Introduction to Foreign Trade, 1951",
+  "ia": "https://archive.org/details/Introduc1951",
+  "at": [
+   348.0,
+   458.0,
+   486.0,
+   590.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_lifeins": {
+  "source": "Life Insurance Occupations, 1948",
+  "ia": "https://archive.org/details/LifeInsu1948",
+  "at": [
+   48.0,
+   70.0,
+   74.0,
+   128.0,
+   145.0,
+   160.0,
+   206.0,
+   259.0,
+   264.0,
+   290.0,
+   304.0,
+   311.0,
+   322.0,
+   350.0,
+   358.0,
+   366.0,
+   386.0,
+   390.0,
+   402.0,
+   410.0,
+   430.0,
+   453.0,
+   460.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_chi31": {
+  "source": "Looping Chicago's Loop（家庭录影）, 1931",
+  "ia": "https://archive.org/details/6233_HM_On_Location_at_Walters_and_Helens_and_Looping_Chicagos_Loop_01_10_30_10",
+  "at": [
+   425.0,
+   487.0,
+   545.0,
+   605.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py；页面未写明授权"
+ },
+ "film_telegram": {
+  "source": "Telegram for America, 1956",
+  "ia": "https://archive.org/details/Telegram1956",
+  "at": [
+   233.0,
+   270.0,
+   633.0,
+   639.0,
+   789.0,
+   795.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "film_nyse62": {
+  "source": "The Lady and the Stock Exchange, 1962",
+  "ia": "https://archive.org/details/The_Lady_and_the_Stock_Exchange",
+  "at": [
+   250.0,
+   256.0,
+   444.0,
+   472.0,
+   500.0,
+   520.0,
+   564.0,
+   594.0,
+   612.0,
+   640.0,
+   656.0,
+   664.0,
+   692.0,
+   926.0,
+   980.0,
+   1040.0,
+   1064.0,
+   1090.0,
+   1096.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py；页面未写明授权"
+ },
+ "film_thorne": {
+  "source": "Trader Thorne, 1956",
+  "ia": "https://archive.org/details/TraderTh1956",
+  "at": [
+   545.0,
+   732.0,
+   746.0,
+   770.0,
+   800.0,
+   830.0,
+   836.0
+  ],
+  "note": "只用画面；镜头表见 src/edit.py"
+ },
+ "dvids_924359": {
+  "source": "巴尔的摩大桥：拖走货轮（2024-05-20）",
+  "ia": "https://www.dvidshub.net/video/924359",
+  "note": "公有领域；只用画面"
+ },
+ "dvids_926255": {
+  "source": "巴尔的摩大桥：残骸清理（2024-06）",
+  "ia": "https://www.dvidshub.net/video/926255",
+  "note": "公有领域；只用画面"
+ }
+}
