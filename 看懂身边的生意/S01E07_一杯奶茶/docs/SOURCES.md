@@ -2,7 +2,7 @@
 
 片尾与发布说明按此署名。素材明细（时段、裁切、审片结论）见 `素材清单.md`，逐句用途见 `docs/素材需求表.md`。
 
-下表列出已登记的全部 168 条素材（同一来源的多个片段合并一行）。成片用到哪几条，片尾就署哪几条。
+下表列出已登记的全部 174 条素材（同一来源的多个片段合并一行）。成片用到哪几条，片尾就署哪几条。
 
 - 片中的店铺、骑手、街道、加盟展会都只作行业场景，**与本集谈到的公司无关**，片尾同样说明。
 - 数字、财报、新闻报道的出处见 `docs/数字出处表.md`。
@@ -170,7 +170,7 @@
 | `sh_northbund` | [Pudong CBD viewed from the North Bund in Shanghai](https://commons.wikimedia.org/wiki/File:Pudong_CBD_viewed_from_the_North_Bund_in_Shanghai.jpg) | David Zhang from Canada | CC BY-SA 2.0 |
 | `brk_2025` | [Berkshire Hathaway Annual Meeting 2025](https://commons.wikimedia.org/wiki/File%3ABerkshire_Hathaway_Annual_Meeting_2025.jpg) | Good-investing | CC0 |
 | `mk_count_cash` | [Person counting money](https://mixkit.co/free-stock-video/person-counting-money-18302/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
-| `cv_calc` | [Calculating Monthly Expenses on Smartphone at Desk](https://coverr.co/videos/calculating-expenses-on-smartphone) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
+| `cv_calc`、`cv_calcphone` | [Calculating Monthly Expenses on Smartphone at Desk](https://coverr.co/videos/calculating-expenses-on-smartphone) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_coins` | [A heap of old coins from different countries](https://coverr.co/videos/a-heap-of-old-coins-from-different-countries-zegvenqerc) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_phone_scroll` | [Scrolling on a phone ](https://coverr.co/videos/scrolling-on-a-phone-1kvfraqt7y) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_phone_top` | [Overhead Shot of a Woman Using the Phone](https://coverr.co/videos/overhead-shot-of-a-woman-using-the-phone) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
@@ -181,6 +181,11 @@
 | `cv_night_bldg` | [City building at night](https://coverr.co/videos/city-building-at-night-wxci4r8nvd) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `mk_shutters` | [Urban girls in a closed market](https://mixkit.co/free-stock-video/urban-girls-in-a-closed-market-3559/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_box_carry` | [Courier worker preparing boxes on a loading truck](https://mixkit.co/free-stock-video/courier-worker-preparing-boxes-on-a-loading-truck-31346/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
+| `cv_bulb` | [Light bulb turning on and off](https://coverr.co/videos/light-bulb-turning-on-and-off-mdxdjcu8x9) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
+| `cv_closed` | ['Sorry, we're closed' sign](https://coverr.co/videos/sorry-were-closed-sign-llwqyyd9zv) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
+| `cv_mic` | [Microphone near a laptop](https://coverr.co/videos/microphone-near-a-laptop-jruztp1pnk) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
+| `cv_terrace` | [An empty terrace](https://coverr.co/videos/an-empty-terrace-ir1kqejuvm) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
+| `fl_pano` | [Tsukiji outer market: Namiyoke street](https://www.flickr.com/photos/heiwa4126/4230153427/) | heiwa4126 | CC BY 2.0 |
 
 ## 许可页面
 

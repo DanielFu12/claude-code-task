@@ -27,6 +27,14 @@ def inter(a, b, pad=2):
     return not (a[2] <= b[0] + pad or b[2] <= a[0] + pad or a[3] <= b[1] + pad or b[3] <= a[1] + pad)
 
 
+def used_clips(film):
+    """成片用到的全部素材 id：主镜头 + 小窗组件（连麦、手机里播的 ClipBox）。署名按这份名单写，只数主镜头会漏（S01E07 起）。"""
+    ids = {s['clip'] for s in film.shots}
+    for c in [c for s in film.shots for c in s['comps']] + list(film.overlays):
+        ids |= {v.clip for v in vars(c).values() if type(v).__name__ == 'ClipBox'}
+    return sorted(ids)
+
+
 def audit(ep):
     work = os.path.join(ep, 'work')
     samples = []
@@ -139,7 +147,7 @@ def audit(ep):
     nolab = [i for i, s in enumerate(shots) if s['kind'] == 'footage' and not s.get('label')]
     flag(not nolab, '实拍镜头都有来源标注')
     W(f'AI 复原示意镜头：{len(ai)} 个' + ''.join(f'\n    - #{i} {c}：{l}' for i, c, l in ai))
-    for cid in sorted({s['clip'] for s in shots}):
+    for cid in used_clips(film):
         m = media[cid]; W(f'    - {cid}：《{m.get("title", "")}》 {m.get("author", "")} · {m.get("license", "")} · 原片 {m["in"]}–{m["out"]}s')
 
     # 6 字幕

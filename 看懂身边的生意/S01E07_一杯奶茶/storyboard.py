@@ -499,7 +499,7 @@ def build(T, F):
     energy = [(0, 0.5), (c[8], 0.5), (c[8] + 0.4, 1.5), (c[9] - 0.3, 1.5), (c[9] + 1.0, 0.0), (S('L29'), 0.0), (S('L33'), -1.0), (WT('L34', '第三百零一'), 0.5), (S('L36'), 0.0),
               (c[41] - 0.6, 0.0), (c[41] + 0.3, 0.5), (S('L49'), 0.0), (c[58] - 0.6, 0.0), (c[58] + 0.3, 0.0), (S('L71'), -1.0), (c[73], 0.5), (S('L77'), -0.5), (S('L80'), 0.0),
               (c[90] - 0.5, 0.0), (c[90] + 0.3, 1.0), (S('L93') + 0.5, 0.0), (c[104], 0.5), (T.end, 2.5), (t_main, 3.5), (t_end, 3.5)]
-    hits = [dict(t=E('L33') + 0.05, kind='drop', dur=0.7, depth=12.0, note='没有一分是利润'), dict(t=E('L48') + 0.05, kind='drop', dur=0.7, depth=12.0, note='五百三十多杯'),
+    hits = [dict(t=E('H01') + 0.05, kind='drop', dur=0.7, depth=12.0, note='好好告个别（开场灯灭）'), dict(t=E('L33') + 0.05, kind='drop', dur=0.7, depth=12.0, note='没有一分是利润'), dict(t=E('L48') + 0.05, kind='drop', dur=0.7, depth=12.0, note='五百三十多杯'),
             dict(t=E('L73') + 0.05, kind='drop', dur=0.8, depth=12.0, note='扣了没有'), dict(t=E('L102') + 0.05, kind='drop', dur=0.8, depth=12.0, note='两红一黄一绿'),
             dict(t=E('H08') + 0.05, kind='drop', dur=0.9, depth=12.0, note='好好告个别（灯灭）')]
     seg = lambda i, **k_: dict(file=MB + TR[i] + '.mp3', credit=cr(TR[i]), **k_)
