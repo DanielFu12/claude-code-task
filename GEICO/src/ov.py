@@ -13,6 +13,7 @@ def hold(ends, most=1.6):
     Q = sorted(OV, key=lambda o: o['t0'])
     for a, b in zip(Q, Q[1:] + [None]):
         lim = min([e for e in ends if e > a['t0'] + .5] + [1e9]) - .12; a['t1'] = max(a['t1'], min(a['t1'] + most, lim, (b['t0'] - .04) if b else 1e9))
+        if a.get('cap'): a['t1'] = min(a['t1'], a['cap'])
 def fit(s, fnt, sz, w, tr=0):
     while sz > 20 and tw(s, fnt, sz, tr) > w: sz -= 2
     return sz

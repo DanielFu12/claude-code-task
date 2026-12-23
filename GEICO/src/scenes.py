@@ -17,7 +17,7 @@ years(S('h7') + .2, E('h8') + .2, _y, ('买入', '再次买入', '全部买下')
 
 # ---- 第一章
 low(WT('c1a', '叫洛里默'), E('c1a') + .1, '六楼的那个人', '洛里默·戴维森', 'Lorimer Davidson，后来的 GEICO 首席执行官', noteat=WT('c1a', '后来当上'))
-low(WT('c1b', '盖可的车险'), E('c1b') + .1, 'GEICO 的车险', '为什么能便宜？', bigat=WT('c1b', '为什么'))
+if not HZ: low(WT('c1b', '盖可的车险'), E('c1b') + .1, 'GEICO 的车险', '为什么能便宜？', bigat=WT('c1b', '为什么'))
 chain(WT('c1c', '它们争的'), E('c1c') + .1, [(WT('c1c', '它们争的'), '保险公司'), (WT('c1c', '代理人：'), '代理人'), (WT('c1c', '代理人就'), '车主')], note='佣金越高，代理人越卖力', noteat=WT('c1c', '佣金高'))
 def _c1d():
     t0, t1 = S('c1d') + .1, E('c1d') + .15; g, m = WT('c1d', '代理人拿得多'), WT('c1d', '车主就付得多'); y = LB - HV(200, 190); B = LW * .78
@@ -155,7 +155,7 @@ def _c5a():
         cv.text('交一年保费', LX, y - HV(86, 84), HV(48, 44), 'serif_black', GOLD2, a * on(t, j1), 'l'); cv.text('出了事故', LX + 9.5 * p, y - HV(86, 84), HV(48, 44), 'serif_black', RED, a * on(t, o1))
         if t > w: cv.text('这大半年，钱在保险公司手里', LX, y + HV(98, 92), HV(50, 46), 'serif_black', GOLD2, a * on(t, WT('c5b', '在保险公司')), 'l')
         else: cv.text('账单过一阵子才结清', LX + LW, y + HV(98, 92), HV(46, 42), 'sans_med', CREAM, a * on(t, s1), 'r')
-    add(t0, t1, f, 'mid', name='月份')
+    add(t0, t1, f, 'mid', name='月份')['cap'] = S('c5c') + .02
 _c5a()
 pool(WT('c5c', '可一边') + .1, E('c5c') + .3, WT('c5c', '有新客户') if '有新客户' in _SAY['c5c'] else WT('c5c', '可一边') + .8, WT('c5c', '可一边') + .4, WT('c5c', '浮存金'))
 quote(WT('c5d', '浮存金'), E('c5d') + 1.1, 'Float is money we hold but don’t own.', '浮存金，是我们拿着、但不属于我们的钱。', LTR95, enz=HV(84, 92))
@@ -183,7 +183,7 @@ def _c6f():
         k = eio((t - f1) / .8); cv.box(cx - 7 * u * k, y - 44, cx - 4, y + 44, GOLD, a * (t > f1), 6); cv.text('费用少 $7', cx + 30, y, HV(62, 60), 'serif_black', GOLD2, a * on(t, f1), 'l')
         k = eio((t - f2) / .9); y2 = y + HV(170, 150); cv.box(cx + 4, y2 - 44, cx + 12 * u * k, y2 + 44, RED, a * (t > f2), 6); cv.text('赔款多 $12', cx - 30, y2, HV(62, 60), 'serif_black', RED, a * on(t, f2), 'r')
         k = eio((t - n) / .8); y3 = y2 + HV(170, 150); cv.box(cx + 4, y3 - 44, cx + 5 * u * k, y3 + 44, RED, a * (t > n), 6); cv.text('合计落后约 $5', cx - 30, y3, HV(62, 60), 'serif_black', CREAM, a * on(t, n), 'r')
-    add(t0, t1, f, 'full', '资料：伯克希尔 2019 年股东会（均为约数）', name='费用与赔款')
+    add(t0, t1, f, 'full', '资料：伯克希尔 2019 年股东会（均为约数）', name='费用与赔款')['cap'] = S('c6g') + .02
 _c6f()
 quote(WT('c6g', '世上的事') - .1, E('c6g') + 1.1, '…every once in a while, somebody’s a little better at something than we are.', '……隔一阵子，总有人在某件事上比我们强一点。', '芒格，伯克希尔 2019 年股东会', zhat=WT('c6g', '隔一阵'))
 rows(WT('c6h', '盖可的承保亏损'), E('c6h') + .2, [(WT('c6h', '盖可的承保亏损'), 'GEICO', '承保亏损 $18.8 亿', RED, None), (WT('c6h', '前进保险'), '前进保险', '照样有承保利润', GOLD2, None)], '2022 年', src='资料：伯克希尔、前进保险 2022 年年报')
