@@ -112,6 +112,8 @@ class Film:
             tins = [c.t_in for c in s.get('comps', []) if getattr(c, 't_in', None) is not None and c.out is None]
             if not tins: continue
             need = max(tins) + hold + XFADE
+            hr = self.plan.get('hold_rows')                      # 逐行出现的图表：最后一行也至少停 hold_rows 秒（S01E07 起，分镜里写了才生效）
+            if hr: need = max([need] + [c.last() + hr + XFADE for c in s['comps'] if getattr(c, 't_in', None) is not None and c.out is None])
             if need <= s['t1']: continue
             room = self.F.length(s['clip']) - s.get('at', 0.0) - 0.2 if s['kind'] == 'footage' else 1e9   # 虚化底停在末帧看不出来
             new = min(need, n['t1'] - 1.5, s['t0'] + room / s.get('speed', 1.0))
@@ -195,6 +197,17 @@ def chunk(ep, f0, f1, out, boxes_out):
     json.dump(boxes, open(boxes_out, 'w'), ensure_ascii=False)
 
 
+def draft(ep, out, step, a, b):
+    """快速审片：a–b 秒每 step 秒合成一帧，缩到 480×270 存 jpg，并写出机检用的文字框采样（不编码视频，全片几分钟就能看完，S01E07 起）"""
+    f = Film(ep); os.makedirs(out, exist_ok=True); boxes = []; k = int(round(a / step))
+    while k * step < min(b, f.dur) - 1e-6:
+        t = k * step; fr, cv = f.compose(t)
+        if t < f.end: boxes.append([round(t, 3), [list(x[:6]) for x in cv.boxes]])
+        im = cv2.resize(to8(fr)[..., ::-1], (480, 270), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(os.path.join(out, 'd_%07.2f.jpg' % t), im, [cv2.IMWRITE_JPEG_QUALITY, 88]); k += 1
+    json.dump(boxes, open(os.path.join(out, 'boxes_%d.json' % int(a)), 'w'), ensure_ascii=False)
+
+
 def chunks(ep, n):
     f = Film(ep); N = int(round(f.dur * FPS))
     work = os.path.join(ep, 'work'); os.makedirs(os.path.join(work, 'segs'), exist_ok=True); os.makedirs(os.path.join(work, 'audit'), exist_ok=True)
@@ -252,4 +265,5 @@ if __name__ == '__main__':
     if mode == 'stills': stills(ep, sys.argv[3], sys.argv[4:])
     elif mode == 'chunks': chunks(ep, int(sys.argv[3]))
     elif mode == 'segs': segs(ep, int(sys.argv[3]), [float(x) for x in sys.argv[4:]] or None)      # segs 4 [时刻…]：给时刻就只重渲那几段
+    elif mode == 'draft': draft(ep, sys.argv[3], *map(float, sys.argv[4:7]))      # draft OUTDIR 0.25 0 60
     elif mode == '_chunk': chunk(ep, int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6])

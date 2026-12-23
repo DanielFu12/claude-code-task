@@ -23,6 +23,21 @@ class Comp:
     def alpha(self, t):
         return life(t, self.t_in, self.out)
 
+    def last(self):
+        """组件里最后一样东西入场的时刻（逐行出现的图表用；render._hold 的 hold_rows 据此保证最后一行看得清，S01E07 起）"""
+        ts = [self.t_in]; ok = lambda v: isinstance(v, (int, float)) and v < 1e8
+        n = type(self).__name__
+        if n == 'BarChart': ts += [b[3] for b in self.bars]
+        elif n == 'LedgerTable': ts += [r[2] for r in self.rows] + ([self.total[2]] if self.total else [])
+        elif n == 'CompareTable': ts += [r[2] for r in self.rows] + [c[1] for r in self.rows for c in r[1] if isinstance(c, tuple)]
+        elif n == 'StackBar': ts += [p[3] for p in self.parts]
+        elif n == 'CrossSection': ts += [p[2] for p in self.steps] + ([self.cut[1]] if self.cut else [])
+        elif n == 'VerdictCard': ts += [i[3] for i in self.items]
+        elif n == 'Chips': ts += [i[1] for i in self.items]
+        elif n == 'TitleCard': ts += [self.t_sub] if self.sub else []
+        elif n == 'QuoteCard': ts += [self.t_zh]
+        return max(v for v in ts if ok(v))
+
 
 def tri_check(cv, x, y, s, c, a, kind):
     """✓ / × 用折线画（不依赖字体字形）"""
@@ -959,6 +974,9 @@ class BreakEven(Comp):
             q = a * prog(t, self.tb)
             cv.poly([(X(0), Y(0)), (X(0), Y(fx)), (X(be), Y(fx))], RED, q * 0.26)
             if cx > be: cv.poly([(X(be), Y(fx)), (X(cx), Y(cx * mg)), (X(cx), Y(fx))], GREEN, q * 0.26)
+            hl, hr = Y(18 * mg) - Y(fx), Y(fx) - Y((self.xmax - 26) * mg)                          # 两块区域里各写一个字：线下面是亏，线上面是赚
+            cv.text('亏', X(18) + 14, Y(fx) + hl * 0.42, 54, 'sans_k', RED, q * 0.95 * cl((hl - 110) / 30), 'm', shadow=0.4, kind='comp')
+            if cx >= self.xmax - 1: cv.text('赚', X(self.xmax - 26), Y(fx) - hr * 0.42, 54, 'sans_k', GREEN, q * 0.95 * cl((hr - 76) / 20), 'm', shadow=0.4, kind='comp')
         pf = arc(t, self.tf, 0.8) if self.tf is not None else 0.0
         if pf > 0:
             cv.line((X(0), Y(fx)), (X(self.xmax * pf), Y(fx)), WHITE, a, 5)
@@ -991,7 +1009,9 @@ class BreakEven(Comp):
                 r = int(round(prof / 100.0)) * 100
                 s = f'{"+" if r > 0 else "−" if r < 0 else ""}¥{abs(r):,}/月'; w = text_width(s, 'sans_k', 46)
                 cv.text(s, X(c) - w / 2 - (14 if prof >= 0 else 34), ya - 36 if prof >= 0 else yb_ + 40, 46, 'sans_k', cc, q, 'm', shadow=0.6, kind='comp')
-                if abs(c - be) > 30: cv.text(f'{c:.0f} 杯', X(c) + (4 if be - 90 < c < be else 0), self.y1 + 38, 40, 'sans_k', cc, q, 'r' if be - 90 < c < be else 'm', shadow=0.5, kind='comp')
+                left = be - 90 < c < be; lab = f'{c:.0f} 杯'; wl = text_width(lab, 'sans_k', 40); wb = text_width(self.bt(be) if self.bt else '平衡线', 'sans_k', 40) / 2
+                lx0 = X(c) + 4 - wl if left else X(c) - wl / 2; gap = max(X(be) - wb - lx0 - wl, lx0 - X(be) - wb)          # 滑过平衡点时两个数会叠在一起：靠近就淡掉
+                cv.text(lab, lx0, self.y1 + 38, 40, 'sans_k', cc, q * cl(gap / 14.0), 'l', shadow=0.5, kind='comp')
         if self.caption: cv.text(self.caption, self.x1 + 80, self.y0 - 28, 24, 'sans_m', GREY, a, 'r', kind='comp')
 
 

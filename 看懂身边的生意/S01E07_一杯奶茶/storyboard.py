@@ -32,6 +32,7 @@ def build(T, F):
     S, E, WT = T.S, T.E, T.WT
     cut = lambda a, b: (E(a) + S(b)) / 2          # 两句之间的停顿中点下刀
     c = {k: cut(f'L{k:02d}', f'L{k + 1:02d}') for k in range(1, 108)}
+    c[28] += 0.6                                  # “七万二”是全片的底数，多停一会儿再切
     t_main = T.end + 1.0                          # 最后一句说完留 1 秒
     t_end = t_main + 7.0                          # 署名卡 7 秒，然后进品牌片尾
     shots, overlays = [], []
@@ -71,7 +72,7 @@ def build(T, F):
     t2 = WT('L03', '材料只') - 0.5
     foot('fl_milk_shelf', t, t2, comps=[tag('奈雪的茶 · 直营店为主 · 2025 年', t + 0.1)])
     t = t2
-    info('fl_juicebar', t, c[3], [StackBar('奈雪的茶 · 2025 年 · 每收入 ¥100', [('茶叶、牛奶、水果、包装等材料', 34, 'cream', WT('L03', '材料只')), ('其他', 66, 'grey', WT('L03', '三十四块') + 0.5)],
+    info('fl_juicebar', t, c[3], [StackBar('奈雪的茶 · 2025 年 · 每收入 ¥100', [('茶叶、牛奶、水果、包装等材料', 34, 'cream', WT('L03', '材料只')), ('其他', 66, 'grey', WT('L03', '材料只') + 0.55)],
                                                 x=960, y=520, w=1400, h=130, fmt='¥{:.0f}', t_in=t + 0.1, note='奈雪的茶 2025 年年报 · 集团口径', val_size=64)])
     info('cv_bw_bar', c[3], c[4], [H('奈雪的茶 · 2025 年', WT('L04', '可这一年') + 0.1, y=330, size=52, color='white'), H('−2.43 亿元', WT('L04', '亏了'), y=490, size=150, color='red'),
                                    H('全年净利润', WT('L04', '两亿'), y=630, size=48, color='white')])
@@ -81,7 +82,7 @@ def build(T, F):
         ('奈雪的茶', -2.43, 'red', t + 0.15, '−2.43', t + 0.1), ('古茗', 25.7, 'green', WT('L05', '二十五亿'), '+25.7', t + 0.3)],
         lo=-5, hi=30, x=960, y=500, w=1440, label_w=260, row_h=120, t_in=t + 0.05, fmt='{:g}', caption='两家公司 2025 年年报 · 古茗为经调整利润，去掉了跟上市有关的一次性收益和开支')])
     t = WT('L06', '那真正')
-    foot('wh_crowd', c[5], t, comps=[H('有的公司亏，有的公司赚', S('L06') + 0.1, y=830, size=84, color='white')])
+    foot('wh_crowd', c[5], t, comps=[Chips([('奈雪：亏', WT('L06', '有的公司'), 'red'), ('古茗：赚', WT('L06', '有的公司', 1), 'green')], y=820, size=60)])
     foot('cv_handover', t, c[6], comps=[PriceTag(WT('L06', '二十块'), 20, '', '卖一杯', x=1480, y=420, scale=1.1), H('开店的老板，到底能赚多少？', WT('L06', '到底'), y=830, size=80)])
     a, b = WT('L07', '再算'), WT('L07', '然后')
     foot('mk_swirl', c[6], a, comps=[tag('① 把一杯奶茶拆开', WT('L07', '先把'))])
@@ -109,7 +110,7 @@ def build(T, F):
     t = WT('L14', '外卖平台'); t2 = WT('L14', '都会让')
     foot('cv_phone_scroll', c[13], t, comps=[Chips([('优惠券', WT('L14', '优惠券')), ('满减', WT('L14', '满减'))], y=820, size=56)])
     foot('fl_rider_bj2', t, t2, comps=[Chips([('外卖平台的抽成', t), ('店家承担的配送费', WT('L14', '店家承担'))], y=820, size=56)])
-    foot('fl_rider_red', t2, c[14], comps=[H('¥20 → 缩水', WT('L14', '二十块'), y=820, size=100, color='white')])
+    foot('fl_rider_red', t2, c[14], comps=[Chips([('¥20', WT('L14', '二十块')), ('缩水', WT('L14', '缩水'), 'red')], y=820, size=64, arrows=True)])
     t = WT('L15', '二〇二三年')
     foot('mk_paperwork', c[14], t, comps=[tag('可以参照：古茗的招股书', WT('L15', '可以参照'))])
     t2 = WT('L15', '商品销售额') - 0.3
@@ -120,6 +121,7 @@ def build(T, F):
         BarChart('古茗的门店 · 2023 年 · 平均每卖一杯', [
             ('商品销售额', 16.2, 'white', WT('L15', '十六块'), '¥16.2', WT('L15', '商品销售额')), ('店里实际收到', 12.2, 'yellow', WT('L15', '十二块'), '约 ¥12', WT('L15', '店里实际'))],
             lo=0, hi=19, x=960, y=470, w=1440, label_w=330, row_h=120, t_in=t + 0.1, fmt='{:g}', out=c16 - 0.3, caption='古茗招股书 · “实际收到”是按加盟店的利润和利润率倒推的'),
+        H('一年的利润 ¥376,000 ÷ 利润率 20.2% ÷ 15.2 万杯 ≈ ¥12.2', WT('L15', '利润和'), y=790, size=44, color='white', out=WT('L16', '七五折') - 0.35),
         H('约等于打了个七五折', WT('L16', '七五折'), y=790, size=72, out=c16 - 0.3)])
     demo(c16 + 0.1, c[24])
     # 分层杯：跨 L17–L20 一直留着，逐层拆开
@@ -160,7 +162,7 @@ def build(T, F):
     foot('cv_reno', c[26], t, comps=[tag2('最容易漏掉的一笔', WT('L27', '最容易'))])
     foot('cv_paint', t, t3, comps=[Chips([('装修', WT('L27', '装修')), ('设备', WT('L27', '设备')), ('加盟费', WT('L27', '加盟费'))], x=640, y=820, size=52, out=t3 - 0.3),
                                    PriceTag(WT('L27', '三十六万'), 360000, '', '开店时一共花了', x=1430, y=520, scale=1.15, rolling=True, out=t3 - 0.3)])
-    overlays.append(LedgerTable('这家店，每个月要付的钱', [(n, v, t_) for (n, v), t_ in zip(ROW, [t3 - 2] * 3 + [WT('L27', '每个月是')])], ('四笔加起来', 72000, WT('L28', '七万二')), t_in=t3, out=c[28] - 0.3, **led))
+    overlays.append(LedgerTable('这家店，每个月要付的钱', [(n, v, t_) for (n, v), t_ in zip(ROW, [t3 - 2] * 3 + [WT('L27', '每个月是')])], ('四笔加起来', 72000, S('L28') + 0.2), t_in=t3, out=c[28] - 0.3, **led))
     info('cv_paint', t3, c[28], dark=0.34)
     BE = dict(x=870, y=468, w=1060, h=520)
     t29 = WT('L29', '固定成本') - 0.7
@@ -173,7 +175,7 @@ def build(T, F):
     foot('mk_clock', c[31], c[32], comps=[PriceTag(WT('L32', '两分半'), '2.4', '分钟/杯', '12 小时 ÷ 300 杯 =', prefix='', x=1480, y=700, scale=1.3)])
     t34 = c[33]
     overlays.append(CupGrid(300, [(0, 300, WT('L33', '前三百'), 'cream', WT('L33', '没有一分') - WT('L33', '前三百'))], y=430, title='今天的第 {n} 杯', t_in=c[32] + 0.05, out=c[34] - 0.3,
-                            label=[('每杯剩下的 ¥8：填进房租、工资、水电和装修', WT('L33', '都填进'), 'white'), ('没有一分是利润', WT('L33', '没有一分'), 'red'), ('', t34 + 0.1, 'white')],
+                            label=[('每杯剩下的 ¥8：填进房租、工资、水电和装修', WT('L33', '都填进'), 'white'), ('没有一分是利润', WT('L33', '没有一分'), 'red'), ('', WT('L34', '第三百零一') - 0.3, 'white')],
                             extra=(WT('L34', '第三百零一'), 'yellow', '第 301 杯：¥8 归老板')))
     info('fl_cups', c[32], c[34], dark=0.30)
     overlays.append(BreakEven(c[34], c[34] - 2, c[34] - 2, c[34] - 2, cups=[(c[34], 300), (WT('L35', '四百杯'), 400), (WT('L37', '两百五十'), 250)], t_cups=WT('L35', '四百杯'), be_text=CUPS, out=c[37] - 0.3, t_in=c[34] + 0.05, **BE))
@@ -181,7 +183,8 @@ def build(T, F):
     overlays.append(H('¥24,000 ÷ 12,000 杯 = 每杯赚 ¥2', WT('L36', '一万两千杯'), x=870, y=890, size=52, color='green', out=c[36] - 0.1))
     overlays.append(H('¥12,000 ÷ 7,500 杯 = 每杯亏 ¥1.6', WT('L37', '一万二'), x=870, y=890, size=52, color='red', out=c[37] - 0.3))
     info('cv_barista_milk', c[34], c[36], dark=0.34); info('cv_chairs', c[36], c[37], dark=0.34)
-    foot('fl_two', c[37], c[38], comps=[PriceTag(WT('L38', '赚两块'), '+2', '元', '一天卖 400 杯', prefix='', x=380, y=560, scale=1.15), PriceTag(WT('L38', '亏一块六'), '−1.6', '元', '一天卖 250 杯', prefix='', x=1560, y=560, scale=1.15)])
+    foot('fl_two', c[37], c[38], comps=[PriceTag(WT('L38', '赚两块'), '+2', '元/杯', '一天卖 400 杯', prefix='', x=380, y=560, scale=1.15), PriceTag(WT('L38', '亏一块六'), '−1.6', '元/杯', '一天卖 250 杯', prefix='', x=1560, y=560, scale=1.15)])
+    shots[-1]['speed'] = 0.85          # 照片推镜放慢一点，给“亏一块六”留够停留时间
     foot('cv_wipe', c[38], c[39], comps=[H('差别：每天一共卖出多少杯', WT('L39', '每天一共'), y=830, size=80)])
     t = WT('L40', '二〇二五')
     foot('mk_machine', c[39], t, comps=[PriceTag(WT('L40', '三百杯'), 300, '杯/天', '真实的店做得到吗？', prefix='', x=1400, y=420, scale=1.1)])
@@ -189,7 +192,7 @@ def build(T, F):
         ('示例店的平衡线', 300, 'grey', t + 0.2, '300 杯'), ('古茗 · 2025 年', 456, 'green', WT('L40', '四百五十六'), '456 杯', WT('L40', '古茗'))],
         lo=0, hi=540, x=960, y=500, w=1440, label_w=360, row_h=120, t_in=t + 0.1, fmt='{:g}', caption='古茗 2025 年年报 · 示例店为按假设估算')])
     t, t2 = WT('L41', '不过这些'), WT('L41', '各家的')
-    info('fl_counter', c[40], t, [PriceTag(WT('L41', '三百一十三'), 313, '单/天', '奈雪直营店 · 2025 年平均每家', prefix='', x=960, y=430, scale=1.4), H('一单，可能不止一杯', WT('L41', '一单可能'), y=690, size=64, color='white')])
+    info('fl_counter', c[40], t, [H('奈雪的直营店 · 2025 年 · 平均每家', c[40] + 0.1, y=290, size=56, color='white'), PriceTag(WT('L41', '三百一十三'), 313, '单/天', '', prefix='', x=960, y=480, scale=1.6), H('一单，可能不止一杯', WT('L41', '一单可能'), y=690, size=64, color='white')])
     foot('mk_shibuya', t, t2, comps=[tag('平均数：有的店高，有的店低', t + 0.2)])
     foot('fl_street_cs', t2, c[41], comps=[Chips([('价格不一样', WT('L41', '价格')), ('成本不一样', WT('L41', '成本')), ('平衡线也不一样', WT('L41', '平衡线'), 'yellow')], y=820, size=50)])
 
@@ -214,11 +217,11 @@ def build(T, F):
     info('fl_car', t, c[45], dark=0.34)
     t = c[45]
     overlays.append(BreakEven(t, t - 2, t - 2, t - 2, margin=[(t, 8), (WT('L46', '六块'), 6)], be_text=CUPS, ghost=[(300, '300', WT('L46', '六块') + 0.5)], out=c[46] - 0.3, t_in=t + 0.05, **BE))
-    overlays.append(H('¥72,000 ÷ ¥6 = 12,000 杯/月', WT('L46', '六块'), x=870, y=890, size=52, out=WT('L46', '每天四百') - 0.35))
-    overlays.append(H('12,000 杯 ÷ 30 天 = 400 杯/天', WT('L46', '每天四百'), x=870, y=890, size=52, out=c[46] - 0.3))
+    overlays.append(H('¥72,000 ÷ ¥6 = 12,000 杯/月', WT('L46', '六块'), x=870, y=890, size=52, out=WT('L46', '也就是') - 0.2))
+    overlays.append(H('12,000 杯 ÷ 30 天 = 400 杯/天', WT('L46', '也就是') + 0.1, x=870, y=890, size=52, out=c[46] - 0.3))
     info('cv_tea_glass', c[45], c[46], dark=0.34)
     info('fl_wall', c[46], c[47], [BarChart('平衡线，每天抬高多少杯', [
-        ('房租涨 25%', 21, 'white', WT('L47', '二十一'), '+21 杯', WT('L47', '房租')), ('每杯实收少 13%', 100, 'red', WT('L47', '一百杯'), '+100 杯', WT('L47', '实收'))],
+        ('房租涨 25%', 21, 'white', WT('L47', '平衡线'), '+21 杯', WT('L47', '房租')), ('每杯实收少 13%', 100, 'red', WT('L47', '抬高了'), '+100 杯', WT('L47', '实收'))],
         lo=0, hi=120, x=960, y=510, w=1440, label_w=360, row_h=130, t_in=c[46] + 0.05, fmt='{:g}')], dark=0.40)
     t, t2 = WT('L48', '现在还是'), WT('L48', '想重新')
     foot('mk_worker', c[47], t2, comps=[PriceTag(WT('L48', '两万四'), '24,000', '/月', '原来 · 400 杯/天', prefix='+¥', x=470, y=480, scale=0.95), PriceTag(WT('L48', '白忙'), 0, '/月', '现在 · 400 杯/天', x=1420, y=480, scale=0.95)])
@@ -236,15 +239,16 @@ def build(T, F):
         H('订单 +15.7%', WT('L51', '多了一成'), y=790, size=76, color='green')])
     t = WT('L52', '这里面')
     info('cv_moto_bkk', c[51], t, [BarChart('平均每单多少钱', [
-        ('2024 年', 26.7, 'white', WT('L52', '二十六'), '¥26.7'), ('2025 年', 24.4, 'red', WT('L52', '二十四'), '¥24.4')], lo=0, hi=33, x=960, y=500, w=1440, label_w=220, row_h=120, t_in=c[51] + 0.1, fmt='{:g}', caption=NX)])
+        ('2024 年', 26.7, 'white', WT('L52', '二十六'), '¥26.7'), ('2025 年', 24.4, 'red', WT('L52', '降到了'), '¥24.4')], lo=0, hi=33, x=960, y=500, w=1440, label_w=220, row_h=120, t_in=c[51] + 0.1, fmt='{:g}', caption=NX)])
     foot('mk_card_pay', t, c[52], comps=[Chips([('可能是优惠', WT('L52', '可能有优惠')), ('也可能是每单买得少了', WT('L52', '也可能'))], y=820, size=52)])
     info('fl_receipts', c[52], c[53], [BarChart('2025 年跟上一年比', [
-        ('订单', 15.7, 'green', c[52] + 0.2, '+15.7%'), ('每单金额', -8.6, 'red', c[52] + 0.35, '约 −9%'), ('一天的销售额', 5.2, 'yellow', WT('L53', '百分之五'), '约 +5%', WT('L53', '销售额'))],
+        ('订单', 15.7, 'green', c[52] + 0.2, '+15.7%'), ('每单金额', -8.6, 'red', c[52] + 0.35, '约 −9%'), ('一天的销售额', 5.2, 'yellow', WT('L53', '只多了'), '约 +5%', WT('L53', '销售额'))],
         lo=-13, hi=20, x=960, y=500, w=1440, label_w=330, row_h=110, t_in=c[52] + 0.1, fmt='{:g}', caption=NX)])
-    t = WT('L54', '奈雪每')
+    t, t2 = WT('L54', '奈雪每'), WT('L54', '从上一年') - 0.5
     foot('fl_rider_pan', c[53], t, comps=[tag('送外卖本身，也要花钱', S('L54') + 0.1)])
-    info('fl_rider_pan', t, c[54], [BarChart('奈雪每收入 ¥100，要付出的配送服务费', [
-        ('2024 年', 7.0, 'white', WT('L54', '七块'), '¥7.0', WT('L54', '上一年')), ('2025 年', 10.7, 'red', WT('L54', '十块七'), '¥10.7')], lo=0, hi=13, x=960, y=500, w=1440, label_w=220, row_h=120, t_in=t + 0.1, fmt='{:g}',
+    foot('cm_rider_rain', t, t2)
+    info('cm_rider_rain', t2, c[54], [BarChart('奈雪每收入 ¥100，要付出的配送服务费', [
+        ('2024 年', 7.0, 'white', WT('L54', '七块'), '¥7.0', WT('L54', '上一年')), ('2025 年', 10.7, 'red', WT('L54', '涨到了'), '¥10.7')], lo=0, hi=13, x=960, y=500, w=1440, label_w=220, row_h=120, t_in=t2 + 0.1, fmt='{:g}',
         caption='奈雪的茶 2025 年年报 · 集团口径')])
     t = WT('L55', '古茗在')
     foot('fl_rain_sz', c[54], t, comps=[tag('2026 年上半年，情况又变了', S('L55') + 0.1)])
@@ -295,11 +299,13 @@ def build(T, F):
     c68 = max(c[68], WT('L68', '两块五') + 1.9); u = c68 - 0.3
     info('mk_paperwork', t, c68, [PriceTag(WT('L68', '三十七万'), 376000, '/年', '加盟商单店经营利润 · 2023 年', x=620, y=460, scale=1.15, rolling=True, out=u), PriceTag(WT('L68', '两块五'), '2.5', '', '摊到每一杯，大约', x=1420, y=460, scale=1.15, out=u),
                                     H('古茗招股书 · 租金等数据来自加盟商自报，公司说明无法独立核实', t + 0.3, y=720, size=30, color='grey', out=u)], dark=0.4)
+    t69 = WT('L69', '已经扣掉') - 0.4
+    foot('mk_notes', c68, t69, at=5.0, comps=[tag('招股书写明了算法', WT('L69', '算法'))])
     overlays.append(CompareTable(['算利润时，扣了没有？'], [
         ('原材料', [('✓', WT('L69', '原材料'))], WT('L69', '原材料')), ('租金', [('✓', WT('L69', '租金'))], WT('L69', '租金')), ('人工', [('✓', WT('L69', '人工'))], WT('L69', '人工')),
         ('水电杂费', [('✓', WT('L69', '水电'))], WT('L69', '水电')), ('装修、设备、加盟费', [('没有列出', WT('L70', '不在它'), 'red')], WT('L70', '装修'))],
-        x=960, y=510, w=1200, row_h=100, t_in=c68 + 0.05, title='古茗招股书的算法', out=c[70] - 0.3))
-    info('mk_paperwork', c68, c[69], dark=0.36); info('cv_site', c[69], c[70], dark=0.36, at=4.0)
+        x=960, y=510, w=1200, row_h=100, t_in=t69 + 0.05, title='古茗招股书的算法', out=c[70] - 0.3))
+    info('mk_notes', t69, c[69], dark=0.3); info('cv_site', c[69], c[70], dark=0.36, at=4.0)
     demo(c[70] + 0.1, c[72])
     t = WT('L71', '本来') - 0.2
     foot('mk_machine', c[70], t, at=5.0, comps=[tag2('我们那家店：每天卖 300 杯', WT('L71', '我们那家'))])
@@ -310,13 +316,13 @@ def build(T, F):
     info('fl_meters', t, c[72], dark=0.32)
     t = WT('L73', '装修')
     foot('cv_reno', c[72], t, at=4.0)
-    info('cv_reno', t, c[73], [H('装修、设备和加盟费', t, y=420, size=100, color='white'), H('扣了没有？', WT('L73', '扣了'), y=600, size=150)], dark=0.42)
+    info('cv_reno', t, c[73], [H('装修、设备和加盟费', t, y=420, size=100, color='white'), H('扣了没有？', WT('L73', '扣了') - 0.2, y=600, size=150)], dark=0.42)
 
     # ================================================================ 05 两种老板
     t = WT('L74', '同样卖') - 0.2
     foot('fl_night_cup', c[73], t, comps=[tag('回到开头的疑问', S('L74') + 0.2)])
     info('fl_queue_st', t, c[74], [H('同样卖奶茶', t + 0.1, y=270, size=56, color='white'), PriceTag(WT('L74', '奈雪亏'), '−2.43', '亿元', '奈雪 · 2025 年净利润', prefix='', x=560, y=520, scale=1.25), PriceTag(WT('L74', '古茗却'), '+25.7', '亿元', '古茗 · 2025 年经调整利润', prefix='', x=1360, y=520, scale=1.25)])
-    t = WT('L75', '奶茶生意') - 0.2
+    t = WT('L75', '其实有') - 0.3
     foot('fl_cart', c[74], t)
     info('fl_juice_hk', t, c[75], [TitleCard('两种「老板」', WT('L75', '两种'), sub='自己开店的　·　给店里供货的', t_sub=WT('L75', '两种') + 0.5, size=150, sub_color='white')], kind='title', dark=0.4)
     t, t2 = WT('L76', '其中'), WT('L76', '房租和')
@@ -356,15 +362,16 @@ def build(T, F):
     t = WT('L87', '二〇二五年初') - 0.2
     foot('mk_crossroads', c[86], t, comps=[tag('三家公司的门店，加在一起看', S('L87') + 0.2)])
     info('mk_crossroads', t, c[87], [BarChart('古茗、沪上阿姨、茶百道 · 2025 年 · 加起来（家）', [
-        ('年初的门店', 27448, 'white', WT('L87', '两万七'), '27,448'), ('这一年新开', 9105, 'green', WT('L87', '九千多'), '+9,105'), ('这一年关掉', 2968, 'red', WT('L87', '三千家'), '−2,968')],
+        ('年初的门店', 27448, 'white', WT('L87', '加起来'), '27,448'), ('这一年新开', 9105, 'green', WT('L87', '新开了'), '+9,105'), ('这一年关掉', 2968, 'red', WT('L87', '关掉了'), '−2,968')],
         lo=0, hi=33000, x=960, y=500, w=1500, label_w=300, row_h=115, t_in=t + 0.1, fmt='{:g}', caption='三家公司 2025 年年报 · 沪上阿姨和茶百道为加盟店')], dark=0.6)
     t = WT('L88', '关店不')
     info('fl_rent_hk', c[87], t, [H('关掉的 ÷ 年初的', S('L88') + 0.1, y=400, size=56, color='white'), H('10.8%', WT('L88', '一成多'), y=560, size=150, color='red')], dark=0.42)
     foot('cv_daynight', t, c[88], comps=[Chips([('亏钱', WT('L88', '亏钱'), 'red'), ('租约到期', WT('L88', '租约')), ('搬去更好的位置', WT('L88', '搬去'), 'green')], y=820, size=54)])
-    t = WT('L89', '餐饮数据')
+    t, t2 = WT('L89', '餐饮数据'), WT('L89', '茶饮店') - 0.5
     foot('cv_night_city', c[88], t, comps=[tag('再看全国', S('L89') + 0.05)])
-    info('cv_night_city', t, c[89], [H('窄门餐眼 · 到 2026 年上半年末', t + 0.1, y=250, size=48, color='white'), PriceTag(WT('L89', '三十八万'), '38.3', '万家', '全国茶饮店，大约', prefix='', x=560, y=500, scale=1.3),
-                                     PriceTag(WT('L89', '四万三'), '4.3', '万家', '一年净减少', prefix='', x=1360, y=500, scale=1.3), H('《中国城市报》2026 年 9 月引用', t + 0.4, y=760, size=28, color='grey')], dark=0.6)
+    foot('gd_quiet', t, t2, comps=[tag('餐饮数据平台「窄门餐眼」的统计', WT('L89', '窄门'))])
+    info('gd_quiet', t2, c[89], [H('窄门餐眼 · 到 2026 年上半年末', t2 + 0.1, y=250, size=48, color='white'), PriceTag(WT('L89', '三十八万'), '38.3', '万家', '全国茶饮店，大约', prefix='', x=560, y=500, scale=1.3),
+                                     PriceTag(WT('L89', '四万三'), '4.3', '万家', '一年净减少', prefix='', x=1360, y=500, scale=1.3), H('《中国城市报》2026 年 9 月引用', t2 + 0.4, y=760, size=28, color='grey')], dark=0.42)
     t = WT('L90', '看来')
     foot('cv_rush', c[89], t, comps=[H('关掉的 ＞ 新开的', WT('L90', '关掉的'), y=830, size=88)])
     foot('mk_night_traffic', t, c[90], at=3.0, comps=[H('一直守在平衡线上面，并不容易', WT('L90', '一直'), y=830, size=76)])
@@ -391,10 +398,10 @@ def build(T, F):
     info('fl_hk_stalls', c[95], k, dark=0.36)
     foot('nj_walk', k, c[97], comps=[tag('护城河：红灯', k + 0.1)])
     overlays.append(VerdictCard(LV, t_in=c[97] + 0.05, out=c[98] - 0.3, **VC)); info('fl_menu_back', c[97], c[98], dark=0.36)
-    t = WT('L99', '直营店') - 0.2
+    t = WT('L99', '也从') - 0.3
     foot('fl_tall', c[98], t, comps=[tag('当年走高端路线的奈雪', S('L99') + 0.2)])
     info('fl_red', t, c[99], [BarChart('奈雪直营店 · 平均每单多少钱', [
-        ('2020 年', 43, 'white', WT('L99', '四十三'), '¥43.0', WT('L99', '二〇二〇')), ('2025 年', 24.4, 'red', WT('L99', '二十四块'), '¥24.4', WT('L99', '二〇二五'))], lo=0, hi=52, x=960, y=460, w=1440, label_w=220, row_h=120, t_in=t + 0.05, fmt='{:g}',
+        ('2020 年', 43, 'white', WT('L99', '四十三') - 0.4, '¥43.0', WT('L99', '二〇二〇')), ('2025 年', 24.4, 'red', WT('L99', '降到了'), '¥24.4')], lo=0, hi=52, x=960, y=460, w=1440, label_w=220, row_h=120, t_in=t + 0.05, fmt='{:g}',
         caption='奈雪的茶招股书、2025 年年报 · 一单可能不止一杯')], dark=0.4)
     k, k2, k3 = WT('L101', '顾客下单') - 0.1, WT('L101', '原料隔'), WT('L101', '本钱') - 0.2
     overlays.append(VerdictCard(LV, t_in=c[99] + 0.05, out=k - 0.3, **VC))
@@ -405,7 +412,7 @@ def build(T, F):
     foot('cv_barista_milk', c[102], t, comps=[tag('看懂不难；开得好，收入也不错', WT('L103', '开得好'))])
     demo(t, c[103])
     overlays.append(BreakEven(t, t - 2, t - 2, t - 2, be_text=CUPS, cups=[(t, 400), (WT('L103', '一个月接'), 330), (WT('L103', '一个月，'), 380), (WT('L103', '都要'), 310)], t_cups=t + 0.1, out=c[103] - 0.3, t_in=t + 0.05, **BE))
-    overlays.append(H('难的是：一个月接一个月，都要卖过这条线', t + 0.2, x=870, y=890, size=48, out=c[103] - 0.3))
+    overlays.append(H('难的是：一个月接一个月，都要卖过那条线', t + 0.2, x=870, y=890, size=48, out=c[103] - 0.3))
     info('fl_foam', t, c[103], dark=0.34)
     t = WT('L104', '好生意')
     foot('cv_night_bldg', c[103], WT('L104', '四家'), at=0.3)
@@ -469,7 +476,7 @@ def build(T, F):
                 if cp.s == 'MUSIC_CREDITS': cp.s = ' · '.join(TR)
                 if cp.s.startswith('CREDITS_'): cp.s = credits(F, shots)[int(cp.s[-1]) - 1]
     not_numbers = []
-    return dict(hold=1.8, not_numbers=not_numbers, name='一杯20块的奶茶，老板到底赚多少？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
+    return dict(hold=1.8, hold_rows=1.5, not_numbers=not_numbers, name='一杯20块的奶茶，老板到底赚多少？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
 
 
 def credits(F, shots):

@@ -71,6 +71,25 @@ def _soft_cut(s):
     return best[1]
 
 
+def _group(parts, seps, merge, max_chars):
+    """把一句话的分句分成几屏：屏数尽量少；断在顿号后面要重罚（并列的几样东西留在一屏，S01E07 起），断在冒号、分号后面最好；
+    只用逗号连起来的一屏不超过 merge + 2 字，带顿号或引号没收口的可以到 max_chars 字。"""
+    n = len(parts); best = [(0.0, None)] + [(1e9, None)] * n
+    for j in range(1, n + 1):
+        for i in range(j):
+            s_ = '\u3000'.join(p[0] for p in parts[i:j]); L = len(s_); inner = seps[i:j - 1]
+            if i < j - 1 and L > (max_chars if '、' in inner or '”' in s_ else merge + 2): continue
+            c = best[i][0] + 1.0 + 0.5 * (L / max_chars) ** 2 + (0.3 if L > merge else 0) + (1.0 if L < 5 else 0)
+            c += 0.4 * sum(x in '：；' for x in inner)
+            if j < n: c += 3.0 if seps[j - 1] == '、' else 0.0
+            if j < n and parts[j - 1][0][:2] == parts[j][0][:2]: c += 1.5          # “有的店高，有的店低”这样成对的两句不拆开
+            if s_.count('“') > s_.count('”') and j < n: c += 3.0
+            if c < best[j][0] - 1e-9: best[j] = (c, i)
+    cuts = []; j = n
+    while j > 0: cuts.append((best[j][1], j)); j = best[j][1]
+    return [['\u3000'.join(p[0] for p in parts[i:j]), parts[i][1], parts[j - 1][2]] for i, j in reversed(cuts)]
+
+
 def split_cues(text, max_chars=24, merge=18):
     """一句旁白 → 字幕分句。按标点断，标点不上屏；逗号隔开的短分句合并成一屏（中间空一格），
     合并后不超过 merge 字（18 字约 1000px）——避免“四块”这种不到 1 秒的闪屏；超过 max_chars 再对半断。
@@ -85,14 +104,12 @@ def split_cues(text, max_chars=24, merge=18):
             if not buf: start = i
             buf += ch
     if buf.strip(): out.append([buf, start, True])
-    merged = []
-    for s, k, end in out:
-        lim = merge
-        if merged and merged[-1][0].count('“') > merged[-1][0].count('”'): lim = max_chars      # 引号没收口：放宽到一屏上限，不让后半截引语单独闪过
-        if merged and not merged[-1][2] and len(merged[-1][0]) + 1 + len(s) <= lim:
-            merged[-1][0] += '\u3000' + s; merged[-1][2] = end
-        else:
-            merged.append([s, k, end])
+    seps = [text[k + len(s_)] if k + len(s_) < len(text) else '。' for s_, k, _ in out]      # 每个分句后面跟的标点
+    merged = []; i = 0
+    while i < len(out):                                         # 句号隔开的各自分屏；同一句内用动态规划选断点
+        j = i
+        while j + 1 < len(out) and not out[j][2]: j += 1
+        merged += _group(out[i:j + 1], seps[i:j + 1], merge, max_chars); i = j + 1
     res = []
     for s, k, _ in merged:
         s2 = s
