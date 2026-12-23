@@ -38,11 +38,11 @@ def s_o3(cv, t, t0, t1):
 
 
 WALL = ['m_line', 'ford_kc', 'cad_trans', 'geely', 'm_axle', 'cad_axles', 'm_shaft', 'cad_wire', 'fre_empty', 'm_drop', 'cad_axle', 'nova']
-def wall(cv, t, ts, a=1.0, gap=0.26, dim_=1.0, hole=True, z=1.0):
+def wall(cv, t, ts, a=1.0, gap=0.26, dim_=1.0, hole=True, z=1.0, hide=0.0):
     """拍下来的照片铺满墙；中间空出一块"""
     C_, R_ = P((3, 5), (5, 3)); w, h = P((330, 214), (344, 222)); gx, gy = P((348, 232), (364, 240)); x0 = CX - (C_ - 1) * gx / 2; y0 = P(720, 494) - (R_ - 1) * gy / 2; cells = [(c, r) for r in range(R_) for c in range(C_)]; mid = [(c, r) for c, r in cells if P(r == 2, r == 1 and 0 < c < 4)]; cells = [q for q in cells if not (hole and q in mid)]; order = np.random.default_rng(4).permutation(len(cells))
     for n, i in enumerate(order):
-        c, r = cells[i]; s = ts + n * gap; k = clamp((t - s) / 0.12) * a
+        c, r = cells[i]; s = ts + n * gap; k = clamp((t - s) / 0.12) * a * (1 - hide * (P(0 < r < 4, 0 < c < 4)))      # hide：引语框出现时，框后面的照片先退掉
         if k <= 0.01: continue
         x, y = x0 + c * gx, y0 + r * gy; e = 1.12 - 0.12 * eout(lin(t, s, s + 0.22)); ww, hh = w * e, h * e; card(cv, x - ww / 2 - 7, y - hh / 2 - 7, x + ww / 2 + 7, y + hh / 2 + 7, mix(INK, (0.93, 0.93, 0.91), dim_), k, None, r=4); panel(cv, WALL[n % len(WALL)], min(t, ts + 0.02), x - ww / 2, y - hh / 2, x + ww / 2, y + hh / 2, k, ts, ts + 12, r=2)
         if dim_ < 1: L = layer(); rect(L, x - ww / 2, y - hh / 2, x + ww / 2, y + hh / 2, r=2); fill(cv, L, INK, k * (1 - dim_))
@@ -73,7 +73,7 @@ def s_o5(cv, t, t0, t1):
             for u in np.arange(y0, y1 - 8, 34): line(L, (x0, u), (x0, min(u + 18, y1)), 4); line(L, (x1, u), (x1, min(u + 18, y1)), 4)
             stroke_layer(cv, L, GOLD, k, glow=0.5); label(cv, s, x0 + P(56, 60), (y0 + y1) / 2, P(56, 58), WHITE, k, 'sans_black', 'l'); label(cv, '抄不来', x1 - 24, (y0 + y1) / 2, P(46, 48), PINK, on(t, WT('o5', '抄不来', nth=i) - 0.1), 'sans_black', 'r')
         return
-    deep(cv, t); wall(cv, t, -20, dim_=0.16); quote(cv, P(60, 330), P(480, 300), P(1020, 1590), ['“这些东西，', '你连照片都拍不下来。”'], ['“You can’t even take a photograph of it.”'], '杰弗里·莱克，《美国生活》第 403 期', on(t, m3, 0.3), t, m3, size=P(72, 80), esize=P(46, 52), hl=(1,))
+    deep(cv, t); wall(cv, t, -20, dim_=0.30, hide=on(t, m3, 0.3)); quote(cv, P(60, 440), P(510, 280), P(1020, 1480), ['“这些东西，', '你连照片都拍不下来。”'], ['“You can’t even take a photograph of it.”'], '杰弗里·莱克，《美国生活》第 403 期', on(t, m3 + 0.25, 0.3), t, m3 + 0.25, size=P(72, 80), esize=P(46, 52), hl=(1,))
 
 
 def s_o6(cv, t, t0, t1):
@@ -99,7 +99,6 @@ def s_o7(cv, t, t0, t1):
         if kk > 0:
             if VERT: band(cv, t, 40, 1040, 730, 120, kk, 0.25, 4, GOLD, 4); 
             else: band(cv, t, 80, 1840, 445, 110, kk, 0.25, 4, GOLD, 4)
-            big(cv, '？', CX, P(730, 445), P(300, 280), kk, GOLD, GOLDG)
         label(cv, '抄不走的，到底是什么？', CX, P(1240, 770), P(72, 76), WHITE, on(t, m3 + 0.2), 'sans_black'); return
     deep(cv, t); sy = 0.25 + 0.55 * ease(lin(t, m4, t1)); band(cv, t, P(20, 60), P(1060, 1860), P(690, 430), P(150, 130), 1, sy, 4, GOLD, 4); q = seq(t, [m5 + 0.1], 0.36); big(cv, '看不见的护城河？', CX, P(1060, 730), P(110, 124), q[0] * on(t, WT('o7', '护城河') - 0.4), WHITE); big(cv, '找一找它', CX, P(1060, 730), P(124, 136), q[1], GOLD, GOLDG)
 
@@ -143,7 +142,7 @@ def s_p2(cv, t, t0, t1):
             b = o.p(*SEAT['baton']); sound(cv, t, b[0], b[1], m2, on(t, m2) * (1 - on(t, m3 - 0.6)), 3, 190)
         qa = fade(t, WT('p2', '默契') - 0.1, m2 - 0.05, 0.3, 0.25); y = P(330, 850); ya = P(1290, 886); big(cv, '默契', CX, ya, P(130, 120), qa, GOLD, GOLDG); label(cv, '看着指挥，也互相听着', CX, ya, P(64, 66), WHITE, fade(t, m2, m3 - 0.1, 0.3, 0.25), 'sans_black'); label(cv, '有人慢了一点', CX, ya, P(64, 66), PINK, fade(t, m3 + 0.1, m4 - 0.02, 0.25, 0.2), 'sans_black'); label(cv, '旁边的人，马上带上来', CX, ya, P(64, 66), GOLD, on(t, m4 + 0.05), 'sans_black'); return
     if t < m7:
-        bgshot(cv, t, 'or_reh2', m5, m7, 0.24); a = on(t, m5, 0.2); x0, y0, x1, y1 = P((90, 380, 990, 800), (110, 220, 960, 800)); sheet_music(cv, x0, y0, x1, y1, a); k = on(t, WT('p2', '弱一点') - 0.1); xp, yp = P((CX, 1000), (1420, 330)); big(cv, 'p', x0 + P(140, 150), y1 - P(84, 84), P(110, 120), k, (0.80, 0.12, 0.10), glow=0, fname='serif_semi'); L = layer(); circle(L, (x0 + P(140, 150), y1 - P(80, 80)), P(58, 62), 6); stroke_layer(cv, L, RED, k, glow=0.3)
+        bgshot(cv, t, 'or_reh2', m5, m7, 0.24); a = on(t, m5, 0.2); x0, y0, x1, y1 = P((90, 380, 990, 800), (110, 220, 960, 800)); sheet_music(cv, x0, y0, x1, y1, a); k = on(t, WT('p2', '弱一点') - 0.1); xp, yp = P((CX, 1000), (1420, 330)); big(cv, 'p', x0 + P(140, 150), y1 - P(94, 94), P(84, 92), k, (0.80, 0.12, 0.10), glow=0, fname='serif_semi'); L = layer(); circle(L, (x0 + P(140, 150), y1 - P(80, 80)), P(58, 62), 6); stroke_layer(cv, L, RED, k, glow=0.3)
         label(cv, '谱子上：弱一点', xp, yp, P(66, 72), WHITE, a * k, 'sans_black'); label(cv, '弱多少？', xp, yp + P(110, 130), P(88, 100), GOLD, on(t, m6), 'sans_black'); label(cv, '要听别人的声音', xp, yp + P(220, 260), P(60, 64), GOLD_HI, on(t, WT('p2', '听别人') - 0.1), 'sans_black'); return
     cut(cv, t, [(m7, 'or_reh1', dict(z=(1.02, 1.12))), (m8, 'or_reh3', dict(z=(1.02, 1.12))), (m8 + 1.6, 'or_wald', dict(z=(1.03, 1.10)))], t1); low(cv, t, m7 + 0.2, '光看谱子，学不会', te=m8); low(cv, t, m8 + 0.1, '一遍一遍，练出来的', size=P(84, 100), grad=GOLDG, col=GOLD)
 

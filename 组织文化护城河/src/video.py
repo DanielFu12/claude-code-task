@@ -230,7 +230,7 @@ def shot(cv, t, k, t0, t1, a=1.0, z=(1.02, 1.09), c0=None, c1=None, off=None, sh
     fit = fit or foc.get('fit', False)
     if fit:
         out = blurred(f, 0.42); s = min(W * 0.94 / f.shape[1], hh * P(0.80, 0.80) / f.shape[0]) * (0.97 + 0.05 * u); w_, h_ = int(f.shape[1] * s), int(f.shape[0] * s)
-        im = cv2.resize(f, (w_, h_), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); x0 = int(W * foc.get('x', 0.5) - w_ / 2); y0 = int((Y0 + Y1) / 2 - h_ / 2) + P(-30, -22)
+        im = cv2.resize(f, (w_, h_), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); x0 = int(W * (0.5 if VERT else foc.get('x', 0.5)) - w_ / 2); y0 = int((Y0 + Y1) / 2 - h_ / 2) + P(-30, -22)
         xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w_), min(H, y0 + h_); sub = im[ya - y0:yb - y0, xa - x0:xb - x0]
         if foc.get('soft'):      # 黑底人像：四边羽化进黑底，不露方框
             out *= 0.12; e = foc['soft']; hh_, ww_ = sub.shape[:2]; rx = np.clip(np.minimum(np.arange(ww_), ww_ - 1 - np.arange(ww_)) / e, 0, 1); ry = np.clip(np.minimum(np.arange(hh_), hh_ - 1 - np.arange(hh_)) / e, 0, 1); m = (rx[None] * ry[:, None])[..., None].astype(np.float32); m = m * m * (3 - 2 * m); out[ya:yb, xa:xb] = out[ya:yb, xa:xb] * (1 - m) + sub * m
