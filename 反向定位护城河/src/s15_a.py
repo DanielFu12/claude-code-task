@@ -161,7 +161,7 @@ def three(cv, t, a, ks, y0=None, title_=None, size=None, x0=None, x1=None, h=Non
 
 # ───────────────── 引子 ─────────────────
 def s_o1(cv, t, t0, t1):
-    m1, m2, m3, m4, m5, m6 = [WT('o1', w) - 0.1 for w in ('常常要', '去店里', '最大的', '到二零零四', '可它有', '就要交')]
+    m1, m2, m3, m4, m5, m6 = [WT('o1', w) - 0.1 for w in ('常常要', '去店里', '最大的', '到二零零四', '可它有', '就要交')]; m1 -= 0.8
     if t < m3: cut(cv, t, [(0, 'girls_tv', dict(off=2.0, z=(1.02, 1.12))), (m1, 'tr_hw', {}), (m2, 'rental_sc', dict(z=(1.03, 1.14)))], m3); low(cv, t, 0.6, '想看电影？去店里租', '二十多年前，美国', te=m3); return
     if t < m5:
         cut(cv, t, [(m3, 'blk_mn', dict(z=(1.02, 1.10))), (m4, 'blk_ext', dict(z=(1.04, 1.12)))], m5)

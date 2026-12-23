@@ -46,7 +46,7 @@ def s_f6(cv, t, t0, t1):
 def s_f7(cv, t, t0, t1):
     m1, m2, m3 = WT('f7', '一个季度') - 0.1, WT('f7', '这个数字') - 0.1, WT('f7', '这一步走') - 0.1
     if t < m1:
-        bgshot(cv, t, 'couple_tv', t0, m1, 0.24); a = on(t, t0, 0.3); q = ease(lin(t, WT('f7', '涨到十六') - 0.1, WT('f7', '涨到十六') + 0.5)); y = P(700, 460); fr = xfade(t, WT('f7', '两样都要') - 0.05, 0.3); k = on(t, WT('f7', '月费从') - 0.1); label(cv, '影碟、在线，分开收费', CX, y - P(270, 250), P(66, 66), WHITE, a * fr[0], 'sans_black'); label(cv, '影碟 ＋ 在线，两样都要', CX, y - P(220, 220), P(58, 62), WHITE, fr[1], 'sans_black')
+        bgshot(cv, t, 'nf_env', t0, m1, 0.17); a = on(t, t0, 0.3); q = ease(lin(t, WT('f7', '涨到十六') - 0.1, WT('f7', '涨到十六') + 0.5)); y = P(700, 460); fr = xfade(t, WT('f7', '两样都要') - 0.05, 0.3); k = on(t, WT('f7', '月费从') - 0.1); label(cv, '影碟、在线，分开收费', CX, y - P(270, 250), P(66, 66), WHITE, a * fr[0], 'sans_black'); label(cv, '影碟 ＋ 在线，两样都要', CX, y - P(220, 220), P(58, 62), WHITE, fr[1], 'sans_black')
         for i, (u, ic) in enumerate((('影碟', 'album'), ('在线', 'smart_display'))): sx = P(150, 190) * (-1 + 2 * i) + P(90, 130) * ease(lin(t, WT('f7', '分开收费') - 0.2, WT('f7', '分开收费') + 0.5)) * (-1 + 2 * i); card(cv, CX + sx - P(140, 180), y - 140, CX + sx + P(140, 180), y + 160, mix(BBB if i == 0 else NFR, INK, 0.86), 0.95 * a * fr[0], BBB if i == 0 else NFR, r=26, w=4, glow=0.3); icon(cv, ic, CX + sx, y - 40, 120, WHITE, a * fr[0]); label(cv, u, CX + sx, y + 90, 60, WHITE, a * fr[0], 'sans_black')
         num(cv, P(290, 640), y, '10', '美元', k, P(150, 190), P(60, 70), ((0.86, 0.88, 0.92), (0.62, 0.66, 0.74)), WHITE); garrow(cv, (P(500, 900), y), (P(585, 1010), y), q, k, RED, 7, 24); num(cv, P(795, 1290), y, '16', '美元', q, P(190, 230), P(70, 80), REDG, RED); label(cv, '每月（精确为 9.99 → 15.98 美元）', CX, y + P(210, 210), P(38, 38), MUTE, k, 'sans_bold'); return
     if t < m3:
@@ -60,7 +60,7 @@ def s_f7(cv, t, t0, t1):
 
 def s_f8(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('f8', w) - 0.1 for w in ('二零二三年', '它从自己', '百视达没能', '开头说的')]
-    if t < m2: cut(cv, t, [(t0, 'couple_tv', dict(off=2.6, z=(1.02, 1.08))), (m1, 'nf_ad', dict(z=(1.12, 1.02)))], m2); low(cv, t, t0 + 0.2, '方向，没有变', te=m1); low(cv, t, m1 + 0.1, '寄出最后一张影碟', '2023 年 9 月', size=P(80, 98)); return
+    if t < m2: cut(cv, t, [(t0, 'couple_tv', dict(off=6.3, z=(1.02, 1.08))), (m1, 'nf_ad', dict(z=(1.12, 1.02)))], m2); low(cv, t, t0 + 0.2, '方向，没有变', te=m1); low(cv, t, m1 + 0.1, '寄出最后一张影碟', '2023 年 9 月', size=P(80, 98)); return
     if t < m4:
         tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'f8', t0, 1.0, x=P(CX, 1370), y=P(716, 604)); q = xfade(t, m3 + 0.1, 0.36); k = reveal(t, 'f8', '最早的'); k2 = reveal(t, 'f8', '网飞对自己')
         if VERT: label(cv, '从自己的塔里', CX, 1172, 58, WHITE, a * q[0], 'sans_black'); label(cv, '抽掉最早的那一块', CX, 1288, 72, GOLD, a * k * q[0], 'sans_black'); label(cv, '百视达没能做到底', CX, 1172, 58, WHITE, q[1], 'sans_black'); label(cv, '网飞，做到底了', CX, 1288, 76, GOLD, k2, 'sans_black')
