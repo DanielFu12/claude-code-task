@@ -59,7 +59,7 @@ def s_f7(cv, t, t0, t1):
 
 def s_f8(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('f8', w) - 0.1 for w in ('二零二三年', '它从自己', '百视达没能', '开头说的')]
-    if t < m2: cut(cv, t, [(t0, 'girls_tv', {}), (m1, 'nf_ad', dict(z=(1.12, 1.02)))], m2); low(cv, t, t0 + 0.2, '方向，没有变', te=m1); low(cv, t, m1 + 0.1, '寄出最后一张影碟', '2023 年 9 月', size=P(80, 98)); return
+    if t < m2: cut(cv, t, [(t0, 'couple_tv', dict(off=2.6, z=(1.02, 1.08))), (m1, 'nf_ad', dict(z=(1.12, 1.02)))], m2); low(cv, t, t0 + 0.2, '方向，没有变', te=m1); low(cv, t, m1 + 0.1, '寄出最后一张影碟', '2023 年 9 月', size=P(80, 98)); return
     if t < m4:
         tbg(cv, t); a = on(t, m2, 0.25); tower(cv, t, 'f8', t0, a, x=P(CX, 1370), y=P(716, 604)); q = xfade(t, m3 + 0.1, 0.36); k = reveal(t, 'f8', '最早的'); k2 = reveal(t, 'f8', '网飞对自己')
         if VERT: label(cv, '从自己的塔里', CX, 1172, 58, WHITE, a * q[0], 'sans_black'); label(cv, '抽掉最早的那一块', CX, 1288, 72, GOLD, a * k * q[0], 'sans_black'); label(cv, '百视达没能做到底', CX, 1172, 58, WHITE, q[1], 'sans_black'); label(cv, '网飞，做到底了', CX, 1288, 76, GOLD, k2, 'sans_black')

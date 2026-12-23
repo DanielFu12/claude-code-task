@@ -66,6 +66,7 @@ _TN = {}; MISS = set(); PVOK = set(os.environ.get('R3OK', '').split())
 def tower(cv, t, nm, base, a=1.0, x=None, y=None, s=None, dx=0.0, zoom=(1.0, 1.04), dur=None, gain=1.14):
     """把三维镜头 nm 贴进画面：base 是该镜头 t=0 对应的全片时刻；(x, y) 方图中心，s 边长"""
     if a <= 0.003: return
+    a = min(1.0, a * 5)      # 接在实拍后面时直接切进来，不留一段空底
     if nm not in _TN: _TN[nm] = len(os.listdir(os.path.join(R3, nm))) if os.path.isdir(os.path.join(R3, nm)) else 0
     n = _TN[nm]
     if os.environ.get('R3P') and nm not in PVOK: n = 15 * len(os.listdir(os.path.join(os.environ['R3P'], nm)))
@@ -160,7 +161,7 @@ def three(cv, t, a, ks, y0=None, title_=None, size=None, x0=None, x1=None, h=Non
 # ───────────────── 引子 ─────────────────
 def s_o1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = [WT('o1', w) - 0.1 for w in ('常常要', '去店里', '最大的', '到二零零四', '可它有', '就要交')]
-    if t < m3: cut(cv, t, [(0, 'couple_tv', dict(z=(1.02, 1.10))), (m1, 'tr_hw', {}), (m2, 'rental_sc', dict(z=(1.03, 1.14)))], m3); low(cv, t, 0.6, '想看电影？去店里租', '二十多年前，美国', te=m3); return
+    if t < m3: cut(cv, t, [(0, 'girls_tv', dict(off=2.0, z=(1.02, 1.12))), (m1, 'tr_hw', {}), (m2, 'rental_sc', dict(z=(1.03, 1.14)))], m3); low(cv, t, 0.6, '想看电影？去店里租', '二十多年前，美国', te=m3); return
     if t < m5:
         cut(cv, t, [(m3, 'blk_mn', dict(z=(1.02, 1.10))), (m4, 'blk_ext', dict(z=(1.04, 1.12)))], m5)
         if t < m4: low(cv, t, m3 + 0.2, '百视达', 'Blockbuster', te=m4)
@@ -198,7 +199,7 @@ def s_o3(cv, t, t0, t1):
 def s_o4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = [WT('o4', w) - 0.1 for w in ('可也有', '二零一六年', '它推出了', '发出去的', '这和规模', 'Instagram的创始人', '功劳')]
     if t < m2: cut(cv, t, [(t0, 'mt_sil', {}), (m1, 'ph_type', {})], m2); low(cv, t, WT('o4', '反应慢') - 0.15, '反应慢？', '大公司嘛', te=m1); low(cv, t, m1 + 0.1, '也有反应很快的', te=m2); return
-    if t < m3: shot(cv, t, 'meta1', m2, m3, z=(1.02, 1.12)); k = on(t, WT('o4', '已经有') - 0.1); low(cv, t, m2 + 0.2, 'Instagram', '2016 年 8 月 · Facebook 旗下', te=WT('o4', '已经有') - 0.1); y = P(1180, 720); _shade(cv, P(30, 60), y - 160, P(760, 900), y + 100, 0.5 * k); label(cv, 'Instagram 月活跃用户', P(56, 96) - 13, y - P(116, 128), P(38, 40), GOLD, k, 'sans_bold', 'l'); num(cv, P(56, 96), y, '5', '亿', k, P(180, 200), anchor='l', pre='超过'); return
+    if t < m3: shot(cv, t, 'meta2', m2, m3, z=(1.25, 1.38)); k = on(t, WT('o4', '已经有') - 0.1); low(cv, t, m2 + 0.2, 'Instagram', '2016 年 8 月 · Facebook 旗下', te=WT('o4', '已经有') - 0.1); y = P(1180, 720); _shade(cv, P(30, 60), y - 160, P(760, 900), y + 100, 0.5 * k); label(cv, 'Instagram 月活跃用户', P(56, 96) - 13, y - P(116, 128), P(38, 40), GOLD, k, 'sans_bold', 'l'); num(cv, P(56, 96), y, '5', '亿', k, P(180, 200), anchor='l', pre='超过'); return
     if t < m5:
         deep(cv, t); a = on(t, m3, 0.25); h = P(960, 800); x, y = P(CX, 620), P(760, 475); kr = lin(t, WT('o4', '快拍') - 0.6, WT('o4', '快拍') + 0.4); q1, q2 = xfade(t, m4 + 0.1, 0.36); k = 0.0
         if q1 > 0.003: feed(cv, t, x, y, h, a * q1, kr)
