@@ -13,8 +13,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SD = os.path.join(ROOT, 'work', 'src_dl')
 SRCS = {   # 片源: (文件, 文件第 0 秒对应原片的秒数, 画面裁切, 署名, 链接)
     'fcic': (os.path.join(SD, 'fcic.mp3'), 0.0, None, '美国金融危机调查委员会（FCIC）工作人员访谈巴菲特录音，2010-05-26 · 原声', 'https://fcic-static.law.stanford.edu/cdn_media/fcic-audio/2010-05-26%20FCIC%20staff%20audiotape%20of%20interview%20with%20Warren%20Buffett,%20Berkshire%20Hathaway.mp3'),
-    'hbo': (os.path.join(SD, 'munger.mp4'), 755.0, None, 'Kunhardt Film Foundation：HBO《Becoming Warren Buffett》芒格访谈 · 原声（只用声音）', 'https://archive.org/details/youtube-F6s2HAzMeL0'),
+    'hbo': (os.path.join(SD, 'munger700.wav'), 700.0, None, 'Kunhardt Film Foundation：HBO《Becoming Warren Buffett》芒格访谈 · 原声（只用声音）', 'https://archive.org/details/youtube-F6s2HAzMeL0'),
     'kun': (os.path.join(SD, 'davy.wav'), 1300.0, None, 'Kunhardt Film Foundation 巴菲特访谈 · 原声（只用声音）', 'https://archive.org/details/youtube-ieXLNVwshRU'),
+    'cnbc': (os.path.join(SD, 'cnbc.mp4'), 0.0, 'crop=1920:752:0:0', 'CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声', 'https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html'),
 }
 BROLL = {}
 WORK = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'work')

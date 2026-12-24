@@ -4,7 +4,7 @@
 import subprocess, re, os, json, sys
 import numpy as np, cv2
 R, W_ = 'research/raw/', 'work/pdf/'
-SRC = {**{f'l{y}': (R + f'ltr{y}.pdf' if int(y) > 1997 else W_ + f'ltr{y}.pdf') for y in '1977 1978 1983 1985 1986 1989 1992 1996 2007 2013 2014 2017 2022 2023 2025'.split()}, 'ar': W_ + 'ar2014.pdf', 'n25': R + 'nov1025.pdf', 'n26': R + 'nov1626.pdf', 'dec': R + 'dec0126.pdf'}
+SRC = {**{f'l{y}': (R + f'ltr{y}.pdf' if int(y) > 1997 else W_ + f'ltr{y}.pdf') for y in '1977 1978 1983 1985 1986 1989 1992 1995 1996 1997 1999 2003 2006 2007 2010 2013 2014 2016 2017 2020 2022 2023 2024 2025'.split()}, 'ar': W_ + 'ar2014.pdf', 'n25': R + 'nov1025.pdf', 'jul': R + 'jul1426.pdf', 'sep': R + 'sep1826.pdf', 'n26': R + 'nov1626.pdf', 'dec': R + 'dec0126.pdf'}
 #  名: (文件, 页, [要标亮的句子…]，或 [(x0,y0,x1,y1)…] 整页比例的框（扫描页没有文字层）, 裁出的起止行（页高比例，None=以标亮句居中）[, 左右边（页宽比例）])
 D = dict(
     offer=('l2014', 23, ['sent a letter to its shareholders offering to buy 225,000 shares of its stock for $11.375 per share'], None),
@@ -32,6 +32,36 @@ D = dict(
     past=('n25', 7, ['Don’t beat yourself up over past mistakes – learn at least a little from them and move on. It is never too late to improve'], None),
     kind=('n26', 1, ['it compounds, and at a better rate than anything Charlie and I ever bought'], None),
     better=('n26', 1, ['Better yet, be a benefactor for someone else'], None),
+    agree=('l2014', 25, ['Warren, think it over and you’ll agree with me because you’re smart and I’m right'], None),
+    noarg=('l2014', 25, ['In 56 years, however, we’ve never had an argument'], None),
+    dream=('l2024', 6, ['Now it seems like a bad dream'], None),
+    ideal=('l2006', 4, ['Berkshire Hathaway would be the ideal home for'], None),
+    eyes=('l1989', 17, ['Only in the summer of 1988 did my brain finally establish contact with my eyes'], None),
+    bubble=('l2003', 19, ['I made a big mistake in not selling several of our larger holdings during The Great Bubble'], None),
+    gave=('l2016', 3, ['My error caused Berkshire shareholders to give far more than they received'], None),
+    soso=('l2014', 26, ['for ownership of a so-so business irreparably destroys value'], None),
+    dgrade=('l1999', 1, ['my “grade” for 1999 most assuredly is a D'], None),
+    past99=('l1999', 1, ['truly large superiorities over that index are a thing of the past'], None),
+    paid=('l2020', 3, ['I paid too much for the company'], None),
+    circle=('l1996', 18, ['The size of that circle is not very important; knowing its boundaries, however, is vital'], None),
+    falls=('l2017', 9, ['(59.1%)', '(37.1%)', '(48.9%)', '(50.7%)'], None),
+    weeds=('l2022', 4, ['The weeds wither away in significance as the flowers bloom'], None),
+    america=('l2022', 6, ['America would have done fine without Berkshire. The reverse is not true'], None),
+    cost=('l2014', 24, ['the most costly in my career'], None),
+    strangers=('l2014', 24, ['a collection of strangers'], None),
+    mad=('l2014', 34, ['It is madness to risk losing what you need in pursuing what you simply desire'], None),
+    abel=('l2025', 5, ['Invest in businesses that we thoroughly understand, with durable advantages and long-term economic prospects', 'Partner with high integrity leaders'], None),
+    policy=('sep', 2, ['policy the shareholders own and hope never to claim against'], None),
+    father=('sep', 2, ['Father Time always wins. He has, however, been generous with me'], None),
+    give34=('jul', 1, ['my remaining shares will be donated to the four foundations one way or the other by December 31, 2034'], None),
+    last=('n26', 1, ['I will keep this Thanksgiving message short, and emphasize just one thought from last year'], None),
+    teach=('n26', 1, ['received beyond measurement costless benefits from a few teachers such as Ben Graham, Joe Rosenfield and Tom Murphy', 'Because of this we not only prospered mightily but were able to pass along many of the benefits we received'], None),
+    thank=('n26', 1, ['thank one of those selfless people in your own life'], None),
+    appt=('l2010', 8, ['please make an appointment'], None),
+    davy=('l1995', 10, ['Berkshire would not be where it is today if Davy had not been so generous with his time on a cold Saturday in 1951'], None),
+    ontheir=('l1995', 10, ['it is fitting that I use this report to thank him on behalf of Berkshire\'s shareholders'], None),
+    both=('l1995', 8, ['showering me with both kindness and instruction'], None),
+    stud=('l2006', 23, ['more than 2,000 students'], None),
     passed=('dec', 1, ['Announces the Passing of Warren E. Buffett, its Chairman Emeritus'], None))
 def words(f, p):
     t = subprocess.run(['pdftotext', '-bbox', '-f', str(p), '-l', str(p), f, '-'], capture_output=True, text=True).stdout

@@ -1167,5 +1167,122 @@
   "at": [
    526.0
   ]
+ },
+ "sot_lousy": {
+  "source": "Kunhardt Film Foundation：HBO《Becoming Warren Buffett》芒格访谈 · 原声（只用声音）",
+  "ia": "https://archive.org/details/youtube-F6s2HAzMeL0",
+  "start": 719.374,
+  "dur": 21.226,
+  "shot": "close",
+  "note": "Remember, Warren had a long history of buying stocks below working capital per share, hugely cheap securities. By definition, they were all pretty lousy companies. And in See’s, we bought a really good company. In its field, it was the best."
+ },
+ "sot_pricing": {
+  "source": "美国金融危机调查委员会（FCIC）工作人员访谈巴菲特录音，2010-05-26 · 原声",
+  "ia": "https://fcic-static.law.stanford.edu/cdn_media/fcic-audio/2010-05-26%20FCIC%20staff%20audiotape%20of%20interview%20with%20Warren%20Buffett,%20Berkshire%20Hathaway.mp3",
+  "start": 170.97,
+  "dur": 13.765,
+  "shot": "close",
+  "note": "You’ve got the power to raise prices without losing business to a competitor, and you’ve got a very good business. And if you have to have a prayer session before raising the price by a tenth of a cent, then you’ve got a terrible business. I’ve been in both and I know the difference."
+ },
+ "sot_good": {
+  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
+  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
+  "start": 117.84,
+  "dur": 6.14,
+  "shot": "close",
+  "note": "The important thing is to buy a good business and to buy it on the right terms and they get the right person to run it."
+ },
+ "sot_mcoke": {
+  "source": "Kunhardt Film Foundation：HBO《Becoming Warren Buffett》芒格访谈 · 原声（只用声音）",
+  "ia": "https://archive.org/details/youtube-F6s2HAzMeL0",
+  "start": 761.43,
+  "dur": 13.196,
+  "shot": "close",
+  "note": "It just was eye-opening how important these brands were. I don’t think that Warren would have made all the money that Berkshire made in Coca-Cola if he hadn’t bought See’s."
+ },
+ "sot_attacks": {
+  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
+  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
+  "start": 676.891,
+  "dur": 10.359,
+  "shot": "close",
+  "note": "If you have a wonderful business, you are going to be subject to attacks. So it’s not a question of whether it was wonderful yesterday. The question is how long is it going to be wonderful?"
+ },
+ "sot_sexy": {
+  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
+  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
+  "start": 271.9,
+  "dur": 16.65,
+  "shot": "close",
+  "note": "But Charlie … Charlie Munger, my partner for many — for decades, he just pounded the idea that it wasn’t a good business just because it was doing sexy things or whatever it might be."
+ },
+ "sot_trick": {
+  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
+  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
+  "start": 249.9,
+  "dur": 21.96,
+  "shot": "close",
+  "note": "The trick in life is to find — I mean, investing is to find businesses that are going to earn high returns on capital for an extended period of time. And that’s what happened with Berkshire for a long period of time. A long period of time gets to be very important, because it doubles later on …"
+ },
+ "sot_decider": {
+  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
+  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
+  "start": 60.242,
+  "dur": 3.374,
+  "shot": "close",
+  "note": "But he is the decider."
+ },
+ "sot_davy": {
+  "source": "Kunhardt Film Foundation 巴菲特访谈 · 原声（只用声音）",
+  "ia": "https://archive.org/details/youtube-ieXLNVwshRU",
+  "start": 1313.72,
+  "dur": 21.592,
+  "shot": "close",
+  "note": "I came there on a Saturday and banged on the door of what was then called Government Employees Insurance, now called GEICO, and a janitor finally let me in, and he was the only one in the office, this Lorimer Davidson, and he spent four hours with me giving me an education that literally did change my life, and you’re very, very fortunate in life when you run into people like that."
+ },
+ "iadoc": {
+  "id": "i_am_a_doctor_1",
+  "file": "i_am_a_doctor_1.mpeg",
+  "title": "I Am a Doctor (Part I)",
+  "creator": "",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/i_am_a_doctor_1"
+ },
+ "harv55": {
+  "id": "American1955",
+  "file": "American1955.mpeg",
+  "title": "American Harvest (Part I)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/American1955"
+ },
+ "class53": {
+  "id": "Practici1953",
+  "file": "Practici1953.mpeg",
+  "title": "Practicing Democracy in the Classroom",
+  "creator": "Educational Film Service",
+  "year": "1953",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Practici1953"
+ },
+ "campus42": {
+  "id": "Campuson1942",
+  "file": "Campuson1942.mpeg",
+  "title": "Campus on the March",
+  "creator": "RKO-Pathe",
+  "year": "ca. ",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Campuson1942"
+ },
+ "needy46": {
+  "id": "gov.archives.arc.39117",
+  "file": "gov.archives.arc.39117.mpeg",
+  "title": "U.S. CATHOLICS DONATE FOOD FOR WORLD NEEDY [ETC.]",
+  "creator": "National Archives and Records Administration",
+  "year": "1946",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://archive.org/details/gov.archives.arc.39117"
  }
 }

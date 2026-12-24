@@ -16,24 +16,22 @@ TITLE_HOLD = 3.6           # 片名
 CHAPTER_CARD = 2.3         # 章节卡
 QUOTE_HOLD = {}
 # 讲故事的停顿：只放在“该停”的地方——揭晓、转折、数字落地之后（其余句子首尾相接）
-STORY = dict(h1=.5, h2=.9, h3=.6, h4=1.1, h5=.8, h6=.9,
-    c1a=.6, c1b=.5, c1c=.7, c1d=.6, c1e=.9, c1f=.9, c1g=.7, c1h=.8, c1i=1.4,
-    c2a=.5, c2b=.5, c2c=.7, c2d=.9, c2e=.6, c2f=.8, c2g=.6, c2h=.9, c2i=.9, c2j=1.0, c2k=1.0,
-    c3a=.6, c3b=.6, c3c=1.0, c3d=.5, c3e=.6, c3f=.5, c3g=1.0, c3h=.0, c3i=1.4,
-    c4a=.8, c4b=.6, c4c=.6, c4d=.9, c4e=.8, c4f=.7, c4g=.5, c4h=.9, c4i=.9, c4j=1.3, c4k=.7, c4l=1.4,
-    c5a=.9, c5b=.7, c5c=.7, c5d=.6, c5e=.8, c5f=1.0, c5g=.6, c5h=1.0, c5i=.6, c5j=.7, c5k=1.0,
-    c6a=.8, c6b=.7, c6c=.7, c6d=.8, c6e=.8, c6f=.7, c6g=.7, c6h=.7, c6i=.7, c6j=1.1,
-    c7a=.8, c7b=.0, c7c=.7, c7d=.7, c7d2=.7, c7e=.7, c7f=.7, c7g=1.4,
-    c8a=.8, c8b=.7, c8c=.6, c8d=.7, c8e=1.3,
-    c9a=.8, c9b=.8, c9c=.6, c9d=.7, c9e=.7, c9f=1.2,
-    c10a=.8, c10b=.6, c10c=.7, c10d=.7, c10e=.6, c10f=.8, c10g=.9, c10h=.7, c10i=.7, c10j=1.4,
-    c11a=.7, c11b=.7, c11c=.7, c11d=.7, c11e=1.8,
-    e1=1.2, e2=1.0, e3=.8, e4=.8, e5=.0, e6=.9, e7=1.2, e8=1.0, e9=1.2, e10=1.6)
+STORY = dict(h1=.5, h2=.9, h3=.95, h4=1.55, h5=.8, h6=1.2, h7=.9, h8=.6,
+    a1=.6, a2=.6, a3=.7, a4=.6, a5=.9, a6=.9, a7=.8, a8=.8, a9=1.4, a10=.7, a11=.7, a12=.8, a13=.9, a14=1.0, a15=1.3,
+    b1=.8, b2=.7, b3=.9, b4=.6, b4b=1.1, b5=.5, b7=.8, b9=.7, b10=1.4,
+    c1=.8, c2=.7, c3=1.1, c4=.8, c5=.7, c6=.8, c7=.7, c8=.8, c9=1.4,
+    d2=.6, d3=.6, d4=1.0, d5=.8, d6=1.0, d7=.8, d8=.8, d9=.6, d10=.8, d11=1.4,
+    e1=.7, e2=.7, e3=.8, e5=.8, e6=1.0, e7=.9, e9=1.4,
+    f1=.8, f2=.7, f3=.7, f4=.8, f5=.7, f6=1.0, f7=1.0, f8=.8, f12=1.0, f13=.8, f14=1.3,
+    g1=.7, g2=.9, g3=.6, g4=.9, g5=.8, g6=.8, g7=.8, g8=.7, g9=1.3,
+    i1b=1.0, i2=.5, i3=.7, i4=.7, i5=.8, i6=.7, i7=.8, i8=.8, i9=1.1, i10=.6, i11=.7, i12=.8, i13=1.8,
+    j1=.8, j2=1.2, j3=.6, j3b=.9, j4=.8, j5=.7, j7=1.25, j8=.8, j9=1.1, j10=.8, j11=2.0,
+    k5=.9, k7=.8, k8=.7, k8b=1.1, k9=1.2, k10=1.0, k11=1.3, k12a=1.0, k12=.7, k12b=1.3, k13=1.4, k14=1.4, k15=1.6)
 SOT_PRE = .75              # 旁白 → 原声
-SOT_AFTER = {'pricing': 1.0, 'mcoke': .9, 'davy': 1.3}     # 原声说完到下一句旁白的空气
+SOT_AFTER = dict(lousy=.9, pricing=1.0, good=.9, mcoke=.9, attacks=.9, sexy=.9, trick=1.0, decider=1.0, davy=1.3)     # 原声说完到下一句旁白的空气
 MONT = 41.0                # 尾声蒙太奇（无旁白）
 END_HOLD, DISSOLVE, POST_LOGO = 0.4, 1.0, 7.4
-ORDER = ['hook'] + [f'ch{k}' for k in range(1, 13)]
+ORDER = ['hook'] + [f'ch{k}' for k in range(1, 11)]
 
 
 def even(ct):
@@ -73,7 +71,7 @@ def build(work, quiet=False):
             segs.append(dict(id='sot_' + sid, ch=ch, kind='sot', text='', start=round(ts_, 3), dur=sm['dur'], lead=sm.get('lead', 0), len=sm.get('len', sm['dur']), ph=[[a - sm['lead'], b - sm['lead']] for a, b in sm['ph']], ct=[]))
     last = segs[-1]; M = last['start'] + last['dur'] + STORY[last['id']]; E = M + MONT
     for a, b in zip(ORDER, ORDER[1:]): chapters[a][1] = chapters['title'][0] if a == 'hook' else chapters[b][0]
-    chapters['ch12'][1] = M; chapters['mont'] = [M, E]
+    chapters[ORDER[-1]][1] = M; chapters['mont'] = [M, E]
     logo = E + END_HOLD + DISSOLVE; total = logo + POST_LOGO; chapters['end'] = [E, total]
     tl = dict(total=round(total, 3), segs=segs, chapters=chapters, logo=round(logo, 3), dissolve=DISSOLVE)
     json.dump(tl, open(os.path.join(work, 'timeline.json'), 'w'), ensure_ascii=False, indent=1)
