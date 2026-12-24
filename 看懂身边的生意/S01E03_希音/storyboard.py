@@ -285,7 +285,7 @@ def build(T, F):
                                         H('每 100 个款式', t + 0.15, x=1330, y=300, size=58, **W), H('约一半：爆款', WT('L066', '爆款') - 0.4, x=1330, y=440, size=88), H('滞销：约一成', WT('L066', '滞销') - 0.1, x=1330, y=590, size=76, color='red')], at=5.0)
     t, t2 = WT('L067', '番禺有') - 0.1, WT('L067', '他以前') - 0.1
     foot('fa_fabric_roll', c[66], t, comps=[H('工厂，也得算得过来', S('L067') + 0.05, y=820, size=88)])
-    info('fa_fabric_roll', t, t2, [TitleCard('老吴（化名）', WT('L067', '老吴') - 0.1, sub='番禺一家服装厂的老板 ·《财经》2024 年 5 月', t_sub=WT('L067', '这是化名'), size=150, sub_color='white')], kind='title', dark=0.36)
+    info('fa_fabric_roll', t, t2, [H('番禺 · 一位工厂老板', t + 0.1, y=325, size=72, **W), TitleCard('老吴（化名）', WT('L067', '老吴') - 0.1, sub='《财经》2024 年 5 月报道', t_sub=WT('L067', '这是化名'), size=150, sub_color='white')], kind='title', dark=0.36)
     foot('mk_glasses_screen', t2, c[67], at=6.0, comps=[H('嫌利润率，只有批发单的一半', WT('L067', '嫌') , y=820, size=84)])
     t, t2 = WT('L068', '也是那一年') - 0.1, WT('L068', '因为希音') - 0.1
     foot('cv_wh_shelves', c[67], c[67] + 2.4, comps=[H('2023 年，被骗了几万件衣服', S('L068') + 0.3, y=820, size=88)])

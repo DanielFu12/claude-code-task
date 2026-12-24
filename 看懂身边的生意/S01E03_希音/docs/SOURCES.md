@@ -1,6 +1,6 @@
 # S01E03 素材与资料来源（第五版）
 
-素材明细（时段、裁切、审片结论）见 `素材清单.md`。成片用到 135 条素材，同一原片裁成多段的只列一次。
+素材明细（时段、裁切、审片结论）见 `素材清单.md`。成片用到 133 条素材，同一原片裁成多段的只列一次。
 
 - 工厂、仓库、街景、电梯、会议画面只作行业示意，**不是希音的合作工厂、仓库或员工**，片尾同样说明。
 - 希音的门店与快闪店是本片的报道对象，可以出现店招；孟加拉国制衣厂的画面在标注里写明了国家。
@@ -23,9 +23,9 @@
 | `cm_rcj_air` | [Royal Courts of Justice 2026-07-08](https://commons.wikimedia.org/wiki/File:Royal_Courts_of_Justice_2026-07-08.jpg) | Matt Brown | CC BY 4.0 |
 | `cm_sees_box` | [See's Candies Assorted Chocolates - November 2025](https://commons.wikimedia.org/wiki/File:See%27s_Candies_Assorted_Chocolates_-_November_2025_-_Sarah_Stierch.jpg) | Missvain (Sarah Stierch) | CC0 |
 | `cm_sees_shop` | [See's Candies South Pasadena, California](https://commons.wikimedia.org/wiki/File:See%27s_Candies_South_Pasadena,_California.jpg) | TaurusEmerald | CC BY-SA 4.0 |
-| `e1_bundles` | [Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p](https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm) | Walking China（YouTube 频道，经维基共享资源转存） | CC BY 3.0 |
 | `fa_cutting` | [Automatic Cutting Machine](https://commons.wikimedia.org/wiki/File:Automatic_Cutting_Machine.JPG) | Fahad Faisal | CC BY-SA 3.0 |
 | `fa_fabric_roll` | [Bangladeshi Garment (20)](https://commons.wikimedia.org/wiki/File:Bangladeshi_Garment_(20).jpg) | Aashaa | CC BY-SA 4.0 |
+| `gd_quiet` | [Walking in Canton City on 9 December 2020 - Gou Dai Street。。2020年12月9日漫步广州：高第街4k60p](https://commons.wikimedia.org/wiki/File:Walking_in_Canton_City_on_9_December_2020_-_Gou_Dai_Street%E3%80%82%E3%80%822020%E5%B9%B412%E6%9C%889%E6%97%A5%E6%BC%AB%E6%AD%A5%E5%B9%BF%E5%B7%9E%EF%BC%9A%E9%AB%98%E7%AC%AC%E8%A1%974k60p.webm) | Walking China（YouTube 频道，经维基共享资源转存） | CC BY 3.0 |
 | `hkex_doors_2026` | [HK Central Exchange Square One HKEX exit and entrance glass doors September 2026 N13P 05](https://commons.wikimedia.org/wiki/File:HK_Central_Exchange_Square_One_HKEX_exit_and_entrance_glass_doors_September_2026_N13P_05.jpg) | YaEeBondZ 002 | CC0 |
 | `hkex_exsq_a` | [Exchange Square (交易廣塲), Hong Kong Stock Exchange, Hong Kong SAR, China (Ank Kumar, Infosys Limited) 02](https://commons.wikimedia.org/wiki/File:Exchange_Square_%28%E4%BA%A4%E6%98%93%E5%BB%A3%E5%A1%B2%29%2C_Hong_Kong_Stock_Exchange%2C_Hong_Kong_SAR%2C_China_%28Ank_Kumar%2C_Infosys_Limited%29_02.jpg) | Ank Kumar | CC BY-SA 4.0 |
 | `hkex_exsq_b` | [Exchange Square (交易廣塲), Hong Kong Stock Exchange, Hong Kong SAR, China (Ank Kumar, Infosys Limited) 01](https://commons.wikimedia.org/wiki/File:Exchange_Square_%28%E4%BA%A4%E6%98%93%E5%BB%A3%E5%A1%B2%29%2C_Hong_Kong_Stock_Exchange%2C_Hong_Kong_SAR%2C_China_%28Ank_Kumar%2C_Infosys_Limited%29_01.jpg) | Ank Kumar | CC BY-SA 4.0 |
