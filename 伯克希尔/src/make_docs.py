@@ -1,6 +1,6 @@
 """生成 docs/SOURCES.md（逐句出处含片中时间戳、屏幕原话、数据口径、影像素材、配乐分段与卡点表）、docs/配乐能量曲线.png，
 并把用到的影像写进 assets/media/ia_clips.json、把配图署名写进 公众号长文.md。用法：python3 src/make_docs.py work"""
-import sys, os, json, re, glob, shutil
+import sys, os, json, re, glob, shutil, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 work = sys.argv[1] if len(sys.argv) > 1 else 'work'
 from script import LINES
@@ -11,16 +11,18 @@ ov.quote = quote
 import scenes, edit, prep
 from film import CHN
 TL = json.load(open(f'{work}/timeline.json')); SEG = {s['id']: s for s in TL['segs']}; CH = TL['chapters']
-IAF = 'assets/media/ia_clips.json'; IA0 = json.load(open(IAF)); IA = {}; CU = json.load(open(f'{work}/music/cues.json'))
+IAF = 'assets/media/ia_clips.json'; IA0 = json.load(open(IAF)); IA0.setdefault('bf_pow', json.load(open('../比亚迪/' + IAF))['bf_pow']); IA = {}; CU = json.load(open(f'{work}/music/cues.json'))
 def ts(s): return f'{int(s // 60)}:{s % 60:04.1f}'
-REFS = [s[0] for _, L in edit.V for s in L]
+def refs(o): return json.loads(subprocess.run([sys.executable, '-c', "import sys, json; sys.path.insert(0, 'src'); import edit; print(json.dumps([s[0] for _, L in edit.V for s in L]))"], env={**os.environ, 'ORIENT': o}, capture_output=True, text=True, check=True).stdout.splitlines()[-1])
+REFS = refs('h'); REFV = refs('v')
 NOLIC = {}
 LIC = lambda u: 'CC0' if '/zero/' in u else '公有领域' if 'publicdomain' in u else (lambda m: f'CC {m[1].upper()} {m[2]}' if m else '')(re.search(r'licenses/([a-z-]+)/([\d.]+)', u))
-NAMES = {'ch%d' % (i + 1): f'第{"一二三四五六七八"[i]}章 {n}' for i, n in enumerate(CHN)}
+NUM = '一 二 三 四 五 六 七 八 九 十 十一'.split()
+NAMES = {'ch%d' % (i + 1): (f'第{NUM[i]}章 {n}' if i < 11 else f'尾声 {n}') for i, n in enumerate(CHN)}
 out = []; w = out.append
-w('# 《不听劝的人——芒格、巴菲特与比亚迪》出处与口径\n')
-w(f'片长 {ts(TL["total"])}。主要来源：伯克希尔历年致股东信与股东会文字稿、每日期刊股东会、港交所披露与港股日线、比亚迪年报与产销公告、王传福 2024-11-18 演讲（公司自述）、李录 2026-04-03 对话实录、《华尔街日报》2010-07 与《财富》2009-04 的报道。'
-  '巴菲特去世见伯克希尔公告（Business Wire，2026-12-01）。原文摘录、二手来源、有冲突的说法和不用的说法见 `research/核实笔记.md`。全片没有使用人物原声。\n')
+w('# 《八分之一美元——巴菲特、芒格与伯克希尔》出处与口径\n')
+w(f'片长 {ts(TL["total"])}。主要来源：伯克希尔 1977—2025 年致股东信、2025-11-10 致股东信与 2026-11-16 感恩节信、2026 年三季度季报与 13F、1964 年年报、股东会文字稿、CNBC 2010-10-18 访谈文字稿，以及本系列各期的核实笔记。'
+  '巴菲特去世见伯克希尔公告（Business Wire，2026-12-01），片中不涉及死因。原文摘录、互相冲突的说法和不用的说法见 `research/核实笔记.md`。“某年信”指该年度的致股东信，次年初发布。\n')
 w('## 逐句旁白\n'); cur = None
 for l in LINES:
     if l[1] != cur: cur = l[1]; w(f'\n### {NAMES.get(cur, "开场")}\n')
@@ -29,14 +31,13 @@ w('\n## 屏幕原话（英文原句 + 中文翻译）\n')
 for t, en, zh, src in sorted(QT): w(f'- `{ts(t)}` **{src}**：“{en}” —— {zh}')
 art = open('公众号长文.md').read()
 w('\n## 数据口径\n\n' + re.search(r'## 数据口径\n\n(.*?)\n\n## ', art, re.S)[1])
-w('- **示意图**：人工流水线、电芯排布、“比三万”销量起伏、价值与股价、每年翻一番等图为示意，长短不代表比例；股价曲线、销量柱、持股比例柱按实际数据画。\n- **工厂实拍**来自深圳的 3D 打印机厂和电路板厂、美国阿贡国家实验室等，画面署名写明是谁家的，不是比亚迪的工厂；二十世纪三十至五十年代的工厂、汽车影像标“资料影像”。比亚迪实车镜头来自元 PLUS、ATTO 3、海豚、仰望 U8 的试驾与实拍影片。\n- 历史画面的年份和所讲年份不一致时，画面署名写的是拍摄年份（如“中国，1972 年”“上海车展，2013 年”“深圳，2022 年”）。')
+w('- **图表**：两条净值曲线、浮存金柱、赌局结果等按实际数据画。\n- **厂房与人物**：1910 年代福尔里弗 King Philip 纺织厂（后来归伯克希尔）的照片由 Lewis Hine 拍摄，1941 年新贝德福德的照片由美国农业安全局摄影师拍摄，画面署名写明年份与地点；没有把通用资料影像说成伯克希尔自己的工厂。\n- **文件原页**：1964 年年报、历年致股东信、收购信摘录等取自伯克希尔官网 PDF 与 2014 年年报附录，只加标亮，不改动文字。')
 films = {}; ims = set()
-for r in REFS:
+for r in REFS + REFV:
     if r.startswith('i:'): ims.add(r[2:])
     else: films.setdefault(r.split('@')[0], set()).add(float(r.split('@')[1].rstrip('!')))
-n_v = sum(len(x) for x in films.values())
 w(f'\n## 影像素材\n\n全片 {len(REFS)} 个镜头，其中影片镜头取自 {len(films)} 部影片，另有 {len(ims)} 张照片（多数为本系列前几期已入库的）。影片都来自 archive.org，只用画面，不用原声。\n')
-GR = [('by_', '比亚迪实车'), ('voa_', '美国之音（公有领域）；片中第三方通讯社和车企提供的画面不用'), ('nw_', '深圳工厂与街头（Naomi Wu）'), ('gl_', '中国生活记录（Global Lives Project，西安）'), ('pd_ dl_', '历史影片'), ('', '天空、城市、道路等氛围实拍')]
+GR = [('voa_', '美国之音（公有领域；片中第三方通讯社的画面不用）'), ('by_', '比亚迪实车'), ('bf_', '天空、海浪、城市等氛围实拍（Beachfront Productions）'), ('fl_ flw mj_ pdx_ daff', '其他开放授权实拍'), ('', '历史影片（Prelinger 等馆藏）')]
 done = set()
 for pre, t in GR:
     ks = [f for f in films if f not in done and (not pre or f.startswith(tuple(pre.split())))]; done |= set(ks)
@@ -46,17 +47,21 @@ for pre, t in GR:
         c = IA0[f]; w(f'- [{c["title"].strip()}]({c["url"]})，{c.get("creator") or "作者未注明"}，{LIC(c.get("license", "")) or NOLIC[f]}（取 {len(films[f])} 个镜头，约 {"、".join(ts(x)[:-2] for x in sorted(films[f]))}）')
         IA[f] = dict(c, at=sorted(films[f]))
 json.dump(IA, open(IAF, 'w'), ensure_ascii=False, indent=1)
-w('\n### 照片（公众号配图同）\n'); tab = []; REP = {'巴菲特与可口可乐/coke_ad_1890s': dict(page='https://commons.wikimedia.org/wiki/File%3ACocacola-5cents-1900_edit1.jpg', artist='佚名', license='Public domain', use='可口可乐广告画，1890 年代')}
-ZH = {'巴菲特与苹果/apple_5th': '苹果第五大道店', '巴菲特与苹果/iphone11': 'iPhone 11', '巴菲特与苹果/apple_park_aerial': '苹果公司总部航拍，2024 年', '巴菲特与苹果/apple_park_dusk': '苹果公司总部航拍，2023 年', '巴菲特与苹果/kiewit': '奥马哈基威特大楼', '巴菲特与苹果/omaha_2026': '奥马哈天际线，2026 年 8 月', '巴菲特与苹果/omaha_river': '奥马哈，密苏里河畔'}
+w('\n### 照片（公众号配图同）\n'); tab = []; REP = {'巴菲特与可口可乐/coke_ad_1890s': dict(page='https://commons.wikimedia.org/wiki/File%3ACocacola-5cents-1900_edit1.jpg', artist='佚名', license='Public domain', use='可口可乐广告画，1890 年代'), '巴菲特与可口可乐/evans_coke_shack_1935': dict(page='https://commons.wikimedia.org/wiki/File%3ACoca-Cola_shack_in_Alabama_by_Walker_Evans.jpg', artist='Walker Evans', license='Public domain', use='亚拉巴马州路边的可口可乐小店，1935 年')}
+ZH = {'GEICO/costco_ext': 'Costco 门店外景', '喜诗糖果/costco_int': 'Costco 卖场（南旧金山）', '喜诗糖果/costco_int2': 'Costco 卖场（台北内湖，2016 年）', '喜诗糖果/sees_hq': '喜诗糖果总部外景', '巴菲特与苹果/apple_5th_2006': '苹果第五大道店的玻璃楼梯', '巴菲特与苹果/apple_5th_displays': '苹果第五大道店内', '巴菲特与苹果/buffett_ku': '巴菲特与堪萨斯大学商学院学生见面', '巴菲特与苹果/buffett_pitch': '巴菲特在一场棒球赛上开球', '巴菲特与苹果/iphone7': 'iPhone 7', '巴菲特与苹果/treasury': '美国财政部大楼北门', '谷歌/ibm_chq': 'IBM 总部（纽约州阿蒙克）', '巴菲特与苹果/apple_5th': '苹果第五大道店', '巴菲特与苹果/iphone11': 'iPhone 11', '巴菲特与苹果/apple_park_aerial': '苹果公司总部航拍，2024 年', '巴菲特与苹果/apple_park_dusk': '苹果公司总部航拍，2023 年', '巴菲特与苹果/kiewit': '奥马哈基威特大楼', '巴菲特与苹果/omaha_2026': '奥马哈天际线，2026 年 8 月', '巴菲特与苹果/omaha_river': '奥马哈，密苏里河畔'}
 def cred(k):
-    m = re.match(r'(?:怡安/)?(abel|buffett10|buffett15|munger|agm15l)_[hv]$', k)
+    if k == 'pair': return k, None
+    m = re.match(r'(?:怡安/|比亚迪/)?(abel|buffett10|buffett15|munger|agm15l)n?_[hv]$', k)
     if m: k = dict(abel='BNSF/c_abel', buffett10='GEICO/buffett10', buffett15='GEICO/buffett15', munger='BNSF/c_munger', agm15l='GEICO/agm15')[m[1]]
     if k in REP: return k, REP[k]
     if '/' in k: d, n = k.split('/'); return k, json.load(open(f'../{d}/assets/media/credits.json')).get(n) or {}
-    return k, {}
+    c = json.load(open('assets/media/credits.json')).get(k); return k, dict(use=c['caption'], artist=re.sub(r', (\d{4}-.*|photographer.*)$', '', c['author']), license=c['license'], page=c['source']) if c else {}
+seen = set()
 for k in sorted(ims):
-    if k.startswith('doc_'): continue
+    if re.match(r'doc_|nfm_sign|GEICO/article|pair_', k): continue
     k, c = cred(k)
+    if k in seen: continue
+    seen.add(k)
     if not c: print('缺署名', k); continue
     use = ZH.get(k) or c.get('use') or c.get('desc'); who = c.get('artist') or ''; lib = '美国国会图书馆 · ' if 'loc.gov' in c['page'] else ''; w(f'- `{k}`：{use}；{who}；{lib}{c.get("license", "")}；{c["page"]}')
     tab.append((use, f'{who} · {lib}{c.get("license", "")}'))

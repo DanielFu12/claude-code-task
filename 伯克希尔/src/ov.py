@@ -13,8 +13,8 @@ def hold(ends, most=1.6, cuts=()):
     Q = sorted(OV, key=lambda o: o['t0'])
     for a, b in zip(Q, Q[1:] + [None]):
         lim = min([e for e in ends if e > a['t0'] + .5] + [1e9]) - .12; a['t9'] = a['t1']; a['t1'] = max(a['t1'], min(a['t1'] + most, lim, (b['t0'] - .04) if b else 1e9))
-        c = [x for x in cuts if x > max(a['t9'] - .12, a['t0'] + .5)]      # 字只属于它那张画面：到下一次切镜头为止
-        if c: a['t1'] = min(a['t1'], max(a['t9'], c[0] + .12))
+        c = [x for x, first in cuts if x > max(a['t9'] - (.8 if first else .15), a['t0'] + 1.0)]      # 字只属于它那张画面：到下一句的第一个镜头（或下一次切镜头）为止
+        if c: a['t1'] = min(a['t1'], c[0] + .1)
 def fit(s, fnt, sz, w, tr=0):
     while sz > 20 and tw(s, fnt, sz, tr) > w: sz -= 2
     return sz
@@ -73,7 +73,7 @@ def cross(cv, x, y, s, col, a, k=1.0):
 # ---------------------------------------------------------------- 基本块
 def low(t0, t1, small, big, note=None, col=GOLD2, sz=None, fnt='serif_black', bigat=None, noteat=None, src=None, cnt=None, scol=CREAM):
     """小字 + 大字 + 注：big 可为 t→文字（数字滚动）"""
-    sz0 = sz or HV(112, 112); ba0, na0 = bigat or t0 + .12, noteat or t0 + .4
+    sz0 = sz or HV(112, 112); ba0 = bigat or t0 + .12; na0 = max(noteat or 0, ba0 + .35)
     fin = big(1e9) if callable(big) else big; z = fit(fin, fnt, sz0, LW)
     dy = 0 if note else HV(56, 50)
     ys, yb, yn = LB - HV(316, 300) + dy, LB - HV(196, 188) + dy, LB - HV(80, 82)
@@ -335,7 +335,7 @@ def _perf():
     return np.cumprod([1] + [1 + x for x in B]), np.cumprod([1] + [1 + x for x in P])
 def race(t0, t1, go, end, lab, src):
     """一美元，从 1964 年底滚到 2025 年底：按年报逐年涨幅画，同一把尺子"""
-    B, P = _perf(); B = B * 60994 / B[-1]; P = P * 461 / P[-1]; x0, x1, y0, y1 = HV((110, 800, 560, 1130), (240, 1400, 230, 790)); X = np.linspace(x0, x1, 62); fy = lambda v: y1 - (y1 - y0) * v / 61000
+    B, P = _perf(); B = B * 60994 / B[-1]; P = P * 461 / P[-1]; x0, x1, y0, y1 = HV((110, 772, 560, 1130), (240, 1400, 230, 790)); X = np.linspace(x0, x1, 62); fy = lambda v: y1 - (y1 - y0) * v / 61000
     def f(cv, t, a):
         cv.text('1964 年底的一美元', HV(540, 960), HV(400, 150), HV(54, 50), 'serif_black', CREAM, a * on(t, t0)); cv.box(x0, y1 + 3, x1, y1 + 5, CREAM, a * .5)
         for Y in (1965, 1985, 2005, 2025): cv.text(str(Y), X[Y - 1964], y1 + HV(48, 42), HV(38, 34), 'oswald', GREY, a * on(t, t0 + .2))
@@ -361,5 +361,5 @@ def dates(t0, t1, L, at2=None):
     """生卒年：两行，居中偏下"""
     def f(cv, t, a):
         for j, (at, n, y) in enumerate(L):
-            k = on(t, at, .9); X = HV((285, 795), (480, 1440))[j]; Y = HV(1220, 860); cv.text(n, X, Y, HV(52, 56), 'serif_black', CREAM, a * k); cv.text(y, X, Y + HV(72, 72), HV(50, 50), 'oswald', GOLD2, a * k, tr=.04)
-    o = add(t0, t1, f, 'low', name='生卒年'); return o
+            k = on(t, at, .9); X = HV((285, 795), (480, 1440))[j]; Y = HV(1220, 822); cv.text(n, X, Y, HV(52, 56), 'serif_black', CREAM, a * k); cv.text(y, X, Y + HV(72, 72), HV(50, 50), 'oswald', GOLD2, a * k, tr=.04)
+    o = add(t0, t1, f, 'dates', name='生卒年'); return o

@@ -43,18 +43,18 @@ def backdrop(im, i):
     im[:PIC_H] = f
 
 # ---------------------------------------------------------------- 影像署名（年代 / 照片说明），相同的相邻镜头合并
-CAP = {'pair_h': '芒格，2010 年；巴菲特，2010 年', 'pair_v': '芒格，2010 年；巴菲特，2010 年', 'buffett10_h': '巴菲特，2010 年', 'buffett10_v': '巴菲特，2010 年', 'buffett15_h': '巴菲特，2015 年', 'buffett15_v': '巴菲特，2015 年', '巴菲特与苹果/buffett_ku': '巴菲特与大学生见面，2005 年', '巴菲特与苹果/buffett_osu': '巴菲特与来访的大学生，2010 年', '巴菲特与苹果/buffett_pitch': '巴菲特在棒球赛开球仪式上，2013 年',
+CAP = {'mungern_v': '查理·芒格，2010 年', 'buffett10n_v': '巴菲特，2010 年', 'buffett15n_v': '巴菲特，2015 年', 'nfm_sign_h': '收购家具城的提议书，1983 年 8 月 30 日', 'nfm_sign_v': '收购家具城的提议书，1983 年 8 月 30 日', 'GEICO/article_head_v': '巴菲特 1951 年写 GEICO 的文章', 'GEICO/article_face_v': '巴菲特 1951 年写 GEICO 的文章', 'pair_h': '芒格，2010 年；巴菲特，2010 年', 'pair_v': '芒格，2010 年；巴菲特，2010 年', 'buffett10_h': '巴菲特，2010 年', 'buffett10_v': '巴菲特，2010 年', 'buffett15_h': '巴菲特，2015 年', 'buffett15_v': '巴菲特，2015 年', '巴菲特与苹果/buffett_ku': '巴菲特与大学生见面，2005 年', '巴菲特与苹果/buffett_osu': '巴菲特与来访的大学生，2010 年', '巴菲特与苹果/buffett_pitch': '巴菲特在棒球赛开球仪式上，2013 年',
        'munger_h': '查理·芒格，2010 年', 'munger_v': '查理·芒格，2010 年', 'GEICO/munger': '查理·芒格，2010 年', 'abel_h': '格雷格·阿贝尔', 'abel_v': '格雷格·阿贝尔', 'GEICO/agm15': '巴菲特与盖茨，伯克希尔股东会，2015 年', 'GEICO/agm25': '伯克希尔股东会，2025 年', '台积电/c_bh2025_stage': '伯克希尔股东会，2025 年', '台积电/c_bh2025': '伯克希尔股东会，2025 年',
        '精密铸件/c_kiewit': '伯克希尔总部所在的大楼，奥马哈', '巴菲特与苹果/kiewit': '伯克希尔总部所在的大楼，奥马哈', 'GEICO/kiewit': '伯克希尔总部所在的大楼，奥马哈', '巴菲特与苹果/omaha_2026': '奥马哈，2026 年 8 月', '巴菲特与苹果/omaha_river': '奥马哈', '伊斯卡/c_g_omaha_snow': '奥马哈', 'GEICO/omaha_a': '奥马哈，1938 年', 'GEICO/omaha_b': '奥马哈，1938 年', 'GEICO/omaha_c': '奥马哈，1938 年', 'GEICO/omaha_d': '奥马哈，1938 年', 'GEICO/omaha_e': '奥马哈，1938 年', 'GEICO/omaha_signs': '奥马哈', 'l_om38': '奥马哈，1938 年', 'l_om38b': '奥马哈，1938 年', 'l_grocery': '奥马哈的一家杂货店，1938 年',
-       'l_kp_weave': '福尔里弗的菲利普王工厂，后来归入伯克希尔，1916 年', 'l_kp_spin': '菲利普王工厂，1916 年', 'l_kp_mule': '菲利普王工厂，1916 年', 'l_kp_warp': '菲利普王工厂，1916 年', 'l_nb_night': '新贝德福德的纺织厂，1941 年', 'l_nb_fog': '新贝德福德，1941 年', 'l_nb_house': '新贝德福德，纺织厂旁的工人住宅，1941 年', 'l_nb_out': '新贝德福德，纺织厂外，1941 年', 'l_nb_out2': '新贝德福德，纺织厂外，1941 年', 'l_nb_enter': '新贝德福德，走进纺织厂的工人，1941 年', 'l_nb_area': '马萨诸塞州的工业区', 'l_nb_run': '新贝德福德，跑着去上工的工人，1912 年', 'l_nb_home': '新贝德福德，下班的工人，1912 年', 'l_nb_mule': '新贝德福德的棉纺厂，1912 年', 'l_nb_noon': '新贝德福德，去上工的年轻人，1911 年', 'l_fr_merch': '福尔里弗的纺织厂，1916 年', 'l_fr_newold': '福尔里弗的纺织厂，1916 年',
+       'l_fr_mills': '福尔里弗的棉纺厂，约 1910 年', 'l_kp_weave': '福尔里弗的菲利普王工厂，后来归入伯克希尔，1916 年', 'l_kp_spin': '菲利普王工厂，1916 年', 'l_kp_mule': '菲利普王工厂，1916 年', 'l_kp_warp': '菲利普王工厂，1916 年', 'l_nb_night': '新贝德福德的纺织厂，1941 年', 'l_nb_fog': '新贝德福德，1941 年', 'l_nb_house': '新贝德福德，纺织厂旁的工人住宅，1941 年', 'l_nb_out': '新贝德福德，纺织厂外，1941 年', 'l_nb_out2': '新贝德福德，纺织厂外，1941 年', 'l_nb_enter': '新贝德福德，走进纺织厂的工人，1941 年', 'l_nb_area': '马萨诸塞州的工业区', 'l_nb_run': '新贝德福德，跑着去上工的工人，1912 年', 'l_nb_home': '新贝德福德，下班的工人，1912 年', 'l_nb_mule': '新贝德福德的棉纺厂，1912 年', 'l_nb_noon': '新贝德福德，去上工的年轻人，1911 年', 'l_fr_merch': '福尔里弗的纺织厂，1916 年', 'l_fr_newold': '福尔里弗的纺织厂，1916 年',
        'l_candy1': '糖果店柜台，1951 年', 'l_candy2': '糖果店柜台，1953 年', 'l_oiltank': '储油罐，1948 年', 'l_oiltank2': '储油罐，1948 年', 'l_capitol': '美国国会', 'l_wall': '纽约华尔街', 'l_nyse': '纽约证券交易所', 'l_walton': '沃尔顿的五分一角商店，本顿维尔',
-       'GEICO/article_head': '巴菲特 1951 年写 GEICO 的文章', 'GEICO/article_face': '巴菲特 1951 年写 GEICO 的文章', 'GEICO/columbia': '哥伦比亚大学，约 1905 年', 'GEICO/columbia_lib': '哥伦比亚大学图书馆，约 1900 年', 'GEICO/union_st': '华盛顿联合车站，约 1905 年', 'GEICO/geico_hq': 'GEICO 总部大楼', 'GEICO/geico_hq2': 'GEICO 总部大楼', 'GEICO/geico1976': 'GEICO 的汽车定损站，1976 年', 'GEICO/geico_car20': 'GEICO 的广告车', 'GEICO/amex1958': '美国运通的办公室，1958 年', 'GEICO/sees': '喜诗糖果', '喜诗糖果/sees_hq': '喜诗糖果', 'GEICO/coke': '可口可乐', '巴菲特与可口可乐/coke_ad_1890s': '可口可乐广告，1890 年代', '巴菲特与可口可乐/evans_coke_shack_1935': '亚拉巴马州的可口可乐小店，1935 年', '巴菲特与苹果/apple_5th': '苹果第五大道店，纽约', '巴菲特与苹果/apple_5th_2006': '苹果第五大道店，2006 年', '巴菲特与苹果/apple_5th_displays': '苹果第五大道店，2011 年', '巴菲特与苹果/apple_park_aerial': '苹果总部', '巴菲特与苹果/apple_park_dusk': '苹果总部', '巴菲特与苹果/treasury': '美国财政部',
+       'GEICO/article_head': '巴菲特 1951 年写 GEICO 的文章', 'GEICO/article_face': '巴菲特 1951 年写 GEICO 的文章', 'GEICO/columbia': '哥伦比亚大学，约 1905 年', 'GEICO/columbia_lib': '哥伦比亚大学图书馆，约 1900 年', 'GEICO/union_st': '华盛顿联合车站，二十世纪初', 'GEICO/geico_hq': 'GEICO 总部大楼', 'GEICO/geico_hq2': 'GEICO 总部大楼', 'GEICO/geico1976': 'GEICO 的汽车定损站，1976 年', 'GEICO/geico_car20': 'GEICO 的广告车', 'GEICO/amex1958': '美国运通的办公室，1958 年', 'GEICO/sees': '喜诗糖果', '喜诗糖果/sees_hq': '喜诗糖果', 'GEICO/coke': '可口可乐', '巴菲特与可口可乐/coke_ad_1890s': '可口可乐广告，1890 年代', '巴菲特与可口可乐/evans_coke_shack_1935': '亚拉巴马州的可口可乐小店，1935 年', '巴菲特与苹果/apple_5th': '苹果第五大道店，纽约', '巴菲特与苹果/apple_5th_2006': '苹果第五大道店，2006 年', '巴菲特与苹果/apple_5th_displays': '苹果第五大道店，2011 年', '巴菲特与苹果/apple_park_aerial': '苹果总部', '巴菲特与苹果/apple_park_dusk': '苹果总部', '巴菲特与苹果/treasury': '美国财政部',
        'BNSF/c_bnsf_coal': 'BNSF 铁路', 'BNSF/c_bnsf_coal2': 'BNSF 铁路', 'BNSF/c_bnsf_grain': 'BNSF 铁路', 'BNSF/c_bnsf_im': 'BNSF 铁路', 'BNSF/c_bnsf_im2': 'BNSF 铁路', 'BNSF/c_bnsf_bridge': 'BNSF 铁路', 'BNSF/c_bnsf_bridge2': 'BNSF 铁路', 'BNSF/c_bnsf_winter': 'BNSF 铁路', 'BNSF/c_bnsf_locos': 'BNSF 铁路', '内布拉斯加家具城/c_nfm_tent': '内布拉斯加家具城', '内布拉斯加家具城/c_nfm_tent2': '内布拉斯加家具城', '内布拉斯加家具城/c_nfm_kc': '内布拉斯加家具城', 'GEICO/nfm': '内布拉斯加家具城', '内布拉斯加家具城/c_west_omaha': '奥马哈', '内布拉斯加家具城/loc_sa_furn': '得克萨斯的一家旧家具店，1939 年',
        '伊斯卡/c_inserts': '切削刀片', '伊斯卡/c_facemill': '硬质合金铣刀', '伊斯卡/c_cnc_sparks': '金属切削', '伊斯卡/c_i_iscar_hand': '伊斯卡的工厂', '伊斯卡/c_f_lehman_ts': '雷曼兄弟总部，纽约', '穆迪/c_nyse_floor': '纽约证券交易所', '穆迪/c_deserted': '纽约', '穆迪/c_7wtc': '穆迪总部，纽约', '穆迪/c_moody1903': '约翰·穆迪，1903 年', '穆迪/c_rrgroups': '美国铁路集团图，1904 年',
        '精密铸件/c_blades': '铸造的涡轮叶片', '精密铸件/c_pour': '熔模铸造', '精密铸件/c_adl_parked': '停飞的客机，2020 年', '精密铸件/c_hkg_parked': '停飞的客机，2020 年', '精密铸件/c_empty_ap': '疫情中的机场，2020 年', '台积电/c_tokyo': '东京', '台积电/c_fab_hsinchu': '台积电，新竹', '台积电/c_fab18': '台积电晶圆厂，台南', '台积电/c_fab18_fields': '台积电晶圆厂，台南', '台积电/c_fab21': '台积电亚利桑那工厂，2023 年', '台积电/c_cleanroom': '晶圆厂的无尘室', '台积电/c_wafer12': '晶圆', '台积电/c_taiwan_modis': '台湾卫星影像，NASA',
        '怡安/aon_19': '怡安大楼，芝加哥', '怡安/aon_skyline': '芝加哥', '怡安/lloyds_atrium': '伦敦劳合社', '怡安/lloyds_in': '伦敦劳合社', '怡安/lloyds_in3': '伦敦劳合社', '怡安/doj_hall': '', '怡安/n_andrew': '飓风安德鲁卫星影像，1992 年', '怡安/n_blackmarble': '夜间地球，NASA', '喜诗糖果/costco_int': 'Costco', '喜诗糖果/costco_int2': 'Costco', 'GEICO/costco': 'Costco', 'GEICO/costco_ext': 'Costco', '谷歌/ibm_chq': 'IBM 总部'}
 VC = dict(voa_argonne='美国阿贡国家实验室，电池研究', voa_det14='底特律车展，2014 年', voa_phone='美国，2013 年', by_yuan='比亚迪元 PLUS', by_atto='比亚迪 ATTO 3，泰国', by_u8='比亚迪仰望 U8', andrew='飓风安德鲁过后，1992 年', kid21='卓别林《寻子遇仙记》，1921 年', mkt06='旧金山市场街，1906 年', parNO='新奥尔良的游行，1941 年', tx24='资料影像，1924 年', cokeAR='可口可乐装瓶厂，资料影像', choc='资料影像：美国一家巧克力工厂', bf_nyc='纽约', bf_nyc2='纽约', fl_tok='东京', metro='蒙特利尔地铁', pdx_take='')
-SPEC = {}
+SPEC = {'choc@722': '资料影像', 'choc@728': '资料影像'}
 def cap(r):
     if r.startswith('i:'): return CAP.get(r[2:].replace('比亚迪/', ''), '')
     n = r.split('@')[0]
@@ -128,7 +128,7 @@ def nav(cv, t):
     for j in range(NC):
         c0, c1 = CH[f'ch{j + 1}']; w = ws[j]; cv.box(x, NY - 2, x + w, NY + 3, (120, 120, 126), a * .55); f = cl((t - c0) / (c1 - c0))
         if f > 0: cv.box(x, NY - 2, x + w * f, NY + 3, GOLD2 if j == cur else (150, 124, 78), a)
-        if j == cur: q = a * cl(u * 2 - 1); q and cv.text(HV(f'{NUM[j]} {CHN[j]}' if j < NC - 1 else '尾声', CHN[j]), x + w / 2, NY + HV(38, 32), NZ, 'sans_bold', CREAM, q)
+        if j == cur: q = a * cl((u - .75) * 4); q and cv.text(HV(f'{NUM[j]} {CHN[j]}' if j < NC - 1 else '尾声', CHN[j]), x + w / 2, NY + HV(38, 32), NZ, 'sans_bold', CREAM, q)
         elif w < lay(cur)[j] + 6 or u > .6:
             s = HV(NUM[j] if j < NC - 1 else '终', CHS[j]); q = a * (cl((u - .6) / .4) if j == cur - 1 else 1); cv.text(s, x + w / 2, NY + HV(38, 32), fit(s, 'sans_med', HV(26, 22), w + NG - 4), 'sans_med', (188, 160, 108) if j < cur else (165, 165, 168), q * .95)
         x += w + NG
@@ -193,7 +193,7 @@ def gold_line(cv, s, x, y, sz, a, ts):
         xs = np.arange(m.shape[1])[None] + np.arange(m.shape[0])[:, None] * .6; col = np.clip(col + np.exp(-((xs - (-60 + eio(u) * (m.shape[1] + 120))) / 30) ** 2)[..., None] * 150, 0, 255)
     cv.paint(x - tw(s, 'serif_semi', sz, .04) / 2 - p, y + sz * .36 - base, m, col, a)
 # 正片中途的关注条：一句话说完时浮出，避开引语卡、图表、章节卡；最后一次多带一行品牌语
-FOLLOWS = [E(k) for k in ('c3g', 'c5c', 'c8d', 'c11d')]; _lg = None
+FOLLOWS = [E(k) + .55 for k in ('c3g', 'c5c', 'c8d', 'c11d')]; _lg = None
 def follow_pill(cv, t):
     global _lg
     for j, t0 in enumerate(FOLLOWS):
@@ -213,18 +213,21 @@ if not HZ: HUD.y0 += 58
 OVS = sorted(scenes.OV, key=lambda o: o['t0'])
 for o in OVS:                                        # 文件原页的标亮和引语只属于那一页：切镜头前退完，不浮到下一个画面上
     if o['name'] in ('文件', '引语', '生卒年'): o['t1'] = min([o['t1']] + [b for a, b, r, _ in SH if (o['name'] in ('引语', '生卒年') or r.startswith('i:doc_')) and a - .2 < o['t0'] < b]); o['fo'] = .2
-SCR = {'low': (.86, .0), 'mid': (.92, .22), 'full': (.80, .44), 'left': (.97, .22), 'doc': (0, 0)}
+SCR = {'low': (.86, .0), 'mid': (.92, .22), 'full': (.80, .44), 'left': (.97, .22), 'doc': (0, 0), 'dates': (.86, .0)}
 def compose(cv, t):
     end = t >= CH['end'][0] + .1
     act = [(o, env(t, o['t0'], o['t1'], o['fi'], o['fo'])) for o in OVS if o['t0'] < t < o['t1']]
     # 常驻压暗：竖版画面底边化入黑色字幕区；横版字幕带
     if HZ: cv.grad(0, 760, W, 1080, 0, .80); cv.grad(0, 0, W, 230, .74, 0)
     else: cv.grad(0, 1130, W, 1471, 0, 1.0); cv.grad(0, 0, W, 330, .80, 0)
+    na = env(t, CH['ch1'][0] + .3, CH['mont'][0] - .2, .6, .6)                   # 章节栏的底
+    if na: cv.grad(0, 0, W, HV(250, 104), .9 * na, .72 * na); cv.grad(0, HV(250, 104), W, HV(330, 160), .72 * na, 0)
     low_, dim_ = 0, 0
     for o, a in act: l, d = SCR[o['scr']]; low_, dim_ = max(low_, l * a), max(dim_, d * a)
     if dim_: cv.dim(dim_, 0, PIC_H)
     if low_:
-        if HZ: cv.grad(0, 0, 1500, H, low_, 0, vert=False); cv.grad(0, 430, W, 1080, 0, low_ * .55)
+        if HZ and act[0][0]['scr'] == 'dates': cv.grad(0, 600, W, 860, 0, low_ * .8); cv.dim(low_ * .8, 860, H)      # 双人合照：只压底部，左右一样亮
+        elif HZ: cv.grad(0, 0, 1500, H, low_, 0, vert=False); cv.grad(0, 430, W, 1080, 0, low_ * .55)
         else: cv.grad(0, 760 if act[0][0]['scr'] == 'left' else 620, W, 1030 if act[0][0]['scr'] == 'left' else 1290, 0, low_ * .92); _k = low_ * .92; cv.dim(_k * _k * (3 - 2 * _k), 1030 if act[0][0]['scr'] == 'left' else 1290, PIC_H)
     if end: cv.dim(eio((t - CH['end'][0] - .1) / .7))
     for o, a in act: cv.tag = 'ov:' + o['name']; o['fn'](cv, t, a)

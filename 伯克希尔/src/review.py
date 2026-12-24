@@ -16,6 +16,6 @@ def g(x):
     im = im.copy(); cv2.putText(im, f'{int(t // 60)}:{t % 60:04.1f} {i} {r.split("/")[-1][:26]}', (4, 13), 0, .4, (255, 255, 0), 1, cv2.LINE_AA); return im
 if __name__ == '__main__':
     os.makedirs('work/rv', exist_ok=True); rows = 5 if HZ else 3; k = n * rows
-    with Pool(4) as p: R = p.map(g, T, chunksize=4)
+    with Pool(int(os.environ.get("P", 4))) as p: R = p.map(g, T, chunksize=4)
     for j in range(0, len(R), k):
         q = R[j:j + k] + [np.zeros((h, w, 3), np.uint8)] * (k - len(R[j:j + k])); S = np.vstack([np.hstack(q[m:m + n]) for m in range(0, k, n)]); f = f'work/rv/{"h" if HZ else "v"}_{int(a):03d}_{j // k:02d}.jpg'; cv2.imwrite(f, S[..., ::-1], [1, 82]); print(f)

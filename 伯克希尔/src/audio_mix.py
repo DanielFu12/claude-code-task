@@ -82,6 +82,8 @@ if __name__ == '__main__':
         gdb += w * d; wsum += w
     mus *= (10 ** (gdb / np.maximum(wsum, 1e-3) / 20))[:, None]
     mus *= 10 ** ((-26.0 - meter.integrated_loudness(mus)) / 20)          # 2026-12-06 用户反馈配乐偏大：整体调低 3 dB（原 −20）；2026-12-15 再调低 3 dB（原 −23）
+    # 蒙太奇与片尾没有旁白，配乐是唯一的声音：缓缓抬 4 dB，仍比旁白低
+    lift = np.interp(t_all, [TL['chapters']['mont'][0] + .1, TL['chapters']['mont'][0] + 5, N / SR], [0, 4, 4]).astype(np.float32); mus *= (10 ** (lift / 20))[:, None]
     # ---- 闪避（最后一步）：人声活动 → 提前 0.15 s、保持 0.9 s、起 80 ms / 放 550 ms
     hop = 240; rate = SR / hop; n = N // hop
     act = (np.abs((voice + sot)[:n * hop]).reshape(-1, hop).max(1) > 10 ** (-42 / 20)).astype(np.float32)
@@ -106,6 +108,7 @@ if __name__ == '__main__':
     ceil = vrms - 6.0
     e2 = (mus_d ** 2).mean(1)[:n * hop].reshape(-1, hop).mean(1)
     w = int(0.4 * rate); env = 10 * np.log10(np.convolve(e2, np.ones(w) / w, 'same') + 1e-12)
+    ceil = ceil + lift[::hop][:n]
     over = smooth(np.maximum(env - ceil, 0.0), 0.05, 0.6, rate)
     gc = np.interp(np.arange(N), np.arange(n) * hop, 10 ** (-over / 20)).astype(np.float32)
     mus_d *= gc[:, None]; gf = gf * gc

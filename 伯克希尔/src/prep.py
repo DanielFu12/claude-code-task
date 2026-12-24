@@ -68,7 +68,7 @@ def one(ref):
         if src in REMOTE: f, off = remote(src, t, nd); t = t - off
         else: f = src_of(src)
         W, H, D = probe(f); pre = PRE.get(src, VOA if src.startswith('voa_') else '')
-        dei = 'bwdif=deint=interlaced,' if old(src) else ''; s0 = max(t - nd - 1, 0); F = read(f, extra=dei + pre, ss=s0, t=2 * nd + 2.5); n = len(F); C = [0] + cuts(F, 26 if src == 'pd_china72' else 9) + [n]; C = [0] + [c for q, c in enumerate(C[1:-1], 1) if c - C[q - 1] > 12] + [n]; p = min((t - s0) * 30, n - 1)
+        dei = 'bwdif=deint=interlaced,' if old(src) else ''; s0 = max(t - nd - 1, 0); F = read(f, extra=dei + pre, ss=s0, t=2 * nd + 2.5); n = len(F); C = [0] + ([] if src in ('bf_light', 'bf_bulb', 'bf_waves2', 'bf_match', 'bf_nyc2', 'bf_traf') else cuts(F, 26 if src == 'pd_china72' else 9)) + [n]; C = [0] + [c for q, c in enumerate(C[1:-1], 1) if c - C[q - 1] > 12] + [n]; p = min((t - s0) * 30, n - 1)
         j = max(q for q, x in enumerate(C) if x <= p + 2); a, b = C[j], C[j + 1]
         if b - a < 30 and j + 2 < len(C): j += 1; a, b = C[j], C[j + 1]
         a += 2 if j else 0; b -= 2 if b < n else 0          # 锚点所在的整镜头

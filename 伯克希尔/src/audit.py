@@ -35,7 +35,7 @@ def record():
         if re.search(r'^[\d,]+ 辆$', s): continue               # 滚动计数的中间值
         # 每秒只看 8 次，淡入淡出的 0.25 秒左右没算进去：.15 秒以内不算
         if d < need - .15: note('② 停留太短', (s, f'{d:.1f}s < {need:.1f}s'), v[0][0])
-    R = [f'比亚迪 · {"横版" if HZ else "竖版"} 版式审查：每秒 {FA} 次，全片 {kit.TOTAL:.1f} 秒']
+    R = [f'伯克希尔 · {"横版" if HZ else "竖版"} 版式审查：每秒 {FA} 次，全片 {kit.TOTAL:.1f} 秒']
     for k in ('① 文字压文字', '② 停留太短', '③ 出界或贴边', '④ 压角标', '⑤ 闯进字幕带', '⑥ 字太小', '⑦ 线穿字'):
         q = D.get(k, {}); R.append(f'{k}：{len(q)}'); R += [f'   {v[0]:.2f}–{v[-1]:.2f}s  {a} | {b}' for (a, b), v in q.items()]
     open(f'{OUT}/report.txt', 'w').write('\n'.join(R) + '\n'); print('\n'.join(R))
