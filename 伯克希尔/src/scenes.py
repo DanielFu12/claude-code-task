@@ -313,7 +313,7 @@ low(A('k7'), B('k7', '敲门的学生'), '接待他的人', '洛里默·戴维�
 rows(WT('k7', '敲门的学生'), Z('k7', .4), [(WT('k7', '没有预约') - .1, '没有预约', '', CREAM, None), (WT('k7', '也没有别的') - .1, '没有来头', '', CREAM, None)], '敲门的学生')
 quote(A('k8'), B('k8', '一九六七年', .15), '“… had I not met Davy, I might never have grown to understand the whole field of insurance …”', '要是没有遇见戴维森，我也许永远弄不懂保险这一行。', '巴菲特，1997 年致股东信', zhat=WT('k8', '要是没有'))
 doc(B('k8', '一九六七年', .05), B('k8', '到了上世纪', .15), 'deal', E('k8') + 9, None, '四个小时的课\n十五分钟的买卖', '资料：国民赔偿公司收购合同，1967 年 2 月', zhat=WT('k8', '十五分钟') - .3, zz=HV(72, 68))
-low(WT('k8', '到了上世纪'), Z('k8', .4), '当年锁着门的 GEICO', '归了伯克希尔', sz=HV(120, 126), bigat=WT('k8', '整个归了') - .2)
+low(WT('k8', '当年锁着'), Z('k8', .4), '当年锁着门的 GEICO', '归了伯克希尔', sz=HV(120, 126), bigat=WT('k8', '整个归了') - .2)
 low(A('k8b'), B('k8b', '最后', .15), '九十五岁的戴维森，录了一段视频', 'GEICO 有了永远的家', sz=HV(104, 112), bigat=WT('k8b', '永远的家'))
 doc(B('k8b', '最后', .05), Z('k8b', .7), 'appt', WT('k8b', '下一次') - .1, '“Next time, Warren, please make an appointment.”', '下一次，沃伦，请先预约。', '戴维森，见伯克希尔 2010 年致股东信', zhat=WT('k8b', '下一次') + .2, zz=HV(60, 56))
 doc(B('k9', '一九五一年', .05), B('k9', '这一回', .15), 'davy', WT('k9', '一九五一年') + .2, '“Berkshire would not be where it is today if Davy had not been so generous with his time on a cold Saturday in 1951.”', '1951 年那个寒冷的星期六，要不是戴维森那么慷慨地拿出自己的时间，伯克希尔不会有今天。', L_(1995), zhat=WT('k9', '要不是'))
