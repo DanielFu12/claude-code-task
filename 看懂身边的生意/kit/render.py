@@ -238,7 +238,11 @@ def segs(ep, n, only=None):
     box = lambda k: os.path.join(work, 'audit', f'boxes_{k}.json')
     old = json.load(open(os.path.join(work, 'render.json')))['frames'] if os.path.exists(os.path.join(work, 'render.json')) else None
     if only is not None and old != N: raise SystemExit(f'总帧数变了（{old} → {N}），后面的画面都会移位，要整片重渲')
-    todo = [k for k in range(K) if only is None or not os.path.exists(seg(k)) or any(int(t * FPS) // step == k for t in only)]
+    hit = set()
+    for t in only or []:                                          # 镜头可能跨过分段边界：把 t 所在镜头（连同转场）碰到的段都重渲
+        for sh in [s for s in f.plan['shots'] if s['t0'] - 0.5 <= t <= s['t1'] + 0.5] or [dict(t0=t, t1=t)]:
+            hit |= set(range(max(0, int((sh['t0'] - 0.5) * FPS) // step), min(K - 1, int((sh['t1'] + 0.5) * FPS) // step) + 1)) if sh['t0'] <= t < sh['t1'] else {int(t * FPS) // step}
+    todo = [k for k in range(K) if only is None or not os.path.exists(seg(k)) or k in hit]
     if only is None:                                              # 整片重渲：清掉上次的文字框采样，免得机检读到旧的
         for b in glob.glob(os.path.join(work, 'audit', 'boxes_*.json')): os.remove(b)
     env = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1'); run = {}

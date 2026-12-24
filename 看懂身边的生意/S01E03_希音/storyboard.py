@@ -66,9 +66,9 @@ def build(T, F):
     t = WT('L001', '香港')
     foot('hkex_exsq_b', 0.0, t, comps=[H('2026 年 9 月 1 日', 0.0, y=800, size=104)])
     foot('hkex_doors_2026', t, c[1], comps=[H('希音，在香港上市', WT('L001', '希音') - 0.1, y=800, size=104)])
-    info('hkex_forum_night', c[1], c[2], [GongStage([(*MGR, WT('L002', '仓储经理'), 'yellow')], strike=[WT('L002', '敲锣')], t_in=c[1])], dark=0.36)
+    info('hkex_forum_night', c[1], c[2] + 0.5, [GongStage([(*MGR, WT('L002', '有一位') - 0.35, 'yellow')], strike=[WT('L002', '敲锣')], t_in=c[1])], dark=0.36)
     t = WT('L003', '没有发言')
-    foot('shein_warsaw_store', c[2], t, comps=[tag('创始人 · 许仰天', WT('L003', '许仰天')), H('一件文化衫，印着公司标志', WT('L003', '穿着'), y=830, size=72, color='white')])
+    foot('shein_warsaw_store', c[2] + 0.5, t, comps=[tag('创始人 · 许仰天', WT('L003', '许仰天')), H('一件文化衫，印着公司标志', WT('L003', '穿着'), y=830, size=72, color='white')])
     info('hkex_forum_night', t, c[3], [GongStage([(*MGR, NEVER, 'yellow'), (*BOSS, WT('L003', '他站'), 'red')], t_in=t),
                                        H('没有发言', t + 0.1, x=1480, y=300, size=72, **W), H('站在角落里', WT('L003', '他站'), x=1480, y=410, size=84)], dark=0.36)
     t = WT('L004', '卖到了')
@@ -76,10 +76,10 @@ def build(T, F):
     foot('cv_wing', t, c[4], comps=[H('约 160 个市场', WT('L004', '一百六十') - 0.2, y=800, size=110)])
     t = WT('L005', '接近') - 0.7
     foot('cv_manhattan', c[4], t, comps=[H('2022 年，投资人怎么看它？', c[4] + 0.2, y=800, size=88)])
-    info('cv_manhattan', t, c[5], [Columns([('', [('2022 年 · 投资人估值', 98.2, 'yellow', WT('L005', '接近'), '近 1000 亿美元'), ('2026 年 · 上市发行价', 26.4, 'red', WT('L005', '两百六十'), '260 多亿美元')], 105)],
+    info('cv_manhattan', t, c[5], [Columns([('', [('2022 年 · 投资人估值', 98.2, 'yellow', WT('L005', '接近'), '近 1000 亿美元'), ('2026 年 · 上市发行价', 26.4, 'red', WT('L005', '它只值') - 0.1, '260 多亿美元')], 105)],
                                               title='希音值多少钱', bar=230, w=1300, h=470, y=520, t_in=c[4], caption='2022 年 D 轮投前估值；按发行价 48.56 港元计算')], dark=0.36)
     info('mk_dollars_flip', c[5], c[6], [DotMatrix((10, 10), [(100, WT('L006', '每一百块') - 0.1, 'white'), (4, WT('L006', '只有四块') - 0.1, 'red')], x=560, y=520, r=20, gap=58, order='bt', t_in=c[5]),
-                                         H('每 ¥100 营收', WT('L006', '每一百块'), x=1330, y=400, size=70, **W), H('经营利润 ≈ ¥4', WT('L006', '只有四块'), x=1330, y=540, size=104),
+                                         H('翻开账本', S('L006'), x=1330, y=270, size=58, color='grey'), H('每 ¥100 营收', WT('L006', '每一百块'), x=1330, y=400, size=70, **W), H('经营利润 ≈ ¥4', WT('L006', '只有四块'), x=1330, y=540, size=104),
                                          H('2025 年 · 招股书', WT('L006', '只有四块') + 0.3, x=1330, y=650, size=34, color='grey')])
     t, t2 = WT('L007', '一百块只赚'), WT('L007', '后来')
     foot('cv_rack_pink', c[6], t, at=3.0, comps=[H('几十块一件，怎么赚钱？', S('L007') + 0.2, y=820, size=96)])
@@ -93,7 +93,7 @@ def build(T, F):
     info('mk_night_traffic', c[8], t, dark=0.7, comps=[MapArc([('山东', 'grey', c[8], None), ('江苏', 'grey', c[8], None)], cities=[('淄博', WT('L009', '淄博'))], t_in=c[8], **MAP),
                                   H('许仰天', S('L009'), x=1420, y=330, size=92), H('1984 年生，山东淄博人', WT('L009', '淄博'), x=1420, y=430, size=44, **W)])
     foot('mk_type', t, t2, comps=[H('搜索引擎营销', WT('L009', '搜索引擎'), y=820, size=100)])
-    info('mk_type', t2, c[9], [SearchMock('wedding dress', t2 + 0.1, WT('L009', '一搜'), WT('L009', '就先看到'), t_in=t2)], at=3.0)
+    info('mk_type', t2, c[9], [SearchMock('wedding dress', t2 + 0.1, WT('L009', '一搜') - 0.2, WT('L009', '就先看到') - 0.35, t_in=t2)], at=3.0)
     t, t2, t3 = WT('L010', '合伙人李鹏') - 0.1, WT('L010', '追问') - 0.1, WT('L010', '有时')
     info('mk_night_traffic', c[9], t, dark=0.7, comps=[MapArc([('山东', 'grey', c[9] - 1, None), ('江苏', 'yellow', WT('L010', '南京'), None)], cities=[('淄博', c[9] - 1), ('南京', WT('L010', '南京'))], t_in=c[9], **MAP),
                                   H('2008 年，南京', WT('L010', '南京') - 0.2, x=1420, y=330, size=76), H('和两个合伙人开公司', WT('L010', '开了'), x=1420, y=430, size=44, **W)])
@@ -110,23 +110,23 @@ def build(T, F):
     foot('cv_dress_mirror', t2, c[12], comps=[H('希音的起点', WT('L012', '希音'), y=820, size=110)])
     t = WT('L013', '先把') - 0.1
     foot('cv_type2', c[12], t, comps=[H('手里并没有货', WT('L013', '并没有'), y=820, size=110)])
-    info('mk_photoshoot', t, c[13], [CrossSection([('挂图', '批发商的图片', WT('L013', '批发商')), ('接单', '有人下单', WT('L013', '有人下单')), ('拿货', '再去批发商那里', WT('L013', '再去')), ('发货', '寄给客人', WT('L013', '发货'))],
+    info('mk_photoshoot', t, c[13], [CrossSection([('挂图', '批发商的图片', WT('L013', '批发商')), ('接单', '有人下单', WT('L013', '有人下单')), ('拿货', '再去批发商那里', WT('L013', '再去') - 0.2), ('发货', '寄给客人', WT('L013', '拿货') - 0.05)],
                                                   title='早年的希音：先卖，后拿货', t_in=t, w=1640, box_h=190, fs=1.3)])
     t, t2 = WT('L014', '送几件') - 0.1, WT('L014', '三十美元') - 0.8
     foot('cv_tripod', c[13], t, comps=[H('流量靠网红', WT('L014', '国外的'), y=820, size=100)])
     foot('mk_influencer_cam', t, t2, comps=[H('送几件衣服，换几张照片', t + 0.1, y=820, size=84)])
-    info('mk_ringlight', t2, c[14], [Columns([('', [('2010 年', 30, 'white', WT('L014', '三十美元'), '$30'), ('2016 年', 50000, 'yellow', WT('L014', '五万美元') - 0.5, '$50,000')], 54000)],
+    info('mk_ringlight', t2, c[14], [Columns([('', [('2010 年', 30, 'white', WT('L014', '三十美元'), '$30'), ('2016 年', 50000, 'yellow', WT('L014', '开价') - 0.4, '$50,000')], 54000)],
                                              title='同一位网红的开价', w=1100, bar=200, h=470, y=520, t_in=t2 + 0.1, caption='WIRED 2022 年报道')])
     t, t2 = WT('L015', '款式太多') - 0.1, WT('L015', '回头客') - 0.1
     foot('cv_pcnight', c[14], t, comps=[H('2014 年底，走不动了', WT('L015', '走不动') - 0.4, y=820, size=92)])
-    foot('cv_wh_shelves', t, t2, comps=[H('款式太多，备不起货', t + 0.15, y=820, size=92)])
+    foot('cv_wh_shelves', t, t2, comps=[H('款式太多，备不起货', t - 0.1, y=820, size=92)])
     foot('mk_phone_bed2', t2, c[15], comps=[H('回头客涨不上去', t2 + 0.15, y=820, size=92)])
     foot('mk_sketch', c[15], c[16], comps=[H('做衣服，自己来管', WT('L016', '做衣服'), y=820, size=110)])
 
     # ================================================================ 02 一百件
     t, t2 = WT('L017', '要找工厂') - 0.1, WT('L017', '一个款式') - 0.1
     foot('gd_walk', c[16], t, comps=[tag('资料画面：广州高第街', c[16] + 0.2), H('去广州', S('L017') + 0.15, y=820, size=110)])
-    foot('gd_quiet', t, t2, comps=[H('找工厂，接没人愿意接的单', t + 0.2, y=820, size=84)])
+    foot('gd_quiet', t, t2, comps=[H('找工厂，接没人愿意接的单', t - 0.1, y=820, size=84)])
     foot('xc_wide', t2, c[17], comps=[P(WT('L017', '一百件') - 0.2, '100', '件左右', '一个款式 · 第一次只做')])
     t = WT('L018', '小单快反') - 0.5
     info('xc_table', c[17], t, [Branch(('先做约 100 件', '小批量，先试着卖', c[17] + 0.05), [('卖得好', '马上追加', 'green', WT('L018', '卖得好')), ('卖不动', '就不再做', 'red', WT('L018', '卖不动'))], t_in=c[17], title='先试一百件，再看客人买不买')])
@@ -153,7 +153,7 @@ def build(T, F):
     foot('xc_racks', c[24], t, comps=[H('工厂跟上了', S('L025'), y=820, size=92)])
     foot('mk_chart_meeting', t, t2, comps=[tag('会议画面为示意', t + 0.1), P(WT('L025', '两百多亿') - 0.2, '200 多', '亿元', '2019 年卖了')])
     t3 = WT('L025', '我们要') - 0.4
-    foot('mk_meeting', t2, t3, comps=[H('欢呼声，还没起来', t2 + 0.2, y=820, size=92, **W)])
+    foot('mk_meeting', t2, t3, comps=[H('欢呼声，还没起来', t2 - 0.1, y=820, size=92, **W)])
     info('mk_meeting', t3, c[25], [TitleCard('“我们要「居安思危」”', WT('L025', '我们要') - 0.1, sub='许仰天 · 2020 年初年会 ·《晚点 LatePost》', t_sub=WT('L025', '居安思危'), size=130, sub_color='white')], kind='title', dark=0.34)
     t, t2 = WT('L026', '三月') - 0.1, WT('L026', '佛山') - 0.1
     foot('mk_mask', c[25], t, comps=[H('疫情来了', WT('L026', '疫情'), y=820, size=110)])
@@ -166,7 +166,7 @@ def build(T, F):
     foot('mk_warehouse', t2, c[27], at=9.0, comps=[H('暂停接单', WT('L027', '暂停') - 0.2, y=800, size=130, color='red')])
     t, t2 = WT('L028', '一件一件') - 0.1, WT('L028', '裙子') - 0.15
     info('mk_phone_keys', c[27], t, [PhoneClip(F, 'mk_unbox_vert', '', c[27] + 0.05, x=640, y=545, h=740, cx=0.5, size=40),
-                                        H('同一种视频', S('L028') + 0.2, x=1310, y=270, size=58, **W), H('撕开一个大袋子', WT('L028', '撕开'), x=1310, y=430, size=76), H('倒出一堆小袋子', WT('L028', '倒出'), x=1310, y=570, size=76)], dark=0.38)
+                                        H('同一种视频', S('L028') + 0.2, x=1310, y=270, size=58, **W), H('撕开一个大袋子', WT('L028', '撕开') - 0.3, x=1310, y=430, size=76), H('倒出一堆小袋子', WT('L028', '倒出') - 0.5, x=1310, y=570, size=76)], dark=0.38)
     foot('cv_dress_mirror', t, t2, at=6.0, comps=[H('一件一件，试给你看', t + 0.1, y=820, size=92)])
     foot('cv_rack_pink', t2, c[28], at=8.2, comps=[P(WT('L028', '八美元') - 0.2, '$8', '', '一条裙子', x=1180), P(WT('L028', '十二美元') - 0.2, '$12', '', '一件泳衣', x=1580)])
     info('cv_crossing', c[28], c[29], [DotMatrix((10, 10), [(10, WT('L029', '一千万') - 0.2, 'yellow'), (100, WT('L029', '一个亿') - 0.7, 'yellow')], x=560, y=520, r=20, gap=58, order='lr', t_in=c[28]),
@@ -180,8 +180,8 @@ def build(T, F):
     foot('cv_timessq', c[30], c[31], comps=[H('2022 年 9 月 · Temu 在美国上线', WT('L031', '拼多多') - 0.2, y=820, size=84), tag('Temu：拼多多的海外版', WT('L031', '海外版'))])
     t, t3 = WT('L032', '而且不只') - 0.1, WT('L032', '电子产品') - 0.1
     foot('mk_plane_land', c[31], t, at=5.6, comps=[Chips([('同样从中国直发', WT('L032', '同样从')), ('同样便宜', WT('L032', '同样便宜'))], y=820, size=60)])
-    foot('cv_kitchen', t, t3, at=2.0, comps=[H('不只卖衣服', t + 0.1, y=820, size=100)])
-    foot('cv_gadgets', t3, c[32], comps=[H('什么都有', WT('L032', '什么都有') - 0.1, y=820, size=100)])
+    foot('cv_kitchen', t, t3, at=2.0, comps=[H('不只卖衣服', t - 0.1, y=820, size=100)])
+    foot('cv_gadgets', t3, c[32], comps=[H('什么都有', t3 + 0.1, y=820, size=100)])
     t = WT('L033', '美国人') - 0.1
     foot('mk_card_pay', c[32], t, comps=[H('只用了 8 个月', S('L033') + 0.05, y=820, size=104)])
     info('mk_card_pay', t, c[33], [Columns([('2023 年 5 月前后', [('希音', 1.0, 'white', t + 0.2, '1'), ('Temu', 1.2, 'red', WT('L033', '超过了') - 0.2, '约 1.2')], 3.4),
@@ -221,7 +221,7 @@ def build(T, F):
     foot('cv_soho', c[41], t, comps=[H('转去伦敦', WT('L042', '伦敦') - 0.2, y=820, size=110)])
     foot('mk_phone_hands', t, c[42], comps=[H('低调，成了一个问题', WT('L042', '低调'), y=820, size=96)])
     t = WT('L043', '他和一群') - 0.1
-    foot('cv_elev_solo', c[42], t, comps=[tag('电梯画面为示意', c[42] + 0.2), H('有一天，下班', WT('L043', '有一天') - 0.1, y=820, size=92)])
+    foot('cv_elev_solo', c[42], t, comps=[tag('电梯画面为示意', c[42] + 0.2), H('《华尔街日报》的一段报道', S('L043') - 0.05, y=820, size=84, **W)])
     info('cv_elev_solo', t, c[43], [LiftCrowd((2, '创始人 许仰天', 'red'), WT('L043', '竟没有') - 0.1, t_close=WT('L043', '竟没有') + 0.6, t_in=t, x=720),
                                     H('没有人', WT('L043', '竟没有') - 0.1, x=1560, y=430, size=96), H('注意到他', WT('L043', '竟没有') + 0.1, x=1560, y=550, size=96),
                                     H('《华尔街日报》2023 年 12 月', WT('L043', '竟没有') + 0.3, x=1560, y=650, size=32, **W)], dark=0.36)
@@ -237,7 +237,7 @@ def build(T, F):
                                          title='法国 2025 年的两张罚单', w=1240, bar=240, h=450, y=520, t_in=t, caption='希音招股书'), tag('第二笔：希音还在上诉', t2 + 0.1)], at=6.0)
     t, t2, t3 = WT('L048', '顾客排队') - 0.1, WT('L048', '抗议') - 0.1, WT('L048', '同一天') - 0.1
     foot('cm_bhv', c[47], t, comps=[tag('巴黎市政厅百货 BHV', c[47] + 0.2), H('2025 年 11 月，在百年百货里开店', WT('L048', '百年') - 0.2, y=820, size=78)])
-    foot('shein_line_miami', t, t2, comps=[tag('资料画面：希音在迈阿密的快闪店', t + 0.05), H('排队几个小时', WT('L048', '几个小时') - 0.3, y=820, size=100)])
+    foot('shein_line_miami', t, t2, comps=[tag('资料画面：希音在迈阿密的快闪店', t + 0.05), H('排队几个小时', WT('L048', '排队') - 0.1, y=820, size=100)])
     foot('cv_protest', t2, t3, at=3.0, label='示意', comps=[tag('抗议画面为示意，与希音无关', t2 + 0.05), H('抗议的人，就在外面', t2 + 0.1, y=820, size=92)])
     foot('cv_parisstreet', t3, c[48], comps=[H('法国政府：暂停它的网站', WT('L048', '暂停') - 0.3, y=820, size=92, color='red')])
     t, t2 = WT('L049', '希音马上') - 0.1, WT('L049', '后来') - 0.1
@@ -281,8 +281,8 @@ def build(T, F):
     foot('fa_cutting', c[56], t, at=0.0); foot('mk_factory_night', t, c[57], at=2.0, comps=[P(WT('L057', '七千五百') - 0.2, '7,500 多', '家', '代工厂', x=1500, y=330, scale=0.85)])
     t = WT('L058', '也就是') - 0.1
     foot('mk_unload', c[57], t, at=2.0); foot('mk_door_delivery', t, c[58])
-    foot('mk_shoot_wide', c[58], c[59], at=6.0); foot('mk_data_screens', c[59], c[60])
-    t = WT('L061', '从二〇二三') - 0.2
+    foot('mk_shoot_wide', c[58], c[59], at=6.0); foot('mk_office_night', c[59], c[60], comps=[H('最后，只剩 ¥4', WT('L060', '最后剩下') - 0.05, x=1170, y=290, size=132, color='green')])
+    t = WT('L061', '希音的营收') - 0.2
     foot('mk_phone_sofa2', c[60], t, comps=[H('对手来了，广告涨得最快', S('L061') + 0.1, y=820, size=88)])
     info('mk_phone_sofa2', t, c[61], [BarChart('2023 → 2025 年，涨了多少', [('营收', 30.4, 'white', WT('L061', '三成') - 0.4, '+30%', WT('L061', '希音的营收')), ('广告和推广', 79.3, 'red', WT('L061', '将近八成') - 0.2, '+79%', WT('L061', '广告和推广'))],
                                                  lo=0, hi=100, y=520, w=1440, label_w=300, row_h=165, t_in=t, caption='招股书 · 按两年的全年数计算')], at=2.0)
@@ -304,7 +304,7 @@ def build(T, F):
     t = WT('L067', '大约一半') - 0.1
     foot('mk_designer_desk', c[66], t, comps=[tag('《晚点》拿到的商业计划书 · 2018 年', WT('L067', '商业计划书') - 0.2)])
     info('mk_designer_desk', t, c[67], [DotMatrix((10, 10), [(100, t, ('white')), (60, WT('L067', '滞销') - 0.2, 'red'), (50, WT('L067', '爆款') - 0.6, 'yellow')], x=560, y=520, r=20, gap=58, order='bt', t_in=t),
-                                        H('约一半：爆款', WT('L067', '爆款') - 0.2, x=1330, y=440, size=88), H('滞销：约一成', WT('L067', '滞销') - 0.1, x=1330, y=590, size=76, color='red')], at=5.0)
+                                        H('每 100 个款式', t + 0.15, x=1330, y=300, size=58, **W), H('约一半：爆款', WT('L067', '爆款') - 0.4, x=1330, y=440, size=88), H('滞销：约一成', WT('L067', '滞销') - 0.1, x=1330, y=590, size=76, color='red')], at=5.0)
     t, t2 = WT('L068', '番禺有') - 0.1, WT('L068', '他以前') - 0.1
     foot('fa_fabric_roll', c[67], t, comps=[H('工厂，也得算得过来', S('L068') + 0.05, y=820, size=88)])
     foot('gd_packing', t, t2, comps=[tag('资料画面：广州高第街', t + 0.1), H('老吴（化名）', WT('L068', '老吴') - 0.1, y=800, size=110), H('番禺一家服装厂的老板 ·《财经》2024 年 5 月', WT('L068', '这是化名'), y=890, size=34, **W)])
@@ -333,7 +333,7 @@ def build(T, F):
     info('st_teestack', t, c[74], [Columns([('', [('迅销', 18, 'white', WT('L074', '十八块') - 0.2, '¥18'), ('希音', 4.1, 'yellow', WT('L074', '只有四块') - 0.2, '¥4')], 20.5)], title='每 ¥100 营业额，剩下多少经营利润', w=1100, bar=190, h=440, t_in=t, caption='两家公司年报、招股书')])
     info('cv_wh_put', c[74], c[75], [BarChart('一批货，多少天周转一次', [('迅销', 116, 'white', WT('L075', '一百一十六') - 0.2, '约 116 天', WT('L075', '迅销')), ('希音', 37.5, 'yellow', WT('L075', '三十八天') - 0.3, '约 38 天', WT('L075', '希音只要') - 0.1)],
                                                 lo=0, hi=150, y=520, w=1440, label_w=220, row_h=165, t_in=c[74] + 0.05, caption='平均存货 ÷ 营业成本 × 365 · 同一公式计算')])
-    info('cv_wh_put', c[75], c[76], [TurnRings([('迅销', 3.1, 'white', WT('L076', '三次') - 0.2, '3 次'), ('希音', 9.7, 'yellow', WT('L076', '将近十次') - 0.1, '近 10 次')], t_in=c[75], y=530, title='同样一块钱的货，一年转几次', sec=14)], at=5.0)
+    info('cv_wh_put', c[75], c[76], [TurnRings([('迅销', 3.1, 'white', WT('L076', '三次') - 0.2, '3 次'), ('希音', 9.7, 'yellow', WT('L076', '希音能') - 0.1, '近 10 次')], t_in=c[75], y=530, title='同样一块钱的货，一年转几次', sec=14)], at=5.0)
     t = WT('L077', '这是粗算') - 0.2
     tb = WT('L077', '迅销') - 0.6
     info('st_ribbed_stack', c[76], tb, [TitleCard('赚得「少」 × 转得「快」', c[76] + 0.1, sub='两样合起来算', t_sub=WT('L077', '每压') - 0.1, size=130, sub_color='white')], kind='title', dark=0.36)
@@ -379,7 +379,7 @@ def build(T, F):
     info('hkex_sign', t2, c[88], [H('口径不完全一样，但方向很清楚', t2 + 0.1, y=350, size=54, **W), TitleCard('生意「变大」了，价钱「变小」了', WT('L088', '生意变大') - 0.1, y=560, size=104)], dark=0.34)
     t = WT('L089', '四成多') - 0.9
     foot('cv_crossing', c[88], t, at=3.0, comps=[H('投资人买的，是以后', WT('L089', '买的') - 0.1, y=820, size=100)])
-    info('cv_crossing', t, c[89], [Columns([('', [('2023 年', 41.1, 'green', WT('L089', '四成多') - 0.3, '+41%'), ('2025 年', 8.0, 'yellow', WT('L089', '百分之八') - 0.2, '+8%'), ('2026 年一季度', 1.1, 'red', WT('L089', '百分之一') - 0.2, '+1%')], 48)],
+    info('cv_crossing', t, c[89], [Columns([('', [('2023 年', 41.1, 'green', WT('L089', '四成多') - 0.3, '+41%'), ('2025 年', 8.0, 'yellow', WT('L089', '百分之八') - 0.2, '+8%'), ('2026 年一季度', 1.1, 'red', WT('L089', '只剩') - 0.2, '+1%')], 48)],
                                            title='希音的营收，比上一年同期涨了多少', w=1300, bar=170, h=450, y=520, t_in=t, caption='招股书')], at=6.0)
 
     # ================================================================ 11 四盏灯
@@ -389,11 +389,10 @@ def build(T, F):
     lamp = lambda k, now: VerdictCard([(N4[i], R4[i][0], R4[i][1] if i <= k else '', (LT[i] - 0.1 if i == k else now - 1) if i <= k else NEVER) for i in range(4)], title='给希音，亮四盏灯', y=520, w=1560, row_h=138, t_in=now, fs=1.25)
     t = WT('L090', '给希音') - 0.2
     foot('brk_2025', c[89], t, comps=[tag('巴菲特和芒格看生意的办法', WT('L090', '巴菲特') - 0.1)])
-    info('brk_2025', t, c[90], [lamp(-1, t)], dark=0.36)
-    t, t2 = WT('L091', '又快又准') - 0.1, WT('L091', '可标准') - 0.1
-    info('brk_2025', c[90], t, [lamp(0, c[90])], dark=0.36)
-    foot('xc_cut_red', t, t + 2.05, comps=[H('十年攒下来的功夫', t + 0.1, y=820, size=92)])
-    foot('xc_table', t + 2.05, t2, at=0.8, comps=[H('十年攒下来的功夫', t + 0.1, y=820, size=92)])
+    ta = t; t, t2 = WT('L091', '又快又准') - 0.1, WT('L091', '可标准') - 0.1
+    info('brk_2025', ta, t, [lamp(0, ta)], dark=0.36)                  # 灯牌从“四盏灯”一直挂到第一盏亮，不闪断
+    foot('xc_cut_red', t, t + 2.05, comps=[H('10 年攒下来的功夫', t + 0.1, y=820, size=92)])
+    foot('xc_table', t + 2.05, t2, at=0.8, comps=[H('10 年攒下来的功夫', t + 0.1, y=820, size=92)])
     foot('mk_contract', t2, c[91], at=5.0, comps=[H('合同里，没有独家条款', WT('L091', '没有独家') - 0.1, y=820, size=92)])
     t = WT('L092', '欧洲') - 0.1
     info('cv_sale50', c[91], t, [lamp(1, c[91])], dark=0.36)
@@ -405,7 +404,7 @@ def build(T, F):
     t, t2 = WT('L094', '供应商') - 0.1, WT('L094', '二十八亿') - 0.9
     info('mk_card_pay', c[93], t, [lamp(3, c[93])], dark=0.36)
     foot('mk_warehouse', t, t2, comps=[P(WT('L094', '三十四天') - 0.2, '34', '天', '供应商的钱，平均付款时间')])
-    info('mk_count_cash', t2, c[94], [Columns([('', [('经营带来的现金', 28.4, 'green', WT('L094', '二十八亿') - 0.2, '28 亿'), ('添置设备', 2.2, 'white', WT('L094', '两亿多') - 0.2, '2 亿多')], 33)], title='2025 年（美元）', w=1100, bar=200, h=430, t_in=t2, caption='招股书')], at=8.0)
+    info('mk_count_cash', t2, c[94], [Columns([('', [('经营带来的现金', 28.4, 'green', WT('L094', '二十八亿') - 0.2, '28 亿'), ('添置设备', 2.2, 'white', WT('L094', '添置设备') + 0.1, '2 亿多')], 33)], title='2025 年（美元）', w=1100, bar=200, h=430, t_in=t2, caption='招股书')], at=8.0)
 
     # ================================================================ 12 哪一类生意
     t = WT('L095', '先说') - 0.1
@@ -448,7 +447,7 @@ def build(T, F):
     # ================================================================ 13 它会怎么死
     t = WT('L105', '那我们') - 0.1
     foot('munger_2010', c[104], t, comps=[tag('查理·芒格', S('L105') + 0.1), H('难题，要倒过来想', WT('L105', '难题') - 0.1, y=820, size=100)])
-    info('munger_2010', t, c[105], [TitleCard('它会怎么「死」？', WT('L105', '它会') - 0.2, size=170)], kind='title', dark=0.34)
+    info('munger_2010', t, c[105], [H('不问它怎么赢', WT('L105', '不问') - 0.1, y=330, size=72, color='grey'), TitleCard('它会怎么「死」？', WT('L105', '只问') - 0.1, size=170)], kind='title', dark=0.34)
     t = WT('L106', '周转要是') - 0.1
     foot('cv_wh_shelves', c[105], t, at=8.0, comps=[H('第一种：死在仓库里', WT('L106', '死在') - 0.1, y=800, size=120, color='red')])
     k = WT('L106', '一百一十六')

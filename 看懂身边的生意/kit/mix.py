@@ -42,15 +42,24 @@ def load(path):
     return y.astype(np.float64)
 
 
+def peak_env(y, block=20.0, pad=2048):
+    """4 倍过采样后的逐样本峰值包络（两声道取大）；分块算，长片不爆内存，块两头多取 pad 个样本，结果与整段算一致"""
+    env = np.empty(len(y)); B = int(block * SR)
+    for i in range(0, len(y), B):
+        a, b = max(0, i - pad), min(len(y), i + B + pad); n = min(B, len(y) - i)
+        up = np.abs(resample_poly(y[a:b], 4, 1, axis=0)).max(1).reshape(-1, 4).max(1)
+        env[i:i + n] = up[i - a:i - a + n]
+    return env
+
+
 def true_peak_db(y):
-    up = resample_poly(y, 4, 1, axis=0)
-    return 20 * np.log10(np.abs(up).max() + 1e-12)
+    return 20 * np.log10(peak_env(y).max() + 1e-12)
 
 
 def limit(y, ceil_db, look=0.005, release=0.08):
     """前视限幅：按 4 倍过采样包络算增益，5 毫秒前视、80 毫秒释放"""
     lim = 10 ** (ceil_db / 20)
-    env = np.abs(resample_poly(y, 4, 1, axis=0)).max(1).reshape(-1, 4).max(1)[:len(y)]
+    env = peak_env(y)
     g = np.minimum(1.0, lim / np.maximum(env, 1e-9))
     n = int(look * SR) * 2 + 1
     g = minimum_filter1d(g, n)                                   # 前后各 5 毫秒取最小，峰值到来前已压好
@@ -220,21 +229,33 @@ def ebur128(path):
     return dict(I=I, LRA=LRA, TP=TPk)
 
 
-def mux(ep, wav, name):
+def chapter_meta(ep, plan, dur):
+    """章节标记（播放器进度条上能看到章名）→ work/chapters.txt；预览版从成片转码，标记自动带过去"""
+    cs = [(0.0 if i == 0 else c['t0'], c['name']) for i, c in enumerate(plan['chapters'])]
+    ends = [t for t, _ in cs[1:]] + [dur]
+    path = os.path.join(ep, 'work', 'chapters.txt')
+    with open(path, 'w') as f:
+        f.write(';FFMETADATA1\n')
+        for (a, n), b in zip(cs, ends): f.write(f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(a * 1000)}\nEND={int(b * 1000)}\ntitle={n}\n')
+    return path
+
+
+def mux(ep, wav, name, plan):
     out_dir = os.path.join(ep, '成片'); os.makedirs(out_dir, exist_ok=True)
     video = os.path.join(ep, 'work', 'video.mp4')
     master = os.path.join(out_dir, f'{name}.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', master], check=True)
     dur = float(json.load(open(os.path.join(ep, 'work', 'render.json')))['dur'])
-    # 预览版：720p，按 30MB 上限反推码率（留 6% 余量），两遍编码保证码率准；音频 96k；96k AAC 会把真峰值抬高约 1 dB，先过 −1.9 dBFS 限幅器（实测 TP −1.8 dBTP）
-    kbps = int((PREVIEW_MB * 8 * 1000 * 0.94) / dur - 96)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-i', chapter_meta(ep, plan, dur), '-map', '0:v', '-map', '1:a', '-map_chapters', '2', '-c:v', 'copy',
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', master], check=True)
+    # 预览版：720p，按 30MB 上限反推码率（留 6% 余量），两遍编码保证码率准；音频 96k，超过 14 分钟的片子用 64k（把字节让给画面）；低码率 AAC 会把真峰值抬高约 1 dB，先过 −1.9 dBFS 限幅器（实测 TP −1.8 dBTP）
+    akbps = 64 if dur > 840 else 96
+    kbps = int((PREVIEW_MB * 8 * 1000 * 0.94) / dur - akbps)
     kbps = max(150, min(kbps, 4000))
     preview = os.path.join(out_dir, f'{name}_预览.mp4')
     plog = os.path.join(ep, 'work', 'x264_2pass')
-    vargs = ['-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{kbps}k', '-pix_fmt', 'yuv420p', '-passlogfile', plog]
+    vargs = ['-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slower', '-b:v', f'{kbps}k', '-pix_fmt', 'yuv420p', '-passlogfile', plog]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '1', '-an', '-f', 'mp4', os.devnull], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '2', '-af', 'alimiter=limit=0.8:level=disabled:attack=1:release=50', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', preview], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '2', '-af', 'alimiter=limit=0.8:level=disabled:attack=1:release=50', '-c:a', 'aac', '-b:a', f'{akbps}k', '-movflags', '+faststart', preview], check=True)
     for f in os.listdir(os.path.join(ep, 'work')):
         if f.startswith('x264_2pass'): os.remove(os.path.join(ep, 'work', f))
     rep = dict(master=master, preview=preview, master_MB=round(os.path.getsize(master) / 2 ** 20, 1),
@@ -249,4 +270,4 @@ def mux(ep, wav, name):
 if __name__ == '__main__':
     ep = sys.argv[1].rstrip('/')
     wav, plan = mix(ep)
-    mux(ep, wav, plan.get('name') or os.path.basename(ep))
+    mux(ep, wav, plan.get('name') or os.path.basename(ep), plan)

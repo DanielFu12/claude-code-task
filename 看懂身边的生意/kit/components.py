@@ -201,6 +201,9 @@ class StackBar(Comp):
             lv = next(k for k in range(6) if cx - wv / 2 > last_v.get(k, -1e9) + 14); last_v[lv] = cx + wv / 2
             ln = next(k for k in range(6) if cx - wn / 2 > last_n.get(k, -1e9) + 16); last_n[ln] = cx + wn / 2
             self.geo.append((a0, a1, cx, sv, lv, ln))
+        rows = [(g[5], g[2] - text_width(p[0], 'sans_b', name_size) / 2 - 8, g[2] + text_width(p[0], 'sans_b', name_size) / 2 + 8) for g, p in zip(self.geo, parts)]
+        hit = lambda X, ln: any(r < ln and l < X < h_ for r, l, h_ in rows)
+        self.lead = [next((X for X in (cx, a0 + 5, a1 - 5) if not hit(X, ln)), cx) for a0, a1, cx, _, _, ln in self.geo]   # 名称引线避开上一行的字
         self.top_levels = max([g[4] for g in self.geo] + [0])
 
     @staticmethod
@@ -219,7 +222,7 @@ class StackBar(Comp):
         cv.text(self.title, self.x, title_y, 42, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
         cv.rect(x0, yt, x1, yb, GREY, a * 0.18, r=6)
         cv.rect(x0, yt, x1, yb, GREY, a * 0.55, r=6, stroke=2)
-        for (name, v, c, tp), (a0, a1, cx, sv, lv, ln) in zip(self.parts, self.geo):
+        for (name, v, c, tp), (a0, a1, cx, sv, lv, ln), lx in zip(self.parts, self.geo, self.lead):
             p = fill(t, tp, 0.6)
             if p <= 0: continue
             cc, ca = self._col(c)
@@ -229,7 +232,7 @@ class StackBar(Comp):
             if lv: cv.line((cx, yt - 4), (cx, vy + 20), WHITE, ap * 0.55, 2)
             cv.text(sv, cx, vy, self.vs, 'sans_k', cc if cc is not GREY else WHITE, ap, 'm', shadow=0.5, kind='comp')
             ny = yb + 32 + self.LV * ln
-            if ln: cv.line((cx, yb + 4), (cx, ny - 18), WHITE, ap * 0.55, 2)
+            if ln: cv.line((lx, yb + 4), (lx, ny - 18), WHITE, ap * 0.55, 2)
             cv.text(name, cx, ny, self.ns, 'sans_b', WHITE, ap, 'm', shadow=0.5, kind='comp')
         for i0, i1, lab, ts in self.spans:
             asp = a * prog(t, ts)

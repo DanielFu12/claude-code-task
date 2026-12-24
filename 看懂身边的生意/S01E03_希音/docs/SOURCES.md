@@ -1,6 +1,6 @@
 # S01E03 素材与资料来源（第四版）
 
-素材明细（时段、裁切、审片结论）见 `素材清单.md`。成片用到 143 条素材，同一原片裁成多段的只列一次。
+素材明细（时段、裁切、审片结论）见 `素材清单.md`。成片用到 142 条素材，同一原片裁成多段的只列一次。
 
 - 工厂、仓库、街景、电梯、会议画面只作行业示意，**不是希音的合作工厂、仓库或员工**，片尾同样说明。
 - 希音的门店与快闪店是本片的报道对象，可以出现店招；孟加拉国制衣厂的画面在标注里写明了国家。
@@ -75,7 +75,6 @@
 | `mk_courier_boxes` | [Parcel worker looking for an address - Free Stock Video](https://mixkit.co/free-stock-video/parcel-worker-looking-for-an-address-42128/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_courier_dolly` | [Man loading packages on dolly - Free Stock Video](https://mixkit.co/free-stock-video/man-loading-packages-on-dolly-31998/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_cranes` | [Cranes working on unloading dock](https://mixkit.co/free-stock-video/cranes-working-on-unloading-dock-4012/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
-| `mk_data_screens` | [A laptop and four screens running green text scripts - Free Stock Video](https://mixkit.co/free-stock-video/a-laptop-and-four-screens-running-green-text-scripts-50749/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_deliver_woman` | [Delivering a package to a woman at home - Free Stock Video](https://mixkit.co/free-stock-video/delivering-a-package-to-a-woman-at-home-42130/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_designer_desk` | [Male designer working in his studio](https://mixkit.co/free-stock-video/male-designer-working-in-his-studio-29982/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |
 | `mk_desk_overhead` | [Young man sitting scrolling on his cell phone](https://mixkit.co/free-stock-video/young-man-sitting-scrolling-on-his-cell-phone-4801/) | Mixkit | Mixkit Stock Video Free License（已逐条核对，非 Restricted） |

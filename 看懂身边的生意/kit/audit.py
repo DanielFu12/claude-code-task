@@ -99,6 +99,16 @@ def audit(ep):
             if not near and not changed: miss.append((l['id'], m.group(0), tw))
     flag(not miss, '旁白说到的数字，±3 秒内画面都有带数字的组件' + ''.join(f'\n    - {i} 「{w}」 @{t:.1f}s 画面无数字' for i, w, t in miss))
 
+    # 停留过短（提示，不算不通过）：文字连续亮起不到 1.2 秒，观众来不及读（S01E03 第四版：开场“仓储经理”只亮了半秒）
+    on, brief = {}, []
+    for n, (t, boxes) in enumerate(samples):
+        now = {x for k, x, *_ in boxes if k == 'comp' and len(x) > 1}
+        for x in now: on.setdefault(x, t)
+        for x in [x for x in on if x not in now]:
+            t0 = on.pop(x); d = t - t0
+            if 0.4 < d < 1.1: brief.append((t0, d, x))            # 0.4 秒以内是数字滚动、打字光标
+    if brief: W('! 停留不到 1.2 秒的文字（请看一眼来不来得及读）：' + ''.join(f'\n    - {t0:.1f}s 「{x}」 约 {d:.1f}s' for t0, d, x in brief))
+
     # 4 慢镜头、停帧
     W('\n## 3. 镜头速度与素材长度\n')
     slow, over = [], []

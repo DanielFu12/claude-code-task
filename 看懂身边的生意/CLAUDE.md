@@ -203,7 +203,7 @@ python3 kit/media.py EP prepare    # 按 media.json 裁切成片段；python3 ki
 python3 kit/gallery.py             # 组件样张 → docs/组件样张/
 python3 kit/render.py EP chunks 4  # 4 进程分块渲染
 python3 kit/render.py EP draft OUTDIR 0.5 0 30   # 快速审片：每 0.5 秒一帧小图 + 文字框采样，不编码（改完分镜先扫一遍，再出正式渲染，S01E07 起）
-python3 kit/render.py EP segs 4 [时刻…]   # 每 30 秒一段；给出时刻时只重渲那几段（总时长不变才行，S01E07 起）
+python3 kit/render.py EP segs 4 [时刻…]   # 每 30 秒一段；给出时刻时只重渲那几段（总时长不变才行，S01E07 起）；时刻所在的镜头跨段时，会把跨到的段一起重渲
 python3 kit/mix.py EP              # 旁白 + 配乐闪避 + 片尾 sting → −16 LUFS / −1.5 dBTP，实测写进自查报告
 python3 kit/audit.py EP            # 文字重叠、角标区、数字锚点间隔、慢速镜头、AI 标注、字幕对齐
 ```
