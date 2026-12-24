@@ -18,7 +18,7 @@ REFS = refs('h'); REFV = refs('v')
 NOLIC = {}
 LIC = lambda u: 'CC0' if '/zero/' in u else '公有领域' if 'publicdomain' in u else (lambda m: f'CC {m[1].upper()} {m[2]}' if m else '')(re.search(r'licenses/([a-z-]+)/([\d.]+)', u))
 NUM = '一 二 三 四 五 六 七 八 九 十 十一'.split()
-NAMES = {'ch%d' % (i + 1): (f'第{NUM[i]}章 {n}' if i < 11 else f'尾声 {n}') for i, n in enumerate(CHN)}
+NAMES = {'ch%d' % (i + 1): (f'第{NUM[i]}章 {n}' if i < len(CHN) - 1 else f'尾声 {n}') for i, n in enumerate(CHN)}
 out = []; w = out.append
 w('# 《八分之一美元——巴菲特、芒格与伯克希尔》出处与口径\n')
 w(f'片长 {ts(TL["total"])}。主要来源：伯克希尔 1977—2025 年致股东信、2025-11-10 致股东信与 2026-11-16 感恩节信、2026 年三季度季报与 13F、1964 年年报、股东会文字稿、CNBC 2010-10-18 访谈文字稿，以及本系列各期的核实笔记。'
@@ -34,6 +34,7 @@ w('\n## 数据口径\n\n' + re.search(r'## 数据口径\n\n(.*?)\n\n## ', art, r
 w('- **图表**：两条净值曲线、浮存金柱、赌局结果等按实际数据画。\n- **厂房与人物**：1910 年代福尔里弗 King Philip 纺织厂（后来归伯克希尔）的照片由 Lewis Hine 拍摄，1941 年新贝德福德的照片由美国农业安全局摄影师拍摄，画面署名写明年份与地点；没有把通用资料影像说成伯克希尔自己的工厂。\n- **文件原页**：1964 年年报、历年致股东信、收购信摘录等取自伯克希尔官网 PDF 与 2014 年年报附录，只加标亮，不改动文字。')
 films = {}; ims = set()
 for r in REFS + REFV:
+    if r.startswith('sot:'): continue
     if r.startswith('i:'): ims.add(r[2:])
     else: films.setdefault(r.split('@')[0], set()).add(float(r.split('@')[1].rstrip('!')))
 w(f'\n## 影像素材\n\n全片 {len(REFS)} 个镜头，其中影片镜头取自 {len(films)} 部影片，另有 {len(ims)} 张照片（多数为本系列前几期已入库的）。影片都来自 archive.org，只用画面，不用原声。\n')
@@ -53,19 +54,27 @@ def cred(k):
     if k == 'pair': return k, None
     m = re.match(r'(?:怡安/|比亚迪/)?(abel|buffett10|buffett15|munger|agm15l)n?_[hv]$', k)
     if m: k = dict(abel='BNSF/c_abel', buffett10='GEICO/buffett10', buffett15='GEICO/buffett15', munger='BNSF/c_munger', agm15l='GEICO/agm15')[m[1]]
+    if re.match(r'article_(face|head)_h$', k): k = 'GEICO/' + k[:-1] + 'v'
+    if k.startswith('pitchn'): k = '巴菲特与苹果/buffett_pitch'
     if k in REP: return k, REP[k]
     if '/' in k: d, n = k.split('/'); return k, json.load(open(f'../{d}/assets/media/credits.json')).get(n) or {}
     c = json.load(open('assets/media/credits.json')).get(k); return k, dict(use=c['caption'], artist=re.sub(r', (\d{4}-.*|photographer.*)$', '', c['author']), license=c['license'], page=c['source']) if c else {}
 seen = set()
 for k in sorted(ims):
-    if re.match(r'doc_|nfm_sign|GEICO/article|pair_', k): continue
+    if re.match(r'doc_|nfm_sign|nfm_prop|(GEICO/)?article|pair_', k): continue       # 文件原页、报纸影印件：出处见上文与屏幕小字
     k, c = cred(k)
     if k in seen: continue
     seen.add(k)
     if not c: print('缺署名', k); continue
+    if not c.get('license') or not c.get('page'): print('缺授权', k, c)
     use = ZH.get(k) or c.get('use') or c.get('desc'); who = c.get('artist') or ''; lib = '美国国会图书馆 · ' if 'loc.gov' in c['page'] else ''; w(f'- `{k}`：{use}；{who}；{lib}{c.get("license", "")}；{c["page"]}')
     tab.append((use, f'{who} · {lib}{c.get("license", "")}'))
 w('\n## 声音\n')
+from script import SOTS
+UR = dict(hbo='https://archive.org/details/youtube-F6s2HAzMeL0', kun='https://archive.org/details/youtube-ieXLNVwshRU', fcic='美国金融危机调查委员会 2010-05-26 访谈录音（公开档案）', cnbc='CNBC Squawk Box，2026-07-15')
+w(f'- 人物原声 {len(SOTS)} 段：全部原速、不改词、不拼接，入出点切在自然停顿。CNBC、Kunhardt/HBO 的片源没有开放授权，按短引用处理并在画面上署名；Kunhardt 的画面带片名水印，只用声音。\n')
+for k, v in SOTS.items(): w(f'  - `{ts(SEG["sot_" + k]["start"] if "sot_" + k in SEG else SEG[k]["start"])}` {v["name"].replace(" · 原声", "")}，{v["srcname"]}（片源 {ts(v["in"])}—{ts(v["out"])}，{UR[v["src"]]}）：“' + ' '.join(a for a, _ in v['ph']) + '”')
+w('')
 w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章整录，逐句子序列 DTW 切句，对齐与逐字核对通过；各章音高、频谱、响度统一到全片（`src/voice_match.py`，只过一遍处理）；填充音“嗯”等全文排查（`src/scan_filler.py`）。旁白保持干声，不加混响、不垫噪底，不模仿任何真实人物。')
 ti = list(dict.fromkeys(c['title'] for c in CU))
 w(f'- 配乐：Scott Buckley（www.scottbuckley.com.au），CC BY 4.0，可商用、可改编、需署名。共 {len(ti)} 首，全片 {len(CU)} 段：一章一首完整的曲子，用乐曲自己的开头和收尾；曲内只在小节线上转接，转接点两侧的和声、音色、力度相近；《Shoulders of Giants》是主题动机，第三章轻轻出现，尾声回来，推到片尾。')
@@ -86,7 +95,7 @@ def label(t):
 w('\n### 卡点表（乐曲的段落点与小节重拍，对到章节卡、关键词和画面）\n\n| 时间 | 落点 |\n|---|---|')
 hits = {round(a[0], 2): a[2].lstrip('*') for c in CU for a in c['anchors'] if a[1] and a[2]}; hits.update({round(a[0], 2): label(a[0] + .06) for c in CU for a in c['snaps']})
 for t, x in sorted(hits.items()): w(f'| {ts(t)} | {x} |')
-w('\n蒙太奇（29:47 起）按乐曲小节剪：前 4 小节铺垫；29:57 全奏起，每两拍（1.2 秒）换一家公司；30:21 切到两个人；30:28 乐曲落下，出片尾。')
+M0 = CH['mont'][0]; w(f'\n蒙太奇（{ts(M0)} 起）按乐曲小节剪：前 4 小节铺垫；{ts(M0 + 9.8)} 全奏起，每两拍（1.2 秒）换一家公司；{ts(M0 + 33.8)} 切到两个人；{ts(CH["mont"][1])} 乐曲落下，出片尾。')
 w('\n## 版式审查\n\n`src/audit.py` 对竖版、横版各按每秒 8 次检查文字互压、停留时间、出界、压角标、闯字幕带、字号、线穿字，并每秒一次实测文字与底图的对比度；报告存在 `work/audit_v|h/report.txt`，两版均已清零。')
 open('docs/SOURCES.md', 'w').write('\n'.join(out) + '\n')
 tab = list(dict.fromkeys(tab))

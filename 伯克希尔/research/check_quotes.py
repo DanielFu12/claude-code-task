@@ -7,7 +7,7 @@ def N(x):
     return x
 T = {os.path.basename(f): N(re.sub(r'\n\s*\d{1,2}\s*\n', '\n', open(f, errors='ignore').read())) for f in glob.glob(f'{D}/raw/*.txt')}
 seen = set(); ok = 0
-for f in ('make_script.py', 'make_script2.py', '核实笔记.md'):
+for f in ('make_script.py', '核实笔记.md', '../公众号长文.md'):
     for q in re.findall(r'“([^“”]*[A-Za-z][^“”]*)”', open(f'{D}/{f}').read()):
         if len(re.findall('[A-Za-z]+', q)) < 3 or re.search('[\u4e00-\u9fff]', q) or q in seen: continue
         seen.add(q)

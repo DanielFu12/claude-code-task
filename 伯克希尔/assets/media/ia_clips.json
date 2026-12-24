@@ -9,9 +9,13 @@
   "url": "https://archive.org/details/33527",
   "at": [
    26.5,
+   37.0,
    68.0,
+   75.0,
    84.0,
-   132.0
+   132.0,
+   151.2,
+   164.5
   ]
  },
  "voa_argonne": {
@@ -23,8 +27,8 @@
   "license": "http://creativecommons.org/publicdomain/mark/1.0/",
   "url": "https://archive.org/details/33749",
   "at": [
-   10.0,
-   23.0
+   23.0,
+   32.7
   ]
  },
  "voa_det14": {
@@ -50,9 +54,9 @@
   "at": [
    51.0,
    62.0,
+   141.6,
    160.0,
-   250.0,
-   352.0
+   250.0
   ]
  },
  "by_u8": {
@@ -77,7 +81,7 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/CircuitBoardroyaltyFreeStockVideo",
   "at": [
-   3.0
+   4.0
   ]
  },
  "bf_corp": {
@@ -105,6 +109,7 @@
   "url": "https://archive.org/details/DaytimeTrafficTimeLapse",
   "at": [
    6.0,
+   14.0,
    20.0
   ]
  },
@@ -118,7 +123,9 @@
   "url": "https://archive.org/details/DockHdrTimeLapse",
   "at": [
    3.0,
-   10.0
+   10.0,
+   14.0,
+   18.0
   ]
  },
  "bf_fog": {
@@ -149,18 +156,6 @@
    20.0
   ]
  },
- "bf_smoke": {
-  "id": "IndustrySmokeHdr",
-  "file": "IndustrySmokeFire.mp4",
-  "title": "Industry Smoke HDR (Royalty Free Stock Footage)",
-  "creator": "Jeffrey Beach (Beachfront Productions)",
-  "year": "",
-  "license": "http://creativecommons.org/licenses/by/3.0/",
-  "url": "https://archive.org/details/IndustrySmokeHdr",
-  "at": [
-   3.0
-  ]
- },
  "bf_leaf": {
   "id": "FreeStockFootage_Last_Leaf",
   "file": "Last Leaf H.264.mp4",
@@ -184,8 +179,10 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/LightBulbroyaltyFreeStockVideo",
   "at": [
+   4.0,
    14.0,
    20.0,
+   30.0,
    40.0,
    42.0
   ]
@@ -199,21 +196,19 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/LightningPhotoJPEG",
   "at": [
-   2.0,
    24.0
   ]
  },
- "bf_moon": {
-  "id": "MoonAndCloudsTimeLapse",
-  "file": "MoonAndClouds.mp4",
-  "title": "Moon and Clouds Time Lapse (Free to Use HD Stock Footage)",
+ "bf_meter": {
+  "id": "Meter1",
+  "file": "Meter1.mp4",
+  "title": "Meter 1 (Free to Use HD Stock Video Footage)",
   "creator": "Jeffrey Beach (Beachfront Productions)",
   "year": "",
   "license": "http://creativecommons.org/licenses/by/3.0/",
-  "url": "https://archive.org/details/MoonAndCloudsTimeLapse",
+  "url": "https://archive.org/details/Meter1",
   "at": [
-   4.0,
-   9.0
+   2.0
   ]
  },
  "bf_storm": {
@@ -225,9 +220,11 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/MorningMountainStormClouds_Free_Footage",
   "at": [
+   4.0,
    8.0,
    14.0,
-   22.0
+   24.0,
+   30.0
   ]
  },
  "bf_nyc": {
@@ -251,7 +248,8 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/NycTrafficTimeLapse2",
   "at": [
-   3.0
+   3.0,
+   8.0
   ]
  },
  "bf_night": {
@@ -263,8 +261,7 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/NightTrafficTimeLapse",
   "at": [
-   4.0,
-   9.0
+   4.0
   ]
  },
  "bf_pow": {
@@ -276,7 +273,7 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/PowerLinesroyaltyFreeHdStockFootage",
   "at": [
-   1.0
+   0.3
   ]
  },
  "bf_match": {
@@ -288,7 +285,9 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/SlowMotionMatchStrikeHorizontal",
   "at": [
-   1.0
+   14.6,
+   22.0,
+   33.0
   ]
  },
  "bf_star": {
@@ -300,10 +299,9 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/Starry_Sky_Time_Lapse",
   "at": [
-   4.0,
    14.0,
-   22.0,
-   30.0,
+   36.0,
+   42.0,
    44.0
   ]
  },
@@ -345,6 +343,7 @@
   "url": "https://archive.org/details/SunsetPowerlinesTimeLapse",
   "at": [
    8.0,
+   14.0,
    22.0
   ]
  },
@@ -371,7 +370,8 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/TrafficTimeLapse",
   "at": [
-   4.0
+   4.0,
+   12.0
   ]
  },
  "bf_typ3": {
@@ -383,6 +383,7 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/Typewriter-SlowMotionSideShot",
   "at": [
+   2.0,
    7.0,
    14.0,
    30.0
@@ -397,6 +398,7 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/TypewriterCloseUp-RegularSpeed",
   "at": [
+   2.0,
    6.0
   ]
  },
@@ -424,6 +426,7 @@
   "url": "https://archive.org/details/WavesCrashingWide",
   "at": [
    6.0,
+   14.0,
    20.0,
    50.0
   ]
@@ -449,8 +452,7 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/WinterTrafficStockFootage",
   "at": [
-   4.0,
-   14.0
+   4.0
   ]
  },
  "mj_note": {
@@ -463,7 +465,8 @@
   "url": "https://archive.org/details/man-taking-notes-woman-4k-free-stock-footage",
   "at": [
    2.0,
-   8.0
+   8.0,
+   11.5
   ]
  },
  "mj_books": {
@@ -477,7 +480,8 @@
   "at": [
    4.0,
    8.0,
-   11.5
+   11.5,
+   14.0
   ]
  },
  "daff": {
@@ -489,33 +493,7 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/Stock_Footage_of_Daffodil_Blooming",
   "at": [
-   2.0,
-   14.0
-  ]
- },
- "flw8": {
-  "id": "IMB_SF_C8",
-  "file": "IMB_SF_C8.mpg",
-  "title": "Stock Footage - Time Lapse Blooming Flowers - Camera One",
-  "creator": "Ivan Bridgewater",
-  "year": "2006",
-  "license": "http://creativecommons.org/licenses/by/2.5/",
-  "url": "https://archive.org/details/IMB_SF_C8",
-  "at": [
-   40.0
-  ]
- },
- "flw9": {
-  "id": "IMB_SF_C9",
-  "file": "IMB_SF_C9.mpg",
-  "title": "Stock Footage - Time Lapse Blooming Flowers - Camera Two",
-  "creator": "Ivan Bridgewater",
-  "year": "2006",
-  "license": "http://creativecommons.org/licenses/by/2.5/",
-  "url": "https://archive.org/details/IMB_SF_C9",
-  "at": [
-   30.0,
-   80.0
+   2.0
   ]
  },
  "fl_tok": {
@@ -527,20 +505,7 @@
   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
   "url": "https://archive.org/details/Flickr-14236604936",
   "at": [
-   4.0,
-   14.0
-  ]
- },
- "pdx_take": {
-  "id": "youtube-gjFasQY1kSo",
-  "file": "gjFasQY1kSo.mkv",
-  "title": "United Airlines N75858 757-300 Takeoff Portland Airport (PDX)",
-  "creator": "PDX Aviation",
-  "year": "2013",
-  "license": "https://creativecommons.org/licenses/by/3.0/",
-  "url": "https://archive.org/details/youtube-gjFasQY1kSo",
-  "at": [
-   8.0
+   4.0
   ]
  },
  "chevy55": {
@@ -568,17 +533,31 @@
    0.2
   ]
  },
- "magic": {
-  "id": "612Magic1958",
-  "file": "612Magic1958.mpeg",
-  "title": "6 1/2 Magic Hours",
-  "creator": "Kahlenberg",
-  "year": "1958",
+ "pd_eng": {
+  "id": "American1956_4",
+  "file": "American1956_4.mpeg",
+  "title": "American Engineer (Part IV)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1956",
   "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/612Magic1958",
+  "url": "https://archive.org/details/American1956_4",
   "at": [
-   456.0,
-   552.0
+   155.2
+  ]
+ },
+ "harv55": {
+  "id": "American1955",
+  "file": "American1955.mpeg",
+  "title": "American Harvest (Part I)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/American1955",
+  "at": [
+   142.0,
+   190.0,
+   196.0,
+   639.0
   ]
  },
  "thrift1": {
@@ -590,16 +569,10 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/American1962",
   "at": [
-   72.0,
-   76.0,
    84.0,
-   298.0,
    374.0,
-   436.0,
-   566.0,
-   644.0,
+   518.0,
    746.0,
-   752.0,
    766.0
   ]
  },
@@ -613,15 +586,15 @@
   "url": "https://archive.org/details/American1962_2",
   "at": [
    14.0,
-   248.0,
-   554.0,
+   308.5,
+   315.0,
    598.0,
    626.0,
-   630.0,
    632.0,
    634.0,
    638.0,
-   642.0
+   642.0,
+   643.0
   ]
  },
  "super58": {
@@ -633,8 +606,8 @@
   "license": "http://creativecommons.org/publicdomain/mark/1.0/",
   "url": "https://archive.org/details/BehindTheScenesAtTheSupermarket",
   "at": [
-   36.0,
    62.0,
+   424.0,
    508.0
   ]
  },
@@ -668,6 +641,20 @@
    368.0
   ]
  },
+ "campus42": {
+  "id": "Campuson1942",
+  "file": "Campuson1942.mpeg",
+  "title": "Campus on the March",
+  "creator": "RKO-Pathe",
+  "year": "ca. ",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Campuson1942",
+  "at": [
+   381.0,
+   427.0,
+   765.2
+  ]
+ },
  "clock43": {
   "id": "Conquerb1943",
   "file": "Conquerb1943.mpeg",
@@ -677,21 +664,19 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/Conquerb1943",
   "at": [
-   364.0,
-   366.0,
-   390.0
+   364.0
   ]
  },
- "detroit65": {
-  "id": "DetroitC1965",
-  "file": "DetroitC1965.mpeg",
-  "title": "Detroit: City on the Move",
-  "creator": "Handy (Jam) Organization",
-  "year": "1965",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/DetroitC1965",
+ "anth": {
+  "id": "gov.archives.arc.38293",
+  "file": "gov.archives.arc.38293_512kb.mp4",
+  "title": "Drive for Anthracite, 1942?",
+  "creator": "National Archives and Records Administration",
+  "year": "1942",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://archive.org/details/gov.archives.arc.38293",
   "at": [
-   245.0
+   274.0
   ]
  },
  "dynam1": {
@@ -716,7 +701,7 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/GardenWiseA",
   "at": [
-   191.0
+   200.0
   ]
  },
  "choc": {
@@ -734,18 +719,19 @@
    728.0,
    992.0,
    1064.0,
-   1144.0,
+   1145.6,
    1160.0,
-   1203.0,
    1236.0,
    1242.0,
    1272.0,
+   1293.0,
    1311.0,
-   1322.0,
    1330.0,
    1350.0,
    1365.0,
    1379.0,
+   1384.0,
+   1396.0,
    1406.0
   ]
  },
@@ -758,12 +744,8 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/GreatRai1942",
   "at": [
-   957.0,
    1081.0,
-   1301.0,
-   1349.0,
-   1391.0,
-   1409.0
+   1301.0
   ]
  },
  "tx48": {
@@ -780,12 +762,10 @@
    134.0,
    172.0,
    188.0,
-   204.0,
    420.0,
    470.0,
    516.0,
    700.0,
-   724.0,
    740.0,
    796.0,
    820.0,
@@ -797,14 +777,23 @@
    964.0,
    980.0,
    999.0,
-   1004.0,
    1030.0,
    1068.0,
    1080.0,
    1244.0,
-   1428.0,
-   1436.0,
    1484.0
+  ]
+ },
+ "iadoc": {
+  "id": "i_am_a_doctor_1",
+  "file": "i_am_a_doctor_1.mpeg",
+  "title": "I Am a Doctor (Part I)",
+  "creator": "",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/i_am_a_doctor_1",
+  "at": [
+   63.0
   ]
  },
  "lifeins": {
@@ -833,9 +822,8 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/MidwestH1952_2",
   "at": [
-   280.0,
-   536.0,
-   540.0
+   540.0,
+   552.0
   ]
  },
  "metro": {
@@ -847,7 +835,6 @@
   "license": "http://creativecommons.org/licenses/by/3.0/",
   "url": "https://archive.org/details/MontrealMetro3",
   "at": [
-   8.0,
    27.0
   ]
  },
@@ -860,15 +847,10 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/NewspaperSto",
   "at": [
-   146.0,
-   300.0,
-   310.0,
-   460.0,
+   440.0,
    870.0,
    890.0,
-   900.0,
    914.0,
-   936.0,
    952.0
   ]
  },
@@ -882,8 +864,7 @@
   "url": "https://archive.org/details/OfficeEt1950",
   "at": [
    198.0,
-   355.0,
-   490.0
+   355.0
   ]
  },
  "train55": {
@@ -909,8 +890,22 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/PlaneTal1965",
   "at": [
-   500.0,
-   594.0
+   500.0
+  ]
+ },
+ "class53": {
+  "id": "Practici1953",
+  "file": "Practici1953.mpeg",
+  "title": "Practicing Democracy in the Classroom",
+  "creator": "Educational Film Service",
+  "year": "1953",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Practici1953",
+  "at": [
+   259.0,
+   362.0,
+   440.0,
+   479.0
   ]
  },
  "andrew": {
@@ -934,10 +929,6 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/Restaura1946",
   "at": [
-   40.0,
-   286.0,
-   304.0,
-   450.0,
    612.0
   ]
  },
@@ -951,7 +942,7 @@
   "url": "https://archive.org/details/selling_as_a_career",
   "at": [
    35.0,
-   37.5,
+   37.0,
    38.5
   ]
  },
@@ -979,12 +970,23 @@
   "url": "https://archive.org/details/Telephon1946",
   "at": [
    34.0,
-   94.0,
    256.0,
    302.0,
-   346.0,
+   525.0,
    526.3,
-   580.0
+   528.0
+  ]
+ },
+ "plow": {
+  "id": "gov.fdr.352.2a.1",
+  "file": "gov.fdr.352.2a.1_512kb.mp4",
+  "title": "The Plow that Broke the Plains",
+  "creator": "FDR Presidential Library",
+  "year": "1936",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://archive.org/details/gov.fdr.352.2a.1",
+  "at": [
+   1260.0
   ]
  },
  "bank47": {
@@ -996,24 +998,25 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/Usingthe1947",
   "at": [
+   111.3,
    158.0,
    166.0,
    170.0,
+   172.0,
    184.0,
+   186.5,
    212.0,
-   233.0,
-   243.0,
-   258.0,
-   266.5,
+   221.0,
    274.0,
-   286.0,
-   324.0,
-   328.0,
+   334.5,
    390.0,
    400.0,
+   408.0,
    428.0,
    432.0,
+   440.0,
    476.0,
+   494.2,
    496.3
   ]
  },
@@ -1029,10 +1032,8 @@
    110.0,
    158.0,
    300.0,
-   612.0,
+   664.0,
    674.0,
-   748.0,
-   758.0,
    888.0
   ]
  },
@@ -1046,15 +1047,20 @@
   "url": "https://archive.org/details/WhatIsMo1947",
   "at": [
    50.0,
+   64.0,
+   92.0,
    258.0,
    262.0,
    320.0,
+   333.6,
    346.0,
    358.0,
+   364.0,
    374.0,
-   400.0,
    428.0,
    458.0,
+   521.6,
+   540.3,
    543.0,
    554.0
   ]
@@ -1082,8 +1088,21 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/wise_use_of_credit",
   "at": [
-   202.0,
-   452.0
+   201.1
+  ]
+ },
+ "net95": {
+  "id": "gov.dot.fhwa.ttp.vh-315",
+  "file": "gov.dot.fhwa.ttp.vh-315_512kb.mp4",
+  "title": "Your Roadmap to the Internet via the Bureau of Transportation Statistics",
+  "creator": "U.S. Department of Transportation",
+  "year": "1995",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://archive.org/details/gov.dot.fhwa.ttp.vh-315",
+  "at": [
+   65.3,
+   154.5,
+   175.7
   ]
  },
  "parNO": {
@@ -1096,8 +1115,8 @@
   "url": "https://archive.org/details/Paradeof1941",
   "at": [
    44.0,
-   62.0,
-   78.0,
+   75.2,
+   298.0,
    312.0
   ]
  },
@@ -1114,7 +1133,6 @@
    120.0,
    180.0,
    225.0,
-   240.0,
    264.0,
    298.0,
    305.0,
@@ -1122,9 +1140,9 @@
    313.0,
    316.0,
    326.0,
-   328.0,
    334.0,
    342.0,
+   346.0,
    350.0
   ]
  },
@@ -1139,21 +1157,19 @@
   "at": [
    104.0,
    112.0,
-   184.0,
    190.0,
    384.0,
    396.0,
    404.0,
+   408.0,
    410.0,
    418.0,
    424.0,
    444.0,
    458.0,
    476.0,
-   508.0,
    542.0,
-   548.0,
-   566.0
+   548.0
   ]
  },
  "mkt06": {
@@ -1165,177 +1181,8 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/TripDown1905",
   "at": [
+   372.0,
    526.0
-  ]
- },
- "sot_lousy": {
-  "source": "Kunhardt Film Foundation：HBO《Becoming Warren Buffett》芒格访谈 · 原声（只用声音）",
-  "ia": "https://archive.org/details/youtube-F6s2HAzMeL0",
-  "start": 719.374,
-  "dur": 21.226,
-  "shot": "close",
-  "note": "Remember, Warren had a long history of buying stocks below working capital per share, hugely cheap securities. By definition, they were all pretty lousy companies. And in See’s, we bought a really good company. In its field, it was the best."
- },
- "sot_pricing": {
-  "source": "美国金融危机调查委员会（FCIC）工作人员访谈巴菲特录音，2010-05-26 · 原声",
-  "ia": "https://fcic-static.law.stanford.edu/cdn_media/fcic-audio/2010-05-26%20FCIC%20staff%20audiotape%20of%20interview%20with%20Warren%20Buffett,%20Berkshire%20Hathaway.mp3",
-  "start": 170.97,
-  "dur": 13.765,
-  "shot": "close",
-  "note": "You’ve got the power to raise prices without losing business to a competitor, and you’ve got a very good business. And if you have to have a prayer session before raising the price by a tenth of a cent, then you’ve got a terrible business. I’ve been in both and I know the difference."
- },
- "sot_good": {
-  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
-  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
-  "start": 117.84,
-  "dur": 6.14,
-  "shot": "close",
-  "note": "The important thing is to buy a good business and to buy it on the right terms and they get the right person to run it."
- },
- "sot_mcoke": {
-  "source": "Kunhardt Film Foundation：HBO《Becoming Warren Buffett》芒格访谈 · 原声（只用声音）",
-  "ia": "https://archive.org/details/youtube-F6s2HAzMeL0",
-  "start": 761.43,
-  "dur": 13.196,
-  "shot": "close",
-  "note": "It just was eye-opening how important these brands were. I don’t think that Warren would have made all the money that Berkshire made in Coca-Cola if he hadn’t bought See’s."
- },
- "sot_attacks": {
-  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
-  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
-  "start": 676.891,
-  "dur": 10.359,
-  "shot": "close",
-  "note": "If you have a wonderful business, you are going to be subject to attacks. So it’s not a question of whether it was wonderful yesterday. The question is how long is it going to be wonderful?"
- },
- "sot_sexy": {
-  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
-  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
-  "start": 271.9,
-  "dur": 16.65,
-  "shot": "close",
-  "note": "But Charlie … Charlie Munger, my partner for many — for decades, he just pounded the idea that it wasn’t a good business just because it was doing sexy things or whatever it might be."
- },
- "sot_trick": {
-  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
-  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
-  "start": 249.9,
-  "dur": 21.96,
-  "shot": "close",
-  "note": "The trick in life is to find — I mean, investing is to find businesses that are going to earn high returns on capital for an extended period of time. And that’s what happened with Berkshire for a long period of time. A long period of time gets to be very important, because it doubles later on …"
- },
- "sot_decider": {
-  "source": "CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声",
-  "ia": "https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html",
-  "start": 60.242,
-  "dur": 3.374,
-  "shot": "close",
-  "note": "But he is the decider."
- },
- "sot_davy": {
-  "source": "Kunhardt Film Foundation 巴菲特访谈 · 原声（只用声音）",
-  "ia": "https://archive.org/details/youtube-ieXLNVwshRU",
-  "start": 1313.72,
-  "dur": 21.592,
-  "shot": "close",
-  "note": "I came there on a Saturday and banged on the door of what was then called Government Employees Insurance, now called GEICO, and a janitor finally let me in, and he was the only one in the office, this Lorimer Davidson, and he spent four hours with me giving me an education that literally did change my life, and you’re very, very fortunate in life when you run into people like that."
- },
- "iadoc": {
-  "id": "i_am_a_doctor_1",
-  "file": "i_am_a_doctor_1.mpeg",
-  "title": "I Am a Doctor (Part I)",
-  "creator": "",
-  "year": "",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/i_am_a_doctor_1"
- },
- "harv55": {
-  "id": "American1955",
-  "file": "American1955.mpeg",
-  "title": "American Harvest (Part I)",
-  "creator": "Handy (Jam) Organization",
-  "year": "1955",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/American1955"
- },
- "class53": {
-  "id": "Practici1953",
-  "file": "Practici1953.mpeg",
-  "title": "Practicing Democracy in the Classroom",
-  "creator": "Educational Film Service",
-  "year": "1953",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Practici1953"
- },
- "campus42": {
-  "id": "Campuson1942",
-  "file": "Campuson1942.mpeg",
-  "title": "Campus on the March",
-  "creator": "RKO-Pathe",
-  "year": "ca. ",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Campuson1942"
- },
- "needy46": {
-  "id": "gov.archives.arc.39117",
-  "file": "gov.archives.arc.39117.mpeg",
-  "title": "U.S. CATHOLICS DONATE FOOD FOR WORLD NEEDY [ETC.]",
-  "creator": "National Archives and Records Administration",
-  "year": "1946",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "url": "https://archive.org/details/gov.archives.arc.39117"
- },
- "anth": {
-  "id": "gov.archives.arc.38293",
-  "file": "gov.archives.arc.38293_512kb.mp4",
-  "title": "Drive for Anthracite, 1942?",
-  "creator": "National Archives and Records Administration",
-  "year": "1942",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "url": "https://archive.org/details/gov.archives.arc.38293"
- },
- "plow": {
-  "id": "gov.fdr.352.2a.1",
-  "file": "gov.fdr.352.2a.1_512kb.mp4",
-  "title": "The Plow that Broke the Plains",
-  "creator": "FDR Presidential Library",
-  "year": "1936",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "url": "https://archive.org/details/gov.fdr.352.2a.1"
- },
- "net95": {
-  "id": "gov.dot.fhwa.ttp.vh-315",
-  "file": "gov.dot.fhwa.ttp.vh-315_512kb.mp4",
-  "title": "Your Roadmap to the Internet via the Bureau of Transportation Statistics",
-  "creator": "U.S. Department of Transportation",
-  "year": "1995",
-  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "url": "https://archive.org/details/gov.dot.fhwa.ttp.vh-315"
- },
- "pd_eng": {
-  "id": "American1956_4",
-  "file": "American1956_4.mpeg",
-  "title": "American Engineer (Part IV)",
-  "creator": "Handy (Jam) Organization",
-  "year": "1956",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/American1956_4",
-  "at": [
-   88.0,
-   136.0,
-   152.0
-  ]
- },
- "bf_meter": {
-  "id": "Meter1",
-  "file": "Meter1.mp4",
-  "title": "Meter 1 (Free to Use HD Stock Video Footage)",
-  "creator": "Jeffrey Beach (Beachfront Productions)",
-  "year": "",
-  "license": "http://creativecommons.org/licenses/by/3.0/",
-  "url": "https://archive.org/details/Meter1",
-  "at": [
-   10.0
   ]
  }
 }

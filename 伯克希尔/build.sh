@@ -10,10 +10,11 @@ python3 src/get_fonts.py                   # 字体（静态字重）
 python3 src/tts_take.py $WORK              # 整篇录音（按章）与逐句参考；已有的跳过
 python3 src/voice_build.py $WORK           # 分章声色统一 → 逐句对齐切句 → 校验
 python3 src/scan_filler.py $WORK fix       # 停顿里的杂音 / 语气词清理
+python3 src/check_vo.py $WORK              # 声色与逐句核对
 python3 src/timeline.py $WORK
-python3 src/score_cues.py $WORK && python3 src/audio_mix.py $WORK   # 配乐：授权曲目按叙事剪辑卡点
+python3 src/score2.py && python3 src/audio_mix.py $WORK               # 配乐：一章一首完整的授权曲子，小节对点；混音
 P=3 python3 src/prep.py                    # 影片素材：按 src/edit.py 的镜头表截取、裁切、统一帧率
-python3 src/make_doc.py && python3 src/make_portrait.py             # 股东信、协议原页裁片；让到一侧的人像
+python3 src/make_doc.py && python3 src/make_portrait.py && python3 src/sot_pic.py             # 股东信、协议原页裁片；让到一侧的人像；原声画面
 for o in v h; do ORIENT=$o python3 src/audit.py $WORK record; done  # 版式审查，两版都要清零
 bash render.sh                             # 竖版 + 横版成片 → deliver/
 python3 src/make_docs.py $WORK

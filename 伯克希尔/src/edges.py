@@ -24,5 +24,5 @@ def job(k):
     return out
 if __name__=='__main__':
     with Pool(2) as p:
-        for x in p.imap(job,range(len(film.SH))):
+        for x in p.imap(job,range(int(os.environ.get("A",0)),min(len(film.SH),int(os.environ.get("B",9999))))):
             for y in x: print(os.environ['ORIENT'],*y,flush=True)
