@@ -166,7 +166,7 @@ def build(T, F):
     foot('mk_warehouse', t2, c[27], at=9.0, comps=[H('暂停接单', WT('L027', '暂停') - 0.2, y=800, size=130, color='red')])
     t, t2 = WT('L028', '一件一件') - 0.1, WT('L028', '裙子') - 0.15
     info('mk_phone_keys', c[27], t, [PhoneClip(F, 'mk_unbox_vert', '', c[27] + 0.05, x=640, y=545, h=740, cx=0.5, size=40),
-                                        H('撕开一个大袋子', WT('L028', '撕开'), x=1310, y=430, size=76), H('倒出一堆小袋子', WT('L028', '倒出'), x=1310, y=570, size=76)], dark=0.38)
+                                        H('同一种视频', S('L028') + 0.2, x=1310, y=270, size=58, **W), H('撕开一个大袋子', WT('L028', '撕开'), x=1310, y=430, size=76), H('倒出一堆小袋子', WT('L028', '倒出'), x=1310, y=570, size=76)], dark=0.38)
     foot('cv_dress_mirror', t, t2, at=6.0, comps=[H('一件一件，试给你看', t + 0.1, y=820, size=92)])
     foot('cv_rack_pink', t2, c[28], at=8.2, comps=[P(WT('L028', '八美元') - 0.2, '$8', '', '一条裙子', x=1180), P(WT('L028', '十二美元') - 0.2, '$12', '', '一件泳衣', x=1580)])
     info('cv_crossing', c[28], c[29], [DotMatrix((10, 10), [(10, WT('L029', '一千万') - 0.2, 'yellow'), (100, WT('L029', '一个亿') - 0.7, 'yellow')], x=560, y=520, r=20, gap=58, order='lr', t_in=c[28]),
@@ -296,11 +296,11 @@ def build(T, F):
     foot('xc_cutter', c[62], t - 1.9, comps=[H('钱这么紧……', S('L063') + 0.05, y=820, size=92, **W)])
     foot('xc_wide', t - 1.9, t, at=1.6, comps=[H('为什么还要一百件一百件做？', t - 1.8, y=820, size=84)])
     foot('st_ribbed_stack', t, c[63], comps=[P(WT('L063', '每件衣服') - 0.1, 30, '', '假设：每件衣服的成本', prefix='¥')])
-    e1 = [(k, WT('L065', '错一款') - 0.1) for k in (15,)]
+    e1 = [(k, WT('L065', '错一款') - 0.1) for k in (15,)]; tg = WT('L066', '它买的') - 0.15     # 对比图停到“九万对三千”说完
     overlays.append(StyleGrid(('老办法：1 个款式', S('L064') - 0.2, '3,000 件 × ¥30', WT('L064', '三千件') - 0.1), ('希音：30 个款式', WT('L065', '拆成') - 0.2, '每款 100 件 × ¥30', WT('L065', '每款') - 0.1), WT('L065', '拆成'),
-                              WT('L064', '没人买'), e1, loss_l=('没人买：押错 ¥90,000', WT('L064', '没人买') + 0.2), loss_r=('错一款：押错 ¥3,000', WT('L065', '只押错') - 0.1), t_in=c[63] + 0.05, out=c[65] - 0.3, x=925, y=520))
-    info('cv_wh_shelves', c[63], c[64], dark=0.30, at=4.0); info('cv_wh_shelves', c[64], c[65], dark=0.30, at=4.0)
-    info('xc_table', c[65], c[66], [H('¥90,000 对 ¥3,000', S('L066') + 0.1, y=360, size=84, **W), TitleCard('买的是「允许自己猜错」', WT('L066', '它买的') + 0.2, y=560, size=110)], dark=0.34)
+                              WT('L064', '没人买'), e1, loss_l=('没人买：押错 ¥90,000', WT('L064', '没人买') + 0.2), loss_r=('错一款：押错 ¥3,000', WT('L065', '只押错') - 0.1), t_in=c[63] + 0.05, out=tg - 0.3, x=925, y=520))
+    info('cv_wh_shelves', c[63], c[64], dark=0.30, at=4.0); info('cv_wh_shelves', c[64], tg, dark=0.30, at=4.0)
+    info('xc_table', tg, c[66], [H('它买的不是便宜', tg + 0.1, y=380, size=84, **W), TitleCard('是「允许自己猜错」', WT('L066', '是允许') - 0.1, y=560, size=110)], dark=0.34)
     t = WT('L067', '大约一半') - 0.1
     foot('mk_designer_desk', c[66], t, comps=[tag('《晚点》拿到的商业计划书 · 2018 年', WT('L067', '商业计划书') - 0.2)])
     info('mk_designer_desk', t, c[67], [DotMatrix((10, 10), [(100, t, ('white')), (60, WT('L067', '滞销') - 0.2, 'red'), (50, WT('L067', '爆款') - 0.6, 'yellow')], x=560, y=520, r=20, gap=58, order='bt', t_in=t),
@@ -467,7 +467,7 @@ def build(T, F):
     foot('cv_wh_pick', t2 + 2.6, t3, at=3.0, comps=[H('做成一台转得飞快的机器', WT('L109', '做成') - 0.1, y=820, size=88)])
     foot('cv_manhattan', t3, c[109], at=1.0, comps=[H('投资人相信：会一直高速长大', t3 + 0.2, y=820, size=84)])
     t, t2 = WT('L110', '因为对手') - 0.1, WT('L110', '增长一慢') - 0.1
-    info('cv_nyse', c[109], t, [H('为什么又跌掉七成？', S('L110') + 0.1, y=500, size=110, color='red')], dark=0.34)
+    info('cv_nyse', c[109], t, [H('为什么又跌掉七成？', S('L110') + 0.1, y=470, size=110, color='red'), H('近 1000 亿 → 260 多亿美元', S('L110') + 0.5, y=640, size=64, **W)], dark=0.34)
     foot('cv_usflags', t, t2, at=6.0, comps=[Chips([('对手', WT('L110', '对手') - 0.1, 'red'), ('罚单', WT('L110', '罚单') - 0.1, 'red'), ('关税', WT('L110', '关税') - 0.1, 'red')], y=820, size=84)])
     info('mk_dollars_rot', t2, c[110], [DotMatrix((10, 10), [(100, t2, ('grey')), (4, WT('L110', '四块钱') - 0.2, 'green')], x=560, y=520, r=20, gap=58, order='bt', t_in=t2), H('增长一慢', t2 + 0.1, x=1330, y=420, size=72, **W),
                                          H('¥4，不够分', WT('L110', '经不起') - 0.1, x=1330, y=560, size=110, color='red')])
@@ -479,7 +479,7 @@ def build(T, F):
     t = WT('L112', '撑着它') - 0.1
     info('hkex_forum_night', c[111], t, [GongStage([(*MGR, WT('L112', '仓储经理') - 0.1, 'yellow'), (*BOSS, WT('L112', '创始人') - 0.1, 'red')], strike=[WT('L112', '敲锣')], t_in=c[111])], dark=0.36)
     foot('cv_wh_put', t, c[112], at=4.0, comps=[H('快', WT('L112', '快') - 0.1, y=500, size=300)])
-    info('cv_wh_put', c[112], c[113], [TitleCard('靠「周转」活着', WT('L113', '靠周转') - 0.1, size=170), H('不是靠利润活着', WT('L113', '不是') - 0.1, y=700, size=84, **W)], kind='title', dark=0.30, at=7.0)
+    info('cv_wh_put', c[112], c[113], [TitleCard('靠「周转」活着', WT('L113', '靠周转') - 0.1, size=170), H('不是靠利润活着', WT('L113', '不是') - 0.1, y=690, size=84, **W), H('每 ¥100 只赚 ¥4，货一年转将近 10 次', WT('L113', '不是') + 0.5, y=815, size=50)], kind='title', dark=0.30, at=7.0)
     t = WT('L114', '先问') - 0.1
     foot('cv_scrollman', c[113], t, at=8.0, comps=[H('再看到一门薄利的生意……', WT('L114', '薄利') - 0.3, y=820, size=84, **W)])
     info('mk_door_delivery', t, c[114], [Checklist([('货，要停多久？', WT('L114', '货要')), ('钱，是谁先付？', WT('L114', '钱是')), ('路，由谁说了算？', WT('L114', '路由'))], title='先问三句话', y=560, size=92, gap=165, t_in=t)], dark=0.34)
@@ -521,7 +521,7 @@ def build(T, F):
               (c[55], 0.0), (S('L063'), -0.5), (c[72], 0.5), (S('L080'), -1.0), (c[80], 0.0), (S('L086'), 0.5), (c[89], 0.0), (c[104], 0.0), (S('L109'), 0.5), (S('L112'), 1.0), (T.end, 2.5), (t_main, 3.5), (t_end, 3.5)]
     hit = lambda l, note, d=0.7: dict(t=E(l) + 0.05, kind='drop', dur=d, depth=12.0, note=note)
     hits = [hit('L007', '三个问题'), hit('L025', '居安思危'), hit('L033', '三倍'), hit('L060', '就是那四块'), hit('L066', '允许自己猜错'), hit('L078', '一年转将近十次'), hit('L089', '只剩百分之一'), hit('L103', '没有老本可吃'), hit('L108', '不归他管'), hit('L113', '靠周转活着', 0.9)]
-    cut = [c[8], c[24], c[45], c[55], c[72], c[89]]
+    cut = [c[8], c[24], c[45], c[55], c[72], c[89], c[104]]
     music = dict(segments=[
         seg(0, at=0.0, src=FIRST[0], until=cut[0] + 0.5, fade_in=0.2, fade_out=1.4),
         seg(1, cue=cut[0], first_beat=FIRST[1], until=cut[1] + 0.6, fade_in=0.4, fade_out=1.8),
@@ -529,14 +529,15 @@ def build(T, F):
         seg(3, cue=cut[2], first_beat=FIRST[3], until=cut[3] + 0.6, fade_in=0.4, fade_out=1.6),
         seg(4, cue=cut[3], first_beat=FIRST[4], until=cut[4] + 0.6, fade_in=0.6, fade_out=1.8),
         seg(5, cue=cut[4], first_beat=FIRST[5], until=cut[5] + 0.6, fade_in=0.6, fade_out=1.8),
-        seg(6, at=cut[5] - 0.4, align_end=t_end, until=t_end, fade_in=1.6, fade_out=1.2),
+        seg(6, cue=cut[5], first_beat=FIRST[6], until=cut[6] + 0.8, fade_in=0.8, fade_out=2.2),
+        seg(7, at=cut[6] - 0.4, align_end=t_end, until=t_end, fade_in=1.6, fade_out=1.2),
     ], energy=energy, hits=hits)
     for sh in shots:
         for cp in sh['comps']:
             if isinstance(cp, Headline):
                 if cp.s == 'MUSIC_CREDITS': cp.s = ' · '.join(MUSIC)
                 if cp.s.startswith('CREDITS_'): cp.s = credits(F, shots)[int(cp.s[-1]) - 1]
-    not_numbers = []
+    not_numbers = [('L004', '十块'), ('L067', '一成'), ('L078', '十块')]     # 画面写的是“几十元”“约一成”，机检只认阿拉伯数字
     return dict(hold=1.8, hold_rows=1.5, chapter_bar=True, not_numbers=not_numbers, name='几十块一件的衣服，希音怎么赚钱？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
 
 
@@ -559,6 +560,6 @@ def credits(F, shots):
 
 # 选曲（全部 Kevin MacLeod，incompetech.com，CC BY 4.0；其他各期没用过）：
 #   00 Crypto（低沉快速的电子脉冲，抛问题）→ 01–02 Digital Lemonade（轻快，起家）→ 03–05 The Complex（一层层加压，爆单、对手、上市）
-#   → 06 Movement Proposition（急，罚单）→ 07–08 Floating Cities（平稳，算账）→ 09–10 Voltaic（带推力，周转和下跌）→ 11–13 Eternal Hope（慢慢展开，自然收尾对齐署名卡）
-MUSIC = ['Crypto', 'Digital Lemonade', 'The Complex', 'Movement Proposition', 'Floating Cities', 'Voltaic', 'Eternal Hope']
-FIRST = [0.14, 0.60, 0.70, 2.51, 1.11, 1.11, 1.58]     # 每首第一拍（librosa 实测）
+#   → 06 Movement Proposition（急，罚单）→ 07–08 Floating Cities（平稳，算账）→ 09–10 Voltaic（带推力，周转和下跌）→ 11–12 Perspectives（平静，做判断）→ 13 Eternal Hope（慢慢展开，自然收尾对齐署名卡）
+MUSIC = ['Crypto', 'Digital Lemonade', 'The Complex', 'Movement Proposition', 'Floating Cities', 'Voltaic', 'Perspectives', 'Eternal Hope']
+FIRST = [0.14, 0.60, 0.70, 2.51, 1.11, 1.11, 1.04, 1.58]     # 每首第一拍（librosa 实测）

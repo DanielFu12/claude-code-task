@@ -61,7 +61,7 @@ class ChapterBar:
     栏下一行是当前子节拍名（黄字，先出后入）。chapters 同 ChapterTag，另加 short='四字以内的短名'。"""
     X0, X1, Y0, Y1 = 40, 1556, 16, 74
     PX, PXN, NO, PAD = 26, 29, 24, 14
-    BEAT_Y, BEAT_PX = 104, 33
+    BEAT_Y, BEAT_PX = 106, 31
 
     def __init__(self, chapters, t_end=None):
         self.ch = chapters; self.t_end = t_end
@@ -105,9 +105,9 @@ class ChapterBar:
             ae = fade_out(t, self.ch[k + 1]['t0'] - XFADE) if k + 1 < n else 1.0
             def beat(s, al):
                 if al <= 0.003: return
-                cv.shadow(self.X0, self.BEAT_Y - 20, self.X0 + 26 + text_width(s, 'sans_b', self.BEAT_PX), self.BEAT_Y + 20, a=0.40 * al, sigma=16, dy=0)
-                cv.rect(self.X0 + 4, self.BEAT_Y - 14, self.X0 + 9, self.BEAT_Y + 14, YELLOW, al, r=2)
-                cv.text(s, self.X0 + 22, self.BEAT_Y, self.BEAT_PX, 'sans_b', YELLOW, al, 'l', shadow=0.6, kind='tag')
+                cv.rect(self.X0, self.BEAT_Y - 23, self.X0 + 36 + text_width(s, 'sans_b', self.BEAT_PX), self.BEAT_Y + 23, DARK, 0.72 * al, r=8)
+                cv.rect(self.X0 + 10, self.BEAT_Y - 14, self.X0 + 15, self.BEAT_Y + 14, YELLOW, al, r=2)
+                cv.text(s, self.X0 + 24, self.BEAT_Y, self.BEAT_PX, 'sans_b', YELLOW, al, 'l', shadow=0.6, kind='tag')
             if i > 0: beat(beats[i - 1][0], a * ae * fade_out(t, tb))
             beat(beats[i][0], a * ae * prog(t, tb + (XFADE * 0.6 if i > 0 else 0)))
 

@@ -177,7 +177,8 @@
 | 06 | Movement Proposition | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Movement%20Proposition.mp3 |
 | 07–08 | Floating Cities | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Floating%20Cities.mp3 |
 | 09–10 | Voltaic | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Voltaic.mp3 |
-| 11–13 + 署名卡 | Eternal Hope | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eternal%20Hope.mp3 |
+| 11–12 | Perspectives | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Perspectives.mp3 |
+| 13 + 署名卡 | Eternal Hope | https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eternal%20Hope.mp3 |
 
 署名：`"<曲名>" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0`。片尾品牌动画的配乐用仓库现成的 `brand/outro_sting.wav`。
 

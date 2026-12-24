@@ -46,7 +46,7 @@ src += ['## 许可页面', '', '- Coverr：https://coverr.co/license ；Mixkit�
         '- CC BY 2.0 / 3.0 / 4.0：https://creativecommons.org/licenses/by/4.0/ ；CC BY-SA 2.0 / 3.0 / 4.0：https://creativecommons.org/licenses/by-sa/4.0/ （旧版本把网址末尾的版本号换掉即可）',
         '- CC0 1.0：https://creativecommons.org/publicdomain/zero/1.0/', '',
         '## 配乐', '', '从 incompetech.com 直接下载，作者 Kevin MacLeod，许可均为 **CC BY 4.0**。只做了截取、淡入淡出与音量；其他各期没有用过。', '', '| 章 | 曲目 | 下载地址 |', '|---|---|---|']
-for ch, m in zip(['00', '01–02', '03–05', '06', '07–08', '09–10', '11–13 + 署名卡'], ['Crypto', 'Digital Lemonade', 'The Complex', 'Movement Proposition', 'Floating Cities', 'Voltaic', 'Eternal Hope']):
+for ch, m in zip(['00', '01–02', '03–05', '06', '07–08', '09–10', '11–12', '13 + 署名卡'], ['Crypto', 'Digital Lemonade', 'The Complex', 'Movement Proposition', 'Floating Cities', 'Voltaic', 'Perspectives', 'Eternal Hope']):
     src.append(f'| {ch} | {m} | https://incompetech.com/music/royalty-free/mp3-royaltyfree/{urllib.parse.quote(m)}.mp3 |')
 src += ['', '署名：`"<曲名>" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0`。片尾品牌动画的配乐用仓库现成的 `brand/outro_sting.wav`。', '',
         '## 文字资料', '', '逐条列在 `docs/数字出处表.md`，原文存档在 `research/`。', '']
@@ -86,7 +86,7 @@ for k, g in groups.items():
     pub += '\n'.join(f'- 《{m["title"]}》' + ('' if k in ('mixkit', 'coverr') else f'，{m["author"]}，{lic(m)}') + f'，{m["url"]}' for _, m in g) + '\n'
 pub += '''
 配乐：Kevin MacLeod（incompetech.com），Licensed under Creative Commons: By Attribution 4.0，https://creativecommons.org/licenses/by/4.0/
-Crypto · Digital Lemonade · The Complex · Movement Proposition · Floating Cities · Voltaic · Eternal Hope
+Crypto · Digital Lemonade · The Complex · Movement Proposition · Floating Cities · Voltaic · Perspectives · Eternal Hope
 
 ## 标签
 
