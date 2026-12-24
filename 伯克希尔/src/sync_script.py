@@ -14,5 +14,6 @@ for a, b, r, o in film.SH: G.setdefault(o['id'], []).append((a, next((c[2] for c
 for i, L in G.items():
     q = []
     for _, c in L: q.append(c) if not q or q[-1] != c else None
+    if i == '@mont': q = ['铺垫 4 小节：敲门、门口寒暄、写信；29:57 全奏起每两拍一家：喜诗（巧克力）、可口可乐、Costco、美国运通、GEICO、BNSF、穆迪、台积电、精密铸件、伊斯卡、家具城、怡安（劳合社）、比亚迪、谷歌（看手机的人）、日本商社（东京）、苹果；30:16 股东会；30:21 芒格与巴菲特并排']
     out.append(f'| {ts(max(L[0][0], 0))} | {i} | {"；".join(q)} |')
 open(f, 'w').write(s + '\n'.join(out) + '\n'); print(len(out))

@@ -280,7 +280,7 @@ doc(WT('e7', '他说') - .05, E('e7') + .8, 'kind', WT('e7', '它会复利') - .
 low(S('e7') + .1, WT('e7', '他说') - .15, '2026 年 11 月 16 日', '最后一封感恩节信', sz=HV(100, 106), bigat=WT('e7', '最后一封') - .1)
 two(WT('e8', '背了二十年'), E('e8') + .7, (WT('e8', '背了二十年') + .1, '1964 年', '1/8 美元', GREY), (WT('e8', '有人白白') + .3, '1951 年', '四个小时', GOLD2))
 doc(WT('e10', '更好的是') - .05, E('e10') + 1.2, 'better', WT('e10', '更好的是') + .1, '“Better yet, be a benefactor for someone else.”', '更好的是，你自己，也去做一个这样的人。', '资料：巴菲特感恩节信，2026 年 11 月 16 日', zhat=WT('e10', '更好的是') + .5)
-_e = CH['mont'][1]; dates(_e - 6.0, _e + .4, [(_e - 5.8, '查理·芒格', '1924 — 2023'), (_e - 4.6, '沃伦·巴菲特', '1930 — 2026')])
+_e = CH['mont'][1]; dates(_e - 6.1, _e + .4, [(_e - 6.0, '查理·芒格', '1924 — 2023'), (_e - 4.8, '沃伦·巴菲特', '1930 — 2026')])
 
 from edit import cut_list; _CL = cut_list()
 hold([CH[c][0] for c in CH] + [SEG[k]['start'] - .3 for k in SEG if k.startswith('sot')] + [CH['end'][0]], cuts=[(x[0], i == 0 or x[3]['id'] != _CL[i - 1][3]['id']) for i, x in enumerate(_CL)])

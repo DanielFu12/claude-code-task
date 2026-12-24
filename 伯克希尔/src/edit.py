@@ -32,6 +32,7 @@ def P(n, w=None, **o): return ('i:' + n, w, o)
 def C(n, w=None, **o): return (n, w, o)
 def PN(n, w=None, **o): return P(B3 + n + '_h' if HZ else n + 'n_v', w, **{**dict(z=1.0, zz=(1, 1.03)), **o})      # 竖版头顶让开章节栏
 def PV(n, w=None, **o): return ('i:' + n + ('_h' if HZ else '_v'), w, {**dict(z=1.0, zz=(1, 1.03)), **o})      # 人像让到一侧的底图（make_portrait.py）
+_b = lambda n: (.2 + 2.4 * n) / (CH['mont'][1] - CH['mont'][0])                              # 第 n 小节 → 蒙太奇里的比例（100 拍/分，一小节 2.4 秒）
 D = lambda a, b=None: (b if b is not None else a) if HZ else a
 B3 = '比亚迪/'
 V = [
@@ -165,7 +166,8 @@ V = [
  ('e8', [P('l_nb_out2', zz=(1.02, 1.12), hy=.5), DOC('less', '丢了自己'), P('l_nb_mule', '背了二十年', zz=(1.12, 1.02)), P('GEICO/union_st', '而在那之前', zz=(1.14, 1.04), hy=.6), C('blinds@18', '有人白白')]),
  ('e9', [DOC('kind')]),
  ('e10', [C('bf_typ3@30'), C('thrift1@374', '去感谢'), DOC('better', '更好的是')]),
- ('@mont', [C('selling@38.5!', None), C('midw@540', 0.0387), C('mj_note@8', 0.0799), C('choc@1350', 0.1235), C('cokeAR@396', 0.1646), P('GEICO/costco_ext', 0.2058, zz=(1.02, 1.1)), P('GEICO/amex1958', 0.2470, zz=(1.02, 1.1), hy=.45), P('GEICO/geico_hq', 0.2881, zz=(1.02, 1.1)), P('BNSF/c_bnsf_bridge', 0.3269, zz=(1.02, 1.1)), P('穆迪/c_moody1903', 0.3705, zz=(1.0, 1.08), hy=.25), P('台积电/c_fab18_fields', 0.4140, zz=(1.02, 1.1)), P('精密铸件/c_pour', 0.4552, zz=(1.02, 1.1)), P('伊斯卡/c_i_iscar_hand', 0.4964, zz=(1.02, 1.1), hy=.45), P('内布拉斯加家具城/c_nfm_tent', 0.5375, zz=(1.02, 1.1)), P('怡安/lloyds_in3', 0.5811, zz=(1.02, 1.1), hy=.4), C('by_yuan@160', 0.6223), C('voa_phone@26.5', 0.6634), P('台积电/c_tokyo', 0.7022, zz=(1.02, 1.1), hy=.4), P('巴菲特与苹果/apple_5th', 0.7433, zz=(1.02, 1.1), hy=.45), P('GEICO/agm25', 0.7869, zz=(1.02, 1.12), hy=.4), PV('pair', 0.8450, dip=1)]),
+ # 蒙太奇按乐曲小节剪：第 0–3 小节铺垫，第 4 小节全奏起每两拍一家公司，第 12 小节股东会，第 14 小节两个人，第 17 小节落到片尾
+ ('@mont', [C('selling@38.5!', None), C('midw@540', _b(1)), C('mj_note@8', _b(2)), C('choc@1350', _b(4)), C('cokeAR@396', _b(4.5)), P('GEICO/costco_ext', _b(5), zz=(1.02, 1.1)), P('GEICO/amex1958', _b(5.5), zz=(1.02, 1.1), hy=.45), P('GEICO/geico_hq', _b(6), zz=(1.02, 1.1)), P('BNSF/c_bnsf_bridge', _b(6.5), zz=(1.02, 1.1)), P('穆迪/c_moody1903', _b(7), zz=(1.0, 1.08), hy=.25), P('台积电/c_fab18_fields', _b(7.5), zz=(1.02, 1.1)), P('精密铸件/c_pour', _b(8), zz=(1.02, 1.1)), P('伊斯卡/c_i_iscar_hand', _b(8.5), zz=(1.02, 1.1), hy=.8 if HZ else .45), P('内布拉斯加家具城/c_nfm_tent', _b(9), zz=(1.02, 1.1)), P('怡安/lloyds_in3', _b(9.5), zz=(1.02, 1.1), hy=.4), C('by_yuan@160', _b(10)), C('voa_phone@26.5', _b(10.5)), P('台积电/c_tokyo', _b(11), zz=(1.02, 1.1), hy=.4), P('巴菲特与苹果/apple_5th', _b(11.5), zz=(1.02, 1.1), hy=.45), P('GEICO/agm25', _b(12), zz=(1.02, 1.12), hy=.4), PV('pair', _b(14), dip=1)]),
  ('@end', [C('bf_star@14', d=.5)]),
 ]
 
