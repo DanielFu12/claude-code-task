@@ -185,7 +185,8 @@ class StackBar(Comp):
     LV = 46          # 错层间距
 
     def __init__(self, title, parts, x=960, y=540, w=1600, h=108, total=None, fmt='¥{:.1f}', spans=(), t_in=None, out=None, note=None,
-                 val_size=46, name_size=32, mark=None):
+                 val_size=46, name_size=32, mark=None, panel=None):
+        self.panel = panel             # (上边界, 下边界)：压在清晰实拍上时，条后面垫一块深色面板（S01E03 第四版起）
         self.mark = mark               # (金额, 文字, 时刻)：条上的红色竖线，如“收入只有 ¥100”（S01E07 起）
         self.title, self.parts, self.x, self.y, self.w, self.h, self.fmt = title, parts, x, y, w, h, fmt
         self.total = total if total is not None else sum(p[1] for p in parts)
@@ -209,6 +210,9 @@ class StackBar(Comp):
     def draw(self, cv, t):
         a = self.alpha(t)
         if a <= 0.003: return
+        if self.panel:
+            px0, px1 = self.x - self.w / 2 - 50, self.x + self.w / 2 + 50
+            cv.shadow(px0, self.panel[0], px1, self.panel[1], a=0.4 * a); cv.rect(px0, self.panel[0], px1, self.panel[1], DARK, a * 0.84, r=18)
         x0, x1 = self.x - self.w / 2, self.x + self.w / 2; yt, yb = self.y - self.h / 2, self.y + self.h / 2
         span_y = yt - 40 - self.LV * (self.top_levels + 1)
         title_y = span_y - (80 if self.spans else 30)
@@ -297,7 +301,7 @@ def provinces():
 CITY = {  # 城市经纬度（市中心，近似到 0.1°）
     '北京': (116.4, 39.9), '上海': (121.5, 31.2), '广州': (113.3, 23.1), '深圳': (114.1, 22.5), '成都': (104.1, 30.7),
     '武汉': (114.3, 30.6), '西安': (108.9, 34.3), '杭州': (120.2, 30.3), '重庆': (106.5, 29.6), '郑州': (113.6, 34.7),
-    '济南': (117.0, 36.7), '哈尔滨': (126.6, 45.8), '南京': (118.8, 32.1), '长沙': (112.9, 28.2), '昆明': (102.7, 25.0),
+    '济南': (117.0, 36.7), '哈尔滨': (126.6, 45.8), '南京': (118.8, 32.1), '长沙': (112.9, 28.2), '昆明': (102.7, 25.0), '淄博': (118.1, 36.8), '番禺': (113.4, 22.9), '佛山': (113.1, 23.0),
 }
 
 
@@ -519,7 +523,8 @@ class CompareTable(Comp):
     """✓/× 对比表：cols=[列名...]，rows=[(项目, ['✓'|'×'|文字, ...], 时刻)]。
     单元格也可写 (文字, 时刻) 或 (文字, 时刻, 颜色)：该格在旁白说到它时才出现（行名先出现，数字后出现）。"""
 
-    def __init__(self, cols, rows, x=960, y=520, w=1100, row_h=80, t_in=None, out=None, title=None):
+    def __init__(self, cols, rows, x=960, y=520, w=1100, row_h=80, t_in=None, out=None, title=None, fs=1.0):
+        self.fs = fs                   # 字号倍率（S01E03 第四版起）
         self.cols, self.rows, self.x, self.y, self.w, self.rh, self.title = cols, rows, x, y, w, row_h, title
         self.t_in = t_in if t_in is not None else rows[0][2]; self.out = out
 
@@ -530,22 +535,22 @@ class CompareTable(Comp):
         x0, y0 = self.x - self.w / 2, self.y - h / 2; x1 = x0 + self.w
         cv.shadow(x0, y0, x1, y0 + h, a=0.4 * a); cv.rect(x0, y0, x1, y0 + h, DARK, a * 0.8, r=18)
         lw = self.w * 0.38; cw = (self.w - lw) / len(self.cols)
-        if self.title: cv.text(self.title, x0 + 40, y0 + 20 + self.rh / 2, 34, 'sans_b', YELLOW, a, 'l', kind='comp')
+        if self.title: cv.text(self.title, x0 + 40, y0 + 20 + self.rh / 2, 34 * self.fs, 'sans_b', YELLOW, a, 'l', kind='comp')
         for j, c in enumerate(self.cols):
-            cv.text(c, x0 + lw + cw * (j + 0.5), y0 + 20 + self.rh / 2, 34, 'sans_b', YELLOW, a, 'm', kind='comp')
+            cv.text(c, x0 + lw + cw * (j + 0.5), y0 + 20 + self.rh / 2, 34 * self.fs, 'sans_b', YELLOW, a, 'm', kind='comp')
         y = y0 + 20 + self.rh * 1.5
         for name, cells, tr in self.rows:
             ar = a * prog(t, tr)
             if ar > 0.003:
                 cv.rect(x0 + 30, y - self.rh / 2, x1 - 30, y - self.rh / 2 + 1.5, GREY, ar * 0.4)
-                cv.text(name, x0 + 40, y, 34, 'sans_m', WHITE, ar, 'l', kind='comp')
+                cv.text(name, x0 + 40, y, 34 * self.fs, 'sans_m', WHITE, ar, 'l', kind='comp')
                 for j, c in enumerate(cells):
                     X = x0 + lw + cw * (j + 0.5); ac, cc = ar, None
                     if isinstance(c, tuple):
                         ac = a * prog(t, c[1]); cc = col(c[2]) if len(c) > 2 else None; c = c[0]
                         if ac <= 0.003: continue
-                    if c in ('✓', '×'): tri_check(cv, X, y, 34, GREEN if c == '✓' else RED, ac, c)
-                    else: cv.text(c, X, y, 34, 'sans_k' if c[:1] in '¥−+≈$' or c[:1].isdigit() else 'sans_b',
+                    if c in ('✓', '×'): tri_check(cv, X, y, 34 * self.fs, GREEN if c == '✓' else RED, ac, c)
+                    else: cv.text(c, X, y, 34 * self.fs, 'sans_k' if c[:1] in '¥−+≈$' or c[:1].isdigit() else 'sans_b',
                                   cc if cc is not None else (RED if c[:1] == '−' else WHITE), ac, 'm', kind='comp')
             y += self.rh
 
@@ -554,7 +559,8 @@ class CompareTable(Comp):
 class CrossSection(Comp):
     """剖面 / 流程示意：steps=[(名称, 说明, 时刻)]，横向圆角方块，箭头随下一步弧线生长；caption 默认“示意”。"""
 
-    def __init__(self, steps, x=960, y=520, w=1600, box_h=150, t_in=None, out=None, title=None, caption='示意', hi=None, cut=None):
+    def __init__(self, steps, x=960, y=520, w=1600, box_h=150, t_in=None, out=None, title=None, caption='示意', hi=None, cut=None, fs=1.0):
+        self.fs = fs                   # 字号倍率（S01E03 第四版起）
         self.cut = cut                 # (第几个箭头, 时刻)：箭头上打红叉，表示这一环断了（S01E07 起）
         self.steps, self.x, self.y, self.w, self.bh, self.title, self.caption, self.hi = steps, x, y, w, box_h, title, caption, hi
         self.t_in = t_in if t_in is not None else steps[0][2]; self.out = out
@@ -578,8 +584,8 @@ class CrossSection(Comp):
             if ai <= 0.003: continue
             c = YELLOW if self.hi == i else CREAM
             cv.rect(bx, self.y - self.bh / 2, bx + bw, self.y + self.bh / 2, c, ai * 0.95, r=16)
-            cv.text(name, bx + bw / 2, self.y, 36, 'sans_b', BLACK, ai, 'm', kind='comp')
-            if desc: cv.text(desc, bx + bw / 2, self.y + self.bh / 2 + 44, 28, 'sans_m', WHITE, ai, 'm', shadow=0.5, kind='comp')
+            cv.text(name, bx + bw / 2, self.y, 36 * self.fs, 'sans_b', BLACK, ai, 'm', kind='comp')
+            if desc: cv.text(desc, bx + bw / 2, self.y + self.bh / 2 + 44 * self.fs, 28 * self.fs, 'sans_m', WHITE, ai, 'm', shadow=0.5, kind='comp')
 
 
 # ====================================================================== 11 QuoteCard
@@ -646,7 +652,8 @@ class QuoteCard(Comp):
 class VerdictCard(Comp):
     """判据卡：items=[(判据名, 灯色 'green'|'yellow'|'red', 一句理由, 时刻)]，逐项亮灯。默认四项：护城河 / 定价权 / 资本回报 / 现金流。"""
 
-    def __init__(self, items, title='巴芒判据', x=960, y=520, w=1200, row_h=104, t_in=None, out=None):
+    def __init__(self, items, title='巴芒判据', x=960, y=520, w=1200, row_h=104, t_in=None, out=None, fs=1.0):
+        self.fs = fs                   # 字号倍率（S01E03 第四版起）
         self.items, self.title, self.x, self.y, self.w, self.rh = items, title, x, y, w, row_h
         self.t_in = t_in if t_in is not None else items[0][3]; self.out = out
 
@@ -664,8 +671,8 @@ class VerdictCard(Comp):
             if on > 0:
                 cv.circle((x0 + 80, y), 36, col(c), a * on * 0.2)
                 cv.circle((x0 + 80, y), 24, col(c), a * on)
-            cv.text(name, x0 + 130, y, 38, 'sans_b', WHITE, a, 'l', kind='comp')
-            if why: cv.text(why, x0 + 340, y, 32, 'sans_m', WHITE, a * on, 'l', kind='comp')
+            cv.text(name, x0 + 130, y, 38 * self.fs, 'sans_b', WHITE, a, 'l', kind='comp')
+            if why: cv.text(why, x0 + 130 + 210 * self.fs, y, 32 * self.fs, 'sans_m', WHITE, a * on, 'l', kind='comp')
             y += self.rh
 
 
@@ -703,7 +710,13 @@ class Headline(Comp):
 
     def draw(self, cv, t):
         a = self.alpha(t)
-        if a > 0.003: cv.text(self.s, self.x, self.y, self.size, 'sans_k', col(self.c), a, 'm', shadow=0.6, kind='comp')
+        if a <= 0.003: return
+        w = text_width(self.s, 'sans_k', self.size) / 2; h = self.size * 0.62                  # 底下亮或花的时候垫一层柔和暗影，越亮越深（S01E03 第四版起）
+        box = cv.f[int(max(self.y - h, 0)):int(min(self.y + h, H)):6, int(max(self.x - w, 0)):int(min(self.x + w, W)):8]
+        if self.size >= 40 and box.size:
+            k = float(np.clip((box.mean() + 0.6 * box.std() - 0.20) / 0.40, 0, 1))
+            if k > 0.02: cv.shadow(self.x - w - 8, self.y - h * 0.7, self.x + w + 8, self.y + h * 0.7, a=0.62 * k * a, sigma=34, dy=0)
+        cv.text(self.s, self.x, self.y, self.size, 'sans_k', col(self.c), a, 'm', shadow=0.6, kind='comp')
 
 
 class CarryTag(Comp):
@@ -1213,3 +1226,232 @@ class Danmaku(Comp):
         for s, t0, k, c, w in self.it:
             u = (t - t0) / self.dur
             if 0 < u < 1: cv.text(s, W - (W + w) * u, self.y0 + k * self.row, self.size, 'sans_b', col(c), a * 0.95, 'l', stroke=2, shadow=0.6, kind='danmaku')
+
+
+# ====================================================================== 17 希音组件（S01E03 第四版起）：敲锣合影、款式格、周转圈、双柱、搜索框、两种说法、三段清单
+def person(cv, x, y, s, c, a):
+    """扁平人形剪影：圆头 + 圆角身体；(x, y) 为脚底中点，s 为身高（像素）"""
+    cv.circle((x, y - s * 0.86), s * 0.13, c, a)
+    cv.rect(x - s * 0.19, y - s * 0.69, x + s * 0.19, y - s * 0.27, c, a, r=s * 0.10)
+    cv.rect(x - s * 0.13, y - s * 0.42, x - s * 0.015, y, c, a, r=s * 0.045); cv.rect(x + s * 0.015, y - s * 0.42, x + s * 0.13, y, c, a, r=s * 0.045)
+
+
+class GongStage(Comp):
+    """上市合影示意：一面锣 + 一排人形剪影。marks=[(第几个人, 名称, 时刻, 颜色)] 点名谁就亮谁，名称写在头顶；
+    strike=[时刻...]：敲响时锣面亮一下，向外散开三圈波纹。人数、站位都是示意，不对应真实照片。"""
+
+    def __init__(self, marks, strike=(), n=9, x=960, y=850, s=250, gap=128, gong=4, t_in=None, out=None, caption='站位为示意'):
+        self.marks, self.strike, self.n, self.x, self.y, self.s, self.gap, self.g = list(marks), list(strike), n, x, y, s, gap, gong
+        self.t_in = t_in if t_in is not None else min([m[2] for m in marks] + list(strike)); self.out, self.caption = out, caption
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0 = self.x - (self.n - 1) * self.gap / 2; gx, gy, R = self.x, self.y - self.s * 1.95, self.s * 0.46
+        for tx in (-1, 1): cv.line((gx + tx * R * 1.42, gy - R * 1.35), (gx + tx * R * 1.42, gy + R * 1.5), GREY, a * 0.8, 8)
+        cv.line((gx - R * 1.6, gy - R * 1.35), (gx + R * 1.6, gy - R * 1.35), GREY, a * 0.8, 10)
+        hit = max([math.exp(-(t - ts) * 2.2) for ts in self.strike if t >= ts] + [0.0])
+        for ts in self.strike:
+            for k in range(3):
+                u = (t - ts - k * 0.22) / 1.5
+                if 0 < u < 1: cv.circle((gx, gy), R * (1.0 + 1.5 * u), PGOLD, a * 0.55 * (1 - u), stroke=4)
+        cv.circle((gx, gy), R, PGOLD * (0.78 + 0.22 * hit), a); cv.circle((gx, gy), R * 0.80, DARK, a * 0.28, stroke=5); cv.circle((gx, gy), R * 0.34, WHITE, a * (0.16 + 0.5 * hit))
+        cv.line((x0 - self.gap, self.y + 4), (x0 + self.n * self.gap, self.y + 4), GREY, a * 0.7, 3)
+        for i in range(self.n):
+            X = x0 + i * self.gap; person(cv, X, self.y, self.s * (0.94 + 0.06 * ((i * 7) % 3) / 2), GREY, a * 0.42)
+        for i, name, tm, c in self.marks:
+            ai = a * prog(t, tm)
+            if ai <= 0.003: continue
+            X = x0 + i * self.gap; person(cv, X, self.y, self.s * (0.94 + 0.06 * ((i * 7) % 3) / 2), col(c), ai)
+            w = text_width(name, 'sans_b', 38) + 44; yy = self.y + 48
+            xc = min(max(X, 80 + w / 2), 1840 - w / 2)
+            cv.rect(xc - w / 2, yy - 30, xc + w / 2, yy + 30, col(c), ai, r=12); cv.text(name, xc, yy, 38, 'sans_b', BLACK, ai, 'm', kind='comp')
+        if self.caption: cv.text(self.caption, x0 + self.n * self.gap, self.y - self.s * 2.5, 24, 'sans_m', GREY, a, 'r', kind='comp')
+
+
+class StyleGrid(Comp):
+    """押一款 vs 押三十款：左边一件大衣服（一个款式），右边 rows×cols 件小衣服（很多款式）。
+    left / right = (标题, 标题时刻, 说明, 说明时刻)；bad_l = 左边变红的时刻；bad=[(第几件, 时刻)] 右边单件变红；t_r = 右边开始逐件出现的时刻。
+    loss_l / loss_r = (文字, 时刻)：最下方的损失金额。"""
+
+    def __init__(self, left, right, t_r, bad_l=None, bad=(), loss_l=None, loss_r=None, rows=5, cols=6, kind='tee', x=960, y=500, t_in=None, out=None):
+        self.L, self.Rr, self.t_r, self.bl, self.bad, self.ll, self.lr = left, right, t_r, bad_l, list(bad), loss_l, loss_r
+        self.rows, self.cols, self.kind, self.x, self.y = rows, cols, kind, x, y
+        self.t_in = t_in if t_in is not None else left[1]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        xl, xr, y = self.x - 430, self.x + 400, self.y
+        cv.line((self.x - 40, y - 250), (self.x - 40, y + 330), GREY, a * 0.45, 2)
+        garment(cv, self.kind, xl, y, 190, CREAM + (RED - CREAM) * (prog(t, self.bl) if self.bl else 0.0), a * prog(t, self.L[1]))
+        gx, gy = 112, 104; n = self.rows * self.cols; bad = dict(self.bad)
+        for i in range(n):
+            ai = a * prog(t, self.t_r + i * 0.035)
+            if ai <= 0.003: continue
+            r_, c_ = divmod(i, self.cols); X = xr + (c_ - (self.cols - 1) / 2) * gx; Y = y + (r_ - (self.rows - 1) / 2) * gy + 6
+            garment(cv, self.kind, X, Y, 36, CREAM + (RED - CREAM) * (prog(t, bad[i]) if i in bad else 0.0), ai)
+        for X, (tt, t0, sub, t1), loss in ((xl, self.L, self.ll), (xr, self.Rr, self.lr)):
+            cv.text(tt, X, y - 312, 46, 'sans_b', YELLOW, a * prog(t, t0), 'm', shadow=0.5, kind='comp')
+            cv.text(sub, X, y + 316, 38, 'sans_b', WHITE, a * prog(t, t1), 'm', shadow=0.5, kind='comp')
+            if loss: cv.text(loss[0], X, y + 382, 60, 'sans_k', RED, a * prog(t, loss[1]), 'm', shadow=0.6, kind='comp')
+
+
+class TurnRings(Comp):
+    """周转圈：items=[(名称, 一年转几次, 颜色, 时刻, 显示文字)]。每个圈里一枚圆点按次数成比例地绕圈跑（快的跑得快），中间是次数。
+    sec：把“一年”压成多少秒（所有圈同一把尺子）。"""
+
+    def __init__(self, items, sec=12.0, x=960, y=510, r=170, gap=620, t_in=None, out=None, title=None, caption=None):
+        self.items, self.sec, self.x, self.y, self.r, self.gap, self.title, self.caption = items, sec, x, y, r, gap, title, caption
+        self.t_in = t_in if t_in is not None else items[0][3]; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.items); x0 = self.x - (n - 1) * self.gap / 2; R = self.r
+        if self.title: cv.text(self.title, self.x, self.y - R - 118, 42, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        for i, (name, k, c, ts, txt) in enumerate(self.items):
+            X = x0 + i * self.gap; ai = a * prog(t, ts); C = col(c)
+            cv.circle((X, self.y), R, DARK, a * 0.55); cv.circle((X, self.y), R, GREY, a * 0.45, stroke=10)
+            ph = (t - self.t_in) / self.sec * k * 2 * math.pi - math.pi / 2; tail = min(1.5, 0.35 + 0.11 * k)
+            m = 22; P = [(X + R * math.cos(ph - tail * (1 - j / m)), self.y + R * math.sin(ph - tail * (1 - j / m))) for j in range(m + 1)]
+            cv.poly(P, C, a * 0.85, stroke=10, closed=False); cv.circle(P[-1], 19, C, a)
+            cv.text(txt, X, self.y - 6, 78, 'sans_k', C, ai, 'm', shadow=0.5, kind='comp')
+            cv.text(name, X, self.y + R + 62, 38, 'sans_b', WHITE, a, 'm', shadow=0.5, kind='comp')
+        if self.caption: cv.text(self.caption, self.x, self.y + R + 128, 26, 'sans_m', GREY, a, 'm', kind='comp')
+
+
+class Columns(Comp):
+    """竖柱图：groups=[(组名, [(x 轴标签, 值, 颜色, 时刻, 显示文字)], 满刻度值)]，一到三组并排，每组各自的比例尺（组名下注明单位）。
+    柱子从零往上长（填充动效）；arrow=[(组下标, 文字, 颜色, 时刻)]：组上方的变化牌（如“涨了八成多”）。"""
+
+    def __init__(self, groups, x=960, y=525, w=1500, h=440, bar=120, t_in=None, out=None, title=None, caption=None, arrow=()):
+        self.groups, self.x, self.y, self.w, self.h, self.bar, self.title, self.caption, self.arrow = groups, x, y, w, h, bar, title, caption, list(arrow)
+        self.t_in = t_in if t_in is not None else min(b[3] for g in groups for b in g[1]); self.out = out
+
+    def last(self):
+        return max([b[3] for g in self.groups for b in g[1] if b[3] < 1e8] + [r[3] for r in self.arrow if r[3] < 1e8] + [self.t_in])
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0, x1 = self.x - self.w / 2, self.x + self.w / 2; top, base = self.y - self.h / 2, self.y + self.h / 2
+        cv.shadow(x0 - 30, top - 150, x1 + 30, base + 130, a=0.35 * a); cv.rect(x0 - 30, top - 150, x1 + 30, base + 130, DARK, a * 0.80, r=18)
+        if self.title: cv.text(self.title, x0 + 10, top - 104, 38, 'sans_b', YELLOW, a, 'l', kind='comp')
+        n = len(self.groups); gw = self.w / n; ar = {g: (s, c, ts) for g, s, c, ts in self.arrow}
+        for i, (name, bars, mx) in enumerate(self.groups):
+            cx = x0 + gw * (i + 0.5); m = len(bars); step = min(gw * 0.86 / m, self.bar * 2.1)
+            if i: cv.line((x0 + gw * i, top - 60), (x0 + gw * i, base + 60), GREY, a * 0.4, 2)
+            cv.line((cx - gw * 0.42, base), (cx + gw * 0.42, base), WHITE, a * 0.8, 3)
+            if name: cv.text(name, cx, base + 98, 30, 'sans_b', GREY, a, 'm', kind='comp')
+            for j, (lb, v, c, ts, txt) in enumerate(bars):
+                X = cx + (j - (m - 1) / 2) * step; ai = a * prog(t, ts); hh = (self.h - 90) * v / mx * fill(t, ts, 0.9)
+                cv.text(lb, X, base + 40, 32, 'sans_b', WHITE, a, 'm', kind='comp')
+                if ai <= 0.003: continue
+                cv.rect(X - self.bar / 2, base - max(hh, 3), X + self.bar / 2, base, col(c), ai, r=6)
+                cv.text(txt, X, base - hh - 38, 48, 'sans_k', col(c), ai, 'm', shadow=0.4, kind='comp')
+            if i in ar:
+                s, c, ts = ar[i]; ai = a * prog(t, ts); w = text_width(s, 'sans_k', 42) + 44
+                cv.rect(cx - w / 2, top - 62, cx + w / 2, top + 2, col(c), ai, r=12); cv.text(s, cx, top - 30, 42, 'sans_k', WHITE if c == 'red' else BLACK, ai, 'm', kind='comp')
+        if self.caption: cv.text(self.caption, x1 - 6, base + 102 if n == 1 else top - 104, 24, 'sans_m', GREY, a, 'r', kind='comp')
+
+
+class SearchMock(Comp):
+    """搜索框示意：query 逐字打出，下面 rows 条结果依次出现，最后第一条亮成黄色（hit 时刻）并标 tag。"""
+
+    def __init__(self, query, t_type, t_rows, t_hit, tag='你的网站', x=960, y=500, w=1100, rows=4, t_in=None, out=None):
+        self.q, self.tt, self.tr, self.th, self.tag, self.x, self.y, self.w, self.rows = query, t_type, t_rows, t_hit, tag, x, y, w, rows
+        self.t_in = t_in if t_in is not None else t_type; self.out = out
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0, x1 = self.x - self.w / 2, self.x + self.w / 2; y = self.y - 270
+        cv.shadow(x0, y, x1, y + 96, a=0.4 * a); cv.rect(x0, y, x1, y + 96, WHITE, a, r=48)
+        k = int(round(cl((t - self.tt) / 0.9) * len(self.q))); cv.text(self.q[:k] + ('|' if t % 0.8 < 0.45 and k < len(self.q) else ''), x0 + 56, y + 48, 44, 'sans_m', BLACK, a, 'l', kind='comp')
+        cv.circle((x1 - 62, y + 42), 17, DARK, a, stroke=6); cv.line((x1 - 50, y + 55), (x1 - 36, y + 69), DARK, a, 7)
+        for i in range(self.rows):
+            ai = a * prog(t, self.tr + i * 0.12); Y = y + 136 + i * 112; hot = prog(t, self.th) if i == 0 else 0.0
+            cv.rect(x0 + 20, Y, x1 - 20, Y + 92, DARK, ai * 0.82, r=14)
+            if hot: cv.rect(x0 + 20, Y, x1 - 20, Y + 92, YELLOW, ai * hot, r=14); cv.text(self.tag, x0 + 60, Y + 46, 44, 'sans_k', BLACK, ai * hot, 'l', kind='comp')
+            cv.rect(x0 + 60, Y + 24, x0 + 60 + 420 - i * 50, Y + 42, GREY, ai * 0.8 * (1 - hot), r=9); cv.rect(x0 + 60, Y + 56, x0 + 60 + 760 - i * 40, Y + 68, GREY, ai * 0.4 * (1 - hot), r=6)
+        cv.text('示意', x1 - 20, y - 34, 24, 'sans_m', GREY, a, 'r', kind='comp')
+
+
+class TwoSides(Comp):
+    """两种说法 / 两种处境并排：sides=[(顶部名称, 颜色, [(一句话, 时刻), ...], 名称时刻)]，两张卡各说各的，中间一条竖线；note 下方小字（出处）。"""
+
+    def __init__(self, sides, x=960, y=500, w=1500, h=420, size=50, t_in=None, out=None, title=None, note=None, mid=None):
+        self.sides, self.x, self.y, self.w, self.h, self.size, self.title, self.note, self.mid = sides, x, y, w, h, size, title, note, mid
+        self.t_in = t_in if t_in is not None else min(s[3] for s in sides); self.out = out
+
+    def last(self):
+        return max([ln[1] for s in self.sides for ln in s[2] if ln[1] < 1e8] + [self.t_in])
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        gw = (self.w - 60) / 2; y0, y1 = self.y - self.h / 2, self.y + self.h / 2
+        if self.title: cv.text(self.title, self.x, y0 - 56, 42, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        for i, (name, c, lines, ts) in enumerate(self.sides):
+            x0 = self.x - self.w / 2 + i * (gw + 60); ai = a * prog(t, ts); cx = x0 + gw / 2
+            if ai <= 0.003: continue
+            cv.shadow(x0, y0, x0 + gw, y1, a=0.4 * ai); cv.rect(x0, y0, x0 + gw, y1, DARK, ai * 0.86, r=18); cv.rect(x0, y0, x0 + gw, y0 + 86, col(c), ai, r=18); cv.rect(x0, y0 + 50, x0 + gw, y0 + 86, col(c), ai)
+            cv.text(name, cx, y0 + 43, 42, 'sans_b', WHITE if c == 'red' else BLACK, ai, 'm', kind='comp')
+            m = len(lines); hh = (self.h - 86) / max(m, 1)
+            for j, ln in enumerate(lines): cv.text(ln[0], cx, y0 + 86 + hh * (j + 0.5), self.size, 'sans_k', col(ln[2]) if len(ln) > 2 else WHITE, a * prog(t, ln[1]), 'm', kind='comp')
+        if self.note: cv.text(self.note, self.x + self.w / 2, y1 + 40, 26, 'sans_m', GREY, a, 'r', shadow=0.5, kind='comp')
+
+
+class Checklist(Comp):
+    """竖排清单：items=[(文字, 时刻[, 颜色])]，说到哪条亮哪条，左侧编号圆牌。"""
+
+    def __init__(self, items, x=960, y=500, size=76, gap=150, t_in=None, out=None, title=None, w=None):
+        self.items, self.x, self.y, self.size, self.gap, self.title = items, x, y, size, gap, title
+        self.w = w or max(text_width(i[0], 'sans_k', size) for i in items) + size * 1.9
+        self.t_in = t_in if t_in is not None else items[0][1]; self.out = out
+
+    def last(self):
+        return max(i[1] for i in self.items if i[1] < 1e8)
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        n = len(self.items); y0 = self.y - (n - 1) * self.gap / 2; x0 = self.x - self.w / 2; r = self.size * 0.52
+        if self.title: cv.text(self.title, self.x, y0 - self.gap * 0.95, 46, 'sans_b', WHITE, a, 'm', shadow=0.6, kind='comp')
+        for i, it in enumerate(self.items):
+            ai = a * prog(t, it[1]); Y = y0 + i * self.gap; c = col(it[2]) if len(it) > 2 else YELLOW
+            if ai <= 0.003: continue
+            cv.circle((x0 + r, Y), r, c, ai); cv.text(str(i + 1), x0 + r, Y, self.size * 0.62, 'sans_k', BLACK, ai, 'm', kind='comp')
+            cv.text(it[0], x0 + r * 2 + self.size * 0.42, Y, self.size, 'sans_k', WHITE, ai, 'l', shadow=0.7, kind='comp')
+
+
+class Branch(Comp):
+    """一分为二的流程：左边一个方块，右边上下两条路。root=(文字, 说明, 时刻)；ways=[(条件, 结果, 颜色, 时刻)]（正好两条，上、下）。"""
+
+    def __init__(self, root, ways, x=960, y=530, w=1400, gap=230, t_in=None, out=None, title=None):
+        assert len(ways) == 2
+        self.root, self.ways, self.x, self.y, self.w, self.gap, self.title = root, ways, x, y, w, gap, title
+        self.t_in = t_in if t_in is not None else root[2]; self.out = out
+
+    def last(self):
+        return max(w[3] for w in self.ways)
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0 = self.x - self.w / 2; bw, bh = 460, 170
+        if self.title: cv.text(self.title, self.x, self.y - self.gap / 2 - bh / 2 - 70, 42, 'sans_b', YELLOW, a, 'm', shadow=0.5, kind='comp')
+        ar = a * prog(t, self.root[2])
+        cv.shadow(x0, self.y - bh / 2, x0 + bw, self.y + bh / 2, a=0.35 * ar); cv.rect(x0, self.y - bh / 2, x0 + bw, self.y + bh / 2, CREAM, ar, r=18)
+        cv.text(self.root[0], x0 + bw / 2, self.y - 22, 50, 'sans_k', BLACK, ar, 'm', kind='comp'); cv.text(self.root[1], x0 + bw / 2, self.y + 44, 30, 'sans_m', DARK, ar, 'm', kind='comp')
+        for k, (cond, res, c, ts) in enumerate(self.ways):
+            Y = self.y + (k - 0.5) * self.gap; X = x0 + self.w - 640; p = arc(t, ts, 0.5); ai = a * prog(t, ts)
+            if p > 0:
+                m = 24; P = []
+                for j in range(int(m * p) + 1):
+                    u = j / m; e = u * u * (3 - 2 * u); P.append((x0 + bw + 14 + (X - 14 - x0 - bw - 14) * u, self.y + (Y - self.y) * e))
+                if len(P) > 1: cv.poly(P, col(c), a, stroke=6, closed=False)
+            if ai <= 0.003: continue
+            cv.shadow(X, Y - 76, X + 640, Y + 76, a=0.35 * ai); cv.rect(X, Y - 76, X + 640, Y + 76, DARK, ai * 0.88, r=18); cv.rect(X, Y - 76, X + 220, Y + 76, col(c), ai, r=18); cv.rect(X + 180, Y - 76, X + 220, Y + 76, col(c), ai)
+            cv.text(cond, X + 110, Y, 46, 'sans_k', WHITE if c == 'red' else BLACK, ai, 'm', kind='comp'); cv.text(res, X + 430, Y, 54, 'sans_k', WHITE, ai, 'm', kind='comp')

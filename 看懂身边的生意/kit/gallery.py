@@ -10,7 +10,8 @@ from canvas import Canvas
 from chrome import ChapterTag, Subtitle, SourceLabel
 from media import Footage
 from components import (CupStack, BreakEven, CupGrid, Payback, GarmentRow, ParcelGrid, SignalPath, Chips, StackBar, PriceTag, LedgerTable, ProfitPool, DotMatrix, MapArc, Timeline, SliderGauge, CompareTable,
-                        CrossSection, QuoteCard, VerdictCard, TitleCard, Headline, CarryTag)
+                        CrossSection, QuoteCard, VerdictCard, TitleCard, Headline, CarryTag, GongStage, StyleGrid, TurnRings, Columns, SearchMock, TwoSides,
+                        Checklist, Branch)
 from brand import Hud
 
 T = 6.0     # 截图时刻：所有组件都在 0–4 秒内入场完毕
@@ -55,6 +56,14 @@ def cases():
         '20_BreakEven': [BreakEven(0.1, 0.4, 1.0, 1.8, cups=400, t_cups=2.5, be_text=lambda b: f'{b:.0f} 杯/天', caption='演示数据')],
         '21_CupGrid': [CupGrid(300, [(0, 300, 0.3, 'cream', 2.5)], y=430, title='今天的第 {n} 杯（演示）', extra=(3.2, 'yellow', '第 301 杯'))],
         '22_Payback': [Payback([('400 杯/天', '演示', 10.6, 0.3, '10.6 个月'), ('300 杯/天', '演示', 36, 1.2, '36 个月')], title='本钱多久收回来（演示）', limit=(36, '合同到期', 3.2))],
+        '26_GongStage': [GongStage([(3, '示例甲', 0.5, 'yellow'), (8, '示例乙', 1.0, 'red')], strike=[3.6], t_in=0.2)],
+        '27_StyleGrid': [StyleGrid(('1 个款式', 0.2, '3,000 件（演示）', 0.4), ('30 个款式', 0.8, '每款 100 件（演示）', 1.0), 0.8, 1.6, [(15, 2.0)], loss_l=('押错 ¥90,000', 1.8), loss_r=('押错 ¥3,000', 2.2))],
+        '28_TurnRings': [TurnRings([('甲', 3, 'white', 0.3, '3 次'), ('乙', 10, 'yellow', 0.8, '10 次')], title='一年转几次（演示）', t_in=0.1)],
+        '29_Columns': [Columns([('营收', [('去年', 23, 'white', 0.3, '23'), ('今年', 42, 'green', 0.8, '42')], 48), ('估值', [('去年', 98, 'white', 1.2, '98'), ('今年', 26, 'red', 1.6, '26')], 112)], title='演示数据', arrow=[(1, '−73%', 'red', 2.0)])],
+        '30_SearchMock': [SearchMock('wedding dress', 0.2, 1.0, 2.0)],
+        '31_TwoSides': [TwoSides([('甲的说法', 'yellow', [('没打招呼就走了', 0.6)], 0.3), ('乙的说法', 'cream', [('双方和平分开', 1.2)], 0.9)], note='演示')],
+        '32_Checklist': [Checklist([('货，要停多久？', 0.3), ('钱，是谁先付？', 0.8), ('路，由谁说了算？', 1.3)], title='先问三句话', y=560)],
+        '33_Branch': [Branch(('先做 100 件', '试着卖', 0.2), [('卖得好', '马上追加', 'green', 0.8), ('卖不动', '就不再做', 'red', 1.3)], title='演示')],
         '14_Headline_CarryTag': [Headline('每碗留下 ¥3', 0.3), CarryTag('每碗留下 ¥3（演示）', 0.6),
                                  SourceLabel('示意')],
     }

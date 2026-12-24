@@ -55,6 +55,63 @@ class ChapterTag:
             if p > 0: cv.rect(x0, y0, x0 + self.TICK_W * p, y0 + self.TICK_H, YELLOW, a, r=2.5)
 
 
+class ChapterBar:
+    """顶部章节栏（S01E03 第四版起，用户 2026-12-24 要求）：全片各章横排成一条，占 x 40–1556，不进右上角标区。
+    讲过的章白字 + 黄线，正在讲的章展开成黄底黑字的“章号 + 全名”，没讲到的灰字；每章名字下面一条细线，按时间从左向右填满。
+    栏下一行是当前子节拍名（黄字，先出后入）。chapters 同 ChapterTag，另加 short='四字以内的短名'。"""
+    X0, X1, Y0, Y1 = 40, 1556, 16, 74
+    PX, PXN, NO, PAD = 26, 29, 24, 14
+    BEAT_Y, BEAT_PX = 104, 33
+
+    def __init__(self, chapters, t_end=None):
+        self.ch = chapters; self.t_end = t_end
+        self.ws = [text_width(c.get('short', c['name']), 'sans_b', self.PX) for c in chapters]
+        self.wf = [text_width(c['name'], 'sans_k', self.PXN) + text_width(c['no'], 'sans_k', self.NO) + 12 + 2 * self.PAD for c in chapters]
+        worst = sum(self.ws) + max(f - w for f, w in zip(self.wf, self.ws))
+        self.gmin = (self.X1 - self.X0 - 36 - worst) / max(1, len(chapters) - 1)
+        assert self.gmin >= 14, f'章节栏放不下：最窄间隔只有 {self.gmin:.0f}px，把 short 写短一点'
+
+    def draw(self, cv, t):
+        a = fade_out(t, self.t_end) if self.t_end is not None else 1.0
+        if a <= 0.003: return
+        n = len(self.ch); k = max([i for i, c in enumerate(self.ch) if c['t0'] <= t] or [0])
+        f = [0.0] * n; p = prog(t, self.ch[k]['t0'], DUR) if k else 1.0
+        f[k] = p
+        if k: f[k - 1] = 1 - p
+        w = [s + (b - s) * v for s, b, v in zip(self.ws, self.wf, f)]
+        gap = (self.X1 - self.X0 - 36 - sum(w)) / max(1, n - 1)
+        cv.shadow(self.X0, self.Y0, self.X1, self.Y1, a=0.30 * a, sigma=12, dy=2)
+        cv.rect(self.X0, self.Y0, self.X1, self.Y1, DARK, 0.72 * a, r=12)
+        x = self.X0 + 18; y = (self.Y0 + self.Y1) / 2 - 4
+        for i, c in enumerate(self.ch):
+            if f[i] > 0.01:                                          # 正在讲的章：黄底黑字
+                cv.rect(x, y - 19, x + w[i], y + 19, YELLOW, a * f[i], r=7)
+                at = a * cl((f[i] - 0.9) / 0.1)
+                xn = x + self.PAD
+                cv.text(c['no'], xn, y, self.NO, 'sans_k', BLACK, at * 0.62, 'l', kind='tag')
+                cv.text(c['name'], xn + text_width(c['no'], 'sans_k', self.NO) + 12, y, self.PXN, 'sans_k', BLACK, at, 'l', kind='tag')
+            if f[i] < 0.5:
+                cv.text(c.get('short', c['name']), x + w[i] / 2, y, self.PX, 'sans_b', WHITE if i < k else (0.72, 0.74, 0.77), a * (1 - 2 * f[i]) * (0.95 if i < k else 0.85), 'm', kind='tag')
+            t1 = self.ch[i + 1]['t0'] if i + 1 < n else (self.t_end or c['t1'])
+            done = cl((t - c['t0']) / max(1e-3, t1 - c['t0']))
+            yl = self.Y1 - 8
+            cv.rect(x, yl, x + w[i], yl + 3, GREY, a * 0.38, r=1.5)
+            if done > 0.004: cv.rect(x, yl, x + max(3, w[i] * done), yl + 3, YELLOW, a * 0.95, r=1.5)
+            x += w[i] + gap
+        # 当前子节拍
+        c = self.ch[k]; beats = c.get('beats', []); cur = [i for i, (_, tb) in enumerate(beats) if tb is not None and tb <= t]
+        if cur:
+            i = cur[-1]; tb = beats[i][1]
+            ae = fade_out(t, self.ch[k + 1]['t0'] - XFADE) if k + 1 < n else 1.0
+            def beat(s, al):
+                if al <= 0.003: return
+                cv.shadow(self.X0, self.BEAT_Y - 20, self.X0 + 26 + text_width(s, 'sans_b', self.BEAT_PX), self.BEAT_Y + 20, a=0.40 * al, sigma=16, dy=0)
+                cv.rect(self.X0 + 4, self.BEAT_Y - 14, self.X0 + 9, self.BEAT_Y + 14, YELLOW, al, r=2)
+                cv.text(s, self.X0 + 22, self.BEAT_Y, self.BEAT_PX, 'sans_b', YELLOW, al, 'l', shadow=0.6, kind='tag')
+            if i > 0: beat(beats[i - 1][0], a * ae * fade_out(t, tb))
+            beat(beats[i][0], a * ae * prog(t, tb + (XFADE * 0.6 if i > 0 else 0)))
+
+
 PUNCT = '，。？！；：、,.?!;:'
 
 

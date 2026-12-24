@@ -11,7 +11,7 @@ import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from style import W, H, FPS, XFADE, cl, eo
 from canvas import Canvas
-from chrome import ChapterTag, Subtitle, SourceLabel, split_cues
+from chrome import ChapterTag, ChapterBar, Subtitle, SourceLabel, split_cues
 from media import Footage
 from voice import TL
 from ending import BrandEnding
@@ -76,7 +76,7 @@ class Film:
                 assert s.get('label'), f'素材镜头 {i} 缺来源标注'
                 assert self.F.meta[s['clip']].get('use') != 'blur_only', f"素材 {s['clip']} 只许作虚化底（media.json use=blur_only），镜头 {i} 不能清晰使用"
                 s['_label'] = SourceLabel(s['label'])
-        self.tag = ChapterTag(self.plan['chapters'], t_end=self.end - XFADE)
+        self.tag = (ChapterBar if self.plan.get('chapter_bar') else ChapterTag)(self.plan['chapters'], t_end=self.end - XFADE)
         self.sub = Subtitle(make_cues(self.T))
         self.hud = Hud()
         self.ending = None
