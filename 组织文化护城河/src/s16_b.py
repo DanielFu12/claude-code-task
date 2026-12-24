@@ -88,7 +88,7 @@ def s_a7(cv, t, t0, t1):
 def s_a8(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = [WT('a8', w) - 0.1 for w in ('永辉从', '到二零二六', '换货架', '第一家试点', '可顾客', '自己做错', '这些看不见')]
     if t < m2: cut(cv, t, [(t0, 'dl_city', dict(z=(1.02, 1.1))), (m1, 'dl_shelf', dict(z=(1.02, 1.1)))], m2); low(cv, t, t0 + 0.2, '都在学胖东来', '国内很多超市', te=m1); low(cv, t, m1 + 0.1, '永辉，跟着学', '2024 年起', size=P(92, 108)); return
-    if t < m3: shot(cv, t, 'yh_wd', m2, m3, z=(1.02, 1.1), gain=0.6); k = on(t, m2 + 0.05); n = 338 * ease(lin(t, m2 + 0.2, WT('a8', '三百三十八') + 0.5)); y = P(1180, 720); _shade(cv, P(30, 60), y - 160, P(800, 900), y + 100, 0.5 * k); label(cv, '到 2026 年 9 月底，改造好', P(56, 96) - 13, y - P(124, 140), P(42, 44), GOLD, k, 'sans_bold', 'l'); num(cv, P(56, 96), y, '%d' % round(n), '家店', k, P(190, 210), anchor='l'); return
+    if t < m3: shot(cv, t, 'yh_wd', m2, m3, z=(1.02, 1.1), gain=0.6); k = on(t, m2 + 0.05); n = 338 * ease(lin(t, m2 + 0.2, WT('a8', '三百三十八') + 0.15)); y = P(1180, 720); _shade(cv, P(30, 60), y - 160, P(800, 900), y + 100, 0.5 * k); label(cv, '到 2026 年 9 月底，改造好', P(56, 96) - 13, y - P(124, 140), P(42, 44), GOLD, k, 'sans_bold', 'l'); num(cv, P(56, 96), y, '%d' % round(n), '家店', k, P(190, 210), anchor='l'); return
     bgshot(cv, t, 'yh_wd', m3, t1, 0.20); w, h = P(940, 840), P(430, 560); BA, BB = P(((70, 340), (70, 820)), ((90, 220), (990, 220))); ka, kb = on(t, m3), on(t, m5)
     x, y = BA; card(cv, x, y, x + w, y + h, mix(TEAL, INK, 0.88), 0.95 * ka, TEAL, r=26, w=3, glow=0.35); label(cv, '看得见的', x + 40, y + 62, P(48, 48), TEAL, ka, 'sans_black', 'l'); S = ('换货架', '换商品', '涨工资')
     for i, (s, ts) in enumerate(zip(S, (m3, WT('a8', '换商品') - 0.1, WT('a8', '涨工资') - 0.1))):

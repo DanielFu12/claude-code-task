@@ -12,7 +12,7 @@ def s_o1(cv, t, t0, t1):
         folks(cv, x0, y, 5, 5, dx, 0, s, a, lambda i: (mix(WHITE, GDIM, k) if i == 3 else WHITE, 1)); x3 = x0 + 3 * dx
         if k > 0: L = layer(); circle(L, (x3, y), s * 0.62, 6); stroke_layer(cv, L, RED, a * k, glow=0.6)
         label(cv, '没来上班', x3, y + s * 0.62 + 56, P(48, 50), PINK, a * k, 'sans_black'); title(cv, '每 5 个工人里', a, WHITE, P(470, 210), P(66, 68)); source(cv, SRC_TAL, a); return
-    if t < m7: cut(cv, t, [(m4, 'cad_axle', dict(z=(1.03, 1.12))), (m5, 'm_body2', {}), (WT('o1', '打不着火') - 0.1, 'm_drop', {}), (m6, 'm_car', dict(z=(1.02, 1.08)))], m7); low(cv, t, m4 + 0.1, '上班时间，喝酒', te=m5); low(cv, t, m5 + 0.1, '开不走的新车', te=m6); low(cv, t, m6 + 0.1, '先拖走，再返修'); return
+    if t < m7: cut(cv, t, [(m4, 'cad_axle', dict(z=(1.03, 1.12))), (m5, 'm_body2', {}), (m6, 'm_car', dict(z=(1.02, 1.08)))], m7); low(cv, t, m4 + 0.1, '上班时间，喝酒', te=m5); low(cv, t, m5 + 0.1, '开不走的新车', te=m6); low(cv, t, m6 + 0.1, '先拖走，再返修'); return
     shot(cv, t, 'gm_dora', m7, t1, z=(1.02, 1.12), gain=0.85); k = on(t, m7 + 0.1); low(cv, t, m7 + 0.05, '停产，关门', '1982 年', size=P(100, 120))
 
 
@@ -137,7 +137,7 @@ def s_p2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = [WT('p2', w) - 0.1 for w in ('看不见的，', '大家看着', '谁稍微慢了', '马上就能', '谱子上写着', '到底弱多少', '这种默契', '是一遍一遍')]
     if t < m1: cut(cv, t, [(t0, 'or_stand', dict(z=(1.03, 1.12))), (WT('p2', '看得见') - 0.1, 'vio1', {})], m1); low(cv, t, t0 + 0.3, '看得见，买得到', '乐谱和乐器', size=P(88, 104)); return
     if t < m5:
-        u = lin(t, m1, m5); zf = ease(lin(t, m3 - 0.5, m3 + 0.5)) * (1 - ease(lin(t, m4 + 1.0, m5))); R = _ROW[2][8]; o = Orc(1.0 + 0.05 * u + P(0.55, 0.12) * zf, P(-60, -110) * zf, P(-110, 40) * zf); o.draw(cv, 'full', 1.0, 1.0); hk = ease(lin(t, m3 + 0.1, m3 + 0.5)); bk = ease(lin(t, m4, m4 + 0.5)); waves(cv, t, o, 1.0, 1.0, 1.1, k0=ease(lin(t, WT('p2', '几十个人') - 0.3, WT('p2', '默契') + 0.2)) * 1.02, slip=((2, 8), 1 - hk * (1 - bk), 0.8 * hk * (1 - bk)))
+        u = lin(t, m1, m5); zf = ease(lin(t, m3 - 0.5, m3 + 0.5)) * (1 - ease(lin(t, m4 + 1.0, m5))); R = _ROW[2][8]; o = Orc(1.0 + 0.05 * u + P(0.55, 0.12) * zf, P(-60, -110) * zf, P(-55, 40) * zf); o.draw(cv, 'full', 1.0, 1.0); hk = ease(lin(t, m3 + 0.1, m3 + 0.5)); bk = ease(lin(t, m4, m4 + 0.5)); waves(cv, t, o, 1.0, 1.0, 1.1, k0=ease(lin(t, WT('p2', '几十个人') - 0.3, WT('p2', '默契') + 0.2)) * 1.02, slip=((2, 8), 1 - hk * (1 - bk), 0.8 * hk * (1 - bk)))
         if t > m2 - 0.2:
             b = o.p(*SEAT['baton']); sound(cv, t, b[0], b[1], m2, on(t, m2) * (1 - on(t, m3 - 0.6)), 3, 190)
         qa = fade(t, WT('p2', '默契') - 0.1, m2 - 0.05, 0.3, 0.25); y = P(330, 850); ya = P(1290, 886); big(cv, '默契', CX, ya, P(130, 120), qa, GOLD, GOLDG); label(cv, '看着指挥，也互相听着', CX, ya, P(64, 66), WHITE, fade(t, m2, m3 - 0.1, 0.3, 0.25), 'sans_black'); label(cv, '有人慢了一点', CX, ya, P(64, 66), PINK, fade(t, m3 + 0.1, m4 - 0.02, 0.25, 0.2), 'sans_black'); label(cv, '旁边的人，马上带上来', CX, ya, P(64, 66), GOLD, on(t, m4 + 0.05), 'sans_black'); return
@@ -152,7 +152,7 @@ def s_p3(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'geely', t0, m1, z=(1.02, 1.06)); low(cv, t, t0 + 0.2, '公司也一样'); return
     if t < m3:
         bgshot(cv, t, 'geely', m1, m3, 0.24); a = on(t, m1, 0.2)
-        for i, (l_, r_, ts, ts2, ia, ib) in enumerate((('机器', '乐器', m1, WT('p3', '乐器') - 0.15, 'precision_manufacturing', 'music_note'), ('手册、标语', '乐谱', m2, WT('p3', '乐谱') - 0.15, 'menu_book', 'library_music'))):
+        for i, (l_, r_, ts, ts2, ia, ib) in enumerate((('机器', '乐器', m1, WT('p3', '乐器') - 0.15, 'precision_manufacturing', 'music_note'), ('手册、标语', '乐谱', m2, WT('p3', '就像乐谱') - 0.15, 'menu_book', 'library_music'))):
             y = P(560, 350) + i * P(420, 270); k, k2 = on(t, ts), on(t, ts2); w = P(420, 560); xa, xb = P((290, 790), (560, 1360)); hh = P(150, 105)
             for x, s, ic, c, q in ((xa, l_, ia, SKY, k), (xb, r_, ib, GOLD, k2)): card(cv, x - w / 2, y - hh, x + w / 2, y + hh, mix(c, INK, 0.84), 0.95 * q, c, r=24, w=3, glow=0.4); icon(cv, ic, x - (0 if VERT else 180), y - P(54, 0), P(110, 120), c, q); label(cv, s, x + (0 if VERT else 60), y + P(76, 0), P(56, 64), WHITE, q, 'sans_black')
             label(cv, '＝', (xa + xb) / 2, y, 70, WHITE, k2, 'sans_black')
@@ -165,7 +165,7 @@ def s_p4(cv, t, t0, t1):
     if t < m2:
         shot(cv, t, 'office_night', t0, m2, z=(1.02, 1.10), gain=0.60); a = on(t, m1); y = P(620, 400); label(cv, '企业文化', CX, y - P(150, 150), P(60, 62), GOLD, on(t, t0 + 0.2), 'sans_black'); big(cv, '没人盯着的时候，', CX, y, P(112, 128), a); big(cv, '大家会怎么做', CX, y + P(150, 160), P(112, 128), on(t, WT('p4', '大家会怎么') - 0.1), GOLD, GOLDG); return
     c = [(m2, 'm_wheel', dict(off=5)), (WT('p4', '做上一千遍') - 0.05, 'm_hand', {}), (WT('p4', '一万遍') - 0.05, 'cad_axle', dict(z=(1.05, 1.12))), (m3, 'm_shaft', {}), (m4, 'ford_kc', dict(z=(1.05, 1.13)))]; cut(cv, t, c, t1)
-    k = lin(t, WT('p4', '做上一千遍') - 0.2, WT('p4', '一万遍') + 0.5); n = int(10 ** (4 * ease(k))) if k > 0 else 1; q = on(t, m2 + 0.2) * (1 - on(t, m3 - 0.25, 0.2)); y = P(1190, 740); _shade(cv, P(30, 60), y - 110, P(640, 800), y + 90, 0.5 * q); num(cv, P(56, 96), y, '{:,}'.format(n), '遍', q, P(150, 170), anchor='l'); low(cv, t, m3 + 0.05, '共同的习惯', te=m5); low(cv, t, m5 + 0.05, '惯例', '新来的人，也跟着这么做', size=P(150, 170), grad=GOLDG, col=GOLD)
+    k = lin(t, WT('p4', '做上一千遍') - 0.2, WT('p4', '一万遍') + 0.1); n = int(10 ** (4 * ease(k))) if k > 0 else 1; q = on(t, m2 + 0.2) * (1 - on(t, m3 - 0.25, 0.2)); y = P(1190, 740); _shade(cv, P(30, 60), y - 110, P(640, 800), y + 90, 0.5 * q); num(cv, P(56, 96), y, '{:,}'.format(n), '遍', q, P(150, 170), anchor='l'); low(cv, t, m3 + 0.05, '共同的习惯', te=m5); low(cv, t, m5 + 0.05, '惯例', '新来的人，也跟着这么做', size=P(150, 170), grad=GOLDG, col=GOLD)
 
 
 def s_p5(cv, t, t0, t1):
