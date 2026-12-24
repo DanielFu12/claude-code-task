@@ -11,14 +11,14 @@ def s_c2(cv, t, t0, t1):
     if t < m2:
         if t < m1: shot(cv, t, 'ap1', t0, m1); low(cv, t, t0 + 0.2, '两家低票价航空公司', '都以企业文化出名', size=P(76, 92)); return
         shot(cv, t, 'pe_747', m1, m2 + 3, z=(1.03, 1.10)); low(cv, t, m1 + 0.1, '人民捷运', '美国 · 1981 年首航', size=P(110, 130)); return
-    if t < m4: cut(cv, t, [(m2, 'pe_747', dict(z=(1.25, 1.32), c0=P((0.66, 0.5), (0.62, 0.42)))), (m3, 'st_lib', dict(off=6))], m4); low(cv, t, m2 + 0.1, '员工人人都是股东', te=m3, size=P(82, 100)); low(cv, t, m3 + 0.1, '哈佛的教学案例', size=P(82, 100)); return
+    if t < m4: cut(cv, t, [(m2, 'pe_747', dict(z=(1.25, 1.32), c0=P((0.66, 0.5), (0.62, 0.42)))), (m3, 'st_write', dict(off=4))], m4); low(cv, t, m2 + 0.1, '员工人人都是股东', te=m3, size=P(82, 100)); low(cv, t, m3 + 0.1, '哈佛的教学案例', size=P(82, 100)); return
     if t < m6:
         bgshot(cv, t, 'pe_747', m4, m6, 0.26); a = on(t, m4, 0.2); y = P(600, 370); big_ = 1 + 0.12 * ease(lin(t, HIT['buy3'], HIT['buy3'] + 0.7)); R = P([(-330, 0), (0, 0), (330, 0)], [(-520, 0), (0, 0), (520, 0)]); xm, ym = CX, P(560, 430); g = [ease(lin(t, WT('c2', '买下三家') - 0.3 + 0.28 * i, WT('c2', '买下三家') + 0.35 + 0.28 * i)) for i in range(3)]
         title(cv, '几个月，买下三家航空公司', on(t, WT('c2', '几个月里') - 0.1), WHITE, P(340, 190), P(62, 68))
         for i in range(3):
             x0, yy = xm + P(360, 640) * (i - 1), ym + P(330, 0 if i != 1 else 0) + P(0, 270 if i == 1 else 0); k = clamp(t - WT('c2', '几个月里') + 0.1 - 0.12 * i) ; e = g[i]; x = x0 + (xm - x0) * e; yv = yy + (ym - yy) * e; icon(cv, 'flight', x, yv, P(150, 160), SKY, min(1, k * 3) * (1 - e ** 3) * a)
-        icon(cv, 'flight', xm, ym, P(230, 230) * (1 + 0.14 * sum(g)), GOLD, a); k = on(t, m5); h = P(330, 230) * ease(lin(t, m5, m5 + 0.9)); yb = P(1240, 830); w = P(640, 900); L = layer(); rect(L, CX - w / 2, yb - h * 0.62, CX + w / 2, yb, r=16); fill(cv, L, (0.62, 0.17, 0.15), 0.92 * k)
-        if h > 60: label(cv, '一身的债', CX, yb - h * 0.31, P(76, 78), WHITE, on(t, m5 + 0.35), 'sans_black')
+        icon(cv, 'flight', xm, ym, P(230, 230) * (1 + 0.14 * sum(g)), GOLD, a); k = on(t, m5); h = P(330, 230) * ease(lin(t, m5, m5 + 0.45)); yb = P(1240, 830); w = P(640, 900); L = layer(); rect(L, CX - w / 2, yb - h * 0.62, CX + w / 2, yb, r=16); fill(cv, L, (0.62, 0.17, 0.15), 0.92 * k)
+        if h > 60: label(cv, '一身的债', CX, yb - h * 0.31, P(76, 78), WHITE, on(t, m5 + 0.12, 0.25), 'sans_black')
         return
     if t < m7: shot(cv, t, 'ap2', m6, m7); low(cv, t, m6 + 0.1, '大公司，也拼起低价', '对手学会了', size=P(82, 98), col=PINK); return
     g = 1 - 0.72 * ease(lin(t, WT('c2', '它就被并进') - 0.1, t1)); shot(cv, t, 'pe_747', m7, t1, z=(1.03, 1.08), gain=g); low(cv, t, m7 + 0.05, '并入别的航空公司', '1987 年 2 月 · 还不到六年', te=HIT['gone'] - 0.05, size=P(84, 100)); low(cv, t, HIT['gone'] + 0.05, '牌子，没了', '人民捷运', size=P(110, 130), col=PINK)

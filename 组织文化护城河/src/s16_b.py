@@ -3,7 +3,7 @@ BOT = P(1290, 886)      # 乐团 / 三维镜头下方一行大字的位置
 
 
 def under(cv, s, a, col=WHITE, size=None, y=None): label(cv, s, CX, y or BOT, size or P(66, 68), col, a, 'sans_black')
-def tops(cv, s, a, col=WHITE, size=None): label(cv, s, P(CX, 690), P(392, 136), size or P(76, 72), col, a, 'sans_black')      # 三维流水线：字放在横梁上方，不压人和车
+def tops(cv, s, a, col=WHITE, size=None): label(cv, s, P(CX, 1366), P(392, 322), size or 76 if VERT else min(70, 636 / len(s)), col, a, 'sans_black')      # 三维流水线：竖版字放在横梁上方；横版放在两根立柱之间的空处
 def dimcv(cv, k): cv *= 1 - k
 
 
@@ -32,7 +32,7 @@ def s_a3(cv, t, t0, t1):
     for a_, b_, s, c in S: tops(cv, s, fade(t, a_ + 0.08, b_ - 0.04, 0.28, 0.2), c, P(78, 72))
     ts = HIT['pull']
     if ts < t < ts + 2.6:      # 音乐声：从灯箱旁散开
-        xs, ys = P((709, 572), (1457, 206)); sound(cv, t, xs, ys, ts, 1 - on(t, ts + 2.0, 0.5), 3, P(130, 110))
+        xs, ys = P((709, 572), (1457, 206)); sound(cv, t, xs, ys, ts, 1 - on(t, ts + 2.0, 0.5), 3, P(130, 84))
 
 
 def s_a4(cv, t, t0, t1):
