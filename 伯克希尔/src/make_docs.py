@@ -68,7 +68,7 @@ for k in sorted(ims):
 w('\n## 声音\n')
 w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章整录，逐句子序列 DTW 切句，对齐与逐字核对通过；各章音高、频谱、响度统一到全片（`src/voice_match.py`，只过一遍处理）；填充音“嗯”等全文排查（`src/scan_filler.py`）。旁白保持干声，不加混响、不垫噪底，不模仿任何真实人物。')
 w('- 配乐：Kevin MacLeod（incompetech.com），CC BY 4.0，可商用、需署名。共 ' + str(len({c['n'] for c in CU})) + ' 首：' + '、'.join(f'《{f[:-4]}》' for f in sorted({c['file'] for c in CU})) + '。按旁白的冲突、揭晓、转折重新剪辑，不循环；同一首曲子再出现时取不同的乐段，乐句不重复。')
-w('- 混音：旁白优先，逐句保证旁白比配乐高 14 LU 以上（平均约 17.5 LU）；整片 −14 LUFS，峰值 −1.0 dBFS。能量曲线见 `docs/配乐能量曲线.png`。')
+w('- 混音：旁白优先，逐句保证旁白比配乐高 14 LU 以上（平均约 17.5 LU）；整片 −14 LUFS，成片真峰值 −0.7 dBFS（编码前过一遍限幅，防止 AAC 编码后削波）。能量曲线见 `docs/配乐能量曲线.png`。')
 w('\n### 配乐分段\n\n| 时间 | 曲目 | 取自曲中 |\n|---|---|---|')
 for c in sorted(CU, key=lambda c: c['Ta']): w(f'| {ts(c["Ta"])}–{ts(c["Tb"])} | {c["file"][:-4]} | {ts(c["ta"])}–{ts(c["tb"])} |')
 def label(t):

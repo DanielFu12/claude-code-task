@@ -533,7 +533,7 @@
 
 - 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章整录，逐句子序列 DTW 切句，对齐与逐字核对通过；各章音高、频谱、响度统一到全片（`src/voice_match.py`，只过一遍处理）；填充音“嗯”等全文排查（`src/scan_filler.py`）。旁白保持干声，不加混响、不垫噪底，不模仿任何真实人物。
 - 配乐：Kevin MacLeod（incompetech.com），CC BY 4.0，可商用、需署名。共 62 首：《Anguish》、《Arcadia》、《Ascending the Vale》、《At Rest》、《Beauty Flow》、《Bittersweet》、《Clean Soul》、《Colossus》、《Comfortable Mystery》、《Crisis》、《Dark Times》、《Daybreak》、《Deep Haze》、《Dreamer》、《Dreams Become Real》、《Eastern Thought》、《Echoes of Time v2》、《End of the Era》、《Finding the Balance》、《For the Fallen》、《Ghostpocalypse - 3 Road of Trials》、《Gymnopedie No 1》、《Hand Balance Redux》、《Heartbreaking》、《Hidden Agenda》、《Impromptu in Quarter Comma Meantone》、《Industrious Ferret》、《Inspired》、《Kalimba Relaxation Music》、《Light Thought var 1》、《Lightless Dawn》、《Long Road Ahead B》、《Long Road Ahead》、《Majestic Hills》、《March of the Mind》、《Meditation Impromptu 01》、《Meditation Impromptu 02》、《Movement Proposition》、《Night Vigil》、《Overheat》、《Pamgaea》、《Perspectives》、《Plans in Motion》、《Reminiscing》、《Rising Tide》、《Rynos Theme》、《Serene》、《Shenyang》、《Smoking Gun》、《Stages of Grief》、《Tech Live》、《The Descent》、《The Parting》、《Thinking Music》、《Touching Moments Five - Circle》、《Touching Moments One - Pulse》、《Touching Moments Two - Higher》、《Unanswered Questions》、《Virtutes Instrumenti》、《Vision of Persistence》、《Water Prelude》、《With the Sea》。按旁白的冲突、揭晓、转折重新剪辑，不循环；同一首曲子再出现时取不同的乐段，乐句不重复。
-- 混音：旁白优先，逐句保证旁白比配乐高 14 LU 以上（平均约 17.5 LU）；整片 −14 LUFS，峰值 −1.0 dBFS。能量曲线见 `docs/配乐能量曲线.png`。
+- 混音：旁白优先，逐句保证旁白比配乐高 14 LU 以上（平均约 17.5 LU）；整片 −14 LUFS，成片真峰值 −0.7 dBFS（编码前过一遍限幅，防止 AAC 编码后削波）。能量曲线见 `docs/配乐能量曲线.png`。
 
 ### 配乐分段
 
