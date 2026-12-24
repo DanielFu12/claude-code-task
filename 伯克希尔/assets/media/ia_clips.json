@@ -1311,5 +1311,31 @@
   "year": "1995",
   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
   "url": "https://archive.org/details/gov.dot.fhwa.ttp.vh-315"
+ },
+ "pd_eng": {
+  "id": "American1956_4",
+  "file": "American1956_4.mpeg",
+  "title": "American Engineer (Part IV)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/American1956_4",
+  "at": [
+   88.0,
+   136.0,
+   152.0
+  ]
+ },
+ "bf_meter": {
+  "id": "Meter1",
+  "file": "Meter1.mp4",
+  "title": "Meter 1 (Free to Use HD Stock Video Footage)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/Meter1",
+  "at": [
+   10.0
+  ]
  }
 }

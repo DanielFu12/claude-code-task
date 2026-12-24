@@ -210,6 +210,7 @@ class Shot:
     def frame(self, i):
         n = max(0, i - int(round((self.o['sync'] if 'sync' in self.o else self.t0 - .2) * FPS)))
         if self.img: return self.photo(i / FPS)
+        if self.ref.startswith('sot:'): n = min(n, int(SEG['sot_' + self.ref[4:]]['len'] * FPS) - 2)     # 跳着取帧时不越过片尾
         if self.p is None or n < self.n or n > self.n + 45: self.close(); self.open(n)
         while self.n < n:
             b = self.p.stdout.read(W * PIC_H * 3); self.n += 1

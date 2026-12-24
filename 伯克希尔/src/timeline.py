@@ -34,6 +34,14 @@ END_HOLD, DISSOLVE, POST_LOGO = 0.4, 1.0, 7.4
 ORDER = ['hook'] + [f'ch{k}' for k in range(1, 11)]
 
 
+# 个别句子的逐字时间戳在句尾缺失：按录音里实测的发声段补齐（字串, 起, 止；相对发声起点的秒数）
+CT_ADD = dict(b5=[('芒格说', 17.17, 17.62), ('值', 17.90, 18.05), ('巴菲特最多只肯出两千五百万', 18.73, 20.78), ('心里还直打鼓', 21.12, 21.86)])
+def patch(lid, text, ct):
+    if lid not in CT_ADD: return ct
+    p0 = text.find(CT_ADD[lid][0][0]); ct = [c for c in ct if c[0] < p0]
+    for w, a, b in CT_ADD[lid]:
+        k = text.index(w, p0); ct += [[k + j, round(a + (b - a) * j / len(w), 3)] for j in range(len(w))]; p0 = k + len(w)
+    return ct
 def even(ct):
     """参考音频映射过来的逐字时刻，个别处会挤成一团再空一段：挤住的字在这一段里匀开"""
     c = [list(x) for x in ct]; k = 0
@@ -64,7 +72,7 @@ def build(work, quiet=False):
         elif segs[-1].get('kind') == 'sot': t = segs[-1]['start'] + segs[-1]['dur'] + SOT_AFTER[segs[-1]['id'][4:]]
         else:
             prev = segs[-1]; t = prev['start'] + prev['dur'] + vo[prev['id']]['gap'] + QUOTE_HOLD.get(prev['id'], 0) + STORY.get(prev['id'], 0)
-        m = vo[lid]; segs.append(dict(id=lid, ch=ch, text=l[2], start=round(t, 3), dur=m['dur'], ct=even(m['ct'])))
+        m = vo[lid]; segs.append(dict(id=lid, ch=ch, text=l[2], start=round(t, 3), dur=m['dur'], ct=even(patch(lid, l[3] or l[2], m['ct']))))
         for sid, so in SOTS.items():
             if so['after'] != lid: continue
             sm = sot[sid]; ts_ = t + m['dur'] + SOT_PRE

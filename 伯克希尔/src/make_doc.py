@@ -99,7 +99,7 @@ for n, (s, p, H, rg, *sd) in D.items():
     cy = (min(b[1] for b in B) + max(b[3] for b in B)) / 2 if B else ph / 2
     for o, (cw, ch, px, py, w, h) in dict(h=(1920, 1080, 800, 170, 1060, 730), v=(1080, 1471, 36, 275, 1008, 640)).items():
         bw = xs1 - xs0
-        if rg == 'full': h = 900 if o == 'h' else 960; w = round(h * pw / ph); px = 1130 if o == 'h' else (1080 - w) // 2; py = 130 if o == 'h' else 300      # 整页竖放
+        if rg == 'full': h = 900 if o == 'h' else 690; w = round(h * pw / ph); px = 1130 if o == 'h' else (1080 - w) // 2; py = 130 if o == 'h' else 300      # 整页竖放
         bh = bw * h / w
         y0 = 0 if rg == 'full' else ph * rg[0] if rg else cy - bh / 2; y0 = min(max(y0, 0), ph - bh)
         c = im[int(y0 * K):int((y0 + bh) * K), int(max(xs0, 0) * K):int(xs1 * K)]; c = cv2.resize(c, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)
