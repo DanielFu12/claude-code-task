@@ -8,8 +8,9 @@ cd "$(dirname "$0")/.."
 EP=S01E03_希音
 python3 kit/media.py $EP prepare
 python3 kit/media.py $EP list
-[ -f $EP/work/voice.wav ] || python3 kit/voice.py $EP synth
+[ -f $EP/work/voice.wav ] || python3 kit/voice.py $EP parts
 python3 kit/voice.py $EP check
+python3 kit/voice.py $EP drift            # 声音前后是否一致
 python3 kit/listen.py $EP
 rm -rf $EP/work/segs $EP/work/audit
 python3 kit/render.py $EP segs ${JOBS:-4}          # 每 30 秒一段，内存占用小

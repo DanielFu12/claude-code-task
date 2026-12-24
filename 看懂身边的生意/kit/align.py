@@ -62,7 +62,14 @@ def align(full, H):
 
 
 def main(ep, mp3, ref=None):
-    full = ''.join(l[2] for l in script(ep).LINES); y = load16(mp3); db = loud(y); H = heard(y, chunks(db)); idx, per = align(full, H)
+    words = words_for(''.join(l[2] for l in script(ep).LINES), mp3, ref)
+    json.dump(words, open(os.path.join(ep, 'work', 'voice_align.json'), 'w'), ensure_ascii=False)
+    return words
+
+
+def words_for(full, mp3, ref=None):
+    """一段文字 + 它的录音 → 逐字时间 [(字, 开口, 收声), ...]"""
+    y = load16(mp3); db = loud(y); H = heard(y, chunks(db)); idx, per = align(full, H)
     off = {n: 0.0 for n in per}
     if ref:
         k = 0; rt = {}
@@ -97,7 +104,6 @@ def main(ep, mp3, ref=None):
     for k, i in enumerate(idx): words.append((full[i], round(float(S[k]), 3), round(float(max(E[k], S[k] + 0.03)), 3)))
     if ref:
         d = np.array([S[k] - rt[i] for k, i in enumerate(idx) if i in rt]); print('跟服务时间戳比：%d 字，中位 %.3f，90%% 在 ±%.3f 内，最大 %.3f' % (len(d), np.median(d), np.percentile(abs(d), 90), abs(d).max()))
-    json.dump(words, open(os.path.join(ep, 'work', 'voice_align.json'), 'w'), ensure_ascii=False)
     return words
 
 

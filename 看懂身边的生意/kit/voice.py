@@ -1,7 +1,9 @@
-"""旁白：整篇一次合成（豆包 Seed-TTS 3.0 刘飞，1.0 倍速）→ 逐字时间戳 → work/timeline.json；并提供词锚点 WT()。
+"""旁白：按章合成（豆包 Seed-TTS 3.0 刘飞，1.0 倍速；整篇一次合成会越念越高、越念越响，见 CLAUDE.md 三）→ 逐字时间戳 → work/timeline.json；并提供词锚点 WT()。
 
 <集目录>/script.py 里 LINES = [(句号, 章号, 文本, 出处id), ...]；每句以 。？！ 结尾（拼接后不连读，时间戳不断）。
-python3 kit/voice.py EP synth     # 合成（已存在则跳过；改稿后删 work/voice.mp3 再跑）
+python3 kit/voice.py EP parts     # 按章合成并拼接（work/parts/ 里已有的章跳过；改了哪章就删哪章再跑）
+python3 kit/voice.py EP drift     # 查声音有没有漂：每章音高、响度、声纹
+python3 kit/voice.py EP synth     # 旧做法：整篇一次合成（只为重建 E01–E07 旧版保留）
 python3 kit/voice.py EP check     # 录音与脚本逐字核对 + 语速
 """
 import importlib.util, json, os, subprocess, sys
@@ -38,6 +40,101 @@ def synth(ep):
         else:
             json.dump(words, open(aj, 'w'), ensure_ascii=False)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-ar', '48000', '-ac', '1', os.path.join(work, 'voice_raw.wav')], check=True)
+    build_timeline(ep)
+
+
+GAP = 0.45          # 两章之间的自然间隔（秒）；再长的停顿由 PAUSES 加
+TAKES = 6           # 每章最多录几遍
+BASE = dict(f0=126.0, st=0.8, sim=0.955, span=1.6)     # 声音基准：音高中位数 126 Hz（刘飞音色刚开口时的平常高度）±0.8 半音；声纹相似度下限；一章内三段音高差上限（半音）
+SPK_MODEL = os.environ.get('SPK_MODEL', os.path.expanduser('~/.cache/kandong_asr/campplus.onnx'))   # 3D-Speaker CAM++ 声纹模型（28MB，不入库，首次运行自动下载）
+SPK_URL = 'https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx'
+
+
+def voice_print(path, a=None, b=None):
+    """一段录音 → 音高中位数（Hz）、起伏（半音标准差）、声纹向量"""
+    import librosa, sherpa_onnx as so
+    if not os.path.exists(SPK_MODEL):
+        os.makedirs(os.path.dirname(SPK_MODEL), exist_ok=True); subprocess.run(['curl', '-sSLf', '-o', SPK_MODEL + '.part', SPK_URL], check=True); os.replace(SPK_MODEL + '.part', SPK_MODEL)
+    y, sr = librosa.load(path, sr=16000)
+    if a is not None: y = y[int(a * sr):int(b * sr)]
+    f = librosa.yin(y, fmin=70, fmax=320, sr=sr, frame_length=1024, hop_length=160); e = librosa.feature.rms(y=y, frame_length=1024, hop_length=160)[0]
+    n = min(len(f), len(e)); v = f[:n][e[:n] > e.max() * 0.06]; m = float(np.median(v))
+    X = so.SpeakerEmbeddingExtractor(so.SpeakerEmbeddingExtractorConfig(model=SPK_MODEL, num_threads=1)); st = X.create_stream(); st.accept_waveform(sr, y); st.input_finished()
+    z = np.array(X.compute(st)); return dict(f0=m, sd=float(np.std(12 * np.log2(v / m))), emb=[round(float(q), 5) for q in z / np.linalg.norm(z)])
+
+
+def chapter_print(mp3):
+    D = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3], capture_output=True, text=True).stdout)
+    t = [voice_print(mp3, D * i / 3, D * (i + 1) / 3)['f0'] for i in range(3)]
+    return dict(voice_print(mp3), thirds=t, span=12 * float(np.log2(max(t) / min(t))))
+
+
+def pick(d, chs, txt):
+    """每章挑离基准最近的一遍 → {章: (第几遍, 偏离分)}；偏离分 ≤ 1 算合格"""
+    import glob
+    C = {c: [(int(p.split('.')[-2]), json.load(open(p))) for p in glob.glob(f'{d}/{c}.*.json')] for c in chs}
+    C = {c: [(k, o['feat']) for k, o in v if o['text'] == txt[c]] for c, v in C.items()}
+    off = lambda f: abs(12 * np.log2(f['f0'] / BASE['f0'])) / BASE['st']
+    core = [np.array(f['emb']) for v in C.values() for _, f in v if off(f) <= 1] or [np.array(f['emb']) for v in C.values() for _, f in v]
+    ref = np.mean(core, 0); ref /= np.linalg.norm(ref)
+    cost = lambda f: max(off(f), (1 - float(np.dot(f['emb'], ref))) / (1 - BASE['sim'])) + 0.5 * max(0, f.get('span', 0) / BASE['span'] - 1)
+    # 逐章动态规划：自身偏离分 + 和上一章接缝处的音高差（半音），取总和最小的一串
+    jump = lambda f, g: abs(12 * np.log2(g['thirds'][0] / f['thirds'][2])); T = []
+    for c in chs:
+        V = [(k, f, cost(f)) for k, f in C[c]]; V = [v for v in V if v[2] <= 1.05] or [min(V, key=lambda v: v[2])]
+        T.append([(k, f, x, *(min((q[3] + jump(q[1], f), i) for i, q in enumerate(T[-1])) if T else (0.0, None))) for k, f, x in V])
+        T[-1] = [(k, f, x, w + x, i) for k, f, x, w, i in T[-1]]
+    i = min(range(len(T[-1])), key=lambda j: T[-1][j][3]); out = {}
+    for c, row in zip(reversed(chs), reversed(T)): k, _, x, _, prev = row[i]; out[c] = (k, x); i = prev
+    return {c: out[c] for c in chs}
+
+
+def drift(ep):
+    """拼好的旁白逐章（长章再分前后两半）查音高和声纹；相邻两段差 > 1.6 半音或整体最高最低差 > 2.4 半音算不合格"""
+    L = TL(ep).d['lines']; wav = os.path.join(ep, 'work', 'voice.wav'); R = []
+    for c in dict.fromkeys(l['ch'] for l in L):
+        k = [l for l in L if l['ch'] == c]; h = len(k) // 2
+        for n, g in (('前', k[:h]), ('后', k[h:])): R.append((c + n, voice_print(wav, max(0, g[0]['start'] - LEAD), g[-1]['end'] - LEAD)))
+    ref = np.mean([f['emb'] for _, f in R], 0); ref /= np.linalg.norm(ref); st = [12 * np.log2(f['f0'] / R[0][1]['f0']) for _, f in R]
+    for (n, f), x in zip(R, st): print(n, '音高 %.0f Hz（%+.1f 半音）起伏 %.1f 声纹 %.3f' % (f['f0'], x, f['sd'], np.dot(f['emb'], ref)))
+    j = max(abs(np.diff(st))); w = max(st) - min(st); ok = j <= 1.6 and w <= 2.4
+    print(('✓' if ok else '✗') + f' 相邻最大跳变 {j:.1f} 半音，全片高低差 {w:.1f} 半音'); return ok
+
+
+
+def synth_parts(ep):
+    """每章一次请求 → 剪掉头尾空白、响度对齐 → 拼成 voice_raw.wav + voice_align.json。每章都从同一个起点开口，声音不会越念越高。"""
+    import concurrent.futures as cf, align, pyloudnorm as pyln, soundfile as sf, tts as _tts
+    S = script(ep); work = os.path.join(ep, 'work'); d = os.path.join(work, 'parts'); os.makedirs(d, exist_ok=True)
+    _tts.LEDGER = os.path.join(work, 'tts_usage.tsv')
+    chs = list(dict.fromkeys(l[1] for l in S.LINES)); txt = {c: ''.join(l[2] for l in S.LINES if l[1] == c) for c in chs}
+    def one(job):
+        c, k = job; mp3, js = f'{d}/{c}.{k}.mp3', f'{d}/{c}.{k}.json'
+        if os.path.exists(js) and json.load(open(js))['text'] == txt[c]: return
+        w = _tts.synth(txt[c], mp3, tag=f'voice-{c}.{k}:' + os.path.basename(os.path.abspath(ep)), **getattr(S, 'TTS_EXTRA', {}))
+        json.dump(dict(text=txt[c], words=w, feat=chapter_print(mp3)), open(js, 'w'), ensure_ascii=False)
+    todo = list(chs); best = {}
+    for k in range(1, TAKES + 1):                  # 只给还不合格的章补录
+        with cf.ThreadPoolExecutor(3) as ex: list(ex.map(one, [(c, k) for c in todo]))
+        best = pick(d, chs, txt); todo = [c for c in chs if best[c][1] > 1.05]
+        print(f'第 {k} 遍后还不合格：', {c: round(best[c][1], 2) for c in todo})
+        if not todo: break
+    sr = 48000; meter = pyln.Meter(sr); A = {}
+    for c in chs:
+        src = f'{d}/{c}.{best[c][0]}'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{src}.mp3', '-ar', str(sr), '-ac', '1', f'{d}/{c}.wav'], check=True)
+        y, _ = sf.read(f'{d}/{c}.wav'); w = json.load(open(f'{src}.json'))['words']
+        w = align.words_for(txt[c], f'{src}.mp3', w)         # 服务的逐字时间在“二〇二五”“一亿五千万”这类数字处会差到 1 秒，一律用本机识别模型重新对齐
+        db, st = _db(y, sr); on = np.where(db > -45)[0]; a, b = max(0, on[0] * st - 0.04), min(len(y) / sr, on[-1] * st + 0.12)
+        A[c] = (y[int(a * sr):int(b * sr)], [(x, s - a, min(e, b) - a) for x, s, e in w])
+    ref = np.median([meter.integrated_loudness(A[c][0]) for c in chs]); out, words, t = [], [], 0.0
+    for c in chs:
+        y, w = A[c]; g = ref - meter.integrated_loudness(y); fd = int(0.01 * sr); y = y * 10 ** (g / 20)
+        y[:fd] *= np.linspace(0, 1, fd); y[-fd:] *= np.linspace(1, 0, fd)
+        words += [(x, round(s + t, 3), round(e + t, 3)) for x, s, e in w]; out += [y, np.zeros(int(GAP * sr))]; t += (len(y) + int(GAP * sr)) / sr
+        print(c, f'{len(y) / sr:.1f}s 响度修正 {g:+.1f} dB')
+    sf.write(os.path.join(work, 'voice_raw.wav'), np.concatenate(out), sr, subtype='PCM_24')
+    json.dump(words, open(os.path.join(work, 'voice_align.json'), 'w'), ensure_ascii=False)
     build_timeline(ep)
 
 
@@ -159,4 +256,4 @@ def check(ep):
 
 if __name__ == '__main__':
     ep, cmd = sys.argv[1], sys.argv[2]
-    {'synth': synth, 'check': check, 'timeline': build_timeline}[cmd](ep)
+    {'synth': synth, 'parts': synth_parts, 'drift': drift, 'check': check, 'timeline': build_timeline}[cmd](ep)

@@ -23,10 +23,9 @@ def build(T, F):
     S, E, WT = T.S, T.E, T.WT
     ids = [l['id'] for l in T.d['lines']]
     c = {int(a[1:]): (E(a) + S(b)) / 2 for a, b in zip(ids, ids[1:])}         # 两句之间的停顿中点下刀
-    t_main = T.end + 1.0                          # 最后一句说完留 1 秒
-    t_end = t_main + 7.0                          # 署名卡 7 秒，然后进品牌片尾
+    t_main = t_end = T.end + 1.6                  # 最后一句说完留 1.6 秒，直接进品牌片尾（片尾不放署名、来源、AI 说明）
     c[0] = 0.0; c[115] = t_main
-    shots, overlays = [], [CarryTag('旁白由 AI 合成', 0.3, out=7.0)]
+    shots, overlays = [], []
 
     def foot(clip, t0, t1, at=0.0, until=None, comps=(), label=None):
         """实拍镜头：素材区间 [at, until]；不够长时略放慢（≥ 0.8 倍），再不够就报错"""
@@ -464,14 +463,6 @@ def build(T, F):
     foot('cv_scrollman', c[113], t, at=8.0, comps=[H('再看到一门薄利的生意……', WT('L114', '薄利') - 0.3, y=820, size=84, **W)])
     info('mk_door_delivery', t, c[114], [Checklist([('货，要停多久？', WT('L114', '货要')), ('钱，是谁先付？', WT('L114', '钱是')), ('路，由谁说了算？', WT('L114', '路由'))], title='先问三句话', y=560, size=92, gap=165, t_in=t)], dark=0.34)
     foot('mk_receive_parcel', c[114], t_main, at=4.0, comps=[H('本片只拆生意，不构成任何投资建议', S('L115') + 0.1, y=830, size=60, **W)])
-    info('hkex_forum_night', t_main, t_end, [
-        H('画面　实拍：Coverr、Mixkit（免费许可）；维基共享资源的照片和影片（CC BY / CC BY-SA / CC0 / 公有领域）', t_main + 0.2, y=235, size=28, **W),
-        H('CREDITS_1', t_main + 0.2, y=285, size=25, **W), H('CREDITS_2', t_main + 0.2, y=325, size=25, **W), H('完整署名见视频简介或置顶评论', t_main + 0.2, y=370, size=25, **W),
-        H('配乐　Kevin MacLeod（incompetech.com），CC BY 4.0：', t_main + 0.5, y=440, size=28, **W), H('MUSIC_CREDITS', t_main + 0.5, y=485, size=26, **W),
-        H('资料　希音招股书、配发结果公告、2026 年第三季度业绩公告；迅销年报；伯克希尔·哈撒韦 1991、2007 年致股东信；', t_main + 0.8, y=560, size=28, **W),
-        H('《晚点 LatePost》《财经》、财新、每日经济新闻、WIRED、路透社、《华尔街日报》、彭博社、美联社、法新社', t_main + 0.8, y=605, size=28, **W),
-        H('敲锣合影、会议、夜宵、电梯等画面为示意；工厂、仓库和街景为资料画面，与希音没有对应关系；示例账按假设估算', t_main + 1.1, y=700, size=28, color='grey'), H('旁白由 AI 合成（豆包语音合成） · 本片不构成投资建议', t_main + 0.2, y=765, size=34),
-    ], at=3.0, dark=0.36, kind='title')
 
     chapters = [
         dict(no='00', name='敲锣那天', short='敲锣', beats=[('约160个市场', WT('L004', '一百六十')), ('值多少钱', S('L005')), ('¥100剩¥4', WT('L006', '只有四块')), ('三个问题', S('L007'))]),
@@ -498,7 +489,7 @@ def build(T, F):
     cr = lambda n: f'"{n}" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0'
     seg = lambda i, **k_: dict(file=MB + MUSIC[i] + '.mp3', credit=cr(MUSIC[i]), **k_)
     energy = [(0, 0.5), (c[7], 0.5), (c[7] + 0.4, 1.5), (c[8] - 0.3, 1.0), (c[8] + 1.0, 0.0), (c[24] - 0.5, 0.0), (S('L026'), 0.0), (S('L028'), 0.5), (c[30], 0.0), (c[37], -0.5), (c[43], 0.5), (S('L047'), -0.5),
-              (c[54], 0.0), (S('L062'), -0.5), (c[71], 0.5), (S('L079'), -1.0), (c[79], 0.0), (S('L085'), 0.5), (c[88], 0.0), (c[103], 0.0), (S('L109'), 0.5), (S('L112'), 1.0), (T.end, 2.5), (t_main, 3.5), (t_end, 3.5)]
+              (c[54], 0.0), (S('L062'), -0.5), (c[71], 0.5), (S('L079'), -1.0), (c[79], 0.0), (S('L085'), 0.5), (c[88], 0.0), (c[103], 0.0), (S('L109'), 0.5), (S('L112'), 1.0), (T.end, 2.0), (t_end, 3.0)]
     hit = lambda l, note, d=0.7: dict(t=E(l) + 0.05, kind='drop', dur=d, depth=12.0, note=note)
     hits = [hit('L007', '三个问题'), hit('L025', '居安思危'), hit('L033', '三倍'), hit('L059', '就是那四块'), hit('L065', '允许自己猜错'), hit('L077', '一年转将近十次'), hit('L088', '只剩百分之一'), hit('L102', '才有饭吃'), hit('L108', '接下来的功课'), hit('L113', '靠周转活着', 0.9)]
     cut = [c[8], c[24], c[43], c[54], c[71], c[88], c[103]]
@@ -512,30 +503,8 @@ def build(T, F):
         seg(6, cue=cut[5], first_beat=FIRST[6], until=cut[6] + 0.8, fade_in=0.8, fade_out=2.2),
         seg(7, at=cut[6] - 0.4, align_end=t_end, until=t_end, fade_in=1.6, fade_out=1.2),
     ], energy=energy, hits=hits)
-    for sh in shots:
-        for cp in sh['comps']:
-            if isinstance(cp, Headline):
-                if cp.s == 'MUSIC_CREDITS': cp.s = ' · '.join(MUSIC)
-                if cp.s.startswith('CREDITS_'): cp.s = credits(F, shots)[int(cp.s[-1]) - 1]
     not_numbers = [('L004', '十块'), ('L066', '一成'), ('L077', '十块')]     # 画面写的是“几十元”“约一成”，机检只认阿拉伯数字
-    return dict(hold=1.8, hold_rows=1.5, chapter_bar=True, ai_note='旁白由 AI 合成', not_numbers=not_numbers, name='几十块一件的衣服，希音怎么赚钱？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
-
-
-def credits(F, shots):
-    """片中用到的维基作者（按 media.json 的来源标注去重），排成两行；排不下的写“等”，完整署名在视频简介"""
-    seen = []
-    for s in shots:
-        lab = F.meta[s['clip']].get('label', '')
-        for k in ('Flickr ', '维基共享资源 '):
-            if k in lab:
-                n = lab.split(k)[1].strip()
-                if n not in seen: seen.append(n)
-    L, cur = [], ''
-    for n in seen:
-        if len((cur + '、' + n).encode('gbk', 'ignore')) > 116: L.append(cur); cur = n
-        else: cur = cur + '、' + n if cur else n
-    L.append(cur)
-    return [L[0] + ('、' if len(L) > 1 else ''), (L[1] + (' 等' if len(L) > 2 else '')) if len(L) > 1 else ' ']
+    return dict(hold=1.8, hold_rows=1.5, chapter_bar=True, file_note='旁白由 AI 合成', not_numbers=not_numbers, name='几十块一件的衣服，希音怎么赚钱？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
 
 
 # 选曲（全部 Kevin MacLeod，incompetech.com，CC BY 4.0；其他各期没用过）：

@@ -73,6 +73,12 @@ def audit(ep):
     flag(not hud, '右上角标区无其他文字' + ''.join(f'\n    - 「{s}」 @{t:.2f}s' for s, t in hud.items()))
     flag(not sub, '字幕带无信息图文字' + ''.join(f'\n    - 「{s}」 @{t:.2f}s' for s, t in sub.items()))
 
+    banned = {}                              # CLAUDE.md 8.2：成片里不出现 AI 配音声明、工具名、署名页、来源页
+    for t, boxes in samples:
+        for k, x, *_ in boxes:
+            if re.search(r'AI ?(合成|配音|生成)|语音合成|豆包|署名|CC BY|Licensed|incompetech|^资料　|^画面　|^配乐　', x): banned.setdefault(x, t)
+    flag(not banned, '没有 AI 配音声明、署名页、资料来源页' + ''.join(f'\n    - 「{x}」 @{t:.2f}s' for x, t in banned.items()))
+
     # 3 数字锚点
     W('\n## 2. 数字锚点\n')
     seen, anchors, run = set(), [], {}
