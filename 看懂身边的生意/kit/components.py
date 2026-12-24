@@ -427,7 +427,8 @@ class SliderGauge(Comp):
     marks=[(值, 标签, 时刻)]：在轴上留下灰色小刻记（如上一个年份的位置）。fmt_v：当前值显示格式函数。"""
 
     def __init__(self, title, lo, hi, value, red=None, x=960, y=540, w=1200, unit='', ticks=5, t_in=None, out=None, dec=0,
-                 marks=(), tick_dec=None, caption=None, invert=False, t_val=None):
+                 marks=(), tick_dec=None, caption=None, invert=False, t_val=None, warn=None):
+        self.warn = warn               # 不画红线，只在当前值 ≥ warn 时把滑块和填充变红（S01E03 第四版起）
         self.invert, self.t_val = invert, t_val       # t_val：当前值（滑块、填充、数字）在此刻才出现；之前只显示刻度轴          # True：红线以上是好事（如盈亏平衡线），低于红线才变红
         self.title, self.lo, self.hi, self.value, self.red, self.x, self.y, self.w = title, lo, hi, value, red, x, y, w
         self.unit, self.ticks, self.dec, self.marks, self.caption = unit, ticks, dec, list(marks), caption
@@ -459,6 +460,7 @@ class SliderGauge(Comp):
         if self.red is None or ar <= 0.5: c = GREEN
         elif self.invert: c = GREEN if v >= rv else RED
         else: c = RED if v >= rv else GREEN
+        if self.warn is not None and v >= self.warn: c = RED
         av = a * (prog(t, self.t_val) if self.t_val is not None else 1.0)
         cv.rect(x0, y - 8, X, y + 8, c, av, r=8)
         for mv, lab, tm in self.marks:
@@ -1267,6 +1269,39 @@ class GongStage(Comp):
             xc = min(max(X, 80 + w / 2), 1840 - w / 2)
             cv.rect(xc - w / 2, yy - 30, xc + w / 2, yy + 30, col(c), ai, r=12); cv.text(name, xc, yy, 38, 'sans_b', BLACK, ai, 'm', kind='comp')
         if self.caption: cv.text(self.caption, x0 + self.n * self.gap, self.y - self.s * 2.5, 24, 'sans_m', GREY, a, 'r', kind='comp')
+
+
+class LiftCrowd(Comp):
+    """电梯示意：一部开着门的电梯，里面挤着两排人形剪影；t_hit 时其中一个亮起并挂名牌，t_close 起两扇门慢慢合上。
+    人数、站位是示意。mark=(第几个人（前排从左数，0 起）, 名称, 颜色)。"""
+
+    def __init__(self, mark, t_hit, t_close=None, x=960, y=850, w=900, h=610, t_in=None, out=None, caption='示意'):
+        self.mark, self.t_hit, self.t_close, self.x, self.y, self.w, self.h = mark, t_hit, t_close, x, y, w, h
+        self.t_in = t_in if t_in is not None else t_hit; self.out, self.caption = out, caption
+
+    def draw(self, cv, t):
+        a = self.alpha(t)
+        if a <= 0.003: return
+        x0, x1, y1, y0 = self.x - self.w / 2, self.x + self.w / 2, self.y, self.y - self.h
+        cv.shadow(x0 - 60, y0 - 60, x1 + 60, y1, a=0.4 * a)
+        cv.rect(x0 - 60, y0 - 60, x1 + 60, y1, GREY, a * 0.55, r=10); cv.rect(x0, y0, x1, y1, DARK, a, r=0)
+        cv.rect(x0 + 90, y0 + 40, x1 - 90, y1 - 90, WHITE, a * 0.07, r=0)                      # 轿厢后壁
+        for u in (0.3, 0.5, 0.7): cv.rect(x0 + self.w * u - 60, y0 + 14, x0 + self.w * u + 60, y0 + 24, WHITE, a * 0.75, r=5)   # 顶灯
+        for i in range(6): person(cv, x0 + 130 + i * (self.w - 260) / 5, y1 - 105, 330, GREY, a * 0.30)
+        k, name, c = self.mark; ah = prog(t, self.t_hit)
+        for i in range(5):
+            X = x0 + 150 + i * (self.w - 300) / 4
+            person(cv, X, y1 - 8, 400, GREY * 0.8, a)
+            if i == k: person(cv, X, y1 - 8, 400, col(c), a * ah); xm = X
+        if self.t_close is not None:                                                          # 门：从两侧滑进来
+            u = 0.10 + 0.90 * min(max((t - self.t_close) / 2.2, 0.0), 1.0) ** 1.4; d = self.w / 2 * u
+        else: d = self.w / 2 * 0.10
+        for a0, a1 in ((x0, x0 + d), (x1 - d, x1)):
+            cv.rect(a0, y0, a1, y1, GREY * 0.62, a, r=0); cv.rect(a0 if a0 != x0 else a1 - 5, y0, a0 + 5 if a0 != x0 else a1, y1, WHITE, a * 0.35, r=0)
+        if ah > 0.003:
+            w = text_width(name, 'sans_b', 40) + 48; yy = y1 + 46
+            cv.rect(xm - w / 2, yy - 32, xm + w / 2, yy + 32, col(c), a * ah, r=12); cv.text(name, xm, yy, 40, 'sans_b', BLACK, a * ah, 'm', kind='comp')
+        if self.caption: cv.text(self.caption, x1 + 90, y0 - 40, 24, 'sans_m', GREY, a, 'l', kind='comp')
 
 
 class StyleGrid(Comp):

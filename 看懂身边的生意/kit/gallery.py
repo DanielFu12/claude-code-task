@@ -10,7 +10,7 @@ from canvas import Canvas
 from chrome import ChapterTag, Subtitle, SourceLabel
 from media import Footage
 from components import (CupStack, BreakEven, CupGrid, Payback, GarmentRow, ParcelGrid, SignalPath, Chips, StackBar, PriceTag, LedgerTable, ProfitPool, DotMatrix, MapArc, Timeline, SliderGauge, CompareTable,
-                        CrossSection, QuoteCard, VerdictCard, TitleCard, Headline, CarryTag, GongStage, StyleGrid, TurnRings, Columns, SearchMock, TwoSides,
+                        CrossSection, QuoteCard, VerdictCard, TitleCard, Headline, CarryTag, GongStage, LiftCrowd, StyleGrid, TurnRings, Columns, SearchMock, TwoSides,
                         Checklist, Branch)
 from brand import Hud
 
@@ -64,6 +64,7 @@ def cases():
         '31_TwoSides': [TwoSides([('甲的说法', 'yellow', [('没打招呼就走了', 0.6)], 0.3), ('乙的说法', 'cream', [('双方和平分开', 1.2)], 0.9)], note='演示')],
         '32_Checklist': [Checklist([('货，要停多久？', 0.3), ('钱，是谁先付？', 0.8), ('路，由谁说了算？', 1.3)], title='先问三句话', y=560)],
         '33_Branch': [Branch(('先做 100 件', '试着卖', 0.2), [('卖得好', '马上追加', 'green', 0.8), ('卖不动', '就不再做', 'red', 1.3)], title='演示')],
+        '34_LiftCrowd': [LiftCrowd((2, '示例甲', 'red'), 1.0, t_in=0.2)],
         '14_Headline_CarryTag': [Headline('每碗留下 ¥3', 0.3), CarryTag('每碗留下 ¥3（演示）', 0.6),
                                  SourceLabel('示意')],
     }
