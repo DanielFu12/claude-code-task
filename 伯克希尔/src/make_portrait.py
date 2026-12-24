@@ -20,6 +20,12 @@ if __name__ == '__main__':
     s = '../内布拉斯加家具城/assets/media/doc_proposal2.jpg'      # 签字页：巴菲特签名到 B 太太一家的签名
     paper(s, (150, 660, 1500, 1500), 'nfm_sign_v', 1080, 1471, 35, 275, 1010)
     paper(s, (150, 660, 1500, 1560), 'nfm_sign_h', 1920, 1080, 850, 165, 990)
+    s = '../内布拉斯加家具城/assets/media/doc_proposal1.jpg'      # 收购提议首页：抬头、收件人与头几条
+    paper(s, (150, 60, 1640, 1010), 'nfm_prop_v', 1080, 1471, 35, 275, 1010)
+    paper(s, (150, 60, 1640, 1060), 'nfm_prop_h', 1920, 1080, 850, 165, 990)
+    for n in ('article_face', 'article_head'):      # 横版报纸影印件：下缘淡出，给字幕让位
+        a = np.asarray(Image.open(G + n + '.jpg').convert('RGB')).astype(np.float32); m = sm((905 - np.arange(1080)) / 95)[:, None, None]
+        Image.fromarray((a * m + BG * (1 - m)).astype(np.uint8)).save(f'assets/media/{n}_h.jpg', quality=94)
     for n, y1 in (('heinz57', .62), ('kraft11', .70)):      # 亨氏、卡夫的商标注册页（国会图书馆），放进留空底图
         f = f'work/loc/{n}.jpg'; W_, H_ = Image.open(f).size; b = (int(.10 * W_), int(.055 * H_), int(.975 * W_), int(y1 * H_))
         r = (b[2] - b[0]) / (b[3] - b[1]); w = round(680 * r); paper(f, b, f'l_{n}_h', 1920, 1080, 1420 - w // 2, 165, w); w = round(720 * r); paper(f, b, f'l_{n}_v', 1080, 1471, 540 - w // 2, 300, w)

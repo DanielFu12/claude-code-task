@@ -1284,5 +1284,32 @@
   "year": "1946",
   "license": "http://creativecommons.org/publicdomain/zero/1.0/",
   "url": "https://archive.org/details/gov.archives.arc.39117"
+ },
+ "anth": {
+  "id": "gov.archives.arc.38293",
+  "file": "gov.archives.arc.38293_512kb.mp4",
+  "title": "Drive for Anthracite, 1942?",
+  "creator": "National Archives and Records Administration",
+  "year": "1942",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://archive.org/details/gov.archives.arc.38293"
+ },
+ "plow": {
+  "id": "gov.fdr.352.2a.1",
+  "file": "gov.fdr.352.2a.1_512kb.mp4",
+  "title": "The Plow that Broke the Plains",
+  "creator": "FDR Presidential Library",
+  "year": "1936",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://archive.org/details/gov.fdr.352.2a.1"
+ },
+ "net95": {
+  "id": "gov.dot.fhwa.ttp.vh-315",
+  "file": "gov.dot.fhwa.ttp.vh-315_512kb.mp4",
+  "title": "Your Roadmap to the Internet via the Bureau of Transportation Statistics",
+  "creator": "U.S. Department of Transportation",
+  "year": "1995",
+  "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "url": "https://archive.org/details/gov.dot.fhwa.ttp.vh-315"
  }
 }

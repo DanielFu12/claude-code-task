@@ -108,9 +108,9 @@ def subtitles(cv, t):
             break
 
 # ---------------------------------------------------------------- 章名、片名、片尾
-CHN = ['最后一口烟', '漏水的船', '查理的图纸', '下一块钱', '永远的家', '四个条件', '抢不走的生意', '靠得住的人', '看得懂的边界', '单子上没写的事', '普通人带得走什么', '那个星期六']
-CHS = ['烟头', '漏水的船', '图纸', '下一块钱', '永远的家', '四个条件', '抢不走', '靠得住', '看得懂', '没写的事', '带走什么', '尾声']
-NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '尾声']; NC = len(CHN)
+CHN = ['便宜', '图纸', '机器', '一句话', '眼睛和大脑', '一个 D', '圈子', '成绩单', '下一块钱，由谁决定', '四个小时']
+CHS = ['便宜', '图纸', '机器', '一句话', '眼睛和大脑', '一个 D', '圈子', '成绩单', '由谁决定', '尾声']
+NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '尾声']; NC = len(CHN)
 def chapter(cv, t):
     cv.tag = 'chap'
     for j, s in enumerate(CHN):
@@ -134,10 +134,11 @@ def nav(cv, t):
         elif w < lay(cur)[j] + 6 or u > .6:
             s = HV(NUM[j] if j < NC - 1 else '终', CHS[j]); q = a * (cl((u - .6) / .4) if j == cur - 1 else 1); cv.text(s, x + w / 2, NY + HV(38, 32), fit(s, 'sans_med', HV(26, 22), w + NG - 4), 'sans_med', (188, 160, 108) if j < cur else (165, 165, 168), q * .95)
         x += w + NG
-# ---------------------------------------------------------------- 原声：只有声音，画面放相关影像；波形取自这段原声本身
-SOT = {'sot_pricing': ('巴菲特原声，2010 年，美国金融危机调查委员会访谈', [('“You’ve got the power to raise prices without losing business to a competitor, and you’ve got a very good business.', '能涨价，又不会把生意丢给对手，那就是很好的生意。'), ('And if you have to have a prayer session before raising the price by a tenth of a cent, then you’ve got a terrible business.', '要是只涨十分之一分钱，都得先开个祈祷会，那就是糟糕的生意。'), ('I’ve been in both and I know the difference.”', '两种我都做过，知道差别在哪。')]),
-       'sot_mcoke': ('芒格原声，Kunhardt Film Foundation 访谈', [('“It just was eye-opening how important these brands were.', '这让我们大开眼界：原来品牌这么重要。'), ('I don’t think that Warren would have made all the money that Berkshire made in Coca-Cola if he hadn’t bought See’s.”', '我认为，要不是买了喜诗，沃伦不会在可口可乐上，为伯克希尔赚到那么多钱。')]),
-       'sot_davy': ('巴菲特原声，Kunhardt Film Foundation 访谈', [('“… he spent four hours with me giving me an education that literally did change my life,', '他花了四个小时陪我，给我上了一课，那真的改变了我的一生。'), ('and you’re very, very fortunate in life when you run into people like that.”', '人这辈子能遇上这样的人，是非常、非常幸运的。')])}
+# ---------------------------------------------------------------- 原声：专访段落直接放专访画面；只有录音的放相关影像。波形取自这段原声本身
+from script import SOTS
+SLAB = dict(hbo='芒格原声，Kunhardt Film Foundation 访谈', fcic='巴菲特原声，2010 年，美国金融危机调查委员会访谈', kun='巴菲特原声，Kunhardt Film Foundation 访谈', cnbc='巴菲特原声，CNBC 专访，2026 年 7 月 15 日')
+SOT = {'sot_' + k: (SLAB[v['src']], [(('“' if j == 0 else '') + e + ('”' if j == len(v['ph']) - 1 else ''), z) for j, (e, z) in enumerate(v['ph'])]) for k, v in SOTS.items()}
+SVID = {'sot_' + k for k, v in SOTS.items() if not v.get('audio_only')}
 _wv = {}
 def wave_of(i):
     if i not in _wv:
@@ -149,9 +150,10 @@ def sot(cv, t):
         g = SEG[i]; a0, a1 = g['start'] - .3, E(i) + .15
         if not a0 < t < a1: continue
         cv.tag = 'sot'; A = env(t, a0, a1, .4, .3); ez, zz, w = HV(42, 40), HV(52, 48), HV(936, 1560)
-        cv.grad(0, HV(780, 420), W, HV(1470, 1000), 0, HV(.96, .95)); cv.dim(.95 * (1 if HZ else 0), 1000, H)
-        x = HV(72, 180); ph = g['ph']; y0 = HV(1125, 756); e = wave_of(i); c = (t - g['start']) * 60; n = HV(78, 130); st = w / n; yw = y0 - HV(110, 96)
-        for j in range(n):
+        vid = i in SVID
+        if not vid: cv.grad(0, HV(780, 420), W, HV(1470, 1000), 0, HV(.96, .95)); cv.dim(.95 * (1 if HZ else 0), 1000, H)
+        x = HV(72, 180); ph = g['ph']; y0 = HV(1186, 846) if vid else HV(1125, 756); e = wave_of(i); c = (t - g['start']) * 60; n = HV(78, 130); st = w / n; yw = y0 - HV(110, 96)
+        for j in range(0 if vid else n):
             q = int(c - (n - 1 - j) * 1.6); v = e[q] if 0 <= q < len(e) else 0; hh = 3 + HV(46, 40) * v; cv.box(x + j * st, yw - hh, x + j * st + st * .5, yw + hh, GOLD, A * (.25 + .7 * j / n), 2)
         cv.box(x, y0 - 22, x + 6, y0 + 22, GOLD, A); cv.text(lab, x + 24, y0, HV(38, 34), 'sans_bold', GOLD2, A, 'l')
         for (p0, p1), (en, zh) in zip(ph, L):
@@ -195,7 +197,7 @@ def gold_line(cv, s, x, y, sz, a, ts):
         xs = np.arange(m.shape[1])[None] + np.arange(m.shape[0])[:, None] * .6; col = np.clip(col + np.exp(-((xs - (-60 + eio(u) * (m.shape[1] + 120))) / 30) ** 2)[..., None] * 150, 0, 255)
     cv.paint(x - tw(s, 'serif_semi', sz, .04) / 2 - p, y + sz * .36 - base, m, col, a)
 # 正片中途的关注条：一句话说完时浮出，避开引语卡、图表、章节卡；最后一次多带一行品牌语
-FOLLOWS = [E(k) + .55 for k in ('c3g', 'c5c', 'c8d', 'c11d')]; _lg = None
+FOLLOWS = [E(k) + .55 for k in ('a11', 'c7', 'f6', 'i5')]; _lg = None
 def follow_pill(cv, t):
     global _lg
     for j, t0 in enumerate(FOLLOWS):

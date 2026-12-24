@@ -31,6 +31,9 @@ D = dict(
     never=('l2023', 1, ['and when I blundered he never', 'reminded me of my mistake'], None),
     past=('n25', 7, ['Don’t beat yourself up over past mistakes – learn at least a little from them and move on. It is never too late to improve'], None),
     kind=('n26', 1, ['it compounds, and at a better rate than anything Charlie and I ever bought'], None),
+    veil=('n26', 1, ['emphasize just one thought from last year', 'kindness is costless but also priceless', 'it compounds, and at a better rate than anything Charlie and I ever bought'], None),      # 谜底词先虚化
+    bro=('l2023', 1, ['his relationship with me was part older brother, part loving father'], None),
+    kword=('n26', 1, ['emphasize just one thought from last year', 'kindness is costless but also priceless', 'it compounds, and at a better rate than anything Charlie and I ever bought'], None),
     better=('n26', 1, ['Better yet, be a benefactor for someone else'], None),
     agree=('l2014', 25, ['Warren, think it over and you’ll agree with me because you’re smart and I’m right'], None),
     noarg=('l2014', 25, ['In 56 years, however, we’ve never had an argument'], None),
@@ -106,6 +109,11 @@ for n, (s, p, H, rg, *sd) in D.items():
             if a < y0 + bh < b: c[int((a - y0) * w / bw) - 1:] = 255
         for q in W:                                                      # 上一张表格残留的双横线不要
             if set(q[0]) <= {'='}: c[max(int((q[2] - y0) * w / bw) - 2, 0):max(int((q[4] - y0) * w / bw) + 2, 0), max(int((q[1] - xs0) * w / bw) - 2, 0):int((q[3] - xs0) * w / bw) + 2] = 255
+        if n == 'veil':
+            for q in W:
+                if N(q[0]) in ('kindness', 'kind'):
+                    x0_, x1_, y0_, y1_ = int((q[1] - xs0) * w / bw) - 4, int((q[3] - xs0) * w / bw) + 4, int((q[2] - y0) * w / bw) - 2, int((q[4] - y0) * w / bw) + 2
+                    if y0_ >= 0 and y1_ <= h: c[y0_:y1_, x0_:x1_] = cv2.GaussianBlur(c[y0_:y1_, x0_:x1_], (0, 0), 15)
         c *= np.array([.965, .945, .895], np.float32)
         out = np.tile(BG, (ch, cw, 1)); sh = np.zeros((ch, cw), np.float32); sh[py + 14:min(py + h + 14, ch), px + 6:min(px + w + 6, cw)] = 1; sh = cv2.GaussianBlur(sh, (0, 0), 22)[..., None]
         g = np.linspace(1.9, 1.0, ch)[:, None, None]; out = out * g * (1 - .75 * sh); out[py:py + h, px:px + w] = c

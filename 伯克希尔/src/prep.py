@@ -20,11 +20,12 @@ IA = 'https://archive.org/download/'
 REMOTE = dict(train55='Passenge1955/Passenge1955.mpeg', office50='OfficeEt1950/OfficeEt1950.mpeg', selling='selling_as_a_career/selling_as_a_career.mpeg', wheels27='Wheelsof1927/Wheelsof1927.mpeg', wedrive='WeDriver1936/WeDriver1936.mpeg',
     dynam1='DynamicA1956/DynamicA1956.mpeg', detroit65='DetroitC1965/DetroitC1965.mpeg', chevy55='1955Chev1955/1955Chev1955.mpeg', tel70='Televisi1970/Televisi1970.mpeg', bigtrain='BigTrain1950/BigTrain1950.mpeg', trade51='Introduc1951/Introduc1951.mpeg',
     lifeins='LifeInsu1948/LifeInsu1948.mpeg', berkfire='berkeley_fire/berkeley_fire.mpeg', telegram='Telegram1956/Telegram1956.mpeg', clock43='Conquerb1943/Conquerb1943.mpeg', thorne='TraderTh1956/TraderTh1956.mpeg',
+    anth='gov.archives.arc.38293/gov.archives.arc.38293.mpeg', plow='gov.fdr.352.2a.1/gov.fdr.352.2a.1.mpeg', net95='gov.dot.fhwa.ttp.vh-315/gov.dot.fhwa.ttp.vh-315.mpeg',
     andrew='nps-video-ever-reflecting-on-hurricane-andrew/04a47952-2e9b-4dde-a4a3-fd9c0a7fe3461080p.mp4', grail42='GreatRai1942/GreatRai1942.mpeg', kid21='Brzdac1921/Brzd%C4%85c%20(1921).mp4')
-OLDN = {'tx48', 'tx24', 'kcot', 'valley', 'cokeAR', 'news50', 'bank47', '17d', 'choc', 'super58', 'shoe2', 'mkt06', 'rest46', 'thrift1', 'thrift2', 'money47', 'magic', 'plane65', 'midw', 'credit', 'parNO', 'parNY', 'tele46', 'bldhw', 'beef', 'garden', 'shoe1', 'kitcoke'} | (set(REMOTE) - {'andrew'})
+OLDN = {'tx48', 'tx24', 'kcot', 'valley', 'cokeAR', 'news50', 'bank47', '17d', 'choc', 'super58', 'shoe2', 'mkt06', 'rest46', 'thrift1', 'thrift2', 'money47', 'magic', 'plane65', 'midw', 'credit', 'parNO', 'parNY', 'tele46', 'bldhw', 'beef', 'garden', 'shoe1', 'kitcoke', 'campus42', 'class53', 'harv55', 'iadoc', 'doc46'} | (set(REMOTE) - {'andrew', 'net95'})
 AR43 = {'pd_lever', 'pd_autol', 'pd_styl', 'pd_road2', 'pd_junk', 'pd_coney', 'pd_dawn', 'pd_master', 'pd_ford', 'pd_hpark', 'pd_china72', 'pd_hk57', 'pd_batt'} | (OLDN - {'17d', 'choc'})     # 存成窄像素的 4:3 影片
 def old(n): return n[:3] in ('pd_', 'dl_') or n in OLDN
-COL = {'pd_eng', 'pd_styl', 'pd_china72', 'pd_hk57', 'tx48', '17d', 'choc', 'super58', 'shoe2', 'shoe1', 'thrift1', 'thrift2', 'magic', 'midw', 'parNO', 'garden', 'selling', 'dynam1', 'detroit65'}   # 老彩色片：去偏色；其余老影片转黑白
+COL = {'pd_eng', 'pd_styl', 'pd_china72', 'pd_hk57', 'tx48', '17d', 'choc', 'super58', 'shoe2', 'shoe1', 'thrift1', 'thrift2', 'magic', 'midw', 'parNO', 'garden', 'selling', 'dynam1', 'detroit65', 'harv55', 'iadoc'}   # 老彩色片：去偏色；其余老影片转黑白
 def src_of(n):
     f = [x for d in ('work/src_dl', SRC2) for x in glob.glob(f'{d}/{n}.*') if not x.endswith('.part')]; return f[0]
 def remote(n, t, nd):

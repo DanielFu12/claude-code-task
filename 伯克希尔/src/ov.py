@@ -80,7 +80,7 @@ def low(t0, t1, small, big, note=None, col=GOLD2, sz=None, fnt='serif_black', bi
     if note: yb = min(yb, yn - z * (.62 if fnt == 'oswald' else .55) - 22)
     ys = min(ys, yb - z * (.64 if fnt == 'oswald' else .56) - 22)
     def f(cv, t, a):
-        ba, na = late(ba0, o, fin, t0), late(na0, o, note or '', t0) if note else 1e9; k = on(t, t0, .5); bh = 52 + (yb + z * .48 - ys - 26) * on(t, ba, .45) + (yn - yb - z * .48 + 24 if note else 0) * on(t, na, .4); bar_v(cv, LX, ys - 26, ys - 26 + bh * k, a, col)
+        ba = late(ba0, o, fin, t0); na = max(late(na0, o, note, t0), ba + .3) if note else 1e9; k = on(t, t0, .5); bh = 52 + (yb + z * .48 - ys - 26) * on(t, ba, .45) + (yn - yb - z * .48 + 24 if note else 0) * on(t, na, .4); bar_v(cv, LX, ys - 26, ys - 26 + bh * k, a, col)
         dx = -26 * (1 - k); x = LX + 30
         cv.text(small, x + dx, ys, HV(44, 40), 'sans_med', scol, a * k, 'l')
         if t > ba:

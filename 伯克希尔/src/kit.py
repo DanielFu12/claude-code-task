@@ -163,6 +163,7 @@ class Canvas:
 CLIPS = json.load(open('work/clips.json')) if os.path.exists('work/clips.json') else {}
 @functools.lru_cache(None)
 def key_of(ref):
+    if ref.startswith('sot:'): return dict(key=f"sot_{ref[4:]}_{'h' if HZ else 'v'}", w=1920 if HZ else 1080, h=1080 if HZ else 1470, dur=999)      # 专访原声画面（sot_pic.py 已按版排好）
     if ref in CLIPS: return CLIPS[ref]
     k = re.sub(r'\W', '_', ref)
     for v in CLIPS.values():

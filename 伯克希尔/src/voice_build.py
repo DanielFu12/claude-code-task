@@ -300,6 +300,7 @@ def build(work):
         for j, tr_ in refts[i]:
             ts_ = float(np.interp(max(tr_, 0.0), rx, sx))
             if not ct or ts_ >= ct[-1][1]: ct.append([j, round(ts_ * f, 3)])
+        ct = despike(ct)
         meta[i] = dict(passage='take', lead=round((a_ - c0) * f, 3), dur=round((b_ - a_) * f, 3), tail=round((c1 - b_) * f, 3),
                        stretch=f, take=[round(c0, 3), round(c1, 3)], ct=ct)
         gaps[i] = None if k == 0 else round(spans[k][0] - spans[k - 1][1], 3)
@@ -316,6 +317,22 @@ def build(work):
     open(os.path.join(out, 'report.txt'), 'w').write('\n'.join(rep) + '\n')
     print('\n'.join(rep))
     return meta
+
+
+def despike(ct):
+    """接口给的逐字时间偶尔会把几个字挤在一起（4 个字不到 0.25 秒）：向两边扩到正常语速的位置，中间按字数重新分配"""
+    k = 0
+    while k + 3 < len(ct):
+        a, b = k, k + 3
+        if ct[b][1] - ct[a][1] >= .083 * (ct[b][0] - ct[a][0]): k += 1; continue
+        while (ct[b][1] - ct[a][1]) < .15 * (ct[b][0] - ct[a][0]) and (a > 0 or b < len(ct) - 1):
+            ga = ct[a][1] - ct[a - 1][1] if a > 0 else -1; gb = ct[b + 1][1] - ct[b][1] if b < len(ct) - 1 else -1
+            if ga > gb: a -= 1
+            else: b += 1
+        t0, t1, n0, n1 = ct[a][1], ct[b][1], ct[a][0], ct[b][0]
+        for q in range(a + 1, b): ct[q][1] = round(t0 + (t1 - t0) * (ct[q][0] - n0) / (n1 - n0), 3)
+        k = b
+    return ct
 
 
 if __name__ == '__main__':
