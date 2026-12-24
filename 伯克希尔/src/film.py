@@ -16,6 +16,8 @@ TXT = {l[0]: l[2] for l in LINES}
 SH = []
 for a, b, r, o in cut_list():
     SH.append((a, b, r, o))
+for _a, _b in zip(SH, SH[1:]):                                                           # 原件页接原件页：先暗后亮，两页的字不叠在一起
+    if _a[2].startswith('i:doc_') and _b[2].startswith('i:doc_'): _b[3]['dip'] = 1
 def soft(k):
     """第 k 个切点：任一侧是压暗 / 静照 / 换章 → 叠化，否则硬切"""
     if k <= 0: return 0
