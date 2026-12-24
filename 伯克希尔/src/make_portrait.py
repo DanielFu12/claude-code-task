@@ -16,6 +16,7 @@ if __name__ == '__main__':
     go(G + 'buffett15.jpg', 'buffett15n_v', 1080, 1471, 940, 140, 195, 200, 260, 110)
     go2 = Image.open(G + 'munger.jpg').crop((230, 170, 1180, 1010)); go2.save('work/munger_c.png'); go('work/munger_c.png', 'mungern_v', 1080, 1471, 1080, 0, 178, 60, 270, 60)
     go('../巴菲特与苹果/assets/media/buffett_pitch.jpg', 'pitchn_v', 1080, 1471, 1080, 0, 150, 1, 260, 120)
+    go('../穆迪/assets/media/c_moody1903.jpg', 'moody_h', 1920, 1080, 740, 1160, 100, 60, 160, 50)
     s = '../内布拉斯加家具城/assets/media/doc_proposal2.jpg'      # 签字页：巴菲特签名到 B 太太一家的签名
     paper(s, (150, 660, 1500, 1500), 'nfm_sign_v', 1080, 1471, 35, 275, 1010)
     paper(s, (150, 660, 1500, 1560), 'nfm_sign_h', 1920, 1080, 850, 165, 990)
