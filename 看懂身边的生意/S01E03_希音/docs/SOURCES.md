@@ -1,6 +1,6 @@
-# S01E03 素材与资料来源（第四版）
+# S01E03 素材与资料来源（第五版）
 
-素材明细（时段、裁切、审片结论）见 `素材清单.md`。成片用到 142 条素材，同一原片裁成多段的只列一次。
+素材明细（时段、裁切、审片结论）见 `素材清单.md`。成片用到 135 条素材，同一原片裁成多段的只列一次。
 
 - 工厂、仓库、街景、电梯、会议画面只作行业示意，**不是希音的合作工厂、仓库或员工**，片尾同样说明。
 - 希音的门店与快闪店是本片的报道对象，可以出现店招；孟加拉国制衣厂的画面在标注里写明了国家。
@@ -18,7 +18,6 @@
 | `cm_assemblee` | [2018-06 Paris (38)](https://commons.wikimedia.org/wiki/File:2018-06_Paris_(38).jpg) | Marek Mróz | CC BY 4.0 |
 | `cm_bhv` | [Bazar Hôtel Ville - Paris IV (FR75) - 2024-06-05 - 1](https://commons.wikimedia.org/wiki/File:Bazar_H%C3%B4tel_Ville_-_Paris_IV_(FR75)_-_2024-06-05_-_1.jpg) | Chabe01 | CC BY-SA 4.0 |
 | `cm_bridal` | [Wedding dress](https://commons.wikimedia.org/wiki/File:Wedding_dress_(39087680491).jpg) | Hernán Piñera | CC BY-SA 2.0 |
-| `cm_capitol` | [Capitolio de los Estados Unidos-2023 05](https://commons.wikimedia.org/wiki/File:Capitolio_de_los_Estados_Unidos-2023_05.jpg) | Alberto-g-rovi | CC BY 3.0 |
 | `cm_ftc` | [Federal Trade Commission Building, Washington DC](https://commons.wikimedia.org/wiki/File:2014-04-04-Federal-Trade-Commission-Building-Washington-DC.jpg) | Gunnar Klack | CC BY-SA 4.0 |
 | `cm_rcj` | [Royal Courts of Justice](https://commons.wikimedia.org/wiki/File:Royal_Courts_of_Justice_FotoThalerTamas.jpg) | Thaler Tamas | CC BY-SA 4.0 |
 | `cm_rcj_air` | [Royal Courts of Justice 2026-07-08](https://commons.wikimedia.org/wiki/File:Royal_Courts_of_Justice_2026-07-08.jpg) | Matt Brown | CC BY 4.0 |
@@ -36,8 +35,8 @@
 | `nfm_kc` | [Nebraska Furniture Mart (KC)](https://commons.wikimedia.org/wiki/File:Nebraska_Furniture_Mart_%28KC%29.jpg) | Lectrician2 | CC BY-SA 4.0 |
 | `panyu_ave` | [Panyu Avenue S., Panyu District, Guangzhou-4](https://commons.wikimedia.org/wiki/File:Panyu_Avenue_S.%2C_Panyu_District%2C_Guangzhou-4.jpg) | YikyuenG | CC BY-SA 4.0 |
 | `parcels_sz` | [Parcels crowded near the gate of one community in Suzhou-20201107](https://commons.wikimedia.org/wiki/File:Parcels_crowded_near_the_gate_of_one_community_in_Suzhou-20201107.jpg) | Shwangtianyuan | CC BY-SA 4.0 |
-| `shein_line_miami` | [Line to Get into Shein Pop-Up South Beach Florida June 2025](https://commons.wikimedia.org/wiki/File:Line_to_Get_into_Shein_Pop-Up_South_Beach_Florida_June_2025.jpg) | Phillip Pessar | CC BY 4.0 |
 | `shein_popup2` | [SheinPopupStoreSquareOne2](https://commons.wikimedia.org/wiki/File:SheinPopupStoreSquareOne2.jpg) | Raysonho @ Open Grid Scheduler / Scalable Grid Engine | CC BY-SA 4.0 |
+| `shein_warsaw_line` | [Kolejka do salonu Shein w Galerii Młociny w Warszawie](https://commons.wikimedia.org/wiki/File:Kolejka_do_salonu_Shein_w_Galerii_M%C5%82ociny_w_Warszawie.jpg) | DMCGN | CC BY 4.0 |
 | `shein_warsaw_store` | [Salon Shein w Galerii Młociny w Warszawie](https://commons.wikimedia.org/wiki/File:Salon_Shein_w_Galerii_M%C5%82ociny_w_Warszawie.jpg) | DMCGN | CC BY 4.0 |
 | `st_hk_interior` | [Grand Century Place UNIQLO Interior 201312](https://commons.wikimedia.org/wiki/File:Grand_Century_Place_UNIQLO_Interior_201312.jpg) | Wing1990hk | CC BY-SA 3.0 |
 | `st_ribbed_stack` | [HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store May 2022 Px3 09](https://commons.wikimedia.org/wiki/File:HK_TKO_%E5%B0%87%E8%BB%8D%E6%BE%B3_Tseung_Kwan_O_PopCorn_mall_shop_Uniqlo_Clothing_Store_May_2022_Px3_09.jpg) | HSGTLAEHRE 3041 | CC BY-SA 4.0 |
@@ -139,7 +138,6 @@
 | `cv_parisstreet` | [Street in Paris](https://coverr.co/videos/street-in-paris-ixqojhsx1h) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_pcnight` | [A man shutting down his PC after working on it](https://coverr.co/videos/a-man-shutting-down-his-pc-after-working-on-it-8vdp7ncvqz) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_planewin` | [Serene Aerial View from Airplane Window at Twilight](https://coverr.co/videos/serenity-in-the-skies) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
-| `cv_protest` | [Protesting group](https://coverr.co/videos/protesting-group-z2bmxbhb6n) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_rack_floral` | [Browsing in a fashion store ](https://coverr.co/videos/browsing-in-a-fashion-store-p9hin8obua) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_rack_pink` | [Picking out a shirt](https://coverr.co/videos/picking-out-a-shirt-uvx0u73a5v) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_sale50` | [50% sale sign on the street](https://coverr.co/videos/50percent-sale-sign-on-the-street-rjgu5wgtrp) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
@@ -152,7 +150,6 @@
 | `cv_type1` | [Young man typing on a laptop](https://coverr.co/videos/young-man-typing-on-a-laptop-knfy0ynbmp) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_type2` | [Typing on a laptop keyboard](https://coverr.co/videos/typing-on-a-laptop-keyboard-wy1qd1rw2k) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_usd50` | [Close-Up View of US Dollar Bills on a Wooden Table](https://coverr.co/videos/close-up-of-stack-of-us-dollars) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
-| `cv_usflags` | [American flags on a building](https://coverr.co/videos/american-flags-on-a-building) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_wh_pick` | [Store assistant getting clothes from stock room](https://coverr.co/videos/store-assistant-getting-clothes-from-stock-room-cahoxxtpbz) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_wh_put` | [Putting clothes in the warehouse](https://coverr.co/videos/putting-clothes-in-the-warehouse-bdq8dcjf9d) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |
 | `cv_wh_shelves` | [Store attendant in clothing warehouse](https://coverr.co/videos/store-attendant-in-clothing-warehouse-r6edqltqjn) | Coverr | Coverr License（免费、可商用、免署名；已排除 AI 生成和付费条目） |

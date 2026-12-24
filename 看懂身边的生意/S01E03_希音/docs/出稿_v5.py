@@ -7,7 +7,7 @@ def f(w):
     h = [ids[i] for i, r in enumerate(m.R) if w in r[2]]; assert len(h) == 1, (w, h); return h[0]
 new = [i for i, r in enumerate(m.R) if r[2] not in old]
 NAME = dict(S='故事', A='算账', B='巴芒')
-o = [f'''# S01E03《几十块一件的衣服，希音怎么赚钱？》脚本终稿（第五版 · 合规优化稿，待确认）
+o = [f'''# S01E03《几十块一件的衣服，希音怎么赚钱？》脚本终稿（第五版 · 合规优化稿，2026-12-24 用户确认）
 
 共 {len(m.R)} 句、{tot:,} 字，时长和上一版差不多（正片约 15 分半）。故事 {pc('S'):.1f}% · 算账 {pc('A'):.1f}% · 巴芒 {pc('B'):.1f}%。
 和第四版相比改了 {len(new)} 句，其余一字未动。下文带 ★ 的是改过的句子。
@@ -53,4 +53,10 @@ for c, name in m.CH:
     rows = [(i, r) for i, r in enumerate(m.R) if r[1] == c]
     o.append(f'### {c} {name}（{"、".join(dict.fromkeys(NAME[r[0]] for _, r in rows))}）\n')
     o += [f'- {"★ " if i in new else ""}**{ids[i]}** {r[2]} `{r[3]}`' for i, r in rows]; o.append('')
+src = open('脚本终稿_第四版.md').read(); src = src[src.index('## 出处'):]                     # 出处表沿用第四版，去掉不再用到的几条
+src = '\n'.join(l for l in src.split('\n') if not re.match(r'\| (hs|bbc) \|', l))
+for x, y in [('| ft / sc | 《财富》2024-06-18；《南华早报》2024-06 | `故事/fortune2024.html`、`故事/reuters_2024.html` |', '| sc | 《南华早报》2024-06 | `故事/reuters_2024.html` |'),
+             ('《财经》，2024-05-28（老吴为化名）', '《财经》，2024-05-28（老吴为化名；番禺南村早上 8 点开工、夜里 10 点半一位工人下班）')]:
+    assert x in src, x; src = src.replace(x, y)
+o.append(src.strip())
 open('脚本终稿_第五版.md', 'w').write('\n'.join(o) + '\n'); print(len(m.R), tot, len(new), [ids[i] for i in new])

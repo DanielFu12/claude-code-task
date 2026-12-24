@@ -2698,6 +2698,33 @@
    "quality": "竖版 1080×1920，裁 16:9 后放大 1.78 倍",
    "notes": "原片是横过来的竖屏，转正后只放在手机画面里用",
    "use": "blur_only"
+  },
+  "shein_warsaw_line": {
+   "src": "work/src_dl/commons/shein_warsaw_queue.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Kolejka_do_salonu_Shein_w_Galerii_M%C5%82ociny_w_Warszawie.jpg",
+   "title": "Kolejka do salonu Shein w Galerii Młociny w Warszawie",
+   "author": "DMCGN",
+   "license": "CC BY 4.0",
+   "in": 0,
+   "out": 6,
+   "crop": null,
+   "label": "实拍 · 维基共享资源 DMCGN",
+   "quality": "原图 4032×3024，取维基缩略图下载",
+   "notes": "华沙 Młociny 商场希音门店外排队；取中段，避开左上广告牌，人物多为背影，代替迈阿密正脸照片",
+   "kb": [
+    [
+     850,
+     640,
+     3050,
+     1877
+    ],
+    [
+     950,
+     700,
+     2900,
+     1797
+    ]
+   ]
   }
  }
 }
