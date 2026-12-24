@@ -240,6 +240,16 @@ def chapter_meta(ep, plan, dur):
     return path
 
 
+def preview_audio(master, preview, akbps):
+    """预览版音轨：低码率 AAC 会抬高真峰，逐级收紧限幅，直到实测 ≤ −1.5 dBTP；画面流直接拷贝"""
+    for lim in (0.8, 0.7, 0.62, 0.55, 0.5):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', preview + '.v', '-i', master, '-map', '0:v', '-map', '1:a', '-map_chapters', '1', '-c:v', 'copy',
+                        '-af', f'alimiter=limit={lim}:level=disabled:attack=1:release=50', '-c:a', 'aac', '-b:a', f'{akbps}k', '-movflags', '+faststart', preview], check=True)
+        if ebur128(preview)['TP'] <= TARGET_TP: break
+    else: raise SystemExit('预览版真峰压不下来')
+    os.remove(preview + '.v')
+
+
 def mux(ep, wav, name, plan):
     out_dir = os.path.join(ep, '成片'); os.makedirs(out_dir, exist_ok=True)
     video = os.path.join(ep, 'work', 'video.mp4')
@@ -255,7 +265,8 @@ def mux(ep, wav, name, plan):
     plog = os.path.join(ep, 'work', 'x264_2pass')
     vargs = ['-vf', 'scale=1280:720:flags=lanczos', '-c:v', 'libx264', '-preset', 'slower', '-b:v', f'{kbps}k', '-pix_fmt', 'yuv420p', '-passlogfile', plog]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '1', '-an', '-f', 'mp4', os.devnull], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '2', '-af', 'alimiter=limit=0.8:level=disabled:attack=1:release=50', '-c:a', 'aac', '-b:a', f'{akbps}k', '-movflags', '+faststart', preview], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', master] + vargs + ['-pass', '2', '-an', '-f', 'mp4', preview + '.v'], check=True)
+    preview_audio(master, preview, akbps)
     for f in os.listdir(os.path.join(ep, 'work')):
         if f.startswith('x264_2pass'): os.remove(os.path.join(ep, 'work', f))
     rep = dict(master=master, preview=preview, master_MB=round(os.path.getsize(master) / 2 ** 20, 1),
