@@ -518,7 +518,7 @@ def build(T, F):
                 if cp.s == 'MUSIC_CREDITS': cp.s = ' · '.join(MUSIC)
                 if cp.s.startswith('CREDITS_'): cp.s = credits(F, shots)[int(cp.s[-1]) - 1]
     not_numbers = [('L004', '十块'), ('L066', '一成'), ('L077', '十块')]     # 画面写的是“几十元”“约一成”，机检只认阿拉伯数字
-    return dict(hold=1.8, hold_rows=1.5, chapter_bar=True, not_numbers=not_numbers, name='几十块一件的衣服，希音怎么赚钱？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
+    return dict(hold=1.8, hold_rows=1.5, chapter_bar=True, ai_note='旁白由 AI 合成', not_numbers=not_numbers, name='几十块一件的衣服，希音怎么赚钱？', chapters=chapters, shots=shots, end=t_end, overlays=overlays, music=music)
 
 
 def credits(F, shots):

@@ -256,7 +256,7 @@ def mux(ep, wav, name, plan):
     master = os.path.join(out_dir, f'{name}.mp4')
     dur = float(json.load(open(os.path.join(ep, 'work', 'render.json')))['dur'])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', wav, '-i', chapter_meta(ep, plan, dur), '-map', '0:v', '-map', '1:a', '-map_chapters', '2', '-c:v', 'copy',
-                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', master], check=True)
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest'] + (['-metadata', 'comment=' + plan['ai_note']] if plan.get('ai_note') else []) + ['-movflags', '+faststart', master], check=True)
     # 预览版：720p，按 30MB 上限反推码率（留 6% 余量），两遍编码保证码率准；音频 96k，超过 14 分钟的片子用 64k（把字节让给画面）；低码率 AAC 会把真峰值抬高约 1 dB，先过 −1.9 dBFS 限幅器（实测 TP −1.8 dBTP）
     akbps = 64 if dur > 840 else 96
     kbps = int((PREVIEW_MB * 8 * 1000 * 0.94) / dur - akbps)
