@@ -1,5 +1,5 @@
 # 第 16 期分镜 · 02 第一问（a1–a9）+ 03 第二问（b1–b9）
-BOT = P(1290, 886)      # 乐团 / 三维镜头下方一行大字的位置
+BOT = P(1290, 856)      # 乐团 / 三维镜头下方一行大字的位置
 
 
 def under(cv, s, a, col=WHITE, size=None, y=None): label(cv, s, CX, y or BOT, size or P(66, 68), col, a, 'sans_black')

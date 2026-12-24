@@ -140,7 +140,7 @@ def s_p2(cv, t, t0, t1):
         u = lin(t, m1, m5); zf = ease(lin(t, m3 - 0.5, m3 + 0.5)) * (1 - ease(lin(t, m4 + 1.0, m5))); R = _ROW[2][8]; o = Orc(1.0 + 0.05 * u + P(0.55, 0.12) * zf, P(-60, -110) * zf, P(-55, 40) * zf); o.draw(cv, 'full', 1.0, 1.0); hk = ease(lin(t, m3 + 0.1, m3 + 0.5)); bk = ease(lin(t, m4, m4 + 0.5)); waves(cv, t, o, 1.0, 1.0, 1.1, k0=ease(lin(t, WT('p2', '几十个人') - 0.3, WT('p2', '默契') + 0.2)) * 1.02, slip=((2, 8), 1 - hk * (1 - bk), 0.8 * hk * (1 - bk)))
         if t > m2 - 0.2:
             b = o.p(*SEAT['baton']); sound(cv, t, b[0], b[1], m2, on(t, m2) * (1 - on(t, m3 - 0.6)), 3, 190)
-        qa = fade(t, WT('p2', '默契') - 0.1, m2 - 0.05, 0.3, 0.25); y = P(330, 850); ya = P(1290, 886); big(cv, '默契', CX, ya, P(130, 120), qa, GOLD, GOLDG); label(cv, '看着指挥，也互相听着', CX, ya, P(64, 66), WHITE, fade(t, m2, m3 - 0.1, 0.3, 0.25), 'sans_black'); label(cv, '有人慢了一点', CX, ya, P(64, 66), PINK, fade(t, m3 + 0.1, m4 - 0.02, 0.25, 0.2), 'sans_black'); label(cv, '旁边的人，马上带上来', CX, ya, P(64, 66), GOLD, on(t, m4 + 0.05), 'sans_black'); return
+        qa = fade(t, WT('p2', '默契') - 0.1, m2 - 0.05, 0.3, 0.25); y = P(330, 850); ya = P(1290, 856); big(cv, '默契', CX, ya, P(130, 120), qa, GOLD, GOLDG); label(cv, '看着指挥，也互相听着', CX, ya, P(64, 66), WHITE, fade(t, m2, m3 - 0.1, 0.3, 0.25), 'sans_black'); label(cv, '有人慢了一点', CX, ya, P(64, 66), PINK, fade(t, m3 + 0.1, m4 - 0.02, 0.25, 0.2), 'sans_black'); label(cv, '旁边的人，马上带上来', CX, ya, P(64, 66), GOLD, on(t, m4 + 0.05), 'sans_black'); return
     if t < m7:
         bgshot(cv, t, 'or_reh2', m5, m7, 0.24); a = on(t, m5, 0.2); x0, y0, x1, y1 = P((90, 380, 990, 800), (110, 220, 960, 800)); sheet_music(cv, x0, y0, x1, y1, a); k = on(t, WT('p2', '弱一点') - 0.1); xp, yp = P((CX, 1000), (1420, 330)); big(cv, 'p', x0 + P(140, 150), y1 - P(94, 94), P(84, 92), k, (0.80, 0.12, 0.10), glow=0, fname='serif_semi'); L = layer(); circle(L, (x0 + P(140, 150), y1 - P(80, 80)), P(58, 62), 6); stroke_layer(cv, L, RED, k, glow=0.3)
         label(cv, '谱子上：弱一点', xp, yp, P(66, 72), WHITE, a * k, 'sans_black'); label(cv, '弱多少？', xp, yp + P(110, 130), P(88, 100), GOLD, on(t, m6), 'sans_black'); label(cv, '要听别人的声音', xp, yp + P(220, 260), P(60, 64), GOLD_HI, on(t, WT('p2', '听别人') - 0.1), 'sans_black'); return
@@ -191,7 +191,7 @@ def s_p6(cv, t, t0, t1):
 
 def s_p7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = [WT('p7', w) - 0.1 for w in ('战略专家', '叫作流程优势', '它长在', '能让成本', '对手想靠')]
-    if t < m1: orch(cv, t, t0, m1 + 1, gain=0.8); big(cv, '什么时候，才算护城河？', CX, P(1290, 886), P(84, 100), on(t, t0 + 0.2), WHITE); return
+    if t < m1: orch(cv, t, t0, m1 + 1, gain=0.8); big(cv, '什么时候，才算护城河？', CX, P(1290, 856), P(84, 100), on(t, t0 + 0.2), WHITE); return
     if t < m2:
         bgshot(cv, t, 'st_book', m1, m2, 0.30); a = on(t, m1, 0.2); x, y = P(CX, 640), P(640, 450); w, h = P(460, 400), P(640, 560); card(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, (0.09, 0.16, 0.30), a, (0.55, 0.64, 0.82), r=8, w=3, glow=0.2); big(cv, '7', x, y - P(130, 110), P(210, 190), a, GOLD, GOLDG); label(cv, 'POWERS', x, y + P(30, 24), P(72, 64), WHITE, a, 'sans_black'); label(cv, 'Hamilton Helmer', x, y + P(230, 200), P(40, 36), (0.80, 0.85, 0.95), a, 'sans_bold'); label(cv, '封面为自绘示意', x, y + h / 2 - 24, 24, (0.6, 0.66, 0.78), a, 'sans_med')
         if VERT: label(cv, '汉密尔顿·赫尔默', CX, 1070, 64, WHITE, a, 'sans_black'); label(cv, '商业战略专家', CX, 1150, 42, GOLD, a, 'sans_bold')
@@ -216,5 +216,5 @@ def s_p8(cv, t, t0, t1):
 
 def s_p9(cv, t, t0, t1):
     ks = [WT('p9', w) - 0.1 for w in ('出了问题', '换了人', '它有没有变成')]
-    if t < WT('p9', '问三个') - 0.1: orch(cv, t, t0, t1, z=(1.0, 1.08), gain=0.72); big(cv, '看不见的本事，怎么看？', CX, P(1290, 886), P(84, 100), on(t, t0 + 0.3), WHITE); return
+    if t < WT('p9', '问三个') - 0.1: orch(cv, t, t0, t1, z=(1.0, 1.08), gain=0.72); big(cv, '看不见的本事，怎么看？', CX, P(1290, 856), P(84, 100), on(t, t0 + 0.3), WHITE); return
     deep(cv, t); three(cv, t, on(t, WT('p9', '问三个') - 0.1), [on(t, k) for k in ks], title_='问三个问题')

@@ -112,4 +112,4 @@ def s_z3(cv, t, t0, t1):
 
 
 def s_z4(cv, t, t0, t1):
-    m1, m2 = WT('z4', '合奏') - 0.1, WT('z4', '一起练') - 0.1; k = ease(lin(t, t0 + 0.2, m2 + 0.4)); o = orch_plain(cv, t, t0, t0 + 9, 'full', 1.0, (1.0, 1.08)); waves(cv, t, o, 1.0, 1.0, 1.0 + 0.5 * k, k0=1.02, glow=1.0 + 0.35 * k); y = P(1190, 800); g = P(118, 104); label(cv, '乐谱，谁都买得到', CX, y, P(80, 84), WHITE, on(t, t0 + 0.15), 'sans_black'); big(cv, '合奏，只能一起练出来', CX, y + g, P(92, 100), on(t, m1), GOLD, GOLDG)
+    m1, m2 = WT('z4', '合奏') - 0.1, WT('z4', '一起练') - 0.1; k = ease(lin(t, t0 + 0.2, m2 + 0.4)); o = orch_plain(cv, t, t0, t0 + 9, 'full', 1.0, (1.0, 1.08)); waves(cv, t, o, 1.0, 1.0, 1.0 + 0.5 * k, k0=1.02, glow=1.0 + 0.35 * k); y = P(1190, 752); g = P(118, 108); label(cv, '乐谱，谁都买得到', CX, y, P(80, 84), WHITE, on(t, t0 + 0.15), 'sans_black'); big(cv, '合奏，只能一起练出来', CX, y + g, P(92, 100), on(t, m1), GOLD, GOLDG)
