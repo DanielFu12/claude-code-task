@@ -27,13 +27,16 @@ def synth(ep):
         import tts as _tts
         _tts.LEDGER = os.path.join(work, 'tts_usage.tsv')
         words = tts_synth(full, mp3, tag='voice:' + os.path.basename(os.path.abspath(ep)), **getattr(S, 'TTS_EXTRA', {}))
-        # 服务偶尔只返回前一段的逐字时间（音频是完整的）：覆盖不全就报错，删 work/voice.mp3 重合成
+        # 服务偶尔只返回前一段的逐字时间（音频是完整的）：长稿更常见，S01E03 第四版两次都这样：覆盖不全就用 kit/align.py 补
         said = sum(len(w.strip()) for w, _, _ in words if w.strip() not in '，。？！、：；')
         need = sum(1 for c in full if c not in '，。？！、：；“”《》')
         if said < need * 0.98:
-            os.rename(mp3, mp3 + '.bad')
-            raise SystemExit(f'逐字时间只覆盖 {said}/{need} 字，已把音频改名为 voice.mp3.bad，请重跑')
-        json.dump(words, open(aj, 'w'), ensure_ascii=False)
+            print(f'逐字时间只覆盖 {said}/{need} 字，用本机识别模型补（kit/align.py）')
+            json.dump(words, open(os.path.join(work, 'voice_align_partial.json'), 'w'), ensure_ascii=False)
+            import align
+            align.main(ep, mp3, words)
+        else:
+            json.dump(words, open(aj, 'w'), ensure_ascii=False)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-ar', '48000', '-ac', '1', os.path.join(work, 'voice_raw.wav')], check=True)
     build_timeline(ep)
 
