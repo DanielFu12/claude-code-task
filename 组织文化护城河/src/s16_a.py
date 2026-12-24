@@ -164,7 +164,7 @@ def s_p4(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = [WT('p4', w) - 0.1 for w in ('就是没人盯着', '同一件事', '成了大家', '新来的人', '这就叫惯例')]
     if t < m2:
         shot(cv, t, 'office_night', t0, m2, z=(1.02, 1.10), gain=0.60); a = on(t, m1); y = P(620, 400); label(cv, '企业文化', CX, y - P(150, 150), P(60, 62), GOLD, on(t, t0 + 0.2), 'sans_black'); big(cv, '没人盯着的时候，', CX, y, P(112, 128), a); big(cv, '大家会怎么做', CX, y + P(150, 160), P(112, 128), on(t, WT('p4', '大家会怎么') - 0.1), GOLD, GOLDG); return
-    c = [(m2, 'm_wheel', dict(off=5)), (WT('p4', '做上一千遍') - 0.05, 'm_hand', {}), (WT('p4', '一万遍') - 0.05, 'cad_axle', dict(z=(1.05, 1.12))), (m3, 'm_shaft', {}), (m4, 'ford_kc', dict(z=(1.05, 1.13)))]; cut(cv, t, c, t1)
+    c = [(m2, 'm_wheel', dict(off=5)), (WT('p4', '做上一千遍') - 0.05, 'm_hand', {}), (m3, 'm_shaft', {}), (m4, 'ford_kc', dict(z=(1.05, 1.13)))]; cut(cv, t, c, t1)
     k = lin(t, WT('p4', '做上一千遍') - 0.2, WT('p4', '一万遍') + 0.1); n = int(10 ** (4 * ease(k))) if k > 0 else 1; q = on(t, m2 + 0.2) * (1 - on(t, m3 - 0.25, 0.2)); y = P(1190, 740); _shade(cv, P(30, 60), y - 110, P(640, 800), y + 90, 0.5 * q); num(cv, P(56, 96), y, '{:,}'.format(n), '遍', q, P(150, 170), anchor='l'); low(cv, t, m3 + 0.05, '共同的习惯', te=m5); low(cv, t, m5 + 0.05, '惯例', '新来的人，也跟着这么做', size=P(150, 170), grad=GOLDG, col=GOLD)
 
 

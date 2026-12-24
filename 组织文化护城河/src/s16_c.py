@@ -139,7 +139,7 @@ def bunpic(cv, k, x0, y0, x1, y1, a, edge=None, z=1.0): panel(cv, k, 0, x0, y0, 
 def s_g1(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('g1', w) - 0.1 for w in ('早上总排队', '揉面', '老板生意好', '可老客人')]
     if t < m3:
-        c = [(t0, 'nj_street', {}), (m1, 'bz_shop', dict(z=(1.02, 1.1))), (m2, 'bk_knead', {}), (WT('g1', '包馅') - 0.05, 'bk_shape', {}), (WT('g1', '上笼') - 0.1, 'bz_sd', dict(z=(1.03, 1.12)))]; cut(cv, t, c, m3); low(cv, t, t0 + 0.2, '看看你家楼下', te=m1, size=P(96, 116)); low(cv, t, m1 + 0.1, '总在排队的包子铺', te=m2, size=P(84, 100)); low(cv, t, WT('g1', '隔着玻璃') - 0.1, '看得清清楚楚', '隔着玻璃', size=P(96, 116)); return
+        c = [(t0, 'nj_street', {}), (m1, 'bz_shop', dict(z=(1.02, 1.1))), (m2, 'bk_shape', {}), (WT('g1', '上笼') - 0.1, 'bz_sd', dict(z=(1.03, 1.12)))]; cut(cv, t, c, m3); low(cv, t, t0 + 0.2, '看看你家楼下', te=m1, size=P(96, 116)); low(cv, t, m1 + 0.1, '总在排队的包子铺', te=m2, size=P(84, 100)); low(cv, t, WT('g1', '隔着玻璃') - 0.1, '看得清清楚楚', '隔着玻璃', size=P(96, 116)); return
     deep(cv, t); (ax, ay), (bx, by) = P(((CX + 90, 810), (CX + 90, 1260)), ((520, 640), (1400, 640))); s = P(1.12, 1.45); k2 = on(t, WT('g1', '开了第二家') - 0.1); bunshop(cv, ax, ay, s, on(t, m3), '包子铺', 1, 1, t); bunshop(cv, bx, by, s, k2, '包子铺', 1, 1, t + 1)
     q = [on(t, WT('g1', w) - 0.1) for w in ('同样的招牌', '同样的方子', '同样的蒸笼')]; f = 1 - on(t, m4 - 0.1, 0.25)
     if VERT:
