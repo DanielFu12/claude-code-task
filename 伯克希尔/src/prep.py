@@ -14,7 +14,7 @@ META = json.load(open('assets/media/ia_clips.json'))
 SRC2 = '../比亚迪/work/src_dl'          # 上一期已下载、授权已核的片库
 END = {'voa_ev@149!': 151.6, 'voa_newyear@70': 200}      # 素材里叠化进下一镜头的地方，切点检测认不出，手工给出点
 VOA = 'crop=iw:ih*0.865:0:0,'                      # 裁掉右下角台标和字幕带
-PRE = {'pd_eng': 'crop=iw:ih*0.624:0:ih*0.186,', 'fl_nyc': 'crop=iw:ih*0.94:0:0,', 'andrew': 'crop=804:604:560:238,', 'super58': '', 'choc': ''}
+PRE = {'net95': 'crop=iw:ih*0.95:0:ih*0.035,', 'pd_eng': 'crop=iw:ih*0.624:0:ih*0.186,', 'fl_nyc': 'crop=iw:ih*0.94:0:0,', 'andrew': 'crop=804:604:560:238,', 'super58': '', 'choc': ''}
 # 直接从 archive.org 按时间点取一小段（前几期用过、页面标明公有领域的影片），不整部下载
 IA = 'https://archive.org/download/'
 REMOTE = dict(train55='Passenge1955/Passenge1955.mpeg', office50='OfficeEt1950/OfficeEt1950.mpeg', selling='selling_as_a_career/selling_as_a_career.mpeg', wheels27='Wheelsof1927/Wheelsof1927.mpeg', wedrive='WeDriver1936/WeDriver1936.mpeg',
