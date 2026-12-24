@@ -384,7 +384,8 @@
   "url": "https://archive.org/details/Typewriter-SlowMotionSideShot",
   "at": [
    7.0,
-   14.0
+   14.0,
+   30.0
   ]
  },
  "bf_typ2": {
@@ -551,7 +552,8 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/1955Chev1955",
   "at": [
-   188.0
+   188.0,
+   236.0
   ]
  },
  "boat": {
@@ -594,7 +596,6 @@
    298.0,
    374.0,
    436.0,
-   536.0,
    566.0,
    644.0,
    746.0,
@@ -634,7 +635,6 @@
   "at": [
    36.0,
    62.0,
-   424.0,
    508.0
   ]
  },
@@ -665,8 +665,7 @@
    56.0,
    66.0,
    128.0,
-   368.0,
-   600.0
+   368.0
   ]
  },
  "clock43": {
@@ -808,19 +807,6 @@
    1484.0
   ]
  },
- "trade51": {
-  "id": "Introduc1951",
-  "file": "Introduc1951.mpeg",
-  "title": "Introduction to Foreign Trade",
-  "creator": "Coronet Instructional Films",
-  "year": "1951",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Introduc1951",
-  "at": [
-   458.0,
-   486.0
-  ]
- },
  "lifeins": {
   "id": "LifeInsu1948",
   "file": "LifeInsu1948.mpeg",
@@ -877,7 +863,6 @@
    146.0,
    300.0,
    310.0,
-   440.0,
    460.0,
    870.0,
    890.0,
@@ -910,7 +895,7 @@
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/Passenge1955",
   "at": [
-   150.0,
+   142.6,
    168.0,
    212.0
   ]
@@ -998,9 +983,7 @@
    256.0,
    302.0,
    346.0,
-   490.0,
-   525.0,
-   528.0,
+   526.3,
    580.0
   ]
  },
@@ -1021,15 +1004,17 @@
    233.0,
    243.0,
    258.0,
+   266.5,
+   274.0,
    286.0,
    324.0,
    328.0,
-   350.0,
    390.0,
    400.0,
    428.0,
    432.0,
-   476.0
+   476.0,
+   496.3
   ]
  },
  "valley": {
@@ -1098,7 +1083,6 @@
   "url": "https://archive.org/details/wise_use_of_credit",
   "at": [
    202.0,
-   438.0,
    452.0
   ]
  },
@@ -1141,7 +1125,6 @@
    328.0,
    334.0,
    342.0,
-   346.0,
    350.0
   ]
  },

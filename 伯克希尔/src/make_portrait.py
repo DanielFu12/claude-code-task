@@ -15,6 +15,10 @@ if __name__ == '__main__':
     go(G + 'buffett10.jpg', 'buffett10n_v', 1080, 1471, 780, 300, 185, 220, 300, 110)
     go(G + 'buffett15.jpg', 'buffett15n_v', 1080, 1471, 940, 140, 195, 200, 260, 110)
     go2 = Image.open(G + 'munger.jpg').crop((230, 170, 1180, 1010)); go2.save('work/munger_c.png'); go('work/munger_c.png', 'mungern_v', 1080, 1471, 1080, 0, 178, 60, 270, 60)
+    go('../巴菲特与苹果/assets/media/buffett_pitch.jpg', 'pitchn_v', 1080, 1471, 1080, 0, 150, 1, 260, 120)
     s = '../内布拉斯加家具城/assets/media/doc_proposal2.jpg'      # 签字页：巴菲特签名到 B 太太一家的签名
     paper(s, (150, 660, 1500, 1500), 'nfm_sign_v', 1080, 1471, 35, 275, 1010)
     paper(s, (150, 660, 1500, 1560), 'nfm_sign_h', 1920, 1080, 850, 165, 990)
+    for n, y1 in (('heinz57', .62), ('kraft11', .70)):      # 亨氏、卡夫的商标注册页（国会图书馆），放进留空底图
+        f = f'work/loc/{n}.jpg'; W_, H_ = Image.open(f).size; b = (int(.10 * W_), int(.055 * H_), int(.975 * W_), int(y1 * H_))
+        r = (b[2] - b[0]) / (b[3] - b[1]); w = round(680 * r); paper(f, b, f'l_{n}_h', 1920, 1080, 1420 - w // 2, 165, w); w = round(720 * r); paper(f, b, f'l_{n}_v', 1080, 1471, 540 - w // 2, 300, w)
