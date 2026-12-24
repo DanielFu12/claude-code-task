@@ -52,8 +52,9 @@ def s_f5(cv, t, t0, t1):
 
 def s_f6(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = [WT('f6', w) - 0.1 for w in ('后来，在', '我们搞砸了', '这家公司', '可光有人', '还要有人听')]
+    m2 = WT('f6', '承认') - 0.12      # 原话只有一秒，画面提前到“承认”两个字
     if t < m2: cut(cv, t, [(t0, 'sw_equip', dict(z=(1.03, 1.1))), (m1, 'sen_bld', dict(z=(1.02, 1.08))), (WT('f6', '西南航空的首席') - 0.1, 'sen_com', dict(z=(1.02, 1.1)))], m2); low(cv, t, t0 + 0.1, '工会：提醒了很多年', te=m1, size=P(84, 104)); low(cv, t, m1 + 0.1, '美国参议院听证会', '2023 年 2 月', size=P(84, 104)); return
-    if t < m3: shot(cv, t, 'sen_com', m2, m3, z=(1.10, 1.14), gain=0.30, cap=False); quote(cv, P(90, 420), P(480, 340), P(990, 1590), ['“我们搞砸了。”'], P(['“Let me be clear:', 'we messed up.”'], ['“Let me be clear: we messed up.”']), '西南航空首席运营官，参议院听证会，2023 年', on(t, m2, 0.25), t, m2 - 0.1, size=P(104, 112), esize=P(56, 60), hl=(0,)); return
+    if t < m3: shot(cv, t, 'sen_com', m2, m3, z=(1.10, 1.14), gain=0.30, cap=False); quote(cv, P(90, 420), P(480, 340), P(990, 1590), ['“我们搞砸了。”'], P(['“Let me be clear:', 'we messed up.”'], ['“Let me be clear: we messed up.”']), '西南航空首席运营官，参议院听证会，2023 年', on(t, m2, 0.2), t, m2 - 0.25, size=P(104, 112), esize=P(56, 60), hl=(0,)); return
     if t < m4: shot(cv, t, 'sw_85', m3, m4, z=(1.08, 1.14)); low(cv, t, m3 + 0.1, '不怕说真话', '当年靠的，就是', size=P(104, 124), grad=GOLDG, col=GOLD); return
     deep(cv, t); y = P(640, 430); big(cv, '光有人说，还不够', CX, y, P(108, 130), on(t, m4 + 0.05), WHITE); big(cv, '还要有人听', CX, y + P(180, 190), P(150, 180), on(t, HIT['hear'] - 0.15), GOLD, GOLDG); g = on(t, HIT['hear'] - 0.1, 0.6); band(cv, t, P(60, 260), P(1020, 1660), P(1080, 810), P(80, 40), on(t, m4 + 0.05), g, 3, GOLD, 4)
 
