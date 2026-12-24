@@ -102,6 +102,28 @@ def drift(ep):
 
 
 
+def even_out(Y, sr, ref):
+    """各章之间抹平音色和响度，不碰句子里的轻重：① 每章的长时频谱往全片中位数靠（只修七成，每个频段最多 ±2.5 dB）；
+    ② 章内响度约 6 秒平滑后拉到 ref（最多 ±2 dB）。合成每章都是开头轻、结尾响，直接拼会在章节交界处掉 1.7 dB（S01E03）。"""
+    import pyloudnorm as pyln
+    from scipy.signal import welch, firwin2, fftconvolve
+    from scipy.ndimage import gaussian_filter1d
+    F = np.array([80, 170, 300, 550, 1000, 1800, 3000, 4500, 6500, 11000]); cen = np.sqrt(F[1:] * F[:-1]); P = []
+    for y in Y:
+        f, p = welch(y, sr, nperseg=4096); b = np.array([10 * np.log10(p[(f >= a) & (f < c)].sum() + 1e-15) for a, c in zip(F, F[1:])]); P.append(b - b[2:4].mean())
+    med = np.median(P, 0); out = []; meter = pyln.Meter(sr)
+    for y, b in zip(Y, P):
+        eq = np.clip(0.7 * (med - b), -2.5, 2.5); fx = np.concatenate([[0], cen, [sr / 2]]); gx = np.concatenate([[0], eq, [0]])
+        fr = np.linspace(0, sr / 2, 513); h = firwin2(1025, fr, 10 ** (np.interp(np.log(fr + 40), np.log(fx + 40), gx) / 20), fs=sr)
+        z = fftconvolve(y, h, 'same'); z *= 10 ** ((ref - meter.integrated_loudness(z)) / 20)
+        k = z
+        for flt in meter._filters.values(): k = flt.apply_filter(k)
+        hop = int(0.1 * sr); e = np.array([np.mean(k[i:i + 4 * hop] ** 2) for i in range(0, len(k), hop)]); on = (10 * np.log10(e + 1e-12) - 0.691) > ref - 10
+        loc = -0.691 + 10 * np.log10(gaussian_filter1d(e * on, 60, mode='constant') / np.maximum(gaussian_filter1d(on.astype(float), 60, mode='constant'), 1e-6) + 1e-12)
+        g = np.clip(ref - loc, -2, 2); out.append(z * 10 ** (np.interp(np.arange(len(z)), np.arange(len(g)) * hop, g) / 20))
+    return out
+
+
 def synth_parts(ep):
     """每章一次请求 → 剪掉头尾空白、响度对齐 → 拼成 voice_raw.wav + voice_align.json。每章都从同一个起点开口，声音不会越念越高。"""
     import concurrent.futures as cf, align, pyloudnorm as pyln, soundfile as sf, tts as _tts
@@ -128,8 +150,9 @@ def synth_parts(ep):
         db, st = _db(y, sr); on = np.where(db > -45)[0]; a, b = max(0, on[0] * st - 0.04), min(len(y) / sr, on[-1] * st + 0.12)
         A[c] = (y[int(a * sr):int(b * sr)], [(x, s - a, min(e, b) - a) for x, s, e in w])
     ref = np.median([meter.integrated_loudness(A[c][0]) for c in chs]); out, words, t = [], [], 0.0
+    Y = dict(zip(chs, even_out([A[c][0] for c in chs], sr, ref)))
     for c in chs:
-        y, w = A[c]; g = ref - meter.integrated_loudness(y); fd = int(0.01 * sr); y = y * 10 ** (g / 20)
+        w = A[c][1]; g = ref - meter.integrated_loudness(A[c][0]); fd = int(0.01 * sr); y = Y[c].copy()
         y[:fd] *= np.linspace(0, 1, fd); y[-fd:] *= np.linspace(1, 0, fd)
         words += [(x, round(s + t, 3), round(e + t, 3)) for x, s, e in w]; out += [y, np.zeros(int(GAP * sr))]; t += (len(y) + int(GAP * sr)) / sr
         print(c, f'{len(y) / sr:.1f}s 响度修正 {g:+.1f} dB')

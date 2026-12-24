@@ -208,10 +208,10 @@ def build(T, F):
     foot('mk_eiffel', c[44], t, comps=[H('2025 年，法国罚了它两次', WT('L045', '法国'), y=820, size=92)])
     info('mk_eiffel', t, c[45], [Columns([('', [('先抬价、再打折', 40, 'yellow', WT('L045', '四千万') - 0.2, '4,000 万欧元'), ('获取用户同意不合规', 150, 'red', WT('L045', '一亿五千') - 0.2, '1.5 亿欧元')], 165)],
                                          title='法国 2025 年的两张罚单', w=1240, bar=240, h=450, y=520, t_in=t, caption='希音招股书'), tag('第二笔：希音还在上诉', t2 + 0.1)], at=6.0)
-    t, t2, t3 = WT('L046', '顾客排队') - 0.1, WT('L046', '抗议') - 0.1, WT('L046', '同一天') - 0.1
+    t, t2, t3 = WT('L046', '顾客排队') - 0.15, WT('L046', '抗议') + 0.2, WT('L046', '同一天') + 0.25
     foot('cm_bhv', c[45], t, comps=[tag('巴黎市政厅百货 BHV', c[45] + 0.2), H('2025 年 11 月，在百年百货里开店', WT('L046', '百年') - 0.2, y=820, size=78)])
-    foot('shein_warsaw_line', t, t2, comps=[tag('资料画面：希音在华沙的门店', t + 0.05), H('排队几个小时', WT('L046', '排队') - 0.1, y=820, size=100)])
-    foot('cm_bhv', t2, t3, at=4.4, comps=[H('抗议的人，就在外面', t2 + 0.1, y=820, size=92)])
+    foot('shein_warsaw_line', t, t2, comps=[tag('资料画面：希音在华沙的门店', t + 0.05), H('排队几个小时', t + 0.05, y=820, size=100)])
+    foot('cm_bhv', t2, t3, at=4.4, comps=[H('抗议的人，就在外面', t2, y=820, size=92)])
     foot('cv_parisstreet', t3, c[46], comps=[H('法国政府：暂停它的网站', WT('L046', '暂停') - 0.3, y=820, size=92, color='red')])
     t, t2 = WT('L047', '希音马上') - 0.1, WT('L047', '后来') - 0.1
     foot('cv_scrollman', c[46], t, comps=[H('起因：平台商家的违规商品', WT('L047', '平台上'), y=820, size=84)])
@@ -462,7 +462,7 @@ def build(T, F):
     t = WT('L114', '先问') - 0.1
     foot('cv_scrollman', c[113], t, at=8.0, comps=[H('再看到一门薄利的生意……', WT('L114', '薄利') - 0.3, y=820, size=84, **W)])
     info('mk_door_delivery', t, c[114], [Checklist([('货，要停多久？', WT('L114', '货要')), ('钱，是谁先付？', WT('L114', '钱是')), ('路，由谁说了算？', WT('L114', '路由'))], title='先问三句话', y=560, size=92, gap=165, t_in=t)], dark=0.34)
-    foot('mk_receive_parcel', c[114], t_main, at=4.0, comps=[H('本片只拆生意，不构成任何投资建议', S('L115') + 0.1, y=830, size=60, **W)])
+    foot('mk_receive_parcel', c[114], t_main, at=4.0, comps=[H('本片只拆生意，不构成任何投资建议', S('L115') + 0.1, y=830, size=60, out=t_main - 0.25, **W)])
 
     chapters = [
         dict(no='00', name='敲锣那天', short='敲锣', beats=[('约160个市场', WT('L004', '一百六十')), ('值多少钱', S('L005')), ('¥100剩¥4', WT('L006', '只有四块')), ('三个问题', S('L007'))]),
