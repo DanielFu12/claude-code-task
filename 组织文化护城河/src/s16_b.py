@@ -16,7 +16,7 @@ def s_a1(cv, t, t0, t1):
     m1, m2, m3 = [WT('a1', w) - 0.1 for w in ('平时', '真出了问题', '才看得出')]
     if t < m1: ask(cv, t, 0); return
     if t < m2: shot(cv, t, 'mt_big', m1, m2); low(cv, t, m1 + 0.1, '漂亮话，谁都会说', '平时'); return
-    u = lin(t, m2, t1); hk = ease(lin(t, m2 + 0.2, m2 + 0.6)); o = Orc(P(1.45, 1.12) + 0.06 * u, P(-60, -110), P(-110, 40)); o.draw(cv, 'full', 1.0, 0.9); waves(cv, t, o, 1.0, 1.0, 1.1, slip=((2, 8), 1 - hk, 0.0)); under(cv, '要停工、要花钱的时候', fade(t, WT('a1', '要停工') - 0.1, m3 - 0.02, 0.25, 0.2), PINK); under(cv, '才看得出，真正的习惯', on(t, m3 + 0.1), GOLD)
+    u = lin(t, m2, t1); hk = ease(lin(t, m2 + 0.2, m2 + 0.6)); o = Orc(P(1.45, 1.12) + 0.06 * u, P(-60, -110), P(-50, 40)); o.draw(cv, 'full', 1.0, 0.9); waves(cv, t, o, 1.0, 1.0, 1.1, slip=((2, 8), 1 - hk, 0.0)); under(cv, '要停工、要花钱的时候', fade(t, WT('a1', '要停工') - 0.1, m3 - 0.02, 0.25, 0.2), PINK); under(cv, '才看得出，真正的习惯', on(t, m3 + 0.1), GOLD)
 
 
 def s_a2(cv, t, t0, t1):
@@ -39,7 +39,8 @@ def s_a4(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('a4', w) - 0.1 for w in ('你们要给', '丰田的回答', '不，', '停线的义务')]
     bgshot(cv, t, 'm_shaft', t0, t1, 0.24); X0, X1 = P((60, 1020), (180, 1740)); wb = P(860, 900); size = P(68, 70)
     for i, (who, ls, c, ts, xx) in enumerate((('通用的人', ['给这些工人，', '停线的权利？'], SKY, m1, X0), ('丰田', ['不，是停线的', '义务'], GOLD, m2, X1 - wb))):
-        y0 = P(380, 210) + i * P(470, 340); k = on(t, ts); h = P(390, 290); card(cv, xx, y0, xx + wb, y0 + h, mix(c, INK, 0.86), 0.95 * k, c, r=28, w=3, glow=0.4); label(cv, who, xx + 44, y0 + P(66, 56), P(44, 42), c, k, 'sans_black', 'l')
+        y0 = P(380, 210) + i * P(470, 340); k = on(t, t0 + 0.15 if i == 0 else ts); h = P(390, 290); card(cv, xx, y0, xx + wb, y0 + h, mix(c, INK, 0.86), 0.95 * k, c, r=28, w=3, glow=0.4); label(cv, who, xx + 44, y0 + P(66, 56), P(44, 42), c, k, 'sans_black', 'l')
+        k = on(t, ts)
         if i == 0: label(cv, ls[0], xx + 30, y0 + P(180, 142), size, WHITE, k, 'sans_black', 'l'); label(cv, '停线的', xx + 30, y0 + P(290, 230), size, WHITE, k, 'sans_black', 'l'); big(cv, '权利？', xx + 30 + size * 3.05, y0 + P(290, 230), size * 1.25, on(t, WT('a4', '停线的权利') - 0.05), SKY_HI if 'SKY_HI' in globals() else SKY, None, 'l')
         else:
             q = on(t, m3); label(cv, '不，', xx + 30, y0 + P(180, 142), size, WHITE, q, 'sans_black', 'l'); label(cv, '是停线的', xx + 30, y0 + P(290, 230), size, WHITE, on(t, WT('a4', '是要给') - 0.1), 'sans_black', 'l'); big(cv, '义务。', xx + 30 + size * 4.05, y0 + P(290, 230), size * 1.45, on(t, m4 + 0.25), GOLD, GOLDG, 'l')
@@ -192,7 +193,7 @@ def s_b6(cv, t, t0, t1):
     if t < m3: cut(cv, t, [(t0, 'of_tab', {}), (m1, 'hall', dict(off=2)), (m2, 'mt_talk', {})], m3); low(cv, t, t0 + 0.2, '卖给一家法国公司', '2000 年', te=m1); low(cv, t, m1 + 0.1, '伯恩和几位高管，陆续退休', '2002 年起', te=m2, size=P(68, 84)); low(cv, t, m2 + 0.05, '换上了自己的人', '新东家'); return
     if t < m4:
         bgshot(cv, t, 'wh_rack', m3, m4, 0.20); a = on(t, m3); u = ease(lin(t, m3 + 0.3, HIT['back'] + 0.6)); stock(cv, t, 4 + 17 * u, a, *STK); title(cv, '不到三年', a, PINK, P(320, 190), P(62, 60), P(CX, 590)); label(cv, '周转一遍', P(CX - 260, 1440), P(470, 400), P(54, 56), WHITE, a, 'sans_black'); num(cv, P(CX + 150, 1440), P(470, 560), '3–4', '个月', on(t, WT('b6', '三四个月') - 0.15), P(130, 190), 50, REDG, PINK); source(cv, '每箱代表 5 天的货；资料：伯恩，精益企业研究院', a); return
-    shot(cv, t, 'st_write', m4, t1, off=4, gain=0.34, cap=False); g = WT('b6', '有人以为') - 0.1; quote(cv, P(60, 300), P(410, 250), P(1020, 1620), P(['“有人以为，做上几年，', '它就会刻进公司的骨子里。', '可它没有。”'], ['“有人以为，做上几年，', '它就会刻进公司的骨子里。可它没有。”']), ['“And guess what? It doesn’t stick.”'], '鲍勃·埃米利亚尼，2007 年访谈', on(t, g - 0.15, 0.3), t, g, size=P(70, 78), esize=P(50, 54), hl=(2,) if VERT else (1,))
+    g = WT('b6', '有人以为') - 0.1; shot(cv, t, 'st_write', m4, t1, off=4, gain=0.85 - 0.51 * on(t, g - 0.35, 0.3), cap=t < g - 0.3); low(cv, t, m4 + 0.1, '那本书的作者', '鲍勃·埃米利亚尼', te=g - 0.2); quote(cv, P(60, 300), P(410, 250), P(1020, 1620), P(['“有人以为，做上几年，', '它就会刻进公司的骨子里。', '可它没有。”'], ['“有人以为，做上几年，', '它就会刻进公司的骨子里。可它没有。”']), ['“And guess what? It doesn’t stick.”'], '鲍勃·埃米利亚尼，2007 年访谈', on(t, g - 0.15, 0.3), t, g, size=P(70, 78), esize=P(50, 54), hl=(2,) if VERT else (1,))
 
 
 def s_b7(cv, t, t0, t1):

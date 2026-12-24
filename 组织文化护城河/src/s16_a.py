@@ -109,8 +109,8 @@ def s_title(cv, t, t0, t1):
         o = Orc(1.0 + 0.06 * u, 0, 345, cy=830); o.draw(cv, 'full', 1.0, 0.92); waves(cv, t, o, 1.0, 1.0, 1.15, k0=ease(lin(t, t0, t0 + 0.8)) * 1.02); yy = _fy[:, None, None]; cv *= 1 - 0.62 * _smooth(np.clip((760 - yy) / 300, 0, 1))
         label(cv, '企业的护城河 · 第 16 期', CX, 262, 40, GOLD_HI, k, 'sans_bold'); big(cv, '最难复制的东西，', CX, 376, 116, k); big(cv, '看不见', CX, 540, 176, k, GOLD, GOLDG); label(cv, '组织文化与流程惯例', CX, 686, 52, WHITE, on(t, t0 + 0.5, 0.4), 'sans_black')
     else:
-        o = Orc(1.0 + 0.05 * u, 480, 44); o.draw(cv, 'full', 1.0, 0.92); waves(cv, t, o, 1.0, 1.0, 1.15, k0=ease(lin(t, t0, t0 + 0.8)) * 1.02); cv *= (1 - 0.93 * _smooth(np.clip((1080 - _gx) / 560, 0, 1)))[None, :, None]
-        label(cv, '企业的护城河 · 第 16 期', 110 - 14, 276, 42, GOLD_HI, k, 'sans_bold', 'l'); big(cv, '最难复制的东西，', 110 - 38, 404, 110, k, anchor='l'); big(cv, '看不见', 110 - 63, 580, 180, k, GOLD, GOLDG, 'l'); label(cv, '组织文化与流程惯例', 110 - 19, 740, 54, WHITE, on(t, t0 + 0.5, 0.4), 'sans_black', 'l')
+        o = Orc(1.0 + 0.05 * u, 560, 44); o.draw(cv, 'full', 1.0, 0.92); waves(cv, t, o, 1.0, 1.0, 1.15, k0=ease(lin(t, t0, t0 + 0.8)) * 1.02); cv *= (1 - 0.93 * _smooth(np.clip((1180 - _gx) / 400, 0, 1)))[None, :, None]
+        label(cv, '企业的护城河 · 第 16 期', 110 - 14, 276, 42, GOLD_HI, k, 'sans_bold', 'l'); big(cv, '最难复制的东西，', 110 - 35, 404, 100, k, anchor='l'); big(cv, '看不见', 110 - 63, 580, 180, k, GOLD, GOLDG, 'l'); label(cv, '组织文化与流程惯例', 110 - 19, 740, 54, WHITE, on(t, t0 + 0.5, 0.4), 'sans_black', 'l')
 
 
 # ───────────────── 01 乐谱买得到，合奏买不到 ─────────────────
