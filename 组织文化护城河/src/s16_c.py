@@ -56,7 +56,7 @@ def s_c4(cv, t, t0, t1):
             (x0, y0), (x1, y1) = S[i], S[j]; d = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / d, (y1 - y0) / d; g = P(190, 210); garrow(cv, (x0 + ux * g - uy * 22, y0 + uy * g + ux * 22), (x1 - ux * g - uy * 22, y1 - uy * g + ux * 22), 1.0, q * 0.9, RED, 5, 22)
         source(cv, '资料：吉特尔，布兰迪斯大学，对几家航空公司的比较研究', a); return
     if t < m4: shot(cv, t, 'sw_front', m3, m4, z=(1.02, 1.1)); low(cv, t, m3 + 0.1, '一位站长说', '西南航空', size=P(100, 120)); return
-    shot(cv, t, 'sw_front', m4, t1, z=(1.06, 1.1), gain=0.32, cap=False); quote(cv, P(60, 330), P(480, 280), P(1020, 1590), P(['“我们要是对着人吼，', '就不会知道，', '飞机为什么晚了。”'], ['“我们要是冲着人吼，', '就不会知道，飞机为什么晚了。”']), P(['“If we’re screaming, we', 'won’t know why it was late.”'], ['“If we’re screaming, we won’t know why it was late.”']), '西南航空一位站长；吉特尔，布兰迪斯大学', on(t, m4, 0.3), t, m4, size=P(76, 80), esize=P(50, 54), hl=(P(2, 1),))
+    shot(cv, t, 'sw_front', m4, t1, z=(1.06, 1.1), gain=0.32, cap=False); quote(cv, P(60, 330), P(480, 280), P(1020, 1590), P(['“我们要是对着人吼，', '就不会知道，', '飞机为什么晚了。”'], ['“我们要是对着人吼，', '就不会知道，飞机为什么晚了。”']), P(['“If we’re screaming, we', 'won’t know why it was late.”'], ['“If we’re screaming, we won’t know why it was late.”']), '西南航空一位站长；吉特尔，布兰迪斯大学', on(t, m4, 0.3), t, m4, size=P(76, 80), esize=P(50, 54), hl=(P(2, 1),))
 
 
 CHN = ('不怕说真话', '问题改得快', '飞机停得短', '一天多飞几趟', '每张票成本更低')

@@ -204,7 +204,7 @@ def s_b7(cv, t, t0, t1):
     y0, y1 = P((774, 1384 - 36), (806, 806)); x0, x1 = P((CX, CX), (476, 1444)); tb = on(t, t0 + 0.2) * (1 - on(t, m1 - 0.3, 0.25)); q = seq(t, [m1 + 0.05, m2 + 0.05], 0.36, m3 - 0.25)
     label(cv, '丹纳赫：留住了', x0, y0, P(56, 58), GOLD, tb, 'sans_black'); label(cv, 'Wiremold：没留住', x1, y1, P(56, 58), PINK, tb, 'sans_black')
     label(cv, '丹纳赫：只换指挥', x0, y0, P(56, 58), WHITE, q[1] if len(q) > 1 else 0, 'sans_black'); label(cv, '别人照旧演，他也信这一套', x0, y0, P(56, 56), GOLD, q[2] if len(q) > 2 else 0, 'sans_black')
-    r = seq(t, [m3 + 0.05, m5 + 0.05], 0.36); label(cv, 'Wiremold：指挥 ＋ 一排首席', x1, y1, P(56, 56), WHITE, r[1], 'sans_black'); label(cv, '来的人，习惯另一种演法', x1, y1, P(56, 56), PINK, r[2], 'sans_black')
+    r = seq(t, [m3 + 0.05, m5 + 0.05], 0.36); label(cv, 'Wiremold：指挥 ＋ 一排首席', x1, y1, P(56, 56), WHITE, r[1], 'sans_black'); label(cv, '新来的人，习惯另一种演法', x1, y1, P(56, 56), PINK, r[2], 'sans_black')
 
 
 def half2(cv, t, i, sync, st, gain):
