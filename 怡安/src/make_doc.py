@@ -45,7 +45,7 @@ for n, (s, p, H, rg) in D.items():
     pw, ph, W = words(SRC[s], p); subprocess.run(['pdftoppm', '-r', '330', '-f', str(p), '-l', str(p), '-png', '-singlefile', SRC[s], '/tmp/_doc'], check=True)
     im = cv2.imread('/tmp/_doc.png')[..., ::-1]; K = im.shape[1] / pw; B = [b for h in H for b in find(W, h)]
     xs0, xs1 = min(w[1] for w in W) - 16, max(w[3] for w in W) + 16; cy = (min(b[1] for b in B) + max(b[3] for b in B)) / 2
-    for o, (cw, ch, px, py, w, h) in dict(h=(1920, 1080, 820, 150, 1040, 700), v=(1080, 1471, 36, 200, 1008, 640)).items():
+    for o, (cw, ch, px, py, w, h) in dict(h=(1920, 1080, 820, 150, 1040, 700), v=(1080, 1471, 36, 285, 1008, 640)).items():
         bw = xs1 - xs0; bh = bw * h / w; y0 = ph * rg[0] if rg else cy - bh / 2; y0 = min(max(y0, 0), ph - bh)
         c = im[int(y0 * K):int((y0 + bh) * K), int(max(xs0, 0) * K):int(xs1 * K)]; c = cv2.resize(c, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)
         LN = sorted({(round(q[2], 1), round(q[4], 1)) for q in W})                      # 上下边切到一半的字行抹成白纸

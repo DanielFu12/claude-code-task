@@ -1,7 +1,33 @@
 {
+ "chi37": {
+  "id": "ABetterChicago1937",
+  "title": "A Better Chicago 1937",
+  "creator": "Federal Works Agency, Work Projects Administration",
+  "year": "1937",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/ABetterChicago1937",
+  "at": [
+   132.0,
+   158.0
+  ]
+ },
+ "grail42": {
+  "id": "GreatRai1942",
+  "title": "A Great Railroad at Work (Part I)",
+  "creator": "Jam Handy Organization",
+  "year": "1942",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/GreatRai1942",
+  "at": [
+   1082.0,
+   1350.0,
+   1392.0,
+   1411.8
+  ]
+ },
  "berkfire": {
   "id": "berkeley_fire",
-  "title": "Berkeley Fire",
+  "title": "Berkeley Fire 1923",
   "creator": "",
   "year": "1923",
   "license": "http://creativecommons.org/licenses/publicdomain/",
@@ -13,20 +39,44 @@
  "clock43": {
   "id": "Conquerb1943",
   "title": "Conquer by the Clock",
-  "creator": "",
+  "creator": "RKO-Pathe",
   "year": "1943",
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/Conquerb1943",
   "at": [
    364.0,
-   390.0,
-   410.0
+   390.0
+  ]
+ },
+ "omaha_fly": {
+  "id": "",
+  "title": "Flying over Omaha HD Photography Drone",
+  "creator": "",
+  "year": "",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
+  "at": [
+   126.0,
+   154.0
+  ]
+ },
+ "ramac": {
+  "id": "Ibm305ramac",
+  "title": "IBM 305 RAMAC: Promotional Material",
+  "creator": "International Business Machines Corporation",
+  "year": "约 1956",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/Ibm305ramac",
+  "at": [
+   74.0,
+   142.0,
+   235.0
   ]
  },
  "trade51": {
   "id": "Introduc1951",
   "title": "Introduction to Foreign Trade",
-  "creator": "",
+  "creator": "Coronet Instructional Films",
   "year": "1951",
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/Introduc1951",
@@ -40,7 +90,7 @@
  "lifeins": {
   "id": "LifeInsu1948",
   "title": "Life Insurance Occupations",
-  "creator": "",
+  "creator": "Burton Holmes Films, Inc.",
   "year": "1948",
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/LifeInsu1948",
@@ -50,7 +100,6 @@
    74.0,
    128.0,
    145.0,
-   160.0,
    206.0,
    259.0,
    264.0,
@@ -58,8 +107,6 @@
    304.0,
    311.0,
    322.0,
-   350.0,
-   358.0,
    366.0,
    386.0,
    390.0,
@@ -70,51 +117,30 @@
    460.0
   ]
  },
- "telegram": {
-  "id": "Telegram1956",
-  "title": "Telegram for America",
-  "creator": "",
-  "year": "1956",
+ "sage56": {
+  "id": "OnGuard1956",
+  "title": "On Guard! The Story of SAGE",
+  "creator": "IBM Corporation, Military Products Division",
+  "year": "约 1956",
   "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Telegram1956",
+  "url": "https://archive.org/details/OnGuard1956",
   "at": [
-   233.0,
-   270.0,
-   633.0,
-   639.0,
-   789.0,
-   795.0
+   120.0,
+   168.0,
+   258.0
   ]
  },
- "thorne": {
-  "id": "TraderTh1956",
-  "title": "Trader Thorne",
-  "creator": "",
-  "year": "1956",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/TraderTh1956",
+ "andrew": {
+  "id": "nps-video-ever-reflecting-on-hurricane-andrew",
+  "title": "Reflecting on Hurricane Andrew (Everglades National Park, NPS video)",
+  "creator": "美国国家公园管理局",
+  "year": "1992",
+  "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/nps-video-ever-reflecting-on-hurricane-andrew",
   "at": [
-   545.0,
-   732.0,
-   746.0,
-   770.0,
-   800.0,
-   830.0,
-   836.0
-  ]
- },
- "grail42": {
-  "id": "GreatRai1942",
-  "title": "The Great Railroad",
-  "creator": "",
-  "year": "1942",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/GreatRai1942",
-  "at": [
-   1082.0,
-   1350.0,
-   1392.0,
-   1410.0
+   155.0,
+   170.0,
+   214.0
   ]
  },
  "selling": {
@@ -129,77 +155,31 @@
    37.0
   ]
  },
- "sage56": {
-  "id": "OnGuard1956",
-  "title": "On Guard!",
-  "creator": "",
-  "year": "1956",
+ "telegram": {
+  "id": "Telegram1956",
+  "title": "Telegram for America",
+  "creator": "Transfilm",
+  "year": "约 1956",
   "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/OnGuard1956",
+  "url": "https://archive.org/details/Telegram1956",
   "at": [
-   120.0,
-   168.0,
-   258.0
-  ]
- },
- "ramac": {
-  "id": "Ibm305ramac",
-  "title": "IBM 305 RAMAC",
-  "creator": "",
-  "year": "1956",
-  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "url": "https://archive.org/details/Ibm305ramac",
-  "at": [
-   74.0,
-   142.0,
-   235.0
-  ]
- },
- "chi37": {
-  "id": "ABetterChicago1937",
-  "title": "A Better Chicago",
-  "creator": "",
-  "year": "1937",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/ABetterChicago1937",
-  "at": [
-   132.0,
-   158.0
-  ]
- },
- "fair33": {
-  "id": "ChicagoW1933",
-  "title": "Chicago World's Fair",
-  "creator": "",
-  "year": "1933",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/ChicagoW1933",
-  "at": [
-   156.0
-  ]
- },
- "andrew": {
-  "id": "nps-video-ever-reflecting-on-hurricane-andrew",
-  "title": "Ever Reflecting on Hurricane Andrew",
-  "creator": "美国国家公园管理局",
-  "year": "1992",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/nps-video-ever-reflecting-on-hurricane-andrew",
-  "at": [
-   155.0,
-   170.0,
-   214.0
+   270.0,
+   633.0,
+   640.6,
+   789.0,
+   795.0
   ]
  },
  "nyse62": {
   "id": "The_Lady_and_the_Stock_Exchange",
   "title": "The Lady and the Stock Exchange",
-  "creator": "纽约证券交易所",
+  "creator": "纽约证券交易所（Paramount Pictures 摄制）",
   "year": "1962",
-  "license": "页面注明 1962 年的版权未见续展登记",
+  "license": "页面注明：© 1962 纽约证券交易所，版权局未查到续展登记",
   "url": "https://archive.org/details/The_Lady_and_the_Stock_Exchange",
   "at": [
-   33.0,
+   26.0,
+   30.5,
    242.0,
    250.0,
    256.0,
@@ -213,15 +193,15 @@
    640.0,
    656.0,
    664.0,
-   692.0,
+   690.0,
    926.0,
    980.0,
-   1031.0,
-   1040.0,
    1059.0,
    1064.0,
+   1088.0,
    1090.0,
-   1096.0,
+   1106.3,
+   1108.5,
    1125.0,
    1155.0,
    1167.0,
@@ -229,16 +209,31 @@
    1275.0
   ]
  },
- "omaha_fly": {
-  "id": "",
-  "title": "Flying over Omaha HD Photography Drone",
-  "creator": "",
-  "year": "",
-  "license": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
+ "thorne": {
+  "id": "TraderTh1956",
+  "title": "Trader Thorne",
+  "creator": "Wilding Picture Productions",
+  "year": "约 1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/TraderTh1956",
   "at": [
-   126.0,
-   154.0
+   730.0,
+   746.0,
+   770.0,
+   800.0,
+   830.0,
+   836.0
+  ]
+ },
+ "fair33": {
+  "id": "ChicagoW1933",
+  "title": "[Amateur film: Chicago World's Fair]",
+  "creator": "",
+  "year": "约 1933–34",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/ChicagoW1933",
+  "at": [
+   156.0
   ]
  },
  "dvids_924359": {

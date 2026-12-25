@@ -34,6 +34,8 @@ DISSOLVE, POST_LOGO = 1.5, 5.8
 END_HOLD = 0.8             # 最后一句的落版字再停一会儿，然后化作粒子汇聚成 logo
 
 
+# 逐字时间戳个别句子会把几个字挤在一起（按波形重量）：句号 → (这段字, 每个字相对句首的秒数)
+CTFIX = {'c7b': ('可口可乐、穆迪', [11.47, 11.60, 11.73, 11.86, 12.01, 12.27, 12.44])}
 def build(work, quiet=False):
     vo = json.load(open(os.path.join(work, 'vo', 'vo.json')))
     sotp = os.path.join(work, 'sot', 'sot.json')
@@ -62,7 +64,9 @@ def build(work, quiet=False):
             prev = segs[-1]; pm = vo[prev['id']]
             t = prev['start'] + prev['dur'] + pm['gap'] + QUOTE_HOLD.get(prev['id'], 0) + STORY.get(prev['id'], 0)
         m = vo[lid]
-        segs.append(dict(id=lid, ch=ch, text=l[2], start=round(t, 3), dur=m['dur'], ct=m['ct']))
+        ct = m['ct']
+        if lid in CTFIX: w, v = CTFIX[lid]; j = l[2].index(w); fx = dict(zip(range(j, j + len(w)), v)); ct = sorted([[i, x] for i, x in ct if i not in fx] + [[i, x] for i, x in fx.items() if x is not None])
+        segs.append(dict(id=lid, ch=ch, text=l[2], start=round(t, 3), dur=m['dur'], ct=ct))
         for sid, so in SOTS.items():                      # 紧跟这句旁白的巴菲特原声
             if so['after'] != lid: continue
             sm = sot[sid]; ts_ = t + m['dur'] + 0.6
