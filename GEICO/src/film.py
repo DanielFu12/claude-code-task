@@ -52,7 +52,7 @@ CAP = {'geico_hq': 'GEICO 总部，2014 年摄', 'geico_hq2': 'GEICO 总部，20
        'agm15': '伯克希尔股东会，2015 年', 'agm25': '伯克希尔股东会，2025 年', 'agm25b': '伯克希尔股东会，2025 年', 'buffett10': '巴菲特，2010 年', 'buffett15': '巴菲特，2015 年', 'munger': '芒格，2010 年', 'munger_h': '芒格，2010 年', 'buffett_ku': '巴菲特，2005 年', 'bnsf': 'BNSF 货运列车', 'sees': '喜诗糖果总部', 'kiewit': '伯克希尔总部所在的大楼，奥马哈', 'coke': '可口可乐', **{'article_' + n: '《商业与金融纪事报》，1951 年' for n in ('head', 'profit', 'end', 'face', 'head_v', 'profit_v', 'end_v', 'face_v')}, 'omaha_e': '奥马哈，1938 年', 'buffett15_v': '巴菲特，2015 年', 'article1951': '《商业与金融纪事报》，1951 年'}
 CAP.update({'怡安/buffett15n_v': '巴菲特，2015 年', '怡安/buffett10n_v': '巴菲特，2010 年', '怡安/buffettkun_v': '巴菲特，2005 年', 'furn39': '得州圣安东尼奥的一家二手家具店，1939 年', 'omaha_b': '奥马哈，1938 年', 'omaha_d': '奥马哈，1938 年'})
 VC = {'dc40': '资料影像，1940 年代的华盛顿', 'crash70': '资料影像，1970 年代', 'tcram': '', 'gecko': '会叫的吠鸣壁虎，南非 · 摄影 Bernard DUPONT（CC BY-SA 2.0）'}
-VR = {'nyse62': '纽约证券交易所，1960 年代', 'telegram': '资料影像，1950 年代', 'thorne': '资料影像，1950 年代', 'money47': '资料影像，1940 年代', 'bf_nyc': '纽约', 'net95': '资料影像，1990 年代', 'bank47': '资料影像，1940 年代', 'tele46': '资料影像，1940 年代'}
+VR = {'omaha_fly': '奥马哈，航拍 · MB Baltijos Rinkodara（CC BY 3.0）', 'office50': '资料影像，1950 年代', 'news50': '资料影像，1950 年代', 'lifeins': '资料影像，1940 年代', 'nyse62': '纽约证券交易所，1960 年代', 'telegram': '资料影像，1950 年代', 'thorne': '资料影像，1950 年代', 'money47': '资料影像，1940 年代', 'bf_nyc': '纽约', 'net95': '资料影像，1990 年代', 'bank47': '资料影像，1940 年代', 'tele46': '资料影像，1940 年代'}
 def cap(r):
     if r.startswith('i:'): return '' if r.startswith('i:doc_') else CAP[r[2:]] if r[2:] in CAP else ''
     if r.startswith('sot_'): return ''
@@ -155,6 +155,7 @@ def nav(cv, t):
         elif w < lay(cur)[j] + 6 or u > .6:
             z = HV(NUM[j], CHS[j]); q = a * (cl((u - .6) / .4) if j == cur - 1 else 1); cv.text(z, x + w / 2, NY + HV(38, 32), fit(z, 'sans_med', HV(26, 22), w + NG - 4), 'sans_med', (188, 160, 108) if j < cur else (165, 165, 168), q * .95)
         x += w + NG
+_logo = None
 def ending(cv, t):
     global _logo
     a = CH['end'][0] + 2.0

@@ -38,6 +38,7 @@ w('- **飞轮、浮存金水池、判断灯、柱图里的说明**均为自绘�
 w('- 老影片、库存实拍里的办公室、道路、事故和修车画面只作氛围与时代背景，不是 GEICO、西部保险证券或前进保险的实景；画面里的人都不是巴菲特或戴维森。')
 films = {}; mix = set(); rep = set(); ims = set()
 for r in REFS:
+    if r.startswith('sot_'): continue
     if r.startswith('i:'): ims.add(r[2:])
     elif r.startswith('r:'): rep.add(r[2:].split('@')[0])
     elif re.match(r'm\d+@', r): mix.add(r.split('@')[0][1:])
@@ -52,13 +53,14 @@ slug = {}
 for h in glob.glob(f'{work}/mx/lic/*.html'):
     k = os.path.basename(h)[:-5]; m = re.search(r'https://mixkit\.co/free-stock-video/([a-z0-9-]+-' + k + r')/?', open(h, errors='ignore').read())
     if m: slug[k] = m[1]
-if len(slug) >= len(mix): json.dump(slug, open('assets/media/mixkit.json', 'w'), indent=1, sort_keys=True)
-elif os.path.exists('assets/media/mixkit.json'): slug = json.load(open('assets/media/mixkit.json'))
+for f in sorted(glob.glob('../*/assets/media/mixkit.json')): slug = {**json.load(open(f)), **slug}
+slug = {k: v for k, v in slug.items() if k in mix}; print('Mixkit 缺链接', sorted(mix - set(slug)))
 w(f'\n### Mixkit 实拍（Mixkit Free License，可商用；{len(mix)} 条，“Restricted”许可的一律不用）\n')
 w('、'.join(f'[{slug[k][:-len(k) - 1].replace("-", " ")}](https://mixkit.co/free-stock-video/{slug[k]}/)' if k in slug else k for k in sorted(mix, key=int)))
 w('\n### 沿用本系列前几期截好的片段\n'); GRP = {}
 def src_of(r):
     d, n = r.split('/')[0], os.path.basename(r); I = json.load(open(f'../{d}/assets/media/ia_clips.json')); k = next((k for k in sorted(I, key=len, reverse=True) if re.match(re.escape(k) + r'[_.]', n)), None)
+    if not k and d != '伯克希尔': return src_of(r.replace(d, '伯克希尔', 1))
     return d, k, I.get(k)
 for r in sorted(rep):
     d, k, c = src_of(r)

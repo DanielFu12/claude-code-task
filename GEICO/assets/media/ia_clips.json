@@ -15,61 +15,22 @@
   "shot": "close",
   "note": "I came there on a Saturday and banged on the door of what was then called Government Employees Insurance, now called GEICO, and a janitor finally let me in, and he was the only one in the office, this Lorimer Davidson, and he spent four hours with me giving me an education that literally did change my life, and you’re very, very fortunate in life when you run into people like that."
  },
- "train55": {
-  "id": "Passenge1955",
-  "title": "Passenger Train, The (Second Edition)",
-  "creator": "Encyclopaedia Britannica Films",
-  "year": "1955",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Passenge1955"
- },
- "office50": {
-  "id": "OfficeEt1950",
-  "title": "Office Etiquette",
-  "creator": "Encyclopaedia Britannica Films",
-  "year": "1950",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/OfficeEt1950"
- },
- "selling": {
-  "id": "selling_as_a_career",
-  "title": "Selling as a Career",
-  "creator": "",
-  "year": "1953",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/selling_as_a_career"
- },
- "wheels27": {
-  "id": "Wheelsof1927",
-  "title": "Wheels of Progress",
-  "creator": "U.S. Bureau of Public Roads, Department of Agriculture, Educational Film Service",
-  "year": "1927",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Wheelsof1927"
- },
- "wedrive": {
-  "id": "WeDriver1936",
-  "title": "We Drivers (1935 edition)",
-  "creator": "Handy (Jam) Organization",
-  "year": "1936",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/WeDriver1936"
- },
- "dynam1": {
-  "id": "DynamicA1956",
-  "title": "Dynamic American City, The (Part I)",
-  "creator": "Baskaw (Frederick J).",
-  "year": "1956",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/DynamicA1956"
- },
- "detroit65": {
-  "id": "DetroitC1965",
-  "title": "Detroit: City on the Move",
-  "creator": "Handy (Jam) Organization",
-  "year": "1965",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/DetroitC1965"
+ "dc40": {
+  "id": "NPC-2762",
+  "title": "1940's Public Buildings, Washington, D.C. (General Scenes) WW2",
+  "creator": "United States. Navy",
+  "year": "1940s",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/NPC-2762",
+  "at": [
+   156.0,
+   170.0,
+   226.0,
+   478.0,
+   498.8,
+   536.0,
+   599.0
+  ]
  },
  "chevy55": {
   "id": "1955Chev1955",
@@ -77,23 +38,11 @@
   "creator": "Handy (Jam) Organization",
   "year": "1955",
   "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/1955Chev1955"
- },
- "crash70": {
-  "id": "DynamicsOfACarCrash1970s",
-  "title": "Dynamics of a Crash (1970's) - car crash test film",
-  "creator": "U.S. Department of Transportation",
-  "year": "1970s",
-  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "url": "https://archive.org/details/DynamicsOfACarCrash1970s"
- },
- "tel70": {
-  "id": "Televisi1970",
-  "title": "[Television Commercials: Telephone]",
-  "creator": "Unknown",
-  "year": "1970",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Televisi1970"
+  "url": "https://archive.org/details/1955Chev1955",
+  "at": [
+   188.0,
+   205.0
+  ]
  },
  "bigtrain": {
   "id": "BigTrain1950",
@@ -101,47 +50,11 @@
   "creator": "MPO Productions",
   "year": "1950s",
   "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/BigTrain1950"
- },
- "lifeins": {
-  "id": "LifeInsu1948",
-  "title": "Life Insurance Occupations",
-  "creator": "Holmes (Burton) Films, Inc.",
-  "year": "1948",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/LifeInsu1948"
- },
- "post56": {
-  "id": "OurPostOffice",
-  "title": "Our Post Office",
-  "creator": "Encyclopedia Britannica",
-  "year": "1956",
-  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "url": "https://archive.org/details/OurPostOffice"
- },
- "tips58": {
-  "id": "DrivingTipsP",
-  "title": "Driving Tips, Part 2",
-  "creator": "",
-  "year": "1958",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/DrivingTipsP"
- },
- "wcb75": {
-  "id": "WhentheC1975",
-  "title": "When the Circuit Breaks: America's Energy Crisis (Part I)",
-  "creator": "Concept Films, Inc.",
-  "year": "1975",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/WhentheC1975"
- },
- "horses": {
-  "id": "youre_driving_90_horses",
-  "title": "You're Driving 90 Horses",
-  "creator": "",
-  "year": "1940s",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/youre_driving_90_horses"
+  "url": "https://archive.org/details/BigTrain1950",
+  "at": [
+   95.0,
+   110.0
+  ]
  },
  "bus46": {
   "id": "BusDrive1946",
@@ -149,15 +62,12 @@
   "creator": "Encyclopaedia Britannica Films",
   "year": "1946",
   "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/BusDrive1946"
- },
- "dc40": {
-  "id": "NPC-2762",
-  "title": "1940's Public Buildings, Washington, D.C. (General Scenes) WW2",
-  "creator": "United States. Navy",
-  "year": "1940s",
-  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "url": "https://archive.org/details/NPC-2762"
+  "url": "https://archive.org/details/BusDrive1946",
+  "at": [
+   104.0,
+   249.0,
+   430.0
+  ]
  },
  "sf72": {
   "id": "casfmta_000007",
@@ -165,31 +75,13 @@
   "creator": "San Francisco Municipal Railway",
   "year": "1972",
   "license": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "url": "https://archive.org/details/casfmta_000007"
- },
- "tcram": {
-  "id": "technologycrammed",
-  "title": "Technology Crammed Into Cars Worsens Driver Distraction",
-  "creator": "VOA News",
-  "year": "2017",
-  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "url": "https://archive.org/details/technologycrammed"
- },
- "smart": {
-  "id": "33774",
-  "title": "Smart Road 'Talks' to Cars, Warns of Dangers",
-  "creator": "Voice of America News",
-  "year": "2014",
-  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "url": "https://archive.org/details/33774"
- },
- "lane": {
-  "id": "smartcars",
-  "title": "Smart Cars Will Process Huge Amounts of Data",
-  "creator": "Voice of America News",
-  "year": "2016",
-  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
-  "url": "https://archive.org/details/smartcars"
+  "url": "https://archive.org/details/casfmta_000007",
+  "at": [
+   60.0,
+   85.0,
+   100.0,
+   140.0
+  ]
  },
  "gecko": {
   "id": "Flickr-7000665729",
@@ -197,6 +89,293 @@
   "creator": "Bernard DUPONT",
   "year": "2012",
   "license": "https://creativecommons.org/licenses/by-sa/2.0/",
-  "url": "https://archive.org/details/Flickr-7000665729"
+  "url": "https://archive.org/details/Flickr-7000665729",
+  "at": [
+   16.0
+  ]
+ },
+ "detroit65": {
+  "id": "DetroitC1965",
+  "title": "Detroit: City on the Move",
+  "creator": "Handy (Jam) Organization",
+  "year": "1965",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/DetroitC1965",
+  "at": [
+   80.0,
+   92.0,
+   153.0,
+   195.0,
+   291.0,
+   300.0,
+   340.0,
+   375.0,
+   507.0,
+   742.0,
+   785.0,
+   842.0,
+   873.0,
+   1064.0
+  ]
+ },
+ "tips58": {
+  "id": "DrivingTipsP",
+  "title": "Driving Tips, Part 2",
+  "creator": "",
+  "year": "1958",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/DrivingTipsP",
+  "at": [
+   35.0,
+   153.0,
+   243.0,
+   252.0,
+   278.6,
+   298.0,
+   338.0,
+   484.0
+  ]
+ },
+ "dynam1": {
+  "id": "DynamicA1956",
+  "title": "Dynamic American City, The (Part I)",
+  "creator": "Baskaw (Frederick J).",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/DynamicA1956",
+  "at": [
+   270.0,
+   406.0,
+   504.0,
+   600.0,
+   627.0,
+   630.0,
+   690.0,
+   813.0,
+   830.0,
+   855.0
+  ]
+ },
+ "crash70": {
+  "id": "DynamicsOfACarCrash1970s",
+  "title": "Dynamics of a Crash (1970's) - car crash test film",
+  "creator": "U.S. Department of Transportation",
+  "year": "1970s",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/DynamicsOfACarCrash1970s",
+  "at": [
+   40.5,
+   66.0,
+   78.0,
+   89.0,
+   97.0,
+   105.0,
+   119.0,
+   289.0
+  ]
+ },
+ "lifeins": {
+  "id": "LifeInsu1948",
+  "title": "Life Insurance Occupations",
+  "creator": "Holmes (Burton) Films, Inc.",
+  "year": "1948",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/LifeInsu1948",
+  "at": [
+   26.0,
+   32.0,
+   74.0,
+   96.0,
+   124.0,
+   130.0,
+   150.0,
+   156.0,
+   262.0,
+   270.0,
+   300.0,
+   310.0,
+   320.0,
+   325.0,
+   352.0,
+   377.0,
+   386.0,
+   400.0,
+   425.0,
+   450.0,
+   454.0,
+   470.0,
+   496.0,
+   501.0,
+   507.0
+  ]
+ },
+ "office50": {
+  "id": "OfficeEt1950",
+  "title": "Office Etiquette",
+  "creator": "Encyclopaedia Britannica Films",
+  "year": "1950",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/OfficeEt1950",
+  "at": [
+   197.0,
+   282.0,
+   490.0
+  ]
+ },
+ "post56": {
+  "id": "OurPostOffice",
+  "title": "Our Post Office",
+  "creator": "Encyclopedia Britannica",
+  "year": "1956",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/OurPostOffice",
+  "at": [
+   200.0,
+   236.0,
+   270.0,
+   476.0,
+   540.0
+  ]
+ },
+ "train55": {
+  "id": "Passenge1955",
+  "title": "Passenger Train, The (Second Edition)",
+  "creator": "Encyclopaedia Britannica Films",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Passenge1955",
+  "at": [
+   168.0,
+   212.0,
+   258.0,
+   483.0,
+   535.0,
+   572.0
+  ]
+ },
+ "selling": {
+  "id": "selling_as_a_career",
+  "title": "Selling as a Career",
+  "creator": "",
+  "year": "1953",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/selling_as_a_career",
+  "at": [
+   28.0,
+   35.0,
+   37.0,
+   45.0,
+   145.0,
+   150.0,
+   158.0,
+   170.0,
+   320.0,
+   440.0
+  ]
+ },
+ "lane": {
+  "id": "smartcars",
+  "title": "Smart Cars Will Process Huge Amounts of Data",
+  "creator": "Voice of America News",
+  "year": "2016",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/smartcars",
+  "at": [
+   75.2,
+   105.6,
+   134.0,
+   139.0
+  ]
+ },
+ "smart": {
+  "id": "33774",
+  "title": "Smart Road 'Talks' to Cars, Warns of Dangers",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33774",
+  "at": [
+   57.0,
+   94.0,
+   146.0
+  ]
+ },
+ "tcram": {
+  "id": "technologycrammed",
+  "title": "Technology Crammed Into Cars Worsens Driver Distraction",
+  "creator": "VOA News",
+  "year": "2017",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/technologycrammed",
+  "at": [
+   16.0,
+   28.0,
+   57.0
+  ]
+ },
+ "wedrive": {
+  "id": "WeDriver1936",
+  "title": "We Drivers (1935 edition)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1936",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/WeDriver1936",
+  "at": [
+   105.0,
+   112.0,
+   322.0,
+   378.0
+  ]
+ },
+ "wheels27": {
+  "id": "Wheelsof1927",
+  "title": "Wheels of Progress",
+  "creator": "U.S. Bureau of Public Roads, Department of Agriculture, Educational Film Service",
+  "year": "1927",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Wheelsof1927",
+  "at": [
+   285.0,
+   312.0,
+   410.0
+  ]
+ },
+ "wcb75": {
+  "id": "WhentheC1975",
+  "title": "When the Circuit Breaks: America's Energy Crisis (Part I)",
+  "creator": "Concept Films, Inc.",
+  "year": "1975",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/WhentheC1975",
+  "at": [
+   206.0,
+   214.0,
+   467.0,
+   548.0
+  ]
+ },
+ "horses": {
+  "id": "youre_driving_90_horses",
+  "title": "You're Driving 90 Horses",
+  "creator": "",
+  "year": "1940s",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/youre_driving_90_horses",
+  "at": [
+   128.0,
+   662.0
+  ]
+ },
+ "tel70": {
+  "id": "Televisi1970",
+  "title": "[Television Commercials: Telephone]",
+  "creator": "Unknown",
+  "year": "1970",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Televisi1970",
+  "at": [
+   3.0,
+   64.0
+  ]
  }
 }
