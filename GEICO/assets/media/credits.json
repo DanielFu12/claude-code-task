@@ -113,7 +113,6 @@
   "use": "NFM 堪萨斯城店",
   "date": "28 December 2021, 15:58:14"
  },
- "nfm_floor": null,
  "omaha_a": {
   "file": "Omaha, Nebraska",
   "page": "https://www.loc.gov/item/2017762757/",
@@ -330,5 +329,14 @@
   "desc": "Warren Buffett at the 2015 SelectUSA Investment Summit",
   "reused_from": "美国运通/assets/media",
   "use": "引语卡肖像（竖版，由 buffett15 缩小、边缘淡出）"
+ },
+ "furn39": {
+  "file": "Woman in front of secondhand furniture store, San Antonio, Texas",
+  "page": "https://www.loc.gov/item/2017739413/",
+  "artist": "Russell Lee",
+  "license": "Public domain",
+  "credit": "Library of Congress, FSA/OWI Collection",
+  "date": "1939-03",
+  "use": "1939 年得州圣安东尼奥的一家二手家具店"
  }
 }

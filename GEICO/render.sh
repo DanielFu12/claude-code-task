@@ -10,7 +10,7 @@ for O in ${ONLY:-v h}; do
     seq 0 $((K-1)) | xargs -P 4 -I{} bash -c 'O='$O'; k={}; f=work/seg/${O}_$(printf %02d $k); [ -f $f.ok ] || { ORIENT=$O python3 src/film.py work chunk $((k*'$STEP')) $(((k+1)*'$STEP')) $f.mp4 > $f.log 2>&1 && touch $f.ok; }'
   fi
   for k in $(seq 0 $((K-1))); do echo "file '$PWD/$W/seg/${O}_$(printf %02d $k).mp4'"; done > $W/seg/list_$O.txt
-  L=$([ "$O" = h ] && echo 横版 || echo 竖版); OUT="deliver/${NAME}_$L.mp4"; IN="-f concat -safe 0 -i $W/seg/list_$O.txt -i $W/mix.wav -map 0:v -map 1:a"
+  L=$([ "$O" = h ] && echo 横版 || echo 竖版); OUT="deliver/${NAME}_$L.mp4"; IN="-f concat -safe 0 -i $W/seg/list_$O.txt -i $W/mix.wav -map 0:v -map 1:a -af aresample=192000,alimiter=limit=0.74:attack=2:release=60:level=disabled:latency=1,aresample=48000"
 [ -n "${TWOPASS:-}" ] || ffmpeg -loglevel error -y $IN -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -maxrate 9M -bufsize 18M -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"
   if [ -n "${TWOPASS:-}" ] || [ $(stat -c %s "$OUT") -gt 415000000 ]; then       # 超出发送上限：按目标体积两遍编码
     VB=$(python3 -c "print(int(405000000*8/($N/30)/1000-192))")
