@@ -13,19 +13,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OUT = 'work_clips'; INFO = 'work/clips.json'; FORCE = os.environ.get('FORCE'); os.makedirs(OUT, exist_ok=True)
 META = json.load(open('assets/media/ia_clips.json'))
 SRC2 = 'work/src_dl/scout'
-END = {}      # 素材里叠化进下一镜头的地方，切点检测认不出，手工给出点
+END = {'horses@128': 129.85, 'lifeins@32': 33.45, 'office50@282': 283.05, 'office50@197': 199.35}      # 素材里叠化进下一镜头的地方，切点检测认不出，手工给出点
 VOA = 'crop=iw*.86:ih*.86:iw*.02:0,'      # 右下角台标
-PRE = {'tcram': VOA, 'smart': VOA, 'lane': VOA}
+PRE = {'gecko': 'crop=1180:664:430:170,eq=gamma=1.75:contrast=1.18:saturation=1.15,hqdn3d=2:2:4:4,', 'tcram': VOA, 'smart': VOA, 'lane': VOA}
 # 直接从 archive.org 按时间点取一小段（页面都标明公有领域），不整部下载
 IA = 'https://archive.org/download/'
 REMOTE = dict(train55='Passenge1955/Passenge1955.mpeg', office50='OfficeEt1950/OfficeEt1950.mpeg', selling='selling_as_a_career/selling_as_a_career.mpeg', wheels27='Wheelsof1927/Wheelsof1927.mpeg', wedrive='WeDriver1936/WeDriver1936.mpeg',
     dynam1='DynamicA1956/DynamicA1956.mpeg', detroit65='DetroitC1965/DetroitC1965.mpeg', chevy55='1955Chev1955/1955Chev1955.mpeg', crash70='DynamicsOfACarCrash1970s/dynamics%20of%20a%20crash-1970s.m4v', tel70='Televisi1970/Televisi1970.mpeg',
     bigtrain='BigTrain1950/BigTrain1950.mpeg', lifeins='LifeInsu1948/LifeInsu1948.mpeg', post56='OurPostOffice/OurPostOffice.m4v', tips58='DrivingTipsP/DrivingTipsP.mpeg', wcb75='WhentheC1975/WhentheC1975.mpeg', horses='youre_driving_90_horses/youre_driving_90_horses.mpeg',
-    bus46='BusDrive1946/BusDrive1946.mpeg', dc40='NPC-2762/NPC-2762.mov', sf72='casfmta_000007/casfmta_000007_access.HD.mp4', tcram='technologycrammed/technologycrammed_1080p.mp4', smart='33774/33774.mp4', lane='smartcars/smartcars.mp4')
-MOD = {'tcram', 'smart', 'lane'}; OLDN = set(REMOTE) - MOD
-AR43 = OLDN - {'dc40', 'sf72'}     # 存成窄像素的 4:3 影片
+    bus46='BusDrive1946/BusDrive1946.mpeg', dc40='NPC-2762/NPC-2762.mov', sf72='casfmta_000007/casfmta_000007_access.HD.mp4', tcram='technologycrammed/technologycrammed_1080p.mp4', smart='33774/33774.mp4', lane='smartcars/smartcars.mp4',
+    gecko='Flickr-7000665729/Common_Barking_Gecko_Ptenopus_garrulus_barking-7000665729.mts')
+MOD = {'tcram', 'smart', 'lane', 'gecko'}; OLDN = set(REMOTE) - MOD
+AR43 = OLDN - {'sf72'}     # 存成窄像素的 4:3 影片
 def old(n): return n in OLDN
-COL = {'selling', 'tips58', 'sf72', 'crash70', 'wcb75', 'detroit65', 'dynam1', 'chevy55', 'tel70', 'horses', 'dc40'}   # 老彩色片：去偏色；其余老影片转黑白
+COL = {'selling', 'tips58', 'sf72', 'crash70', 'wcb75', 'detroit65', 'dynam1', 'chevy55', 'tel70', 'horses'}   # 老彩色片：去偏色；其余老影片转黑白
 def src_of(n):
     f = [x for d in ('work/src_dl', SRC2) for x in glob.glob(f'{d}/{n}.*') if not x.endswith('.part')]; return f[0]
 _sz = {}
