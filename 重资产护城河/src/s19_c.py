@@ -22,7 +22,7 @@ def s_c2(cv, t, t0, t1):
         return
     r3d(cv, t, 'jc2', shade=0.75); a = on(t, s0 + 0.1); C = (SKY, TEAL, GOLD)
     for i, s in enumerate(('还债', '修桥', '分红')): x, y = pt('jc2', 'b%d' % i); label(cv, s, x, y + P(66, 26), P(52, 54), C[i], a, 'sans_black')
-    q = on(t, m4); f1, f2 = xfade(t, m5, 0.4); big(cv, '1944', CX, P(380, 250), P(170, 170), q * f1, GOLD, GOLDG); label(cv, '股东第一次分到红利', CX, P(510, 380), P(60, 62), WHITE, q * f1, 'sans_black'); label(cv, '已经通车', CX, P(350, 226), P(60, 62), WHITE, f2, 'sans_black'); big(cv, '15 年', CX, P(480, 350), P(150, 150), f2 * on(t, m6 - 0.3), GOLD, GOLDG)
+    q = on(t, m4); f1, f2 = xfade(t, m5, 0.4); big(cv, '1944', CX, P(380, 200), P(170, 124), q * f1, GOLD, GOLDG); label(cv, '股东第一次分到红利', CX, P(510, 294), P(60, 50), WHITE, q * f1, 'sans_black'); label(cv, '已经通车', CX, P(350, 178), P(60, 50), WHITE, f2, 'sans_black'); big(cv, '15 年', CX, P(480, 266), P(150, 110), f2 * on(t, m6 - 0.3), GOLD, GOLDG)
 
 
 def s_c3(cv, t, t0, t1):
@@ -102,7 +102,7 @@ def s_g1(cv, t, t0, t1):
 
 def s_g2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('g2', '路边随便停', '今天', '早上八点', '停一次车', '车位自己', '没有，地上', '还磨淡了'); b = _r3info('lot_' + _o); te = b['base'] + b['n'] / FPS if b else m4
-    if t < te: r3d(cv, t, 'lot', shade=0.8); f1, f2 = xfade(t, m2, 0.4); big(cv, '20 年前', P(250, 330), P(340, 210), P(96, 100), f1 * on(t, t0 + 0.1), WHITE); big(cv, '今天', P(200, 260), P(340, 210), P(96, 100), f2, GOLD); low(cv, t, m1, '没有人当回事', te=m2 - 0.05); low(cv, t, m3 + 0.1, '不到八点，就停满了'); return
+    if t < te: r3d(cv, t, 'lot', shade=0.8); f1, f2 = xfade(t, m2, 0.4); A = on(t, t0 + 0.1); q1 = fade(t, m1, m2 - 0.05, 0.3, 0.2); q2 = on(t, m3 + 0.1); X = P(60, 100); Y = P(262, 142); plate(cv, X, Y, X + P(404, 500), Y + P(148, 158) + P(80, 86) * max(on(t, m1 - 0.3), 0) * A, A); label(cv, '20 年前', X + 30, Y + 76, P(84, 96), WHITE, f1 * on(t, t0 + 0.1), 'sans_black', 'l'); label(cv, '今天', X + 30, Y + 76, P(84, 96), GOLD, f2, 'sans_black', 'l'); label(cv, '没有人当回事', X + 30, Y + P(176, 186), P(42, 50), WHITE, q1, 'sans_black', 'l'); label(cv, '不到八点，就停满', X + 30, Y + P(176, 186), P(42, 50), WHITE, q2, 'sans_black', 'l'); return
     if t < m5: shot(cv, t, 'pay', te, m5); low(cv, t, te + 0.05, '停一次，也贵多了'); return
     zoomst(cv, t, 'lotf', m5, t1, z=(1.15, 1.35), shade=0.6); low(cv, t, m5 + 0.05, '车位，自己变好了吗？', te=m6 - 0.05); low(cv, t, m6 + 0.05, '地上的线，还磨淡了')
 
@@ -142,5 +142,5 @@ def s_g6(cv, t, t0, t1):
 
 def s_g7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('g7', '车位一个也', '只是没有', '所以，值钱', '一是四周', '二是每天'); b = _r3info('gone_' + _o); te = max(m3, 0) if b else m3
-    if t < te: r3d(cv, t, 'gone', shade=0.8); low(cv, t, m1 + 0.05, '车位，一个没少', te=m2 - 0.05); low(cv, t, m2, '没有人来了', col=PINK); return
+    if t < te: r3d(cv, t, 'gone', shade=0.8); X = P(60, 100); Y = P(262, 142); plate(cv, X, Y, X + P(404, 500), Y + P(116, 132), on(t, m1 + 0.05)); g1_, g2_ = xfade(t, m2, 0.4); label(cv, '车位，一个没少', X + 30, Y + P(58, 66), P(50, 60), WHITE, g1_ * on(t, m1 + 0.05), 'sans_black', 'l'); label(cv, '没有人来了', X + 30, Y + P(58, 66), P(50, 60), PINK, g2_, 'sans_black', 'l'); return
     bgshot(cv, t, 'cars1', te, t1, 0.13); a = on(t, te, 0.3); title(cv, '值钱的，不光是水泥地', a, WHITE, P(350, 220), P(72, 76)); rows3(cv, t, [('location_on', '很难，再腾出第二块地', m4, TEAL), ('directions_walk', '每天，都有人来看病', m5, GOLD)], P(560, 400), P(280, 230), size=P(64, 70))

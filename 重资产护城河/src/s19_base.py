@@ -110,6 +110,8 @@ def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62):
     if f is None: return
     u = clamp((t - (b if n > 1 else 0)) / max(1, n / FPS)) if n > 1 else 0; zz = z[0] + (z[1] - z[0]) * u
     if zz > 1.001: f = cv2.warpAffine(f, np.float32([[zz, 0, CX * (1 - zz)], [0, zz, H * 0.42 * (1 - zz)]]), (W, H), flags=cv2.INTER_LINEAR)
+    if nm[0] == 'j':      # 硬币罐：标题那一带盖上墙面底色，硬币快到罐口才现出来，不从字后面掉过去
+        y0, y1 = P(560, 262), P(690, 322); f = f.astype(np.float32); w_ = np.clip((y1 - np.arange(y1)) / (y1 - y0), 0, 1)[:, None, None]; f[:y1] = f[:y1] * (1 - w_) + np.median(f[:y1, ::8], 1, keepdims=True) * w_
     cv[:] = f * gain * (1 - shade * _VY) * (1 - 0.40 * _VT)
     cv *= _VB
 
@@ -245,6 +247,9 @@ def spot(cv, x, y, s, a, col=GOLD, size=None, dx=0, dy=-120, sub=None):
 def spt(cv, nm, k, s, a, **kw): x, y = pt(nm, k); spot(cv, x, y, s, a, **kw)
 
 
+def plate(cv, x0, y0, x1, y1, a):
+    """字压在灯火楼群上时垫的深色底板"""
+    if a > 0.003: L = layer(); rect(L, x0, y0, x1, y1, r=16); fill(cv, L, (0.03, 0.04, 0.07), 0.80 * a)
 def head2(cv, s1, s2, a1, a2, y=None, sz=None, c1=WHITE, c2=GOLD, x=None):
     """画面上部两行大字"""
     y = y or P(330, 200); sz = sz or P(74, 76); label(cv, s1, x or CX, y, sz, c1, a1, 'sans_black'); label(cv, s2, x or CX, y + sz * 1.42, sz, c2, a2, 'sans_black')
