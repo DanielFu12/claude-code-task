@@ -1254,5 +1254,17 @@
    38.0,
    44.0
   ]
+ },
+ "bf_coffee": {
+  "id": "CoffeeCup",
+  "file": "CoffeeCup.mp4",
+  "title": "Coffee Cup (Royalty Free Stock Video)",
+  "creator": "Jeffrey Beach (Beachfront Productions)",
+  "year": "",
+  "license": "http://creativecommons.org/licenses/by/3.0/",
+  "url": "https://archive.org/details/CoffeeCup",
+  "at": [
+   12.0
+  ]
  }
 }

@@ -11,7 +11,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OUT = 'work_clips'; INFO = 'work/clips.json'; FORCE = os.environ.get('FORCE'); os.makedirs(OUT, exist_ok=True)
 META = json.load(open('assets/media/ia_clips.json'))
-END = {'voa_lux@123.3!': 125.05, 'voa_ev@149!': 151.6, 'voa_lux@87.8!': 90.35, 'voa_ev@113.05!': 115.4, 'pd_china72@48.6!': 53, 'voa_argonne@27.2!': 29.4, 'voa_argonne@8.5!': 10.2, 'voa_argonne@135!': 139.6, 'voa_argonne@140!': 143.9, 'voa_argonne@36.5!': 40}                       # 素材里叠化进下一镜头的地方，切点检测认不出，手工给出点
+END = {'pd_styl@388.6!': 391.6, 'voa_lux@123.3!': 125.05, 'voa_ev@149!': 151.6, 'voa_lux@87.8!': 90.35, 'voa_ev@113.05!': 115.4, 'pd_china72@48.6!': 53, 'voa_argonne@27.2!': 29.4, 'voa_argonne@8.5!': 10.2, 'voa_argonne@135!': 139.6, 'voa_argonne@140!': 143.9, 'voa_argonne@36.5!': 40}                       # 素材里叠化进下一镜头的地方，切点检测认不出，手工给出点
 VOA = 'crop=iw:ih*0.865:0:0,'                      # 裁掉右下角台标和字幕带
 PRE = {'by_yuan': 'crop=iw*0.86:ih*0.86:0:ih*0.12,', 'by_dolphin': 'crop=iw:ih*0.300:0:ih*0.348,', 'pd_eng': 'crop=iw:ih*0.60:0:ih*0.196,', 'nc_take': 'crop=iw*0.8:ih*0.8:iw*0.1:ih*0.06,', 'nw_weld': 'crop=iw*0.8:ih*0.68:0:ih*0.14,',
        'by_atto': 'crop=iw:ih*0.80:0:ih*0.06,', 'by_u8': 'crop=iw:ih*0.93:0:0,', 'pd_edison': 'crop=1440:1080:240:0,', 'fl_nyc': 'crop=iw:ih*0.94:0:0,'}

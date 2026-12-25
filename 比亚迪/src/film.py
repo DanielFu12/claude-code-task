@@ -16,6 +16,8 @@ TXT = {l[0]: l[2] for l in LINES}
 SH = []
 for a, b, r, o in cut_list():
     SH.append((a, b, r, o))
+for _a, _b in zip(SH, SH[1:]):                                                           # 人像不和别的画面叠在一起：先暗后亮
+    if any(re.search(r'^i:.*(munger|buffett|abel|agm15)', x[2]) for x in (_a, _b)): _b[3].setdefault('dip', 1)
 def soft(k):
     """第 k 个切点：任一侧是压暗 / 静照 / 换章 → 叠化，否则硬切"""
     if k <= 0: return 0
@@ -43,7 +45,7 @@ def backdrop(im, i):
     im[:PIC_H] = f
 
 # ---------------------------------------------------------------- 影像署名（年代 / 照片说明），相同的相邻镜头合并
-CAP = {'GEICO/buffett10': '巴菲特，2010 年', 'buffett10_h': '巴菲特，2010 年', 'buffett10_v': '巴菲特，2010 年', 'buffett15_h': '巴菲特，2015 年', 'buffett15_v': '巴菲特，2015 年', 'GEICO/buffett15': '巴菲特，2015 年', '精密铸件/c_omaha_harrah': '奥马哈', 'agm15l_h': '巴菲特，伯克希尔股东会，2015 年', 'GEICO/agm15': '巴菲特与盖茨，伯克希尔股东会，2015 年', 'GEICO/agm25': '伯克希尔股东会，2025 年', 'GEICO/agm25b': '伯克希尔股东会，2025 年', '台积电/c_bh2025_stage': '伯克希尔股东会，2025 年', '台积电/c_bh2025': '伯克希尔股东会，2025 年', '精密铸件/c_brk2015': '伯克希尔股东会，2015 年',
+CAP = {'GEICO/buffett10': '巴菲特，2010 年', 'buffett10_h': '巴菲特，2010 年', 'buffett10_v': '巴菲特，2010 年', 'buffett10n_v': '巴菲特，2010 年', 'buffett15n_v': '巴菲特，2015 年', 'mungern_v': '查理·芒格，2010 年', 'buffett15_h': '巴菲特，2015 年', 'buffett15_v': '巴菲特，2015 年', 'GEICO/buffett15': '巴菲特，2015 年', '精密铸件/c_omaha_harrah': '奥马哈', 'agm15l_h': '巴菲特，伯克希尔股东会，2015 年', 'GEICO/agm15': '巴菲特与盖茨，伯克希尔股东会，2015 年', 'GEICO/agm25': '伯克希尔股东会，2025 年', 'GEICO/agm25b': '伯克希尔股东会，2025 年', '台积电/c_bh2025_stage': '伯克希尔股东会，2025 年', '台积电/c_bh2025': '伯克希尔股东会，2025 年', '精密铸件/c_brk2015': '伯克希尔股东会，2015 年',
        'munger_h': '查理·芒格，2010 年', 'munger_v': '查理·芒格，2010 年', 'BNSF/c_munger': '查理·芒格，2010 年', 'abel_h': '格雷格·阿贝尔', 'abel_v': '格雷格·阿贝尔', '精密铸件/c_kiewit': '伯克希尔总部所在的大楼，奥马哈', '巴菲特与苹果/kiewit': '伯克希尔总部所在的大楼，奥马哈', 'GEICO/kiewit': '伯克希尔总部所在的大楼，奥马哈',
        '巴菲特与苹果/omaha_2026': '奥马哈，2026 年 8 月', '巴菲特与苹果/omaha_river': '奥马哈', '伊斯卡/c_g_omaha_snow': '奥马哈', '怡安/aon_skyline': '芝加哥', '怡安/n_shenzhen2': '深圳卫星影像，NASA', '怡安/n_shenzhen': '国际空间站拍摄的深圳、香港夜景，2024 年', '台积电/c_tokyo': '东京', '台积电/c_fab18': '台积电晶圆厂，台南', '台积电/c_fab14b': '台积电晶圆厂，台南', '台积电/c_wafer_ff': '晶圆',
        '巴菲特与苹果/flip_moto': '摩托罗拉手机', 'GEICO/columbia': '哥伦比亚大学', 'GEICO/columbia_lib': '哥伦比亚大学图书馆', '穆迪/c_nyse_floor': '纽约证券交易所', 'BNSF/c_lehman': '雷曼兄弟总部，2008 年 9 月', '伊斯卡/c_f_lehman_ts': '雷曼兄弟总部，纽约', 'GEICO/costco': 'Costco', 'GEICO/costco_ext': 'Costco', 'GEICO/nfm': '内布拉斯加家具城', 'GEICO/nfm_floor': '内布拉斯加家具城',
@@ -104,15 +106,29 @@ def subtitles(cv, t):
 
 # ---------------------------------------------------------------- 章名、片名、片尾
 CHN = ['电池厂里的人', '机场边的小旅馆', '千万别干这种傻事', '三次推荐', '涨到八十八，跌到十一', '自己造', '一股不留', '带走什么']
+CHS = ['电池厂里的人', '机场边的小旅馆', '别干这种傻事', '三次推荐', '涨与跌', '自己造', '一股不留', '带走什么']; NUM = '一二三四五六七八'; NC = len(CHN)
 def chapter(cv, t):
     cv.tag = 'chap'
     for j, s in enumerate(CHN):
-        a = CH[f'ch{j + 1}'][0]; b = a + 2.05; e = CH[f'ch{j + 2}'][0] if j < 7 else S('p1')
+        a = CH[f'ch{j + 1}'][0]; b = a + 2.05
         if a - .1 < t < b + .15:
             k = on(t, a, .6); q = env(t, a - .1, b + .15, .3, .3); cx, y = W / 2, HV(800, 500); z = fit(s, 'serif_black', HV(100, 118), HV(940, 1500)); w = tw(s, 'serif_black', z)
-            cv.text(s, cx, y + 14 * (1 - k), z, 'serif_black', CREAM, q * k); cv.box(cx - w / 2 * k, y + z * .95, cx + w / 2 * k, y + z * .95 + 4, GOLD, q); cv.text('第' + '一二三四五六七八'[j] + '章', cx, y - z * 1.15, HV(42, 42), 'sans_med', GOLD2, q * k, tr=.3)
-        elif b + .15 <= t < e - .1:
-            q = env(t, b + .15, e - .1, .4, .3); x, y = HV(60, 70), HV(120, 66); cv.box(x, y - 20, x + 5, y + 20, GOLD, q * .95); cv.text(s, x + 20, y, HV(36, 32), 'sans_bold', CREAM, q * .92, 'l')
+            cv.text(s, cx, y + 14 * (1 - k), z, 'serif_black', CREAM, q * k); cv.box(cx - w / 2 * k, y + z * .95, cx + w / 2 * k, y + z * .95 + 4, GOLD, q); cv.text(f'第{NUM[j]}章', cx, y - z * 1.15, HV(42, 42), 'sans_med', GOLD2, q * k, tr=.3)
+NX0, NX1, NY = HV((50, 1030, 196), (60, 1500, 44)); NG = HV(9, 12); NZ = HV(30, 26); NT0, NT1 = CH['ch1'][0] + .3, S('p1') - .1
+_cw = [max(tw(HV(f'{NUM[j]} {CHN[j]}', CHN[j]), 'sans_bold', NZ) + 14, 150) for j in range(NC)]
+def nav(cv, t):
+    """顶部章节栏（与《伯克希尔》一期同款）：一章一段，读过的暗金、当前的亮金随时间填满并展开写出章名，没到的灰；结束语之后收起"""
+    if not NT0 < t < NT1: return
+    a = env(t, NT0, NT1, .6, .6); cv.tag = 'nav'; cur = max(j for j in range(NC) if t >= CH[f'ch{j + 1}'][0]); u = eio((t - CH[f'ch{cur + 1}'][0]) / .7) if cur else 1
+    def lay(c): o = (NX1 - NX0 - NG * (NC - 1) - _cw[c]) / (NC - 1); return np.array([_cw[c] if j == c else o for j in range(NC)])
+    ws = lay(cur) * u + (lay(cur - 1) if cur else 0) * (1 - u); x = NX0
+    for j in range(NC):
+        c0, c1 = CH[f'ch{j + 1}']; c1 = min(c1, NT1); w = ws[j]; cv.box(x, NY - 2, x + w, NY + 3, (120, 120, 126), a * .55); f = cl((t - c0) / (c1 - c0))
+        if f > 0: cv.box(x, NY - 2, x + w * f, NY + 3, GOLD2 if j == cur else (150, 124, 78), a)
+        if j == cur: q = a * cl((u - .75) * 4); q and cv.text(HV(f'{NUM[j]} {CHN[j]}', CHN[j]), x + w / 2, NY + HV(38, 32), NZ, 'sans_bold', CREAM, q)
+        elif w < lay(cur)[j] + 6 or u > .6:
+            z = HV(NUM[j], CHS[j]); q = a * (cl((u - .6) / .4) if j == cur - 1 else 1); cv.text(z, x + w / 2, NY + HV(38, 32), fit(z, 'sans_med', HV(26, 22), w + NG - 4), 'sans_med', (188, 160, 108) if j < cur else (165, 165, 168), q * .95)
+        x += w + NG
 def title(cv, t):
     a, b = CH['title']
     if not a - .1 < t < b + .1: return
@@ -174,6 +190,8 @@ def compose(cv, t):
     # 常驻压暗：竖版画面底边化入黑色字幕区；横版字幕带
     if HZ: cv.grad(0, 760, W, 1080, 0, .80); cv.grad(0, 0, W, 230, .74, 0)
     else: cv.grad(0, 1130, W, 1471, 0, 1.0); cv.grad(0, 0, W, 330, .80, 0)
+    na = env(t, NT0, NT1, .6, .6)                                                 # 章节栏的底
+    if na: cv.grad(0, 0, W, HV(250, 104), .9 * na, .72 * na); cv.grad(0, HV(250, 104), W, HV(330, 160), .72 * na, 0)
     low_, dim_ = 0, 0
     for o, a in act: l, d = SCR[o['scr']]; low_, dim_ = max(low_, l * a), max(dim_, d * a)
     if dim_: cv.dim(dim_, 0, PIC_H)
@@ -191,7 +209,7 @@ def compose(cv, t):
         cv.tag = 'cap'
         for a, b, s in CAPS:
             if a < t < b: cv.text(s, HV(W / 2, 70), HV(1758, 1046), HV(26, 24), 'sans_med', GREY, env(t, a, b, .2, .15) * .75, HV('m', 'l'), shadow=.6)
-    title(cv, t); chapter(cv, t); subtitles(cv, t); follow_pill(cv, t); ending(cv, t)
+    title(cv, t); chapter(cv, t); nav(cv, t); subtitles(cv, t); follow_pill(cv, t); ending(cv, t)
 def render(i):
     t = i / FPS; im = np.empty((H, W, 3), np.uint8); im[:] = BG; backdrop(im, i); cv = Canvas(im); compose(cv, t)
     if t < .5: cv.dim(1 - eio(t / .5))

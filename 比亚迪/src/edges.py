@@ -10,9 +10,7 @@ def job(k):
     except Exception as e: return [(k,r,'ERR',str(e))]
     i0=int(np.ceil(a*30)); L=[]
     fr=[i0+2,int((a+b)/2*30),int(b*30)-3]
-    for i in range(i0,int(b*30)):
-        f=s.frame(i)
-        if i in fr: L.append(f.copy())
+    for i in sorted(set(fr)): L.append(s.frame(i).copy())
     s.close()
     for nm,g in (('L',lambda f:f),('R',lambda f:f[:,::-1]),('T',lambda f:f.transpose(1,0,2)),('B',lambda f:f[::-1].transpose(1,0,2))):
         m=9999
@@ -25,6 +23,6 @@ def job(k):
         if m>=2: out.append((k,round(a,1),r,o['id'],nm,m))
     return out
 if __name__=='__main__':
-    with Pool(4) as p:
-        for x in p.imap(job,range(len(film.SH))):
+    with Pool(2) as p:
+        for x in p.imap(job,range(int(os.environ.get("A",0)),min(len(film.SH),int(os.environ.get("B",9999))))):
             for y in x: print(os.environ['ORIENT'],*y,flush=True)
