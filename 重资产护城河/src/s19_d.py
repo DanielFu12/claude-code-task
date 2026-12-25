@@ -105,7 +105,7 @@ def s_f9(cv, t, t0, t1):
         zoomst(cv, t, 'both', m4, s0, z=(1.0, 1.0), shade=0.7, gain=0.75); label(cv, '看一样老资产', CX, P(340, 210), P(72, 78), WHITE, on(t, m4 + 0.05), 'sans_black')
         for (fx, fy), s, ts, dy in ((P((0.60, 0.545), (0.42, 0.59)), '桥身', m8, P(150, 130)), (P((0.25, 0.505), (0.42, 0.465)), '旁边', m5, P(-320, -130)), (P((0.62, 0.34), (0.87, 0.37)), '对岸', m6, P(-140, -140))): spot(cv, fx * W, fy * H, s, on(t, ts), col=GOLD if s != '桥身' else MUTE, dy=dy)
         return
-    r3d(cv, t, 'paint', shade=0.75); low(cv, t, m7, '有没有人，在修它', col=GOLD)
+    r3d(cv, t, 'paint', shade=0.75); low(cv, t, m7, '有没有人，在修它', col=GOLD, dx=P(0, 1300), size=P(76, 60))
 
 
 CHK = ('再造一个，要多少钱、多少年？', '它背后那件事，会不会过时？', '养它，要花多少？')
@@ -176,7 +176,7 @@ def s_z2(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'am_b', t0, m1, z=(1.02, 1.09)); low(cv, t, t0 + 0.4, '近一百年，一直在变旧'); return
     if t < m3: zoomst(cv, t, 'gst', m1, m3, z=(1.0, 1.06), shade=0.8); low(cv, t, WT('z2', '是别人想') - 0.05, '旁边再造一座', te=m2 - 0.06); low(cv, t, m2, '要等上 20 多年', col=GOLD); return
     if t < s0: cut(cv, t, [(m3, 'am_drive', dict(z=(1.02, 1.08))), (WT('z2', '一直要过来') - 0.05, 'am_cus2', dict(z=(1.02, 1.08)))], s0); low(cv, t, m3 + 0.05, '一直有人，要过来过去', '河两岸', col=GOLD, size=P(78, 92)); return
-    r3d(cv, t, 'paint2', shade=0.75); low(cv, t, s0 + 0.1, '一直，有人在修它', col=GOLD)
+    r3d(cv, t, 'paint2', shade=0.75); low(cv, t, s0 + 0.1, '一直，有人在修它', col=GOLD, dx=P(0, 1300), size=P(76, 60))
 
 
 def s_z3(cv, t, t0, t1):

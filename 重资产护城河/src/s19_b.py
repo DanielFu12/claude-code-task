@@ -60,7 +60,7 @@ def s_a3(cv, t, t0, t1):
 def s_a4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('a4', '新桥也直到', '二零二六年夏', '造桥，用了', '动工之前', '用了将近', '难再造的', '而是地', '是时间'); b = _r3info('build_' + _o); te = min(m3, b['base'] + b['n'] / FPS) if b else m3
     if t < te:
-        r3d(cv, t, 'build', shade=0.75); k = ease(lin(t, m1, m1 + 0.8)) ; a = on(t, t0 + 0.2); f1, f2 = xfade(t, WT('a4', '才动工') + 0.1, 0.4); u = lin(t, WT('a4', '才动工'), WT('a4', '才通车') + 0.4); yr = 2018 + int(round(8 * u)); X, Y = P(CX, 430), P(360, 260)
+        r3d(cv, t, 'build', shade=0.75); k = ease(lin(t, m1, m1 + 0.8)) ; a = on(t, t0 + 0.2); f1, f2 = xfade(t, WT('a4', '才动工') + 0.1, 0.4); u = lin(t, WT('a4', '才动工'), WT('a4', '才通车') + 0.4); yr = 2018 + int(round(8 * u)); X, Y = CX, P(360, 260)
         big(cv, str(2000 + int(round(18 * ease(lin(t, t0, WT('a4', '才动工') - 0.2))))) if t < WT('a4', '才动工') else str(yr), X, Y, P(160, 170), a, GOLD, GOLDG); label(cv, '一直是图纸', X, Y + P(125, 126), P(56, 54), WHITE, a * f1, 'sans_black'); label(cv, '动工了' if yr < 2026 else '通车', X, Y + P(125, 126), P(56, 54), TEAL, f2, 'sans_black'); return
     if t < m6:
         bgshot(cv, t, 'gh_sup', te, m6, 0.14); a = on(t, te, 0.25); title(cv, '第二座桥，等了多少年？', a, WHITE, P(330, 200), P(64, 66)); x0, x1 = P(80, 260), P(1000, 1660); u = (x1 - x0) / 18.0
@@ -99,7 +99,7 @@ def s_a6(cv, t, t0, t1):
 def s_a7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('a7', '可是船厂', '谁有钱', '所以，第一问', '能不能很快', '花钱就能'); b = _r3info('ships_' + _o); s0 = b['base'] if b else m1; te = b['base'] + b['n'] / FPS if b else m3
     if t < s0: shot(cv, t, 'ship4', t0, s0, off=9.0); low(cv, t, t0 + 0.2, '还是那么大，那么重'); return
-    if t < te: r3d(cv, t, 'ships', shade=0.8); head2(cv, '船厂开着门', '谁有钱，谁都能订', on(t, m1 + 0.05), on(t, m2), P(330, 210), P(72, 74)); return
+    if t < te: r3d(cv, t, 'ships', shade=0.8); head2(cv, '船厂开着门', '谁有钱，谁都能订', on(t, m1 + 0.05), on(t, m2), P(330, 210), P(72, 74), x=P(CX, 1480)); return
     if t < m5: zoomst(cv, t, 'gst', te, m5, z=(1.0, 1.05), shade=0.8); head2(cv, '不光是贵不贵', '还有：能不能很快再放一个？', on(t, WT('a7', '不光是') - 0.1), on(t, WT('a7', '还有别人') - 0.05), P(330, 210), P(68, 74)); return
     shot(cv, t, 'port4', m5, t1); low(cv, t, m5 + 0.05, '花钱就能买到的', te=WT('a7', '也拦不住') - 0.12); low(cv, t, WT('a7', '也拦不住') - 0.08, '再重，也拦不住人', col=GOLD)
 
