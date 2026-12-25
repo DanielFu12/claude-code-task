@@ -10,13 +10,14 @@ for s in spec.split(','):
     a, b = s.split('-'); a = float(a) * FPS; b = n if b == 'end' else float(b) * FPS
     W.append((max(k for k in K if k <= a), min(k for k in K if k >= b)))
 hd = subprocess.run(['ffmpeg', '-v', 'trace', '-i', src, '-c', 'copy', '-frames:v', '1', '-bsf:v', 'trace_headers', '-f', 'null', '-'], capture_output=True, text=True).stderr
-crf = 26 + int(re.search(r'pic_init_qp_minus26\s+\d+ = (-?\d+)', hd)[1])          # 初始量化值与原片一致，参数头才相同，拼接后任何播放器都能连续解码
+crf = 26 + int(re.search(r'pic_init_qp_minus26\s+\d+ = (-?\d+)', hd)[1])
+rc = ['-b:v', '4000k'] if crf == 26 else ['-crf', str(crf)]          # 两遍编码的成片初始量化值固定为 26，补片改用码率模式，参数头一致、画质不降；其余情况初始量化值与原片一致，参数头才相同，拼接后任何播放器都能连续解码
 d = tempfile.mkdtemp(dir='work')
 cuts = sorted({x for w in W for x in w if 0 < x < n})
 run('ffmpeg', '-v', 'error', '-i', src, '-map', '0:v', '-c', 'copy', '-f', 'segment', '-segment_frames', ','.join(map(str, cuts)), '-reset_timestamps', '1', f'{d}/p%02d.mp4')
 E = [0] + cuts + [n]; ps = []
 def job(j, a, b):
-    ps.append(subprocess.Popen(['bash', '-c', f'python3 src/film.py work chunk {a} {b} {d}/r{j:02d}.mp4 && ffmpeg -v error -y -i {d}/r{j:02d}.mp4 -c:v libx264 -crf {crf} -preset medium -pix_fmt yuv420p {d}/n{j:02d}.mp4']))
+    ps.append(subprocess.Popen(['bash', '-c', f'python3 src/film.py work chunk {a} {b} {d}/r{j:02d}.mp4 && ffmpeg -v error -y -i {d}/r{j:02d}.mp4 -c:v libx264 {" ".join(rc)} -preset medium -pix_fmt yuv420p {d}/n{j:02d}.mp4']))
 for j, (a, b) in enumerate(zip(E, E[1:])):
     if (a, b) in W:
         if len(ps) >= 4: ps[len(ps) - 4].wait()

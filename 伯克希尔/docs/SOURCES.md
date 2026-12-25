@@ -328,12 +328,12 @@
 
 ## 影像素材
 
-全片 507 个镜头，其中影片镜头取自 79 部影片，另有 209 张照片（多数为本系列前几期已入库的）。影片都来自 archive.org，只用画面，不用原声。
+全片 508 个镜头，其中影片镜头取自 79 部影片，另有 210 张照片（多数为本系列前几期已入库的）。影片都来自 archive.org，只用画面，不用原声。
 
 
 ### 美国之音（公有领域；片中第三方通讯社的画面不用）
 
-- [Cell Phone Use Increasing Pedestrian Danger](https://archive.org/details/33527)，Voice of America News，公有领域（取 8 个镜头，约 0:26、0:37、1:08、1:15、1:24、2:12、2:31、2:44）
+- [Cell Phone Use Increasing Pedestrian Danger](https://archive.org/details/33527)，Voice of America News，公有领域（取 7 个镜头，约 0:26、0:37、1:08、1:24、2:12、2:31、2:44）
 - [Chicago’s Argonne Lab Developing Battery of the Future](https://archive.org/details/33749)，Voice of America News，公有领域（取 2 个镜头，约 0:23、0:32）
 - [Detroit Showcases Dramatic Turnaround at Auto Show](https://archive.org/details/33695)，Voice of America News，公有领域（取 1 个镜头，约 2:30）
 
@@ -412,9 +412,9 @@
 - [Restaurant Operator, The](https://archive.org/details/Restaura1946)，Holmes (Burton) Films, Inc.，公有领域（取 1 个镜头，约 10:12）
 - [Selling as a Career](https://archive.org/details/selling_as_a_career)，作者未注明，公有领域（取 3 个镜头，约 0:35、0:37、0:38）
 - [Story of Shoes, A  (Part II)](https://archive.org/details/story_of_shoes_2)，作者未注明，公有领域（取 3 个镜头，约 5:42、6:40、8:58）
-- [Telephone and Telegraph](https://archive.org/details/Telephon1946)，Holmes (Burton) Films, Inc.，公有领域（取 6 个镜头，约 0:34、4:16、5:02、8:45、8:46、8:48）
+- [Telephone and Telegraph](https://archive.org/details/Telephon1946)，Holmes (Burton) Films, Inc.，公有领域（取 7 个镜头，约 0:35、1:34、4:16、5:02、8:45、8:46、8:48）
 - [The Plow that Broke the Plains](https://archive.org/details/gov.fdr.352.2a.1)，FDR Presidential Library，CC0（取 1 个镜头，约 21:00）
-- [Using the Bank](https://archive.org/details/Usingthe1947)，Encyclopaedia Britannica Films，公有领域（取 20 个镜头，约 1:51、2:38、2:46、2:50、2:52、3:04、3:06、3:32、3:41、4:34、5:34、6:30、6:40、6:48、7:08、7:12、7:20、7:56、8:14、8:16）
+- [Using the Bank](https://archive.org/details/Usingthe1947)，Encyclopaedia Britannica Films，公有领域（取 18 个镜头，约 1:51、2:38、2:46、2:50、2:52、3:04、3:06、3:32、3:41、5:34、6:30、6:48、7:08、7:12、7:20、7:56、8:14、8:16）
 - [Valley Town](https://archive.org/details/ValleyTo1940)，Educational Film Institute of New York University and Documentary Film Producers, Inc.，公有领域（取 6 个镜头，约 1:50、2:38、5:00、11:04、11:14、14:48）
 - [What Is Money?](https://archive.org/details/WhatIsMo1947)，Coronet Instructional Films，公有领域（取 17 个镜头，约 0:50、1:04、1:32、4:18、4:22、5:20、5:33、5:46、5:58、6:04、6:14、7:08、7:38、8:41、9:00、9:03、9:14）
 - [Window Blinds (Royalty Free Stock Video)](https://archive.org/details/WindowBlinds)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 3 个镜头，约 0:04、0:09、0:18）
@@ -522,6 +522,7 @@
 - `精密铸件/c_kiewit`：奥马哈基威特大楼，伯克希尔总部所在；Ambirchfield1；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Omaha_to_Sioux_Falls_151.jpg
 - `精密铸件/c_pour`：熔模铸造：往陶瓷型壳里浇注金属；5oclockhustle；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Metal_being_poured_during_the_investment_casting_process..jpg
 - `谷歌/brk_meeting_2025`：Berkshire Hathaway Annual Meeting 2025；Good-investing；CC0；https://commons.wikimedia.org/wiki/File%3ABerkshire_Hathaway_Annual_Meeting_2025.jpg
+- `谷歌/kiewit`：Kiewit Headquarters in midtown Omaha；JonClee86；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File%3AKiewit_Plaza_Omaha.jpg
 
 ## 声音
 
