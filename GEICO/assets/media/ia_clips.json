@@ -15,266 +15,180 @@
   "shot": "close",
   "note": "I came there on a Saturday and banged on the door of what was then called Government Employees Insurance, now called GEICO, and a janitor finally let me in, and he was the only one in the office, this Lorimer Davidson, and he spent four hours with me giving me an education that literally did change my life, and you’re very, very fortunate in life when you run into people like that."
  },
- "film_chevy55": {
-  "source": "1955 Chevrolet Screen Ads",
-  "ia": "https://archive.org/details/1955Chev1955",
-  "at": [
-   188.0,
-   205.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "train55": {
+  "id": "Passenge1955",
+  "title": "Passenger Train, The (Second Edition)",
+  "creator": "Encyclopaedia Britannica Films",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Passenge1955"
  },
- "film_bigtrain": {
-  "source": "Big Trains Rolling, 1950",
-  "ia": "https://archive.org/details/BigTrain1950",
-  "at": [
-   95.0,
-   110.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "office50": {
+  "id": "OfficeEt1950",
+  "title": "Office Etiquette",
+  "creator": "Encyclopaedia Britannica Films",
+  "year": "1950",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/OfficeEt1950"
  },
- "film_crashfoot": {
-  "source": "Car Crash Test Footage, 1970s",
-  "ia": "https://archive.org/details/CarCrashTestFootage",
-  "at": [
-   396.0,
-   450.0,
-   470.0,
-   920.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "selling": {
+  "id": "selling_as_a_career",
+  "title": "Selling as a Career",
+  "creator": "",
+  "year": "1953",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/selling_as_a_career"
  },
- "film_detroit65": {
-  "source": "Detroit: City on the Move, 1965",
-  "ia": "https://archive.org/details/DetroitC1965",
-  "at": [
-   80.0,
-   93.0,
-   153.0,
-   195.0,
-   245.0,
-   300.0,
-   340.0,
-   375.0,
-   785.0,
-   1070.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "wheels27": {
+  "id": "Wheelsof1927",
+  "title": "Wheels of Progress",
+  "creator": "U.S. Bureau of Public Roads, Department of Agriculture, Educational Film Service",
+  "year": "1927",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Wheelsof1927"
  },
- "film_tips58": {
-  "source": "Driving Tips, 1958",
-  "ia": "https://archive.org/details/0643_Driving_Tips_Part_1_04_37_28_00",
-  "at": [
-   25.0,
-   60.0,
-   415.0,
-   490.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "wedrive": {
+  "id": "WeDriver1936",
+  "title": "We Drivers (1935 edition)",
+  "creator": "Handy (Jam) Organization",
+  "year": "1936",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/WeDriver1936"
  },
- "film_crash70": {
-  "source": "Dynamics of a Crash, 1970s",
-  "ia": "https://archive.org/details/DynamicsOfACarCrash1970s",
-  "at": [
-   66.0,
-   78.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "dynam1": {
+  "id": "DynamicA1956",
+  "title": "Dynamic American City, The (Part I)",
+  "creator": "Baskaw (Frederick J).",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/DynamicA1956"
  },
- "film_insurance": {
-  "source": "Life Insurance Occupations, 1940s",
-  "ia": "https://archive.org/details/0122_Life_Insurance_Occupations_E00631_12_39_45_00",
-  "at": [
-   73.0,
-   75.0,
-   130.0,
-   150.0,
-   175.0,
-   190.0,
-   268.0,
-   272.0,
-   300.0,
-   302.0,
-   318.0,
-   325.0,
-   342.0,
-   345.0,
-   350.0,
-   365.0,
-   370.0,
-   385.0,
-   405.0,
-   410.0,
-   420.0,
-   430.0,
-   452.0,
-   455.0,
-   475.0,
-   558.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "detroit65": {
+  "id": "DetroitC1965",
+  "title": "Detroit: City on the Move",
+  "creator": "Handy (Jam) Organization",
+  "year": "1965",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/DetroitC1965"
  },
- "film_mailman": {
-  "source": "Mailman, 1947",
-  "ia": "https://archive.org/details/0168_Mailman",
-  "at": [
-   70.0,
-   85.0,
-   208.0,
-   235.0,
-   260.0,
-   330.0,
-   450.0,
-   456.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "chevy55": {
+  "id": "1955Chev1955",
+  "title": "1955 Chevrolet Screen Ads",
+  "creator": "Handy (Jam) Organization",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/1955Chev1955"
  },
- "film_nine76": {
-  "source": "Nine States, 1976",
-  "ia": "https://archive.org/details/6341NineStates197601402411",
-  "at": [
-   480.0,
-   500.0,
-   560.0,
-   608.0,
-   718.0,
-   730.0,
-   732.0,
-   740.0,
-   765.0,
-   775.0,
-   790.0,
-   802.0,
-   830.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "crash70": {
+  "id": "DynamicsOfACarCrash1970s",
+  "title": "Dynamics of a Crash (1970's) - car crash test film",
+  "creator": "U.S. Department of Transportation",
+  "year": "1970s",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/DynamicsOfACarCrash1970s"
  },
- "film_office50": {
-  "source": "Office Etiquette, 1950",
-  "ia": "https://archive.org/details/OfficeEt1950",
-  "at": [
-   198.0,
-   270.0,
-   283.0,
-   355.0,
-   490.0,
-   563.0,
-   592.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "tel70": {
+  "id": "Televisi1970",
+  "title": "[Television Commercials: Telephone]",
+  "creator": "Unknown",
+  "year": "1970",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Televisi1970"
  },
- "film_selling": {
-  "source": "Selling as a Career, 1953",
-  "ia": "https://archive.org/details/selling_as_a_career",
-  "at": [
-   25.0,
-   28.0,
-   35.0,
-   37.0,
-   45.0,
-   145.0,
-   150.0,
-   158.0,
-   170.0,
-   320.0,
-   360.0,
-   440.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "bigtrain": {
+  "id": "BigTrain1950",
+  "title": "Big Train, The (Part I)",
+  "creator": "MPO Productions",
+  "year": "1950s",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/BigTrain1950"
  },
- "film_tel70": {
-  "source": "Television and telephones, 1970",
-  "ia": "https://archive.org/details/Televisi1970",
-  "at": [
-   3.0,
-   64.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "lifeins": {
+  "id": "LifeInsu1948",
+  "title": "Life Insurance Occupations",
+  "creator": "Holmes (Burton) Films, Inc.",
+  "year": "1948",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/LifeInsu1948"
  },
- "film_dynam1": {
-  "source": "The Dynamic American City, 1956",
-  "ia": "https://archive.org/details/DynamicA1956",
-  "at": [
-   270.0,
-   627.0,
-   630.0,
-   690.0,
-   813.0,
-   830.0,
-   855.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "post56": {
+  "id": "OurPostOffice",
+  "title": "Our Post Office",
+  "creator": "Encyclopedia Britannica",
+  "year": "1956",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/OurPostOffice"
  },
- "film_train55": {
-  "source": "The Passenger Train, 1955",
-  "ia": "https://archive.org/details/Passenge1955",
-  "at": [
-   168.0,
-   212.0,
-   258.0,
-   330.0,
-   483.0,
-   535.0,
-   572.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "tips58": {
+  "id": "DrivingTipsP",
+  "title": "Driving Tips, Part 2",
+  "creator": "",
+  "year": "1958",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/DrivingTipsP"
  },
- "film_trans46": {
-  "source": "Transportation, 1946",
-  "ia": "https://archive.org/details/0522_Transportation_Bus_Truck_Taxi_18_32_28_15",
-  "at": [
-   192.0,
-   258.0,
-   262.0,
-   560.0,
-   566.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "wcb75": {
+  "id": "WhentheC1975",
+  "title": "When the Circuit Breaks: America's Energy Crisis (Part I)",
+  "creator": "Concept Films, Inc.",
+  "year": "1975",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/WhentheC1975"
  },
- "film_vista": {
-  "source": "Vista Stock Shots, 1962",
-  "ia": "https://archive.org/details/0581_Vista_Stock_Shots_Office_Communications_and_Machines_06_12_06_00",
-  "at": [
-   252.0,
-   415.0,
-   450.0,
-   570.0,
-   735.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "horses": {
+  "id": "youre_driving_90_horses",
+  "title": "You're Driving 90 Horses",
+  "creator": "",
+  "year": "1940s",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/youre_driving_90_horses"
  },
- "film_dc60": {
-  "source": "Washington, DC（家庭录影，1960）",
-  "ia": "https://archive.org/details/HMWashingtonDC12316",
-  "at": [
-   3.0,
-   455.0,
-   501.0,
-   525.0,
-   567.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "bus46": {
+  "id": "BusDrive1946",
+  "title": "Bus Driver, The",
+  "creator": "Encyclopaedia Britannica Films",
+  "year": "1946",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/BusDrive1946"
  },
- "film_wedrive": {
-  "source": "We Drivers, 1936",
-  "ia": "https://archive.org/details/WeDriver1936",
-  "at": [
-   112.0,
-   322.0,
-   338.0,
-   382.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "dc40": {
+  "id": "NPC-2762",
+  "title": "1940's Public Buildings, Washington, D.C. (General Scenes) WW2",
+  "creator": "United States. Navy",
+  "year": "1940s",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/NPC-2762"
  },
- "film_wheels27": {
-  "source": "Wheels of Progress, 1927",
-  "ia": "https://archive.org/details/Wheelsof1927",
-  "at": [
-   170.0,
-   285.0,
-   312.0,
-   410.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+ "sf72": {
+  "id": "casfmta_000007",
+  "title": "Candlestick Park Traffic Problem",
+  "creator": "San Francisco Municipal Railway",
+  "year": "1972",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/casfmta_000007"
+ },
+ "tcram": {
+  "id": "technologycrammed",
+  "title": "Technology Crammed Into Cars Worsens Driver Distraction",
+  "creator": "VOA News",
+  "year": "2017",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/technologycrammed"
+ },
+ "smart": {
+  "id": "33774",
+  "title": "Smart Road 'Talks' to Cars, Warns of Dangers",
+  "creator": "Voice of America News",
+  "year": "2014",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/33774"
+ },
+ "lane": {
+  "id": "smartcars",
+  "title": "Smart Cars Will Process Huge Amounts of Data",
+  "creator": "Voice of America News",
+  "year": "2016",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/smartcars"
  }
 }

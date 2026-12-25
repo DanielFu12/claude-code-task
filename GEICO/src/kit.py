@@ -170,6 +170,7 @@ def key_of(ref):
         if v['key'] == k: return v
 @functools.lru_cache(40)
 def still(name):
+    if '/' in name: d, name = name.split('/'); q = f'../{d}/assets/media/{name}.jpg'; return cv2.cvtColor(cv2.imread(q if os.path.exists(q) else q.replace('/media/', '/archive/')), cv2.COLOR_BGR2RGB)     # 往期已入库的照片
     for d in ('assets/media', 'assets/img'):
         for e in ('.jpg', '.png', '.jpeg'):
             if os.path.exists(f'{d}/{name}{e}'): return cv2.cvtColor(cv2.imread(f'{d}/{name}{e}'), cv2.COLOR_BGR2RGB)

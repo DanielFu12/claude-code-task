@@ -161,7 +161,7 @@ def cyc(t0, t1, N, ctr, col, title=None, src=None):
     cx, cy = HV(540, 800), HV(960, 500); cx, cy = (960, 480) if HZ else (540, 800); rx, ry = HV(300, 520), HV(380, 270); n = len(N); bw, bh = HV(270, 290), HV(104, 96)
     P = [(cx + rx * math.sin(2 * math.pi * j / n), cy - ry * math.cos(2 * math.pi * j / n)) for j in range(n)]
     def f(cv, t, a):
-        if title: cv.text(title, cx, HV(300, 110), HV(42, 38), 'sans_med', CREAM, a * on(t, t0))
+        if title: cv.text(title, cx, HV(312, 128), HV(42, 38), 'sans_med', CREAM, a * on(t, t0))
         for j in range(n):                      # 弧线（节点框之间的可见段）
             at = N[(j + 1) % n][0] if j < n - 1 else ctr[0]; k = on(t, at, .6)
             if k <= 0: continue

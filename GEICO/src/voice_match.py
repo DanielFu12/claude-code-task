@@ -115,7 +115,7 @@ def match(y, regs, rep):
             out[i0:i1] = seg[i0 - j0:i0 - j0 + (i1 - i0)]
         return out
     out = z
-    for it in range(3):
+    for it in range(8):
         L2 = np.array([ltas(out[int(a * SR):int(b * SR)]) for a, b, _ in regs])
         for k in range(len(regs)):
             c = corr[k] + (tgt - L2[k])

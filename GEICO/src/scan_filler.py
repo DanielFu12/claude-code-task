@@ -11,7 +11,7 @@ from script import LINES
 work = sys.argv[1]
 
 # 核听确认的多余发声：句 id → [(起, 止) 秒，句内时间]；衰减 −50 dB，两端 20 ms 斜坡
-FIXES = {'c3b': [(1.92, 2.36)]}     # “埋下了”之后一声“嗯”（语音识别与频谱确认，参考录音里没有）
+FIXES = {}
 
 if len(sys.argv) > 2 and sys.argv[2] == 'fix':
     import shutil
@@ -38,7 +38,8 @@ for l in LINES:
     rms = librosa.feature.rms(y=y16, frame_length=640, hop_length=160)[0]
     db = 20 * np.log10(rms + 1e-6)
     n = min(len(vf), len(db)); act = vf[:n] & (db[:n] > -30)
-    m = vo[sid]; lead = m['lead']; ct = [(i, lead + t) for i, t in m['ct']]
+    m = vo[sid]; lead = m['lead']; ct = [(i, lead + t) for i, t in m['ct'] or []]
+    if not ct: print(sid, '没有逐字时间戳，句首句尾请另查'); ct = [(0, lead), (0, len(y) / sr - .4)]
     def voiced(a, b):
         ia, ib = max(int(a / HOP), 0), min(int(b / HOP), n)
         if ib <= ia: return []

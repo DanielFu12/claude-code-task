@@ -13,10 +13,10 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRCS = {   # 片源: (文件, 文件第 0 秒对应原片的秒数, 画面裁切, 署名, 链接)
     # 1994 年伯克希尔股东会录像（第三方转载件 archive.org youtube-A2J-_BNkqm8）：
     # 原始 4:3 画面在 x 195–1725；左上角转载水印、下方烧录字幕与节目条都裁掉，只取 y 170–780
-    'agm94': (os.path.join(ROOT, 'work', 'src_dl', 'agm1994_1120.mp4'), 1120.0, 'crop=1530:610:195:170',
+    'agm94': (os.path.join(ROOT, 'work', 'src_dl', 'agm1994_1165.mp4'), 1165.0, 'crop=1530:610:195:170',
               '1994 年伯克希尔·哈撒韦股东大会录像 · 原声', 'https://archive.org/details/youtube-A2J-_BNkqm8'),
     # Kunhardt Film Foundation 公开的巴菲特长访谈：只用声音，画面不用
-    'kun': (os.path.join(ROOT, 'work', 'src_dl', 'davy_1280.mp4'), 1280.0, None,
+    'kun': (os.path.join(ROOT, '..', '伯克希尔', 'work', 'src_dl', 'davy.wav'), 1300.0, None,
             'Kunhardt Film Foundation 巴菲特访谈 · 原声', 'https://archive.org/details/youtube-ieXLNVwshRU'),
 }
 BROLL = {}
