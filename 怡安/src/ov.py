@@ -240,7 +240,7 @@ def cols(t0, t1, C, title, unit, src=None, note=None, zero=True):
     add(t0, t1, f, 'full', src, name=title)
 
 # ---------------------------------------------------------------- 本期专用
-MK = json.load(open('work/doc_marks.json'))
+MK = json.load(open('assets/media/doc_marks.json'))
 def doc(t0, t1, n, at, en, zh, src, zhat=None, who=None, ez=None, zz=None, sel=None):
     """文件原页：标亮扫过，原句大字与译文放在留空的那一侧（竖版下方、横版左侧）"""
     R = MK[n]['h' if HZ else 'v']; R = R if sel is None else [R[k] for k in sel]; x, w = HV(60, 72), HV(960, 690); ez, zz = ez or HV(54, 50), zz or HV(48, 44)

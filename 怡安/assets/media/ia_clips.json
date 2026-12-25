@@ -1,61 +1,49 @@
 {
- "film_berkfire": {
-  "source": "Berkeley Fire, 1923",
-  "ia": "https://archive.org/details/berkeley_fire",
+ "berkfire": {
+  "id": "berkeley_fire",
+  "title": "Berkeley Fire",
+  "creator": "",
+  "year": "1923",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/berkeley_fire",
   "at": [
    74.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+  ]
  },
- "film_clock43": {
-  "source": "Conquer by the Clock, 1943",
-  "ia": "https://archive.org/details/Conquerb1943",
+ "clock43": {
+  "id": "Conquerb1943",
+  "title": "Conquer by the Clock",
+  "creator": "",
+  "year": "1943",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Conquerb1943",
   "at": [
    364.0,
    390.0,
    410.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+  ]
  },
- "film_dataproc": {
-  "source": "Data Processing Division, 1970s",
-  "ia": "https://archive.org/details/0766_Data_Processing_Division_M05911_22_00_58_00",
-  "at": [
-   312.0,
-   375.0,
-   406.0,
-   509.0,
-   527.0,
-   532.0,
-   600.0,
-   612.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py；页面未写明授权"
- },
- "film_andrew": {
-  "source": "Ever Reflecting on Hurricane Andrew（美国国家公园管理局）, 1992",
-  "ia": "https://archive.org/details/nps-video-ever-reflecting-on-hurricane-andrew",
-  "at": [
-   155.0,
-   170.0,
-   214.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
- },
- "film_trade51": {
-  "source": "Introduction to Foreign Trade, 1951",
-  "ia": "https://archive.org/details/Introduc1951",
+ "trade51": {
+  "id": "Introduc1951",
+  "title": "Introduction to Foreign Trade",
+  "creator": "",
+  "year": "1951",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Introduc1951",
   "at": [
    348.0,
    458.0,
    486.0,
    590.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+  ]
  },
- "film_lifeins": {
-  "source": "Life Insurance Occupations, 1948",
-  "ia": "https://archive.org/details/LifeInsu1948",
+ "lifeins": {
+  "id": "LifeInsu1948",
+  "title": "Life Insurance Occupations",
+  "creator": "",
+  "year": "1948",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/LifeInsu1948",
   "at": [
    48.0,
    70.0,
@@ -80,23 +68,15 @@
    430.0,
    453.0,
    460.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+  ]
  },
- "film_chi31": {
-  "source": "Looping Chicago's Loop（家庭录影）, 1931",
-  "ia": "https://archive.org/details/6233_HM_On_Location_at_Walters_and_Helens_and_Looping_Chicagos_Loop_01_10_30_10",
-  "at": [
-   425.0,
-   487.0,
-   545.0,
-   605.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py；页面未写明授权"
- },
- "film_telegram": {
-  "source": "Telegram for America, 1956",
-  "ia": "https://archive.org/details/Telegram1956",
+ "telegram": {
+  "id": "Telegram1956",
+  "title": "Telegram for America",
+  "creator": "",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Telegram1956",
   "at": [
    233.0,
    270.0,
@@ -104,13 +84,123 @@
    639.0,
    789.0,
    795.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+  ]
  },
- "film_nyse62": {
-  "source": "The Lady and the Stock Exchange, 1962",
-  "ia": "https://archive.org/details/The_Lady_and_the_Stock_Exchange",
+ "thorne": {
+  "id": "TraderTh1956",
+  "title": "Trader Thorne",
+  "creator": "",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/TraderTh1956",
   "at": [
+   545.0,
+   732.0,
+   746.0,
+   770.0,
+   800.0,
+   830.0,
+   836.0
+  ]
+ },
+ "grail42": {
+  "id": "GreatRai1942",
+  "title": "The Great Railroad",
+  "creator": "",
+  "year": "1942",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/GreatRai1942",
+  "at": [
+   1082.0,
+   1350.0,
+   1392.0,
+   1410.0
+  ]
+ },
+ "selling": {
+  "id": "selling_as_a_career",
+  "title": "Selling as a Career",
+  "creator": "",
+  "year": "1953",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/selling_as_a_career",
+  "at": [
+   35.0,
+   37.0
+  ]
+ },
+ "sage56": {
+  "id": "OnGuard1956",
+  "title": "On Guard!",
+  "creator": "",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/OnGuard1956",
+  "at": [
+   120.0,
+   168.0,
+   258.0
+  ]
+ },
+ "ramac": {
+  "id": "Ibm305ramac",
+  "title": "IBM 305 RAMAC",
+  "creator": "",
+  "year": "1956",
+  "license": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://archive.org/details/Ibm305ramac",
+  "at": [
+   74.0,
+   142.0,
+   235.0
+  ]
+ },
+ "chi37": {
+  "id": "ABetterChicago1937",
+  "title": "A Better Chicago",
+  "creator": "",
+  "year": "1937",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/ABetterChicago1937",
+  "at": [
+   132.0,
+   158.0
+  ]
+ },
+ "fair33": {
+  "id": "ChicagoW1933",
+  "title": "Chicago World's Fair",
+  "creator": "",
+  "year": "1933",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/ChicagoW1933",
+  "at": [
+   156.0
+  ]
+ },
+ "andrew": {
+  "id": "nps-video-ever-reflecting-on-hurricane-andrew",
+  "title": "Ever Reflecting on Hurricane Andrew",
+  "creator": "美国国家公园管理局",
+  "year": "1992",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/nps-video-ever-reflecting-on-hurricane-andrew",
+  "at": [
+   155.0,
+   170.0,
+   214.0
+  ]
+ },
+ "nyse62": {
+  "id": "The_Lady_and_the_Stock_Exchange",
+  "title": "The Lady and the Stock Exchange",
+  "creator": "纽约证券交易所",
+  "year": "1962",
+  "license": "页面注明 1962 年的版权未见续展登记",
+  "url": "https://archive.org/details/The_Lady_and_the_Stock_Exchange",
+  "at": [
+   33.0,
+   242.0,
    250.0,
    256.0,
    444.0,
@@ -126,35 +216,47 @@
    692.0,
    926.0,
    980.0,
+   1031.0,
    1040.0,
+   1059.0,
    1064.0,
    1090.0,
-   1096.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py；页面未写明授权"
+   1096.0,
+   1125.0,
+   1155.0,
+   1167.0,
+   1185.0,
+   1275.0
+  ]
  },
- "film_thorne": {
-  "source": "Trader Thorne, 1956",
-  "ia": "https://archive.org/details/TraderTh1956",
+ "omaha_fly": {
+  "id": "",
+  "title": "Flying over Omaha HD Photography Drone",
+  "creator": "",
+  "year": "",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
   "at": [
-   545.0,
-   732.0,
-   746.0,
-   770.0,
-   800.0,
-   830.0,
-   836.0
-  ],
-  "note": "只用画面；镜头表见 src/edit.py"
+   126.0,
+   154.0
+  ]
  },
  "dvids_924359": {
-  "source": "巴尔的摩大桥：拖走货轮（2024-05-20）",
-  "ia": "https://www.dvidshub.net/video/924359",
-  "note": "公有领域；只用画面"
+  "id": "924359",
+  "title": "巴尔的摩大桥：拖走货轮（2024-05-20）",
+  "creator": "美国国防部 DVIDS",
+  "year": "2024",
+  "license": "美国政府作品，公有领域",
+  "url": "https://www.dvidshub.net/video/924359",
+  "at": []
  },
  "dvids_926255": {
-  "source": "巴尔的摩大桥：残骸清理（2024-06）",
-  "ia": "https://www.dvidshub.net/video/926255",
-  "note": "公有领域；只用画面"
+  "id": "926255",
+  "title": "巴尔的摩大桥：残骸清理（2024-06）",
+  "creator": "美国国防部 DVIDS",
+  "year": "2024",
+  "license": "美国政府作品，公有领域",
+  "url": "https://www.dvidshub.net/video/926255",
+  "at": []
  }
 }

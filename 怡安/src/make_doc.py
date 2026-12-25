@@ -1,6 +1,6 @@
 """文件原页镜头：起诉书 / 年报 / 股东信的原页（官方 PDF），把旁白引用的那几行放大、标亮。
 每张出横竖两版：文件占一块，另一块留空给字，字不压在原文上 → assets/media/doc_<名>.jpg（横）、doc_<名>_v.jpg（竖）；
-标亮框的屏幕坐标写进 work/doc_marks.json，由 scenes.py 按旁白节奏扫亮。python3 src/make_doc.py"""
+标亮框的屏幕坐标写进 assets/media/doc_marks.json，由 scenes.py 按旁白节奏扫亮。python3 src/make_doc.py"""
 import subprocess, re, os, json, sys
 import numpy as np, cv2
 S = os.environ.get('DOCS', '/tmp/claude-0/-home-user-claude-code-task/57a9c04e-3fc2-5169-8232-42f6092f8070/scratchpad/aon/web')
@@ -58,4 +58,4 @@ for n, (s, p, H, rg) in D.items():
         cv2.imwrite(f'assets/media/doc_{n}{"_v" if o == "v" else ""}.jpg', out.clip(0, 255).astype(np.uint8)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 95])
         k = w / bw; R = [[round(px + (b[0] - xs0) * k - 3), round(py + (b[1] - y0) * k - 1), round(px + (b[2] - xs0) * k + 3), round(py + (b[3] - y0) * k + 2)] for b in B]
         MK.setdefault(n, {})[o] = R; print(n, o, len(R), '行高', round((B[0][3] - B[0][1]) * k), R[0], '越界' if any(r[1] < py or r[3] > py + h for r in R) else '')
-json.dump(MK, open('work/doc_marks.json', 'w'))
+json.dump(MK, open('assets/media/doc_marks.json', 'w'))

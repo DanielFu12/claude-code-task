@@ -297,6 +297,7 @@ def build(work):
         _, wp = librosa.sequence.dtw(X=RF[i], Y=SF_, metric='cosine'); wp = wp[::-1]
         rx, sx = wp[:, 0] * fr, wp[:, 1] * fr
         ct = []
+        if not refts[i]: ct = [[w[0], round((w[1] - a_) * f, 3)] for w in mw[i] if w[0] != 'miss']; print(i, '参考录音没有逐字时间戳，改用整篇录音自己的时间戳')
         for j, tr_ in refts[i]:
             ts_ = float(np.interp(max(tr_, 0.0), rx, sx))
             if not ct or ts_ >= ct[-1][1]: ct.append([j, round(ts_ * f, 3)])
