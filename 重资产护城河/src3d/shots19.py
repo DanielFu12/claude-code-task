@@ -93,7 +93,7 @@ def sh_jg5(v):
 
 
 # ── 停车场 ──
-def _lot(v): s = Lot(v); cam(v, ((-2.5, -6.2, 6.6), (0.28, 1.55, 0.10), 52), ((-2.6, -8.6, 6.0), (0.60, 1.40, 0.25), 38)); mark('lot', (0, 0.2, 0)); mark('hos', (2.55, 4.4, 2.3)); mark('gate', (-2.05, 0.2, 0.2)); return s
+def _lot(v): s = Lot(v); cam(v, ((-2.5, -6.2, 6.6), (0.28, 1.55, 0.10), 52), ((-2.7, -9.6, 5.9), (0.65, 1.55, 0.95), 37)); mark('lot', (0, 0.2, 0)); mark('hos', (2.55, 4.4, 2.3)); mark('gate', (-2.05, 0.2, 0.2)); return s
 def sh_lot(v):
     """二十年：四周的矮房换成楼群，车位还是那些，慢慢停满，线磨淡"""
     s = _lot(v); t0 = g0('g2'); a, b, c = wt('g2', '没有人当回事', end=True), wt('g2', '早上八点') - 0.2, wt('g2', '就停满了', end=True); n = len(s.cars); od = sorted(range(n), key=lambda i: s.cars[i][2] * 0.6 + 0.25 * s.cars[i][1][0]); m = wt('g2', '磨淡了') - 0.3; ln = M['ln'].node_tree.nodes['Principled BSDF']

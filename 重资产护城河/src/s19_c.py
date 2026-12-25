@@ -21,7 +21,7 @@ def s_c2(cv, t, t0, t1):
                 if q > 0.003: L = layer(); circle(L, (x, y), 17, fill=True); fill(cv, L, c, a * q); big(cv, yr, x + 60, y - 6, 88, a * q, c, None, 'l'); label(cv, s, x + 60, y + 78, 54, WHITE, a * q, 'sans_black', 'l')
         return
     r3d(cv, t, 'jc2', shade=0.75); a = on(t, s0 + 0.1); C = (SKY, TEAL, GOLD)
-    for i, s in enumerate(('还债', '修桥', '分红')): x, y = pt('jc2', 'b%d' % i); label(cv, s, x, y + P(66, 60), P(52, 54), C[i], a, 'sans_black')
+    for i, s in enumerate(('还债', '修桥', '分红')): x, y = pt('jc2', 'b%d' % i); label(cv, s, x, y + P(66, 26), P(52, 54), C[i], a, 'sans_black')
     q = on(t, m4); f1, f2 = xfade(t, m5, 0.4); big(cv, '1944', CX, P(380, 250), P(170, 170), q * f1, GOLD, GOLDG); label(cv, '股东第一次分到红利', CX, P(510, 380), P(60, 62), WHITE, q * f1, 'sans_black'); label(cv, '已经通车', CX, P(350, 226), P(60, 62), WHITE, f2, 'sans_black'); big(cv, '15 年', CX, P(480, 350), P(150, 150), f2 * on(t, m6 - 0.3), GOLD, GOLDG)
 
 
@@ -89,7 +89,7 @@ def s_c8(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('c8', '还完债', '修完东西', '还剩下多少', '剩得下', '剩不下'); b = _r3info('jc8_' + _o); s0 = b['base'] if b else t0
     if t < s0: shot(cv, t, 'coins', t0, s0); return
     r3d(cv, t, 'jc8', shade=0.75); a = on(t, s0 + 0.1); C = (SKY, TEAL, GOLD)
-    for i, (s, m) in enumerate((('还债', m1), ('修桥', m2), ('剩下', m3))): x, y = pt('jc8', 'b%d' % i); label(cv, s, x, y + P(66, 60), P(56, 58), mix(MUTE, C[i], on(t, m)), a, 'sans_black')
+    for i, (s, m) in enumerate((('还债', m1), ('修桥', m2), ('剩下', m3))): x, y = pt('jc8', 'b%d' % i); label(cv, s, x, y + P(66, 26), P(56, 58), mix(MUTE, C[i], on(t, m)), a, 'sans_black')
     f = fade(t, s0 + 0.2, m4, 0.3, 0.3); title(cv, '收来的钱，养得起它吗？', f, WHITE, P(350, 210), P(70, 74)); label(cv, '剩得下，老是本钱', CX, P(350, 210), P(78, 80), GOLD, fade(t, m4 + 0.1, m5, 0.3, 0.3), 'sans_black'); label(cv, '剩不下，老是包袱', CX, P(350, 210), P(78, 80), PINK, on(t, m5 + 0.1), 'sans_black')
 
 
@@ -126,7 +126,7 @@ def s_g5(cv, t, t0, t1):
     if t < s0: ask(cv, t, 2, on(t, t0 + 0.05), t0 + 0.15); return
     if t < te:
         r3d(cv, t, 'jg5', shade=0.75); a = on(t, s0 + 0.1)
-        for i, (s, c) in enumerate((('养它的钱', SKY), ('剩下的', GOLD))): x, y = pt('jg5', 'b%d' % i); label(cv, s, x, y + P(66, 60), P(56, 58), c, a, 'sans_black')
+        for i, (s, c) in enumerate((('养它的钱', SKY), ('剩下的', GOLD))): x, y = pt('jg5', 'b%d' % i); label(cv, s, x, y + P(66, 26), P(56, 58), c, a, 'sans_black')
         title(cv, '停车场，一年的账', a, WHITE, P(350, 210), P(70, 74)); label(cv, '示意', P(1020, 1800), P(1338, 846), 24, MUTE, a, 'sans_med', 'r'); return
     if t < m4: deep(cv, t); T = [te + 0.05, te + 0.35, te + 0.65]; check3(cv, t, on(t, te, 0.25), [1, 1, 1], tick=T); return
     zoomst(cv, t, 'lotf', m4, t1, z=(1.0, 1.06), gain=0.7); low(cv, t, m4 + 0.05, '这块水泥地', te=m5 - 0.05); low(cv, t, m5, '真的，越老越值钱', col=GOLD, size=P(84, 100))

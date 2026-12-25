@@ -33,7 +33,7 @@ def s_o3(cv, t, t0, t1):
     if t < m2: x = WT('o3', '等离子屏幕') - 0.1; cut(cv, t, [(m1, 'mach1', {}), (x, 'pdp_103', dict(z=(1.02, 1.1)))], m2); low(cv, t, m1 + 0.1, '四川长虹', '2007 年', te=x); low(cv, t, x + 0.05, '等离子屏幕', '一种大尺寸的平板电视'); return
     if t < m3: shot(cv, t, 'site3', m2, m3); num(cv, P(56, 96), P(1186, 744), '6.75', '亿美元', on(t, m2 + 0.05), P(150, 160), anchor='l', pre='规划总投资 ' if not VERT else '规划投资 '); return
     bgshot(cv, t, 'pdp_wall', m3, t1, 0.12); a = on(t, m3, 0.3); title(cv, '七年以后', a, GOLD, P(330, 200), P(70, 74)); X, Y, R = P(CX, 560), P(660, 520), P(220, 220); k = ease(lin(t, m4 - 0.3, m4 + 0.7))
-    L = layer(); circle(L, (X, Y), R, 58); stroke_layer(cv, L, (0.34, 0.37, 0.44), a); L = layer(); cv2.ellipse(L, (int(X), int(Y)), (int(R), int(R)), -90, 0, 360 * 0.6148 * k, 1.0, 58, cv2.LINE_AA); stroke_layer(cv, L, SKY, a, glow=0.4); label(cv, '转让股权', X, Y - 46, P(44, 44), WHITE, a, 'sans_black'); big(cv, '61.48%', X, Y + 30, P(76, 80), on(t, m4 + 0.2), SKY, BLUEG)
+    L = layer(); circle(L, (X, Y), R, 58); stroke_layer(cv, L, (0.34, 0.37, 0.44), a); L = layer(); k <= 0.01 or cv2.ellipse(L, (int(X), int(Y)), (int(R), int(R)), -90, 0, 360 * 0.6148 * k, 1.0, 58, cv2.LINE_AA); stroke_layer(cv, L, SKY, a, glow=0.4); label(cv, '转让股权', X, Y - 46, P(44, 44), WHITE, a, 'sans_black'); big(cv, '61.48%', X, Y + 30, P(76, 80), on(t, m4 + 0.2), SKY, BLUEG)
     z = pop(t, m5); X2 = P(CX, 1310); label(cv, '只作价', X2, P(990, 400), P(56, 60), WHITE, z[1], 'sans_black'); big(cv, '6420 万元', X2, P(1090, 520), P(120, 136), z[1], GOLD, GOLDG, scale=z[0]); label(cv, '人民币', X2, P(1190, 630), P(50, 52), GOLD, z[1], 'sans_black'); source(cv, '公司公告，2014 年 11 月，《每日经济新闻》。这家屏幕厂当时连年亏损', a)
 
 

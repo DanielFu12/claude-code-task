@@ -84,9 +84,9 @@ def s_f7(cv, t, t0, t1):
 def s_f8(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('f8', '美国的三里岛', '一九七九年', '一号后来', '到二零一九', '五年以后', '微软签下', '它又准备', '目标是', '数据中心')
     if t < m1: shot(cv, t, 'am_drive', t0, m1, z=(1.02, 1.08)) if False else shot(cv, t, 'corner1', t0, m1); low(cv, t, t0 + 0.2, '人，有时候也会回来'); return
-    if t < m3: cut(cv, t, [(m1, 'tmi_a', dict(z=(1.02, 1.08))), (m2, 'tmi_f', dict(z=(1.03, 1.10)))], m3); low(cv, t, m1 + 0.1, '三里岛核电站', '两座反应堆', te=m2 - 0.02); low(cv, t, m2 + 0.05, '出事故的，是二号', '1979 年'); return
+    if t < m3: cut(cv, t, [(m1, 'tmi_d', dict(z=(1.02, 1.08))), (m2, 'tmi_f', dict(z=(1.03, 1.10)))], m3); low(cv, t, m1 + 0.1, '三里岛核电站', '两座反应堆', te=m2 - 0.02); low(cv, t, m2 + 0.05, '出事故的，是二号', '1979 年'); return
     if t < m5:
-        cut(cv, t, [(m3, 'tmi_b', dict(z=(1.02, 1.08))), (m4, 'tmi_d', dict(z=(1.02, 1.08)))], m5); low(cv, t, m3 + 0.05, '一号，后来恢复了发电', te=m4 - 0.02, size=P(78, 92)); low(cv, t, m4 + 0.1, '不赚钱，关掉了', '2019 年', col=PINK); return
+        cut(cv, t, [(m3, 'tmi_b', dict(z=(1.02, 1.08))), (m4, 'tmi_a', dict(z=(1.02, 1.08)))], m5); low(cv, t, m3 + 0.05, '一号，后来恢复了发电', te=m4 - 0.02, size=P(78, 92)); low(cv, t, m4 + 0.1, '不赚钱，关掉了', '2019 年', col=PINK); return
     if t < m6: cut(cv, t, [(m5, 'srv3', {}), (WT('f8', '到处找电') - 0.1, 'sv_hall', {})], m6); low(cv, t, m5 + 0.1, '数据中心，到处找电', '2024 年'); return
     bgshot(cv, t, 'tmi_a', m6, t1, 0.13); a = on(t, m6, 0.3); title(cv, '一号反应堆', a, WHITE, P(330, 190), P(70, 72)); T = [('1974', '投入发电', m6 + 0.1, WHITE), ('2019', '不赚钱，关掉', m6 + 0.3, PINK), ('2024', '微软签下 20 年购电合同', m6 + 0.6, SKY), ('2027', '计划重新发电', m8, GOLD)]
     if VERT:
@@ -100,10 +100,10 @@ def s_f8(cv, t, t0, t1):
 
 def s_f9(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('f9', '五年前是', '五年后', '变的是', '所以，看一样', '还得看旁边', '看对岸', '看有没有人', '不能只盯'); b = _r3info('paint_' + _o); s0 = b['base'] if b else m7
-    if t < m4: cut(cv, t, [(t0, 'tmi_h', dict(z=(1.02, 1.07))), (m1, 'tmi_d', dict(z=(1.05, 1.12))), (m3, 'city_n', {})], m4); low(cv, t, t0 + 0.1, '还是那一座反应堆', te=m1 - 0.02); low(cv, t, m1 + 0.05, '五年前，是包袱', te=m2 - 0.05); low(cv, t, m2, '五年后，抢着签合同' if False else '五年后，有人签 20 年', te=m3 - 0.02, col=SKY, size=P(78, 92)); low(cv, t, m3 + 0.05, '变的，是要用电的人', col=GOLD); return
+    if t < m4: cut(cv, t, [(t0, 'tmi_h', dict(z=(1.02, 1.07))), (m1, 'tmi_a', dict(z=(1.16, 1.24))), (m3, 'city_n', {})], m4); low(cv, t, t0 + 0.1, '还是那一座反应堆', te=m1 - 0.02); low(cv, t, m1 + 0.05, '五年前，是包袱', te=m2 - 0.05); low(cv, t, m2, '五年后，有人签 20 年', te=m3 - 0.02, col=SKY, size=P(78, 92)); low(cv, t, m3 + 0.05, '变的，是要用电的人', col=GOLD); return
     if t < s0:
-        zoomst(cv, t, 'q0', m4, s0, z=(1.0, 1.0), shade=0.7, gain=0.8); label(cv, '看一样老资产', CX, P(340, 210), P(72, 78), WHITE, on(t, m4 + 0.05), 'sans_black')
-        for nm, k, s, ts, kw in (('q0', 'mid', '桥身', m8, dict(dy=P(-150, -130))), ('gst', 'newt', '旁边', m5, dict(dy=P(-120, -110))), ('q0', 'far', '对岸', m6, dict(dy=P(-150, -140)))): spt(cv, nm, k, s, on(t, ts), col=GOLD if s != '桥身' else MUTE, **kw)
+        zoomst(cv, t, 'both', m4, s0, z=(1.0, 1.0), shade=0.7, gain=0.75); label(cv, '看一样老资产', CX, P(340, 210), P(72, 78), WHITE, on(t, m4 + 0.05), 'sans_black')
+        for (fx, fy), s, ts, dy in ((P((0.60, 0.545), (0.42, 0.59)), '桥身', m8, P(150, 130)), (P((0.25, 0.505), (0.42, 0.465)), '旁边', m5, P(-320, -130)), (P((0.62, 0.34), (0.87, 0.37)), '对岸', m6, P(-140, -140))): spot(cv, fx * W, fy * H, s, on(t, ts), col=GOLD if s != '桥身' else MUTE, dy=dy)
         return
     r3d(cv, t, 'paint', shade=0.75); low(cv, t, m7, '有没有人，在修它', col=GOLD)
 
@@ -122,7 +122,7 @@ def s_v1(cv, t, t0, t1):
     if t < m3: deep(cv, t); chk(cv, t, 0, on(t, m2, 0.3), m2 + 0.1); return
     if t < m5: shot(cv, t, 'port7', m3, m5, off=3.0); low(cv, t, m3 + 0.05, '下个订单，就能买到', te=m4 - 0.04); low(cv, t, m4, '那只是贵', col=SKY); return
     shot(cv, t, 'gh_a', m5, t1, z=(1.02, 1.08), gain=0.5)
-    for i, (s, ts) in enumerate((('要地', m5), ('要许可', WT('v1', '要许可') - 0.1), ('等几十年', WT('v1', '要等上') - 0.1))): z = pop(t, ts); big(cv, s, P(CX, (460, 950, 1475)[i]), P(480 + 210 * i, 440), P(120, 124), z[1], WHITE, scale=z[0])
+    for i, (s, ts) in enumerate((('要地', m5), ('要许可', WT('v1', '要许可') - 0.1), ('等几十年', WT('v1', '要等上') - 0.1))): z = pop(t, ts); big(cv, s, P(CX, (416, 836, 1380)[i]), P(480 + 210 * i, 440), P(120, 124), z[1], WHITE, scale=z[0])
     z = pop(t, m6); big(cv, '才算难', CX, P(1140, 680), P(150, 150), z[1], GOLD, GOLDG, scale=z[0])
 
 

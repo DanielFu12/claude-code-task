@@ -274,7 +274,6 @@ class Jar:
 def jars(v, plan, lens=None):
     new(v, bounces=5); M['jar'] = glass(); M['rim'] = flat('rim', (0.60, 0.66, 0.74), 0.25, metallic=0.6); M['coin'] = flat('coin', (0.98, 0.62, 0.17), 0.26, metallic=0.92); M['wood'] = wood('wood', (0.36, 0.19, 0.085), (0.20, 0.10, 0.04), 0.38, (0.4, 3.0, 3.0)); M['wall'] = flat('wall', (0.030, 0.046, 0.085), 0.9); s = 1.0
     at(box(14, 3.0, 0.60, M['wood'], 0.02), 0, 0.1, -0.30); at(box(20, 0.1, 9, M['wall'], 0), 0, 2.2, 2); light((-2.8, -3.2, 3.6), (0, 0, 0.4), 190, 1.6, (1.0, 0.80, 0.56)); light((3.6, -2.0, 2.4), (0, 0, 0.4), 90, 2.2, (0.50, 0.70, 1.0)); light((0, 1.2, 3.4), (0, 0, 0.5), 80, 1.2, (1.0, 0.72, 0.42), gloss=False); r = random.Random(3)
-    for i in range(16): at(ball(r.uniform(0.02, 0.05), M['lamp']), r.uniform(-3.6, 3.6), 2.05, r.uniform(0.6, 3.4))
     XS = [(i - (len(plan) - 1) / 2) * (0.92 if v else 1.35) for i in range(len(plan))]; J = [Jar(x, 0, p, 7 + i) for i, (x, p) in enumerate(zip(XS, plan))]
     cam(v, ((0, -6.1, 2.35), (0, 0, 0.62), 74), ((0, -6.6, 2.1), (0, 0, 0.62), 58), ); return J, XS
 
