@@ -19,7 +19,7 @@ python3 ../视频脚本/export_script.py . 17 "为什么我们总是选择同一
 python3 src/music.py $WORK
 python3 src/mix.py $WORK
 # 三维雪坡（Blender Cycles，隔帧渲染 + 光流补帧，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）
-[ -n "${BPYLIB:-}" ] && PYTHONPATH="$BPYLIB" bash src3d/render_all.sh || true
+[ -n "${BPYLIB:-}" ] && PYTHONPATH="$BPYLIB" bash -c "bash src3d/render_all.sh | tee $WORK/r3.log; bash src3d/fix_all.sh" || true   # 补帧以后，光流补坏的帧由 fix_all.sh 挑出来真渲染
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 NF=$(python3 src/video.py $WORK nf); P=32; STEP=$(( (NF + P - 1) / P ))
 # 分 32 块、4 进程并行渲染

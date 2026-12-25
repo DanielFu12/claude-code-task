@@ -66,6 +66,7 @@ def folks(cv, x0, y0, cols, n, dx, dy, s, a, colf, ic='person'):
 def rows3(cv, t, items, y0=None, gap=None, h=None, x0=None, x1=None, size=None, isz=78):
     """三条要点卡：items=[(图标, 文字, 时刻, 颜色)]，到点从暗框变亮并写字"""
     x0 = x0 or P(80, 400); x1 = x1 or P(1000, 1520); y0 = y0 or P(520, 330); gap = gap or P(230, 180); h = h or P(180, 146); size = size or P(62, 62)
+    size = min([size] + [int(size * (x1 - x0 - (178 if ic else 50) - 52) / max(1, text_w(s, 'sans_black', size))) for ic, s, *_ in items])      # 字太长就整组收一点，右边至少留 52 像素
     for i, (ic, s, ts, c) in enumerate(items):
         k = on(t, ts); y = y0 + i * gap; card(cv, x0, y - h / 2, x1, y + h / 2, mix((0.05, 0.06, 0.085), mix(c, INK, 0.84), k), 0.92, mix(LINE, c, k), r=24, w=3, glow=0.4 * k)
         if ic: icon(cv, ic, x0 + 96, y, isz, mix(GDIM, c, k), 1.0)
@@ -100,6 +101,13 @@ def _r3frame(nm, i):
 
 
 _VY = _smooth(np.clip((_fy - P(980, 560)) / P(420, 400), 0, 1))[:, None, None]; _VT = _smooth(np.clip((P(260, 170) - _fy) / P(260, 170), 0, 1))[:, None, None]
+_VB = 1 - 0.96 * np.clip((np.arange(H, dtype=np.float32) - P(1290, 885)) / P(130, 80), 0, 1)[:, None, None] ** 0.8      # 字幕那一条压到近黑：走下来、滑下来的人先隐进去，不从字幕后面穿过
+def sky(dx=0, y=None): return dict(y=300) if _o == 'v' else dict(dx=dx, y=y)      # 三维镜头里人会走动：竖版标题放到天空里；横版可以挪到右边
+
+
+SKYT = dict(y=P(300, None))      # 竖版：有人滑下来的镜头，标题放到天空里，不挡路
+
+
 def slope(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, snow=0.35, shade=0.62, src=True):
     """满幅三维雪坡；at：固定取第几秒（定格）；snow：飘雪的密度"""
     k = '%s_%s' % (nm, _o); f_ = _r3info(k)
@@ -109,6 +117,7 @@ def slope(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, snow=0.35, shade=0.62, src
     u = clamp((t - (b if n > 1 else 0)) / max(1, n / FPS)) if n > 1 else 0; zz = z[0] + (z[1] - z[0]) * u
     if zz > 1.001: f = cv2.warpAffine(f, np.float32([[zz, 0, CX * (1 - zz)], [0, zz, H * 0.42 * (1 - zz)]]), (W, H), flags=cv2.INTER_LINEAR)
     cv[:] = f * gain * (1 - shade * _VY) * (1 - 0.40 * _VT)
+    cv *= _VB
     if snow: snowfall(cv, t, snow)
 
 
@@ -137,7 +146,7 @@ def doc(cv, t, k, t0, t1, th, col=(1.0, 0.86, 0.30), w=None, cap='美国联邦�
         if d > 0: X0, Y0_, X1, Y1_ = int((x0 - 0.004) * w_), int((y0 - 0.001) * h_), int((x0 + d + 0.004) * w_), int((y1 + 0.001) * h_); im[Y0_:Y1_, X0:X1] *= np.asarray(col, np.float32)
     cy = (B[0][1] + B[-1][3]) / 2 * h_; sc = W / (fw * w_); x0 = (0.5 - fw / 2) * w_; yc = P(720, 400)
     M = np.float32([[sc, 0, -x0 * sc], [0, sc, yc - cy * sc]]); f = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(1, 1, 1)); yy = _fy[:, None, None]
-    v = 1 - 0.62 * _smooth(np.clip(np.abs(yy - yc) / P(620, 460) - 0.10, 0, 1)); cv[:] = f * np.array([0.93, 0.91, 0.86], np.float32) * 0.94 * v * _smooth(np.clip((yy - P(130, 100)) / P(130, 70), 0, 1)) * (1 - 0.90 * _smooth(np.clip((yy - P(930, 560)) / P(170, 130), 0, 1)))
+    v = 1 - 0.62 * _smooth(np.clip(np.abs(yy - yc) / P(620, 460) - 0.10, 0, 1)); cv[:] = f * np.array([0.93, 0.91, 0.86], np.float32) * 0.94 * v * _smooth(np.clip((yy - P(130, 100)) / P(130, 70), 0, 1)) * (1 - 1.0 * _smooth(np.clip((yy - P(930, 520)) / P(170, 90), 0, 1)))
     if cap:
         w2 = text_w(cap, 'sans_med', 24) + 26; x2 = P(36, W - 40 - w2); y2 = P(1338, 896); label(cv, cap, x2 + 5, y2, 24, (0.80, 0.81, 0.83), 0.95, 'sans_med', 'l')
 

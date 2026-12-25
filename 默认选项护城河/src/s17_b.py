@@ -1,12 +1,12 @@
 # 第 17 期分镜 · 02 第一问（a1–a8）+ 03 第二问（b1–b9）
 def s_a1(cv, t, t0, t1):
-    m = WT('a1', '也就是说') - 0.1; slope(cv, t, 'a1', snow=0.2); lower(cv, fade(t, HIT['gate_a1'], m, 0.3, 0.2), '雪橇，是谁摆的？', '第一个问题', size=P(96, 112), grad=GOLDG, col=GOLD); low(cv, t, m + 0.2, '入口，在谁手里？', '也就是说', size=P(92, 108))
+    m = WT('a1', '也就是说') - 0.1; slope(cv, t, 'a1', snow=0.2); lower(cv, fade(t, HIT['gate_a1'], m, 0.3, 0.2), '雪橇，是谁摆的？', '第一个问题', size=P(96, 100), grad=GOLDG, col=GOLD, **sky(990)); low(cv, t, m + 0.2, '入口，在谁手里？', '也就是说', size=P(92, 100), **sky(990))
 
 
 def s_a2(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('a2', w) - 0.1 for w in ('苹果自己', '却能从', '因为手机', '雪橇摆在')]
     if t < m4: cut(cv, t, [(t0, 'ap_1', dict(z=(1.02, 1.08))), (m1, 'iphone_mw2', dict(z=(1.02, 1.12))), (m2, 'coins', {}), (m3, 'iphone1_b', dict(z=(1.02, 1.12)))], m4); low(cv, t, t0 + 0.2, '先看坡的主人', te=m1); low(cv, t, m1 + 0.05, '自己没有网页搜索', '苹果', te=m2); label(cv, '从搜索里，一年拿走', P(56, 96) - 12, P(1050, 620), P(44, 46), GOLD_HI, fade(t, m2 + 0.05, m3, 0.3, 0.2), 'sans_black', 'l', shadow=0.9); num(cv, P(56, 96), P(1186, 744), '200', '亿美元', fade(t, HIT['r200'] - 0.1, m3, 0.3, 0.2), P(150, 150), anchor='l', pre='大约'); low(cv, t, m3 + 0.05, '手机是它的'); return
-    slope(cv, 1e9, 'a1', snow=0.0); snowfall(cv, t, 0.2); lower(cv, on(t, m4 + 0.05), '它说了算', '雪橇摆在哪儿', size=P(120, 132), grad=GOLDG, col=GOLD)
+    slope(cv, 1e9, 'a1', snow=0.0); snowfall(cv, t, 0.2); lower(cv, on(t, m4 + 0.05), '它说了算', '雪橇摆在哪儿', size=P(120, 132), grad=GOLDG, col=GOLD, **sky(1040))
 
 
 def s_a3(cv, t, t0, t1):
@@ -17,12 +17,12 @@ def s_a3(cv, t, t0, t1):
 
 def s_a4(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('a4', w) - 0.1 for w in ('看看雅虎', '二零一四年', '雅虎为这个', '答应一年')]
-    if t < m1: slope(cv, t0, 'a6', at=0.0, snow=0.0); snowfall(cv, t, 0.2); low(cv, t, t0 + 0.2, '能不能把人留住？', '租来的位置'); return
+    if t < m1: slope(cv, t0, 'a6', at=0.0, snow=0.0); snowfall(cv, t, 0.2); low(cv, t, t0 + 0.2, '能不能把人留住？', '租来的位置', **sky(1100)); return
     if t < m2: shot(cv, t, 'yh_3', m1, m2, z=(1.02, 1.08)); low(cv, t, m1 + 0.05, '看看雅虎'); return
     if t < m3:
         bgshot(cv, t, pick('moz_1', 'moz_2', 'lap_home'), m2, t1, 0.12); a = on(t, m2, 0.25); w = P(430, 460); y0, y1 = P(600, 330), P(1080, 700); s0 = HIT['swap'] - 0.1; x = CX; card(cv, P(80, 380), y0, P(1000, 1540), y1, (0.06, 0.07, 0.10), 0.94 * a, ORANGE, r=30, w=3, glow=0.4); title(cv, '2014 年，火狐浏览器', a, WHITE, P(420, 220), P(66, 68)); label(cv, '默认的搜索', CX, y0 + P(110, 86), P(50, 48), MUTE, a, 'sans_bold')
         k0, k1 = xfade(t, s0 + 0.35, 0.5); y = y0 + P(280, 230); big(cv, '谷歌', CX, y, P(170, 170), a * k0, SKY); big(cv, '雅虎', CX, y, P(170, 170), a * k1, LAV); return
-    shot(cv, t, 'yh_2', m3, t1, z=(1.05, 1.14)); label(cv, '雅虎一年至少付', P(56, 96) - 12, P(1050, 620), P(44, 46), GOLD_HI, on(t, m3 + 0.1), 'sans_black', 'l', shadow=0.9); num(cv, P(56, 96), P(1186, 744), '3.75', '亿美元', on(t, HIT['n375'] - 0.35), P(150, 150), anchor='l')
+    shot(cv, t, 'yh_2', m3, t1, z=(1.05, 1.14)); _shade(cv, 0, P(985, 555), P(640, 760), P(1270, 830), 0.66 * on(t, m3 + 0.05)); label(cv, '雅虎一年至少付', P(56, 96) - 12, P(1050, 620), P(44, 46), GOLD_HI, on(t, m3 + 0.1), 'sans_black', 'l', shadow=0.9); num(cv, P(56, 96), P(1186, 744), '3.75', '亿美元', on(t, HIT['n375'] - 0.35), P(150, 150), anchor='l')
 
 
 def _yline(cv, t, a, k):
@@ -53,13 +53,13 @@ def s_a5(cv, t, t0, t1):
     if t < m2 or t >= m4:
         bgshot(cv, t, 'yh_2', t0, t1, 0.10); a = on(t, t0 if t < m4 else m4, 0.25); title(cv, '雅虎在火狐上的搜索份额', a, WHITE, P(360, 200), P(64, 66)); k = 0.18 + 0.30 * ease(lin(t, m1 - 1.6, m1 + 0.7)) if t < m2 else 0.62 + 0.38 * ease(lin(t, HIT['back'] - 0.3, HIT['gone'])); g, f = _yline(cv, t, a, k)
         label(cv, '约一成', g(2014.38) + P(4, 10), f(10) - 52, P(40, 42), WHITE, a * on(t, WT('a5', '从一成') - 0.1), 'sans_black'); z_ = pop(t, HIT['up30'] - 0.05); big(cv, '三成', g(2016.6), f(30) - 66, P(84, 84), a * z_[1], GOLD, GOLDG, scale=z_[0])
-        if t >= m4: label(cv, '又换回谷歌', g(P(2016.35, 2016.7)), f(P(19, 19)), P(54, 56), SKY, on(t, HIT['back'] - 0.2), 'sans_black'); label(cv, '多出来的，没了', CX, P(1262, 852) if VERT else 852, P(66, 60), PINK, on(t, HIT['gone'] - 0.5), 'sans_black') if VERT else label(cv, '没了', g(2018.5), f(20), 76, PINK, on(t, HIT['gone'] - 0.3), 'sans_black')
+        if t >= m4: label(cv, '又换回谷歌', g(P(2016.35, 2016.7)), f(P(19, 19)), P(54, 56), SKY, on(t, HIT['back'] - 0.2), 'sans_black'); label(cv, '多出来的，没了', CX, P(1262, 852) if VERT else 852, P(66, 60), PINK, on(t, HIT['gone'] - 0.5), 'sans_black') if VERT else label(cv, '没了', g(2018.95), f(26), 76, PINK, on(t, HIT['gone'] - 0.3), 'sans_black')
         source(cv, '曲线为示意；份额见判决书第 337–339 段', a); return
     bgshot(cv, t, 'sk_man', m2, m4, 0.14); a = on(t, m2, 0.25); n = 4 * ease(lin(t, m3, m3 + 2.2)); x0, y0, x1, y1 = P((210, 330, 870, 1160), (1080, 170, 1700, 870)); adpage(cv, t, x0, y0, x1, y1, a, n); side(cv, t, [('要把租金挣回来', m2 + 0.15, m3, WHITE), ('放了更多广告', m3 + 0.02, WT('a5', '用起来') - 0.05, GOLD), ('越来越不舒服', WT('a5', '用起来') + 0.3, m4 + 1, PINK)], x=P(CX, 600), size=P(80, 92))
 
 
 def s_a6(cv, t, t0, t1):
-    m1, m2 = WT('a6', '可雪橇') - 0.1, WT('a6', '人就跟着') - 0.1; slope(cv, t, 'a6', snow=0.15); low(cv, t, t0 + 0.4, '槽，也滑得不浅了', '三年下来', te=m1); low(cv, t, m1 + 0.1, '雪橇一挪走', te=m2); low(cv, t, m2 + 0.05, '人就跟着走了', grad=GOLDG, col=GOLD, size=P(100, 116))
+    m1, m2 = WT('a6', '可雪橇') - 0.1, WT('a6', '人就跟着') - 0.1; slope(cv, t, 'a6', snow=0.15); low(cv, t, t0 + 0.4, '槽，也滑得不浅了', '三年下来', te=m1, **sky(1100)); low(cv, t, m1 + 0.1, '雪橇一挪走', te=m2, **sky(1100)); low(cv, t, m2 + 0.05, '人就跟着走了', grad=GOLDG, col=GOLD, size=P(100, 100), **sky(1180))
 
 
 def s_a7(cv, t, t0, t1):
@@ -68,19 +68,19 @@ def s_a7(cv, t, t0, t1):
     if t < m4:
         bgshot(cv, t, 'of_top', m2, m4, 0.14); a = on(t, m2, 0.25); d = HIT['shut'] - 0.05; q = ease(lin(t, d, d + 0.5)); hh = P(330, 300); w = P(900, 1040); yc = P(720, 450); card(cv, CX - w / 2, yc - hh / 2, CX + w / 2, yc + hh / 2, mix((0.90, 0.93, 0.98), (0.11, 0.12, 0.15), q), a, None, r=40); k = on(t, WT('a7', 'Neeva') - 0.1); label(cv, 'Neeva', CX, yc - 34, P(150, 150), mix((0.16, 0.28, 0.62), (0.40, 0.42, 0.47), q), k, 'sans_black', shadow=0); label(cv, '一个没有广告的搜索引擎', CX, yc + P(92, 88), P(48, 46), mix((0.35, 0.40, 0.50), (0.36, 0.38, 0.42), q), on(t, WT('a7', '主打') - 0.1), 'sans_bold', shadow=0)
         z_ = pop(t, d); big(cv, '2023 年，关掉了', CX, P(1050, 730), P(104, 100), z_[1], PINK, scale=z_[0]); return
-    shot(cv, t, 'think', m4, t1, gain=0.34, cap=False); quote(cv, P(60, 230), P(500, 250), P(1020, 1690), P(['“做出一个搜索引擎，', '是一回事；', '说服普通人换过来，', '完全是另一回事。”'], ['“做出一个搜索引擎，是一回事；', '说服普通人换过来，完全是另一回事。”']), P(['It is one thing to build a search engine, and', 'an entirely different thing to convince', 'regular users of the need to switch…'], ['It is one thing to build a search engine, and an entirely', 'different thing to convince regular users of the need to switch…']), 'Neeva 创始人的告别信，2023 年 5 月', on(t, m4, 0.3), t, WT('a7', '做出一个') - 0.1, size=P(72, 70), esize=P(40, 42), hl=P((2, 3), (1,)))
+    bgshot(cv, t, 'of_top', m4, t1, 0.14); quote(cv, P(60, 230), P(500, 250), P(1020, 1690), P(['“做出一个搜索引擎，', '是一回事；', '说服普通人换过来，', '完全是另一回事。”'], ['“做出一个搜索引擎，是一回事；', '说服普通人换过来，完全是另一回事。”']), P(['It is one thing to build a search engine, and', 'an entirely different thing to convince', 'regular users of the need to switch…'], ['It is one thing to build a search engine, and an entirely', 'different thing to convince regular users of the need to switch…']), 'Neeva 创始人的告别信，2023 年 5 月', on(t, m4, 0.3), t, WT('a7', '做出一个') - 0.1, size=P(72, 70), esize=P(40, 42), hl=P((2, 3), (1,)))
 
 
 def s_a8(cv, t, t0, t1):
-    deep(cv, t); a = on(t, t0, 0.3); two(cv, t, a, (('key', P('自己的，还是租来的？', '入口，是自己的，还是租来的？'), WT('a8', '入口是自己') - 0.1), ('payments', P('付完租金，还剩多少？', '要是租来的，付完租金，还剩多少？'), WT('a8', '付完租金') - 0.1)), hd='第一问：雪橇，是谁摆的？', col=GOLD, size=P(66, 66))
+    deep(cv, t); a = on(t, t0, 0.3); two(cv, t, a, (('key', P('自己的，还是租来的？', '入口，是自己的，还是租来的？'), WT('a8', '入口是自己') - 0.1), ('payments', P('付完租金，还剩多少？', '要是租来的，付完租金，还剩多少？'), WT('a8', '付完租金') - 0.1)), hd='第一问：雪橇，是谁摆的？', col=GOLD, size=P(66, 58))
 
 
 # ───────────────── 03 把雪橇挪开，人还来不来 ─────────────────
 def s_b1(cv, t, t0, t1):
     m1, m2, m3 = [WT('b1', w) - 0.1 for w in ('入口能证明', '证明不了', '想知道答案')]
-    if t < m1: slope(cv, t, 'b1', snow=0.15); lower(cv, on(t, HIT['gate_b1']), '人还来不来？', '第二个问题：把雪橇挪开', size=P(112, 124), grad=GOLDG, col=GOLD); return
+    if t < m1: slope(cv, t, 'b1', snow=0.15); lower(cv, on(t, HIT['gate_b1']), '人还来不来？', '第二个问题：把雪橇挪开', size=P(112, 110), grad=GOLDG, col=GOLD, **sky(1100)); return
     if t < m3: cut(cv, t, [(m1, 'station', dict(off=2)), (m2, 'hall', {})], m3); low(cv, t, m1 + 0.05, '有人路过', '入口能证明', te=m2); low(cv, t, m2 + 0.05, '有人想来', '入口证明不了', col=PINK); return
-    bgshot(cv, t, 'feet', m3, t1, 0.12); a = on(t, m3, 0.25); y = P(700, 440); C_ = P(5, 10); q = ease(lin(t, WT('b1', '看看还剩') - 0.3, WT('b1', '看看还剩') + 0.7)); dx, dy = P((180, 190), (150, 190)); x0 = CX - (C_ - 1) * dx / 2; title(cv, '把默认拿走，看看还剩多少人', a, WHITE, P(440, 230), P(66, 72)); folks(cv, x0, y, C_, 10, dx, dy, P(140, 130), a, lambda i: (mix(SKY, (GDIM if (i * 7) % 10 > 5 else GOLD), q), 1)) if not VERT else folks(cv, x0, y, C_, 10, dx, dy, 140, a, lambda i: (mix(SKY, (GDIM if (i * 7) % 10 > 5 else GOLD), q), 1)); label(cv, '？', CX, P(1130, 700), P(150, 150), GOLD, q, 'sans_black')
+    bgshot(cv, t, 'hall', m3, t1, 0.12); a = on(t, m3, 0.25); y = P(700, 440); C_ = P(5, 10); q = ease(lin(t, WT('b1', '看看还剩') - 0.3, WT('b1', '看看还剩') + 0.7)); dx, dy = P((180, 190), (150, 190)); x0 = CX - (C_ - 1) * dx / 2; title(cv, '把默认拿走，看看还剩多少人', a, WHITE, P(440, 230), P(66, 72)); folks(cv, x0, y, C_, 10, dx, dy, P(140, 130), a, lambda i: (mix(SKY, (GDIM if (i * 7) % 10 > 5 else GOLD), q), 1)) if not VERT else folks(cv, x0, y, C_, 10, dx, dy, 140, a, lambda i: (mix(SKY, (GDIM if (i * 7) % 10 > 5 else GOLD), q), 1)); label(cv, '？', CX, P(1130, 700), P(150, 150), GOLD, q, 'sans_black')
 
 
 def s_b2(cv, t, t0, t1):
@@ -95,7 +95,10 @@ def s_b2(cv, t, t0, t1):
             if i == 6: return mix(SKY, mix(SKY, INK, 0.45), u), 0.95
             return SKY, 1.0
         hotbar(cv, X, Y0_, Y1_, w, 10, a, cf); xt = P(735, 1180); k0 = on(t, WT('b2', '从八九成') - 0.1); label(cv, '默认是谷歌时', xt, P(560, 370), P(44, 46), MUTE, k0, 'sans_bold'); big(cv, '八九成', xt, P(660, 456), P(100, 104), k0, WHITE); label(cv, '默认变成雅虎后', xt, P(840, 590), P(44, 46), MUTE, on(t, d), 'sans_bold'); big(cv, '六七成', xt, P(940, 676), P(100, 104), on(t, d), GOLD, GOLDG); label(cv, '默认，真的有用', xt, P(1120, 800), P(56, 58), PINK, on(t, WT('b2', '说明默认') - 0.1), 'sans_black'); source(cv, '美国联邦法院判决书第 338 段', a); return
-    slope(cv, t, 'b2', snow=0.15); low(cv, t, m4 + 0.1, '还是回到了谷歌', '大多数的搜索', te=m5); low(cv, t, m5 + 0.1, '是它自己挣来的', '这一部分', grad=GOLDG, col=GOLD, size=P(92, 112))
+    slope(cv, t, 'b2', snow=0.15)
+    if P(True, False): low(cv, t, m4 + 0.1, '还是回到了谷歌', '大多数的搜索', te=m5, **sky()); low(cv, t, m5 + 0.1, '是它自己挣来的', '这一部分', grad=GOLDG, col=GOLD, size=92, **sky()); return
+    for ls, kc, ts, te, kw in ((('还是回到了', '谷歌那里'), '大多数的搜索', m4 + 0.1, m5, {}), (('是它自己', '挣来的'), '这一部分', m5 + 0.1, None, dict(grad=GOLDG, col=GOLD, size=100))):      # 横版：人在左边和中间走，字放右边两行
+        low(cv, t, ts, ls[0], kc, te=te, y=560, dx=1340, **kw); low(cv, t, ts, ls[1], te=te, y=560 + 1.2 * kw.get('size', 84), dx=1340, **kw)
 
 
 def ratio(cv, y, s1, c1, n, s2, c2, a, k, x0=None, x1=None, tag='', sz=None):
@@ -131,7 +134,7 @@ def s_b5(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('b5', w) - 0.1 for w in ('默认，有用', '换起来越', '可它留得住', '留不住的')]
     if t < m3:
         shot(cv, t, 'feet', t0, m3, off=6, gain=0.42, cap=False); label(cv, '默认，到底有没有用？', CX, P(560, 340), P(66, 66), MUTE, on(t, t0 + 0.2), 'sans_black'); z_ = pop(t, HIT['yes'] - 0.1); big(cv, '有用', CX, P(760, 530), P(220, 230), z_[1], GOLD, GOLDG, scale=z_[0]); k = on(t, m2); label(cv, P('换起来越麻烦，', '换起来越麻烦，留住的人就越多'), CX, P(990, 750), P(74, 74), WHITE, k, 'sans_black'); label(cv, '留住的人就越多', CX, 1090, 74, WHITE, k, 'sans_black') if VERT else None; return
-    slope(cv, t, 'b5', snow=0.15); low(cv, t, m3 + 0.1, '觉得差不多就行的人', '留得住的', te=m4, col=(0.80, 0.84, 0.90)); low(cv, t, m4 + 0.1, '非它不可的人', '留不住的', grad=GOLDG, col=GOLD, size=P(104, 120))
+    slope(cv, t, 'b5', snow=0.15); low(cv, t, m3 + 0.1, '觉得差不多就行的人', '留得住的', te=m4, col=(0.80, 0.84, 0.90), **sky()); low(cv, t, m4 + 0.1, '非它不可的人', '留不住的', grad=GOLDG, col=GOLD, size=P(104, 100), **sky(1030, 800))
 
 
 def s_b6(cv, t, t0, t1):
@@ -147,7 +150,7 @@ def s_b6(cv, t, t0, t1):
 def s_b7(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = [WT('b7', w) - 0.1 for w in ('每人拿', '先改用', '再重新选', '在真的换', '有三分之一', '原来有些人')]
     if t < m4:
-        shot(cv, t, 'lap_home', t0, m4, gain=0.36, cap=False); a = on(t, t0, 0.3); it = (('payments', '每人拿 10 美元', m1, GOLD), ('calendar_month', '先用两个星期必应', m2, TEAL), ('how_to_reg', '再重新选一次', m3, SKY)); title(cv, '另一组人', a, WHITE, P(400, 200), P(76, 76)); rows3(cv, t, it, y0=P(620, 370), size=P(68, 66)); return
+        shot(cv, t, 'lap_home', t0, m4, gain=0.36, cap=False); a = on(t, t0, 0.3); it = (('payments', '每人拿 10 美元', m1, GOLD), ('calendar_month', '先用两个星期必应', m2, TEAL), ('how_to_reg', '再重新选一次', m3 - 0.45, SKY)); title(cv, '另一组人', a, WHITE, P(400, 200), P(76, 76)); rows3(cv, t, it, y0=P(620, 370), size=P(68, 66)); return
     if t < m6:
         deep(cv, t); a = on(t, m4, 0.25); u = on(t, HIT['third'] - 0.1); title(cv, '真的换过去的人里', a, WHITE, P(420, 220), P(70, 72)); dx = P(300, 360); y = P(740, 470)
         for i in range(3): icon(cv, 'person', CX + (i - 1) * dx, y, P(300, 330), mix(mix(SKY, TEAL, 0.4), TEAL if i == 0 else SKY, u), a); label(cv, '留在必应' if i == 0 else '换回谷歌', CX + (i - 1) * dx, y + P(210, 218), P(52, 56), TEAL if i == 0 else SKY, u, 'sans_black')
@@ -171,4 +174,4 @@ def s_b8(cv, t, t0, t1):
 def s_b9(cv, t, t0, t1):
     m = WT('b9', '要看默认') - 0.1
     if t < m: shot(cv, t, 'station', t0, m, off=4, gain=0.85); low(cv, t, t0 + 0.6, '多少人天天用', '别只看'); return
-    deep(cv, t); a = on(t, m, 0.3); two(cv, t, a, (('undo', P('多少人自己找回来？', '默认拿走以后，多少人自己找回来？'), WT('b9', '有多少人自己') - 0.1), ('thumb_up', P('试过别家，还留下？', '真的试过别家，还有多少人留下？'), WT('b9', '真的试过') - 0.1)), hd=P('第二问：雪橇挪开，还来吗？', '第二问：把雪橇挪开，人还来不来？'), col=SKY, size=P(68, 66))
+    deep(cv, t); a = on(t, m, 0.3); two(cv, t, a, (('undo', P('多少人自己找回来？', '默认拿走以后，多少人自己找回来？'), WT('b9', '有多少人自己') - 0.1), ('thumb_up', P('试过别家，还留下？', '真的试过别家，还有多少人留下？'), WT('b9', '真的试过') - 0.1)), hd=P('第二问：雪橇挪开，还来吗？', '第二问：把雪橇挪开，人还来不来？'), col=SKY, size=P(68, 60))

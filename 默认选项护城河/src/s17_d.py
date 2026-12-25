@@ -22,7 +22,7 @@ def s_f2(cv, t, t0, t1):
 
 def s_f3(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('f3', w) - 0.1 for w in ('三位美国', '银行卡换新', '退订会员', '按他们的')]; mf = WT('f3', '因为有人忘') - 0.1
-    if t < m2: cut(cv, t, [(t0, 'penny', {}), (m1, 'cardph', {})], m2); low(cv, t, HIT['w2'] - 0.1, '赚的，是人忘了退的钱', '第二种', te=m1); wchip(cv, 1, '靠人忘了退', on(t, m1)); low(cv, t, m1 + 0.05, '查过银行卡的数据', '三位美国经济学家'); return
+    if t < m2: cut(cv, t, [(t0, 'penny', {'off': 2.3}), (m1, 'cardph', {})], m2); low(cv, t, HIT['w2'] - 0.1, '赚的，是人忘了退的钱', '第二种', te=m1); wchip(cv, 1, '靠人忘了退', on(t, m1)); low(cv, t, m1 + 0.05, '查过银行卡的数据', '三位美国经济学家'); return
     if t < m4:
         bgshot(cv, t, 'cardph', m2, m4, 0.13); a = on(t, m2, 0.25); wchip(cv, 1, '靠人忘了退', 1.0); title(cv, '每个月，有多少人退订', a, WHITE, P(410, 300), P(62, 60)); n = 13; X0, X1, yb = P(90, 400), P(990, 1520), P(1100, 780); dx = (X1 - X0) / n; j = 6; hs = [0.20, 0.17, 0.19, 0.16, 0.18, 0.17, 0.92, 0.36, 0.24, 0.19, 0.17, 0.18, 0.16]; hm = P(520, 380); g = lin(t, m2 + 0.05, m2 + 1.0) * n
         for i in range(n):
@@ -49,7 +49,7 @@ def s_f4(cv, t, t0, t1):
 
 def s_f5(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = [WT('f5', w) - 0.1 for w in ('以前，', '往后，', '你说一句话', '它直接', '或者替你')]
-    if t < m1: slope(cv, t, 'f5', snow=0.35); low(cv, t, HIT['w3'] - 0.1, '替你选的，换了人', '第三种', grad=GOLDG, col=GOLD, size=P(92, 108)); return
+    if t < m1: slope(cv, t, 'f5', snow=0.35); low(cv, t, HIT['w3'] - 0.1, '替你选的，换了人', '第三种', grad=GOLDG, col=GOLD, size=P(92, 92), **sky(1030, 800)); return
     if t < m2: cut(cv, t, [(m1, 'ph_blue', {}), (WT('f5', '是浏览器') - 0.08, 'lap_home', {})], m2); wchip(cv, 2, '换了人来选', on(t, m1)); low(cv, t, m1 + 0.1, '是手机', '以前，替你摆雪橇的', te=WT('f5', '是浏览器') - 0.1); low(cv, t, WT('f5', '是浏览器') - 0.05, '是浏览器', '以前，替你摆雪橇的'); return
     bgshot(cv, t, 'ph_blue', m2, t1, 0.14); wchip(cv, 2, '换了人来选', 1.0) if not VERT else None; r = phone(cv, PHX, PHY, PHH, 1.0, (0.07, 0.08, 0.11)); x0, y0, x1, y1, s = r; w = x1 - x0; g = _e.GMASK; _e.GMASK = None; cx, cy = x0 + w / 2, y1 - 150 * s
     for j in range(3): L = layer(); circle(L, (cx, cy), (54 + j * 22 + 8 * math.sin(t * 5 + j)) * s, 4); stroke_layer(cv, L, LAV, 0.7 - 0.2 * j, glow=0.6)
@@ -66,7 +66,7 @@ def s_f6(cv, t, t0, t1):
     if t < m[4]:
         shot(cv, t, 'gplex_hq', m[3], m[4], gain=0.42, cap=False, z=(1.02, 1.08)); a = on(t, m[3], 0.3); title(cv, '谷歌当天回应', a, SKY, P(420, 230), P(72, 74)); rows3(cv, t, (('trending_up', '搜索的总量，还在增长', WT('f6', '搜索的总量') - 0.1, SKY), ('smartphone', '来自苹果设备的，也在增长', WT('f6', '来自苹果') - 0.1, SKY)), P(640, 430), P(260, 220), P(200, 170), P(60, 350), P(1020, 1570), P(62, 68)); return
     bgshot(cv, t, 'gplex_hq', m[4], t1, 0.10); a = on(t, m[4], 0.25); title(cv, '谷歌的搜索收入', a, WHITE, P(370, 200), P(66, 68)); q = ease(lin(t, m[5] - 0.2, HIT['p12b'])); bars(cv, [(565.7, '566 亿', '2025 三季度', (0.42, 0.50, 0.64), ease(lin(t, m[4] + 0.2, m[4] + 0.9))), (633.5, '634 亿', '2026 三季度', GOLD, ease(lin(t, WT('f6', '谷歌的搜索') - 0.1, WT('f6', '谷歌的搜索') + 0.7)))], P(120, 380), P(960, 1200), P(1150, 790), P(520, 400), 633.5, a, size=P(76, 72), lsize=P(46, 44)); z_ = pop(t, HIT['p12b'] - 0.05)
-    if VERT: big(cv, '+12%', CX, 506, 96, z_[1], GOLD, GOLDG, scale=z_[0])
+    if VERT: big(cv, '+12%', CX, 470, 88, z_[1], GOLD, GOLDG, scale=z_[0])
     else: label(cv, '比上一年同期', 1480, 440, 50, WHITE, on(t, WT('f6', '比上一年') - 0.1), 'sans_bold'); big(cv, '+12%', 1480, 570, 170, z_[1], GOLD, GOLDG, scale=z_[0])
     source(cv, 'Alphabet 2026 年第三季度业绩；美元', a)
 
@@ -106,7 +106,7 @@ def s_v1(cv, t, t0, t1):
 # ───────────────── 08 答案 ─────────────────
 def s_z1(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = [WT('z1', w) - 0.1 for w in ('三个问题', '这面坡上', '在火狐上', '上一场', '这一场')]
-    if t < m1: shot(cv, t, 'ph_bed', t0, m1, off=0.6, z=(1.04, 1.1)); low(cv, t, t0 + 0.3, '回到那部苹果手机', '开头'); return
+    if t < m1: shot(cv, t, 'ph_bed', t0, m1, off=0.6, z=(1.04, 1.1), c0=P((0.80, 0.5), (0.5, 0.5))); low(cv, t, t0 + 0.3, '回到那部苹果手机', '开头'); return
     deep(cv, t); a = on(t, m1, 0.25); q = on(t, HIT['noans'] - 0.2); snowfall(cv, t, 0.15 + 0.85 * on(t, m5, 0.6), 0.5); title(cv, '三个问题，谷歌答得怎么样？', a, WHITE, P(330, 190), P(64, 68)); IT = (('雪橇，是谁摆的？', '在苹果这面坡上，是租来的', m2, QCOL[0]), ('把雪橇挪开，还来吗？', '在火狐上，大多数搜索回来了', m3, QCOL[1]), ('上一场大雪', '走过来了', m4, QCOL[2]), ('这一场雪', '还没有答案', m5, LAV)); x0, x1 = P(60, 380), P(1020, 1540); h, g = P(180, 150), P(206, 168); y0 = P(420, 262)
     for i, (s, r_, ts, c) in enumerate(IT):
         y = y0 + i * g; k = on(t, ts); tr = [WT('z1', w) - 0.1 for w in ('是它租来的', '大多数的搜索', '它走过来了', '还没有答案')][i]; kr = on(t, tr); card(cv, x0, y, x1, y + h, mix((0.05, 0.06, 0.085), mix(c, INK, 0.85), k), 0.93 * a, mix(LINE, c, k), r=22, w=3, glow=0.4 * k); label(cv, s, x0 + 40, y + P(52, 40), P(44, 38), mix(MUTE, c, k), a, 'sans_bold', 'l'); label(cv, r_, x0 + 40, y + P(122, 102), P(64, 58), WHITE if i < 3 else LAV, kr, 'sans_black', 'l')
@@ -120,7 +120,7 @@ def s_z2(cv, t, t0, t1):
     for i in range(N_):
         x, y = xy[i, 0] * W, P(180, 90) + xy[i, 1] * P(1130, 760); d = math.hypot((x - cx) / W, (y - cy) / H * P(1.6, 0.6)); k = clamp((R - d) * 6) * (u > 0)
         if k > 0.02: circle(L, (x, y), 2.2 + 3.4 * xy[i, 2], v=k * (0.45 + 0.55 * abs(math.sin(t * 1.5 + i))), fill=True)
-    circle(L, (cx, cy), 13 + 2 * math.sin(t * 4), v=a1, fill=True); stroke_layer(cv, L, LAMP, 1.0, glow=1.0); _e.GMASK = g; label(cv, '一个人的一秒钟', CX, P(900, 610), P(68, 72), WHITE, fade(t, m2 + 0.1, m3 - 0.05, 0.3, 0.25), 'sans_black'); label(cv, '不值什么钱', CX, P(1000, 710), P(68, 72), MUTE, fade(t, WT('z2', '不值什么') - 0.1, m3 - 0.05, 0.3, 0.25), 'sans_black'); f = fade(t, m3 + 0.1, m4 - 0.05, 0.3, 0.25); e = on(t, m4 + 0.2)
+    circle(L, (cx, cy), 13 + 2 * math.sin(t * 4), v=a1 * (1 - on(t, m3 - 0.05, 0.4)), fill=True); stroke_layer(cv, L, LAMP, 1.0, glow=1.0); _e.GMASK = g; label(cv, '一个人的一秒钟', CX, P(900, 610), P(68, 72), WHITE, fade(t, m2 + 0.1, m3 - 0.05, 0.3, 0.25), 'sans_black'); label(cv, '不值什么钱', CX, P(1000, 710), P(68, 72), MUTE, fade(t, WT('z2', '不值什么') - 0.1, m3 - 0.05, 0.3, 0.25), 'sans_black'); f = fade(t, m3 + 0.1, m4 - 0.05, 0.3, 0.25); e = on(t, m4 + 0.2)
     if max(f, e) > 0: _shade(cv, CX - P(480, 700), P(560, 340), CX + P(480, 700), P(860, 580), 0.75 * max(f, e))
     label(cv, '那么多人，每天省下一秒', CX, P(710, 460), P(72, 84), WHITE, f, 'sans_black'); label(cv, '加在一起，就值', CX, P(620, 380), P(60, 60), WHITE, e, 'sans_black'); big(cv, '两百多亿美元', CX, P(760, 510), P(128, 150), on(t, HIT['n200b'] - 0.25), GOLD, GOLDG)
 
@@ -141,6 +141,6 @@ def s_z4(cv, t, t0, t1):
 def s_z5(cv, t, t0, t1):
     m = [WT('z5', w) - 0.1 for w in ('默认，', '习惯，', '想要，')]; slope(cv, t, 'z4', snow=0.35, shade=0.45); L3 = (('默认，让人第一次用你', WHITE, 0), ('习惯，让人一直用你', WHITE, 0), ('想要，才让人回来找你', GOLD, 1))
     if VERT: x, ys, sz = CX, (240 + 60, 420, 560), 76
-    else: x, ys, sz = 1370, (300, 440, 600), 76
+    else: x, ys, sz = 480, (530, 655, 795), 76
     for (s, c, g), y, ts in zip(L3, ys, m):
         k = on(t, ts); w = text_w(s, 'sans_black', sz + 10 * g); _shade(cv, x - w / 2 - 30, y - 60, x + w / 2 + 30, y + 60, 0.42 * k); (big(cv, s, x, y, sz + 10 * g, k, GOLD, GOLDG) if g else label(cv, s, x, y, sz, c, k, 'sans_black'))

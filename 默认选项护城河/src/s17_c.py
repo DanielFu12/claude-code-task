@@ -39,7 +39,7 @@ def s_c4(cv, t, t0, t1):
         for x, z, kk in ((0.0, '2003', a), (0.417, '2008', a), ((xc - X0) / (X1 - X0), '2012 年', z_[1])): label(cv, z, X0 + (X1 - X0) * x, Y1_ + P(56, 46), P(46, 44), WHITE if '年' in z else MUTE, kk, 'sans_black')
         source(cv, '曲线为示意；交叉时间据 StatCounter', a); return
     if t < m3:
-        shot(cv, t, 'tv_old', m1, m3, gain=1.0 - 0.75 * ease(lin(t, HIT['end'], HIT['end'] + 0.6)), off=0.2, z=(1.05, 1.16)); low(cv, t, m1 + 0.1, '正式停止支持 IE', '2022 年，微软', te=m2); low(cv, t, m2 + 0.1, '占到过 95% 的默认', te=HIT['end'] - 0.15); low(cv, t, HIT['end'] - 0.1, '走到了头', size=P(116, 132), col=PINK); return
+        shot(cv, t, 'tv_old', m1, m3, gain=1.0 - 0.75 * ease(lin(t, HIT['end'], HIT['end'] + 0.6)), off=0.0, z=(1.05, 1.16)); low(cv, t, m1 + 0.1, '正式停止支持 IE', '2022 年，微软', te=m2); low(cv, t, m2 + 0.1, '占到过 95% 的默认', te=HIT['end'] - 0.15); low(cv, t, HIT['end'] - 0.1, '走到了头', size=P(116, 132), col=PINK); return
     if t < m4: shot(cv, t, 'sn_mtn', m3, m4); low(cv, t, m3 + 0.1, '原因，不止一个'); return
     zoomst(cv, t, 'p3', m4, t1, z=(1.0, 1.07), snow=0.45); low(cv, t, m4 + 0.1, '雪橇，一直在它手里', '老坡上', te=me); low(cv, t, me + 0.08, '人，却没有留下来', '老坡上', grad=GOLDG, col=GOLD, size=P(92, 108))
 
@@ -53,13 +53,13 @@ def s_c5(cv, t, t0, t1):
 def s_c6(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('c6', w) - 0.1 for w in ('大雪还没有', '只有雪橇', '东西再好', '两样都有')]; m1 -= 0.05
     if t < m1: shot(cv, t, 'sn_treev' if VERT else 'sn_fly', t0, m1); snowfall(cv, t, 0.3); low(cv, t, t0 + 0.15, '它做对了两件事'); return
-    if t < m2: slope(cv, t, 'c6', snow=0.3); low(cv, t, m1 + 0.1, '先把雪橇摆好', '大雪还没来，先到新坡上', te=WT('c6', '人坐上去') - 0.1); low(cv, t, WT('c6', '东西也确实') - 0.1, '东西，也确实好用', '坐上去一试'); return
+    if t < m2: slope(cv, t, 'c6', snow=0.3); low(cv, t, m1 + 0.1, '先把雪橇摆好', '大雪还没来，先到新坡上', te=WT('c6', '人坐上去') - 0.1, **sky()); low(cv, t, WT('c6', '东西也确实') - 0.1, '东西，也确实好用', '坐上去一试', **sky()); return
     if t < m4:
         deep(cv, t); snowfall(cv, t, 0.25, 0.4); k1, k2 = on(t, m2 + 0.05), on(t, m3 + 0.05); B = P([(70, 380, 1010, 740), (70, 830, 1010, 1190)], [(120, 270, 930, 780), (990, 270, 1800, 780)])
         for (x0, y0, x1, y1), s1, s2, r_, c, k, ts in zip(B, ('有雪橇', '没有雪橇'), ('东西不好用', '东西好用'), ('人会走', '人碰不到'), (SKY, TEAL), (k1, k2), (WT('c6', '人会走') - 0.1, WT('c6', '人又碰不到') - 0.1)):
             card(cv, x0, y0, x1, y1, mix(c, INK, 0.86), 0.94 * k, c, r=28, w=3, glow=0.4); xm = (x0 + x1) / 2; label(cv, s1 + '，' + s2, xm, y0 + P(120, 150), P(72, 72), WHITE, k, 'sans_black'); z_ = pop(t, ts); big(cv, r_, xm, y0 + P(252, 350), P(110, 124), z_[1], PINK, scale=z_[0])
         return
-    slope(cv, t, 'c6b', snow=0.35); low(cv, t, m4 + 0.1, '两样都有', te=WT('c6', '新的印子') - 0.1, size=P(100, 116)); low(cv, t, WT('c6', '新的印子') - 0.05, '新印子，又从它那里开始', size=P(76, 88), grad=GOLDG, col=GOLD)
+    slope(cv, t, 'c6b', snow=0.35); low(cv, t, m4 + 0.1, '两样都有', te=WT('c6', '新的印子') - 0.1, size=P(100, 116), **sky()); low(cv, t, WT('c6', '新的印子') - 0.05, '新印子，又从它那里开始', size=P(76, 70), grad=GOLDG, col=GOLD, **sky())
 
 
 def s_c7(cv, t, t0, t1):
@@ -118,8 +118,10 @@ def s_g4(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('g4', w) - 0.1 for w in ('老板没有续租', '电梯口，换成', '新店开门', '走过来的')]; mb = WT('g4', '把店搬到') - 0.1
     if t < m1: shot(cv, t, 'cf_espv' if VERT else 'cf_tamp', t0, m1); qchip(cv, t, 1, HIT['gq_g4'], m1 + 1); return
     if t < mb: shot(cv, t, 'moving', m1, mb, off=1.0); low(cv, t, m1 + 0.1, '老板没有续租'); return
-    bgshot(cv, t, 'walk_n', mb, t1, 0.06); a = on(t, mb, 0.3); bl, st, sh = gmap(cv, t, a, 0, 0); k = on(t, mb + 0.2, 0.5); k2 = on(t, m2); u = ease(lin(t, m4 - 0.3, HIT['n30'] + 0.5)); kc = on(t, m3, 0.5)
-    card(cv, *sh, mix(GOLD, INK, 0.84), 0.95 * k, GOLD, r=20, w=4, glow=0.5); icon(cv, 'storefront', sh[0] + 76, sh[1] + 66, 78, GOLD, k); label(cv, '他的新店', sh[0] + 130 - 18, sh[1] + 66, P(52, 54), WHITE, k, 'sans_black', 'l')
+    bgshot(cv, t, 'walk_n', mb, t1, 0.06); a = on(t, mb, 0.3); bl, st, sh = gmap(cv, t, a, 0, 0); k = on(t, mb + 1.0, 0.4); k2 = on(t, m2); u = ease(lin(t, m4 - 0.3, HIT['n30'] + 0.5)); kc = on(t, m3, 0.5)
+    card(cv, *sh, mix(GOLD, INK, 0.84), 0.95 * k, GOLD, r=20, w=4, glow=0.5); mu = ease(lin(t, mb + 0.45, mb + 1.35)); xs, ys = P((CX, 520), (550, 500)); xe, ye = sh[0] + 76, sh[1] + 66; xi, yi = xs + (xe - xs) * mu, ys + (ye - ys) * mu - P(0, 90) * math.sin(math.pi * mu); icon(cv, 'storefront', xi, yi, P(170, 180) + (78 - P(170, 180)) * mu, GOLD, a); label(cv, '他的店', xs, ys + P(130, 140), P(52, 54), GOLD, a * (1 - ease(lin(t, mb + 0.35, mb + 0.6))), 'sans_black')
+    kp = lin(t, WT('g4', '要多走') - 0.1, WT('g4', '要多走') + 0.9); pa = P(bez((CX, 640), (CX, 860), (790, 940), 24), bez((900, 640), (1150, 700), (1320, 500), 24)); path(cv, pa, GOLD, on(t, WT('g4', '要多走') - 0.1) * (1 - ease(lin(t, m3 - 0.4, m3))), kp, 7, 0.9, dash=22)
+    label(cv, '他的新店', sh[0] + 130 - 18, sh[1] + 66, P(52, 54), WHITE, k, 'sans_black', 'l')
     ox, oy = P((800, 352), (780, 242)); label(cv, '另一家咖啡店', bl[2] - 36, bl[1] + 52, P(42, 42), TEAL, k2, 'sans_black', 'r')
     label(cv, '街对面，多走三分钟', *P((300, 1020), (1580, 300)), P(44, 48), GOLD, on(t, WT('g4', '要多走') - 0.1), 'sans_black') if not VERT else [label(cv, z, 300, 1010 + i * 70, 50, GOLD, on(t, WT('g4', '要多走') - 0.1), 'sans_black') for i, z in enumerate(('街对面，', '多走三分钟'))]
     C_, dx, dy = P((20, 46, 58), (20, 44, 92)); xa, ya = P((CX - 9.5 * 46, 440), (550 - 9.5 * 44, 340)); go = [i for i in range(100) if (i * 37 + 11) % 100 < 30]; rk = {i: j for j, i in enumerate(go)}; s = P(46, 48)

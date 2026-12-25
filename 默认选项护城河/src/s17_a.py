@@ -22,7 +22,7 @@ def side(cv, t, items, x=None, y=None, size=None):
 
 def s_o1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = [WT('o1', w) - 0.1 for w in ('打开自带', '在地址栏', '出来的', '你没有选过', '是手机替你', '这就叫')]
-    if t < m1: shot(cv, t, 'ph_bed', t0, m1, z=(1.02, 1.10), off=0.6); low(cv, t, t0 + 0.5, '拿起一部苹果手机', '在美国'); return
+    if t < m1: shot(cv, t, 'ph_bed', t0, m1, z=(1.02, 1.10), off=0.6, c0=P((0.80, 0.5), (0.5, 0.5))); low(cv, t, t0 + 0.5, '拿起一部苹果手机', '在美国'); return
     bgshot(cv, t, 'ph_bed', m1, t1, 0.17); D = HIT['def']; q = on(t, D - 0.25, 0.4); r = phone(cv, PHX, PHY, PHH); srch(cv, r, t, (m2 + 0.15, m3 - 0.35), m3 + 0.05)
     side(cv, t, [('自带的浏览器', m1 + 0.2, m2, WHITE), ('输几个字', m2 + 0.02, m3, WHITE), ('出来的，是谷歌', m3 + 0.05, m4, SKY), ('你没有选过它', m4 + 0.02, m5, WHITE), ('手机替你设好了', m5 + 0.02, D - 0.35, WHITE)])
     if q > 0: z_ = pop(t, D - 0.06); big(cv, '默认选项', P(CX, 640), P(1280, 500), P(132, 168), z_[1], GOLD, GOLDG, scale=z_[0])
@@ -64,12 +64,12 @@ def s_o3(cv, t, t0, t1):
         bgshot(cv, t, 'ph_blue', t0, m4, 0.16); r = phone(cv, PHX, PHY, PHH); setpage(cv, r, t, (m1 + 0.75, m2 + 0.85))
         side(cv, t, [('这个设置，谁都能改', t0 + 0.4, m1, WHITE), ('打开设置，点几下', m1 + 0.02, WT('o3', '就换掉了') - 0.1, WHITE), ('就换掉了', WT('o3', '就换掉了') - 0.05, m3, GOLD), ('一分钱也不花', m3 + 0.02, m4 + 1, GOLD)], size=P(76, 84)); return
     if t < m5: shot(cv, t, 'g_logo1', m4, m5, z=(1.04, 1.12)); low(cv, t, HIT['why'] - 0.15, '还肯花这么多钱？', '那谷歌为什么'); return
-    bgshot(cv, t, 'g_logo1', m5, t1, 0.12); a = on(t, m5, 0.25); d = HIT['n68']; q = WT('o3', '要是苹果') - 0.1; title(cv, '谷歌在苹果手机上的搜索量', a, WHITE, P(340, 190), P(60, 60)); ks = on(t, q); f = lin(t, d - 0.15, d + 0.75)
+    bgshot(cv, t, 'g_logo1', m5, t1, 0.12); a = on(t, m5, 0.25); d = HIT['n68']; q = WT('o3', '要是苹果') - 0.1; title(cv, '谷歌在苹果手机上的搜索量', a, WHITE, P(340, 190), P(60, 60)); ks = on(t, q); f = lin(t, d - 1.5, d + 0.1)
     X, Y0_, Y1_, w = P(300, 640), P(440, 280), P(1190, 830), P(320, 300)
     def cf(i):       # 十格：上面六格掉光，再两格是“六到八成”的不确定部分
         if i < 2: return GOLD, 1.0
         k = ease(clamp(f * 2.2 - (9 - i) * 0.14)); return (mix(GOLD, (0.30, 0.33, 0.39), k) if i >= 4 else mix(GOLD, (0.56, 0.50, 0.36), k)), 1.0 - 0.55 * k * (i >= 4)
-    hotbar(cv, X, Y0_, Y1_, w, 10, a, cf); label(cv, '默认换成别人以后', P(735, 1130), P(560, 380), P(50, 56), WHITE, ks, 'sans_black'); z_ = pop(t, d - 0.05); label(cv, '少掉', P(735, 1130), P(700, 500), P(64, 66), WHITE, z_[1], 'sans_black'); big(cv, '六到八成', P(735, 1130), P(830, 636), P(118, 150), z_[1], PINK, scale=z_[0]); source(cv, '谷歌 2020 年内部测算；见判决书第 72、75 段', a)
+    hotbar(cv, X, Y0_, Y1_, w, 10, a, cf); label(cv, '默认换成别人以后', P(735, 1130), P(560, 380), P(50, 56), WHITE, ks, 'sans_black'); z_ = pop(t, d - 0.15); label(cv, '少掉', P(735, 1130), P(700, 500), P(64, 66), WHITE, on(t, WT('o3', '会少掉') - 0.15), 'sans_black'); big(cv, '六到八成', P(735, 1130), P(830, 636), P(118, 150), z_[1], PINK, scale=z_[0]); source(cv, '谷歌 2020 年内部测算；见判决书第 72、75 段', a)
 
 
 def s_o4(cv, t, t0, t1):
@@ -92,7 +92,7 @@ def s_o4(cv, t, t0, t1):
 def s_o5(cv, t, t0, t1):
     U = HIT['use']; B = P([(40, 240, 1040, 770), (40, 800, 1040, 1330)], [(60, 160, 945, 860), (975, 160, 1860, 860)]); qa = fade(t, t0, U - 0.35, 0.25, 0.25); q = on(t, U - 0.1, 0.35); dm = 1 - 0.95 * ease(lin(t, U - 0.55, U - 0.15)); deep(cv, t)
     for i, ((x0, y0, x1, y1), k, s1, s2, ts, c) in enumerate(zip(B, ('g_logo1', 'ms_sign'), ('花 263 亿美元', '默认就在自己手里'), ('去买一个默认的位置', '人却走了'), (t0 + 0.05, HIT['sideB'] - 0.35), (GOLD, TEAL))):
-        k_ = on(t, ts, 0.3); panel(cv, k, t, x0, y0, x1, y1, k_, t0, t1, edge=c, z=(1.02, 1.12)); 
+        k_ = on(t, ts, 0.3); panel(cv, k, t, x0, y0, x1, y1, k_, t0, t1, edge=c if t < U - 0.2 else None, z=(1.02, 1.12)); 
         if k_ > 0: h = y1 - y0; cv[int(y0):int(y1), int(x0):int(x1)] *= 1 - 0.80 * k_ * _smooth(np.clip((np.arange(int(y0), int(y1), dtype=np.float32) - y0 - h * 0.42) / (h * 0.4), 0, 1))[:, None, None]
         a2 = k_ * (1 - ease(lin(t, U - 0.55, U - 0.25))); label(cv, s1, x0 + 40, y1 - P(142, 150), P(50, 52), c, a2, 'sans_black', 'l'); label(cv, s2, x0 + 40, y1 - P(68, 70), P(70, 72), WHITE, a2 * on(t, ts + (1.6 if i == 0 else 2.0)), 'sans_black', 'l')
     cv *= dm; big(cv, '默认，', P(CX, CX), P(690, 420), P(150, 160), q, WHITE); big(cv, '到底有没有用？', CX, P(870, 620), P(136, 170), on(t, U + 0.15), GOLD, GOLDG)
@@ -117,15 +117,15 @@ def s_title(cv, t, t0, t1):
 
 # ───────────────── 01 雪坡上的第一道印 ─────────────────
 def s_p1(cv, t, t0, t1):
-    m1, m2, m3 = [WT('p1', w) - 0.1 for w in ('有人在坡顶', '你坐上去', '留下了')]; slope(cv, t, 'p1', snow=0.7 * (1 - lin(t, t0 + 2, m1)) + 0.15); low(cv, t, t0 + 0.4, '一面雪坡，没有一道印子', te=m1); low(cv, t, m1 + 0.3, '有人摆了一架雪橇', te=m2); low(cv, t, m3 + 0.05, '一道浅浅的印', '雪地上，留下了')
+    m1, m2, m3 = [WT('p1', w) - 0.1 for w in ('有人在坡顶', '你坐上去', '留下了')]; slope(cv, t, 'p1', snow=0.7 * (1 - lin(t, t0 + 2, m1)) + 0.15); low(cv, t, t0 + 0.4, '一面雪坡，没有一道印子', te=m1, **SKYT); low(cv, t, m1 + 0.3, '有人摆了一架雪橇', te=m2, **SKYT); low(cv, t, m3 + 0.05, '一道浅浅的印', '雪地上，留下了', **SKYT)
 
 
 def s_p2(cv, t, t0, t1):
     m1, m2, m3, m4 = [WT('p2', w) - 0.1 for w in ('你想都没想', '滑上一百次', '这时候', '雪橇一出发')]
     if t < m1: cut(cv, t, [(t0, 'pl_climb', dict(off=2.0)), (WT('p2', '雪橇还在') - 0.08, 'sl_old', dict(z=(1.04, 1.12), gain=0.86))], m1); low(cv, t, t0 + 0.25, '你又来了', '第二天', te=WT('p2', '雪橇还在') - 0.1); low(cv, t, WT('p2', '雪橇还在'), '雪橇还在老地方'); return
-    slope(cv, t, 'p2', snow=0.15); low(cv, t, m1 + 0.1, '又顺着它滑下去', te=m2); low(cv, t, HIT['hun'] + 0.05, '滑成了一道深槽', '一百次以后', te=m3)
-    I = _r3info('p2_' + _o)['pts']['better']; k = lin(t, WT('p2', '哪怕旁边') - 0.1, WT('p2', '哪怕旁边') + 1.3); a = fade(t, WT('p2', '哪怕旁边') - 0.1, t1 - 0.5, 0.3, 0.3); pts_ = [(x * W, y * H) for x, y in I]; pts_ = [p for p in pts_ if p[1] < P(1150, 900)]
-    path(cv, pts_, GOLD, a, k, 6, 1.0, dash=22); low(cv, t, m3 + 0.6, '旁边有条更好的路', te=m4); low(cv, t, HIT['ingr'] - 0.3, '还是滑进槽里', '雪橇一出发')
+    slope(cv, t, 'p2', snow=0.15); low(cv, t, m1 + 0.1, '又顺着它滑下去', te=m2, **SKYT); low(cv, t, HIT['hun'] + 0.05, '滑成了一道深槽', '一百次以后', te=m3, **SKYT)
+    I = _r3info('p2_' + _o)['pts']['better']; k = lin(t, WT('p2', '哪怕旁边') - 0.1, WT('p2', '哪怕旁边') + 1.3); a = fade(t, WT('p2', '哪怕旁边') - 0.1, t1 - 0.5, 0.3, 0.3); pts_ = [(x * W, y * H) for x, y in I]; pts_ = [p for p in pts_ if p[1] < P(1330, 900)]
+    path(cv, pts_, GOLD, a, k, 6, 1.0, dash=22); low(cv, t, m3 + 0.6, '旁边有条更好的路', te=m4, **SKYT); low(cv, t, HIT['ingr'] - 0.3, '还是滑进槽里', '雪橇一出发', **SKYT)
 
 
 def s_p3(cv, t, t0, t1):
@@ -142,7 +142,7 @@ def s_p4(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'cf_drip', t0, m1); low(cv, t, t0 + 0.2, '不用选，也有好处'); return
     if t < m2:
         shot(cv, t, 'munger', m1, m2, fit=not VERT, z=(1.02, 1.08), gain=P(0.62, 0.9)); B = HIT['brain'] - 0.3; quote(cv, P(60, 110), P(860, 300), P(1020, 1180), ['人的大脑为了节省空间，', '不大愿意改变。'], P(['The brain of man conserves programming', 'space by being reluctant to change.'], ['The brain of man conserves programming space', 'by being reluctant to change.']), '查理·芒格，《人类误判心理学》', on(t, B, 0.3), t, B, size=P(56, 62), esize=P(36, 40), hl=(1,)); return
-    d = (m3 - m2) / 5; cut(cv, t, [(m2 + i * d, k, dict(off=o)) for i, (k, o) in enumerate((('cf_alarm', 1), ('cup_pour', 5), ('typing_phone', 2), ('walk_n', 1), ('shop_pay', 3)))] + [(m3, 'think', {})], t1); low(cv, t, m2 + 0.1, '那么多件小事', '一天要做', te=m3); low(cv, t, m3 + 0.05, '件件都从头比较？', te=m4 + 0.1); low(cv, t, m4 + 0.12, '谁也受不了', grad=GOLDG, col=GOLD, size=P(100, 112))
+    d = (m3 - m2) / 3; cut(cv, t, [(m2 + i * d, k, dict(off=o)) for i, (k, o) in enumerate((('cf_alarm', 1), ('cup_pour', 5), ('shop_pay', 3)))] + [(m3, 'think', {})], t1); low(cv, t, m2 + 0.1, '那么多件小事', '一天要做', te=m3); low(cv, t, m3 + 0.05, '件件都从头比较？', te=m4 + 0.1); low(cv, t, m4 + 0.12, '谁也受不了', grad=GOLDG, col=GOLD, size=P(100, 112))
 
 
 def buckets(cv, t, a, lv, ks, y=None, s=None, labs=('新做的', '放了七天的'), gap=None, cx=None):

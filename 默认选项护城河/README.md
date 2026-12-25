@@ -53,9 +53,9 @@
 | `src/tts*.py` / `src/open_fit.py` / `src/voice_qc_single.py` / `src/timbre_qc.py` / `src/align_dtw.py` / `src/cut_check.py` | 整篇一次合成、开头替换、音高语速与声纹验收、时间戳补全、局部修补、切句体检 |
 | `src/timeline.py` | 句子排布、对齐节拍；`WT(句, '词')` 取某个词的发声时刻 |
 | `src/music.py` / `src/mix.py` | 程序作曲 + `hits.json`；旁白处理、配乐闪避、−14 LUFS |
-| `src3d/slope3d.py` / `src3d/shots17.py` / `src3d/fill_r3.py` / `src3d/render_all.sh` | 雪坡布景、全部镜头（动作时刻绑旁白）、隔帧渲染后光流补帧 |
+| `src3d/slope3d.py` / `src3d/shots17.py` / `src3d/fill_r3.py` / `src3d/render_all.sh` / `src3d/bad_fill.py` / `src3d/fix_all.sh` | 雪坡布景、全部镜头（动作时刻绑旁白）、隔帧渲染后光流补帧；补坏的帧挑出来真渲染 |
 | `src/doc_pages.py` | 判决书 PDF 截页、按关键词算出高亮框（`media/doc/`） |
 | `src/video.py` / `src/video_h.py` | 绘图件与调度；`ORIENT=h` 为横版 |
 | `src/scenes17.py` + `src/s17_base.py`、`s17_a.py` … `s17_d.py` | 本期 66 句的分镜 |
 | `src/media_meta.py` / `src/media_list.txt` / `src/clips_list.txt` | 素材说明、取景中心、起点；图片 / 实拍视频清单 |
-| `src/audit.sh` / `src/layout_audit.py` / `src/flash_check.py` | 版面审计；闪切体检 |
+| `src/audit.sh` / `src/layout_audit.py` / `src/flash_check.py` / `src/stale_check.py` | 版面审计；闪切体检；旧块体检（改了源码忘记重渲的分块） |

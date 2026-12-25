@@ -164,9 +164,10 @@ if __name__ == '__main__':
             h.append(q.hide_render)
         return hash(tuple(h))
     last = (None, None)      # 画面没有变化的帧直接硬链接上一张，不重渲
-    for f in ([int(float(x[1:]) / 100 * (n - 1)) if x[0] == 'p' else int(float(x) * FPS) for x in st.split(',')] if st else range(f0, min(f1, n), step)):
+    for f in ([int(float(x[1:]) / 100 * (n - 1)) if x[0] == 'p' else int(float(x) * FPS) for x in st.split(',')] if st else [int(x) for x in os.environ['FRAMES'].split(',')] if os.environ.get('FRAMES') else range(f0, min(f1, n), step)):
         p = os.path.join(out, '%05d.jpg' % f)
         if os.path.exists(p) and not os.environ.get('FORCE'): continue
+        if os.path.exists(p) and os.environ.get('FRAMES'): os.remove(p)      # 可能是硬链接，先删再写
         an(f / FPS); C.view_layer.update(); k_ = sig()
         if k_ == last[0] and not st and os.path.exists(last[1]): os.path.exists(p) and os.remove(p); os.link(last[1], p)
         else: shoot(p)
