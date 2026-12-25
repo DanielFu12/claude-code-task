@@ -15,8 +15,8 @@ def s_o1(cv, t, t0, t1):
 def s_o2(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('o2', '花了大约', '三十多年以后', '大约有六千万', '就算把这些', '不到两年的'); mb = _r3info('years_' + _o); te = mb['base'] + mb['n'] / FPS if mb else m3
     if t < te:
-        r3d(cv, t, 'years', shade=0.75); k = ease(lin(t, m2, WT('o2', '一年收的') + 0.1)); yr = int(round(1979 + 33 * k)); a = on(t, t0 + 0.25); big(cv, str(yr), P(CX, 420), P(370, 270), P(170, 180), a, GOLD, GOLDG)
-        label(cv, '卡车老板买下这座桥', P(CX, 420), P(500, 396), P(54, 52), WHITE, fade(t, WT('o2', '把它买了') - 0.1, m2, 0.3, 0.25), 'sans_black'); num(cv, P(56, 96), P(1190, 760), '3000', '万美元', fade(t, m1 + 0.1, m2, 0.3, 0.25), P(140, 150), anchor='l', pre='约 '); return
+        r3d(cv, t, 'years', shade=0.75); k = ease(lin(t, m2, WT('o2', '一年收的') + 0.1)); yr = int(round(1979 + 33 * k)); a = on(t, t0 + 0.25); big(cv, str(yr), CX, P(370, 270), P(170, 180), a, GOLD, GOLDG)
+        label(cv, '卡车老板买下这座桥', CX, P(500, 396), P(54, 52), WHITE, fade(t, WT('o2', '把它买了') - 0.1, m2, 0.3, 0.25), 'sans_black'); num(cv, P(56, 640), P(1190, 800), '3000', '万美元', fade(t, m1 + 0.1, m2, 0.3, 0.25), P(140, 150), anchor='l', pre='约 '); return
     bgshot(cv, t, 'am_trk', te, t1, 0.12); a = on(t, te, 0.25); X0, X1, YB, HM = P(80, 420), P(1000, 1500), P(1150, 790), P(640, 460); xa, xb = X0 + (X1 - X0) * 0.27, X0 + (X1 - X0) * 0.73; w = P(270, 290); vmax = 12000.0
     title(cv, '当年的买价，和一年收的过桥费', fade(t, te, m4, 0.25, 0.25), WHITE, P(320, 190), P(58, 62)); title(cv, '扣掉物价上涨，再比一次', on(t, m4 + 0.05), GOLD, P(320, 190), P(62, 66)); k1 = ease(lin(t, m4 + 0.2, m4 + 1.2)); v1 = 3000 + 6500 * k1; q = ease(lin(t, m5, m5 + 0.8)); hh = lambda v: HM * v / vmax
     L = layer(); rect(L, xa - w / 2, YB - hh(v1), xa + w / 2, YB, r=10); fill(cv, L, (0.46, 0.52, 0.62), a); L = layer(); rect(L, xb - w / 2, YB - hh(6000), xb + w / 2, YB, r=10); fill(cv, L, GOLD, a)
@@ -24,7 +24,7 @@ def s_o2(cv, t, t0, t1):
     L = layer(); line(L, (X0, YB), (X1, YB), 4); stroke_layer(cv, L, LINE, a); label(cv, '当年买价', xa, YB + 50, P(46, 46), WHITE, a, 'sans_black'); label(cv, '一年的过桥费', xb, YB + 50, P(46, 46), WHITE, a, 'sans_black')
     u0, u1 = xfade(t, m4 + 0.65, 0.5); big(cv, '约 3000 万', xa, YB - hh(3000) - P(50, 46), P(56, 56), a * u0 * (1 if k1 < 0.4 else 0), WHITE); big(cv, '约 9500 万', xa, YB - hh(v1) - P(50, 46), P(56, 56), a * on(t, m4 + 1.15), WHITE)
     big(cv, '约 6000 万', xb, YB - hh(6000) / 2, P(52, 56), a, (0.12, 0.08, 0.03)); label(cv, '第二年', xb, YB - hh(6000) * 1.5, P(50, 52), (0.12, 0.08, 0.03), a * on(t, m5 + 0.7), 'sans_black', shadow=0)
-    source(cv, '单位：美元。过桥费是收入，不是利润，约 2012 年；买价按美国物价指数折算；《福布斯》等', a)
+    source(cv, '单位：美元。过桥费是收入，不是利润，约 2012 年；买价按美国物价指数折算；《彭博商业周刊》', a)
 
 
 def s_o3(cv, t, t0, t1):

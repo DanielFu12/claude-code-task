@@ -72,7 +72,7 @@ def s_f6(cv, t, t0, t1):
     if t < m6:
         bgshot(cv, t, 'hl_ab', m4, m6, 0.14); a = on(t, m4, 0.3); big(cv, '1978 年', CX, P(400, 240), P(110, 110), a, WHITE); label(cv, '一个星期，只剩下', CX, P(550, 370), P(62, 64), MUTE, on(t, WT('f6', '一个星期') - 0.1), 'sans_black'); q = on(t, m5); y = P(800, 560); L = layer(); line(L, (P(80, 400), y + 92), (P(1000, 1520), y + 92), 8); stroke_layer(cv, L, LINE, a)
         for i in range(2): x = CX + (i - 0.5) * P(420, 460) + 260 * (1 - ease(lin(t, m5 - 0.2 + 0.2 * i, m5 + 0.6 + 0.2 * i))); G = _e.GMASK; _e.GMASK = None; box(cv, x - 180, y - 90, x + 180, y + 50, (0.55, 0.32, 0.26), q, 10); box(cv, x - 46, y - 74, x + 46, y + 44, (0.42, 0.24, 0.20), q, 4); [box(cv, x + d - 26, y + 50, x + d + 26, y + 88, (0.16, 0.17, 0.20), q, 18) for d in (-120, 120)]; _e.GMASK = G
-        big(cv, '两节车皮的货', CX, P(1040, 760), P(100, 104), on(t, m5 + 0.2), PINK); source(cv, '示意。高线之友与纽约市资料', a); return
+        big(cv, '两节车皮的货', CX, P(1040, 760), P(100, 104), on(t, m5 + 0.2), PINK); source(cv, '示意。高线公园官网资料', a); return
     shot(cv, t, 'ws_88' if False else 'rl_yard', m6, t1); low(cv, t, m6 + 0.1, '最后一趟车', '1980 年', te=m7 - 0.04); low(cv, t, m7, '拉的是，冷冻火鸡', '1980 年')
 
 
@@ -158,7 +158,7 @@ def s_v4(cv, t, t0, t1):
     if t < m6:
         bgshot(cv, t, 'am_e', m2, m6, 0.12); a = on(t, m2, 0.3); label(cv, '要是花 30 亿美元呢？', CX, P(330, 190), P(80, 84), WHITE, a, 'sans_black'); label(cv, '一年 6000 万美元过桥费，一格一年', CX, P(450, 290), P(50, 52), MUTE, on(t, m3), 'sans_black'); cols = P(10, 17); s = P(84, 78); X0 = CX - (cols - 1) * s / 2; Y0 = P(570, 390); k = 50 * ease(lin(t, m3 + 0.4, m5 + 0.2)); G = _e.GMASK; _e.GMASK = None
         for i in range(50): x, y = X0 + (i % cols) * s, Y0 + (i // cols) * s; q = clamp(k - i); box(cv, x - s * .41, y - s * .41, x + s * .41, y + s * .41, mix((0.10, 0.12, 0.16), GOLD, q), a * on(t, m3), 10)
-        _e.GMASK = G; z = pop(t, m5); big(cv, '50 年', CX, P(1120, 730), P(150, 160), z[1], GOLD, GOLDG, scale=z[0]); label(cv, '才回本', CX, P(1238, 848), P(54, 54), WHITE, z[1], 'sans_black'); source(cv, '假设的算法：3000 ÷ 60，不算维修，也不算涨价', a); return
+        _e.GMASK = G; z = pop(t, m5); big(cv, '50 年', CX, P(1120, 730), P(150, 160), z[1], GOLD, GOLDG, scale=z[0]); label(cv, '才回本', CX, P(1238, 848), P(54, 54), WHITE, z[1], 'sans_black'); source(cv, '假设的算法：30 亿 ÷ 6000 万，不算维修，也不算涨价', a); return
     shot(cv, t, 'am_d', m6, t1, z=(1.10, 1.18)); low(cv, t, m6 + 0.1, '再好的桥', te=WT('v4', '买贵了') - 0.12); low(cv, t, WT('v4', '买贵了') - 0.08, '买贵了，也不是好投资', col=GOLD, size=P(78, 92))
 
 
