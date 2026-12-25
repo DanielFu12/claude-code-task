@@ -282,7 +282,7 @@
 - [Selling as a Career](https://archive.org/details/selling_as_a_career)，作者未注明，1953，公有领域（取 10 个镜头，约 0:28、0:35、0:37、0:45、2:25、2:30、2:38、2:50、5:20、7:20）
 - [Smart Cars Will Process Huge Amounts of Data](https://archive.org/details/smartcars)，Voice of America News，2016，公有领域（取 4 个镜头，约 1:15、1:45、2:14、2:19）
 - [Smart Road 'Talks' to Cars, Warns of Dangers](https://archive.org/details/33774)，Voice of America News，2014，公有领域（取 3 个镜头，约 0:57、1:34、2:26）
-- [Technology Crammed Into Cars Worsens Driver Distraction](https://archive.org/details/technologycrammed)，VOA News，2017，公有领域（取 3 个镜头，约 0:16、0:28、0:57）
+- [Technology Crammed Into Cars Worsens Driver Distraction](https://archive.org/details/technologycrammed)，VOA News，2017，公有领域（取 2 个镜头，约 0:16、0:57）
 - [We Drivers (1935 edition)](https://archive.org/details/WeDriver1936)，Handy (Jam) Organization，1936，公有领域（取 4 个镜头，约 1:45、1:52、5:22、6:18）
 - [Wheels of Progress](https://archive.org/details/Wheelsof1927)，U.S. Bureau of Public Roads, Department of Agriculture, Educational Film Service，1927，公有领域（取 3 个镜头，约 4:45、5:12、6:50）
 - [When the Circuit Breaks: America's Energy Crisis (Part I)](https://archive.org/details/WhentheC1975)，Concept Films, Inc.，1975，公有领域（取 4 个镜头，约 3:26、3:34、7:47、9:08）

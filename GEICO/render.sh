@@ -1,11 +1,25 @@
 #!/usr/bin/env bash
 # 全片渲染：竖版（1080×1920）与横版（1920×1080）各自原生渲染 → 直接合成 deliver/ 里的两条成片（单条 ≤ 400 MiB）
 # ONLY=v / h 只做一版；分 12 小段、4 进程并行，已渲染好的小段（seg*.ok）跳过，可断点续跑；FRESH=1 全部重渲；TWOPASS=1 直接按目标体积两遍编码（省磁盘）
+# LOWDISK=1：K=24 分 6 组，每组 4 小段渲完就两遍编码成一段成片码流、删掉中间件，最后无损拼接（磁盘不足 2 GB 时用，可断点续跑）
 set -euo pipefail
 cd "$(dirname "$0")"; W=work; mkdir -p deliver $W/seg
-N=$(python3 -c "import json;print(int(round(json.load(open('$W/timeline.json'))['total']*30)))"); K=12; STEP=$(( (N + K - 1) / K )); NAME="买了三次_巴菲特与GEICO"
+N=$(python3 -c "import json;print(int(round(json.load(open('$W/timeline.json'))['total']*30)))"); K=${K:-12}; STEP=$(( (N + K - 1) / K )); NAME="买了三次_巴菲特与GEICO"
 for O in ${ONLY:-v h}; do
   [ -n "${FRESH:-}" ] && rm -f work/seg/${O}_*.ok
+  if [ -n "${LOWDISK:-}" ]; then
+    L=$([ "$O" = h ] && echo 横版 || echo 竖版); OUT="deliver/${NAME}_$L.mp4"; VB=$(python3 -c "print(int(404000000*8/($N/30)/1000-192))"); : > $W/seg/gl_$O.txt
+    for g in $(seq 0 $((K/4-1))); do
+      G=$W/seg/${O}_g$g; echo "file '$PWD/$G.mp4'" >> $W/seg/gl_$O.txt; [ -f $G.ok ] && continue; : > $G.txt
+      seq $((g*4)) $((g*4+3)) | xargs -P 4 -I{} bash -c 'O='$O'; k={}; f=work/seg/${O}_$(printf %02d $k); [ -f $f.ok ] || { ORIENT=$O python3 src/film.py work chunk $((k*'$STEP')) $(((k+1)*'$STEP')) $f.mp4 > $f.log 2>&1 && touch $f.ok; }'
+      for k in $(seq $((g*4)) $((g*4+3))); do echo "file '$PWD/$W/seg/${O}_$(printf %02d $k).mp4'" >> $G.txt; done
+      E="-c:v libx264 -b:v ${VB}k -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -passlogfile $G"
+      ffmpeg -loglevel error -y -f concat -safe 0 -i $G.txt $E -pass 1 -an -f mp4 /dev/null
+      ffmpeg -loglevel error -y -f concat -safe 0 -i $G.txt $E -pass 2 -an $G.mp4
+      for k in $(seq $((g*4)) $((g*4+3))); do rm -f $W/seg/${O}_$(printf %02d $k).mp4; done; rm -f $G-0.log $G-0.log.mbtree; touch $G.ok; df -h . | tail -1
+    done
+    ffmpeg -loglevel error -y -f concat -safe 0 -i $W/seg/gl_$O.txt -i $W/mix.wav -map 0:v -map 1:a -c:v copy -af aresample=192000,alimiter=limit=0.74:attack=2:release=60:level=disabled:latency=1,aresample=48000 -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"; ls -la "$OUT"; continue
+  fi
   if [ -z "${SKIP_RENDER:-}" ]; then
     seq 0 $((K-1)) | xargs -P 4 -I{} bash -c 'O='$O'; k={}; f=work/seg/${O}_$(printf %02d $k); [ -f $f.ok ] || { ORIENT=$O python3 src/film.py work chunk $((k*'$STEP')) $(((k+1)*'$STEP')) $f.mp4 > $f.log 2>&1 && touch $f.ok; }'
   fi
