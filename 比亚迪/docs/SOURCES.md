@@ -219,7 +219,7 @@
 
 ## 影像素材
 
-全片 353 个镜头，其中影片镜头取自 87 部影片，另有 41 张照片（多数为本系列前几期已入库的）。影片都来自 archive.org，只用画面，不用原声。
+全片 354 个镜头，其中影片镜头取自 84 部影片，另有 41 张照片（多数为本系列前几期已入库的）。影片都来自 archive.org，只用画面，不用原声。
 
 
 ### 比亚迪实车
@@ -233,16 +233,15 @@
 
 - [At NY Auto Show Electric Cars Coming On Strong](https://archive.org/details/33770)，Voice of America News，公有领域（取 1 个镜头，约 1:20）
 - [Automakers Capitalize on Chinese Appetite for Luxury Cars](https://archive.org/details/33540)，Voice of America News，公有领域（取 6 个镜头，约 0:00、0:06、0:34、1:27、2:02、2:03）
-- [Beijing Rolls Out Carpool Campaign](https://archive.org/details/33639)，Voice of America News，公有领域（取 8 个镜头，约 0:03、0:40、0:42、1:35、2:16、2:35、2:36、2:46）
+- [Beijing Rolls Out Carpool Campaign](https://archive.org/details/33639)，Voice of America News，公有领域（取 8 个镜头，约 0:03、0:40、0:42、1:35、2:16、2:35、2:36、2:41）
 - [Car Manufacturers Boast of Fuel Efficiency](https://archive.org/details/washingtonautoshow03)，VOA News，公有领域（取 3 个镜头，约 1:02、1:12、2:00）
-- [Chicago’s Argonne Lab Developing Battery of the Future](https://archive.org/details/33749)，Voice of America News，公有领域（取 16 个镜头，约 0:05、0:08、0:10、0:15、0:18、0:23、0:27、0:33、0:36、0:42、0:56、1:17、2:11、2:15、2:20、2:25）
+- [Chicago’s Argonne Lab Developing Battery of the Future](https://archive.org/details/33749)，Voice of America News，公有领域（取 16 个镜头，约 0:02、0:04、0:06、0:08、0:10、0:18、0:23、0:27、0:33、0:42、0:56、1:17、1:20、2:05、2:11、2:20）
 - [Chinese Electric Bus Company Charges into US](https://archive.org/details/33709)，Voice of America News，公有领域（取 2 个镜头，约 0:52、1:23）
-- [Chinese Investor Faces Union Organizers in Ohio](https://archive.org/details/39105)，VOA News，公有领域（取 1 个镜头，约 0:06）
+- [Chinese Investor Faces Union Organizers in Ohio](https://archive.org/details/39105)，VOA News，公有领域（取 2 个镜头，约 0:06、2:56）
 - [Chinese Try Carpooling During Busy New Year Holiday](https://archive.org/details/33698)，Voice of America News，公有领域（取 2 个镜头，约 1:10、1:20）
-- [Detroit Showcases Dramatic Turnaround at Auto Show](https://archive.org/details/33695)，Voice of America News，公有领域（取 1 个镜头，约 0:58）
 - [Detroit’s Financial Slide Linked to Exodus of Auto Industry](https://archive.org/details/33635)，Voice of America News，公有领域（取 4 个镜头，约 0:04、0:54、1:00、2:32）
 - [Electric Vehicles Poised for Mainstream, Experts Say](https://archive.org/details/39047)，Voice of America News，公有领域（取 8 个镜头，约 0:28、1:34、1:53、1:55、2:26、2:27、2:29、2:46）
-- [In US Town That Embraces Refugees, Auto Shop Business Flourishes](https://archive.org/details/37600_201704)，Voice of America News，公有领域（取 5 个镜头，约 2:06、2:22、2:26、2:34、2:42）
+- [In US Town That Embraces Refugees, Auto Shop Business Flourishes](https://archive.org/details/37600_201704)，Voice of America News，公有领域（取 5 个镜头，约 1:32、2:06、2:22、2:34、2:42）
 - [NY Auto Show Features Electric, Self-Driving Cars](https://archive.org/details/newyorkinternationalautoshow02)，VOA News，公有领域（取 1 个镜头，约 2:06）
 
 ### 深圳工厂与街头（Naomi Wu）
@@ -250,7 +249,6 @@
 - [CR-10 Factory Tour!](https://archive.org/details/youtube-gPKpHBZ5yqY)，Naomi 'SexyCyborg' Wu，CC BY-SA 4.0（取 11 个镜头，约 1:06、1:10、17:10、18:21、18:50、20:05、21:10、22:05、23:41、23:43、24:10）
 - [Hardware Manufacturing, LED Rings Pt.2- A Visit to JLCPCB!](https://archive.org/details/youtube-r5hrP5iMTmM)，Naomi 'SexyCyborg' Wu，CC BY-SA 4.0（取 10 个镜头，约 5:16、5:29、5:54、7:16、7:32、8:20、10:28、12:52、14:00、14:20）
 - [Himo H1 Micro E-Bike- Test Drive at the World's Largest Electronics Market!](https://archive.org/details/youtube-tfUA9wFV86o)，Naomi 'SexyCyborg' Wu，CC BY-SA 4.0（取 2 个镜头，约 4:08、4:50）
-- [No need for goggles- he's got oil paper (welding in my neighborhood in Shenzhen)](https://archive.org/details/youtube-OOCtksrr8QE)，Naomi 'SexyCyborg' Wu，CC BY 3.0（取 1 个镜头，约 0:06）
 - [Shenzhen Creality3D's New Factory Tour & Moza Mini Mi Gimbal Review](https://archive.org/details/youtube-4YVabBn_gnk)，Naomi 'SexyCyborg' Wu，CC BY-SA 4.0（取 5 个镜头，约 3:36、3:50、4:02、4:20、8:06）
 - [Shenzhen Lockdown and Mass Testing!](https://archive.org/details/youtube-ROUyqHh-rkQ)，Naomi 'SexyCyborg' Wu，CC BY-SA 4.0（取 1 个镜头，约 8:26）
 
@@ -270,19 +268,18 @@
 - [Automotive Service](https://archive.org/details/Automoti1940)，Holmes (Burton) Films, Inc.，公有领域（取 6 个镜头，约 1:54、4:30、5:54、6:12、6:18、7:42）
 - [China 1972: A Visual Memoir of the People's Republic](https://archive.org/details/KevinMurphyChina1972AVisualMemoir_0)，Kevin Murphy，公有领域（取 6 个镜头，约 0:48、2:10、5:51、6:11、6:40、7:30）
 - [Coney Island](https://archive.org/details/ConeyIsl1940)，Unknown，公有领域（取 5 个镜头，约 2:43、7:15、7:35、7:42、8:17）
-- [Day of Thanksgiving, A](https://archive.org/details/DayofTha1951)，Centron Corporation，公有领域（取 2 个镜头，约 5:40、12:15）
+- [Day of Thanksgiving, A](https://archive.org/details/DayofTha1951)，Centron Corporation，公有领域（取 1 个镜头，约 1:18）
 - [Dial Comes To Town](https://archive.org/details/DialComesToT)，作者未注明，公有领域（取 4 个镜头，约 0:06、9:54、10:54、13:41）
-- [From Dawn to Sunset (Part I)](https://archive.org/details/FromDawn1937)，Handy (Jam) Organization，公有领域（取 5 个镜头，约 5:57、7:20、7:50、8:17、8:32）
-- [Henry Ford's Mirror of America (Part I)](https://archive.org/details/HenryFor1962)，U.S. National Archives and Records Service，公有领域（取 3 个镜头，约 1:24、2:36、2:40）
+- [From Dawn to Sunset (Part I)](https://archive.org/details/FromDawn1937)，Handy (Jam) Organization，公有领域（取 6 个镜头，约 5:57、7:00、7:20、7:50、8:17、8:32）
+- [Henry Ford's Mirror of America (Part I)](https://archive.org/details/HenryFor1962)，U.S. National Archives and Records Service，公有领域（取 3 个镜头，约 1:24、2:28、2:36）
 - [Highland Park Ford Plant](https://archive.org/details/highland_park_ford_plant)，作者未注明，公有领域（取 4 个镜头，约 5:35、6:36、7:50、8:22）
 - [Master Hands (Part II)](https://archive.org/details/MasterHa1936_2)，Handy (Jam) Organization，公有领域（取 3 个镜头，约 1:50、2:05、5:08）
 - [Spinning Levers](https://archive.org/details/youtube-jolts4vucvq_202211)，Handy (Jam) Organization，公有领域（取 1 个镜头，约 7:10）
-- [Styling and the Experimental Car](https://archive.org/details/styling_and_the_experimental_car)，作者未注明，公有领域（取 5 个镜头，约 3:37、6:11、6:39、9:27、11:50）
-- [Twenty-Four Hours of Progress (Part I)](https://archive.org/details/TwentyFo1950)，Film Counselors, Inc.，公有领域（取 10 个镜头，约 0:06、1:42、2:06、4:16、5:54、8:54、9:18、9:30、9:54、10:30）
+- [Styling and the Experimental Car](https://archive.org/details/styling_and_the_experimental_car)，作者未注明，公有领域（取 6 个镜头，约 3:03、6:11、6:28、6:39、9:27、11:50）
+- [Twenty-Four Hours of Progress (Part I)](https://archive.org/details/TwentyFo1950)，Film Counselors, Inc.，公有领域（取 10 个镜头，约 0:06、1:42、2:06、4:16、5:54、9:07、9:18、9:25、9:54、10:30）
 
 ### 天空、城市、道路等氛围实拍
 
-- [4K Free Stock Footage: ASMR Rain on Roof Tiles, Metal and Plastic Roofing (9 videos)](https://archive.org/details/mariojrmatos-4k-free-stock-footage-rain-on-the-roof)，Mário J.R. Matos，CC BY 4.0（取 2 个镜头，约 3:20、7:30）
 - [4K Free Stock Footage: Close-up of Electronic Circuit Board (4 videos)](https://archive.org/details/mariojrmatos-electronic-device-board-detail-on-4k)，Mário J.R. Matos，CC BY 4.0（取 1 个镜头，约 0:10）
 - [4K Free Stock Footage: Drone - Roundabout, People, Cars (5 videos)](https://archive.org/details/drone-roundabout-people-walking-cars)，Mário J.R. Matos，CC BY 4.0（取 1 个镜头，约 0:40）
 - [4K Free Stock Footage: Man and Woman Taking Notes (3 videos)](https://archive.org/details/man-taking-notes-woman-4k-free-stock-footage)，Mário J.R. Matos，CC BY 4.0（取 3 个镜头，约 0:02、0:09、0:14）
@@ -291,12 +288,12 @@
 - [Cemetary in the Fall (Royalty Free Stock Video)](https://archive.org/details/CemetaryInTheFall)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 1 个镜头，约 0:10）
 - [Circuit Board (Royalty Free Stock Video)](https://archive.org/details/CircuitBoardroyaltyFreeStockVideo)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 1 个镜头，约 0:03）
 - [City Night - timelapse](https://archive.org/details/pexels-amit-1654216-1920x1080-30fps)，Amit，CC0（取 1 个镜头，约 0:01）
+- [Coffee Cup (Royalty Free Stock Video)](https://archive.org/details/CoffeeCup)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 1 个镜头，约 0:12）
 - [Corporate Cloud Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/CorporateCloudTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 4 个镜头，约 0:03、0:08、0:15、0:25）
 - [Daytime Traffic Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/DaytimeTrafficTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 2 个镜头，约 0:08、0:20）
 - [Dock HDR Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/DockHdrTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 3 个镜头，约 0:08、0:14、0:18）
 - [Early Morning Mountain Fog](https://archive.org/details/EarlyMorningMountainFogStockFootage)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 4 个镜头，约 0:03、0:08、0:14、0:19）
 - [Epic Clouds Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/FreeStockFootageCloudTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 3 个镜头，约 0:08、0:18、0:24）
-- [Industry Smoke HDR (Royalty Free Stock Footage)](https://archive.org/details/IndustrySmokeHdr)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 1 个镜头，约 0:08）
 - [Last Leaf in Winter (Free to Use HD Stock Video Footage)](https://archive.org/details/FreeStockFootage_Last_Leaf)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 2 个镜头，约 0:10、0:45）
 - [Layered Highway Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/FreeStockFootageOfALayeredHighway)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 3 个镜头，约 0:03、0:14、0:20）
 - [Lightning Storm (Free to Use HD Stock Video Footage)](https://archive.org/details/LightningPhotoJPEG)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 1 个镜头，约 0:24）
@@ -321,11 +318,11 @@
 - [Traffic Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/TrafficTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 2 个镜头，约 0:05、0:14）
 - [Typewriter Close Up - Regular Speed (Free to Use HD Stock Video Footage)](https://archive.org/details/TypewriterCloseUp-RegularSpeed)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 1 个镜头，约 0:06）
 - [United Airlines N75858 757-300 Takeoff Portland Airport (PDX)](https://archive.org/details/youtube-gjFasQY1kSo)，PDX Aviation，CC BY 3.0（取 2 个镜头，约 0:06、1:02）
-- [Waves Crashing Close](https://archive.org/details/WavesCrashingClose)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 2 个镜头，约 0:20、0:50）
+- [Waves Crashing Close](https://archive.org/details/WavesCrashingClose)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 3 个镜头，约 0:20、0:35、0:50）
 - [Waves Crashing Wide](https://archive.org/details/WavesCrashingWide)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 3 个镜头，约 0:06、0:40、1:00）
 - [Windshield Drops (Free to Use HD Stock Footage)](https://archive.org/details/WindshieldDrops)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 1 个镜头，约 0:08）
 - [Winter Traffic (Free to Use HD Stock Video Footage)](https://archive.org/details/WinterTrafficStockFootage)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（取 2 个镜头，约 0:10、0:50）
-- [“吐露日與夜 Tolo Day and Night” / 寧 Serenity 延時攝影 Time Lapse Photography / SML.20130311.7D.28769-SML.20130311.7D.30915-Timelapse.001](https://archive.org/details/Flickr-8552518776)，See-ming Lee，CC BY 2.0（取 3 个镜头，约 0:14、0:38、0:44）
+- [“吐露日與夜 Tolo Day and Night” / 寧 Serenity 延時攝影 Time Lapse Photography / SML.20130311.7D.28769-SML.20130311.7D.30915-Timelapse.001](https://archive.org/details/Flickr-8552518776)，See-ming Lee，CC BY 2.0（取 4 个镜头，约 0:14、0:25、0:38、0:44）
 
 ### 照片（公众号配图同）
 

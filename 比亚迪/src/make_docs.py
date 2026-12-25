@@ -49,7 +49,7 @@ json.dump(IA, open(IAF, 'w'), ensure_ascii=False, indent=1)
 w('\n### 照片（公众号配图同）\n'); tab = []; REP = {'巴菲特与可口可乐/coke_ad_1890s': dict(page='https://commons.wikimedia.org/wiki/File%3ACocacola-5cents-1900_edit1.jpg', artist='佚名', license='Public domain', use='可口可乐广告画，1890 年代')}
 ZH = {'巴菲特与苹果/apple_5th': '苹果第五大道店', '巴菲特与苹果/iphone11': 'iPhone 11', '巴菲特与苹果/apple_park_aerial': '苹果公司总部航拍，2024 年', '巴菲特与苹果/apple_park_dusk': '苹果公司总部航拍，2023 年', '巴菲特与苹果/kiewit': '奥马哈基威特大楼', '巴菲特与苹果/omaha_2026': '奥马哈天际线，2026 年 8 月', '巴菲特与苹果/omaha_river': '奥马哈，密苏里河畔'}
 def cred(k):
-    m = re.match(r'(?:怡安/)?(abel|buffett10|buffett15|munger|agm15l)_[hv]$', k)
+    m = re.match(r'(?:怡安/)?(abel|buffett10|buffett15|munger|agm15l)n?_[hv]$', k)
     if m: k = dict(abel='BNSF/c_abel', buffett10='GEICO/buffett10', buffett15='GEICO/buffett15', munger='BNSF/c_munger', agm15l='GEICO/agm15')[m[1]]
     if k in REP: return k, REP[k]
     if '/' in k: d, n = k.split('/'); return k, json.load(open(f'../{d}/assets/media/credits.json')).get(n) or {}
