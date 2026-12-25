@@ -54,7 +54,7 @@ def s_c5(cv, t, t0, t1):
         shot(cv, t, 'px_belt', m2, m3); num(cv, P(56, 96), P(1186, 744), '3100', '万瓶', on(t, m2 + 0.1), P(160, 170), P(72, 80), anchor='l', pre='召回'); return
     if t < m4: bgshot(cv, t, 'pill_fac', m3, m4, 0.12); a = on(t, m3); title(cv, '十个星期以后，重新上架', a, WHITE, P(360, 190), P(66, 68)); seals(cv, t, a, WT('c5', '三层密封') - 0.2); label(cv, '三层密封的新包装', CX, P(1060, 760), P(64, 66), TEAL, on(t, WT('c5', '三层密封') - 0.1), 'sans_black'); return
     if t < m6: bgshot(cv, t, 'vs_med', m4, m6, 0.12); share(cv, t, on(t, m4, 0.25), [(35, '35', '出事以前', (0.46, 0.56, 0.70), m4 - 2), (7, '7', '出事以后', RED, m4 - 2), (29, '29', '一年以后', TEAL, WT('c5', '回到了') - 0.1)], 35, ttl='丢掉的客户，大多又回来了' if t > m5 else '泰诺的份额', src='《时代》周刊，1983 年 10 月（28.6%）', x0=P(60, 330), x1=P(1020, 1590)); return
-    shot(cv, t, 'pill_blis' if t < m7 else 'rx_pay', m6 if t < m7 else m7, m7 if t < m7 else t1); low(cv, t, m6 + 0.1, '论成分，没有多大差别', te=m7 - 0.02); low(cv, t, m7 + 0.05, '是出事时候的做法', '让人放心的', col=GOLD)
+    shot(cv, t, 'pill_blis' if t < m7 else 'family_call', m6 if t < m7 else m7, m7 if t < m7 else t1); low(cv, t, m6 + 0.1, '论成分，没有多大差别', te=m7 - 0.02); low(cv, t, m7 + 0.05, '是出事时候的做法', '让人放心的', col=GOLD)
 
 
 def s_c6(cv, t, t0, t1):
@@ -73,7 +73,7 @@ def s_c6(cv, t, t0, t1):
 def s_c7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('c7', '高田的气囊', '这种气囊', '一亿个', '三十多人', '二零一七年')
     if t < m1: shot(cv, t, 'dr_top', t0, m1); low(cv, t, t0 + 0.2, '两家公司，后来呢？'); return
-    if t < m2: shot(cv, t, 'dr_night', m1, m2, z=(1.02, 1.08)); low(cv, t, m1 + 0.2, '有一些，炸开了', '高田的气囊'); return
+    if t < m2: shot(cv, t, 'dr_night', m1, m2, z=(1.02, 1.08)); cv[P(1120, 860):P(1290, 960), P(480, 880):P(720, 1060)] *= 0.12; low(cv, t, m1 + 0.2, '有一些，炸开了', '高田的气囊'); return
     if t < m4 - 0.1: bgshot(cv, t, 'dr_night', m2, m4, 0.10); a = on(t, m2); label(cv, '全世界召回', CX, P(560, 330), P(72, 76), WHITE, a, 'sans_black'); num(cv, CX, P(760, 500), '1', '亿个', on(t, m3 - 0.25), P(260, 270), P(120, 130), pre='约'); source(cv, '美联社报道', a); return
     if t < m5: shot(cv, t, 'st_sea', m4 - 0.1, m5, gain=0.7); low(cv, t, m4, '三十多人，因此丧生'); return
     shot(cv, t, 'judge', m5, t1, off=8.0); low(cv, t, m5 + 0.1, '高田，申请破产', '2017 年')
@@ -101,7 +101,7 @@ def s_g1(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'gr_front' if t < t0 + 2.2 else 'city_aerial', t0 if t < t0 + 2.2 else t0 + 2.2, m1); low(cv, t, t0 + 0.3, '一家你天天路过的店', '三个问题，走一遍'); return
     if t < m2: shot(cv, t, 'fix_lift', m1, m2); low(cv, t, WT('g1', '有一家修车铺') - 0.1, '有一家修车铺', '小区门口', col=GOLD); return
     if t < m4: shot(cv, t, 'wsh1' if has('wsh1') else 'fix_hood', m2, m4, z=(1.02, 1.1)); low(cv, t, m2 + 0.1, '买一壶玻璃水', te=m3); low(cv, t, m3 + 0.05, '哪家便宜，就在哪家买'); return
-    if t < m5: shot(cv, t, 'dr_red', m4, m5); low(cv, t, WT('g1', '你一踩刹车') - 0.1, '一踩刹车，吱吱响'); return
+    if t < m5: shot(cv, t, 'dr_top', m4, m5, off=8.0); low(cv, t, WT('g1', '你一踩刹车') - 0.1, '一踩刹车，吱吱响'); return
     shot(cv, t, 'bpad2' if has('bpad2') else 'gr_brake', m5, t1, z=(1.02, 1.1)); low(cv, t, m5 + 0.05, '要换刹车片了', te=m6); low(cv, t, m6 + 0.05, '不敢只问价钱了', col=GOLD)
 
 
@@ -121,8 +121,9 @@ def pbox(cv, x, y, w, a, s, col, sub=''):
 def s_g3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('g3', '老板拿出两盒', '一盒印着汽车', '一盒印着刹车片', '两盒是同一家', '标准也一样', '便宜的这盒', '你又在手机', '他摇摇头', '是谁做的')
     if t < m1: ask(cv, t, 1, on(t, t0 + 0.05), t0 + 0.5); return
+    if t < m2 - 0.05: shot(cv, t, 'gr_sign', m1, m2, off=2.6); low(cv, t, m1 + 0.05, '拿出两盒刹车片', '老板'); return
     if t < m7:
-        bgshot(cv, t, 'fix_glove', m1, m7, 0.13); a = on(t, m1); xa, xb = P(285, 600), P(795, 1320); y = P(560, 380); w = P(420, 470); pbox(cv, xa, y, w, on(t, m2), '汽车的牌子', (0.25, 0.42, 0.66)); pbox(cv, xb, y, w, on(t, m3), '刹车片厂的牌子', (0.62, 0.46, 0.22)); tag(cv, '贵', xa, y + P(200, 200), on(t, m2 + 0.5), GOLD, P(54, 54)); tag(cv, '便宜', xb, y + P(200, 200), on(t, m3 + 0.5), TEAL, P(54, 54))
+        bgshot(cv, t, 'fix_glove', m1, m7, 0.13); a = on(t, m2 - 0.05); xa, xb = P(285, 600), P(795, 1320); y = P(560, 380); w = P(420, 470); pbox(cv, xa, y, w, on(t, m2), '汽车的牌子', (0.25, 0.42, 0.66)); pbox(cv, xb, y, w, on(t, m3), '刹车片厂的牌子', (0.62, 0.46, 0.22)); tag(cv, '贵', xa, y + P(200, 200), on(t, m2 + 0.5), GOLD, P(54, 54)); tag(cv, '便宜', xb, y + P(200, 200), on(t, m3 + 0.5), TEAL, P(54, 54))
         k = ease(lin(t, m4, m4 + 0.7)); yf = P(960, 740); [path(cv, bez((x, y + P(250, 246)), (x, yf - 60), (CX, yf - 62)), TEAL, a, k, 6, 0.6) for x in (xa, xb)]; q = on(t, m4 + 0.5); icon(cv, 'factory', CX, yf, P(120, 110), TEAL, q); label(cv, '同一家厂，标准也一样' if t > m5 else '同一家厂', CX, yf + P(108, 96), P(56, 54), WHITE, q, 'sans_black') if t < m6 else label(cv, '便宜的这盒，够用了', CX, yf + P(108, 96), P(64, 60), GOLD, on(t, m6), 'sans_black'); return
     bgshot(cv, t, 'typing_phone', m7, t1, 0.13); r = phone(cv, P(CX, 640), P(700, 490), P(860, 720), on(t, m7)); x0, y0, x1, y1, s = r; a = on(t, m7); xm = (x0 + x1) / 2; no = on(t, m8 + 0.1); ink(cv, '刹车片 · 更便宜', x0 + 34 * s, y0 + 100 * s, 38 * s, a); pbox(cv, xm, y0 + 330 * s, (x1 - x0) * 0.78, a, '？？？', (0.52, 0.55, 0.62))
     ink(cv, '厂家：说不清', x0 + 34 * s, y0 + 580 * s, 40 * s, on(t, m9), (0.75, 0.24, 0.20)); ink(cv, '价格：最低', x0 + 34 * s, y0 + 660 * s, 40 * s, a); box(cv, x0 + 40 * s, y1 - 150 * s, x1 - 40 * s, y1 - 60 * s, mix((0.90, 0.45, 0.18), (0.62, 0.64, 0.68), no), a, 20); label(cv, '下单', xm, y1 - 105 * s, 44 * s, WHITE, a, 'sans_black', shadow=0)
@@ -145,7 +146,7 @@ def s_g5(cv, t, t0, t1):
 
 def s_g6(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('g6', '那天他看了', '还能再跑', '那一次，他', '可是从那天', '就不去别家')
-    if t < m1: shot(cv, t, 'cal', t0, m1); low(cv, t, t0 + 0.2, '半年前，你问过一次'); return
+    if t < m1: shot(cv, t, 'cal', t0, m1, gain=0.72); low(cv, t, t0 + 0.2, '半年前，你问过一次'); return
     if t < m3: shot(cv, t, 'fix_glove', m1, m3, off=7.0); low(cv, t, m2, '“还能再跑一万公里”', '他看了看，说', te=WT('g6', '先别换') - 0.1); low(cv, t, WT('g6', '先别换') - 0.05, '“先别换。”', '他看了看，说', col=GOLD); return
     if t < m4:
         bgshot(cv, t, 'diary', m3, m4, 0.14); a = on(t, m3); x0, y0, x1, y1 = P((150, 460, 930, 1060), (560, 210, 1360, 780)); box(cv, x0, y0, x1, y1, PAPER, a, 14); ink(cv, '账本', x0 + 50, y0 + 74, P(54, 54), a, f='sans_black')

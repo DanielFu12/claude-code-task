@@ -112,11 +112,18 @@ def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62):
     if zz > 1.001: f = cv2.warpAffine(f, np.float32([[zz, 0, CX * (1 - zz)], [0, zz, H * 0.42 * (1 - zz)]]), (W, H), flags=cv2.INTER_LINEAR)
     cv[:] = f * gain * (1 - shade * _VY) * (1 - 0.40 * _VT)
     cv *= _VB
+    if nm in ('ask', 'shop', 'b4', 'z4') and VERT: cv[:400] *= np.clip((np.arange(400, dtype=np.float32) - 200) / 200, 0, 1)[:, None, None]      # 顶上的吊灯只露半截
+
+
+def stentshot(cv, t, t0, t1, txt, bg='cath3', cap='支架为示意图'):
+    """心脏支架特写：导管室实拍虚化打底，前面一枚金属网支架慢慢推近"""
+    bgshot(cv, t, bg, t0, t1, 0.24); u = lin(t, t0, t1); a = on(t, t0, 0.3); s = P(900, 980) * (0.94 + 0.10 * u); spr(cv, 'stent', CX, P(720, 420) - 6 * math.sin(u * 3), s, a); label(cv, cap, P(60, W - 60), P(1330, 900), P(26, 24), MUTE, a * 0.9, 'sans_med', P('l', 'r')); low(cv, t, t0 + 0.05, txt)
 
 
 def zoomst(cv, t, nm, t0, t1, z=(1.0, 1.06), **kw):
     """静帧慢推"""
     u = lin(t, t0, t1); zz = z[0] + (z[1] - z[0]) * u; r3d(cv, t, nm, z=(zz, zz), at=0.0, **kw)
+    if (nm == 'tri' or (nm in ('rig', 'two') and kw.get('gain', 1) < 0.5)) and VERT: n = 500 if nm == 'rig' else 420; cv[:n] *= np.clip((np.arange(n, dtype=np.float32) - (n - 160)) / 160, 0, 1)[:, None, None]      # 顶上的吊灯只露半截，压到纯黑
 
 
 # ── 文件原页：推近 + 荧光笔 ──

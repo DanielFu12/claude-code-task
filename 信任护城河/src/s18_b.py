@@ -46,7 +46,7 @@ def s_a4(cv, t, t0, t1):
     if t < m1: zoomst(cv, t, 'a4', t0, m1, z=(1.0, 1.06)); label(cv, '挑伞的：汽车厂', CX, P(320, 210), P(80, 88), GOLD, on(t, WT('a4', '挑伞的') - 0.05), 'sans_black'); return
     if t < m2: zoomst(cv, t, 'door', m1, m2, z=(1.03, 1.08)); label(cv, '真要跳的：', P(CX, 1400), P(300, 330), P(66, 70), WHITE, on(t, m1 + 0.1), 'sans_black'); label(cv, '坐在车里的人', P(CX, 1400), P(410, 450), P(86, 92), GOLD, on(t, WT('a4', '是坐在') - 0.1), 'sans_black'); return
     if t < m5:
-        deep(cv, t); a = on(t, m2); x0, x1 = P(110, 260), P(970, 1660); y = P(780, 500); k = ease(lin(t, m4 - 0.2, m4 + 1.2)); title(cv, '一笔账，分给了两个人', a, WHITE, P(330, 200), P(62, 64)); garrow(cv, (x0, y), (x1, y), 0.25 + 0.75 * k, a, LINE, 7, 26)
+        bgshot(cv, t, 'dr_road2', m2, m5, 0.16); a = on(t, m2); x0, x1 = P(110, 260), P(970, 1660); y = P(860, 500); k = ease(lin(t, m4 - 0.2, m4 + 1.2)); title(cv, '一笔账，分给了两个人', a, WHITE, P(330, 200), P(62, 64)); garrow(cv, (x0, y), (x1, y), 0.25 + 0.75 * k, a, LINE, 7, 26)
         u = on(t, m2 + 0.1); spr(cv, 'buyer', x0 + P(120, 170), y - P(190, 160), P(300, 270), u); label(cv, '汽车厂', x0 + P(120, 170), y + 62, P(48, 50), WHITE, u, 'sans_black'); label(cv, '马上省几美元', x0 + P(150, 170), y + P(136, 138), P(50, 52), TEAL, on(t, WT('a4', '马上就能') - 0.1), 'sans_black'); label(cv, '今天', x0 + P(120, 170), P(500, 290) - P(20, 40) + P(0, 0), P(40, 40), MUTE, 0, 'sans_black')
         q = on(t, m3); X = x1 - P(170, 200); spr(cv, 'jumper', X, y - P(190, 160), P(300, 270), q); label(cv, '车里的人', X, y + 62, P(48, 50), WHITE, q, 'sans_black'); label(cv, '风险落在他身上', X - P(30, 0), y + P(136, 138), P(50, 52), PINK, on(t, WT('a4', '却先落在') - 0.1), 'sans_black'); label(cv, '很多年以后', P(CX, 960), y - P(330, 40) if VERT else y - 46, P(56, 54), GOLD, on(t, m4 + 0.2), 'sans_black'); return
     if t < m7:
@@ -86,7 +86,7 @@ def s_a6(cv, t, t0, t1):
 
 
 def s_a7(cv, t, t0, t1):
-    m1, m2 = M('a7', '买错了，损失', '这个损失'); zoomst(cv, t, 'wide', t0, t1, z=(1.05, 1.0), gain=0.30); two(cv, t, on(t, t0 + 0.05), [('height', '损失，比省下的钱大多少？', m1), ('person', '做决定的人，自己疼不疼？', m2)], hd='第一问，看两件事')
+    m1, m2 = M('a7', '买错了，损失', '这个损失'); skyb(cv, t, t0, 0.15); two(cv, t, on(t, t0 + 0.05), [('height', '损失，比省下的钱大多少？', m1), ('person', '做决定的人，自己疼不疼？', m2)], hd='第一问，看两件事')
 
 
 def s_b1(cv, t, t0, t1):
@@ -130,7 +130,7 @@ def s_b3(cv, t, t0, t1):
 
 def s_b4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('b4', '病人自己', '可是由国家', '能摆到一起', '用的金属', '这样一来', '别人的不放心', '当然', '中间环节')
-    if t < m1: shot(cv, t, 'stent4' if has('stent4') else 'stent1', t0, m1, z=(1.02, 1.1)); low(cv, t, t0 + 0.3, '心脏支架，另一种情形'); return
+    if t < m1: stentshot(cv, t, t0, m1, '心脏支架，另一种情形'); return
     if t < m2: shot(cv, t, 'doc_bed', m1, m2); low(cv, t, m1 + 0.1, '病人自己，没法比较'); return
     if t < m3: shot(cv, t, 'cath3' if has('cath3') else 'or_mon1', m2, m3, z=(1.02, 1.08)); low(cv, t, m2 + 0.1, '国家出面采购的时候'); return
     if t < m5 - 0.1:

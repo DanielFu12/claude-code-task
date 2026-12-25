@@ -403,6 +403,13 @@ exec(compile(open(os.path.join(_D, 'scenes18.py'), encoding='utf-8').read(), 'sc
 XF = 0.36; HARD = {HIT['title']}   # 场景间：先淡出到底色再淡入；片名硬切
 
 
+def _bar(cv, x0, y, x1, h, col, a):
+    """细条只在一窄条画布上画（整幅找外框每帧要 0.1 秒），像素结果与整幅一致"""
+    import engine as _E
+    if _E.GMASK is not None: L = layer(); rect(L, x0, y, x1, y + h, r=3); fill(cv, L, col, a); return
+    o = int(y) - 6; L = np.zeros((int(h) + 14, W), np.float32); rect(L, x0, y - o, x1, y - o + h, r=3); fill(cv[o:o + int(h) + 14], L, col, a)
+
+
 BARX, BARY = P((40, 1040), (64, 1600)), P(152, 56); _BS = 1 - 0.62 * _smooth(np.clip((P(250, 150) - _fy) / P(200, 130), 0, 1))[:, None, None]
 def chapter_bar(cv, t):
     """顶部章节栏：九段短名 + 进度细条，全程显示；竖版上面一行再写当前章节的全名"""
@@ -412,11 +419,11 @@ def chapter_bar(cv, t):
     for i, c in enumerate(chs):
         k = lin(t, st[i], st[i + 1]); on_ = ease(lin(t, st[i], st[i] + 0.4)) if i else 1.0; off = ease(lin(t, st[i + 1], st[i + 1] + 0.4)); x0, x1 = X0 + i * w + g / 2, X0 + (i + 1) * w - g / 2
         col = mix(mix((0.56, 0.60, 0.67), GOLD_HI, on_), (0.80, 0.82, 0.86), off); label(cv, c['tab'], (x0 + x1) / 2, BARY, sz, col, A, 'sans_black', shadow=0.9); y = BARY + P(30, 30)
-        L = layer(); rect(L, x0, y, x1, y + 6, r=3); fill(cv, L, (0.34, 0.37, 0.44), 0.85 * A)
-        if k > 0.004: L = layer(); rect(L, x0, y, x0 + max(6, (x1 - x0) * k), y + 6, r=3); fill(cv, L, mix(GOLD, mix(GOLD, (0.5, 0.5, 0.5), 0.35), off), A)
+        _bar(cv, x0, y, x1, 6, (0.34, 0.37, 0.44), 0.85 * A)
+        if k > 0.004: _bar(cv, x0, y, x0 + max(6, (x1 - x0) * k), 6, mix(GOLD, mix(GOLD, (0.5, 0.5, 0.5), 0.35), off), A)
     if VERT:
         cur = max(range(n), key=lambda i: st[i] if t >= st[i] else -1)
-        if cur: a = fade(t, st[cur], st[cur + 1], 0.5, 0.4) * A; L = layer(); rect(L, 48, 49, 54, 99, r=3); fill(cv, L, GOLD, a); label(cv, chs[cur]['name'], 60, 74, 34, WHITE, a, 'sans_black', anchor='l', shadow=0.85)
+        if cur: a = fade(t, st[cur], st[cur + 1], 0.5, 0.4) * A; _bar(cv, 48, 49, 54, 50, GOLD, a); label(cv, chs[cur]['name'], 60, 74, 34, WHITE, a, 'sans_black', anchor='l', shadow=0.85)
 
 
 # ── 字幕：白字黑描边、无底条，单行；按逐字时间戳 ──

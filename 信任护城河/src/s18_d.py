@@ -13,7 +13,7 @@ def s_f2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('f2', '开头的心脏', '飞机零件也有', '美国有一家', '专门研究', '这些零件，经过', '卖得却比', '二零二五财', '放心还在', '有一部分，搬')
     if t < m1:
         zoomst(cv, t, 'tri', t0, m1, z=(1.04, 1.0), gain=0.8); head(cv, t, t0 + 0.1, '第一种', '有人替大家，全验过了'); return
-    if t < m2: shot(cv, t, 'stent2', m1, m2, z=(1.06, 1.12)); low(cv, t, m1 + 0.05, '心脏支架，就是这样'); return
+    if t < m2: stentshot(cv, t, m1, m2, '心脏支架，就是这样', 'cath5'); return
     if t < m4:
         if t < m3: shot(cv, t, 'air_mech', m2, m3); low(cv, t, m2 + 0.1, '飞机零件，也有类似的事'); return
         shot(cv, t, 'blade1' if has('blade1') else 'air_eng2', m3, m4, z=(1.02, 1.09)); low(cv, t, WT('f2', '叫海科') - 0.1, '海科（HEICO）', '美国公司'); return
@@ -54,7 +54,7 @@ def s_f4(cv, t, t0, t1):
         folks(cv, x0, y0, cols, 109, dx, dy, P(60, 66), a, lambda i: (mix((0.56, 0.62, 0.72), RED, q), 1.0) if i < 22 else (mix((0.56, 0.62, 0.72), TEAL, g), 1.0), 'factory')
         ya = P(1230, 800); label(cv, '22 家检出问题', P(290, 600), ya, P(56, 60), PINK, q, 'sans_black'); label(cv, '87 家没有检出', P(780, 1320), ya, P(56, 60), TEAL, g, 'sans_black'); source(cv, '国家质检总局，2008 年 9 月 16 日公布', a); return
     if t < m6: shot(cv, t, 'milk_sw' if False else 'baby_milk', m5, m6); low(cv, t, m5 + 0.1, '四年多以后'); return
-    if t < m7: d = (m7 - m6) / 3; j = min(2, int((t - m6) / d)); shot(cv, t, ('mp1', 'mp4', 'lowu1')[j], m6 + j * d, m6 + (j + 1) * d, z=(1.02, 1.07)); low(cv, t, m6 + 0.05, '托人，从香港带奶粉', '很多内地的家长'); return
+    if t < m7: d = (m7 - m6) / 2; j = min(1, int((t - m6) / d)); shot(cv, t, ('mp1', 'lowu1')[j], m6 + j * d, m6 + (j + 1) * d, z=(1.02, 1.07)); low(cv, t, m6 + 0.05, '托人，从香港带奶粉', '很多内地的家长'); return
     shot(cv, t, 'mp2', m7, t1, z=(1.0, 1.10)); low(cv, t, m7 + 0.1, '香港开始规定', '2013 年 3 月', te=m8 - 0.02); low(cv, t, m8 + 0.02, '每人最多，只能带两罐', '离境的时候', col=GOLD)
 
 
@@ -91,7 +91,7 @@ def s_v1(cv, t, t0, t1):
         return
     if t < m6b: 
         mx = WT('v6', '看看同一个') - 0.1; shot(cv, t, 'type_desk' if t < mx else 'news_tab', m6 - 0.15 if t < mx else mx, mx if t < mx else m6b); low(cv, t, WT('v6', '查一查') - 0.1, '查召回公告', '线索一', te=mx - 0.02); low(cv, t, mx + 0.02, '谁家多，谁家少', '同一个行业里', te=WT('v6', '别忘了') - 0.1); low(cv, t, WT('v6', '别忘了') - 0.05, '跟各家的销量比一比', '别忘了'); return
-    if t < m6c: doc(cv, t, 'alv', m6b, m6c, m6b + 0.4, dur=1.4, cap='年报示例：奥托立夫 2025 年年报', w=P(0.98, 0.98)); low(cv, t, m6b + 0.1, '翻年报', '线索二', te=WT('v6', '看看它涨价') - 0.1); low(cv, t, WT('v6', '看看它涨价') - 0.05, '涨价以后，大客户还在不在', '线索二', size=P(68, 84)); return
+    if t < m6c: shot(cv, t, 'sg_pile', m6b, m6c, off=6.0); low(cv, t, m6b + 0.1, '翻年报', '线索二', te=WT('v6', '看看它涨价') - 0.1); low(cv, t, WT('v6', '看看它涨价') - 0.05, '涨价以后，大客户还在不在', '线索二', size=P(68, 84)); return
     shot(cv, t, 'sg_shake', m6c, t1, gain=0.75); u = WT('v6', '你自己家里') - 0.1; low(cv, t, m6c + 0.05, '再找一个行内人', '线索三', te=u - 0.02); low(cv, t, u + 0.02, '你自己家里，用哪一种？', '问他一句', col=GOLD)
 
 
@@ -100,7 +100,7 @@ def s_z1(cv, t, t0, t1):
     if t >= m8 - 0.12: shot(cv, t, 'eagle', m8 - 0.12, t1, z=(1.02, 1.08), cap=False, gain=0.8); big(cv, '重要', P(CX, 560), P(620, 480), P(170, 180), on(t, m8), WHITE); big(cv, '≠', P(CX, 960), P(800, 480), P(150, 180), on(t, WT('z1', '本来就是') - 0.1), RED); big(cv, '值钱', P(CX, 1360), P(980, 480), P(170, 180), on(t, WT('z1', '值钱，') - 0.1), GOLD, GOLDG); return
     deep(cv, t); u = 1 - ease(lin(t, m8 - 0.4, m8 - 0.14)); title(cv, '回到开头的两样东西', on(t, t0 + 0.05) * u, GOLD, P(310, 184), P(62, 62)); B = [(60, 390, 1020, 790), (60, 840, 1020, 1240)] if VERT else [(100, 250, 930, 830), (990, 250, 1820, 830)]
     for (x0, y0, x1, y1), nm, s_, ts, h, kd, te, res, c in zip(B, ('stent', 'drug_a'), ('心脏支架', '头疼药'), (m1, m4), (0.95, 0.22), (m2, m5), (m3, m6), ('很难卖高价', '多付，因为不知道'), (SKY, PINK)):
-        k = on(t, ts) * u; card(cv, x0, y0, x1, y1, (0.06, 0.07, 0.10), 0.94 * u * on(t, t0 + 0.1), mix(LINE, c, on(t, ts)), r=26, w=3); spr(cv, nm, x0 + P(170, 170), y0 + P(170, 190), (P(186, 200) if nm == 'stent' else P(230, 250)), k); label(cv, s_, x0 + P(170, 170), y1 - P(66, 200), P(50, 52), WHITE, k, 'sans_black'); X0, X1 = x0 + P(340, 340), x1 - 50
+        k = on(t, ts) * u; kk = max(on(t, ts), 0.55 * on(t, WT('z1', '两样东西') - 0.2)) * u; card(cv, x0, y0, x1, y1, (0.06, 0.07, 0.10), 0.94 * u * on(t, t0 + 0.1), mix(LINE, c, on(t, ts)), r=26, w=3); spr(cv, nm, x0 + P(170, 170), y0 + P(170, 190), (P(186, 200) if nm == 'stent' else P(230, 250)), kk); label(cv, s_, x0 + P(170, 170), y1 - P(66, 200), P(50, 52), WHITE, kk, 'sans_black'); X0, X1 = x0 + P(340, 340), x1 - 50
         for j, (nm2, v0, v1, tk, c2) in enumerate((('摔得多重', h, h, ts, RED), ('差多少', 0.7, 0.03, kd, GOLD))):
             yy = y0 + P(70, 90) + j * P(120, 150); label(cv, nm2, X0 - 12, yy, P(42, 44), WHITE, k, 'sans_black', 'l'); q = ease(lin(t, tk + 0.1, tk + 0.9)); v = v0 * q if j == 0 else v0 + (v1 - v0) * q; L = layer(); rect(L, X0, yy + 34, X1, yy + 68, r=14); fill(cv, L, (0.15, 0.17, 0.21), k); L = layer(); rect(L, X0, yy + 34, X0 + max(12, (X1 - X0) * v), yy + 68, r=14); fill(cv, L, c2, k)
         label(cv, res, P((X0 + X1) / 2, (x0 + x1) / 2), y1 - P(66, 80), P(54, 64), c, on(t, te) * u, 'sans_black')

@@ -123,7 +123,7 @@ def sh_open(v): c, m = _air(v, False); camera(*(_AV if v else _AH)); k0 = wt('p4
 def sh_z5(v):
     c, m = _air(v, True); camera(*(_AV if v else ((0.6, -14.6, 0.4), (0, 0, 1.05), 39))); t0 = wt('z5', '第一个跳下去') + 0.35; k0 = wt('z5', '第一个跳下去', end=True) - 0.15
     return t0, 7.0, lambda t: _opening(c, m, t + t0, k0, 3.4)
-def sh_airst(v): c, m = _air(v, False); camera(*(_AV if v else ((0.6, -14.6, 0.4), (-3.6, 0, 1.15), 40))); return HIT_T, 1 / 30, still
+def sh_airst(v): c, m = _air(v, False); camera(*(((0.9, -24.0, -1.9), (0, 0, -2.45), 92) if v else ((0.6, -17.6, 0.2), (-4.3, 0, 0.55), 40))); return HIT_T, 1 / 30, still
 HIT_T = tl.E('o6')
 
 

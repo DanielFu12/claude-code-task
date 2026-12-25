@@ -36,7 +36,7 @@ def pricefall(cv, t, a, ts, x0, x1, y1, hmax, v0, v1, s0, s1, n0, n1, k2, col=RE
 def s_o3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('o3', '心脏支架', '用来撑开', '二零二零年', '两千四百多家', '支架的平均价格', '降到了', '同一家公司')
     if t < m1: shot(cv, t, 'or_hall', t0, m1); low(cv, t, t0 + 0.4, '可是，不是这样'); return
-    if t < m2: shot(cv, t, 'stent2', m1, m2, z=(1.02, 1.10)); low(cv, t, m1 + 0.1, '心脏支架'); return
+    if t < m2: stentshot(cv, t, m1, m2, '心脏支架'); return
     if t < m3: shot(cv, t, 'or_mon2', m2, m3); low(cv, t, m2 + 0.2, '撑开心脏的血管'); return
     if t < m4: shot(cv, t, 'mt_big', m3, m4); low(cv, t, m3 + 0.2, '国家出面，一起采购', '2020 年'); return
     if t < m5: shot(cv, t, 'or_mon3', m4, m5); num(cv, P(56, 96), P(1186, 744), '2400', '多家医院', on(t, m4 + 0.05), P(150, 160), anchor='l'); return
@@ -59,7 +59,7 @@ def s_o4(cv, t, t0, t1):
         spr(cv, 'drug_a', xa, y, h, on(t, m2 + 0.1), glow=0.6); label(cv, '拜耳牌', xa, y + h / 2 + 50, P(52, 50), WHITE, on(t, m2 + 0.1), 'sans_black'); tag(cv, '6.29 美元', xa, y + h / 2 + P(150, 138), on(t, m3 + 0.05), GOLD, P(60, 60))
         spr(cv, 'drug_b', xb, y, h, kb); label(cv, '药店自己的牌子', xb, y + h / 2 + 50, P(52, 50), WHITE, kb, 'sans_black'); tag(cv, '1.99 美元', xb, y + h / 2 + P(150, 138), on(t, m5 + 0.4), TEAL, P(60, 60))
         k = on(t, WT('o4', '成分一样') - 0.1); label(cv, '成分一样，剂量一样', CX, P(420, 262), P(46, 44), TEAL, k, 'sans_black'); source(cv, '布朗嫩伯格等四位经济学家的论文，2013 年', a); return
-    if t < m7: shot(cv, t, 'pill_hand' if t < m6 + 2.2 else 'rx_pay', m6 if t < m6 + 2.2 else m6 + 2.2, m6 + 2.2 if t < m6 + 2.2 else m7); low(cv, t, m6 + 0.2, '可是，真去买的时候'); return
+    if t < m7: shot(cv, t, 'pill_hand' if t < m6 + 2.2 else 'pill_jar', m6 if t < m6 + 2.2 else m6 + 2.2, m6 + 2.2 if t < m6 + 2.2 else m7); low(cv, t, m6 + 0.2, '可是，真去买的时候'); return
     bgshot(cv, t, 'vs_drug', m7, t1, 0.12); hi = on(t, WT('o4', '就有一次') - 0.1); a = on(t, m7, 0.3); label(cv, '普通人买头疼药，大约每四次', CX, P(380, 230), P(58, 60), WHITE, a, 'sans_black')
     for i in range(4): x, y = P(300 + 480 * (i % 2), 420 + 360 * i), P(620 + 360 * (i // 2), 470); basket(cv, x, y, P(230, 230), on(t, m7 + 0.12 * i), hi if i == 3 else 0.0)
     label(cv, '有一次，选了贵的名牌', CX, P(1210, 730), P(68, 76), GOLD, on(t, WT('o4', '就有一次') - 0.1), 'sans_black')
@@ -79,7 +79,7 @@ def s_o5(cv, t, t0, t1):
 
 
 def s_o6(cv, t, t0, t1):
-    m1, m2, m3 = M('o6', '我们不敢', '一家公司', '算不算有'); L_ = [(t0, 'baby_milk', {}), (t0 + 0.95, 'dr_road', {}), (m1, 'pill_doc', {}), (m1 + 1.15, 'air_dusk', {}), (m2, 'sg_shake', {})]
+    m1, m2, m3 = M('o6', '我们不敢', '一家公司', '算不算有'); L_ = [(t0, 'baby_milk', {}), (t0 + 0.95, 'dr_road', {}), (m1, 'pill_doc', {}), (m2, 'sg_shake', {})]
     cut(cv, t, L_, t1); low(cv, t, m1, '不敢买便宜的', te=m2); low(cv, t, m2 + 0.2, '靠这份“不敢”赚钱', '一家公司', te=m3 - 0.05); low(cv, t, m3 + 0.05, '算不算有护城河？', col=GOLD)
 
 
