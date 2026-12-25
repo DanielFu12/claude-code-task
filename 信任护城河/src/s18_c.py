@@ -2,7 +2,7 @@
 def s_c1(cv, t, t0, t1):
     m1, m2, m3 = M('c1', '还剩下最后', '该信谁', '这就是第三个')
     if t < m1: shot(cv, t, 'rg_2' if has('rg_2') else 'rg_1', t0, m1, z=(1.02, 1.08)); low(cv, t, t0 + 0.2, '知道了会摔得多重', te=WT('c1', '也知道了') - 0.1); low(cv, t, WT('c1', '也知道了') - 0.05, '也知道了伞的差别'); return
-    if t < m3: zoomst(cv, t, 'rig', m1, m3, z=(1.0, 1.05)); label(cv, '还剩最后一件事', CX, P(310, 200), P(62, 66), WHITE, on(t, m1 + 0.1), 'sans_black'); big(cv, '该信谁？', CX, P(430, 320), P(120, 128), on(t, m2), GOLD, GOLDG); return
+    if t < m3: zoomst(cv, t, 'rig', m1, m3, z=(1.0, 1.05)); label(cv, '还剩最后一件事', CX, P(310, 176), P(62, 66), WHITE, on(t, m1 + 0.1) * (1 if VERT else 1 - on(t, m2 - 0.35, 0.3)), 'sans_black'); big(cv, '该信谁？', CX, P(430, 166), P(120, 112), on(t, m2), GOLD, GOLDG); return
     ask(cv, t, 2, on(t, m3), WT('c1', '叠伞的人') - 0.1)
 
 
@@ -12,7 +12,7 @@ def s_c2(cv, t, t0, t1):
         k = 'rg_fold' if t < t0 + (m1 - t0) * 0.55 else 'rg_1'; shot(cv, t, k, t0 if k == 'rg_fold' else t0 + (m1 - t0) * 0.55, m1); low(cv, t, t0 + 0.3, '专门叠降落伞的兵', '美国陆军'); return
     if t < m2: shot(cv, t, 'rg_line' if has('rg_line') else 'rg_3', m1, m2, off=6.0); low(cv, t, m1 + 0.1, '自己也必须会跳伞'); return
     if t < m3: shot(cv, t, 'rg_pack' if has('rg_pack') else 'rg_3', m2, m3); low(cv, t, m2 + 0.2, '随时准备好', '按照传统'); return
-    if t < m4: shot(cv, t, 'rg_pledge', m3, m4, z=(1.0, 1.04), shade=0.7); low(cv, t, m3 + 0.05, '背上任何一位同行叠的伞', size=P(74, 84)); return
+    if t < m4: shot(cv, t, 'rg_pledge', m3, m4, z=P((1.0, 1.04), (1.0, 1.02)), c0=P(None, (0.5, 0.93)), shade=0.7, cap=False); cv[P(H, 645):] *= 1 - 0.9 * np.clip((np.arange(P(0, H - 645), dtype=np.float32)) / 50, 0, 1)[:, None, None]; caption(cv, 'rg_pledge', 1.0); low(cv, t, m3 + 0.05, '背上任何一位同行叠的伞', size=P(74, 84)); return
     if t < m5: shot(cv, t, 'rg_jump', m4, m5); low(cv, t, WT('c2', '连是谁叠的') - 0.1, '连是谁叠的，都不去查', col=GOLD); return
     shot(cv, t, 'rg_pledge2', m5, t1, z=(1.0, 1.05), shade=0.7); low(cv, t, m6, '我保证，永远保证', 'I will be sure — always', col=GOLD, size=P(100, 110))
 
@@ -24,7 +24,7 @@ def s_c3(cv, t, t0, t1):
         for x0, g_ in ((400, 1.0), (1330, 1 - lin(t, m2 + 1.0, m2 + 1.35))):
             if g_ > 0: m = g_ * (np.clip((130 - np.arange(130, dtype=np.float32)) / 24, 0, 1)[:, None] * np.clip(np.minimum(np.arange(190), 189 - np.arange(190)) / 30, 0, 1)[None].astype(np.float32))[..., None]; w_ = cv[131:132, x0:x0 + 190].copy(); cv[:130, x0:x0 + 190] = cv[:130, x0:x0 + 190] * (1 - m) + w_ * m * 0.75
     u = 1 - on(t, m2 - 0.3, 0.3); n = 3 if VERT else 5
-    for i in range(n): x, y = pt('c3', 'p%d' % i); tag(cv, '“可靠”', x, y + P(170, 150), on(t, m1 + 0.12 * i) * u, TEAL, P(44, 44))
+    for i in range(n): x, y = pt('c3', 'p%d' % i); tag(cv, '“可靠”', x, y + P(170, 118), on(t, m1 + 0.12 * i) * u, TEAL, P(44, 44))
     label(cv, '平时，听不出真假', CX, P(310, 190), P(66, 70), WHITE, on(t, m1 + 0.4) * (1 - on(t, m2 - 0.35, 0.3)), 'sans_black'); X = P(CX, 520); label(cv, '出了事，才看得出来', X, P(1170, 220), P(66, 66), GOLD, on(t, m2 + 0.05) * (1 - on(t, m3 - 0.35, 0.3) if VERT else 1), 'sans_black')      # 竖版放台面上：上面要留给撑开的伞
     if t > m3: label(cv, '自己先扛？', P(290, 520), P(1170, 340), P(62, 64), WHITE, on(t, m3), 'sans_black'); label(cv, '还是让客户摔？', P(760, 520), P(1170, 440), P(62, 64), WHITE, on(t, m4), 'sans_black')
 

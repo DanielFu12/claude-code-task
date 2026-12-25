@@ -97,7 +97,7 @@ def s_v1(cv, t, t0, t1):
 
 def s_z1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('z1', '心脏支架', '可是差别被', '光靠牌子', '头疼药', '差别也几乎', '多付的那些', '是因为不知道', '重要，和值钱')
-    if t >= m8 - 0.12: shot(cv, t, 'eagle', m8 - 0.12, t1, z=(1.02, 1.08), cap=False, gain=0.8); big(cv, '重要', P(CX, 560), P(620, 480), P(170, 180), on(t, m8), WHITE); big(cv, '≠', P(CX, 960), P(800, 480), P(150, 180), on(t, WT('z1', '本来就是') - 0.1), RED); big(cv, '值钱', P(CX, 1360), P(980, 480), P(170, 180), on(t, WT('z1', '值钱，') - 0.1), GOLD, GOLDG); return
+    if t >= m8 - 0.12: shot(cv, t, 'eagle', m8 - 0.12, t1, z=(1.02, 1.08), c0=P(None, (0.5, 0.38)), cap=False, gain=0.8); big(cv, '重要', P(CX, 560), P(620, 330), P(170, 180), on(t, m8), WHITE); big(cv, '≠', P(CX, 960), P(800, 330), P(150, 180), on(t, WT('z1', '本来就是') - 0.1), RED); big(cv, '值钱', P(CX, 1360), P(980, 330), P(170, 180), on(t, WT('z1', '值钱，') - 0.1), GOLD, GOLDG); return
     deep(cv, t); u = 1 - ease(lin(t, m8 - 0.4, m8 - 0.14)); title(cv, '回到开头的两样东西', on(t, t0 + 0.05) * u, GOLD, P(310, 184), P(62, 62)); B = [(60, 390, 1020, 790), (60, 840, 1020, 1240)] if VERT else [(100, 250, 930, 830), (990, 250, 1820, 830)]
     for (x0, y0, x1, y1), nm, s_, ts, h, kd, te, res, c in zip(B, ('stent', 'drug_a'), ('心脏支架', '头疼药'), (m1, m4), (0.95, 0.22), (m2, m5), (m3, m6), ('很难卖高价', '多付，因为不知道'), (SKY, PINK)):
         k = on(t, ts) * u; kk = max(on(t, ts), 0.55 * on(t, WT('z1', '两样东西') - 0.2)) * u; card(cv, x0, y0, x1, y1, (0.06, 0.07, 0.10), 0.94 * u * on(t, t0 + 0.1), mix(LINE, c, on(t, ts)), r=26, w=3); spr(cv, nm, x0 + P(170, 170), y0 + P(170, 190), (P(186, 200) if nm == 'stent' else P(230, 250)), kk); label(cv, s_, x0 + P(170, 170), y1 - P(66, 200), P(50, 52), WHITE, kk, 'sans_black'); X0, X1 = x0 + P(340, 340), x1 - 50
@@ -121,7 +121,9 @@ def s_z3(cv, t, t0, t1):
     m1, m2, m3, m4 = M('z3', '有的公司，靠的是让你害怕', '有的公司，靠的是让你不用', '前一种', '后一种')
     if t < m1: shot(cv, t, 'st_wave' if False else 'mt_sil', t0, m1, z=(1.02, 1.08), off=5.0); low(cv, t, t0 + 0.15, '“不敢”，不是护城河', col=GOLD); return
     zoomst(cv, t, 'z3', m1, t1, z=(1.0, 1.05)); xa, xb = P(290, pt('z3', 'a')[0]), P(790, pt('z3', 'b')[0]); y = P(330, 215)
-    label(cv, '让你害怕', xa, y, P(78, 84), PINK, on(t, m1 + 0.1), 'sans_black'); label(cv, '让你不用害怕', xb, y, P(70, 84), TEAL, on(t, m2 + 0.1), 'sans_black'); ya = P(1010, 720); label(cv, '怕有人说破', xa, ya + P(60, 60), P(64, 66), WHITE, on(t, WT('z3', '怕有人把') - 0.1), 'sans_black'); label(cv, '不怕你拆开看', xb, ya + P(60, 60), P(64, 66), WHITE, on(t, WT('z3', '不怕你拆') - 0.1), 'sans_black')
+    qa, qb = WT('z3', '怕有人把') - 0.1, WT('z3', '不怕你拆') - 0.1; fa, fb = (1, 1) if VERT else (1 - on(t, qa - 0.3, 0.28), 1 - on(t, qb - 0.3, 0.28))      # 横版伞包占满下半屏：答案换在同一行上
+    y = P(330, 168); label(cv, '让你害怕', xa, y, P(78, 78), PINK, on(t, m1 + 0.1) * fa, 'sans_black'); label(cv, '让你不用害怕', xb, y, P(70, 78), TEAL, on(t, m2 + 0.1) * fb, 'sans_black'); ya = P(1118, 168)
+    label(cv, '怕有人说破', xa, ya, P(64, 78), P(WHITE, PINK), on(t, qa), 'sans_black'); label(cv, '不怕你拆开看', xb, ya, P(64, 78), P(WHITE, TEAL), on(t, qb), 'sans_black')
 
 
 def s_z4(cv, t, t0, t1):

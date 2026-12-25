@@ -124,7 +124,7 @@ def stentshot(cv, t, t0, t1, txt, bg='cath3', cap='支架为示意图'):
 def zoomst(cv, t, nm, t0, t1, z=(1.0, 1.06), **kw):
     """静帧慢推"""
     u = lin(t, t0, t1); zz = z[0] + (z[1] - z[0]) * u; r3d(cv, t, nm, z=(zz, zz), at=0.0, **kw)
-    if (nm == 'tri' or (nm in ('rig', 'two') and kw.get('gain', 1) < 0.5)) and VERT: n = 500 if nm == 'rig' else 420; cv[:n] *= np.clip((np.arange(n, dtype=np.float32) - (n - 160)) / 160, 0, 1)[:, None, None]      # 顶上的吊灯只露半截，压到纯黑
+    if (nm in ('tri', 'z3') or (nm in ('rig', 'two') and kw.get('gain', 1) < 0.5)) and VERT: n = 500 if nm == 'rig' else 370 if nm == 'z3' else 420; cv[:n] *= np.clip((np.arange(n, dtype=np.float32) - (n - 160)) / 160, 0, 1)[:, None, None]      # 顶上的吊灯只露半截，压到纯黑
 
 
 # ── 文件原页：推近 + 荧光笔 ──
