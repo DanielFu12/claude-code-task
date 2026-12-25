@@ -13,7 +13,7 @@ for O in ${ONLY:-v h}; do
       G=$W/seg/${O}_g$g; echo "file '$PWD/$G.mp4'" >> $W/seg/gl_$O.txt; [ -f $G.ok ] && continue; : > $G.txt
       seq $((g*4)) $((g*4+3)) | xargs -P 4 -I{} bash -c 'O='$O'; k={}; f=work/seg/${O}_$(printf %02d $k); [ -f $f.ok ] || { ORIENT=$O python3 src/film.py work chunk $((k*'$STEP')) $(((k+1)*'$STEP')) $f.mp4 > $f.log 2>&1 && touch $f.ok; }'
       for k in $(seq $((g*4)) $((g*4+3))); do echo "file '$PWD/$W/seg/${O}_$(printf %02d $k).mp4'" >> $G.txt; done
-      E="-c:v libx264 -b:v ${VB}k -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -passlogfile $G"
+      E="-c:v libx264 -b:v ${VB}k -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -x264-params stitchable=1 -passlogfile $G"      # stitchable：各组参数头写成一样，拼接后任何播放器都能连续解码
       ffmpeg -loglevel error -y -f concat -safe 0 -i $G.txt $E -pass 1 -an -f mp4 /dev/null
       ffmpeg -loglevel error -y -f concat -safe 0 -i $G.txt $E -pass 2 -an $G.mp4
       for k in $(seq $((g*4)) $((g*4+3))); do rm -f $W/seg/${O}_$(printf %02d $k).mp4; done; rm -f $G-0.log $G-0.log.mbtree; touch $G.ok; df -h . | tail -1
