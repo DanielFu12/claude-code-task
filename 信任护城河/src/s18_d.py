@@ -97,7 +97,7 @@ def s_v1(cv, t, t0, t1):
 
 def s_z1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('z1', '心脏支架', '可是差别被', '光靠牌子', '头疼药', '差别也几乎', '多付的那些', '是因为不知道', '重要，和值钱')
-    if t >= m8 - 0.12: shot(cv, t, 'eagle', m8 - 0.12, t1, z=(1.02, 1.08), c0=P(None, (0.5, 0.38)), cap=False, gain=0.8); big(cv, '重要', P(CX, 560), P(620, 330), P(170, 180), on(t, m8), WHITE); big(cv, '≠', P(CX, 960), P(800, 330), P(150, 180), on(t, WT('z1', '本来就是') - 0.1), RED); big(cv, '值钱', P(CX, 1360), P(980, 330), P(170, 180), on(t, WT('z1', '值钱，') - 0.1), GOLD, GOLDG); return
+    if t >= m8 - 0.12: shot(cv, t, 'eagle', m8 - 0.12, t1, z=P((1.02, 1.08), (1.30, 1.34)), c0=P(None, (0.5, 0.36)), cap=False, gain=0.8); big(cv, '重要', P(CX, 560), P(620, 330), P(170, 180), on(t, m8), WHITE); big(cv, '≠', P(CX, 960), P(800, 330), P(150, 180), on(t, WT('z1', '本来就是') - 0.1), RED); big(cv, '值钱', P(CX, 1360), P(980, 330), P(170, 180), on(t, WT('z1', '值钱，') - 0.1), GOLD, GOLDG); return
     deep(cv, t); u = 1 - ease(lin(t, m8 - 0.4, m8 - 0.14)); title(cv, '回到开头的两样东西', on(t, t0 + 0.05) * u, GOLD, P(310, 184), P(62, 62)); B = [(60, 390, 1020, 790), (60, 840, 1020, 1240)] if VERT else [(100, 250, 930, 830), (990, 250, 1820, 830)]
     for (x0, y0, x1, y1), nm, s_, ts, h, kd, te, res, c in zip(B, ('stent', 'drug_a'), ('心脏支架', '头疼药'), (m1, m4), (0.95, 0.22), (m2, m5), (m3, m6), ('很难卖高价', '多付，因为不知道'), (SKY, PINK)):
         k = on(t, ts) * u; kk = max(on(t, ts), 0.55 * on(t, WT('z1', '两样东西') - 0.2)) * u; card(cv, x0, y0, x1, y1, (0.06, 0.07, 0.10), 0.94 * u * on(t, t0 + 0.1), mix(LINE, c, on(t, ts)), r=26, w=3); spr(cv, nm, x0 + P(170, 170), y0 + P(170, 190), (P(186, 200) if nm == 'stent' else P(230, 250)), kk); label(cv, s_, x0 + P(170, 170), y1 - P(66, 200), P(50, 52), WHITE, kk, 'sans_black'); X0, X1 = x0 + P(340, 340), x1 - 50
@@ -112,7 +112,13 @@ def s_z2(cv, t, t0, t1):
         zoomst(cv, t, 'airst', t0, m1, z=(1.04, 1.08), shade=0.35); q = on(t, WT('z2', '为什么有些') - 0.1); X = P(CX, 600)
         big(cv, '为什么有些东西', X, P(1010, 400), P(110, 112), q, WHITE); big(cv, '我们不敢买便宜的？', X, P(1150, 550), P(100, 108), q, GOLD, GOLDG); return
     if t < m2: shot(cv, t, 'glider1', m1, m2); low(cv, t, m1 + 0.05, '因为，我们摔不起'); return
-    if t < m4: zoomst(cv, t, 'shopc', m2, m4, z=(1.0, 1.06)); label(cv, '哪一具，更可靠？', CX, P(320, 806), P(84, 90), WHITE, fade(t, m2 + 0.2, m3, 0.3, 0.2), 'sans_black'); label(cv, '我们自己，看不出来', CX, P(320, 806), P(84, 90), GOLD, on(t, m3 + 0.02), 'sans_black'); return
+    if t < m4:
+        zoomst(cv, t, 'shopc', m2, m4, z=(1.0, 1.06))
+        fa, fb = fade(t, m2 + 0.2, m3, 0.3, 0.2), on(t, m3 + 0.02)
+        if VERT: label(cv, '哪一具，更可靠？', CX, 320, 84, WHITE, fa, 'sans_black'); label(cv, '我们自己，看不出来', CX, 320, 84, GOLD, fb, 'sans_black')
+        else:      # 横版：两行放在两具伞包中间的空墙上，不压伞包
+            for a, b, c, f in (('哪一具', '更可靠？', WHITE, fa), ('我们自己', '看不出来', GOLD, fb)): label(cv, a, 1000, 510, 84, c, f, 'sans_black'); label(cv, b, 1000, 624, 84, c, f, 'sans_black')
+        return
     if t < m5: shot(cv, t, 'usd_cnt', m4, m5); low(cv, t, m4 + 0.1, '只好多付一点钱'); return
     shot(cv, t, 'sg_deal', m5, t1, off=6.0); low(cv, t, m5 + 0.05, '找一个信得过的人', col=GOLD)
 
