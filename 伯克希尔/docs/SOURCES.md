@@ -328,7 +328,7 @@
 
 ## 影像素材
 
-全片 508 个镜头，其中影片镜头取自 79 部影片，另有 210 张照片（多数为本系列前几期已入库的）。影片都来自 archive.org，只用画面，不用原声。
+全片 507 个镜头，其中影片镜头取自 79 部影片，另有 210 张照片（多数为本系列前几期已入库的）。影片都来自 archive.org，只用画面，不用原声。
 
 
 ### 美国之音（公有领域；片中第三方通讯社的画面不用）
@@ -387,7 +387,7 @@
 - [American Engineer (Part IV)](https://archive.org/details/American1956_4)，Handy (Jam) Organization，公有领域（取 1 个镜头，约 2:35）
 - [American Harvest (Part I)](https://archive.org/details/American1955)，Handy (Jam) Organization，公有领域（取 4 个镜头，约 2:22、3:10、3:16、10:39）
 - [American Thrift (Part I)](https://archive.org/details/American1962)，Handy (Jam) Organization，公有领域（取 5 个镜头，约 1:24、6:14、8:38、12:26、12:46）
-- [American Thrift (Part II)](https://archive.org/details/American1962_2)，Handy (Jam) Organization，公有领域（取 10 个镜头，约 0:14、5:08、5:15、9:58、10:26、10:32、10:34、10:38、10:42、10:43）
+- [American Thrift (Part II)](https://archive.org/details/American1962_2)，Handy (Jam) Organization，公有领域（取 10 个镜头，约 0:14、5:10、5:15、9:58、10:26、10:32、10:34、10:38、10:42、10:43）
 - [Behind The Scenes At The Supermarket](https://archive.org/details/BehindTheScenesAtTheSupermarket)，Film Associates，公有领域（取 3 个镜头，约 1:02、7:04、8:28）
 - [Brzdąc (The Kid - 1921) - reż. Charlie Chaplin](https://archive.org/details/Brzdac1921)，Charles Spencer Chaplin，公有领域（取 4 个镜头，约 7:21、7:30、7:38、7:43）
 - [Building a Highway](https://archive.org/details/Building1948)，Encyclopaedia Britannica Films, Inc.，公有领域（取 4 个镜头，约 0:56、1:06、2:08、6:08）
@@ -403,7 +403,7 @@
 - [Life Insurance Occupations](https://archive.org/details/LifeInsu1948)，Holmes (Burton) Films, Inc.，公有领域（取 6 个镜头，约 1:10、1:14、2:08、4:24、6:26、7:33）
 - [Midwest Holiday (Part II)](https://archive.org/details/MidwestH1952_2)，Wilding Picture Productions, Inc.，公有领域（取 2 个镜头，约 9:00、9:12）
 - [Montreal Metro - Lasalle Station and Train Arrivals and Departures](https://archive.org/details/MontrealMetro3)，Nazmus Shakib Khandaker，CC BY 3.0（取 1 个镜头，约 0:27）
-- [Newspaper Story](https://archive.org/details/NewspaperSto)，Encyclopedia Britannica Films, Inc.，公有领域（取 5 个镜头，约 7:20、14:30、14:50、15:14、15:52）
+- [Newspaper Story](https://archive.org/details/NewspaperSto)，Encyclopedia Britannica Films, Inc.，公有领域（取 4 个镜头，约 7:20、14:30、14:50、15:14）
 - [Office Etiquette](https://archive.org/details/OfficeEt1950)，Encyclopaedia Britannica Films，公有领域（取 2 个镜头，约 3:18、5:55）
 - [Passenger Train, The (Second Edition)](https://archive.org/details/Passenge1955)，Encyclopaedia Britannica Films，公有领域（取 3 个镜头，约 2:22、2:48、3:32）
 - [Plane Talk](https://archive.org/details/PlaneTal1965)，Fairbanks (Jerry) Productions，公有领域（取 1 个镜头，约 8:20）
