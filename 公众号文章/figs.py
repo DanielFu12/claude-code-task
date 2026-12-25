@@ -14,7 +14,7 @@ import cv2
 import video_h as VH
 VH.load_clips()
 VH.subtitle = lambda cv, t: None          # 配图不要字幕
-VH.V.chapter_tag = lambda cv, t: None     # 也不要左上角章节标签
+VH.V.chapter_tag = VH.V.chapter_bar = lambda cv, t: None     # 也不要章节标签 / 顶部章节栏
 for sp in specs:
     name, rest = sp.split('=', 1)
     lid, _, frac = rest.partition('@')
