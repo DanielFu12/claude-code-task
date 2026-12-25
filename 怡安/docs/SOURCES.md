@@ -206,16 +206,16 @@
 - [A Great Railroad at Work (Part I)](https://archive.org/details/GreatRai1942)，Jam Handy Organization，1942，公有领域（取 4 个镜头，约 18:02、22:30、23:12、23:31）
 - [Berkeley Fire 1923](https://archive.org/details/berkeley_fire)，作者未注明，1923，公有领域（取 1 个镜头，约 1:14）
 - [Conquer by the Clock](https://archive.org/details/Conquerb1943)，RKO-Pathe，1943，公有领域（取 2 个镜头，约 6:04、6:30）
-- [Flying over Omaha HD Photography Drone](https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm)，作者未注明，CC BY 3.0（取 2 个镜头，约 2:06、2:34）
-- [IBM 305 RAMAC: Promotional Material](https://archive.org/details/Ibm305ramac)，International Business Machines Corporation，约 1956，公有领域（取 3 个镜头，约 1:14、2:22、3:55）
+- [Flying over Omaha HD Photography Drone](https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm)，MB Baltijos Rinkodara，CC BY 3.0（取 2 个镜头，约 2:06、2:34）
+- [IBM 305 RAMAC: Promotional Material](https://archive.org/details/Ibm305ramac)，International Business Machines Corporation，约 1956，公有领域（取 3 个镜头，约 1:14、2:22、4:50）
 - [Introduction to Foreign Trade](https://archive.org/details/Introduc1951)，Coronet Instructional Films，1951，公有领域（取 4 个镜头，约 5:48、7:38、8:06、9:50）
-- [Life Insurance Occupations](https://archive.org/details/LifeInsu1948)，Burton Holmes Films, Inc.，1948，公有领域（取 20 个镜头，约 0:48、1:10、1:14、2:08、2:25、3:26、4:19、4:24、4:50、5:04、5:11、5:22、6:06、6:26、6:30、6:42、6:50、7:10、7:33、7:40）
+- [Life Insurance Occupations](https://archive.org/details/LifeInsu1948)，Burton Holmes Films, Inc.，1948，公有领域（取 19 个镜头，约 0:48、1:10、1:14、2:08、2:25、3:26、4:19、4:24、4:50、5:04、5:11、5:22、6:06、6:26、6:30、6:50、7:10、7:33、7:40）
 - [On Guard! The Story of SAGE](https://archive.org/details/OnGuard1956)，IBM Corporation, Military Products Division，约 1956，公有领域（取 3 个镜头，约 2:00、2:48、4:18）
 - [Reflecting on Hurricane Andrew (Everglades National Park, NPS video)](https://archive.org/details/nps-video-ever-reflecting-on-hurricane-andrew)，美国国家公园管理局，1992，公有领域（取 3 个镜头，约 2:35、2:50、3:34）
 - [Selling as a Career](https://archive.org/details/selling_as_a_career)，作者未注明，1953，公有领域（取 2 个镜头，约 0:35、0:37）
 - [Telegram for America](https://archive.org/details/Telegram1956)，Transfilm，约 1956，公有领域（取 5 个镜头，约 4:30、10:33、10:40、13:09、13:15）
 - [The Lady and the Stock Exchange](https://archive.org/details/The_Lady_and_the_Stock_Exchange)，纽约证券交易所（Paramount Pictures 摄制），1962，页面注明：© 1962 纽约证券交易所，版权局未查到续展登记（取 29 个镜头，约 0:26、0:30、4:02、4:10、4:16、7:24、7:52、8:20、8:40、9:24、9:54、10:12、10:40、10:56、11:04、11:30、15:26、16:20、17:39、17:44、18:08、18:10、18:26、18:28、18:45、19:15、19:27、19:45、21:15）
-- [Trader Thorne](https://archive.org/details/TraderTh1956)，Wilding Picture Productions，约 1956，公有领域（取 6 个镜头，约 12:10、12:26、12:50、13:20、13:50、13:56）
+- [Trader Thorne](https://archive.org/details/TraderTh1956)，Wilding Picture Productions，约 1956，公有领域（取 5 个镜头，约 12:10、12:50、13:20、13:50、13:56）
 - [[Amateur film: Chicago World's Fair]](https://archive.org/details/ChicagoW1933)，作者未注明，约 1933–34，公有领域（取 1 个镜头，约 2:36）
 
 ### 美国国防部 DVIDS 影像（公有领域）
@@ -238,14 +238,18 @@
 - `伯克希尔/work_clips/bank47_496.3.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/bf_corp_12.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/bf_corp_4.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
+- `伯克希尔/work_clips/bf_nyc2_3.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/bf_nyc_2.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/bf_typ2_2.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/bf_typ3_30.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/bf_typ3_7.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
+- `伯克希尔/work_clips/mj_note_11.5.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/mj_note_2.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/mj_note_8.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/news50_914.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
+- `伯克希尔/work_clips/news50_952.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `伯克希尔/work_clips/office50_355.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
+- `伯克希尔/work_clips/tele46_525.mp4`：来源见 `伯克希尔/docs/SOURCES.md`
 - `比亚迪/work_clips/bf_corp_15.mp4`：来源见 `比亚迪/docs/SOURCES.md`
 - `比亚迪/work_clips/bf_corp_25.mp4`：来源见 `比亚迪/docs/SOURCES.md`
 - `比亚迪/work_clips/bf_nyc_4.mp4`：来源见 `比亚迪/docs/SOURCES.md`
@@ -258,8 +262,6 @@
 - `GEICO/agm25`：伯克希尔股东会现场（2025 年）；Good-investing；CC0；https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
 - `GEICO/agm25b`：伯克希尔股东会现场（2025 年）；Good-investing；CC0；https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
 - `GEICO/amex1958`：美国运通柜台；Thomas J. O'Halloran (U.S. News & World Report)；美国国会图书馆 · No known restrictions on publication；https://www.loc.gov/item/2023630584/
-- `GEICO/buffett15`：沃伦·巴菲特（2015 年）；USA International Trade Administration；Public domain；https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg
-- `GEICO/buffett_ku`：沃伦·巴菲特（2005 年）；Mark Hirschey；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg
 - `GEICO/coke`：可口可乐玻璃瓶（阿拉斯加一家杂货店）；Rowanswiki；CC0；https://commons.wikimedia.org/wiki/File%3ACoca-Cola_Bottles_Alaska_2010.jpg
 - `GEICO/geico_hq`：GEICO 总部外景；Carol M. Highsmith；美国国会图书馆 · No known restrictions on publication；https://www.loc.gov/item/2018697968/
 - `BNSF/c_abel`：格雷格·阿贝尔；Tankforwin；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Greg_Abel.jpg
@@ -267,6 +269,8 @@
 - `aon_skyline`：芝加哥与怡安中心；SecretName101；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:20180517_190507_Chicago.jpg
 - `aon_up2`：芝加哥怡安中心；Peter Fitzgerald；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Aon_Center_2.jpg
 - `GEICO/buffett10`：沃伦·巴菲特（2010 年）；Anthony Quintano；CC BY 4.0；https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_Wall_Street_Money_Never_Sleeps_Premiere%2C_New_York_City%2C_2010_%2855363166973%29-corp.jpg
+- `GEICO/buffett15`：沃伦·巴菲特（2015 年）；USA International Trade Administration；Public domain；https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg
+- `GEICO/buffett_ku`：沃伦·巴菲特（2005 年）；Mark Hirschey；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg
 - `doj_corr`：美国司法部大楼内景，2007 年摄；Carol M. Highsmith；美国国会图书馆 · No known restrictions on publication；https://www.loc.gov/resource/highsm.02974/
 - `doj_hall`：美国司法部大楼内景，2007 年摄；Carol M. Highsmith；美国国会图书馆 · No known restrictions on publication；https://www.loc.gov/resource/highsm.02976/
 - `doj_hall2`：美国司法部大楼内景，2007 年摄；Carol M. Highsmith；美国国会图书馆 · No known restrictions on publication；https://www.loc.gov/resource/highsm.02972/
@@ -287,7 +291,6 @@
 - `n_shenzhen`：国际空间站拍摄的深圳、香港夜景；NASA；公有领域（NASA 影像）；https://images.nasa.gov/details/iss072e399613
 - `n_shenzhen2`：深圳卫星影像；NASA；公有领域（NASA 影像）；https://images.nasa.gov/details/PIA12304
 - `news2`：七岁的报童，1910 年；Lewis W. Hine；美国国会图书馆 · No known restrictions on publication；https://www.loc.gov/item/2018675893/
-- `news4`：街头报童，1909 年；Lewis W. Hine；美国国会图书馆 · No known restrictions on publication；https://www.loc.gov/item/2018675089/
 - `台积电/c_fab18`：台积电台南 18 厂（2025）；4300streetcar；CC BY 4.0；https://commons.wikimedia.org/wiki/File:TSMC_Fab_18_May_2025.jpg
 - `巴菲特与可口可乐/coke_ad_1890s`：可口可乐广告画，1890 年代；佚名；Public domain；https://commons.wikimedia.org/wiki/File%3ACocacola-5cents-1900_edit1.jpg
 - `巴菲特与苹果/apple_5th`：苹果第五大道店；Jorge Láscar from Australia；CC BY 2.0；https://commons.wikimedia.org/wiki/File%3AApple_Store_-_Fifth_Avenue_%287181848534%29.jpg

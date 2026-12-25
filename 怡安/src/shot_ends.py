@@ -17,7 +17,7 @@ part=int(sys.argv[2]); os.environ['ORIENT']='h'; sys.argv=['x','work','x']; sys.
 import film,cv2,numpy as np
 K=[(k,s) for k,s in enumerate(film.SH) if '@' in s[2]][part::3]; C={}; R=[]
 def fr(t):
-    f=int(t*30); q=f//2519; c=C.setdefault(q,cv2.VideoCapture(f'work/seg/h_{q:02d}.mp4')); c.set(1,f-q*2519); ok,g=c.read(); return cv2.resize(g,(256,144),interpolation=cv2.INTER_AREA)
+    f=int(t*30); q=f//2341; c=C.setdefault(q,cv2.VideoCapture(f'work/seg/h_{q:02d}.mp4')); c.set(1,f-q*2341); ok,g=c.read(); return cv2.resize(g,(256,144),interpolation=cv2.INTER_AREA)
 for k,s in K:
     a,b=s[0],s[1]; m=max(a+.35,b-1.0); R.append((k,a,[fr(a+.35),fr(m),fr(b-.25)]))
 np.savez(f'{S}outs{part}.npz',k=[r[0] for r in R],a=[r[1] for r in R],f=[r[2] for r in R]); print(len(R))
