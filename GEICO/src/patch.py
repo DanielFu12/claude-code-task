@@ -1,4 +1,5 @@
 """小改动补片：只重渲给定时间段（向外扩到最近的关键帧），按关键帧切开成片、换掉这几段，其余画面与音轨逐包原样保留。
+原片是两遍目标码率编码（初始量化值 26），补片也用目标码率模式，参数头才一致；REPLACE=1 先把原片切成分段并校验、再删原片后拼接，省一份磁盘。
 ORIENT=v|h python3 src/patch.py 成片.mp4 输出.mp4 起-止,起-止…（秒；止写 end 表示到片尾）"""
 import os, re, subprocess, sys, tempfile, shutil
 src, out, spec = sys.argv[1:4]; FPS = 30
@@ -9,14 +10,12 @@ W = []
 for s in spec.split(','):
     a, b = s.split('-'); a = float(a) * FPS; b = n if b == 'end' else float(b) * FPS
     W.append((max(k for k in K if k <= a), min(k for k in K if k >= b)))
-hd = subprocess.run(['ffmpeg', '-v', 'trace', '-i', src, '-c', 'copy', '-frames:v', '1', '-bsf:v', 'trace_headers', '-f', 'null', '-'], capture_output=True, text=True).stderr
-crf = 26 + int(re.search(r'pic_init_qp_minus26\s+\d+ = (-?\d+)', hd)[1])          # 初始量化值与原片一致，参数头才相同，拼接后任何播放器都能连续解码
 d = tempfile.mkdtemp(dir='work')
 cuts = sorted({x for w in W for x in w if 0 < x < n})
 run('ffmpeg', '-v', 'error', '-i', src, '-map', '0:v', '-c', 'copy', '-f', 'segment', '-segment_frames', ','.join(map(str, cuts)), '-reset_timestamps', '1', f'{d}/p%02d.mp4')
 E = [0] + cuts + [n]; ps = []
 def job(j, a, b):
-    ps.append(subprocess.Popen(['bash', '-c', f'python3 src/film.py work chunk {a} {b} {d}/r{j:02d}.mp4 && ffmpeg -v error -y -i {d}/r{j:02d}.mp4 -c:v libx264 -crf {crf} -preset medium -pix_fmt yuv420p {d}/n{j:02d}.mp4']))
+    ps.append(subprocess.Popen(['bash', '-c', f'python3 src/film.py work chunk {a} {b} {d}/r{j:02d}.mp4 && ffmpeg -v error -y -i {d}/r{j:02d}.mp4 -c:v libx264 -b:v 6M -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 {d}/n{j:02d}.mp4']))
 for j, (a, b) in enumerate(zip(E, E[1:])):
     if (a, b) in W:
         if len(ps) >= 4: ps[len(ps) - 4].wait()
@@ -28,5 +27,7 @@ with open(f'{d}/l.txt', 'w') as fl:
     for j, (a, b) in enumerate(zip(E, E[1:])):
         f = f'{d}/{"n" if (a, b) in W else "p"}{j:02d}.mp4'; assert cnt(f) == b - a, (f, cnt(f), b - a); print(f, a, b, ext(f)[:24]); fl.write(f"file '{os.path.abspath(f)}'\n")
 assert len({ext(f'{d}/{"n" if (a, b) in W else "p"}{j:02d}.mp4') for j, (a, b) in enumerate(zip(E, E[1:]))}) == 1, '参数头不一致'
-run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{d}/l.txt', '-i', src, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', out)
+run('ffmpeg', '-v', 'error', '-i', src, '-map', '0:a', '-c', 'copy', f'{d}/a.m4a'); aud = src
+if os.environ.get('REPLACE'): aud = f'{d}/a.m4a'; os.remove(src)
+run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{d}/l.txt', '-i', aud, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', out)
 assert cnt(out) == n and os.path.getsize(out) < 400 * 2 ** 20, os.path.getsize(out); shutil.rmtree(d); print(out, n, os.path.getsize(out))

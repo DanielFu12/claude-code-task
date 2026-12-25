@@ -92,10 +92,10 @@ def tag(t0, t1, small, big):
         cv.box(x, y - HV(34, 30), x + w + 40, y + HV(34, 30), GOLD, a * k, 8); cv.text(small, x + 20, y, HV(36, 32), 'sans_bold', (22, 18, 12), a * k, 'l', shadow=0)
         cv.text(big, x + w + 66, y, fit(big, 'serif_black', HV(64, 58), LW - w - 66), 'serif_black', CREAM, a * k, 'l')
     add(t0, t1, f, 'low', name=big)
-def quote(t0, t1, en, zh, src, zhat=None, enz=None, zhz=None):
+def quote(t0, t1, en, zh, src, zhat=None, enz=None, zhz=None, cy=None):
     x = HV(84, 260); w = HV(912, 1400); ez, zz = enz or HV(64, 62), zhz or HV(50, 46)
     L = wrap_en(en, 'corm_med', ez, w); Z = wrap_zh(zh, 'serif_semi', zz, w); el, zl = ez * 1.18, zz * 1.5; za = zhat or t0 + .55
-    hh = len(L) * el + 44 + len(Z) * zl + 66; y0 = HV(800, 490) - hh / 2
+    hh = len(L) * el + 44 + len(Z) * zl + 66; y0 = HV(cy or 800, 490) - hh / 2      # cy：竖版压在人像上时下移，不压脸
     def f(cv, t, a):
         k = on(t, t0, .6); cv.text('“', x - 6, y0 - HV(30, 26), HV(210, 190), 'playfair', GOLD, a * k * .85, 'l', shadow=.4)
         yy = y0 + el / 2 + 34

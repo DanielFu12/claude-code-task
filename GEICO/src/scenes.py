@@ -175,7 +175,7 @@ low(WT('c6b', '前进保险'), E('c6b') + .15, '1937 年创办', '前进保险',
 rows(WT('c6c', '十六岁'), WT('c6c', '要是收') - .1, [(WT('c6c', '十六岁'), '16 岁', '男孩', CREAM, None), (WT('c6c', '和四十岁'), '40 岁', '已婚，有工作', CREAM, None)], '同样一辆车，风险差别很大')
 rows(WT('c6c', '要是收'), E('c6c') + .2, [(WT('c6c', '要是收'), '收一样的价', '', GOLD2, None), (WT('c6c', '稳当'), '稳当的司机', '嫌贵，走了', CREAM, None), (WT('c6c', '留下来的'), '留下来的', '多半容易出事', RED, None)])
 low(WT('c6d', '请车主'), E('c6d') + .15, '装一个小设备', '按实际怎么开车定价', bigat=WT('c6d', '按他实际'), sz=92)
-quote(WT('c6e', '但在他看来'), E('c6e') + .9, 'I don’t see in this new experiment — anything that threatens GEICO in any way.', '我看不出这项新试验，会对 GEICO 构成任何威胁。', '巴菲特，伯克希尔 2012 年股东会')
+quote(WT('c6e', '但在他看来'), E('c6e') + .9, 'I don’t see in this new experiment — anything that threatens GEICO in any way.', '我看不出这项新试验，会对 GEICO 构成任何威胁。', '巴菲特，伯克希尔 2012 年股东会', cy=1050)
 def _c6f():
     t0, t1 = WT('c6f', '每收'), E('c6f') + .3; f1, f2, n = WT('c6f', '少七'), WT('c6f', '多出十二'), WT('c6f', '省下来的'); cx = HV(540, 960); u = HV(34, 58); y = HV(560, 330)
     def f(cv, t, a):
@@ -185,7 +185,7 @@ def _c6f():
         k = eio((t - n) / .8); y3 = y2 + HV(170, 150); cv.box(cx + 4, y3 - 44, cx + 5 * u * k, y3 + 44, RED, a * (t > n), 6); cv.text('合计落后约 $5', cx - 30, y3, HV(62, 60), 'serif_black', CREAM, a * on(t, n), 'r')
     add(t0, t1, f, 'full', '资料：伯克希尔 2019 年股东会（均为约数）', name='费用与赔款')['cap'] = S('c6g') + .02
 _c6f()
-quote(WT('c6g', '世上的事') - .1, E('c6g') + 1.1, '…every once in a while, somebody’s a little better at something than we are.', '……隔一阵子，总有人在某件事上比我们强一点。', '芒格，伯克希尔 2019 年股东会', zhat=WT('c6g', '隔一阵'))
+quote(WT('c6g', '世上的事') - .1, E('c6g') + 1.1, '…every once in a while, somebody’s a little better at something than we are.', '……隔一阵子，总有人在某件事上比我们强一点。', '芒格，伯克希尔 2019 年股东会', zhat=WT('c6g', '隔一阵'), cy=1030)
 rows(WT('c6h', '盖可的承保亏损'), E('c6h') + .2, [(WT('c6h', '盖可的承保亏损'), 'GEICO', '承保亏损 $18.8 亿', RED, None), (WT('c6h', '前进保险'), '前进保险', '照样有承保利润', GOLD2, None)], '2022 年', src='资料：伯克希尔、前进保险 2022 年年报')
 low(WT('c6h2', '有效保单') - .38, WT('c6h2', '也是在') - .05, 'GEICO 有效保单，2022 年', '少了 8.9%', bigat=WT('c6h2', '少了将近'), col=RED, sz=124, src='资料：伯克希尔 2022 年年报')
 bars(WT('c6h2', '也是在'), E('c6h2') + .3, [(WT('c6h2', '前进保险的'), '前进保险，第 2', '$389 亿', 389, GOLD2), (WT('c6h2', '超过了'), 'GEICO，第 3', '$381 亿', 381, GREY)], '2022 年美国车险保费', src='资料：标普全球市场财智，2023 年 3 月')
