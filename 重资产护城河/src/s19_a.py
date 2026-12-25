@@ -60,7 +60,7 @@ def s_title(cv, t, t0, t1):
 
 def s_p1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('p1', '不是古董', '也不是老酒', '古董摆着', '一座桥要是断了', '再老，', '我们说的')
-    cutlow(cv, t, [(t0, 'pot1', '不是古董', '先说清楚'), (m2, 'wine1', '也不是老酒', '先说清楚'), (m3, 'pot2', '摆着不动，也有人收藏', '古董'), (m4, 'gh_sup', '桥要是断了'), (m5, 'am_cus2', '再老，也没人交过桥费'), (m6, 'am_drive', '还在干活的老东西', '我们说的，是', dict(col=GOLD))][0 if True else 0:], t1)
+    cutlow(cv, t, [(t0, P('vase1', 'vase1_h'), '不是古董', '先说清楚'), (m2, 'wine1', '也不是老酒', '先说清楚'), (m3, P('vase2', 'vase2_h'), '摆着不动，也有人收藏', '古董'), (m4, 'gh_sup', '桥要是断了'), (m5, 'am_cus2', '再老，也没人交过桥费'), (m6, 'am_drive', '还在干活的老东西', '我们说的，是', dict(col=GOLD))][0 if True else 0:], t1)
 
 
 def s_p2(cv, t, t0, t1):
@@ -137,7 +137,7 @@ def s_p8(cv, t, t0, t1):
 
 def s_p9(cv, t, t0, t1):
     m1, m2, m3, m4 = M('p9', '可是，它说的', '没有说这门', '得站到桥头', '问三个问题'); zoomst(cv, t, 'q0', t0, t1, z=(1.0, 1.12), gain=0.85, shade=0.8); f = fade(t, t0 + 0.05, m2 + 0.3, 0.3, 0.6); big(cv, 'HALO', CX, P(400, 260), P(220, 220), f, GOLD, GOLDG); label(cv, '说的，是资产的样子', CX, P(560, 410), P(64, 66), WHITE, fade(t, m1 + 0.1, m2 + 0.3, 0.3, 0.6), 'sans_black')
-    q = m2 + 0.95; label(cv, '这门生意，守得住吗？', CX, P(400, 260), P(88, 96), WHITE, fade(t, q, m3, 0.35, 0.25), 'sans_black'); low(cv, t, m3 + 0.2, '到桥头，问三个问题', col=GOLD)
+    q = m2 + 0.95; label(cv, '这门生意，守得住吗？', CX, P(400, 830), P(88, 96), WHITE, fade(t, q, m3, 0.35, 0.25), 'sans_black'); low(cv, t, m3 + 0.2, '到桥头，问三个问题', col=GOLD)
 
 
 def s_p10(cv, t, t0, t1):

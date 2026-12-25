@@ -100,7 +100,7 @@ def s_a7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('a7', '可是船厂', '谁有钱', '所以，第一问', '能不能很快', '花钱就能'); b = _r3info('ships_' + _o); s0 = b['base'] if b else m1; te = b['base'] + b['n'] / FPS if b else m3
     if t < s0: shot(cv, t, 'ship4', t0, s0, off=9.0); low(cv, t, t0 + 0.2, '还是那么大，那么重'); return
     if t < te: r3d(cv, t, 'ships', shade=0.8); head2(cv, '船厂开着门', '谁有钱，谁都能订', on(t, m1 + 0.05), on(t, m2), P(330, 210), P(72, 74), x=P(CX, 1480)); return
-    if t < m5: zoomst(cv, t, 'gst', te, m5, z=(1.0, 1.05), shade=0.8); head2(cv, '不光是贵不贵', '还有：能不能很快再放一个？', on(t, WT('a7', '不光是') - 0.1), on(t, WT('a7', '还有别人') - 0.05), P(330, 210), P(68, 74)); return
+    if t < m5: zoomst(cv, t, 'gst', te, m5, z=(1.0, 1.05), shade=0.8); head2(cv, '不光是贵不贵', '还有：能不能很快再放一个？', on(t, WT('a7', '不光是') - 0.1), on(t, WT('a7', '还有别人') - 0.05), P(330, 764), P(68, 76)); return
     shot(cv, t, 'port4', m5, t1); low(cv, t, m5 + 0.05, '花钱就能买到的', te=WT('a7', '也拦不住') - 0.12); low(cv, t, WT('a7', '也拦不住') - 0.08, '再重，也拦不住人', col=GOLD)
 
 
@@ -174,7 +174,7 @@ def s_b7(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('b7', '只适用于', '音乐', '这些不会', '钢铁不在', '桥身会老', '一直不过时')
     if t < m4: cut(cv, t, [(t0, 'book_r', {}), (m2, 'cel1', {}), (WT('b7', '想法') - 0.05, 'st_lamp', {}), (m3, 'books4', {})], m4); low(cv, t, m1 + 0.05, '只适用于', '书、音乐、想法', te=m3 - 0.02) if False else low(cv, t, m1 + 0.05, '书、音乐、想法', '这个说法，只适用于', te=m3 - 0.02); low(cv, t, m3 + 0.03, '不会磨坏的东西', '这个说法，只适用于'); return
     if t < m5: shot(cv, t, 'rust1', m4, m5); low(cv, t, m4 + 0.05, '钢铁，会锈', col=PINK); return
-    zoomst(cv, t, 'q0', m5, t1, z=(1.0, 1.08), shade=0.7, gain=0.85); label(cv, '桥身会老', CX, P(330, 210), P(72, 76), MUTE, on(t, m5 + 0.05), 'sans_black'); z = pop(t, WT('b7', '过河') - 0.1); big(cv, '“过河”', CX, P(470, 340), P(160, 170), z[1], GOLD, GOLDG, scale=z[0]); low(cv, t, m6 + 0.05, '一直不过时')
+    zoomst(cv, t, 'q0', m5, t1, z=(1.0, 1.08), shade=0.7, gain=0.85); label(cv, '桥身会老', CX, P(278, 180), P(62, 64), MUTE, on(t, m5 + 0.05), 'sans_black'); label(cv, '一直不过时的，是', CX, P(372, 274), P(62, 64), WHITE, on(t, m6 + 0.05), 'sans_black'); z = pop(t, WT('b7', '过河') - 0.1); big(cv, '“过河”', CX, P(510, 414), P(150, 160), z[1], GOLD, GOLDG, scale=z[0])
 
 
 def _rails():

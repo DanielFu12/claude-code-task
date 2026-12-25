@@ -2,7 +2,7 @@
 def s_f1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('f1', '第一件', '二零二六年七月', '大卡车', '老桥，不办卡', '办了卡', '新桥收'); b = _r3info('open_' + _o); s0 = b['base'] if b else m1; te = b['base'] + b['n'] / FPS if b else m3
     if t < s0: zoomst(cv, t, 'lotf', t0, s0, gain=0.7, shade=0.8); low(cv, t, t0 + 0.4, '大公司，一样会碰上'); return
-    if t < te: r3d(cv, t, 'open', shade=0.8); label(cv, '第二座桥，真的造出来了', CX, P(340, 210), P(72, 78), WHITE, fade(t, m1 + 0.3, m2 + 0.2, 0.3, 0.25), 'sans_black'); q = on(t, m2 + 0.5); big(cv, '2026.7.27', CX, P(340, 210), P(110, 116), q, GOLD, GOLDG); label(cv, '新桥通车', CX, P(460, 330), P(60, 62), WHITE, q, 'sans_black'); return
+    if t < te: r3d(cv, t, 'open', shade=0.8); label(cv, '第二座桥，真的造出来了', CX, P(340, 830), P(72, 84), WHITE, fade(t, m1 + 0.3, m2 + 0.2, 0.3, 0.25), 'sans_black'); q = on(t, m2 + 0.5); big(cv, '2026.7.27', CX, P(340, 780), P(110, 116), q, GOLD, GOLDG); label(cv, '新桥通车', CX, P(460, 890), P(60, 62), WHITE, q, 'sans_black'); return
     bgshot(cv, t, 'gh_nite', te, t1, 0.12); a = on(t, te, 0.3); title(cv, '大卡车，一个车轴过一次', a, WHITE, P(330, 190), P(66, 70)); B = [('新桥', '8.75 美元', '', TEAL, m6), ('老桥 · 不办卡', '20 美元', '', PINK, m4), ('老桥 · 办了卡', '15 美元', '', GOLD, m5)]; x0, x1 = P(80, 340), P(1000, 1580); y0, g, h = P(460, 290), P(270, 190), P(200, 146)
     for i, (s, v, _, c, ts) in enumerate(B): k = on(t, ts); y = y0 + i * g; card(cv, x0, y, x1, y + h, mix((0.05, 0.06, 0.085), mix(c, INK, 0.84), k), 0.94 * a, mix(LINE, c, k), r=24, w=3, glow=0.4 * k); label(cv, s, x0 + 40, y + h / 2, P(56, 62), WHITE, a, 'sans_black', 'l'); big(cv, v, x1 - 44, y + h / 2, P(76, 84), k * a, c, None, 'r')
     source(cv, '两座桥公布的过桥费，2026 年', a)
@@ -10,7 +10,7 @@ def s_f1(cv, t, t0, t1):
 
 def s_f2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('f2', '四分之一', '到了十一月', '比上一年', '小客车，少了', '两国之间', '可是有一件事', '老桥就先', '降到了'); b = _r3info('shift_' + _o); te = b['base'] + b['n'] / FPS if b else m2
-    if t < te: r3d(cv, t, 'shift', shade=0.8); z = pop(t, m1); big(cv, '1/4', CX, P(370, 236), P(170, 170), z[1], TEAL, scale=z[0]); label(cv, '的卡车，走了新桥', CX, P(510, 366), P(60, 62), WHITE, on(t, m1 + 0.2), 'sans_black'); source(cv, '新桥开通后四个月，密歇根州与安大略省之间', on(t, t0 + 0.4)); return
+    if t < te: r3d(cv, t, 'shift', shade=0.8); z = pop(t, m1); big(cv, '1/4', CX, P(370, 760), P(170, 140), z[1], TEAL, scale=z[0]); label(cv, '的卡车，走了新桥', CX, P(510, 880), P(60, 62), WHITE, on(t, m1 + 0.2), 'sans_black'); source(cv, '新桥开通后四个月，密歇根州与安大略省之间', on(t, t0 + 0.4)); return
     if t < m5:
         bgshot(cv, t, 'am_lane', te, m5, 0.12); a = on(t, te, 0.3); title(cv, '老桥上的车，比上一年同月', a, WHITE, P(330, 190), P(62, 66)); x0, x1 = P(90, 340), P(990, 1580); G = _e.GMASK
         for i, (ic, s, v, ts, c) in enumerate((('local_shipping', '卡车', 0.08, WT('f2', '少了百分之八') - 0.1, GOLD), ('directions_car', '小客车', 0.44, m4, PINK))):
@@ -186,5 +186,5 @@ def s_z3(cv, t, t0, t1):
 
 
 def s_z4(cv, t, t0, t1):
-    m1, m2, m3, m4 = M('z4', '能让一座', '是别人很难', '而对岸', '一直有人'); r3d(cv, t, 'fin', shade=0.78); label(cv, '钢铁，只会越来越旧', CX, P(360, 230), P(80, 88), WHITE, fade(t, t0 + 0.2, m1 - 0.05, 0.4, 0.3), 'sans_black'); label(cv, '能让老桥越来越值钱的', CX, P(360, 230), P(74, 84), WHITE, fade(t, m1 + 0.3, m2 - 0.05, 0.35, 0.25), 'sans_black')
-    f = fade(t, m2 + 0.25, m4 + 99, 0.4, 0.1); label(cv, '别人很难再造一座', CX, P(350, 210), P(88, 96), GOLD, f, 'sans_black'); label(cv, '对岸，一直有人要去', CX, P(490, 340), P(88, 96), GOLD, on(t, m3 + 0.05, 0.5), 'sans_black')
+    m1, m2, m3, m4 = M('z4', '能让一座', '是别人很难', '而对岸', '一直有人'); r3d(cv, t, 'fin', shade=0.78); label(cv, '钢铁，只会越来越旧', CX, P(360, 830), P(80, 88), WHITE, fade(t, t0 + 0.2, m1 - 0.05, 0.4, 0.3), 'sans_black'); label(cv, '能让老桥越来越值钱的', CX, P(360, 830), P(74, 84), WHITE, fade(t, m1 + 0.3, m2 - 0.05, 0.35, 0.25), 'sans_black')
+    f = fade(t, m2 + 0.25, m4 + 99, 0.4, 0.1); label(cv, '别人很难再造一座', CX, P(350, 752), P(88, 92), GOLD, f, 'sans_black'); label(cv, '对岸，一直有人要去', CX, P(490, 868), P(88, 92), GOLD, on(t, m3 + 0.05, 0.5), 'sans_black')

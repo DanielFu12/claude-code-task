@@ -454,5 +454,21 @@
   "artist": "ArnoldReinhold",
   "license": "CC BY 3.0",
   "page": "https://commons.wikimedia.org/wiki/File:West_Side_NYCRR_37_St_1988.agr.jpg"
+ },
+ "vase1": {
+  "title": "Jar with dragon (Xuande period, early 15th century)",
+  "author": "The Metropolitan Museum of Art",
+  "date": "",
+  "artist": "The Metropolitan Museum of Art",
+  "license": "CC0 / Public domain",
+  "page": "https://www.metmuseum.org/art/collection/search/39666"
+ },
+ "vase2": {
+  "title": "Jar with carp in lotus pond (Jiajing period, mid-16th century)",
+  "author": "The Metropolitan Museum of Art",
+  "date": "",
+  "artist": "The Metropolitan Museum of Art",
+  "license": "CC0 / Public domain",
+  "page": "https://www.metmuseum.org/art/collection/search/42549"
  }
 }
