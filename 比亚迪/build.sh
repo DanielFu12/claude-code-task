@@ -12,7 +12,7 @@ python3 src/tts_take.py $WORK              # 整篇录音（按章）与逐句�
 python3 src/voice_build.py $WORK           # 分章声色统一 → 逐句对齐切句 → 校验
 python3 src/scan_filler.py $WORK fix       # 停顿里的杂音 / 语气词清理（voice_build 每次重跑后都要再跑）
 python3 src/timeline.py $WORK
-python3 src/score_cues.py $WORK && python3 src/audio_mix.py $WORK   # 配乐：授权曲目按叙事剪辑卡点（曲源见 docs/SOURCES.md）
+python3 src/score2.py $WORK && python3 src/audio_mix.py $WORK   # 配乐：一章一首完整的曲子（Scott Buckley 原曲放在 work/music_sb/，曲目与署名见 docs/SOURCES.md）
 python3 src/prep.py                        # 影片素材：按 src/edit.py 的镜头表截取、裁切、统一帧率
 python3 src/make_doc.py && python3 src/make_portrait.py       # 起诉书、年报、股东信原页裁片；让到一侧的人像（DOCS=官方 PDF 所在目录）
 for o in v h; do ORIENT=$o python3 src/audit.py $WORK record; done  # 版式审查，两版都要清零

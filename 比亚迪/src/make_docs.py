@@ -11,7 +11,7 @@ ov.quote = quote
 import scenes, edit, prep
 from film import CHN
 TL = json.load(open(f'{work}/timeline.json')); SEG = {s['id']: s for s in TL['segs']}; CH = TL['chapters']
-IAF = 'assets/media/ia_clips.json'; IA0 = json.load(open(IAF)); IA = {}; CU = json.load(open(f'{work}/music/cues.json'))
+IAF = 'assets/media/ia_clips.json'; IA0 = json.load(open(IAF)); IA = {}; CU = json.load(open(f'{work}/music/cues2.json'))
 def ts(s): return f'{int(s // 60)}:{s % 60:04.1f}'
 REFS = [s[0] for _, L in edit.V for s in L]
 NOLIC = {}
@@ -62,10 +62,13 @@ for k in sorted(ims):
     tab.append((use, f'{who} · {lib}{c.get("license", "")}'))
 w('\n## 声音\n')
 w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章整录，逐句子序列 DTW 切句，对齐与逐字核对通过；各章音高、频谱、响度统一到全片（`src/voice_match.py`，只过一遍处理）；填充音“嗯”等全文排查（`src/scan_filler.py`）。旁白保持干声，不加混响、不垫噪底，不模仿任何真实人物。')
-w('- 配乐：Kevin MacLeod（incompetech.com），CC BY 4.0，可商用、需署名。共 ' + str(len({c['n'] for c in CU})) + ' 首：' + '、'.join(f'《{f[:-4]}》' for f in sorted({c['file'] for c in CU})) + '。按旁白的冲突、揭晓、转折重新剪辑，不循环；同一首曲子再出现时取不同的乐段，乐句不重复。')
-w('- 混音：旁白优先，逐句保证旁白比配乐高 14 LU 以上（平均约 17.5 LU）；整片 −14 LUFS，峰值 −1.0 dBFS。能量曲线见 `docs/配乐能量曲线.png`。')
-w('\n### 配乐分段\n\n| 时间 | 曲目 | 取自曲中 |\n|---|---|---|')
-for c in sorted(CU, key=lambda c: c['Ta']): w(f'| {ts(c["Ta"])}–{ts(c["Tb"])} | {c["file"][:-4]} | {ts(c["ta"])}–{ts(c["tb"])} |')
+ti = list(dict.fromkeys(c['title'] for c in CU))
+w(f'- 配乐：Scott Buckley（www.scottbuckley.com.au），CC BY 4.0，可商用、可改编、需署名。共 {len(ti)} 首，全片 {len(CU)} 段：一章一首完整的曲子，用乐曲自己的开头和收尾；曲内只在小节线上转接，转接点两侧的和声、音色、力度相近；《The Climb》是主题动机：开场提出两个问题时屏住气、片名处全奏，最后一章回来，说到“第一个问题的答案”时再全奏，推到片尾。九首都没有在下一期（伯克希尔）用过。')
+w('- 配乐署名（发布到视频平台时，**必须写进视频简介**；不要把成片音轨登记到 Content ID 一类的音频指纹库）：\n')
+for x in ti: w(f'  - ‘{x}’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au')
+w('\n- 混音：旁白优先，说话时旁白平均比配乐高约 13.3 LU，逐句不低于 10.5 LU；句间、章节卡、重拍处配乐放开；尾声逐步推到全片最高点，片尾 logo 落在最后一个重拍上。整片 −14 LUFS，编码前过一遍限幅，防止 AAC 编码后削波。能量曲线见 `docs/配乐能量曲线.png`。')
+w('\n### 配乐分段\n\n| 时间 | 曲目 | 对位（片中 → 曲中） |\n|---|---|---|')
+for c in CU: w(f'| {ts(c["T0"])}–{ts(c["T1"])} | {c["title"]} | ' + '；'.join(f'{ts(a[0])} {a[2].lstrip("*")}' + (f'（曲中 {ts(a[1])}）' if a[1] else '') for a in c['anchors'] if a[2]) + ' |')
 def label(t):
     for k, (a, b) in CH.items():
         if abs(t - a) < .3: return {'title': '片名', 'end': '片尾'}.get(k) or (NAMES[k] + '（章节卡）' if k in NAMES else k)
@@ -75,12 +78,11 @@ def label(t):
         if g['start'] - .25 <= t <= g['start'] + g['dur'] + .1:
             x = l[3] or l[2]; k = next((i for i, tt in g['ct'] if g['start'] + tt >= t - .06), 0); s = re.split('[，。？：；！]', x[k:])[0][:22]; return f'“{s}”'
     return '句间停顿'
-w('\n### 卡点表（重拍与画面、关键词同帧）\n\n| 时间 | 落点 |\n|---|---|')
-for c in sorted(CU, key=lambda c: c['T']):
-    if c['hit']: w(f'| {ts(c["T"])} | {label(c["T"])} |')
+w('\n### 卡点表（乐曲的段落点与小节重拍，对到章节卡、关键词和画面）\n\n| 时间 | 落点 |\n|---|---|')
+hits = {round(a[0], 2): a[2].lstrip('*') for c in CU for a in c['anchors'] if a[1] and a[2]}; hits.update({round(a[0], 2): label(a[0] + .06) for c in CU for a in c['snaps']})
+for t, x in sorted(hits.items()): w(f'| {ts(t)} | {x} |')
 w('\n## 版式审查\n\n`src/audit.py` 对竖版、横版各按每秒 8 次检查文字互压、停留时间、出界、压角标、闯字幕带、字号、线穿字，并每秒一次实测文字与底图的对比度；报告存在 `work/audit_v|h/report.txt`，两版均已清零。')
 open('docs/SOURCES.md', 'w').write('\n'.join(out) + '\n')
-if os.path.exists(f'{work}/music/curve.png'): shutil.copy(f'{work}/music/curve.png', 'docs/配乐能量曲线.png')
 tab = list(dict.fromkeys(tab))
 T = '| 图片内容 | 作者与授权 |\n|---|---|\n' + '\n'.join(f'| {a} | {b} |' for a, b in tab)
 art = re.sub(r'(## 配图与署名\n\n).*?(\n\n\*本文不构成)', lambda m: m[1] + T + m[2], art, flags=re.S); open('公众号长文.md', 'w').write(art)
