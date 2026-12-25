@@ -125,14 +125,14 @@ def s_z3(cv, t, t0, t1):
 
 
 def s_z4(cv, t, t0, t1):
-    m1, m2, m3, m4 = M('z4', '他说：应该能', '要是他说', '我背着它', '你还会只问'); r3d(cv, t, 'z4', shade=0.45); X, Y = P(CX, 1360), P(330, 240)
-    label(cv, '他说：“应该能。”', X, Y, P(84, 84), WHITE, fade(t, m1, m2, 0.3, 0.25), 'sans_black'); k = fade(t, WT('z4', '这具伞是我叠') - 0.1, m4 - 0.02, 0.3, 0.25); label(cv, '“这具伞，是我叠的。', X, P(310, 220), P(76, 76), WHITE, k, 'serif_semi'); label(cv, '我背着它，先跳给你看。”', X, P(420, 336), P(76, 76), GOLD, min(k, on(t, m3)), 'serif_semi'); label(cv, '还会只问价钱吗？', X, Y, P(92, 90), GOLD, on(t, m4 + 0.05), 'sans_black')
+    m1, m2, m3, m4 = M('z4', '他说：应该能', '要是他说', '我背着它', '你还会只问'); r3d(cv, t, 'z4', shade=0.45); X, Y = P(CX, 1480), P(330, 520)
+    label(cv, '他说：“应该能。”', X + P(0, 50), Y, P(84, 72), WHITE, fade(t, m1, m2, 0.3, 0.25), 'sans_black'); k = fade(t, WT('z4', '这具伞是我叠') - 0.1, m4 - 0.02 if VERT else m3 + 0.05, 0.3, 0.25); label(cv, '“这具伞，是我叠的。%s' % P('', '”'), X, P(310, 530), P(76, 72), WHITE, k, 'serif_semi'); label(cv, '我背着它，先跳给你看。”', X, P(420, 336), P(76, 76), GOLD, min(k, on(t, m3)) if VERT else 0, 'serif_semi'); label(cv, '还会只问价钱吗？', X, Y, P(92, 90), GOLD, on(t, m4 + P(0.05, 1.05)), 'sans_black')      # 横版：人从柜台后走到画面中间，走稳了字才出来
 
 
 def s_z5(cv, t, t0, t1):
     m1, m2, m3 = M('z5', '差别，会让人', '可真正的护城河', '第一个跳下去'); tj = WT('z5', '第一个跳下去') + 0.35
     if t < m1: shot(cv, t, 'rg_wait', t0, m1); low(cv, t, t0 + 0.1, '重要，会让人害怕'); return
     if t < m2: shot(cv, t, 'usd_cnt', m1, m2, off=6.0); low(cv, t, m1 + 0.05, '差别，会让人多付钱'); return
-    if t < tj: r3d(cv, t, 'z5a', shade=0.35); label(cv, '真正的护城河', P(CX, 430), P(310, 330), P(92, 92), GOLD, on(t, m2 + 0.05), 'sans_black'); return
+    if t < tj: r3d(cv, t, 'z5a', shade=0.35); label(cv, '真正的护城河', P(CX, 300), P(310, 330), P(92, 84), GOLD, on(t, m2 + 0.05), 'sans_black'); return
     r3d(cv, t, 'z5', shade=0.0)
     if t < tj + 0.25: cv += 0.12 * (1 - lin(t, tj, tj + 0.25))

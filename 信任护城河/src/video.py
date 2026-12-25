@@ -234,7 +234,7 @@ def shot(cv, t, k, t0, t1, a=1.0, z=(1.02, 1.09), c0=None, c1=None, off=None, sh
         im = cv2.resize(f, (w_, h_), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); x0 = int(W * (0.5 if VERT else foc.get('x', 0.5)) - w_ / 2); y0 = int((Y0 + Y1) / 2 - h_ / 2) + P(-30, -22)
         xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + w_), min(H, y0 + h_); sub = im[ya - y0:yb - y0, xa - x0:xb - x0]
         if foc.get('soft'):      # 黑底人像：四边羽化进黑底，不露方框
-            out *= 0.12; e = foc['soft']; hh_, ww_ = sub.shape[:2]; rx = np.clip(np.minimum(np.arange(ww_), ww_ - 1 - np.arange(ww_)) / e, 0, 1); ry = np.clip(np.minimum(np.arange(hh_), hh_ - 1 - np.arange(hh_)) / e, 0, 1); m = (rx[None] * ry[:, None])[..., None].astype(np.float32); m = m * m * (3 - 2 * m); out[ya:yb, xa:xb] = out[ya:yb, xa:xb] * (1 - m) + sub * m
+            out *= foc.get('bgk', 0.12); e = foc['soft']; hh_, ww_ = sub.shape[:2]; rx = np.clip(np.minimum(np.arange(ww_), ww_ - 1 - np.arange(ww_)) / e, 0, 1); ry = np.clip(np.minimum(np.arange(hh_), hh_ - 1 - np.arange(hh_)) / e, 0, 1); m = (rx[None] * ry[:, None])[..., None].astype(np.float32); m = m * m * (3 - 2 * m); out[ya:yb, xa:xb] = out[ya:yb, xa:xb] * (1 - m) + sub * m
         else: out[ya:yb, xa:xb] = sub
     elif VERT:
         out = blurred(f, 0.34); im = cover(f, W, hh, zz, cx, cy); m = FEATH[Y0:Y1]; out[Y0:Y1] = out[Y0:Y1] * (1 - m) + im * m

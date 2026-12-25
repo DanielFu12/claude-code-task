@@ -113,6 +113,7 @@ def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62):
     cv[:] = f * gain * (1 - shade * _VY) * (1 - 0.40 * _VT)
     cv *= _VB
     if nm in ('ask', 'shop', 'b4', 'z4') and VERT: cv[:400] *= np.clip((np.arange(400, dtype=np.float32) - 200) / 200, 0, 1)[:, None, None]      # 顶上的吊灯只露半截
+    if nm in ('ask', 'z4', 'shopc') and VERT: n = 400 if nm == 'shopc' else 500; cv[:n + 60] *= 0.22 + 0.78 * _smooth(np.clip((np.arange(n + 60, dtype=np.float32) - n + 40) / 100, 0, 1))[:, None, None]      # 货架顶层压进暗处，标题后面不留亮盒子
 
 
 def stentshot(cv, t, t0, t1, txt, bg='cath3', cap='支架为示意图'):

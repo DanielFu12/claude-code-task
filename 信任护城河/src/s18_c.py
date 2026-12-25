@@ -19,9 +19,13 @@ def s_c2(cv, t, t0, t1):
 
 def s_c3(cv, t, t0, t1):
     m1, m2, m3, m4 = M('c3', '人人都说', '只有出了事', '是自己先扛', '还是让客户')
-    r3d(cv, t, 'c3', shade=0.45); u = 1 - on(t, m2 - 0.3, 0.3); n = 3 if VERT else 5
+    r3d(cv, t, 'c3', shade=0.45)
+    if not VERT:      # 横版：两盏吊灯只在章节栏下露出半截，盖成墙色（右边那盏在伞撑开之前就淡掉）
+        for x0, g_ in ((400, 1.0), (1330, 1 - lin(t, m2 + 1.0, m2 + 1.35))):
+            if g_ > 0: m = g_ * (np.clip((130 - np.arange(130, dtype=np.float32)) / 24, 0, 1)[:, None] * np.clip(np.minimum(np.arange(190), 189 - np.arange(190)) / 30, 0, 1)[None].astype(np.float32))[..., None]; w_ = cv[131:132, x0:x0 + 190].copy(); cv[:130, x0:x0 + 190] = cv[:130, x0:x0 + 190] * (1 - m) + w_ * m * 0.75
+    u = 1 - on(t, m2 - 0.3, 0.3); n = 3 if VERT else 5
     for i in range(n): x, y = pt('c3', 'p%d' % i); tag(cv, '“可靠”', x, y + P(170, 150), on(t, m1 + 0.12 * i) * u, TEAL, P(44, 44))
-    label(cv, '平时，听不出真假', CX, P(310, 190), P(66, 70), WHITE, on(t, m1 + 0.4) * (1 - on(t, m2 - 0.35, 0.3)), 'sans_black'); X = P(CX, 520); label(cv, '出了事，才看得出来', X, P(310, 220), P(66, 66), GOLD, on(t, m2 + 0.05), 'sans_black')
+    label(cv, '平时，听不出真假', CX, P(310, 190), P(66, 70), WHITE, on(t, m1 + 0.4) * (1 - on(t, m2 - 0.35, 0.3)), 'sans_black'); X = P(CX, 520); label(cv, '出了事，才看得出来', X, P(1170, 220), P(66, 66), GOLD, on(t, m2 + 0.05) * (1 - on(t, m3 - 0.35, 0.3) if VERT else 1), 'sans_black')      # 竖版放台面上：上面要留给撑开的伞
     if t > m3: label(cv, '自己先扛？', P(290, 520), P(1170, 340), P(62, 64), WHITE, on(t, m3), 'sans_black'); label(cv, '还是让客户摔？', P(760, 520), P(1170, 440), P(62, 64), WHITE, on(t, m4), 'sans_black')
 
 
@@ -57,6 +61,16 @@ def s_c5(cv, t, t0, t1):
     shot(cv, t, 'pill_blis' if t < m7 else 'family_call', m6 if t < m7 else m7, m7 if t < m7 else t1); low(cv, t, m6 + 0.1, '论成分，没有多大差别', te=m7 - 0.02); low(cv, t, m7 + 0.05, '是出事时候的做法', '让人放心的', col=GOLD)
 
 
+def chuteopen(cv, t, t0, t1):
+    """航天局降落伞试验：伞从收着到完全撑开，整具伞连同飞船都放进画面，四周接同色的天空"""
+    off = 7.0; f = frame_of('nasa_open', t, t0, off + clamp(3.6 - (t1 - t0), -0.6, 0.4)); h_, w_ = f.shape[:2]; u = lin(t, t0, t1); s = P(0.55, 0.52) * (0.98 + 0.05 * u); ch, cw = int(h_ * s), int(w_ * s); im = cv2.resize(f, (cw, ch), interpolation=cv2.INTER_AREA)
+    sky = cv2.GaussianBlur(np.concatenate([im[:, :6], im[:, -6:]], 1).mean(1, keepdims=True), (1, 0), 1, sigmaY=40); x0 = P(650, 1330) - cw // 2; y0 = P(215, 62); yy = np.clip(np.arange(H) - y0, 0, ch - 1); out = np.repeat(sky[yy], W, 1)
+    yb = min(H, y0 + ch); n = yb - y0; ex = np.clip(np.minimum(np.arange(cw), cw - 1 - np.arange(cw)) / 60, 0, 1); ey = np.clip(np.minimum(np.arange(n) / 14 if y0 > 0 else 1, (ch - 1 - np.arange(n)) / 60), 0, 1); m = _smooth(ex[None] * ey[:, None])[..., None].astype(np.float32)
+    out[y0:yb, x0:x0 + cw] = out[y0:yb, x0:x0 + cw] * (1 - m) + im[:n] * m
+    if VERT: m = FEATH; out = out * m + out * 0.10 * (1 - m)
+    cv[:] = out * (1 - SHADE); caption(cv, 'nasa_open', 1.0)
+
+
 def s_c6(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('c6', '也就是保险公司', '钱今天交出去', '赔款可能要', '他在二零零二', '有一家几乎', '所以他说', '是傻瓜才做', '保单买的时候', '到了要赔钱')
     if t < m1: shot(cv, t, 'buf2' if has('buf2') else 'buf1', t0, m1, z=(1.02, 1.08)); low(cv, t, t0 + 0.3, '一门卖放心的生意', '沃伦·巴菲特'); return
@@ -67,14 +81,14 @@ def s_c6(cv, t, t0, t1):
         doc(cv, t, 'brk2', m4, m6, WT('c6', '连该赔的') - 1.6, dur=1.8, cap='伯克希尔股东信，2002 年'); low(cv, t, m4 + 0.2, '写给股东的信', '2002 年', te=m5); low(cv, t, m5 + 0.05, '连该赔的，也不赔', '有一家大公司'); return
     if t < m8: doc(cv, t, 'brk', m6, m8, m6 + 0.5, dur=1.0, cap='伯克希尔股东信，2002 年'); low(cv, t, m6 + 0.2, '便宜的再保险', te=m7 - 0.02); low(cv, t, m7, '是傻瓜才做的买卖', '便宜的再保险', col=GOLD); return
     if t < m9: shot(cv, t, 'sg_pen', m8, m9, off=6.0); low(cv, t, m8 + 0.1, '买的时候，看上去都一样'); return
-    shot(cv, t, 'nasa_open', m9, t1, off=0.3); low(cv, t, WT('c6', '才知道伞') - 0.1, '才知道伞打不打得开', '到了要赔钱的那天', col=GOLD, size=P(76, 84))
+    chuteopen(cv, t, m9, t1); low(cv, t, WT('c6', '才知道伞') - 0.1, '才知道伞打不打得开', '到了要赔钱的那天', col=GOLD, size=P(76, 84))
 
 
 def s_c7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('c7', '高田的气囊', '这种气囊', '一亿个', '三十多人', '二零一七年')
     if t < m1: shot(cv, t, 'dr_top', t0, m1); low(cv, t, t0 + 0.2, '两家公司，后来呢？'); return
     if t < m2: shot(cv, t, 'dr_night', m1, m2, z=(1.02, 1.08)); cv[P(1120, 860):P(1290, 960), P(480, 880):P(720, 1060)] *= 0.12; low(cv, t, m1 + 0.2, '有一些，炸开了', '高田的气囊'); return
-    if t < m4 - 0.1: bgshot(cv, t, 'dr_night', m2, m4, 0.10); a = on(t, m2); label(cv, '全世界召回', CX, P(560, 330), P(72, 76), WHITE, a, 'sans_black'); num(cv, CX, P(760, 500), '1', '亿个', on(t, m3 - 0.25), P(260, 270), P(120, 130), pre='约'); source(cv, '美联社报道', a); return
+    if t < m4 - 0.1: bgshot(cv, t, 'dr_night', m2, m4, 0.20); a = on(t, m2); label(cv, '全世界召回', CX, P(560, 330), P(72, 76), WHITE, a, 'sans_black'); num(cv, CX, P(760, 500), '1', '亿个', on(t, WT('c7', '全世界召回') + 0.25), P(260, 270), P(120, 130), pre='约'); source(cv, '美联社报道', a); return
     if t < m5: shot(cv, t, 'st_sea', m4 - 0.1, m5, gain=0.7); low(cv, t, m4, '三十多人，因此丧生'); return
     shot(cv, t, 'judge', m5, t1, off=8.0); low(cv, t, m5 + 0.1, '高田，申请破产', '2017 年')
 
@@ -107,7 +121,7 @@ def s_g1(cv, t, t0, t1):
 
 def s_g2(cv, t, t0, t1):
     m1, m2, m3, m4 = M('g2', '玻璃水买错', '刹车片买错', '车里坐着的', '同一家店')
-    if m3 <= t < m4: shot(cv, t, 'fam_walk', m3, m4); low(cv, t, m3 + 0.05, '是你，还有家里人', '车里坐着的'); return
+    if m3 <= t < m4: shot(cv, t, 'fam_walk', m3, m4, gain=1.35); low(cv, t, m3 + 0.05, '是你，还有家里人', '车里坐着的'); return
     skyb(cv, t, t0); a = on(t, t0 + 0.05); f = ruler(cv, a, ease(lin(t, t0 + 0.1, t0 + 1.3)), top='天上', bot='地上'); title(cv, '从多高往下跳，摔的是谁？', a, GOLD, P(300, 176), P(58, 60)) if t < m4 else label(cv, '同一家店，同一个你', CX, P(300, 176), P(64, 66), GOLD, on(t, m4), 'sans_black')
     s = P(230, 200); onruler(cv, f, 0.0, 'washer', P(420, 700), s, on(t, m1) * a, '玻璃水', dash=False, size=P(56, 56)); label(cv, '最多玻璃擦不干净', P(700, 1290), f(0.0) + 44, P(44, 44), MUTE, on(t, WT('g2', '多半也就是') - 0.1), 'sans_black'); onruler(cv, f, P(0.66, 0.52), 'pad', P(400, 700), P(200, 220), on(t, m2) * a, glow=0.6 * on(t, m2)); label(cv, '刹车片', P(580, 860), f(P(0.66, 0.52)) - P(100, 110), P(56, 56), WHITE, on(t, m2) * a, 'sans_black', 'l')
 

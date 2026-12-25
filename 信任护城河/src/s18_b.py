@@ -44,7 +44,7 @@ def s_a3(cv, t, t0, t1):
 def s_a4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('a4', '真要跳的', '省下的几美元', '摔下去的风险', '而且可能是', '挑伞的人，要是', '再高的地方', '至于这件事')
     if t < m1: zoomst(cv, t, 'a4', t0, m1, z=(1.0, 1.06)); label(cv, '挑伞的：汽车厂', CX, P(320, 210), P(80, 88), GOLD, on(t, WT('a4', '挑伞的') - 0.05), 'sans_black'); return
-    if t < m2: zoomst(cv, t, 'door', m1, m2, z=(1.03, 1.08)); label(cv, '真要跳的：', P(CX, 1400), P(300, 330), P(66, 70), WHITE, on(t, m1 + 0.1), 'sans_black'); label(cv, '坐在车里的人', P(CX, 1400), P(410, 450), P(86, 92), GOLD, on(t, WT('a4', '是坐在') - 0.1), 'sans_black'); return
+    if t < m2: zoomst(cv, t, 'door', m1, m2, z=(1.03, 1.08)); label(cv, '真要跳的：', P(CX, 400), P(300, 250), P(66, 70), WHITE, on(t, m1 + 0.1), 'sans_black'); label(cv, '坐在车里的人', P(CX, 400), P(410, 370), P(86, 92), GOLD, on(t, WT('a4', '是坐在') - 0.1), 'sans_black'); return
     if t < m5:
         bgshot(cv, t, 'dr_road2', m2, m5, 0.16); a = on(t, m2); x0, x1 = P(110, 260), P(970, 1660); y = P(860, 500); k = ease(lin(t, m4 - 0.2, m4 + 1.2)); title(cv, '一笔账，分给了两个人', a, WHITE, P(330, 200), P(62, 64)); garrow(cv, (x0, y), (x1, y), 0.25 + 0.75 * k, a, LINE, 7, 26)
         u = on(t, m2 + 0.1); spr(cv, 'buyer', x0 + P(120, 170), y - P(190, 160), P(300, 270), u); label(cv, '汽车厂', x0 + P(120, 170), y + 62, P(48, 50), WHITE, u, 'sans_black'); label(cv, '马上省几美元', x0 + P(150, 170), y + P(136, 138), P(50, 52), TEAL, on(t, WT('a4', '马上就能') - 0.1), 'sans_black'); label(cv, '今天', x0 + P(120, 170), P(500, 290) - P(20, 40) + P(0, 0), P(40, 40), MUTE, 0, 'sans_black')
@@ -92,7 +92,7 @@ def s_a7(cv, t, t0, t1):
 def s_b1(cv, t, t0, t1):
     m1, m2, m3 = M('b1', '还是说', '只是你不知道', '真的有差别')
     if t < m1: ask(cv, t, 1, on(t, t0 + 0.05), WT('b1', '伞和伞') - 0.1); return
-    zoomst(cv, t, 'two', m1, t1, z=(1.0, 1.06)); label(cv, '其实没有差别？', CX, P(320, 210), P(84, 92), WHITE, on(t, m1 + 0.2), 'sans_black'); label(cv, '只是你不知道？', CX, P(440, 330), P(84, 92), GOLD, on(t, m2), 'sans_black')
+    zoomst(cv, t, 'two', m1, t1, z=(1.0, 1.06)); label(cv, '其实没有差别？', CX, P(320, 190), P(84, 66), WHITE, on(t, m1 + 0.2), 'sans_black'); label(cv, '只是你不知道？', CX, P(440, 276), P(84, 66), GOLD, on(t, m2), 'sans_black')
 
 
 def s_b2(cv, t, t0, t1):
@@ -150,7 +150,7 @@ def s_b5(cv, t, t0, t1):
             for i, (lab, v, c) in enumerate((('采购前', va, (0.50, 0.56, 0.66)), ('采购后', vb, TEAL))):
                 yy = y + P(90, 110) + i * P(92, 110); label(cv, lab, x - 10, yy, P(42, 42), MUTE, k, 'sans_bold', 'l'); L = layer(); ln = (Wd - P(420, 380)) * v / 1.8 * ease(lin(t, WT('b5', w) + 0.2 + i * 0.5, WT('b5', w) + 0.8 + i * 0.5)); rect(L, x + P(160, 160), yy - 26, x + P(160, 160) + max(8, ln), yy + 26, r=10); fill(cv, L, c, k); big(cv, '%.1f%%' % v, x + P(160, 160) + ln + P(110, 104), yy, P(60, 62), k, c)
         z = pop(t, m4); big(cv, '没有变多', CX, P(1230, 780), P(96, 104), z[1], GOLD, GOLDG, scale=z[0]); source(cv, '多中心研究，2026 年 5 月公布；统计学上没有差异', a); return
-    if t < m6: zoomst(cv, t, 'two', m5, m6, z=(1.0, 1.05)); label(cv, '验下来，没有差别', CX, P(320, 210), P(84, 92), GOLD, on(t, WT('b5', '验下来') - 0.1), 'sans_black'); tagpt(cv, 'two', 'a', '原来贵的', on(t, m5), GOLD, size=P(54, 58)); tagpt(cv, 'two', 'b', '便宜的', on(t, m5), TEAL, size=P(54, 58)); return
+    if t < m6: zoomst(cv, t, 'two', m5, m6, z=(1.0, 1.05)); label(cv, '验下来，没有差别', CX, P(320, 176), P(84, 62), GOLD, on(t, WT('b5', '验下来') - 0.1), 'sans_black'); tagpt(cv, 'two', 'a', '原来贵的', on(t, m5), GOLD, size=P(54, 58)); tagpt(cv, 'two', 'b', '便宜的', on(t, m5), TEAL, size=P(54, 58)); return
     shot(cv, t, 'or_tools', m6, t1); low(cv, t, m6 + 0.1, '东西再要命', te=WT('b5', '光靠牌子') - 0.1); low(cv, t, WT('b5', '光靠牌子') - 0.05, '光靠牌子，卖不出高价', col=GOLD)
 
 

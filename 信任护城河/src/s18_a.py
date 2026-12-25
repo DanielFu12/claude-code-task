@@ -12,7 +12,7 @@ def s_o1(cv, t, t0, t1):
         tagpt(cv, 'shopc', 'a', '贵', on(t, m3 + 0.1), GOLD, size=P(66, 66)); tagpt(cv, 'shopc', 'b', '便宜一半', on(t, m4 + 0.1), TEAL, size=P(58, 66)); return
     if t < m6:
         r3d(cv, t, 'ask'); a1 = WT('o1', '便宜的这具') - 0.1; a2 = WT('o1', '应该能') - 0.08
-        label(cv, '便宜的这具，能打开吧？', P(CX, 1330), P(330, 300), P(68, 64), WHITE, fade(t, a1, a2 - 0.5, 0.3, 0.25), 'sans_black'); z = pop(t, a2); big(cv, '“应该能。”', P(CX, 1330), P(330, 330), P(128, 140), z[1], GOLD, GOLDG, scale=z[0]); return
+        label(cv, '便宜的这具，能打开吧？', P(CX, 1500), P(330, 520), P(68, 62), WHITE, fade(t, a1, a2 - 0.5, 0.3, 0.25), 'sans_black'); z = pop(t, a2); big(cv, '“应该能。”', P(CX, 1480), P(330, 530), P(128, 140), z[1], GOLD, GOLDG, scale=z[0]); return
     zoomst(cv, t, 'shopc', m6 - 1.5, t1, z=(1.05, 1.10)); big(cv, '你买哪一具？', CX, P(330, 220), P(110, 116), on(t, m6), WHITE); tagpt(cv, 'shopc', 'a', '贵', on(t, m6), GOLD, size=P(66, 66)); tagpt(cv, 'shopc', 'b', '便宜一半', on(t, m6), TEAL, size=P(58, 66))
 
 
@@ -142,7 +142,7 @@ def s_p5(cv, t, t0, t1):
     m1, m2, m3, m4 = M('p5', '是给别人看的', '降落伞不是', '跳伞的时候', '你自己在意')
     if t < m2: shot(cv, t, 'shop_counter', t0, m2); low(cv, t, t0 + 0.4, '有些多付的钱', '第 01 期讲过', te=m1); low(cv, t, m1 + 0.05, '是给别人看的', '第 01 期讲过'); return
     if t < m4: shot(cv, t, 'kn_door' if has('kn_door') else 'rg_door', m2, m4); low(cv, t, m2 + 0.1, '降落伞不是', te=m3); low(cv, t, m3 + 0.2, '没人在意是什么牌子'); return
-    zoomst(cv, t, 'door', m4, t1, z=(1.0, 1.07)); label(cv, '只在意一件事', P(CX, 1400), P(300, 330), P(56, 62), WHITE, on(t, m4 + 0.1), 'sans_black'); big(cv, '能不能打开？', P(CX, 1400), P(420, 460), P(108, 112), on(t, WT('p5', '它能不能') - 0.1), GOLD, GOLDG)
+    zoomst(cv, t, 'door', m4, t1, z=(1.0, 1.07)); label(cv, '只在意一件事', P(CX, 400), P(300, 250), P(56, 62), WHITE, on(t, m4 + 0.1), 'sans_black'); big(cv, '能不能打开？', P(CX, 400), P(420, 380), P(108, 112), on(t, WT('p5', '它能不能') - 0.1), GOLD, GOLDG)
 
 
 def s_p6(cv, t, t0, t1):
