@@ -16,7 +16,7 @@ from script import SOTS
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRCS = {   # 片源: (文件, 文件第 0 秒对应原片的秒数, 画面裁切, 署名, 链接)
-    'cnbc': (glob.glob(os.path.join(ROOT, '..', '谷歌', '*CNBC专访*.mp4'))[0], 0.0, 'crop=1920:752:0:0',
+    'cnbc': (os.path.join(ROOT, '..', '伯克希尔', 'work', 'src_dl', 'cnbc.mp4'), 0.0, 'crop=1920:752:0:0',
              'CNBC Squawk Box：Becky Quick 专访巴菲特（2026-07-15）· 原声',
              'https://www.cnbc.com/2026/07/15/warren-buffett-tells-cnbc-he-initiated-berkshire-hathaways-investment-in-alphabet.html'),
     # 1994 年伯克希尔股东会录像（第三方转载件 archive.org youtube-A2J-_BNkqm8，只取 480–540s 到 work/src_dl/agm1994_480.mp4）：

@@ -4,14 +4,14 @@
   · 旁白：每句切片的“发声起点”（vo.json 的 lead）对准时间线上的 start；段内切片首尾相接，就是原来那一条录音；
     整条旁白过 70 Hz 高通、2.2:1 轻压缩，保持干声：不加房间混响、不垫噪底（2026-12-12 用户反馈旁白“像在小房间里录的”：
     原来那层 RT60 0.6 s 的人工混响实际湿声 0.3、直达/混响只有 9.5 dB，句间停顿里拖着一层房间声）；
-  · 配乐：保留配乐自身的起伏（各章只做 ±3 dB 内的宽松校平），整体 −25.5 LUFS；闪避放在最后一步（压缩之后）：人声时全频 −11 dB、人声频段（700 Hz–4 kHz）再 −5 dB；
-    重拍只在前后都没有说话的停顿里放开闪避（章节卡、揭晓前的留白），说话中的重拍不放开；
+  · 配乐：保留配乐自身的起伏（各章只做 ±3 dB 内的宽松校平），闪避放在最后一步（压缩之后）：人声时全频 −12 dB、人声频段（700 Hz–4 kHz）再 −5 dB；
     提前 0.15 s 开始压，保持 0.9 s（句间短停顿不放开），起 80 ms、放 550 ms；重拍前后不闪避，句中点题只半闪避；
   · 母带：线性增益到 −14 LUFS + 峰值限制（−1.0 dBFS），不用动态 loudnorm。
-  · 巴菲特原声：单独一轨，80 Hz 高通，不压缩、不加混响，响度对齐旁白；原声下配乐再压 5 dB。
+  · 原声（三段：2026 年 CNBC 专访两段、1994 年股东会）：单独一轨，80 Hz 高通，不压缩、不加混响，响度对齐旁白；原声下配乐再压 5 dB。
 python3 src/audio_mix.py WORK
 """
 import sys, os, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt
 
@@ -70,75 +70,59 @@ if __name__ == '__main__':
     mus, sr = sf.read(os.path.join(WORK, 'music', 'score_raw.wav'), dtype='float32')
     if mus.ndim == 1: mus = np.stack([mus, mus], 1)
     mus = np.pad(mus, ((0, max(N - len(mus), 0)), (0, 0)))[:N]
-    # v3：配乐本身已按故事写好了起伏（score.py），这里不再按章节校平，只把各章拉到一个宽松的范围里（±3 dB 以内）
-    TARGET = {}
-    keys = [k for k in TL['chapters'] if not k.startswith('tk_')]
-    spans = sorted((TL['chapters'][k][0], TL['chapters'][k][1], k) for k in keys)
-    t_all = np.arange(N) / SR; gdb = np.zeros(N, np.float32); wsum = np.zeros(N, np.float32)
-    for a, b, k in spans:
-        seg = mus[int(a * SR):int(min(b, N / SR) * SR)]
-        if len(seg) < SR * 3: continue
-        d = float(np.clip(TARGET.get(k, -20.5) - meter.integrated_loudness(seg), -3, 3))
-        w = np.clip((t_all - a + 1.5) / 3.0, 0, 1) * np.clip((b + 1.5 - t_all) / 3.0, 0, 1)
-        gdb += w * d; wsum += w
-    mus *= (10 ** (gdb / np.maximum(wsum, 1e-3) / 20))[:, None]
-    mus *= 10 ** ((-25.5 - meter.integrated_loudness(mus)) / 20)          # 2026-12-07 用户再次反馈配乐偏大、不能盖住旁白：整体再调低 2.5 dB（原 −23）
+    # 2026-12-24 新配乐：各曲自己的起伏就是故事的起伏，不再按章校平。放开时比旁白低 5 LU，说话时再压到低 13 LU 左右
+    t_all = np.arange(N) / SR; mus *= 10 ** ((lv_ - 5.0 - meter.integrated_loudness(mus)) / 20); from kit import WT, S, E; FIN = S('c7f') - .03; LOGO = TL['chapters']['end'][0] + 2.0
+    # 尾声：“说真话，是那笔交易的底气”说完，配乐屏一口气；“一张支票，换一句话”全奏；这句话说完的两秒多全部放出来；预告退后，片尾 logo 落在最后一个重拍上
+    g0, g1 = E('c7f'), S('p1')
+    lift = np.interp(t_all, [E('c7e') - .6, E('c7e') + .8, FIN - .15, FIN, g0, g0 + .35, g1 - .5, g1 + .4, E('p3') - .1, E('p3') + .7, LOGO, LOGO + 1.5, LOGO + 4.1, LOGO + 4.5], [0, -3.0, -3.0, 1.5, 1.5, 3.2, 3.2, 0, 0, 2.0, 2.4, 1.0, 1.0, 7.0]).astype(np.float32); mus *= (10 ** (lift / 20))[:, None]
+    # 专访原声前后把全奏让低；“答案是：看得太准”前先收再放
+    l2 = np.interp(t_all, [S('h7') - .3, S('h7') + .8, E('sot_good'), E('sot_good') + .6, S('c4f') - .5, S('c4f') + 1, S('c4g') - .2, S('c4g') - .03, S('c4g') + 3, S('c4g') + 6], [0, -4, -4, 0, 0, -5, -5, 2.5, 2.5, 0]).astype(np.float32); mus *= (10 ** (l2 / 20))[:, None]
     # ---- 闪避（最后一步）：人声活动 → 提前 0.15 s、保持 0.9 s、起 80 ms / 放 550 ms
     hop = 240; rate = SR / hop; n = N // hop
     act = (np.abs((voice + sot)[:n * hop]).reshape(-1, hop).max(1) > 10 ** (-42 / 20)).astype(np.float32)
     from scipy.ndimage import maximum_filter1d
-    look = int(0.15 * rate); hold = int(0.9 * rate)
+    look = int(0.15 * rate); hold = int(0.45 * rate)
     act = np.roll(act, -look); act = maximum_filter1d(act, hold, origin=-(hold // 2))
-    act = smooth(act, 0.08, 0.55, rate)
+    act = smooth(act, 0.12, 0.75, rate)
     tt = np.arange(n) / rate
     # v3：只有大重拍短暂放开闪避（重拍前后约 0.35 s，冲一下就收回）；落在字上的轻点不放开，旁白始终在上面
-    # 2026-12-07：重拍只在真正的停顿里放开（前 0.25 s、后 0.6 s 都没有句子：章节转场、片名、片尾 logo），落在句子里的重拍照常闪避，绝不盖住旁白
-    OPEN = []
     for h in BEATS['hits']:
-        if any(sg['start'] - 0.15 < h + 0.6 and h - 0.25 < sg['start'] + sg['dur'] for sg in TL['segs']): continue   # 按句子时间轴判断
-        OPEN.append(h); act *= 1 - 0.6 * np.exp(-((tt - h - 0.1) / 0.35) ** 8)
-    json.dump(OPEN, open(os.path.join(WORK, 'music', 'open_hits.json'), 'w'))
+        act *= 1 - 0.5 * np.clip((tt - h + .12) / .1, 0, 1) * np.clip(1 - (tt - h - .55) / .9, 0, 1)      # 重拍前 0.1 秒让开，顶出来，约 1.4 秒收回
+    act *= 1 - .85 * np.clip((tt - g0) / .3, 0, 1) * np.clip((g1 - .1 - tt) / .35, 0, 1)      # 旁白收住的两秒：让全奏放出来
     sm = smooth(sotm[:n * hop].reshape(-1, hop).max(1), 0.3, 0.8, rate)
-    full_db = -11.0 * act - 4.0 * np.clip(sm * 1.2, 0, 1); band_db = -5.0 * act          # 2026-12-07：说话时再压低（全频 −11 dB，人声频段再 −5 dB），目标旁白高出配乐 ≥ 18 LU          # v4：说话时中频少压一点，配乐不发闷     # v3：配乐更饱满，人声下多压一些；原声下再低 4 dB
+    full_db = -7.0 * act - 6.0 * np.clip(sm * 1.2, 0, 1); band_db = -3.0 * act          # v4：说话时中频少压一点，配乐不发闷     # v3：配乐更饱满，人声下多压一些；原声下再低 4 dB
     gf = np.interp(np.arange(N), np.arange(n) * hop, 10 ** (full_db / 20)).astype(np.float32)
     gb = np.interp(np.arange(N), np.arange(n) * hop, 10 ** (band_db / 20)).astype(np.float32)
     sos_b = butter(2, [700, 4000], 'bandpass', fs=SR, output='sos')
     band = sosfilt(sos_b, mus, axis=0).astype(np.float32)
     mus_d = (mus + band * (gb - 1)[:, None]) * gf[:, None]
-    # 2026-12-07 保底：逐句检查，旁白比配乐高不到 16 LU 的句子，这一句期间配乐再压下去（前后 0.3 s 斜坡），保证没有一句被配乐盖住
-    MIN_LU = 16.0; extra = np.zeros(N, np.float32)
+    # 2026-12-15 用户反馈配乐仍偏大：句间、片名卡、章节卡上配乐冒起来比旁白还响（片名卡处约 −6 LUFS）。
+    # 给配乐加一道上限：400 ms 短时电平不超过“旁白说话时电平 − 6 dB”，起 50 ms、放 600 ms
+    vrms = 20 * np.log10(np.sqrt(np.mean(voice[vact] ** 2)) + 1e-9)
+    ceil = vrms - 1.5
+    e2 = (mus_d ** 2).mean(1)[:n * hop].reshape(-1, hop).mean(1)
+    w = int(0.4 * rate); env = 10 * np.log10(np.convolve(e2, np.ones(w) / w, 'same') + 1e-12)
+    ceil = ceil + np.maximum(lift[::hop][:n], 0) + np.where(tt > FIN, 3.0, 0)      # 尾声里不压重拍
+    over = smooth(np.maximum(env - ceil, 0.0), 0.05, 0.6, rate)
+    gc = np.interp(np.arange(N), np.arange(n) * hop, 10 ** (-over / 20)).astype(np.float32)
+    mus_d *= gc[:, None]; gf = gf * gc
+    # 逐句保底：旁白比配乐高不到 14 LU 的句子，这一句期间配乐再压下去（前后 0.3 s 斜坡）
+    ex = np.zeros(N, np.float32); r_ = int(.3 * SR)
     for sg in TL['segs']:
-        if sg.get('kind') == 'sot': continue                 # 原声段没有旁白（原声下的配乐另有 −4 dB），不参与逐句保底
         a_, b_ = int(sg['start'] * SR), int((sg['start'] + sg['dur']) * SR)
-        if b_ - a_ < SR: continue
-        v_ = voice[a_:b_]
-        d_ = MIN_LU - (meter.integrated_loudness(np.stack([v_, v_], 1)) - meter.integrated_loudness(mus_d[a_:b_] * 0.9))
+        if sg.get('kind') == 'sot' or b_ - a_ < SR: continue
+        d_ = 10.5 - (meter.integrated_loudness(np.stack([voice[a_:b_]] * 2, 1)) - meter.integrated_loudness(mus_d[a_:b_]))
         if not np.isfinite(d_) or d_ <= 0: continue
-        r_ = int(0.3 * SR); x0, x1 = max(a_ - r_, 0), min(b_ + r_, N)
-        w_ = np.clip(np.minimum(np.arange(x0, x1) - x0, x1 - np.arange(x0, x1)) / r_, 0, 1).astype(np.float32)
-        extra[x0:x1] = np.maximum(extra[x0:x1], w_ * (d_ + 0.5))
-    mus_d *= (10 ** (-extra / 20))[:, None]
-    np.save(os.path.join(WORK, 'music', 'leveled_gain.npy'), (gf * 10 ** (-extra / 20))[::480])
-    mix = mus_d * 0.9 + voice[:, None] + sot[:, None]
+        x0, x1 = max(a_ - r_, 0), min(b_ + r_, N); q = np.arange(x0, x1); ex[x0:x1] = np.maximum(ex[x0:x1], np.clip(np.minimum(q - x0, x1 - q) / r_, 0, 1) * d_)
+    g_ = 10 ** (-ex / 20); mus_d *= g_[:, None]; gf = gf * g_
+    np.save(os.path.join(WORK, 'music', 'leveled_gain.npy'), gf[::480])
+    mix = mus_d + voice[:, None] + sot[:, None]
     # ---- 母带：线性增益到 −14 LUFS，峰值限制 −1.0 dBFS（软膝）
     mix *= 10 ** ((-14.0 - meter.integrated_loudness(mix)) / 20)
     lim = 10 ** (-1.0 / 20); kn = lim * 0.85
     mix = np.where(np.abs(mix) > kn, np.sign(mix) * (kn + (lim - kn) * np.tanh((np.abs(mix) - kn) / (lim - kn))), mix)
+    sf.write(os.path.join(WORK, 'music', 'mus_d.wav'), mus_d.astype(np.float32)[:, :], SR, subtype='PCM_16')
     sf.write(os.path.join(WORK, 'mix.wav'), mix.astype(np.float32), SR, subtype='PCM_24')
-    # 自检（逐句）：每句旁白期间，旁白比配乐高多少；最小值写进 music/per_line.json
-    per = []
-    for sg in TL['segs']:
-        a_, b_ = int(sg['start'] * SR), int((sg['start'] + sg['dur']) * SR)
-        v_ = voice[a_:b_]; m_ = (mus_d * 0.9)[a_:b_]
-        if b_ - a_ < SR or sg.get('kind') == 'sot' or not np.any(m_): continue
-        per.append((sg['id'], round(meter.integrated_loudness(np.stack([v_, v_], 1)) - meter.integrated_loudness(m_), 1)))
-    json.dump(per, open(os.path.join(WORK, 'music', 'per_line.json'), 'w'))
-    w4 = int(0.4 * SR); k4 = N // w4
-    ve = np.sqrt((voice[:k4 * w4].reshape(k4, w4) ** 2).mean(1)) + 1e-9; me = np.sqrt(((mus_d[:k4 * w4].mean(1) * 0.9).reshape(k4, w4) ** 2).mean(1)) + 1e-9
-    on = 20 * np.log10(ve) > -38
-    dd = 20 * np.log10(ve[on] / me[on])
-    print('0.4 s 窗口（说话时）旁白 − 配乐：第 1 / 5 / 50 百分位 %.1f / %.1f / %.1f dB' % tuple(np.percentile(dd, [1, 5, 50])))
-    print('逐句 旁白 − 配乐：最小', sorted(per, key=lambda x: x[1])[:5])
     # 画面用的配乐能量（每帧，0..1）
     m = mus_d.mean(1); hp = SR // FPS
     rms = np.sqrt(np.convolve(m ** 2, np.ones(hp) / hp, 'same'))[::hp]
@@ -148,6 +132,13 @@ if __name__ == '__main__':
     # 自检：说话时旁白比配乐高多少
     vm = np.abs(voice) > 10 ** (-35 / 20)
     lv = meter.integrated_loudness(np.stack([voice, voice], 1)[vm[:len(voice)]][:SR * 300]) if vm.sum() > SR else 0
-    lm = meter.integrated_loudness((mus_d * 0.9)[vm][:SR * 300]) if vm.sum() > SR else 0
+    lm = meter.integrated_loudness(mus_d[vm][:SR * 300]) if vm.sum() > SR else 0
     print('mix', round(meter.integrated_loudness(mix), 2), 'LUFS', 'peak', round(20 * np.log10(np.abs(mix).max()), 2), 'dBFS',
           '| 说话时 旁白 − 配乐 ≈ %.1f LU' % (lv - lm))
+    # 逐句自检：旁白比配乐高多少（低于 12 LU 的列出来）
+    per = []
+    for sg in TL['segs']:
+        a_, b_ = int(sg['start'] * SR), int((sg['start'] + sg['dur']) * SR); m_ = mus_d[a_:b_]
+        if sg.get('kind') == 'sot': print('原声', sg['id'], '− 配乐 %.1f LU' % (meter.integrated_loudness(np.stack([sot[a_:b_]] * 2, 1)) - meter.integrated_loudness(m_))); continue
+        per.append((round(meter.integrated_loudness(np.stack([voice[a_:b_]] * 2, 1)) - meter.integrated_loudness(m_), 1), sg['id']))
+    per.sort(); print('逐句 旁白 − 配乐：最小', per[:6], '最大', per[-3:])
