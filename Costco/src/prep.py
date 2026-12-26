@@ -14,7 +14,7 @@ OUT = 'work_clips'; INFO = 'work/clips.json'; FORCE = os.environ.get('FORCE'); o
 META = json.load(open('assets/media/ia_clips.json'))
 SRC2 = 'work/src_dl/scout'
 from edit import END                                  # 出点写在镜头表里
-PRE = {'abc': 'crop=1420:799:250:45,', 'sol82': 'crop=1424:801:246:252,', 'sol82p': 'crop=1240:698:246:22,', 'fm82': 'crop=1398:786:246:262,', 'sol66p': 'crop=iw*.60:iw*.60*9/16:iw*.135:ih*.03,', 'dj': 'crop=1493:840:110:0,', 'wh91': 'crop=604:340:18:62,'}      # 裁掉台标、水印、字幕条，统一成 16:9
+PRE = {'abc': 'crop=1420:799:250:45,', 'sol82': 'crop=1424:801:246:252,', 'sol82p': 'crop=1240:698:246:22,', 'fm82': 'crop=1384:778:258:266,', 'sol66p': 'crop=546:466:117:7,pad=828:466:282:0,fillborders=left=282:mode=smear,split[a][b];[b]crop=290:466:0:0,gblur=sigma=70:steps=3[c];[a][c]overlay=0:0,', 'dj': 'crop=1493:840:110:0,', 'wh91': 'crop=604:340:18:62,'}      # 裁掉台标、水印、字幕条，统一成 16:9
 # 直接从 archive.org 按时间点取一小段（页面都标明公有领域），不整部下载
 IA = 'https://archive.org/download/'
 REMOTE = dict(aml='American1958/American1958.mpeg', aml2='American1958_2/American1958_2.mpeg', carp='carpet_thats_miles_above/carpet_thats_miles_above.mpeg', allen='allen_carpet/allen_carpet.mpeg', dollar='dollar_store/dollar_store.mpeg',

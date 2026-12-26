@@ -33,7 +33,7 @@ def record():
         if c in ('chap', 'cap', 'src', 'sot') or re.search(r'^[约$\d,.\s%–−]+$', s): continue
         d = sum(1 for x in v if x[1] > .55) / FA; n = len(re.sub(r'[\s，。、：；“”]', '', s)); need = min(.7 + (.045 if s.isascii() else .10) * n, 3.0) if c != 'sub' else .0
         if d < need: note('② 停留太短', (s, f'{d:.1f}s < {need:.1f}s'), v[0][0])
-    R = [f'家具城 · {"横版" if HZ else "竖版"} 版式审查：每秒 {FA} 次，全片 {kit.TOTAL:.1f} 秒']
+    R = [f'Costco · {"横版" if HZ else "竖版"} 版式审查：每秒 {FA} 次，全片 {kit.TOTAL:.1f} 秒']
     for k in ('① 文字压文字', '② 停留太短', '③ 出界或贴边', '④ 压角标', '⑤ 闯进字幕带', '⑥ 字太小', '⑦ 线穿字'):
         q = D.get(k, {}); R.append(f'{k}：{len(q)}'); R += [f'   {v[0]:.2f}–{v[-1]:.2f}s  {a} | {b}' for (a, b), v in q.items()]
     open(f'{OUT}/report.txt', 'w').write('\n'.join(R) + '\n'); print('\n'.join(R))
@@ -54,6 +54,10 @@ def conrep():
     B = {}
     for f in glob.glob(f'{OUT}/con_*.json'):
         for t, g, s, r, sd in json.load(open(f)): B.setdefault((g, s), []).append((r, t, sd))
+    if os.path.exists(f'{OUT}/fix.json'):      # 改过的地方用复查值顶替
+        F = {}
+        for t, g, s_, r, sd in json.load(open(f'{OUT}/fix.json')): F.setdefault((g, s_), []).append((r, t, sd))
+        B.update(F)
     bad = sorted((min(v), k) for k, v in B.items() if min(v)[0] < (3.2 if k[0] in ('cap', 'src') else 4.2)); R = [f'⑧ 文字与底图对比不足：{len(bad)}'] + [f'   {m[1]:.1f}s 对比 {m[0]} {k[0]} 「{k[1]}」' for m, k in bad]
     print('\n'.join(R)); s = open(f'{OUT}/report.txt').read().split('⑧')[0]; open(f'{OUT}/report.txt', 'w').write(s + '\n'.join(R) + '\n')
 if __name__ == '__main__':
