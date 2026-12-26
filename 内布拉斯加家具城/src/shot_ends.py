@@ -16,9 +16,9 @@ if sys.argv[2]=='sheet':
 part=int(sys.argv[2]); os.environ['ORIENT']='h'; sys.argv=['x','work','x']; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import film,cv2,numpy as np
 K=[(k,s) for k,s in enumerate(film.SH) if '@' in s[2]][part::3]; C={}; R=[]
-F=[f for f in __import__('glob').glob('deliver/*横版.mp4')][0]
-def fr(t):
-    c=C.setdefault(0,cv2.VideoCapture(F)); c.set(1,int(t*30)); ok,g=c.read(); return cv2.resize(g,(256,144),interpolation=cv2.INTER_AREA)
+def fr(t):          # 先做好代理片再抽帧（成片关键帧稀，逐帧跳读太慢）：每 240 秒一段，-vf scale=256:144 -g 1 → 输出目录/p0..3.mp4
+    i=min(int(t//240),3); c=C.setdefault(i,cv2.VideoCapture(f'{S}p{i}.mp4')); n=int(round((t-i*240)*30))
+    c.set(1,min(n,int(c.get(7))-1)); ok,g=c.read(); return g
 for k,s in K:
     a,b=s[0],s[1]; m=max(a+.35,b-1.0); R.append((k,a,[fr(a+.35),fr(m),fr(b-.25)]))
 np.savez(f'{S}outs{part}.npz',k=[r[0] for r in R],a=[r[1] for r in R],f=[r[2] for r in R]); print(len(R))
