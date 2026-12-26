@@ -13,15 +13,17 @@ x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', 
 cfg = sherpa_onnx.VadModelConfig(); cfg.silero_vad.model = os.path.join(A, 'silero_vad.onnx')
 cfg.silero_vad.min_silence_duration = 0.18; cfg.silero_vad.min_speech_duration = 0.2; cfg.silero_vad.max_speech_duration = 12; cfg.sample_rate = 16000
 vad = sherpa_onnx.VoiceActivityDetector(cfg, buffer_size_in_seconds=200)
-M = os.path.join(A, 'sherpa-onnx-whisper-small.en') + '/'
-rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=M + 'small.en-encoder.int8.onnx', decoder=M + 'small.en-decoder.int8.onnx',
-                                                 tokens=M + 'small.en-tokens.txt', num_threads=4)
-segs = []
-for i in range(0, len(x), 512):
-    vad.accept_waveform(x[i:i + 512])
-    while not vad.empty(): segs.append((vad.front.start, np.array(vad.front.samples))); vad.pop()
-vad.flush()
-while not vad.empty(): segs.append((vad.front.start, np.array(vad.front.samples))); vad.pop()
-for st, sm in segs:
+MD = os.environ.get('WHISPER', 'small.en')                      # WHISPER=tiny.en：快速粗转写，用来找段落；定稿核对用 small.en
+M = os.path.join(A, 'sherpa-onnx-whisper-' + MD) + '/'
+rec = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=M + MD + '-encoder.int8.onnx', decoder=M + MD + '-decoder.int8.onnx',
+                                                 tokens=M + MD + '-tokens.txt', num_threads=int(os.environ.get('THREADS', 4)))
+def out(st, sm):
     s = rec.create_stream(); s.accept_waveform(16000, sm); rec.decode_stream(s)
     print(f'{a + st / 16000:.2f}-{a + (st + len(sm)) / 16000:.2f} | {s.result.text.strip()}', flush=True)
+
+
+for i in range(0, len(x), 512):                      # 边检测边识别，逐段输出
+    vad.accept_waveform(x[i:i + 512])
+    while not vad.empty(): out(vad.front.start, np.array(vad.front.samples)); vad.pop()
+vad.flush()
+while not vad.empty(): out(vad.front.start, np.array(vad.front.samples)); vad.pop()

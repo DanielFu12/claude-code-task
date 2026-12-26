@@ -1,4 +1,6 @@
-"""第六期《一块五的热狗——芒格为什么最爱 Costco》旁白脚本（单一事实来源：字幕 = text，TTS 朗读 = say 或 text）。
+"""《一块五的热狗——芒格为什么最爱 Costco》旁白脚本（单一事实来源：字幕 = text，TTS 朗读 = say 或 text）。
+
+2026-12-26 横版重做：旁白文字与第一季定稿一字不差（用户：“旁白脚本可以保持不变”），只是整篇重录、预告两句并入 LINES（p1、p2）。
 
 每条旁白标注出处（src），口径见 research/核实笔记.md。参考了用户提供的两版脚本：V1 的叙事节奏与可读性、V2 的财务口径与思辨，
 凡两版中无法核实或口径有误的说法，一律按核实笔记更正或删去（核实笔记末尾“参考脚本勘误”）。
@@ -7,6 +9,13 @@
 旁白只用豆包刘飞音色，不用 AI 模仿任何真实人物的声音。
 """
 
+import os, sys, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cnnum import to_reading
+
+TITLE = ('一块五的热狗', '芒格为什么最爱 Costco')
+TITLE_EN = 'THE $1.50 HOT DOG'
+SEASON = ''
 CHAPTERS = [
     ('hook', None, None),
     ('ch1', '一块五的热狗', 'THE $1.50 HOT DOG'),
@@ -223,7 +232,7 @@ SOTS = {
                     ph=[('I think it has a good culture and a good moral ethos and so.', '它有好的文化，也有好的道德风气。'),
                         ('I wish everything else in America is working as well as Costco does.', '我真希望，美国别的一切，都能像 Costco 运转得这么好。'),
                         ('Think what a blessing that would be for us all.', '想想看，那对我们所有人，会是多大的福气。')]),
-    'price': dict(after='c7a', ch='ch7', **{'in': 14.2, 'out': 69.3}, span=0.15, who='munger', src='dj', srcname=DJ_SRC, cuts=[7.05, 16.5, 26.6, 35.25, 40.0, 48.45],
+    'price': dict(after='c7a', ch='ch7', **{'in': 14.2, 'out': 68.72}, span=0.08, who='munger', src='dj', srcname=DJ_SRC, cuts=[7.05, 16.5, 26.6, 35.25, 40.0, 48.45],
                   en='Well, that’s a very good question, and I’ve always believed that nothing was worth an infinite price. So even an admirable place like Costco could get to a price where you would say that’s too high. But I would argue that if I were investing money for some sovereign wealth fund or some pension fund and at 30, 40, 50 year time horizon, I would buy Costco at the current price. I think it’s that strong an enterprise and that admirable a place. Now, I’m not saying I would — I can’t bring myself with my habits to pay these big prices. But I never even think about selling a share of Costco just because it’s selling at a high price.',
                   ph=[('Well, that’s a very good question, and I’ve always believed that nothing was worth an infinite price.', '这个问题问得很好。我一向认为，没有什么东西，值得付无限高的价钱。'),
                       ('So even an admirable place like Costco could get to a price where you would say that’s too high.', '所以，即便是 Costco 这样令人钦佩的公司，价格也可能高到让你说：太贵了。'),
@@ -232,17 +241,22 @@ SOTS = {
                       ('I think it’s that strong an enterprise and that admirable a place.', '我认为它就是这么强大、这么令人钦佩的一家企业。'),
                       ('Now, I’m not saying I would — I can’t bring myself with my habits to pay these big prices.', '我不是说我会——以我的习惯，我下不了手付这么高的价钱。'),
                       ('But I never even think about selling a share of Costco just because it’s selling at a high price.', '但我从来没想过，因为价格高，就卖掉一股 Costco。')]),
-    'amex': dict(after='tease', ch='end', **{'in': 232.7, 'out': 248.87}, span=0.025, who='buffett', src='cnbc', srcname=SOT_SRC, ts='3:52',
+    'amex': dict(after='p2', ch='ch7', **{'in': 232.7, 'out': 248.87}, span=0.025, who='buffett', src='cnbc', srcname=SOT_SRC, ts='3:52',
                  en='But American Express would come up with some figure similar, but it’s so different that it earns 30% plus on capital and does not incur more risk in doing so than the banks that earn 13 or 14 percent.',
                  ph=[('But American Express would come up with some figure similar, but it’s so different', '美国运通，你可能也会猜个差不多的数，可它完全不同：'),
                      ('that it earns 30% plus on capital', '它的资本回报率在百分之三十以上，'),
                      ('and does not incur more risk in doing so than the banks that earn 13 or 14 percent.', '而它承担的风险，并不比那些只赚百分之十三、十四的银行更大。')]),
 }
 
-TEASE = ('下期：美国运通——Costco 用了十六年的那张卡',
-         '下期，我们讲美国运通。它曾是 Costco 美国门店唯一能刷的信用卡，两家合作了十六年，二零一六年分了手。二零二六年夏天，巴菲特在专访里说，大多数银行的资本回报率，只有百分之十三到十四。',
-         '系列片单：可口可乐 → 苹果 → 日本商社 → 谷歌 → 喜诗糖果 → Costco → 美国运通',
-         'AP / Star Tribune 2015-03-02（独家合作约 16 年，2016-03-31 到期）；CS Monitor 2016-05-15（2016-06-20 起改收 Visa）；CNBC 专访 2026-07-15（原声见 SOTS amex）')
+# 预告两句（原 TEASE，文字不变；字幕按朗读文字写成阿拉伯数字）
+LINES += [
+    ('p1', 'ch7', '下期，我们讲美国运通。它曾是 Costco 美国门店唯一能刷的信用卡，两家合作了十六年，2016 年分了手。',
+     '下期，我们讲美国运通。它曾是 Costco 美国门店唯一能刷的信用卡，两家合作了十六年，二零一六年分了手。', '', 'AP / Star Tribune 2015-03-02（独家合作约 16 年，2016-03-31 到期）；CS Monitor 2016-05-15（2016-06-20 起改收 Visa）'),
+    ('p2', 'ch7', '2026 年夏天，巴菲特在专访里说，大多数银行的资本回报率，只有 13% 到 14%。',
+     '二零二六年夏天，巴菲特在专访里说，大多数银行的资本回报率，只有百分之十三到十四。', '', 'CNBC 专访 2026-07-15（原声见 SOTS amex）'),
+]
+_f = lambda s: re.sub(r'(?<=[一-鿿]) (?=[一-鿿])', '', to_reading(s)) if re.search(r'\d', s) else None
+LINES = [(*l[:3], l[3] or _f(l[2]), *l[4:]) for l in LINES]
 
 # 屏幕上出现的原话（英文原句 + 中文翻译 + 出处）
 QUOTES = {

@@ -22,7 +22,7 @@ def to_reading(s):
     def rep(m):
         tok = m.group(0).replace(',', ''); nxt = s[m.end():m.end() + 2].strip()
         pct = tok.endswith('%'); tok = tok.rstrip('%')
-        if re.fullmatch(r'\d{4}', tok) and nxt.startswith('年'): r = ''.join(DIG[int(c)] for c in tok)
+        if re.fullmatch(r'\d{4}', tok) and (nxt.startswith('年') or nxt.startswith('财')): r = ''.join(DIG[int(c)] for c in tok)
         elif '.' in tok: a, b = tok.split('.'); r = int_cn(int(a)) + '点' + ''.join(DIG[int(c)] for c in b)
         else: r = int_cn(int(tok))
         return ('百分之' + r) if pct else r

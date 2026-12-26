@@ -1,5 +1,8 @@
+/work
+/work_clips
 work/
-__pycache__/
 work_clips/
+__pycache__/
 fonts/
 fonts_src/
+deliver/
