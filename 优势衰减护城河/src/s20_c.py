@@ -137,7 +137,7 @@ def s_c3(cv, t, t0, t1):
         if mv > 0:
             y0, y1 = YA + d - P(20, 0), YB - P(80, 40) + P(84, 104); x = XA + (XB - XA) * mv; y = y0 + (y1 - y0) * mv; al = 1.0
             if VERT:      # 竖版：在胶卷那边淡出，到液晶屏幕那边落下，不从标题上穿过去
-                y = y0 + 50 * mv / 0.45 if mv < 0.45 else y1 - 60 * (1 - (mv - 0.45) / 0.55); al = max(0.0, 1 - mv / 0.36) if mv < 0.45 else min(1.0, (mv - 0.55) / 0.35) if mv > 0.55 else 0.0
+                y = y0 + 40 * mv / 0.45 if mv < 0.45 else y1 - 14 * (1 - (mv - 0.45) / 0.55); al = max(0.0, 1 - mv / 0.36) if mv < 0.45 else min(1.0, (mv - 0.55) / 0.35) if mv > 0.55 else 0.0
             _sheet(cv, x, y, w, h, cb, a * al, None, hot=1.0); label(cv, '同一类薄膜', x, y + 2, P(42, 42), (0.16, 0.10, 0.02), a * al * min(1, mv / 0.08), 'sans_black', shadow=0)
         source(cv, '示意图，层数已简化；富士胶片官网', a); return
     x = WT('c3', '会褪色') - 0.1; cut(cv, t, [(m4, 'lab_flask', {}), (m5, 'pg_prints', {}), (x, 'alb_old', {}), (m6, 'skin3', {})], t1); low(cv, t, m4 + 0.05, '胶原蛋白', '胶卷里有的', te=m5 - 0.02); low(cv, t, m5 + 0.02, '照片，怕氧化褪色', te=m6 - 0.02); low(cv, t, m6 + 0.02, '后来，用进了护肤品', col=GOLD)

@@ -29,6 +29,9 @@ vo = vo * 10 ** (-g / 20)
 # 小房间混响（RT60≈0.5s，湿 8%）
 rng = np.random.default_rng(1); n = int(0.6 * SR); tt = np.arange(n) / SR
 ir = rng.standard_normal(n) * np.exp(-tt * 6.9 / 0.5); ir = sosfilt(sos('low', 5000), ir); ir[:int(0.006 * SR)] = 0; ir /= np.sqrt((ir ** 2).sum())
+# 个别偏亮的齿音，单独压一下（起、止、倍数）
+for a_, b_, g_ in ((468.965, 469.064, 0.62),):
+    i0, i1 = int(a_ * SR), int(b_ * SR); w_ = np.ones(i1 - i0); f_ = int(0.008 * SR); w_[:f_] = np.linspace(0, 1, f_); w_[-f_:] = np.linspace(1, 0, f_); vo[i0:i1] *= 1 - (1 - g_) * w_
 vo = vo + 0.08 * fftconvolve(vo, ir)[:N]
 vo += sosfilt(sos('low', 3000), rng.standard_normal(N)) * 10 ** (-66 / 20)
 meter = pyln.Meter(SR)
