@@ -9,7 +9,7 @@ def s_m1(cv, t, t0, t1):
     if t < m2: ice(cv, t, 1.55); say(cv, t, m1 - 0.3, ['冰没了', '有三种样子']); return
     if t < m4: shot(cv, t, 'imelt', m2, m4, off=4.0, z=(1.0, 1.04)); badge(cv, t, m2 + 0.1, '一', '化掉了', '整个，被新东西替了下来'); return
     if t < m5: shot(cv, t, 'eb_15', m4, m5); low(cv, t, m4 + 0.1, '大英百科全书', '1990 年，卖得最好的一年'); return
-    if t < m6: shot(cv, t, 'eb_bk', m5, m6); nlab(cv, '32 大本，一套', on(t, m5 + 0.05)); num(cv, NX, NY, '1500', '美元起', on(t, WT('m1', '一套一千五') - 0.1), NS, anchor='l'); return
+    if t < m6: shot(cv, t, 'eb_bk', m5, m6, gain=0.62); nlab(cv, '32 大本，一套', on(t, m5 + 0.05)); num(cv, NX, NY, '1500', '美元起', on(t, WT('m1', '一套一千五') - 0.1), NS, anchor='l'); return
     if t < m7: shot(cv, t, 'mb_stack', m6, m7); nlab(cv, '一年卖出', on(t, m6 + 0.05)); num(cv, NX, NY, '11', '万多套', on(t, m6 + 0.3), NS, anchor='l'); return
     x = WT('m1', '挨家挨户') - 0.1; cut(cv, t, [(m7, 'sl_car', {}), (x, 'sl_knock', {})], t1); low(cv, t, m7 + 0.1, '两千多名推销员', te=x - 0.02); low(cv, t, x + 0.02, '挨家挨户地卖')
 
@@ -22,7 +22,7 @@ def s_m2(cv, t, t0, t1):
         label(cv, '一张光盘，装下一部百科', X2, P(1060, 380), P(66, 62), WHITE, a * u0, 'sans_black'); big(cv, 'Encarta', X2, P(1180, 510), P(104, 116), on(t, m2) * u0, GOLD, GOLDG); label(cv, '后来的价钱', X2, P(1060, 380), P(60, 60), WHITE, u1, 'sans_black'); tag(cv, '不到 100 美元', X2, P(1190, 520), pop(t, m3 + 0.2)[1], GOLD, P(84, 86)); return
     if t < m5: shot(cv, t, 'floppy', m4, m5); low(cv, t, m4 + 0.05, '很多电脑，还白送一张'); return
     if t < m6:
-        bgshot(cv, t, 'books2', m5, m6, 0.16); a = on(t, m5, 0.25); title(cv, '大英百科，一年卖出', a, WHITE, P(330, 190), P(66, 70)); bars(cv, [(11.7, '11 万多套', '1990 年', SKY, 1.0), (4, '约 4 万套', '1996 年', PINK, ease(lin(t, HIT['n4'] - 0.7, HIT['n4'] + 0.3)))], P(120, 520), P(960, 1400), P(1180, 780), P(620, 460), 11.7, a, size=P(70, 72), lsize=P(50, 50)); source(cv, '斯塔克商学院案例；《The Reference Wars》', a); return
+        bgshot(cv, t, 'books2', m5, m6, 0.16); a = on(t, m5, 0.25); title(cv, '大英百科，一年卖出', a, WHITE, P(330, 190), P(66, 70)); bars(cv, [(11.7, '11 万多套', '1990 年', SKY, 1.0), (4, '约 4 万套', '1996 年', PINK, ease(lin(t, HIT['n4'] - 0.7, HIT['n4'] + 0.3)))], P(120, 520), P(960, 1400), P(1180, 780), P(620, 400), 11.7, a, size=P(70, 72), lsize=P(50, 50)); source(cv, '斯塔克商学院案例；《The Reference Wars》', a); return
     x = WT('m2', '也在二零零九') - 0.1
     if t < m8: cut(cv, t, [(m6, 'lap_home', {}), (m7, 'kb_old', {})], m8); low(cv, t, m6 + 0.1, '免费的维基百科', '网上有了', te=m7 - 0.02); low(cv, t, m7 + 0.05, '连 Encarta，也停了', '2009 年'); return
     y = WT('m2', '出了两百四十四') - 0.1; cut(cv, t, [(m8, 'eb_mic', {}), (y, 'mb_press', {}), (m9, 'mb_final', dict(off=0.1))], t1); low(cv, t, m8 + 0.1, '大英百科宣布', '2012 年', te=y - 0.02); low(cv, t, y + 0.02, '出了 244 年的纸质版', te=m9 - 0.02); low(cv, t, m9 + 0.02, '不再印了', col=PINK)
@@ -73,7 +73,7 @@ def s_m5(cv, t, t0, t1):
         for (s, c), f_ in zip(S, seq(t, [m2, m3])): title(cv, s, a * f_, c, P(400, 210), P(68, 76))
         label(cv, '同一条路：运营商的网络', CX, P(1030, 730), P(48, 48), MUTE, a, 'sans_black'); return
     if t < m5: shot(cv, t, 'ph_night', m4, m5); low(cv, t, m4 + 0.1, '短信，没有消失', '今天'); return
-    deep(cv, t); a = on(t, m5, 0.3); X = P(CX, 700); x0, y0, x1, y1, s = phone(cv, X, P(770, 480), P(940, 800), a); ink(cv, '收件箱', x0 + 34 * s, y0 + 90 * s, 46 * s, a)
+    deep(cv, t); a = on(t, m5, 0.3); X = P(CX, 700); x0, y0, x1, y1, s = phone(cv, X, P(770, 500), P(940, 730), a); ink(cv, '收件箱', x0 + 34 * s, y0 + 90 * s, 46 * s, a)
     for i, (h, b, c) in enumerate((('验证码', '您的验证码是 ******', SKY), ('快递通知', '您的包裹，放在了门口', GOLD), ('验证码', '本次登录验证码 ******', SKY), ('银行通知', '您的账户，有一笔支出', TEAL), ('验证码', '请勿告诉他人 ******', SKY))):
         q = on(t, m5 + 0.25 + 0.28 * i); yy = y0 + (170 + 148 * i) * s
         if q > 0.01: box(cv, x0 + 24 * s, yy, x1 - 24 * s, yy + 130 * s, (1, 1, 1), a * q, 16 * s); L = layer(); circle(L, (x0 + 76 * s, yy + 65 * s), 30 * s, fill=True); fill(cv, L, c, a * q); ink(cv, h, x0 + 128 * s, yy + 42 * s, 34 * s, a * q); ink(cv, b, x0 + 128 * s, yy + 92 * s, 25 * s, a * q, (0.42, 0.45, 0.50), f='sans_med')
@@ -88,7 +88,7 @@ def s_m6(cv, t, t0, t1):
         for s, ts, te in (('做得结实', m3, m4), ('省电', m4, m5), ('品种又多', m5, m6), ('卖到世界各地', m6, m7)): low(cv, t, ts + 0.02, s, '诺基亚拿手的', te=te - 0.02)
         return
     if t < m8: x = WT('m6', '客人挑手机') - 0.1; cut(cv, t, [(m7, 'iphone_mw3', {}), (x, 'iphone1_b', {})], m8); low(cv, t, m7 + 0.1, 'iPhone 出来以后', '2007 年', te=x - 0.02); low(cv, t, x + 0.05, '客人越来越看重的'); return
-    deep(cv, t); a = on(t, m8, 0.3); X = P(CX, 640); x0, y0, x1, y1, s = phone(cv, X, P(790, 480), P(880, 800), a, (0.10, 0.13, 0.20)); I = ('photo_camera', 'music_note', 'map', 'sports_esports', 'chat_bubble', 'shopping_cart', 'movie', 'directions_car', 'restaurant', 'flight', 'school', 'account_balance', 'fitness_center', 'menu_book', 'mail', 'cloud'); C = (SKY, GOLD, TEAL, ORANGE, GRN, PINK, LAV)
+    deep(cv, t); a = on(t, m8, 0.3); X = P(CX, 640); x0, y0, x1, y1, s = phone(cv, X, P(790, 500), P(880, 730), a, (0.10, 0.13, 0.20)); I = ('photo_camera', 'music_note', 'map', 'sports_esports', 'chat_bubble', 'shopping_cart', 'movie', 'directions_car', 'restaurant', 'flight', 'school', 'account_balance', 'fitness_center', 'menu_book', 'mail', 'cloud'); C = (SKY, GOLD, TEAL, ORANGE, GRN, PINK, LAV)
     for i, ic in enumerate(I): z = pop(t, m8 + 0.25 + 0.13 * i); c = i % 4; r_ = i // 4; xx = x0 + (x1 - x0) * (0.14 + 0.24 * c); yy = y0 + (180 + 180 * r_) * s; r = 46 * s * z[0]; box(cv, xx - r, yy - r, xx + r, yy + r, mix(C[i % 7], INK, 0.25), a * z[1], r * 0.45); icon(cv, ic, xx, yy, 56 * s, WHITE, a * z[1])
     u0, u1 = xfade(t, m9, 0.4); q = on(t, m8)
     if VERT: title(cv, '屏幕里面：软件，好不好用', q * u0, WHITE, 270, 62); title(cv, '能装多少应用', u1, GOLD, 270, 70)
@@ -98,7 +98,7 @@ def s_m6(cv, t, t0, t1):
 def s_m7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('m7', '给员工写了', '信里说', '已经变成', '手机，还是', '可是最值钱')
     if t < m2: cut(cv, t, [(t0, 'nk_mid', {}), (m1, 'type_fast', {})], m2); low(cv, t, t0 + 0.2, '诺基亚的新 CEO，埃洛普', '2011 年 2 月', te=m1 - 0.02, size=P(70, 84)); low(cv, t, m1 + 0.05, '给员工，写了一封信'); return
-    if t < m4: docs(cv, t, 'elop1', m2, m4, m2 + 0.5, ['设备之间的战斗，已经变成', '生态系统之间的战争'], m3 - 0.8, w=P(1.0, 0.72), cap='埃洛普致员工信，2011 年 2 月，多家媒体刊出全文'); return
+    if t < m4: docs(cv, t, 'elop1', m2, m4, m2 + 0.5, ['设备之间的战斗，已经变成', '生态系统之间的战争'], m3 - 0.8, w=P(1.0, 0.98), cap='埃洛普致员工信，2011 年 2 月，多家媒体刊出全文'); return
     cut(cv, t, [(m4, 'n97_a', {}), (m5, 'iphone1_b', {})], t1); low(cv, t, m4 + 0.05, '手机，还是手机', te=m5 - 0.02); low(cv, t, m5 + 0.05, '最值钱的那一块，搬走了', col=GOLD, size=P(74, 84))
 
 
@@ -126,7 +126,7 @@ def s_a2(cv, t, t0, t1):
     if m5 <= t < m6: shot(cv, t, 'crowd_gz', m5, m6); low(cv, t, m5 + 0.2, '是因为用手机的人多了', '总数还在涨'); return
     deep(cv, t); a = on(t, m1, 0.3) if t < m5 else on(t, m6, 0.3)
     if t < m3:
-        title(cv, '全国一年发出的短信', a, WHITE, P(330, 180), P(66, 72)); D_ = ((7726.5, '7727', '2009'), (8277.5, '8278', '2010'), (8787.6, '8788', '2011'), (8973.1, '8973', '2012')); bars(cv, [(v, s, y, GOLD if i == 3 else SKY, on(t, m1 + 0.3 + 0.5 * i, 0.6)) for i, (v, s, y) in enumerate(D_)], P(70, 420), P(1010, 1500), P(1160, 780), P(560, 430), 8973.1, a, size=P(60, 64), lsize=P(44, 46)); label(cv, '将近 9000 亿条', CX, P(440, 280), P(70, 70), GOLD, on(t, m2), 'sans_black'); source(cv, '单位：亿条；工信部数据', a); return
+        title(cv, '全国一年发出的短信', a, WHITE, P(330, 180), P(66, 72)); D_ = ((7726.5, '7727', '2009'), (8277.5, '8278', '2010'), (8787.6, '8788', '2011'), (8973.1, '8973', '2012')); bars(cv, [(v, s, y, GOLD if i == 3 else SKY, on(t, m1 + 0.3 + 0.5 * i, 0.6)) for i, (v, s, y) in enumerate(D_)], P(70, 420), P(1010, 1500), P(1160, 780), P(560, 350), 8973.1, a, size=P(60, 64), lsize=P(44, 46)); label(cv, '将近 9000 亿条', CX, P(440, 280), P(70, 70), GOLD, on(t, m2), 'sans_black'); source(cv, '单位：亿条；工信部数据', a); return
     u = ease(lin(t, m4 + 0.3, HIT['per'] + 0.1)) if t < m5 else 1.0; v = 1034 - 227 * u; title(cv, '平均每个手机用户，一年发', a, WHITE, P(330, 180), P(64, 72)); X = P(CX, 640); big(cv, '%d' % round(v), P(CX, 620), P(540, 420), P(210, 220), a, mix(WHITE, PINK, u)); label(cv, '条', P(CX + 330, 960), P(570, 450), P(70, 72), WHITE, a, 'sans_black')
     bars(cv, [(1034, '1034', '2009 年', SKY, 1.0), (807, '807', '2012 年', PINK, u)], P(190, 1080), P(890, 1720), P(1170, 780), P(380, 400), 1034, a, size=P(58, 60), lsize=P(44, 46)) if t < m5 else (label(cv, '摊到每个人头上', CX if VERT else 1400, P(840, 420), P(76, 76), WHITE, a, 'sans_black'), label(cv, '已经在少发了', CX if VERT else 1400, P(960, 550), P(90, 88), PINK, on(t, m6 + 0.6), 'sans_black')); source(cv, '工信部口径，按全年短信量折算到每户', a)
 
@@ -136,7 +136,7 @@ def s_a3(cv, t, t0, t1):
     if t < m2: shot(cv, t, 'n8_f', t0, m2); low(cv, t, t0 + 0.2, '诺基亚，也是这样', te=m1 - 0.02); low(cv, t, m1 + 0.05, '智能手机，卖得怎么样？', '2010 年最后三个月', size=P(74, 84)); return
     deep(cv, t); a = on(t, m2, 0.3)
     if t < m5:
-        title(cv, '和上一年同期比，多卖了', a, WHITE, P(330, 190), P(66, 72)); bars(cv, [(36, '+36%', '诺基亚', SKY, on(t, HIT['p36'] - 0.5, 0.7)), (73, '+73%', '整个市场', GOLD, on(t, m4, 0.8))], P(120, 520), P(960, 1400), P(1180, 780), P(600, 450), 73, a, size=P(88, 92), lsize=P(52, 52)); source(cv, '智能手机，2010 年第四季度；诺基亚业绩公告', a); return
+        title(cv, '和上一年同期比，多卖了', a, WHITE, P(330, 190), P(66, 72)); bars(cv, [(36, '+36%', '诺基亚', SKY, on(t, HIT['p36'] - 0.5, 0.7)), (73, '+73%', '整个市场', GOLD, on(t, m4, 0.8))], P(120, 520), P(960, 1400), P(1180, 780), P(600, 390), 73, a, size=P(88, 92), lsize=P(52, 52)); source(cv, '智能手机，2010 年第四季度；诺基亚业绩公告', a); return
     u = ease(lin(t, HIT['p31'] - 1.4, HIT['p31'] + 0.1)); v = 40 - 9 * u; a = on(t, m5, 0.3); title(cv, '诺基亚的智能手机份额', a, WHITE, P(330, 170), P(66, 72)); X, Y, R = CX, P(790, 500), P(270, 230); L = layer(); circle(L, (X, Y), R, P(76, 68)); stroke_layer(cv, L, (0.26, 0.29, 0.36), a); L = layer(); cv2.ellipse(L, (int(X), int(Y)), (R, R), -90, 0, 360 * v / 100, 1.0, P(76, 68), cv2.LINE_AA); stroke_layer(cv, L, mix(SKY, PINK, u), a, glow=0.5)
     big(cv, '%d%%' % round(v), X, Y - 6, P(150, 140), a, WHITE); label(cv, '一年前：40%', CX if VERT else 1430, P(1190, 500), P(54, 58), MUTE, a * on(t, HIT['p31'] - 1.2), 'sans_black'); source(cv, '公司估计，2009、2010 年第四季度；诺基亚业绩公告', a)
 
@@ -155,7 +155,7 @@ def s_a4(cv, t, t0, t1):
 def s_a5(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('a5', '盖可。', '它主要是', '省下了', '二零零七年', '举的第一个')
     if t < m4: cut(cv, t, [(t0, 'gk_hq', {}), (m2, 'callc', {}), (m3, 'gk_kn', {})], m4); low(cv, t, m1 - 0.8, '盖可（GEICO）', '巴菲特旗下的车险公司', te=m2 - 0.02); low(cv, t, m2 + 0.05, '主要直接卖给客户', te=m3 - 0.02); low(cv, t, m3 + 0.02, '省下代理人佣金，成本低', size=P(74, 84)); return
-    docs(cv, t, 'low07', m4, t1, m5, ['讲到护城河，第一个例子', '低成本的，盖可'], m5, w=P(0.80, 0.66), cap='巴菲特 2007 年致股东信')
+    docs(cv, t, 'low07', m4, t1, m5, ['讲到护城河，第一个例子', '低成本的，盖可'], m5, w=P(0.80, 0.92), cap='巴菲特 2007 年致股东信')
 
 
 def s_a6(cv, t, t0, t1):
@@ -178,8 +178,8 @@ def s_a6(cv, t, t0, t1):
 def s_a7(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('a7', '和看病', '盖可卖车险', '它只好涨价', '也少打了', '到了二零二四', '税前赚了', '只看利润')
     if t < m5: cut(cv, t, [(t0, 'mech2', {}), (m1, 'doc1', {}), (m2, 'cars1', {}), (m3, 'calc1', dict(off=2.5)), (m4, 'callc2', {})], m5); low(cv, t, t0 + 0.2, '修车，越来越贵', '2022 年', te=m1 - 0.02); low(cv, t, m1 + 0.02, '看病，也涨', '2022 年', te=m2 - 0.02); low(cv, t, m2 + 0.02, '盖可卖车险，亏了', col=PINK, te=m3 - 0.02); low(cv, t, m3 + 0.02, '只好涨价', te=m4 - 0.02); low(cv, t, m4 + 0.02, '也少打了广告'); return
-    if t < m6: docs(cv, t, 'gk24', m5, m6 + 1, m5 + 0.4, None, w=P(0.92, 0.80), cap='伯克希尔 2024 年报，单位：百万美元'); return
-    deep(cv, t); a = on(t, m6, 0.3); title(cv, '盖可卖车险，税前赚的钱', a * xfade(t, m7, 0.4)[0], WHITE, P(330, 180), P(66, 72)); title(cv, '只看利润，好得不得了', xfade(t, m7, 0.4)[1], GOLD, P(330, 180), P(70, 76)); X0, X1, yz, hm = P(90, 450), P(990, 1470), P(1000, 660), P(480, 370)
+    if t < m6: docs(cv, t, 'gk24', m5, m6 + 1, m5 + 0.4, None, w=P(0.92, 0.92), cap='伯克希尔 2024 年报，单位：百万美元'); return
+    deep(cv, t); a = on(t, m6, 0.3); title(cv, '盖可卖车险，税前赚的钱', a * xfade(t, m7, 0.4)[0], WHITE, P(330, 180), P(66, 72)); title(cv, '只看利润，好得不得了', xfade(t, m7, 0.4)[1], GOLD, P(330, 180), P(70, 76)); X0, X1, yz, hm = P(90, 450), P(990, 1470), P(1000, 660), P(480, 310)
     for i, (v, s, y, c, ts) in enumerate(((-18.8, '−19 亿', '2022 年', PINK, m6 + 0.05), (36.35, '36 亿', '2023 年', SKY, m6 + 0.35), (78.13, '78 亿', '2024 年', GOLD, HIT['n78'] - 0.5))):
         k = on(t, ts, 0.7); x = X0 + (X1 - X0) * (i + .5) / 3; w = (X1 - X0) / 3 * 0.60; h = hm * v / 78.13 * k; L = layer(); rect(L, x - w / 2, min(yz, yz - h), x + w / 2, max(yz, yz - h), r=10); fill(cv, L, c, a * min(1, k * 3)); big(cv, s, x, yz - h - P(56, 50) if v > 0 else yz - h + P(54, 48), P(72, 74), a * k, WHITE); label(cv, y, x, (yz + P(52, 46)) if v > 0 else yz - P(46, 44), P(46, 46), WHITE, a * min(1, k * 2), 'sans_black')
     L = layer(); line(L, (X0, yz), (X1, yz), 4); stroke_layer(cv, L, LINE, a); source(cv, '单位：美元；伯克希尔 2024 年报', a)
@@ -188,10 +188,10 @@ def s_a7(cv, t, t0, t1):
 def s_a8(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('a8', '它的保单', '二零二三年', '三年里', '从百分之十四', '降到了', '从全美国', '原来第二的')
     if t < m1: ice(cv, t, 1.5); say(cv, t, HIT['butice'] - 0.1, ['可是', '冰呢？'], PINK); return
-    if t < m2: docs(cv, t, 'gk22', m1, m2 + 1, m1 + 0.4, '2022 年，保单 −8.9%', w=P(0.86, 0.70), cap='伯克希尔 2022 年报', col=PINK); return
-    if t < m3: docs(cv, t, 'gk23', m2, m3 + 1, m2 + 0.3, '2023 年，保单 −9.8%', w=P(0.86, 0.70), cap='伯克希尔 2023 年报', col=PINK); return
+    if t < m2: docs(cv, t, 'gk22', m1, m2 + 1, m1 + 0.4, '2022 年，保单 −8.9%', w=P(0.86, 0.92), cap='伯克希尔 2022 年报', col=PINK); return
+    if t < m3: docs(cv, t, 'gk23', m2, m3 + 1, m2 + 0.3, '2023 年，保单 −9.8%', w=P(0.86, 0.92), cap='伯克希尔 2023 年报', col=PINK); return
     if t < m6:
-        u = ease(lin(t, m4 + 0.6, HIT['third'] - 2.2)) if False else ease(lin(t, m4 + 0.5, m5 + 1.3)); ice(cv, t, 1.5 - 0.29 * u * 1.0); v = 14.4 - 2.8 * u; a = on(t, m3); X = P(CX, 1540); label(cv, '盖可的市场份额', X, P(320, 330), P(58, 56), WHITE, a, 'sans_black'); big(cv, '%.1f%%' % v, X, P(440, 470), P(140, 136), a, mix(WHITE, PINK, u)); label(cv, '2021 → 2024 年', X, P(545, 580), P(44, 44), MUTE, a, 'sans_black'); source(cv, '私家车险保费口径；伯克希尔 2022、2024 年报', a); return
+        u = ease(lin(t, m4 + 0.6, HIT['third'] - 2.2)) if False else ease(lin(t, m4 + 0.5, m5 + 1.3)); ice(cv, t, 1.5 - 0.29 * u * 1.0); v = 14.4 - 2.8 * u; a = on(t, m3); X = P(CX, 1636); label(cv, '盖可的市场份额', X, P(320, 330), P(58, 56), WHITE, a, 'sans_black'); big(cv, '%.1f%%' % v, X, P(440, 470), P(140, 128), a, mix(WHITE, PINK, u)); label(cv, '2021 → 2024 年', X, P(545, 580), P(44, 44), MUTE, a, 'sans_black'); source(cv, '私家车险保费口径；伯克希尔 2022、2024 年报', a); return
     deep(cv, t); a = on(t, m6, 0.3); title(cv, '美国私家车险，排第几', a, WHITE, P(340, 190), P(66, 72)); k1 = ease(lin(t, m6 + 0.6, HIT['third'] + 0.1)); k2 = ease(lin(t, m7 - 0.1, m7 + 0.9)); x0, x1 = P(90, 480), P(990, 1440); Y = [P(600, 370) + i * P(230, 180) for i in range(3)]
     for i, y in enumerate(Y): big(cv, str(i + 1), x0 + P(40, 40), y, P(100, 96), a * 0.9, GOLD if i == 0 else MUTE)
     yk = lambda p: Y[1] + (Y[2] - Y[1]) * p
@@ -211,13 +211,13 @@ def s_a9(cv, t, t0, t1):
 def s_a10(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('a10', '贾因也说', '只是客人要走', '再请回来', '那一年', '承保的费用', '多了三成')
     if t < m5: cut(cv, t, [(t0, 'gk_tal', {}), (m1, 'dv_b', dict(off=5.0)), (m2, 'door_key', {}), (m3, 'coins', dict(off=2.0)), (m4, 'corner1', {})], m5); low(cv, t, t0 + 0.3, '盖可的保单，又开始增加', '2025 年', te=m1 - 0.02, size=P(74, 84)); low(cv, t, m1 + 0.05, '小盒子这一课，补上了', '贾因', te=m2 - 0.02); low(cv, t, m2 + 0.02, '客人要走，很容易', te=m3 - 0.02); low(cv, t, m3 + 0.02, '再请回来，就要花钱', te=m4 - 0.02, col=GOLD); low(cv, t, m4 + 0.02, '广告和拉客户，加大投入', size=P(74, 84)); return
-    docs(cv, t, 'gk25', m5, t1, m5 + 0.2, ['承保的费用，一年多了', '34.2%'], m5 + 0.1, w=P(0.86, 0.70), cap='伯克希尔 2025 年报')
+    docs(cv, t, 'gk25', m5, t1, m5 + 0.2, ['承保的费用，一年多了', '34.2%'], m5 + 0.1, w=P(0.86, 0.92), cap='伯克希尔 2025 年报')
 
 
 def s_a11(cv, t, t0, t1):
     m1, m2, m3, m4 = M('a11', '我们每一家', '每天都在变', '一天一天', '日子久了')
     if t < m1: shot(cv, t, 'buffett_2015', t0, m1); low(cv, t, t0 + 0.2, '巴菲特，早就讲过', '2005 年的信'); return
-    if t < m3: docs(cv, t, 'moat05', m1, m3, m1 + 0.3, ['竞争地位，每天都在变', '不是弱一点，就是强一点'], m2, w=P(0.80, 0.62), cap='巴菲特 2005 年致股东信', dur=2.2); return
-    deep(cv, t); a = on(t, m3, 0.3); x0, x1, y0, hh = P(100, 330), P(980, 1590), P(830, 500), P(330, 270); k = 0.10 * ease(lin(t, m3, m4)) + 0.90 * ease(lin(t, m4 - 0.1, m4 + 1.8)); L = layer(); line(L, (x0, y0), (x1, y0), 3); stroke_layer(cv, L, LINE, a); g = lambda u, s: s * (math.exp(2.4 * u) - 1) / (math.exp(2.4) - 1); N = 100
+    if t < m3: docs(cv, t, 'moat05', m1, m3, m1 + 0.3, ['竞争地位，每天都在变', '不是弱一点，就是强一点'], m2, w=P(0.80, 0.92), cap='巴菲特 2005 年致股东信', dur=2.2); return
+    deep(cv, t); a = on(t, m3, 0.3); x0, x1, y0, hh = P(100, 330), P(980, 1590), P(830, 540), P(330, 230); k = 0.10 * ease(lin(t, m3, m4)) + 0.90 * ease(lin(t, m4 - 0.1, m4 + 1.8)); L = layer(); line(L, (x0, y0), (x1, y0), 3); stroke_layer(cv, L, LINE, a); g = lambda u, s: s * (math.exp(2.4 * u) - 1) / (math.exp(2.4) - 1); N = 100
     for s, c, lab_ in ((1, TEAL, '每天强一点'), (-1, PINK, '每天弱一点')): P_ = [(x0 + (x1 - x0) * i / N, y0 - hh * g(i / N, s)) for i in range(N + 1)]; path(cv, P_, c, a, max(k, 0.01), 10, 0.7); label(cv, lab_, x1 - P(150, 200), y0 - s * (hh + P(60, 52)), P(54, 56), c, a * on(t, m4 + 1.2), 'sans_black')
     u0, u1 = xfade(t, m4, 0.4); title(cv, '一天一天，看不出来', a * u0, WHITE, P(350, 160), P(72, 74)); title(cv, '日子久了，影响极大', a * u1, GOLD, P(350, 160), P(72, 74)); source(cv, '示意图', a)

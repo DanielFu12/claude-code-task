@@ -100,7 +100,7 @@ def _r3frame(nm, i):
     y = im * 1.42; return y / (1 + 0.30 * np.maximum(0, y - 0.45))          # 提亮，压住灯光处的高光
 
 
-_VY = _smooth(np.clip((_fy - P(980, 560)) / P(420, 400), 0, 1))[:, None, None]; _VT = _smooth(np.clip((P(260, 170) - _fy) / P(260, 170), 0, 1))[:, None, None]
+_VY = _smooth(np.clip((_fy - P(980, 560)) / P(420, 400), 0, 1))[:, None, None]; _VT = _smooth(np.clip((P(260, 165) - _fy) / P(260, 75), 0, 1))[:, None, None]
 _VB = 1 - 0.96 * np.clip((np.arange(H, dtype=np.float32) - P(1290, 885)) / P(130, 80), 0, 1)[:, None, None] ** 0.8      # 字幕那一条压到近黑：走下来、滑下来的人先隐进去，不从字幕后面穿过
 def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62):
     """满幅三维镜头；at：固定取第几秒（定格）"""
@@ -114,7 +114,7 @@ def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62):
     if f is None: return
     u = clamp((t - (b if n > 1 else 0)) / max(1, n / FPS)) if n > 1 else 0; zz = z[0] + (z[1] - z[0]) * u
     if zz > 1.001: f = cv2.warpAffine(f, np.float32([[zz, 0, CX * (1 - zz)], [0, zz, H * 0.42 * (1 - zz)]]), (W, H), flags=cv2.INTER_LINEAR)
-    cv[:] = f * gain * (1 - shade * _VY) * (1 - 0.40 * _VT)
+    cv[:] = f * gain * (1 - shade * _VY) * (1 - P(0.40, 0.93) * _VT)
     cv *= _VB
 
 
@@ -125,13 +125,13 @@ def zoomst(cv, t, nm, t0, t1, z=(1.0, 1.06), **kw):
 
 # ── 文件原页：推近 + 荧光笔 ──
 DOCB = json.load(open(os.path.join(MEDIA, 'doc', 'boxes.json')))
-def doc(cv, t, k, t0, t1, th, col=(1.0, 0.86, 0.30), w=None, cap="", dur=0.9, cx=None, bar=True):
+def doc(cv, t, k, t0, t1, th, col=(1.0, 0.86, 0.30), w=None, cap="", dur=0.9, cx=None, bar=True, oy=0):
     """满幅原文页，要紧的那句被荧光笔划过；th：从哪一秒开始划"""
     im = load_img('doc/%s.jpg' % k, 2200); h_, w_ = im.shape[:2]; B = DOCB[k]['lines']; u = ease(lin(t, t0, t1)); fw = (w or P(0.85, 0.82)) * (1.0 - 0.05 * u); im = im.copy(); tot = sum(b[2] - b[0] for b in B); q = ease(lin(t, th, th + dur)) * tot
     for x0, y0, x1, y1 in B:
         d = min(q, x1 - x0); q -= d
         if d > 0: X0, Y0_, X1, Y1_ = int((x0 - 0.004) * w_), int((y0 - 0.001) * h_), int((x0 + d + 0.004) * w_), int((y1 + 0.001) * h_); im[Y0_:Y1_, X0:X1] *= np.asarray(col, np.float32)
-    cy = (B[0][1] + B[-1][3]) / 2 * h_; sc = W / (fw * w_); x0 = ((0.5 if cx is None else min(max(cx, fw / 2), 1 - fw / 2)) - fw / 2) * w_; yc = P(720, 400)
+    cy = (B[0][1] + B[-1][3]) / 2 * h_; sc = W / (fw * w_); x0 = ((0.5 if cx is None else min(max(cx, fw / 2), 1 - fw / 2)) - fw / 2) * w_; yc = P(720, 400) - oy
     M = np.float32([[sc, 0, -x0 * sc], [0, sc, yc - cy * sc]]); f = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(1, 1, 1)); yy = _fy[:, None, None]
     v = 1 - 0.62 * _smooth(np.clip(np.abs(yy - yc) / P(620, 460) - 0.10, 0, 1)); cv[:] = f * np.array([0.93, 0.91, 0.86], np.float32) * 0.94 * v * _smooth(np.clip((yy - P(130, 100)) / P(130, 70), 0, 1)) * (1 - 1.0 * _smooth(np.clip((yy - P(930, 520)) / P(170, 90), 0, 1)))
     # 放大条：把划过的那几行原样放大，贴在下面，手机上也看得清
@@ -336,8 +336,8 @@ def say(cv, t, ts, lines, col=GOLD, te=None, size=None, y=None):
         sz = size or 78; y = y or 330
         for i, s in enumerate(L_): label(cv, s, CX, y + i * sz * 1.36, sz, col if i == len(L_) - 1 else WHITE, a, 'sans_black')
     else:
-        sz = size or 72; y = y or 430
-        for i, s in enumerate(L_): label(cv, s, 1360, y + i * sz * 1.46, sz, col if i == len(L_) - 1 else WHITE, a, 'sans_black', 'l')
+        sz = size or 68; y = y or 430; sz = int(min(sz, 484 / max(text_w(s, 'sans_black', 100) / 100 for s in L_)))
+        for i, s in enumerate(L_): label(cv, s, 1396, y + i * sz * 1.46, sz, col if i == len(L_) - 1 else WHITE, a, 'sans_black', 'l')
 
 
 def disc(cv, x, y, r, a, rot=0.0):
@@ -359,3 +359,11 @@ def docs(cv, t, k, t0, t1, th, main=None, ts=None, col=GOLD, **kw):
 def nlab(cv, s, a):
     """实拍上大数字头顶的一行说明；连同数字一起垫一层柔和暗影"""
     x, y = P(56, 96), P(1186, 744) - P(130, 136); _shade(cv, x - 40, y - 50, x + max(P(620, 700), text_w(s, 'sans_black', P(46, 48)) + 40), y + P(220, 230), 0.52 * a); label(cv, s, x - 12, y, P(46, 48), WHITE, a, 'sans_black', 'l')
+
+
+def sayp(cv, t, ts, lines, col=GOLD, te=None):
+    """电表那个镜头的配字：横版右边是电表和硬币，字改成一行放在冰的上方"""
+    if VERT: say(cv, t, ts, lines, col, te); return
+    a = on(t, ts) if te is None else fade(t, ts, te, 0.3, 0.2)
+    if a <= 0.003: return
+    s1, s2 = lines[0].rstrip('，') + ('' if lines[1][0] == '「' else '，'), lines[1]; sz = 66; w1, w2 = text_w(s1, 'sans_black', sz), text_w(s2, 'sans_black', sz); x = 720 - (w1 + w2) / 2; label(cv, s1, x, 168, sz, WHITE, a, 'sans_black', 'l'); label(cv, s2, x + w1, 168, sz, col, a, 'sans_black', 'l')

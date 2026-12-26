@@ -1,5 +1,5 @@
 # 第 20 期分镜 · 06 老街上的照相馆（g1–g8）+ 07 清单（v1–v5）+ 08 答案（z1–z4）
-def eg(cv, a=1.0): label(cv, '为说明道理设的例子', P(1034, 1828), P(1298, 868), P(30, 28), MUTE, 0.9 * a, 'sans_bold', 'r')
+def eg(cv, a=1.0): label(cv, '为说明道理设的例子', P(1034, 1880), P(1298, 846), P(30, 28), MUTE, 0.9 * a, 'sans_bold', 'r')
 
 
 GN = ('冲胶卷', '证件照', '全家福')
@@ -27,7 +27,7 @@ def s_g2(cv, t, t0, t1):
     if t < m3: shot(cv, t, 'pg_neg', m2, m3, off=2.2); low(cv, t, m2 + 0.02, '平常人家，早不用胶卷了', size=P(74, 84)); eg(cv); return
     if t < m5: shot(cv, t, 'printer', m4, m5); low(cv, t, m4 + 0.02, '照片，还是要用'); eg(cv); return
     # 手机上给一张剪影证件照换底色
-    deep(cv, t); a = on(t, m5, 0.3); X = P(CX, 640); x0, y0, x1, y1, s = phone(cv, X, P(790, 490), P(880, 800), a); ink(cv, '证件照', x0 + 34 * s, y0 + 90 * s, 46 * s, a); q = ease(lin(t, m6 + 0.1, m6 + 0.5)); bg = mix((0.93, 0.93, 0.92), (0.25, 0.52, 0.86), q); ax0, ax1 = x0 + 74 * s, x1 - 74 * s; ay0 = y0 + 150 * s; ay1 = ay0 + (ax1 - ax0) * 1.36
+    deep(cv, t); a = on(t, m5, 0.3); X = P(CX, 640); x0, y0, x1, y1, s = phone(cv, X, P(790, 500), P(880, 730), a); ink(cv, '证件照', x0 + 34 * s, y0 + 90 * s, 46 * s, a); q = ease(lin(t, m6 + 0.1, m6 + 0.5)); bg = mix((0.93, 0.93, 0.92), (0.25, 0.52, 0.86), q); ax0, ax1 = x0 + 74 * s, x1 - 74 * s; ay0 = y0 + 150 * s; ay1 = ay0 + (ax1 - ax0) * 1.36
     L = layer(); rect(L, ax0, ay0, ax1, ay1, r=8); fill(cv, L, bg, a); mk = L.copy(); xm = (ax0 + ax1) / 2; r = (ax1 - ax0) * 0.19; L = layer(); cv2.ellipse(L, (int(xm), int(ay1 + r * 0.4)), (int(r * 2.1), int(r * 2.0)), 0, 0, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L * mk, (0.16, 0.20, 0.28), a); L = layer(); rect(L, xm - r * .42, ay0 + r * 2.6, xm + r * .42, ay0 + r * 3.7, r=10); fill(cv, L, (0.80, 0.62, 0.50), a); L = layer(); cv2.ellipse(L, (int(xm), int(ay0 + r * 2.05)), (int(r * 0.86), int(r * 1.08)), 0, 0, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L, (0.90, 0.72, 0.60), a); L = layer(); cv2.ellipse(L, (int(xm), int(ay0 + r * 1.62)), (int(r * 0.94), int(r * 0.86)), 0, 180, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L, (0.10, 0.10, 0.12), a)
     for i, c in enumerate(((0.93, 0.93, 0.92), (0.25, 0.52, 0.86), (0.82, 0.22, 0.20))):
         cx, cy = x0 + (x1 - x0) * (0.26 + 0.24 * i), ay1 + 84 * s; L = layer(); circle(L, (cx, cy), 34 * s, fill=True); fill(cv, L, c, a); on_ = (1 - q) if i == 0 else q if i == 1 else 0; L = layer(); circle(L, (cx, cy), 43 * s, w=5); stroke_layer(cv, L, GOLD if on_ > .5 else (0.72, 0.74, 0.78), a)
@@ -59,7 +59,7 @@ def s_g4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('g4', '倒回去', '附近的学校', '老秦数钱', '可是柜台', '已经连着', '收入没有', '胶卷告诉')
     if t < m1: ask(cv, t, 0, on(t, t0 + 0.05), t0 - 1); return
     if t < m3: cut(cv, t, [(m1, 'ps_g1', dict(z=(1.12, 1.2))), (m2, 'pg_cam', {})], m3); low(cv, t, m1 + 0.05, '生意最好的那一年', te=m2 - 0.02); low(cv, t, m2 + 0.02, '学校，都来拍毕业照'); eg(cv); return
-    deep(cv, t); a = on(t, m3, 0.3); X0, X1 = P(90, 400), P(990, 1520); yb, hm = P(780, 480), P(320, 240); u = (X1 - X0) / 5; y2 = P(960, 620); kf = on(t, m4)
+    deep(cv, t); a = on(t, m3, 0.3); X0, X1 = P(90, 400), P(990, 1520); yb, hm = P(780, 480), P(320, 190); u = (X1 - X0) / 5; y2 = P(960, 620); kf = on(t, m4)
     for i, v in enumerate((0.52, 0.60, 0.70, 0.84, 1.0)):
         q = ease(lin(t, m3 + 0.14 * i, m3 + 0.5 + 0.14 * i)); x = X0 + u * (i + .5); L = layer(); rect(L, x - u * .30, yb - hm * v * q, x + u * .30, yb, r=8); fill(cv, L, GOLD, a * (1 - 0.35 * kf)); n = (9, 8, 6, 4, 3)[i]; k = ease(lin(t, m4 + 0.2 + 0.28 * i, m4 + 0.5 + 0.28 * i))
         for j in range(n):
@@ -73,7 +73,7 @@ def s_g5(cv, t, t0, t1):
     m1, m2, m3, m4 = M('g5', '他先花大钱', '机器是好机器', '可是要冲', '这是补冰')
     if t < m1: ask(cv, t, 1, on(t, t0 + 0.05), t0 - 1); return
     if t < m4: cut(cv, t, [(m1, 'ml_nor', {}), (m2, 'fj_lab', {}), (m3, 'pg_view', {})], m4); low(cv, t, m1 + 0.05, '花大钱，换一台冲印机', te=m2 - 0.02); low(cv, t, m2 + 0.02, '机器，是好机器', te=m3 - 0.02); low(cv, t, m3 + 0.02, '要冲的胶卷，越来越少', col=PINK); eg(cv); return
-    pump(cv, t, m4); say(cv, t, m4, ['这是', '「补冰」'])
+    pump(cv, t, m4); sayp(cv, t, m4, ['这是', '「补冰」'])
 
 
 def fig(cv, x, yb, h, col, a, bend=0.0, hair=None, skirt=False):
@@ -97,7 +97,7 @@ def s_g6(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'cm_big', t0, m1, off=4.0); low(cv, t, t0 + 0.3, '后来，他做了一件小事', '没花多少钱'); eg(cv); return
     if t < m2: shot(cv, t, 'pg_ret', m1, m2); low(cv, t, m1 + 0.05, '留一张底', '谁家来拍全家福'); eg(cv); return
     if t < m8:
-        deep(cv, t); a = on(t, m2, 0.3); G_ = (m4 - 0.05, HIT['y10']); n = 1 + 9 * lin(t, G_[0] + 0.4, G_[1] + 0.1); i = int(n + 1e-6); i = min(10, max(1, i)); z = ease(lin(t, m7 - 0.1, m7 + 0.7)); X, Y, w, h = CX, P(760, 480), P(800, 780), P(600, 520)
+        deep(cv, t); a = on(t, m2, 0.3); G_ = (m4 - 0.05, HIT['y10']); n = 1 + 9 * lin(t, G_[0] + 0.4, G_[1] + 0.1); i = int(n + 1e-6); i = min(10, max(1, i)); z = ease(lin(t, m7 - 0.1, m7 + 0.7)); X, Y, w, h = CX, P(760, 505), P(800, 690), P(600, 460)
         cols = P(2, 5); gw, gh = P(300, 250), P(136, 168)
         if z < 0.5: f = 1 - 2 * z; famshot(cv, X - w / 2, Y - h / 2, X + w / 2, Y + h / 2, i, a * f)
         else:
@@ -173,7 +173,7 @@ def s_v3(cv, t, t0, t1):
     if t < m7:
         deep(cv, t); a = on(t, m5, 0.3); X0, X1 = P(130, 430), P(950, 1490); yb, hm = P(1090, 720), P(560, 420); L = layer(); line(L, (X0, yb), (X1, yb), 4); line(L, (X0, yb), (X0, yb - hm - 20), 4); stroke_layer(cv, L, LINE, a); f = lambda u: 0.22 + 0.62 * u ** 1.3; g = lambda u: 0.80 - 0.56 * u ** 1.2; k1, k2 = ease(lin(t, m5 + 0.1, m5 + 1.1)), ease(lin(t, m6 + 0.05, m6 + 1.0)); pts = lambda F: [(X0 + (X1 - X0) * i / 60, yb - hm * F(i / 60)) for i in range(61)]
         path(cv, pts(f), GOLD, a, max(k1, .01), 10, 0.6); path(cv, pts(g), PINK, a, max(k2, .01), 10, 0.6); label(cv, '花的钱', X0 + P(150, 190), yb - hm * f(.12) + P(60, 56), P(52, 54), GOLD, a * k1, 'sans_black'); label(cv, '份额', X0 + P(110, 140), yb - hm * g(.05) - P(56, 52), P(52, 54), PINK, a * k2, 'sans_black'); u0, u1 = xfade(t, m6, 0.35); title(cv, '钱，越花越多', a * u0, GOLD, P(340, 170), P(74, 78)); title(cv, '份额，却越来越小', a * u1, PINK, P(340, 170), P(74, 78)); source(cv, '示意图，不对应具体公司', a); return
-    pump(cv, t, m7); say(cv, t, m7, ['很可能', '是在「补冰」'])
+    pump(cv, t, m7); sayp(cv, t, m7, ['很可能', '是在「补冰」'])
 
 
 def s_v4(cv, t, t0, t1):
@@ -183,7 +183,7 @@ def s_v4(cv, t, t0, t1):
     h = 1.7 - 1.1 * ease(lin(t, m6 - 0.3, t1 - 0.4)); 
     if t < m5: deep(cv, t); label(cv, '最后', CX, P(560, 330), P(66, 70), MUTE, on(t, m4), 'sans_black'); z = pop(t, WT('v4', '价钱') - 0.1); big(cv, '别忘了价钱', CX, P(760, 510), P(150, 170), z[1], GOLD, GOLDG, scale=z[0]); return
     ice(cv, t, h); q = pop(t, HIT['price'] - 0.1)
-    tag(cv, '最厚那年的价', P(CX, 1360), P(330, 330), q[1], GOLD, P(66, 66)); label(cv, '你买到的，可能只是', P(CX, 1360), P(470, 500), P(58, 56), WHITE, on(t, m6), 'sans_black'); big(cv, '它的昨天', P(CX, 1360), P(580, 620), P(100, 112), on(t, HIT['yest'] - 0.3), PINK, REDG)
+    tag(cv, '最厚那年的价', P(CX, 1640), P(330, 330), q[1], GOLD, P(66, 60)); label(cv, '你买到的，可能只是', P(CX, 1640), P(470, 480), P(58, 50), WHITE, on(t, m6), 'sans_black'); big(cv, '它的昨天', P(CX, 1640), P(580, 590), P(100, 100), on(t, HIT['yest'] - 0.3), PINK, REDG)
 
 
 def s_v5(cv, t, t0, t1):

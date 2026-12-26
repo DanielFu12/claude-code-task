@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键重建《为什么有些资产越老越值钱？｜HALO 资产与物理壁垒》竖屏短视频（《企业的护城河》第 19 期 · 1080×1920 · 30fps）
+# 一键重建《昨天的护城河，为什么今天失效了？｜创造性破坏与优势衰减》竖屏短视频（《企业的护城河》第 20 期 · 1080×1920 · 30fps）
 # 依赖：ffmpeg、fluidsynth + FluidR3_GM、python3（numpy opencv-python-headless pillow soundfile scipy pretty_midi pyloudnorm fonttools parselmouth）
 # 旁白：豆包 Seed-TTS 3.0（voice.cn-beijing.volces.com，X-Api-Key 由环境代理注入）；品牌角标取自仓库根目录 brand/
 set -euo pipefail
@@ -16,10 +16,10 @@ python3 src/voice_qc_single.py $WORK   # 旁白一致性验收：60 秒窗音高
 python3 src/cut_check.py $WORK   # 切句体检（只看波形，不靠时间戳）：每个交界不能切在字里、下一句开头不能有上一句的尾巴
 python3 src/tts.py usage || true   # 本期 TTS 实际消耗（work/tts_usage.tsv）
 python3 src/timeline.py $WORK
-python3 ../视频脚本/export_script.py . 19 "为什么有些资产越老越值钱？｜HALO 资产与物理壁垒"   # 定稿脚本单独存档：视频脚本/19_*.md
+python3 ../视频脚本/export_script.py . 20 "昨天的护城河，为什么今天失效了？｜创造性破坏与优势衰减"   # 定稿脚本单独存档：视频脚本/20_*.md
 python3 src/music.py $WORK
 python3 src/mix.py $WORK
-# 三维老桥、停车场、船厂、硬币罐（Blender Cycles，隔两到三帧真渲一帧 + 光流补帧，补坏的帧自动真渲，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）
+# 三维冰块、刻度尺、电表、凿冰、水滴（Blender Cycles，隔两到三帧真渲一帧 + 光流补帧，补坏的帧自动真渲，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）
 [ -n "${BPYLIB:-}" ] && SPP=2 PYTHONPATH="$BPYLIB" bash src3d/render_all.sh | tee $WORK/r3.log || true
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 NF=$(python3 src/video.py $WORK nf); P=32; STEP=$(( (NF + P - 1) / P ))
@@ -32,5 +32,5 @@ ffmpeg -v error -y -f concat -safe 0 -i $WORK/list.txt -i $WORK/mix.wav -map 0:v
 # 并在同一步两遍编码出成片（仓库 LFS 额度已满，按普通文件入库，控制在 95MB 内）；只出成片，不出预览版
 T0=$(python3 -c "import json;print(json.load(open('$WORK/hits.json'))['logo'] - 0.55)")
 KBPS=$(python3 -c "print(int(93 * 8192 / ($T0 + 12)) - 200)")
-python3 ../brand/outro.py apply $WORK/master_crf20.mp4 $T0 "为什么有些资产越老越值钱.mp4" --audio $WORK/mix.wav --kbps $KBPS
-echo "done -> 为什么有些资产越老越值钱.mp4"
+python3 ../brand/outro.py apply $WORK/master_crf20.mp4 $T0 "昨天的护城河为什么今天失效了.mp4" --audio $WORK/mix.wav --kbps $KBPS
+echo "done -> 昨天的护城河为什么今天失效了.mp4"

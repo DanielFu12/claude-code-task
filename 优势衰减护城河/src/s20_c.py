@@ -10,23 +10,23 @@ def brick(cv, x, y, w, c, a=1.0, n=4):
 def s_b1(cv, t, t0, t1):
     m1, m2, m3, m4 = M('b1', '冰薄了', '可以花钱', '可是同样', '有两种花法')
     if t < m1: ask(cv, t, 1, on(t, t0 + 0.05), HIT['gate_b1'] - 0.1); return
-    pump(cv, t, m1); say(cv, t, m1, ['冰薄了', '可以花钱再冻'], te=m3 - 0.05); say(cv, t, m3, ['同样是花钱', '有两种花法'])
+    pump(cv, t, m1); sayp(cv, t, m1, ['冰薄了', '可以花钱再冻'], te=m3 - 0.05); sayp(cv, t, m3, ['同样是花钱', '有两种花法'])
 
 
 def s_b2(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('b2', '回到诺基亚', '在手机研发上', '差不多是同行', '钱花得这么多', '份额还在掉')
-    if t < m1: pump(cv, t, t0 - 1); say(cv, t, HIT['fill'] - 0.05, ['第一种', '叫「补冰」']); return
+    if t < m1: pump(cv, t, t0 - 1); sayp(cv, t, HIT['fill'] - 0.05, ['第一种', '叫「补冰」']); return
     if t < m2: x = WT('b2', '据伯恩斯坦') - 0.1; cut(cv, t, [(m1, 'n97_c', {}), (x, 'pcb2', {})], m2); low(cv, t, m1 + 0.1, '回到诺基亚', '2010 年', te=x - 0.02); low(cv, t, x + 0.05, '手机研发，花了多少？'); return
     if t < m4:
-        deep(cv, t); a = on(t, m2, 0.3); title(cv, '2010 年，手机研发花的钱', a, WHITE, P(330, 180), P(64, 70)); bars(cv, [(39, '约 39 亿', '诺基亚', SKY, on(t, HIT['n39'] - 0.4, 0.7)), (13.4, '约三分之一', '同行平均', (0.62, 0.66, 0.74), on(t, m3, 0.6))], P(120, 520), P(960, 1400), P(1180, 780), P(600, 450), 39, a, size=P(74, 76), lsize=P(52, 52)); source(cv, '单位：美元；伯恩斯坦公司估计，IT Pro 2011 年报道', a); return
+        deep(cv, t); a = on(t, m2, 0.3); title(cv, '2010 年，手机研发花的钱', a, WHITE, P(330, 180), P(64, 70)); bars(cv, [(39, '约 39 亿', '诺基亚', SKY, on(t, HIT['n39'] - 0.4, 0.7)), (13.4, '约三分之一', '同行平均', (0.62, 0.66, 0.74), on(t, m3, 0.6))], P(120, 520), P(960, 1400), P(1180, 780), P(600, 400), 39, a, size=P(74, 76), lsize=P(52, 52)); source(cv, '单位：美元；伯恩斯坦公司估计，IT Pro 2011 年报道', a); return
     shot(cv, t, 'nk_prog', m4, t1, gain=0.8); low(cv, t, m4 + 0.05, '钱花了这么多', te=m5 - 0.02); low(cv, t, m5 + 0.02, '份额，还在掉', col=PINK)
 
 
 def s_b3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('b3', '埃洛普在', '老系统塞班', '想用来翻身', '到二零一一', '钱不停地花', '冰，却化得')
-    if t < m1: pump(cv, t, t0 - 0.5); say(cv, t, t0 + 0.25, ['花了这么多', '冰，为什么没变厚？'] if VERT else ['花了这么多', '为什么没变厚？']); return
-    if t < m3: docs(cv, t, 'elop3', m1, m3, m2 + 0.2, '塞班，开发起来越来越难', m2, w=P(1.0, 0.72), cap='埃洛普致员工信，2011 年 2 月', col=WHITE); return
-    if t < m5: docs(cv, t, 'elop2', m3, m5, m4, ['到 2011 年年底，新系统的手机', '可能只有一款'], m4 - 0.1, w=P(1.0, 0.72), cap='埃洛普致员工信，2011 年 2 月', col=PINK); return
+    if t < m1: pump(cv, t, t0 - 0.5); sayp(cv, t, t0 + 0.25, ['花了这么多', '冰，为什么没变厚？'] if VERT else ['花了这么多', '为什么没变厚？']); return
+    if t < m3: docs(cv, t, 'elop3', m1, m3, m2 + 0.2, '塞班，开发起来越来越难', m2, w=P(1.0, 0.98), cap='埃洛普致员工信，2011 年 2 月', col=WHITE); return
+    if t < m5: docs(cv, t, 'elop2', m3, m5, m4, ['到 2011 年年底，新系统的手机', '可能只有一款'], m4 - 0.1, w=P(1.0, 0.98), cap='埃洛普致员工信，2011 年 2 月', col=PINK); return
     if t < m6: shot(cv, t, 'usd_100', m5, m6); low(cv, t, m5 + 0.02, '钱，不停地花'); return
     ice(cv, t, 1.1 - 0.55 * ease(lin(t, m6, t1))); say(cv, t, m6, ['冰，却化得', '更快'], PINK)
 
@@ -34,8 +34,8 @@ def s_b3(cv, t, t0, t1):
 def s_b4(cv, t, t0, t1):
     m1, m2, m3, m4 = M('b4', '一条需要不停', '到头来', '换成这块冰', '赚来的钱')
     if t < m1: shot(cv, t, 'buffett_2015', t0, m1, z=(1.10, 1.16)); low(cv, t, t0 + 0.2, '一句很重的话', '巴菲特，2007 年的信'); return
-    if t < m3: docs(cv, t, 'moat07', m1, m3, m1 + 0.4, ['一条需要不停重建的护城河', '等于没有护城河'], m1 + 0.1, w=P(0.80, 0.62), cap='巴菲特 2007 年致股东信', dur=2.6); return
-    pump(cv, t, m3); say(cv, t, m3 + 0.1, ['要是天天', '重新冻一遍'], WHITE, te=m4 - 0.05); say(cv, t, m4, ['赚来的钱', '都交了电费'])
+    if t < m3: docs(cv, t, 'moat07', m1, m3, m1 + 0.4, ['一条需要不停重建的护城河', '等于没有护城河'], m1 + 0.1, w=P(0.80, 0.92), cap='巴菲特 2007 年致股东信', dur=2.6); return
+    pump(cv, t, m3); sayp(cv, t, m3 + 0.1, ['要是天天', '重新冻一遍'], WHITE, te=m4 - 0.05); sayp(cv, t, m4, ['赚来的钱', '都交了电费'])
 
 
 def s_b5(cv, t, t0, t1):
@@ -78,7 +78,7 @@ def s_b7(cv, t, t0, t1):
     if t < m3: docs(cv, t, 'lego868', m1, m3, m1 + 0.6, ['八百多种产品', '差不多一半，是新的'], m1 + 0.2, w=P(0.36, 0.40), cx=0.42, cap='乐高集团 2025 年报', bar=False); return
     if t < m5: cut(cv, t, [(m3, 'lg_st3', {}), (m4, 'lg_col', {})], m5); low(cv, t, m3 + 0.02, '连大人，也有专门的玩法', size=P(74, 84), te=m4 - 0.02); low(cv, t, m4 + 0.02, '题材，年年换'); return
     if t < m8:
-        deep(cv, t); a = on(t, m5, 0.3); u0, u1 = xfade(t, m6, 0.4); title(cv, '拼法，六十多年没换', a * u0, GOLD, P(340, 190), P(76, 80)); title(cv, '还能拼在一起', on(t, m7), GOLD, P(340, 190), P(84, 88)); w = P(460, 460); h = w * 0.36; X, Y = CX, P(860, 580); k = ease(lin(t, m7 - 0.35, m7 + 0.10)); ti = WT('b7', '和今天刚买') - 0.1; gap = P(230, 200) * (1 - k) + 0.5
+        deep(cv, t); a = on(t, m5, 0.3); u0, u1 = xfade(t, m6, 0.4); title(cv, '拼法，六十多年没换', a * u0, GOLD, P(340, 190), P(76, 80)); title(cv, '还能拼在一起', on(t, m7), GOLD, P(340, 190), P(84, 88)); w = P(460, 390); h = w * 0.36; X, Y = CX, P(860, 610); k = ease(lin(t, m7 - 0.35, m7 + 0.10)); ti = WT('b7', '和今天刚买') - 0.1; gap = P(230, 200) * (1 - k) + 0.5
         q1, q2 = on(t, m5 + 0.15), on(t, ti); brick(cv, X, Y, w, (0.72, 0.60, 0.42), a * q1); label(cv, '1958 年', X, Y + h * 0.5 + P(58, 54), P(56, 58), WHITE, a * on(t, m6 - 0.1), 'sans_black'); brick(cv, X, Y - h - gap, w, (0.84, 0.15, 0.13), a * q2); label(cv, '今天刚买的', X, Y - h - gap - h * 0.5 - P(96, 92), P(56, 58), WHITE, a * q2, 'sans_black')
         if t > m7: z = lin(t, m7 + 0.08, m7 + 0.7); L = layer(); rect(L, X - w / 2 - 20 - 60 * z, Y - h * 1.5 - 50 - 30 * z, X + w / 2 + 20 + 60 * z, Y + h * 0.5 + 10 + 12 * z, fill=False, w=5, r=26); stroke_layer(cv, L, GOLD, 0.9 * (1 - z), glow=1.0)
         source(cv, '乐高集团，积木诞生 60 周年文章', a); return
@@ -115,7 +115,7 @@ def s_c1(cv, t, t0, t1):
 def s_c2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('c2', '二零一二年', '富士是怎么', '它把自己', '要胶卷的人', '可是做胶卷', '还有谁要')
     if t < m3: cut(cv, t, [(t0, 'kodak_tower', {}), (m2, 'fj_sal', {})], m3); low(cv, t, t0 + 0.2, '柯达', '老对手', te=m1 - 0.02); low(cv, t, m1 + 0.02, '2012 年，申请破产保护', '柯达', te=m2 - 0.02, size=P(74, 84)); low(cv, t, m2 + 0.05, '富士，是怎么过来的？'); return
-    if t < m4: docs(cv, t, 'fj4q', m3, m4, m3 + 0.4, ['把手里的技术', '一样一样摊开来看'], m3 + 0.1, w=P(0.98, 0.92), cap='富士胶片集团概览：技术的四个象限', bar=False); return
+    if t < m4: docs(cv, t, 'fj4q', m3, m4, m3 + 0.4, ['把手里的技术', '一样一样摊开来看'], m3 + 0.1, w=P(0.98, 0.92), cap='富士胶片集团概览：技术的四个象限', bar=False, oy=P(0, 190)); return
     cut(cv, t, [(m4, 'ml_dry', {}), (m5, 'lab_man', {})], t1); low(cv, t, m4 + 0.02, '要胶卷的人，越来越少', te=m5 - 0.02); low(cv, t, m5 + 0.05, '做胶卷练出来的本事', te=m6 - 0.02); low(cv, t, m6 + 0.02, '还有谁要？', '做胶卷练出来的本事', col=GOLD)
 
 

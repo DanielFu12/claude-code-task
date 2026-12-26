@@ -116,7 +116,7 @@ def s_p7(cv, t, t0, t1):
     te = _r3info('pair_' + _o)['base']
     if t < m2: k = ease(lin(t, m1 - 0.1, m2 - 0.4)); grow(cv, t, 1.5 + 5.5 * k); say(cv, t, HIT['ice'] - 0.05, ['一段差距', '= 一块冰'], te=m1 - 0.05); say(cv, t, m1, ['差得越多', '冰越厚']); return
     if t < te:
-        k = ease(lin(t, m3, te + 0.6)); ice(cv, t, 1.7 - 0.85 * k); a = on(t, m2); u0, u1 = xfade(t, m3 - 0.05); X = P(CX, 1470); icon(cv, 'device_thermostat', X, P(330, 330), P(110, 130), mix(SKY, RED, k), a)
+        k = ease(lin(t, m3, te + 0.6)); ice(cv, t, 1.7 - 0.85 * k); a = on(t, m2); u0, u1 = xfade(t, m3 - 0.05); X = P(CX, 1610); icon(cv, 'device_thermostat', X, P(330, 330), P(110, 130), mix(SKY, RED, k), a)
         for u, L_, c in ((u0, ('天气 = 技术', '和客人的习惯'), WHITE), (u1, ('天气一变暖', '冰就会变薄'), PINK)): [label(cv, s, X, P(440, 460) + i * P(92, 100), P(66, 68), c, a * u, 'sans_black') for i, s in enumerate(L_)]
         return
     if t < m5:
