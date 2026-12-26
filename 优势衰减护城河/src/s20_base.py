@@ -125,7 +125,7 @@ def zoomst(cv, t, nm, t0, t1, z=(1.0, 1.06), **kw):
 
 # ── 文件原页：推近 + 荧光笔 ──
 DOCB = json.load(open(os.path.join(MEDIA, 'doc', 'boxes.json')))
-def doc(cv, t, k, t0, t1, th, col=(1.0, 0.86, 0.30), w=None, cap="", dur=0.9, cx=None, bar=True, oy=0):
+def doc(cv, t, k, t0, t1, th, col=(1.0, 0.86, 0.30), w=None, cap="", dur=0.9, cx=None, bar=True, oy=0, dn=0):
     """满幅原文页，要紧的那句被荧光笔划过；th：从哪一秒开始划"""
     im = load_img('doc/%s.jpg' % k, 2200); h_, w_ = im.shape[:2]; B = DOCB[k]['lines']; u = ease(lin(t, t0, t1)); fw = (w or P(0.85, 0.82)) * (1.0 - 0.05 * u); im = im.copy(); tot = sum(b[2] - b[0] for b in B); q = ease(lin(t, th, th + dur)) * tot
     for x0, y0, x1, y1 in B:
@@ -133,7 +133,7 @@ def doc(cv, t, k, t0, t1, th, col=(1.0, 0.86, 0.30), w=None, cap="", dur=0.9, cx
         if d > 0: X0, Y0_, X1, Y1_ = int((x0 - 0.004) * w_), int((y0 - 0.001) * h_), int((x0 + d + 0.004) * w_), int((y1 + 0.001) * h_); im[Y0_:Y1_, X0:X1] *= np.asarray(col, np.float32)
     cy = (B[0][1] + B[-1][3]) / 2 * h_; sc = W / (fw * w_); x0 = ((0.5 if cx is None else min(max(cx, fw / 2), 1 - fw / 2)) - fw / 2) * w_; yc = P(720, 400) - oy
     M = np.float32([[sc, 0, -x0 * sc], [0, sc, yc - cy * sc]]); f = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if sc < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=(1, 1, 1)); yy = _fy[:, None, None]
-    v = 1 - 0.62 * _smooth(np.clip(np.abs(yy - yc) / P(620, 460) - 0.10, 0, 1)); cv[:] = f * np.array([0.93, 0.91, 0.86], np.float32) * 0.94 * v * _smooth(np.clip((yy - P(130, 100)) / P(130, 70), 0, 1)) * (1 - 1.0 * _smooth(np.clip((yy - P(930, 520)) / P(170, 90), 0, 1)))
+    v = 1 - 0.62 * _smooth(np.clip(np.abs(yy - yc) / P(620, 460) - 0.10, 0, 1)); cv[:] = f * np.array([0.93, 0.91, 0.86], np.float32) * 0.94 * v * _smooth(np.clip((yy - P(130, 100)) / P(130, 70), 0, 1)) * (1 - 1.0 * _smooth(np.clip((yy - P(930, 520) - dn) / P(170, 90), 0, 1)))
     # 放大条：把划过的那几行原样放大，贴在下面，手机上也看得清
     k_ = pop(t, th + dur * 0.75)
     if VERT and bar and k_[1] > 0.003:
@@ -353,7 +353,7 @@ def disc(cv, x, y, r, a, rot=0.0):
 def docs(cv, t, k, t0, t1, th, main=None, ts=None, col=GOLD, **kw):
     """原页 + 下面一行中文大意"""
     doc(cv, t, k, t0, t1, th, **kw)
-    if main: q = on(t, ts or th); ls = main if isinstance(main, (list, tuple)) else [main]; [label(cv, s, CX, P(1130, 740) + i * P(100, 96), P(66, 74), col if i == len(ls) - 1 else WHITE, q, 'sans_black') for i, s in enumerate(ls)]
+    if main: q = on(t, ts or th); ls = main if isinstance(main, (list, tuple)) else [main]; [label(cv, s, CX, P(1130, 740) + kw.get('dn', 0) * 0.42 + i * P(100, 96), P(66, 74), col if i == len(ls) - 1 else WHITE, q, 'sans_black') for i, s in enumerate(ls)]
 
 
 def nlab(cv, s, a):

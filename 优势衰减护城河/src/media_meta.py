@@ -13,7 +13,7 @@ _cap('freshp', '波士顿附近的弗雷什湖，老地图 · 公有领域'); _c
 _cap('nk_hand nk_dis nk_3310 nk_phone nk_mp nk_mps nk_4 nk_evo nk_prog n95_f n95_fb n95_open n95_all n97_a n97_c n8_f', '诺基亚手机 · 维基共享资源'); _cap('nk_hq nk_mid', '诺基亚当年的总部，芬兰埃斯波 · 维基共享资源'); _cap('nn_1 nn_2 nn_bts', '诺基亚的通信网络设备 · 维基共享资源'); _cap('bst', '北京街头的应急基站车 · 维基共享资源')
 _cap('iphone1_b', '第一代 iPhone · 维基共享资源'); _cap('iphone_mw2 iphone_mw3', '2007 年 1 月，iPhone 首次展出 · 维基共享资源'); _cap('lumia_hand lumia_front', '诺基亚的微软系统手机 · 维基共享资源'); _cap('ms_92 ms_center ms_sign', '微软总部，雷德蒙德 · 维基共享资源')
 _cap('lg_col lg_grb lg_pile lg_wall lg_tek', '积木 · 维基共享资源'); _cap('lg_st1 lg_st2 lg_st3 lg_win', '乐高门店 · 维基共享资源'); _cap('lgl_in lgl_kr lgl_tw', '乐高乐园 · 维基共享资源'); _cap('scc', '加拿大最高法院，渥太华 · 维基共享资源'); _cap('cjeu', '欧盟法院，卢森堡 · 维基共享资源')
-_cap('gk_hq gk_kn gk_76 gk_tal', '盖可的办公楼 · 维基共享资源'); _cap('pg_hq pg_trk', '前进保险 · 维基共享资源'); _cap('buffett_2015', '巴菲特，2015 年 · 维基共享资源')
+_cap('gk_hq gk_kn gk_tal', 'GEICO 的办公楼 · 维基共享资源'); _cap('gk_76', 'GEICO 的员工在看受损的车，1976 年 · 维基共享资源'); _cap('pg_hq pg_trk', '前进保险 · 维基共享资源'); _cap('buffett_2015', '巴菲特，2015 年 · 维基共享资源')
 _cap('eb_15 eb_bk', '《大英百科全书》 · 维基共享资源'); _cap('eb_mac eb_mic', '《大英百科全书》第 15 版 · 维基共享资源'); _cap('pc_1 pc_2', '1990 年代的家用电脑（示意） · 维基共享资源')
 _cap('ps_g1 ps_g2 ps_g3 ps_g4 ps_g5 ps_g6 ps_cn', '老照相馆的物件（示意） · 维基共享资源'); _cap('ml_dry ml_nor ml_fr fj_lab', '彩色冲印机（示意） · 维基共享资源'); _cap('fj_hq', '富士胶片总部，东京 · 维基共享资源'); _cap('fj_sal', '富士的摄影展厅 · 维基共享资源')
 _cap('kodak_film kodak_film2', '柯达胶卷 · 维基共享资源'); _cap('kodak_tower', '柯达总部，罗切斯特 · 维基共享资源'); _cap('schump', '约瑟夫·熊彼特 · 公有领域'); _cap('br19_v br19_h', '第 19 期讲过的老桥（三维示意）')

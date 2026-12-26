@@ -1,7 +1,7 @@
 # 第 20 期分镜 · 02 冰是怎么没的（m1–m8）+ 03 第一问：变厚还是变薄（a1–a11）
 def badge(cv, t, ts, n, s, sub, te=None):
     """“第几种”章节小牌：左下大字 + 序号"""
-    low(cv, t, ts, s, '第%s种' % n, sub, te=te, col=GOLD, size=P(120, 130))
+    low(cv, t, ts, s, '第%s种' % n, sub, te=te, col=GOLD, size=P(120, 130), y=P(1184, 760))
 
 
 def s_m1(cv, t, t0, t1):
@@ -154,8 +154,8 @@ def s_a4(cv, t, t0, t1):
 
 def s_a5(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('a5', '盖可。', '它主要是', '省下了', '二零零七年', '举的第一个')
-    if t < m4: cut(cv, t, [(t0, 'gk_hq', {}), (m2, 'callc', {}), (m3, 'gk_kn', {})], m4); low(cv, t, m1 - 0.8, '盖可（GEICO）', '巴菲特旗下的车险公司', te=m2 - 0.02); low(cv, t, m2 + 0.05, '主要直接卖给客户', te=m3 - 0.02); low(cv, t, m3 + 0.02, '省下代理人佣金，成本低', size=P(74, 84)); return
-    docs(cv, t, 'low07', m4, t1, m5, ['讲到护城河，第一个例子', '低成本的，盖可'], m5, w=P(0.80, 0.92), cap='巴菲特 2007 年致股东信')
+    if t < m4: cut(cv, t, [(t0, 'gk_hq', {}), (m2, 'callc', {}), (m3, 'gk_kn', {})], m4); low(cv, t, m1 - 0.8, 'GEICO（盖可）', '巴菲特旗下的车险公司', te=m2 - 0.02); low(cv, t, m2 + 0.05, '主要直接卖给客户', te=m3 - 0.02); low(cv, t, m3 + 0.02, '省下代理人佣金，成本低', size=P(74, 84)); return
+    docs(cv, t, 'low07', m4, t1, m5, ['讲到护城河，第一个例子', '低成本的，GEICO'], m4 + 0.5, w=P(0.80, 0.92), cap='巴菲特 2007 年致股东信')
 
 
 def s_a6(cv, t, t0, t1):
@@ -170,16 +170,16 @@ def s_a6(cv, t, t0, t1):
             for x in X_ * 0.80: tt = t - (0.80 - x) * 2.2; d = tt - tb - 0.15; pts.append((x0 + 40 + (x1 - x0 - 80) * x, ym - f(x) + (P(104, 88) * math.exp(-(d / 0.10) ** 2))))
             path(cv, pts, TEAL, a, 1.0, 6, 0.6); q = on(t, tb + 0.25); stamp(cv, '急刹车 +1', x1 - P(180, 170), y0 + P(64, 60), a * q, (0.78, 0.26, 0.20), P(44, 42)); label(cv, '开得稳', x1 - P(120, 110), y0 + P(56, 52), P(44, 44), TEAL, a * (1 - on(t, tb - 0.1, 0.2)), 'sans_black')
         return
-    if t < m7: shot(cv, t, 'gk_76', m6, m7); low(cv, t, m6 + 0.05, '盖可，动手晚了', '这件事'); return
+    if t < m7: shot(cv, t, 'gk_76', m6, m7); low(cv, t, m6 + 0.05, 'GEICO，动手晚了', '这件事'); return
     bgshot(cv, t, 'gk_hq', m7, t1, 0.14); a = on(t, m7, 0.3); title(cv, '2022 年，伯克希尔股东大会', a, WHITE, P(370, 200), P(58, 62)); u0, u1 = on(t, m8), on(t, m9)
-    quote(cv, P(50, 330), P(500, 300), P(1030, 1590), ['前进保险最近干得更好；', '对盖可来说，最大的原因，', '就是这个小盒子。'], ['“…the biggest culprit as far as GEICO is concerned', '…is telematics.”'], '贾因，伯克希尔副董事长，主管保险（大意）', u0, t, m8, size=P(62, 62), esize=P(38, 40), hl=(2,)); source(cv, 'Repairer Driven News，2022 年 5 月 4 日；telematics：车载数据，也就是那个小盒子', a)
+    quote(cv, P(50, 330), P(500, 300), P(1030, 1590), ['前进保险最近干得更好；', '对GEICO来说，最大的原因，', '就是这个小盒子。'], ['“…the biggest culprit as far as GEICO is concerned', '…is telematics.”'], '贾因，伯克希尔副董事长，主管保险（大意）', u0, t, m8, size=P(62, 62), esize=P(38, 40), hl=(2,)); source(cv, 'Repairer Driven News，2022 年 5 月 4 日；telematics：车载数据，也就是那个小盒子', a)
 
 
 def s_a7(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('a7', '和看病', '盖可卖车险', '它只好涨价', '也少打了', '到了二零二四', '税前赚了', '只看利润')
-    if t < m5: cut(cv, t, [(t0, 'mech2', {}), (m1, 'doc1', {}), (m2, 'cars1', {}), (m3, 'calc1', dict(off=2.5)), (m4, 'callc2', {})], m5); low(cv, t, t0 + 0.2, '修车，越来越贵', '2022 年', te=m1 - 0.02); low(cv, t, m1 + 0.02, '看病，也涨', '2022 年', te=m2 - 0.02); low(cv, t, m2 + 0.02, '盖可卖车险，亏了', col=PINK, te=m3 - 0.02); low(cv, t, m3 + 0.02, '只好涨价', te=m4 - 0.02); low(cv, t, m4 + 0.02, '也少打了广告'); return
+    if t < m5: cut(cv, t, [(t0, 'mech2', {}), (m1, 'doc1', {}), (m2, 'cars1', {}), (m3, 'calc1', dict(off=2.5)), (m4, 'tvw', {})], m5); low(cv, t, t0 + 0.2, '修车，越来越贵', '2022 年', te=m1 - 0.02); low(cv, t, m1 + 0.02, '看病，也涨', '2022 年', te=m2 - 0.02); low(cv, t, m2 + 0.02, 'GEICO卖车险，亏了', col=PINK, te=m3 - 0.02); low(cv, t, m3 + 0.02, '只好涨价', te=m4 - 0.02); low(cv, t, m4 + 0.02, '也少打了广告'); return
     if t < m6: docs(cv, t, 'gk24', m5, m6 + 1, m5 + 0.4, None, w=P(0.92, 0.92), cap='伯克希尔 2024 年报，单位：百万美元'); return
-    deep(cv, t); a = on(t, m6, 0.3); title(cv, '盖可卖车险，税前赚的钱', a * xfade(t, m7, 0.4)[0], WHITE, P(330, 180), P(66, 72)); title(cv, '只看利润，好得不得了', xfade(t, m7, 0.4)[1], GOLD, P(330, 180), P(70, 76)); X0, X1, yz, hm = P(90, 450), P(990, 1470), P(1000, 660), P(480, 310)
+    deep(cv, t); a = on(t, m6, 0.3); title(cv, 'GEICO卖车险，税前赚的钱', a * xfade(t, m7, 0.4)[0], WHITE, P(330, 180), P(66, 72)); title(cv, '只看利润，好得不得了', xfade(t, m7, 0.4)[1], GOLD, P(330, 180), P(70, 76)); X0, X1, yz, hm = P(90, 450), P(990, 1470), P(1000, 660), P(480, 310)
     for i, (v, s, y, c, ts) in enumerate(((-18.8, '−19 亿', '2022 年', PINK, m6 + 0.05), (36.35, '36 亿', '2023 年', SKY, m6 + 0.35), (78.13, '78 亿', '2024 年', GOLD, HIT['n78'] - 0.5))):
         k = on(t, ts, 0.7); x = X0 + (X1 - X0) * (i + .5) / 3; w = (X1 - X0) / 3 * 0.60; h = hm * v / 78.13 * k; L = layer(); rect(L, x - w / 2, min(yz, yz - h), x + w / 2, max(yz, yz - h), r=10); fill(cv, L, c, a * min(1, k * 3)); big(cv, s, x, yz - h - P(56, 50) if v > 0 else yz - h + P(54, 48), P(72, 74), a * k, WHITE); label(cv, y, x, (yz + P(52, 46)) if v > 0 else yz - P(46, 44), P(46, 46), WHITE, a * min(1, k * 2), 'sans_black')
     L = layer(); line(L, (X0, yz), (X1, yz), 4); stroke_layer(cv, L, LINE, a); source(cv, '单位：美元；伯克希尔 2024 年报', a)
@@ -191,12 +191,12 @@ def s_a8(cv, t, t0, t1):
     if t < m2: docs(cv, t, 'gk22', m1, m2 + 1, m1 + 0.4, '2022 年，保单 −8.9%', w=P(0.86, 0.92), cap='伯克希尔 2022 年报', col=PINK); return
     if t < m3: docs(cv, t, 'gk23', m2, m3 + 1, m2 + 0.3, '2023 年，保单 −9.8%', w=P(0.86, 0.92), cap='伯克希尔 2023 年报', col=PINK); return
     if t < m6:
-        u = ease(lin(t, m4 + 0.6, HIT['third'] - 2.2)) if False else ease(lin(t, m4 + 0.5, m5 + 1.3)); ice(cv, t, 1.5 - 0.29 * u * 1.0); v = 14.4 - 2.8 * u; a = on(t, m3); X = P(CX, 1636); label(cv, '盖可的市场份额', X, P(320, 330), P(58, 56), WHITE, a, 'sans_black'); big(cv, '%.1f%%' % v, X, P(440, 470), P(140, 128), a, mix(WHITE, PINK, u)); label(cv, '2021 → 2024 年', X, P(545, 580), P(44, 44), MUTE, a, 'sans_black'); source(cv, '私家车险保费口径；伯克希尔 2022、2024 年报', a); return
+        u = ease(lin(t, m4 + 0.6, HIT['third'] - 2.2)) if False else ease(lin(t, m4 + 0.5, m5 + 1.3)); ice(cv, t, 1.5 - 0.29 * u * 1.0); v = 14.4 - 2.8 * u; a = on(t, m3); X = P(CX, 1636); label(cv, 'GEICO的市场份额', X, P(320, 330), P(58, 56), WHITE, a, 'sans_black'); big(cv, '%.1f%%' % v, X, P(440, 470), P(140, 128), a, mix(WHITE, PINK, u)); label(cv, '2021 → 2024 年', X, P(545, 580), P(44, 44), MUTE, a, 'sans_black'); source(cv, '私家车险保费口径；伯克希尔 2022、2024 年报', a); return
     deep(cv, t); a = on(t, m6, 0.3); title(cv, '美国私家车险，排第几', a, WHITE, P(340, 190), P(66, 72)); k1 = ease(lin(t, m6 + 0.6, HIT['third'] + 0.1)); k2 = ease(lin(t, m7 - 0.1, m7 + 0.9)); x0, x1 = P(90, 480), P(990, 1440); Y = [P(600, 370) + i * P(230, 180) for i in range(3)]
     for i, y in enumerate(Y): big(cv, str(i + 1), x0 + P(40, 40), y, P(100, 96), a * 0.9, GOLD if i == 0 else MUTE)
     yk = lambda p: Y[1] + (Y[2] - Y[1]) * p
-    for s, y, c, dx in (('盖可', yk(k1), SKY, P(0, 0)), ('前进保险', yk(1 - k1), ORANGE, 0)):
-        al = 1.0 if s == '盖可' else on(t, m6 + 0.2); h = P(170, 134); sw = math.sin(math.pi * k1) * P(46, 60) * (1 if s == '盖可' else -1); card(cv, x0 + P(130, 130) + sw, y - h / 2, x1 + sw, y + h / 2, mix(c, INK, 0.82), a * al, c, r=22, w=4, glow=0.4 + (0.6 * k2 if s != '盖可' else 0)); label(cv, s, (x0 + x1) / 2 + P(65, 65) + sw, y, P(76, 78), WHITE, a * al, 'sans_black')
+    for s, y, c, dx in (('GEICO', yk(k1), SKY, P(0, 0)), ('前进保险', yk(1 - k1), ORANGE, 0)):
+        al = (1 - _smooth(np.clip((0.5 - abs(k1 - 0.5)) / 0.22, 0, 1))) if s == 'GEICO' else on(t, m6 + 0.2); h = P(170, 134); sw = math.sin(math.pi * k1) * P(46, 60) * (1 if s == 'GEICO' else -0.3); card(cv, x0 + P(130, 130) + sw, y - h / 2, x1 + sw, y + h / 2, mix(c, INK, 0.82), a * al, c, r=22, w=4, glow=0.4 + (0.6 * k2 if s != 'GEICO' else 0)); label(cv, s, (x0 + x1) / 2 + P(65, 65) + sw, y, P(76, 78), WHITE, a * al, 'sans_black')
     card(cv, x0 + P(130, 130), Y[0] - P(85, 67), x1, Y[0] + P(85, 67), DARKC, a * 0.8, LINE, r=22); label(cv, '州立农业保险', (x0 + x1) / 2 + 65, Y[0], P(60, 62), MUTE, a, 'sans_black'); source(cv, '按 2021、2024 年私家车险保费排名；伯克希尔、前进保险年报', a)
 
 
@@ -210,7 +210,7 @@ def s_a9(cv, t, t0, t1):
 
 def s_a10(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('a10', '贾因也说', '只是客人要走', '再请回来', '那一年', '承保的费用', '多了三成')
-    if t < m5: cut(cv, t, [(t0, 'gk_tal', {}), (m1, 'dv_b', dict(off=5.0)), (m2, 'door_key', {}), (m3, 'coins', dict(off=2.0)), (m4, 'corner1', {})], m5); low(cv, t, t0 + 0.3, '盖可的保单，又开始增加', '2025 年', te=m1 - 0.02, size=P(74, 84)); low(cv, t, m1 + 0.05, '小盒子这一课，补上了', '贾因', te=m2 - 0.02); low(cv, t, m2 + 0.02, '客人要走，很容易', te=m3 - 0.02); low(cv, t, m3 + 0.02, '再请回来，就要花钱', te=m4 - 0.02, col=GOLD); low(cv, t, m4 + 0.02, '广告和拉客户，加大投入', size=P(74, 84)); return
+    if t < m5: cut(cv, t, [(t0, 'gk_tal', {}), (m1, 'dv_b', dict(off=5.0)), (m2, 'door_key', {}), (m3, 'coins', dict(off=2.0)), (m4, 'corner1', {})], m5); low(cv, t, t0 + 0.3, 'GEICO的保单，又开始增加', '2025 年', te=m1 - 0.02, size=P(74, 84)); low(cv, t, m1 + 0.05, '小盒子这一课，补上了', '贾因', te=m2 - 0.02); low(cv, t, m2 + 0.02, '客人要走，很容易', te=m3 - 0.02); low(cv, t, m3 + 0.02, '再请回来，就要花钱', te=m4 - 0.02, col=GOLD); low(cv, t, m4 + 0.02, '广告和拉客户，加大投入', size=P(74, 84)); return
     docs(cv, t, 'gk25', m5, t1, m5 + 0.2, ['承保的费用，一年多了', '34.2%'], m5 + 0.1, w=P(0.86, 0.92), cap='伯克希尔 2025 年报')
 
 

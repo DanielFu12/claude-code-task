@@ -202,7 +202,7 @@ exec(compile(open(os.path.join(_D, 'media_meta.py'), encoding='utf-8').read(), '
 def frame_of(k, t, t0, off=None, loop=False):
     """素材 k 在全片时刻 t 的画面（视频从 off 秒开始放；播到头停在最后一帧之前就该换镜头，审计会报）"""
     if k in CLIPS:
-        c = CLIPS[k]; u = (OFF.get(k, 0.3) if off is None else off) + max(0.0, t - t0)
+        c = CLIPS[k]; u = (OFF.get(k, 0.3) if off is None else off) + max(0.0, t - t0) * SPD.get(k, 1.0)
         if loop: D = (c.n - 2) / c.fps; v = u % (2 * D); u = v if v <= D else 2 * D - v      # 虚化底：播到头就倒放，不定格
         if u > (c.n - 1) / c.fps + 0.05: OVERRUN.append((k, round(t, 2), round(u - c.n / c.fps, 2)))
         g_ = globals().get('SEG', {}).get(k)
@@ -212,6 +212,7 @@ def frame_of(k, t, t0, off=None, loop=False):
 
 
 OVERRUN = []
+SPD = {'pg_fam': 0.62}     # 个别老影片镜头太短，放慢一点
 Y0, Y1 = P(228, 0), P(1392, H)          # 竖版实拍画幅（接近 1:1 像素），上下羽化接虚化底
 _fy = np.arange(H, dtype=np.float32)
 FEATH = (np.clip((_fy - Y0) / 110, 0, 1) * np.clip((Y1 - _fy) / 110, 0, 1))[:, None, None] if VERT else None

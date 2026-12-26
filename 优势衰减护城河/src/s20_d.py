@@ -15,20 +15,20 @@ def blocks3(cv, t, a, hs, hi=None, notes=(None, None, None), nk=(0, 0, 0)):
 
 def s_g1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('g1', '老街上', '假设老板', '早些年', '拍证件照', '拍全家福', '会打光', '冲印的机器', '这条街上')
-    C = [(t0, 'ps_g1', {}), (m2, 'ps_g4', {}), (m3, 'pg_tray', dict(off=4.0)), (m4, 'pg_girl', {}), (m5, 'pg_show', {}), (m6, 'pg_light', {}), (m7, 'ml_fr', {}), (m8, 'ps_g2', {})]; cut(cv, t, C, t1)
+    C = [(t0, 'ps_g1', {}), (m2, 'ps_g4', {}), (m3, 'pg_tray', dict(off=4.0)), (m4, 'pg_girl', {}), (m5, 'pg_fam', {}), (m6, 'pg_light', {}), (m7, 'ml_fr', {}), (m8, 'ps_g2', {})]; cut(cv, t, C, t1)
     for ts, te, s, k_, c in ((m1, m2, '老街上，有一家照相馆', None, WHITE), (m2, m3, '老秦的店，开了三十年', '假设老板姓秦', WHITE), (m3, m4, '冲胶卷', '街坊都来他这里', WHITE), (m4, m5, '拍证件照', '街坊都来他这里', WHITE), (m5, m6, '拍全家福', '街坊都来他这里', WHITE), (m6, m7, '会打光的人，少', None, WHITE), (m7, m8, '冲印的机器，又贵', None, WHITE), (m8, None, '这条街上，只有他一家', None, GOLD)): low(cv, t, ts + 0.02, s, k_, te=None if te is None else te - 0.02, col=c, size=P(78, 90))
     eg(cv, on(t, t0 + 0.3))
 
 
 def s_g2(cv, t, t0, t1):
-    m1, m2, m3, m4, m5, m6, m7 = M('g2', '冲胶卷', '平常人家', '证件照', '照片还是', '可是很多人', '换个底色', '就不进'); h1 = 1 - ease(lin(t, WT('g2', '化掉了') - 0.3, WT('g2', '化掉了') + 0.8)); h2 = 1 - 0.8 * ease(lin(t, WT('g2', '绕开了') - 0.3, WT('g2', '绕开了') + 0.8))
+    m1, m2, m3, m4, m5, m6, m7 = M('g2', '冲胶卷', '平常人家', '证件照', '照片还是', '可是很多人', '换个底色', '就不进'); h1 = 1 - ease(lin(t, WT('g2', '化掉了') - 0.3, WT('g2', '化掉了') + 0.8)); h2 = 1 - 0.8 * ease(lin(t, WT('g2', '绕开了') - 0.45, WT('g2', '绕开了') + 0.35)); m4 += 0.75
     if t < m2 or m3 <= t < m4:
-        deep(cv, t); a = on(t, t0 + 0.05, 0.3) if t < m2 else on(t, m3, 0.3); title(cv, '老秦的三块冰', a, WHITE, P(360, 190), P(70, 76)); blocks3(cv, t, a, (h1 if t >= m1 else 1, h2, 1), None if t < m1 else 0 if t < m3 else 1, ('化掉了', '绕开了', None), (on(t, WT('g2', '化掉了')), on(t, WT('g2', '绕开了')), 0)); eg(cv, a); return
+        deep(cv, t); a = on(t, t0 + 0.05, 0.3) if t < m2 else on(t, m3, 0.3); title(cv, '老秦的三块冰', a, WHITE, P(360, 190), P(70, 76)); blocks3(cv, t, a, (h1 if t >= m1 else 1, h2, 1), None if t < m1 else 0 if t < m3 else 1, ('化掉了', '绕开了', None), (on(t, WT('g2', '化掉了')), on(t, WT('g2', '绕开了') + 0.12), 0)); eg(cv, a); return
     if t < m3: shot(cv, t, 'pg_neg', m2, m3, off=2.2); low(cv, t, m2 + 0.02, '平常人家，早不用胶卷了', size=P(74, 84)); eg(cv); return
     if t < m5: shot(cv, t, 'printer', m4, m5); low(cv, t, m4 + 0.02, '照片，还是要用'); eg(cv); return
     # 手机上给一张剪影证件照换底色
     deep(cv, t); a = on(t, m5, 0.3); X = P(CX, 640); x0, y0, x1, y1, s = phone(cv, X, P(790, 500), P(880, 730), a); ink(cv, '证件照', x0 + 34 * s, y0 + 90 * s, 46 * s, a); q = ease(lin(t, m6 + 0.1, m6 + 0.5)); bg = mix((0.93, 0.93, 0.92), (0.25, 0.52, 0.86), q); ax0, ax1 = x0 + 74 * s, x1 - 74 * s; ay0 = y0 + 150 * s; ay1 = ay0 + (ax1 - ax0) * 1.36
-    L = layer(); rect(L, ax0, ay0, ax1, ay1, r=8); fill(cv, L, bg, a); mk = L.copy(); xm = (ax0 + ax1) / 2; r = (ax1 - ax0) * 0.19; L = layer(); cv2.ellipse(L, (int(xm), int(ay1 + r * 0.4)), (int(r * 2.1), int(r * 2.0)), 0, 0, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L * mk, (0.16, 0.20, 0.28), a); L = layer(); rect(L, xm - r * .42, ay0 + r * 2.6, xm + r * .42, ay0 + r * 3.7, r=10); fill(cv, L, (0.80, 0.62, 0.50), a); L = layer(); cv2.ellipse(L, (int(xm), int(ay0 + r * 2.05)), (int(r * 0.86), int(r * 1.08)), 0, 0, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L, (0.90, 0.72, 0.60), a); L = layer(); cv2.ellipse(L, (int(xm), int(ay0 + r * 1.62)), (int(r * 0.94), int(r * 0.86)), 0, 180, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L, (0.10, 0.10, 0.12), a)
+    L = layer(); rect(L, ax0, ay0, ax1, ay1, r=8); fill(cv, L, bg, a); mk = L.copy(); xm = (ax0 + ax1) / 2; r = (ax1 - ax0) * 0.19; L = layer(); cv2.ellipse(L, (int(xm), int(ay1 + r * 0.2)), (int(r * 2.05), int(r * 3.72)), 0, 0, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L * mk, (0.16, 0.20, 0.28), a); L = layer(); rect(L, xm - r * .42, ay0 + r * 2.6, xm + r * .42, ay0 + r * 3.7, r=10); fill(cv, L, (0.80, 0.62, 0.50), a); L = layer(); cv2.ellipse(L, (int(xm), int(ay0 + r * 2.05)), (int(r * 0.86), int(r * 1.08)), 0, 0, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L, (0.90, 0.72, 0.60), a); L = layer(); cv2.ellipse(L, (int(xm), int(ay0 + r * 1.62)), (int(r * 0.94), int(r * 0.86)), 0, 180, 360, 1.0, -1, cv2.LINE_AA); fill(cv, L, (0.10, 0.10, 0.12), a)
     for i, c in enumerate(((0.93, 0.93, 0.92), (0.25, 0.52, 0.86), (0.82, 0.22, 0.20))):
         cx, cy = x0 + (x1 - x0) * (0.26 + 0.24 * i), ay1 + 84 * s; L = layer(); circle(L, (cx, cy), 34 * s, fill=True); fill(cv, L, c, a); on_ = (1 - q) if i == 0 else q if i == 1 else 0; L = layer(); circle(L, (cx, cy), 43 * s, w=5); stroke_layer(cv, L, GOLD if on_ > .5 else (0.72, 0.74, 0.78), a)
     box(cv, x0 + 74 * s, y1 - 150 * s, x1 - 74 * s, y1 - 62 * s, (0.20, 0.72, 0.42), a, 40 * s); ink(cv, '保存', (x0 + x1) / 2, y1 - 106 * s, 40 * s, a, (1, 1, 1), 'c')

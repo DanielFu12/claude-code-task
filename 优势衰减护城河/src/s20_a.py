@@ -70,7 +70,7 @@ def s_p2(cv, t, t0, t1):
     if t < m4:
         a = on(t, m1 - 0.02, 0.25); worldmap(cv, t, a); R = _route(0); u = ease(lin(t, m1 + 0.5, m4 - 0.5)); yq = mxy(0, 0)[1]; e = on(t, m3 - 0.1); path(cv, [(0, yq), (W, yq)], PINK, a * (0.25 + 0.65 * e), 1.0, 3, 0.3, dash=12); label(cv, '赤道', P(130, 200), yq - 36, P(40, 40), PINK, a * (0.3 + 0.7 * e), 'sans_black')
         path(cv, R, (0.42, 0.52, 0.66), a * 0.7, 1.0, 3, 0.1, dash=9); path(cv, R, (0.70, 0.90, 1.0), a, max(0.004, u), 8, 0.9); p = ppos(R, max(0.004, u)); L = layer(); circle(L, p, 17, fill=True); fill(cv, L, WHITE, a); L = layer(); circle(L, p, 30, 4); stroke_layer(cv, L, SKY, a, glow=1.0)
-        for lon, lat, s, d, k in ((-70.9, 42.3, '波士顿', P((-10, -62), (-20, -56)), 1.0), (88.4, 22.4, '加尔各答', P((-86, -64), (40, -56)), on(t, HIT['calc'] - 0.2))): x, y = mxy(lon, lat); L = layer(); circle(L, (x, y), 13, fill=True); fill(cv, L, GOLD, a * k); label(cv, s, x + d[0] + P(60, 0), y + d[1], P(52, 52), WHITE, a * k, 'sans_black')
+        for lon, lat, s, d, k in ((-70.9, 42.3, '波士顿', P((-10, -62), (-110, 4)), 1.0), (88.4, 22.4, '加尔各答', P((-86, -64), (40, -56)), on(t, HIT['calc'] - 0.2))): x, y = mxy(lon, lat); L = layer(); circle(L, (x, y), 13, fill=True); fill(cv, L, GOLD, a * k); label(cv, s, x + d[0] + P(60, 0), y + d[1], P(52, 52), WHITE, a * k, 'sans_black')
         for lab_, ts, te in (('1833 年，一船冰，从波士顿运往印度', m1, m2 - 0.05), ('约四个月', m2, m3 - 0.05), ('两次穿过赤道', m3, m4)): f_ = fade(t, ts, te, 0.25, 0.2) if te < m4 else on(t, ts); title(cv, lab_, a * f_, WHITE if ts != m3 else GOLD, P(300, 180), P(56, 64) if len(lab_) > 8 else P(76, 80))
         source(cv, '航线为示意；地图：Natural Earth', a); return
     if t < m6:
@@ -84,22 +84,22 @@ def s_p3(cv, t, t0, t1):
     if t < w[0]: shot(cv, t, 'lc_canal', t0, w[0]); low(cv, t, t0 + 0.2, '这门生意，很难抢'); return
     if t < m5:
         deep(cv, t); a = on(t, w[0] - 0.05, 0.2); X = [(40, 300, 530, 770), (550, 300, 1040, 770), (40, 800, 530, 1270), (550, 800, 1040, 1270)] if VERT else [(110, 170, 940, 500), (980, 170, 1810, 500), (110, 530, 940, 860), (980, 530, 1810, 860)]
-        for (x0, y0, x1, y1), k, s, ts in zip(X, ('ic_pond2', 'dk_sail', 'lc_house', 'inside71'), ('要有湖', '要有船', '会让冰少化', '热的地方有冰库'), w): q = on(t, ts); card(cv, x0, y0, x1, y1, DARKC, a, LINE, r=20); panel(cv, k, t, x0, y0, x1, y1, a * q, ts, m5, edge=SKY, r=20); _shade(cv, x0 + 30, y1 - P(110, 96), x1 - 30, y1 - 24, 0.6 * a * q); label(cv, s, (x0 + x1) / 2, y1 - P(66, 58), P(56, 58), WHITE, a * q, 'sans_black')
+        for (x0, y0, x1, y1), k, s, ts in zip(X, ('ic_pond2', 'dk_side', 'lc_house', 'inside71'), ('要有湖', '要有船', '会让冰少化', '热的地方有冰库'), w): q = on(t, ts); card(cv, x0, y0, x1, y1, DARKC, a, LINE, r=20); panel(cv, k, t, x0, y0, x1, y1, a * q, ts, m5, edge=SKY, r=20); _shade(cv, x0 + 30, y1 - P(110, 96), x1 - 30, y1 - 24, 0.6 * a * q); label(cv, s, (x0 + x1) / 2, y1 - P(66, 58), P(56, 58), WHITE, a * q, 'sans_black')
         return
     if t < m6: shot(cv, t, 'ny_ice', m5, m6, fit=not VERT, z=(1.02, 1.10)); low(cv, t, m5 + 0.15, '人称「冰王」', '图德', col=GOLD); return
-    cut(cv, t, [(m6, 'cc_tram', {}), (m7, 'dk_side', {})], t1); low(cv, t, m6 + 0.1, '往加尔各答卖冰', te=m7 - 0.02); low(cv, t, m7 + 0.02, '一做，就是几十年', col=GOLD)
+    cut(cv, t, [(m6, 'cc_tram', {}), (m7, 'dk_bow', {})], t1); low(cv, t, m6 + 0.1, '往加尔各答卖冰', te=m7 - 0.02); low(cv, t, m7 + 0.02, '一做，就是几十年', col=GOLD)
 
 
 def s_p4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('p4', '机器来了', '一八七八年', '机器一开', '不用等冬天', '又过了几年', '从美国来的冰', '就在那里')
     if t < m2: shot(cv, t, 'icemach', t0, m2, z=(1.02, 1.12)); low(cv, t, m1, '机器来了', '可是', col=GOLD); return
     if t < m3: cut(cv, t, [(m2, 'cc_port', {}), (WT('p4', '成立了') - 0.1, 'icemach', dict(z=(1.25, 1.32), c0=(0.30, 0.40)))], m3); nlab(cv, '加尔各答，有了造冰公司', on(t, m2 + 0.6)); num(cv, NX, NY, '1878', '年', on(t, m2 + 0.05), NS, anchor='l'); return
-    cutlow(cv, t, [(m3, 'bigmach', '当地，就能出冰'), (m4, 'ic_road', '不用等冬天'), (WT('p4', '也不用等船') - 0.1, 'dk_mast', '也不用等船'), (m5, 'cc_ox', '又过了几年'), (m6, 'lc_ship2', '从美国来的冰'), (m7, 'imelt', '卖不动了', None, dict(off=17.0, col=PINK))], t1)
+    cutlow(cv, t, [(m3, 'icube', '当地，就能出冰'), (m4, 'ic_road', '不用等冬天'), (WT('p4', '也不用等船') - 0.1, 'dk_mast', '也不用等船'), (m5, 'cc_ox', '又过了几年'), (m6, 'lc_ship2', '从美国来的冰'), (m7, 'imelt', '卖不动了', None, dict(off=17.0, col=PINK))], t1)
 
 
 def s_p5(cv, t, t0, t1):
     m1, m2, m3 = M('p5', '没有。', '到了冬天', '变了的')
-    cutlow(cv, t, [(t0, 'ic_line', '湖，做错了什么？'), (m1, 'ic_pond', '没有'), (m2, 'snowrd', '到了冬天，照样结冰'), (m3, 'cc_st2', '变了的，是那座城', '几个月船程以外', dict(col=GOLD))], t1)
+    cutlow(cv, t, [(t0, 'ic_line', '湖，做错了什么？'), (m1, 'ic_pond', '没有'), (m2, 'ic_horse', '到了冬天，照样结冰'), (m3, 'cc_st2', '变了的，是那座城', '几个月船程以外', dict(col=GOLD))], t1)
 
 
 def s_p6(cv, t, t0, t1):

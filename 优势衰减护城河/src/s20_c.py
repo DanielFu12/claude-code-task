@@ -115,7 +115,7 @@ def s_c1(cv, t, t0, t1):
 def s_c2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('c2', '二零一二年', '富士是怎么', '它把自己', '要胶卷的人', '可是做胶卷', '还有谁要')
     if t < m3: cut(cv, t, [(t0, 'kodak_tower', {}), (m2, 'fj_sal', {})], m3); low(cv, t, t0 + 0.2, '柯达', '老对手', te=m1 - 0.02); low(cv, t, m1 + 0.02, '2012 年，申请破产保护', '柯达', te=m2 - 0.02, size=P(74, 84)); low(cv, t, m2 + 0.05, '富士，是怎么过来的？'); return
-    if t < m4: docs(cv, t, 'fj4q', m3, m4, m3 + 0.4, ['把手里的技术', '一样一样摊开来看'], m3 + 0.1, w=P(0.98, 0.92), cap='富士胶片集团概览：技术的四个象限', bar=False, oy=P(0, 190)); return
+    if t < m4: docs(cv, t, 'fj4q', m3, m4, m3 + 0.4, ['把手里的技术', '一样一样摊开来看'] if VERT else ['把手里的技术，一样一样摊开来看'], m3 + 0.1, w=P(0.98, 1.0), cap='富士胶片集团概览：技术的四个象限', bar=False, oy=P(0, 215), dn=P(0, 150)); return
     cut(cv, t, [(m4, 'ml_dry', {}), (m5, 'lab_man', {})], t1); low(cv, t, m4 + 0.02, '要胶卷的人，越来越少', te=m5 - 0.02); low(cv, t, m5 + 0.05, '做胶卷练出来的本事', te=m6 - 0.02); low(cv, t, m6 + 0.02, '还有谁要？', '做胶卷练出来的本事', col=GOLD)
 
 
@@ -131,10 +131,14 @@ def s_c3(cv, t, t0, t1):
     if t < m4:
         deep(cv, t); a = on(t, t0 + 0.05, 0.3); w, h = P(480, 470), P(84, 80); XA, YA = P(CX, 520), P(560, 420); XB, YB = P(CX, 1390), P(1010, 420); q = on(t, m2); d = P(84, 104)
         title(cv, '胶卷', a, WHITE, YA - P(170, 190), P(60, 62), XA); title(cv, '液晶屏幕', q, WHITE, YB - P(210, 190) + P(20, 0), P(60, 62), XB); mv = ease(lin(t, m3 - 0.2, m3 + 0.9)); hot = on(t, m1); cb = (0.93, 0.74, 0.36)
-        _sheet(cv, XA, YA - P(40, 40), w, h, (0.45, 0.28, 0.20), a, '感光层'); _sheet(cv, XA, YA + d - P(20, 0), w, h, mix((0.50, 0.56, 0.64), cb, hot), a * (1 - 0.72 * mv), '片基', hot=hot)
+        _sheet(cv, XA, YA - P(40, 40), w, h, (0.45, 0.28, 0.20), a, '感光层'); _sheet(cv, XA, YA + d - P(20, 0), w, h, mix((0.50, 0.56, 0.64), cb, hot), a * (1 - 0.72 * mv), None, hot=hot); label(cv, '片基', XA, YA + d - P(18, -2), P(42, 42), (0.16, 0.10, 0.02) if hot > .5 else WHITE, a * (1 if mv <= 0 else 0.45 * min(1, max(0, (mv - 0.5) / 0.3))), 'sans_black', shadow=0)
         C3 = ((0.26, 0.36, 0.52), '偏光片'), ((0.20, 0.46, 0.56), '玻璃和液晶')
         for i, (c, s) in enumerate(C3): _sheet(cv, XB, YB - P(80, 40) + (i + (0 if i == 0 else 1)) * P(84, 104), w, h, c, q, s)
-        if mv > 0: x = XA + (XB - XA) * mv; y0, y1 = YA + d - P(20, 0), YB - P(80, 40) + P(84, 104); y = y0 + (y1 - y0) * mv - P(0, 120) * math.sin(math.pi * mv); _sheet(cv, x + P(60, 0) * math.sin(math.pi * mv), y, w, h, cb, a, '同一类薄膜', hot=1.0)
+        if mv > 0:
+            y0, y1 = YA + d - P(20, 0), YB - P(80, 40) + P(84, 104); x = XA + (XB - XA) * mv; y = y0 + (y1 - y0) * mv; al = 1.0
+            if VERT:      # 竖版：在胶卷那边淡出，到液晶屏幕那边落下，不从标题上穿过去
+                y = y0 + 50 * mv / 0.45 if mv < 0.45 else y1 - 60 * (1 - (mv - 0.45) / 0.55); al = max(0.0, 1 - mv / 0.36) if mv < 0.45 else min(1.0, (mv - 0.55) / 0.35) if mv > 0.55 else 0.0
+            _sheet(cv, x, y, w, h, cb, a * al, None, hot=1.0); label(cv, '同一类薄膜', x, y + 2, P(42, 42), (0.16, 0.10, 0.02), a * al * min(1, mv / 0.08), 'sans_black', shadow=0)
         source(cv, '示意图，层数已简化；富士胶片官网', a); return
     x = WT('c3', '会褪色') - 0.1; cut(cv, t, [(m4, 'lab_flask', {}), (m5, 'pg_prints', {}), (x, 'alb_old', {}), (m6, 'skin3', {})], t1); low(cv, t, m4 + 0.05, '胶原蛋白', '胶卷里有的', te=m5 - 0.02); low(cv, t, m5 + 0.02, '照片，怕氧化褪色', te=m6 - 0.02); low(cv, t, m6 + 0.02, '后来，用进了护肤品', col=GOLD)
 
