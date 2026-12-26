@@ -163,7 +163,6 @@ class Canvas:
 CLIPS = json.load(open('work/clips.json'))
 @functools.lru_cache(None)
 def key_of(ref):
-    if ref == 'sot_losing': return dict(key=ref, w=1530, h=610, dur=SEG[ref]['dur'] + 1)
     if ref in CLIPS: return CLIPS[ref]
     k = re.sub(r'\W', '_', ref)
     for v in CLIPS.values():

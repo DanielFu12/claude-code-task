@@ -13,20 +13,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OUT = 'work_clips'; INFO = 'work/clips.json'; FORCE = os.environ.get('FORCE'); os.makedirs(OUT, exist_ok=True)
 META = json.load(open('assets/media/ia_clips.json'))
 SRC2 = 'work/src_dl/scout'
-END = {'horses@128': 129.85, 'lifeins@32': 33.45, 'office50@282': 283.05, 'office50@197': 199.35}      # 素材里叠化进下一镜头的地方，切点检测认不出，手工给出点
-VOA = 'crop=iw*.86:ih*.86:iw*.02:0,'      # 右下角台标
-PRE = {'gecko': 'crop=1180:664:430:170,eq=gamma=1.75:contrast=1.18:saturation=1.15,hqdn3d=2:2:4:4,', 'tcram': VOA, 'smart': VOA, 'lane': VOA}
+END = {'colr@1127.9!': 1130.1, }      # 素材里叠化进下一镜头的地方，切点检测认不出，手工给出点
+PRE = {'aml2': 'crop=iw*.85:ih*.525:iw*.075:ih*.238,', 'aml': 'crop=iw*.94:ih*.555:iw*.03:ih*.205,', 'dday': 'crop=ih*4/3*.94:ih*.94:(iw-ih*4/3*.94)/2:ih*.03,', 'bulg': 'crop=ih*4/3*.94:ih*.94:(iw-ih*4/3*.94)/2:ih*.03,', 'fork': 'crop=iw*.96:ih*.96,'}
 # 直接从 archive.org 按时间点取一小段（页面都标明公有领域），不整部下载
 IA = 'https://archive.org/download/'
-REMOTE = dict(train55='Passenge1955/Passenge1955.mpeg', office50='OfficeEt1950/OfficeEt1950.mpeg', selling='selling_as_a_career/selling_as_a_career.mpeg', wheels27='Wheelsof1927/Wheelsof1927.mpeg', wedrive='WeDriver1936/WeDriver1936.mpeg',
-    dynam1='DynamicA1956/DynamicA1956.mpeg', detroit65='DetroitC1965/DetroitC1965.mpeg', chevy55='1955Chev1955/1955Chev1955.mpeg', crash70='DynamicsOfACarCrash1970s/dynamics%20of%20a%20crash-1970s.m4v', tel70='Televisi1970/Televisi1970.mpeg',
-    bigtrain='BigTrain1950/BigTrain1950.mpeg', lifeins='LifeInsu1948/LifeInsu1948.mpeg', post56='OurPostOffice/OurPostOffice.m4v', tips58='DrivingTipsP/DrivingTipsP.mpeg', wcb75='WhentheC1975/WhentheC1975.mpeg', horses='youre_driving_90_horses/youre_driving_90_horses.mpeg',
-    bus46='BusDrive1946/BusDrive1946.mpeg', dc40='NPC-2762/NPC-2762.mov', sf72='casfmta_000007/casfmta_000007_access.HD.mp4', tcram='technologycrammed/technologycrammed_1080p.mp4', smart='33774/33774.mp4', lane='smartcars/smartcars.mp4',
-    gecko='Flickr-7000665729/Common_Barking_Gecko_Ptenopus_garrulus_barking-7000665729.mts')
-MOD = {'tcram', 'smart', 'lane', 'gecko'}; OLDN = set(REMOTE) - MOD
-AR43 = OLDN - {'sf72'}     # 存成窄像素的 4:3 影片
+REMOTE = dict(aml='American1958/American1958.mpeg', aml2='American1958_2/American1958_2.mpeg', carp='carpet_thats_miles_above/carpet_thats_miles_above.mpeg', allen='allen_carpet/allen_carpet.mpeg', dollar='dollar_store/dollar_store.mpeg',
+    fork='gov.dol.osha.vt01760a/gov.dol.osha.vt01760a.mpeg', shopf='Shopping1957/Shopping1957.mpeg', subu='IntheSub1957/IntheSub1957.mpeg', immi='Immigrat1946/Immigrat1946.mpeg', midw1='MidwestH1952/MidwestH1952.mpeg', midw2='MidwestH1952_2/MidwestH1952_2.mpeg',
+    colr='ColorHar1956/ColorHar1956.mpeg', once='OnceUpon1956/OnceUpon1956.mpeg', cons='Consumer1960/Consumer1960.mpeg', beef='BeefRing1960/BeefRing1960.mpeg', dday='NPC-15746/NPC-15746.mov', bulg='ARC-39153/ARC-39153.mov')
+MOD = {'fork'}; OLDN = set(REMOTE) - MOD
+AR43 = OLDN - {'dday', 'bulg'}     # 存成窄像素的 4:3 影片
 def old(n): return n in OLDN
-COL = {'selling', 'tips58', 'sf72', 'crash70', 'wcb75', 'detroit65', 'dynam1', 'chevy55', 'tel70', 'horses'}   # 老彩色片：去偏色；其余老影片转黑白
+COL = {'aml', 'aml2', 'carp', 'allen', 'dollar', 'shopf', 'subu', 'midw1', 'midw2', 'colr', 'once', 'beef'}   # 老彩色片：去偏色；其余老影片转黑白
 def src_of(n):
     f = [x for d in ('work/src_dl', SRC2) for x in glob.glob(f'{d}/{n}.*') if not x.endswith('.part')]; return f[0]
 _sz = {}
@@ -35,7 +32,7 @@ def size_len(n):
     if n not in _sz:
         i, f = REMOTE[n].split('/', 1); os.makedirs('work/meta', exist_ok=True); c = f'work/meta/{i}.json'
         if not os.path.exists(c) or os.path.getsize(c) < 200: subprocess.run(['curl', '-s', '-m', '40', '--retry', '5', '-o', c, f'https://archive.org/metadata/{i}/files'], check=True)
-        d = json.load(open(c))['result']; x = next(q for q in d if q['name'] == f); L = float(next(q['length'] for q in [x] + d if q.get('length') and ':' not in str(q['length']) and abs(float(q['length'])) > 30)); b = f'work/meta/{i}.t0'
+        d = json.load(open(c)); d = d.get('result') or d['files']; x = next(q for q in d if q['name'] == f); L = float(next(q['length'] for q in [x] + d if q.get('length') and ':' not in str(q['length']) and abs(float(q['length'])) > 30)); b = f'work/meta/{i}.t0'
         if n not in _sz and f.endswith('.mpeg'):                                          # 有的片子时间戳不从 0 起算：先读开头一小段
             if not os.path.exists(b):
                 p = f'work/meta/{i}.{os.getpid()}.{id(d)}.mpg'; subprocess.run(['curl', '-sL', '-m', '60', '--retry', '4', '-r', '0-1500000', '-o', p, IA + REMOTE[n]], check=True)
@@ -97,6 +94,12 @@ def one(ref):
         if d >= nd - .62 or I.get(ref, {}).get('full'): return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=I.get(ref, {}).get('full', False))
     try:
         x264 = ['-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p']
+        if src == 'sot_blumkins':                                            # 1994 年股东会录像里这句点名的原画面，与原声同一入出点
+            q = json.load(open('work/sot/sot.json'))['blumkins']
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{q['src_in'] - 480:.3f}", '-i', 'work/src_dl/agm1994_480.mp4', '-t', f"{q['len'] + .6:.3f}", '-vf', 'fps=30,crop=1530:610:195:170'] + x264 + [o], check=True); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=True)
+        if src.startswith('r:') and '/work_clips/' in src and t == 0:         # 往期截好的镜头：只做链接，不重复占盘
+            if os.path.lexists(o): os.remove(o)
+            os.symlink('../../' + src[2:], o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=True)
         if src.startswith('r:'):
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-ss', str(t), '-i', '../' + src[2:], '-t', str(nd), '-vf', "fps=30,scale='min(1920,iw)':-2"] + x264 + [o + '.p.mp4'], check=True); os.replace(o + '.p.mp4', o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=False)
         if re.match(r'm\d+$', src):

@@ -15,7 +15,7 @@ TXT = {l[0]: l[2] for l in LINES}
 # ---------------------------------------------------------------- 镜头排程
 SH = []
 for a, b, r, o in cut_list():
-    if r == 'sot_losing': o['sync'] = SEG['sot_losing']['start'] - SEG['sot_losing'].get('lead', 0); o.update(vx=.12, hx=.28)
+    if o['id'].startswith('@sot'): q = SEG[o['id'][1:]]; o['sync'] = q['start'] - q.get('lead', 0)
     if r.startswith('i:article'): r = 'i:article1951' if r == 'i:article' else r; o.setdefault('zz', (1.0, 1.05) if r == 'i:article1951' else (1.0, 1.0)); o['paper'] = 1
     SH.append((a, b, r, o))
 for _a, _b in zip(SH, SH[1:]):                                                           # 人像不和别的画面叠在一起：先暗后亮
@@ -47,12 +47,12 @@ def backdrop(im, i):
     im[:PIC_H] = f
 
 # ---------------------------------------------------------------- 影像署名（年代 / 照片说明），相同的相邻镜头合并
-CAP = {'geico_hq': 'GEICO 总部，2014 年摄', 'geico_hq2': 'GEICO 总部，2014 年摄', 'geico1976': 'GEICO 定损现场，1976 年 2 月', 'geico_car20': '资料照片，1976 年 2 月', 'columbia': '哥伦比亚大学，约 1905 年', 'columbia_lib': '哥伦比亚大学图书馆，约 1900 年',
-       'union_st': '华盛顿联合车站，二十世纪初', 'amex1958': '美国运通柜台，1958 年', 'omaha_c': '奥马哈，1938 年', 'omaha_a': '奥马哈，1938 年', 'costco': 'Costco 卖场，2008 年', 'nfm': '内布拉斯加家具城堪萨斯城店，2021 年',
-       'agm15': '伯克希尔股东会，2015 年', 'agm25': '伯克希尔股东会，2025 年', 'agm25b': '伯克希尔股东会，2025 年', 'buffett10': '巴菲特，2010 年', 'buffett15': '巴菲特，2015 年', 'munger': '芒格，2010 年', 'munger_h': '芒格，2010 年', 'buffett_ku': '巴菲特，2005 年', 'bnsf': 'BNSF 货运列车', 'sees': '喜诗糖果总部', 'kiewit': '伯克希尔总部所在的大楼，奥马哈', 'coke': '可口可乐', **{'article_' + n: '《商业与金融纪事报》，1951 年' for n in ('head', 'profit', 'end', 'face', 'head_v', 'profit_v', 'end_v', 'face_v')}, 'omaha_e': '奥马哈，1938 年', 'buffett15_v': '巴菲特，2015 年', 'article1951': '《商业与金融纪事报》，1951 年'}
-CAP.update({'buffettku_h': '巴菲特，2005 年', 'buffett15_h': '巴菲特，2015 年', '怡安/buffett10_h': '巴菲特，2010 年', '怡安/buffett15n_v': '巴菲特，2015 年', '怡安/buffett10n_v': '巴菲特，2010 年', '怡安/buffettkun_v': '巴菲特，2005 年', 'furn39': '得州圣安东尼奥的一家二手家具店，1939 年', 'omaha_b': '奥马哈，1938 年', 'omaha_d': '奥马哈，1938 年'})
-VC = {'dc40': '资料影像，1940 年代的华盛顿', 'crash70': '资料影像，1970 年代', 'tcram': '', 'gecko': '会叫的吠鸣壁虎，南非 · 摄影 Bernard DUPONT（CC BY-SA 2.0）'}
-VR = {'omaha_fly': '奥马哈，航拍 · MB Baltijos Rinkodara（CC BY 3.0）', 'office50': '资料影像，1950 年代', 'news50': '资料影像，1950 年代', 'lifeins': '资料影像，1940 年代', 'nyse62': '纽约证券交易所，1960 年代', 'telegram': '资料影像，1950 年代', 'thorne': '资料影像，1950 年代', 'money47': '资料影像，1940 年代', 'bf_nyc': '纽约', 'net95': '资料影像，1990 年代', 'bank47': '资料影像，1940 年代', 'tele46': '资料影像，1940 年代'}
+CAP = {'GEICO/agm15': '巴菲特与盖茨，伯克希尔股东会，2015 年', 'GEICO/costco': 'Costco 卖场，2008 年', 'GEICO/geico_hq2': 'GEICO 总部，2014 年摄', 'c_bh2025': '伯克希尔股东会，2025 年', 'c_costco_ext': 'Costco 门店，2021 年', 'c_costco_int': 'Costco 卖场，2008 年', 'c_costco_int2': 'Costco 卖场，2016 年', 'c_kiewit': '伯克希尔总部所在的大楼，奥马哈',
+       'c_nfm_kc': '内布拉斯加家具城堪萨斯城店，2021 年', 'c_nfm_tent': '股东会期间，奥马哈家具城的大帐篷，2008 年', 'c_nfm_tent2': '股东会期间，奥马哈家具城的大帐篷，2008 年', 'c_omaha_harrah': '奥马哈，2026 年', 'c_sees_hq': '喜诗糖果，2008 年', 'c_west_omaha': '奥马哈西区，2012 年', 'loc_boston_sky': '波士顿，2019 年', 'loc_brandeis': '奥马哈的布兰代斯百货，1938 年',
+       'loc_dallas': '达拉斯，2012 年', 'loc_desmoines': '得梅因，1980 年代', 'loc_houston': '休斯敦，2014 年', 'loc_ks_speedway': '堪萨斯城西郊，2021 年', 'loc_loans': '奥马哈道格拉斯街，1938 年', 'loc_omaha_a': '奥马哈，1938 年', 'loc_omaha_d': '奥马哈，1938 年', 'loc_omaha_e': '奥马哈，1938 年', 'loc_omaha_signs': '奥马哈老城，2021 年', 'loc_ru1': '俄罗斯帝国的村庄，1909 年', 'loc_ru2': '俄罗斯帝国的村庄，1909 年', 'loc_ru3': '俄罗斯帝国的村庄，1905—1915 年间',
+       'loc_sa_furn': '得州圣安东尼奥的一家二手家具店，1939 年', 'loc_slc': '盐湖城，2022 年', '怡安/buffett10_h': '巴菲特，2010 年', '伯克希尔/buffett10n_v': '巴菲特，2010 年', 'GEICO/buffett15_h': '巴菲特，2015 年', '伯克希尔/buffett15n_v': '巴菲特，2015 年', 'GEICO/buffettku_h': '巴菲特，2005 年', '怡安/buffettkun_v': '巴菲特，2005 年', 'GEICO/munger_h': '芒格，2010 年', '伯克希尔/mungern_v': '芒格，2010 年'}
+VC = {'carp': '资料影像，地毯宣传片', 'allen': '资料影像，地毯店电视广告', 'dollar': '资料影像，美国杂货店', 'fork': '资料影像，2003 年', 'dday': '诺曼底，1944 年 6 月', 'bulg': '突出部战役，1944 年 12 月', 'immi': '资料影像，1946 年教育片'}
+VR = {'omaha_fly': '奥马哈，航拍 · MB Baltijos Rinkodara（CC BY 3.0）', 'office50': '资料影像，1950 年代', 'lifeins': '资料影像，1940 年代', 'bf_nyc': '纽约', 'bank47': '资料影像，1940 年代', 'tele46': '资料影像，1940 年代', 'money47': '资料影像，1940 年代', 'thrift': '资料影像，二十世纪中叶的美国', 'choc': '资料影像：美国一家巧克力工厂', 'kid21': '', 'selling': '资料影像，1950 年代', 'bigtrain': '资料影像，1950 年代', 'dc40': '资料影像，1940 年代的华盛顿'}
 def cap(r):
     if r.startswith('i:'): return '' if r.startswith('i:doc_') else CAP[r[2:]] if r[2:] in CAP else ''
     if r.startswith('sot_'): return ''
@@ -96,18 +96,21 @@ for g in TL['segs']:
     en = st[1:] + [E(i)]
     for j, (x, u, v) in enumerate(zip(tc, st, en)):
         last = j == len(tc) - 1; SUBS.append((u - (.05 if j == 0 else 0), v + (.22 if last else 0), x))
+BR = ['法官还从她那儿|买走了 1400 美元的地毯', '投资人尼克·斯利普|后来给这种打法起了个名字', '95 岁的 B 太太|为了地毯部怎么装修、怎么经营', '过去三年 店里其他部门的|销售涨了 24%',
+      'NFM 在奥马哈、得梅因、堪萨斯城|和达拉斯四个地区都有零售园区', '伯克希尔旗下家居零售的|收入降了 6.4%', 'B 太太把隔壁的|大楼和土地卖给了家具城']     # 竖版要分两行的字幕，不把词拆开
+BR = {x.replace('|', ''): x.split('|') for x in BR}
 def subtitles(cv, t):
     cv.tag = 'sub'
     for u, v, s in SUBS:
         if u <= t < v:
-            a = cl(min((t - u) / .10, (v - t) / .08)); L = wrap_zh(s, 'sans_bold', SSZ, SW); y = HV(1562, 986) - (HV(0, 34) if len(L) > 1 else 0)
+            a = cl(min((t - u) / .10, (v - t) / .08)); L = wrap_zh(s, 'sans_bold', SSZ, SW); L = BR.get(s, L) if len(L) > 1 else L; y = HV(1562, 986) - (HV(0, 34) if len(L) > 1 else 0)
             for j, l in enumerate(L): cv.text(l, W / 2, y + j * SSZ * 1.32, SSZ, 'sans_bold', WHITE, a, stroke=3, shadow=.9)
             break
 
 # ---------------------------------------------------------------- 原声
-SOT = {'sot_losing': ('巴菲特原声，伯克希尔 1994 年股东会', [('“You can argue, for example, in buying stocks, we bought GEICO at a time when it was losing significant money …”', '比如买股票，我们买 GEICO 的时候，它正在大把亏钱……'), ('“… we didn’t expect it to continue to lose significant money.”', '……但我们并不认为，它会一直这样亏下去。')]),
-       'sot_davy': ('巴菲特原声，Kunhardt Film Foundation 访谈', [('“I came there on a Saturday and banged on the door of what was then called Government Employees Insurance, now called GEICO,', '那是个星期六，我使劲敲那家公司的门。当时它叫政府雇员保险公司，也就是现在的 GEICO。'), ('and a janitor finally let me in, and he was the only one in the office, this Lorimer Davidson,', '看门人终于放我进去。办公室里只有他一个人——洛里默·戴维森。'),
-                     ('and he spent four hours with me giving me an education that literally did change my life,', '他花了四个小时教我，那堂课真的改变了我的一生。'), ('and you’re very, very fortunate in life when you run into people like that.”', '人这一辈子，能遇到这样的人，实在太幸运了。')])}
+SOT = {'sot_good': ('巴菲特原声，CNBC 专访，2026 年 7 月 15 日', [('“The important thing is to buy a good business', '重要的是，买一门好生意，'), ('and to buy it on the right terms and they get the right person to run it.”', '价钱要合适，还要找对经营它的人。')]),
+       'sot_blumkins': ('巴菲特原声，伯克希尔 1994 年股东会', [('“First of all, from the Nebraska Furniture Mart …', '首先，是内布拉斯加家具城的……'), ('Louie, Ron and Irv Blumkin.', '路易、罗恩和欧文·布鲁姆金。'), ('I’m not sure who’s here, but would you stand, please, any of the Blumkins that are present?”', '不知道谁来了。布鲁姆金家到场的，请站起来一下好吗？')]),
+       'sot_attacks': ('巴菲特原声，CNBC 专访，2026 年 7 月 15 日', [('“If you have a wonderful business,', '如果你有一门了不起的生意，'), ('you are going to be subject to attacks.', '就一定会遭到攻击。'), ('So it’s not a question of whether it was wonderful yesterday.', '所以问题不在于它昨天好不好，'), ('The question is how long is it going to be wonderful?”', '而在于它还能好多久。')])}
 def sot(cv, t):
     for i, (lab, L) in SOT.items():
         g = SEG[i]; a0, a1 = g['start'] - .3, E(i) + .15
@@ -125,8 +128,8 @@ def sot(cv, t):
             for s in wrap_zh(zh, 'sans_bold', zz, w): cv.text(s, x, y, zz, 'sans_bold', WHITE, a, 'l', stroke=2); y += zz * 1.36
 
 # ---------------------------------------------------------------- 章名、片名、片尾
-CHN = ['那四个小时', '第一次：卖早了', '第二次：快破产的公司', '第三次：近五十倍的价钱', '别人的钱', '追上来的人', '三次买入，三个道理']
-CHS = ['那四个小时', '卖早了', '快破产的公司', '近五十倍的价钱', '别人的钱', '追上来的人', '三个道理']; NUM = '一二三四五六七'; NC = len(CHN)
+CHN = ['五百美元', '学不来的低成本', '好价钱', '开到隔壁', '越开越大', '还能好多久', '带走什么']
+CHS = ['五百美元', '低成本', '好价钱', '开到隔壁', '越开越大', '好多久', '带走什么']; NUM = '一二三四五六七'; NC = len(CHN)
 
 def chapter(cv, t):
     cv.tag = 'chap'
@@ -138,8 +141,8 @@ def chapter(cv, t):
 def title(cv, t):
     a, b = CH['title']
     if not a - .1 < t < b + .1: return
-    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.42 * q); cx, y = W / 2, HV(720, 460); k = on(t, a, .5); z = HV(230, 270)
-    cv.text('买了三次', cx, y, z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03); w = HV(330, 460) * on(t, a + .25, .6); cv.box(cx - w, y + z * .72, cx + w, y + z * .72 + 4, GOLD, q); cv.text('巴菲特与 GEICO', cx, y + z * .72 + HV(90, 84), HV(72, 72), 'serif_semi', CREAM, q * on(t, a + .35, .5))
+    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.42 * q); cx, y = W / 2, HV(720, 460); k = on(t, a, .5); z = HV(196, 170)
+    [cv.text(s, cx, y + HV((j - 1) * 236, 0), z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03) for j, s in enumerate(HV(('一张支票', '换一句话'), ('一张支票，换一句话',)))]; w = HV(330, 460) * on(t, a + .25, .6); cv.box(cx - w, y + z * .72, cx + w, y + z * .72 + 4, GOLD, q); cv.text('巴菲特与内布拉斯加家具城', cx, y + z * .72 + HV(90, 84), HV(66, 70), 'serif_semi', CREAM, q * on(t, a + .35, .5))
 NX0, NX1, NY = HV((50, 1030, 196), (60, 1500, 44)); NG = HV(9, 12); NZ = HV(30, 26); NT0, NT1 = CH['ch1'][0] + .3, S('p1') - .1
 _cw = [max(tw(CHN[j], 'sans_bold', NZ) + 14, 150) for j in range(NC)]
 def nav(cv, t):
@@ -184,7 +187,7 @@ def gold_line(cv, s, x, y, sz, a, ts):
         xs = np.arange(m.shape[1])[None] + np.arange(m.shape[0])[:, None] * .6; col = np.clip(col + np.exp(-((xs - (-60 + eio(u) * (m.shape[1] + 120))) / 30) ** 2)[..., None] * 150, 0, 255)
     cv.paint(x - tw(s, 'serif_semi', sz, .04) / 2 - p, y + sz * .36 - base, m, col, a)
 # 正片中途的关注条：一句话说完时浮出，避开引语卡、图表、章节卡；最后一次多带一行品牌语
-FOLLOWS = [E(k) for k in ('c1i', 'c3b', 'c4i', 'c6h')]; _lg = None
+FOLLOWS = [E(k) for k in ('c1h', 'c2v', 'c4c', 'c6e')]; _lg = None
 def follow_pill(cv, t):
     global _lg
     for j, t0 in enumerate(FOLLOWS):
