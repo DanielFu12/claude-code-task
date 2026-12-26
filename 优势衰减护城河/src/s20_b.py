@@ -205,7 +205,7 @@ def s_a9(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'cars1', t0, m1, off=6.0); low(cv, t, t0 + 0.3, '涨价，当时有不得已的地方', size=P(72, 84)); return
     if t < m2: deep(cv, t); a = on(t, m1, 0.25); big(cv, '利润，有两种', CX, P(740, 480), P(130, 150), a, WHITE); return
     if t < b: grow(cv, t, 2.0 + 4.6 * ease(lin(t, m2, b - 0.3))); say(cv, t, m2 + 0.1, ['一种，冰越来越厚', '自然多赚的'] if VERT else ['一种，自然多赚', '冰，越来越厚']); return
-    r3d(cv, t, 'chisel'); say(cv, t, m3 + 0.1, ['另一种，从冰上', '凿下一块，拿去卖'] if VERT else ['另一种', '凿下冰，拿去卖'], te=m5 - 0.05); say(cv, t, m5, ['凿冰的那一年', '账会很好看'], te=m6 - 0.05); say(cv, t, m6, ['可是冰', '也薄了一层'], PINK)
+    r3d(cv, t, 'chisel'); say(cv, t, m3 + 0.1, ['另一种，从冰上', '凿下一块，拿去卖'] if VERT else ['另一种', '凿下冰，拿去卖'], te=m5 - 0.05, y=None if VERT else 610); say(cv, t, m5, ['凿冰的那一年', '账会很好看'], te=m6 - 0.05); say(cv, t, m6, ['可是冰', '也薄了一层'], PINK)
 
 
 def s_a10(cv, t, t0, t1):

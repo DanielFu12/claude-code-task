@@ -132,8 +132,8 @@ def s_p8(cv, t, t0, t1):
     if t < m3: cutlow(cv, t, [(m1, 'cc_man', '冰，卖得越好'), (m2, 'icemach', '越有人琢磨造冰的机器')], m3); return
     if t < m4: x = WT('p8', '把旧东西') - 0.1; cut(cv, t, [(m3, 'tv_old', {}), (m3 + 0.9, 'mb_type', {}), (x + 0.3, 'phone_boy', {})], m4); low(cv, t, m3 + 0.05, '新的，把旧的顶下去'); return
     if t < m6: shot(cv, t, 'schump', m4, m6, fit=not VERT, z=(1.02, 1.08), c0=(0.5, 0.42), gain=P(0.9, 1.0)); low(cv, t, m4 + 0.1, '熊彼特', '经济学家', te=m5 - 0.02); low(cv, t, m5 + 0.05, '创造性破坏', '熊彼特的说法', col=GOLD, size=P(120, 130)); return
-    if t < m7: doc(cv, t, 'schum', m6, m7 + 8, t1 + 9, w=P(0.80, 0.62), cap='熊彼特《资本主义、社会主义与民主》第七章，1942 年'); low(cv, t, WT('p8', '来自新产品') - 0.1, '真正要紧的竞争：新产品、新技术', y=P(1010, 660), size=P(60, 74)); return
-    doc(cv, t, 'schum', m6, m7 + 8, m7 + 0.1, w=P(0.80, 0.62), cap='熊彼特《资本主义、社会主义与民主》第七章，1942 年', dur=1.8); q1, q2 = on(t, m8), on(t, m9)
+    doc(cv, t, 'schum', m6, m7 + 8, m7 + 0.1, w=P(0.80, 0.62), cap='熊彼特《资本主义、社会主义与民主》第七章，1942 年', dur=1.8); q0 = fade(t, WT('p8', '真正要紧') - 0.05, m8 - 0.04, 0.25, 0.2); q1, q2 = on(t, m8), on(t, m9)
+    label(cv, '真正要紧的竞争', CX, P(1090, 690), P(58, 66), (0.80, 0.83, 0.88), q0, 'sans_black'); label(cv, '来自新产品、新技术', CX, P(1190, 790), P(76, 88), WHITE, q0 * on(t, WT('p8', '来自新产品') - 0.1), 'sans_black')
     label(cv, '打击的，不是利润的边角', CX, P(1090, 690), P(58, 66), (0.80, 0.83, 0.88), q1, 'sans_black'); label(cv, '而是它们的根基和性命', CX, P(1190, 790), P(76, 88), GOLD, q2, 'sans_black')
 
 
