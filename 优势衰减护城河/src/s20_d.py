@@ -215,6 +215,6 @@ def s_z3(cv, t, t0, t1):
 
 
 def s_z4(cv, t, t0, t1):
-    m1, m2, m3, m4, m5 = M('z4', '就不要只问', '昨天有多厚', '要问的是', '它是在化', '还是在结'); r3d(cv, t, 'drop'); X = P(CX, 1420); y = P(1156, 330)
+    m1, m2, m3, m4, m5 = M('z4', '就不要只问', '昨天有多厚', '要问的是', '它是在化', '还是在结'); r3d(cv, t, 'drop'); X = P(CX, 1420); y = P(1156, 430)
     f = fade(t, m1, m3 - 0.05, 0.35, 0.25); label(cv, '不要只问', X, y, P(64, 64), WHITE, f, 'sans_black'); big(cv, '昨天有多厚', X, y + P(110, 116), P(104, 108), f * on(t, m2), WHITE); label(cv, '要问的是，今天', X, y, P(64, 64), WHITE, on(t, m3 + 0.2), 'sans_black'); w = P(196, 180)
     big(cv, '在化', X - w, y + P(120, 126), P(126, 128), on(t, m4), PINK, REDG); big(cv, '还是在结？' if False else '在结', X + w, y + P(120, 126), P(126, 128), on(t, m5), SKY); label(cv, '还是', X, y + P(126, 132), P(48, 46), MUTE, on(t, m5), 'sans_black')
