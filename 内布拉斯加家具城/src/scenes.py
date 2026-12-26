@@ -181,11 +181,11 @@ low(WT('c7d', '可该写进') + .3, E('c7d') + .15, '可该写进合同的', '�
 low(S('c7e') + .1, E('c7e') + .02, 'Sell cheap and tell the truth.', '卖得便宜，说真话')
 low(S('c7f') - .1, WT('c7f', '交易的两位') - .24, '一张支票', '换一句话', sz=150, bigat=WT('c7f', '换一句话'))
 def _c7f():
-    t0, t1 = WT('c7f', '交易的两位') - .2, WT('c7f', '一直算数') - .15; y = LB - HV(330, 300)
+    t0, t1 = WT('c7f', '交易的两位') - .22, WT('c7f', '一直算数') - .12; y = LB - HV(330, 300)
     def f(cv, t, a):
         for at, z, e, yy in ((t0, '罗丝·布鲁姆金', 'Rose Blumkin，1893 — 1998', y), (t0 + .1, '沃伦·巴菲特', 'Warren Buffett，1930 — 2026', y + HV(220, 196))):
             k = on(t, at, .7); cv.box(LX, yy - 34, LX + 5, yy - 34 + HV(134, 124) * k, GOLD, a); cv.text(z, LX + 30, yy, HV(76, 72), 'serif_black', CREAM, a * k, 'l'); cv.text(e, LX + 30, yy + HV(74, 70), HV(46, 44), 'corm_med', GOLD2, a * k, 'l')
-    add(t0, t1, f, 'mid', fi=.4, fo=.4, name='生卒')
+    add(t0, t1, f, 'mid', fi=.3, fo=.25, name='生卒')
 _c7f()
 low(WT('c7f', '一直算数') - .1, E('c7f') + .6, '那句话，四十多年来', '一直算数', sz=150)
 low(WT('p1', '点了两家') - .05, E('p1') + .15, '2007 年，低成本护城河的例子', 'Costco，GEICO', bigat=WT('p1', '一家是'), src=LT(2007))

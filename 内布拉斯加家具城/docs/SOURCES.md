@@ -278,7 +278,7 @@
 - [Forklift pedestrian safety](https://archive.org/details/gov.dol.osha.vt01760a)，State of Washington，2003，公有领域（archive.org 页面标明 Public Domain）（取 19 个镜头，约 1:32、3:08、3:09、4:34、4:38、4:40、4:42、4:44、4:50、4:54、5:50、6:30、7:20、7:28、7:32、7:40、7:54、7:56、8:28）
 - [Immigration](https://archive.org/details/Immigrat1946)，Encyclopaedia Britannica Films, Inc.，1946，公有领域（archive.org 页面标明 Public Domain）（取 4 个镜头，约 0:30、4:08、7:20、10:04）
 - [In the Suburbs](https://archive.org/details/IntheSub1957)，On Film, Inc.，1957，公有领域（archive.org 页面标明 Public Domain）（取 4 个镜头，约 9:54、12:18、13:12、13:31）
-- [Midwest Holiday (Part I)](https://archive.org/details/MidwestH1952)，Wilding Picture Productions, Inc.，1952，公有领域（archive.org 页面标明 Public Domain）（取 8 个镜头，约 1:59、4:19、5:29、6:46、9:27、11:36、11:48、11:52）
+- [Midwest Holiday (Part I)](https://archive.org/details/MidwestH1952)，Wilding Picture Productions, Inc.，1952，公有领域（archive.org 页面标明 Public Domain）（取 8 个镜头，约 2:07、4:19、5:29、6:46、9:27、11:36、11:48、11:52）
 - [Midwest Holiday (Part II)](https://archive.org/details/MidwestH1952_2)，Wilding Picture Productions, Inc.，1952，公有领域（archive.org 页面标明 Public Domain）（取 2 个镜头，约 7:35、7:37）
 - [Once Upon a Honeymoon](https://archive.org/details/OnceUpon1956)，Fairbanks (Jerry) Productions，1956，公有领域（archive.org 页面标明 Public Domain）（取 3 个镜头，约 3:11、7:07、13:46）
 - [Shopping Can Be Fun: A New Concept in Merchandising](https://archive.org/details/Shopping1957)，Kelley (George H.)，1957，公有领域（archive.org 页面标明 Public Domain）（取 21 个镜头，约 0:46、0:55、0:58、1:06、1:15、1:18、2:04、2:10、2:14、2:16、3:10、3:34、3:46、4:00、5:04、5:20、5:22、6:48、13:12、13:58、15:50）

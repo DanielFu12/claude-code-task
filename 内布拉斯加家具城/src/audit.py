@@ -47,9 +47,9 @@ def contrast(k, n):
                 l = lum(q.reshape(-1, 3)[::7]); hi = float(np.percentile(l, 90)) * (.45 if shadow > .5 else 1); r = (float(lum(col)) + .05) / (hi + .05); r = max(r, 1 / r); std = float(np.std(np.sqrt(l)))
                 out.append((now[0], self.tag, s, round(r, 2), round(std, 3)))
         return raw(self, s, x, y, sz, fnt, col, a, an, tr, stroke, shadow, k)
-    Canvas.text = text; idx = list(range(15, NF, 30)); idx = idx[len(idx) * k // n:len(idx) * (k + 1) // n]
+    Canvas.text = text; idx = list(range(15, NF, 30)); idx = [int(float(x) * 30) for x in os.environ['SEC'].split(',')] if os.environ.get('SEC') else idx[len(idx) * k // n:len(idx) * (k + 1) // n]     # SEC=秒,秒 只复查改过的地方
     for i in idx: now[0] = i / FPS; film.render(i)
-    json.dump(out, open(f'{OUT}/con_{k}.json', 'w'), ensure_ascii=False)
+    json.dump(out, open(f'{OUT}/' + ('fix.json' if os.environ.get('SEC') else f'con_{k}.json'), 'w'), ensure_ascii=False)
 def conrep():
     B = {}
     for f in glob.glob(f'{OUT}/con_*.json'):
