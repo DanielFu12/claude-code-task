@@ -46,7 +46,7 @@ def s_m3(cv, t, t0, t1):
 def s_m4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('m4', '你守的那道', '只是大家不从', '十几年前', '一条一毛钱', '后来，大家', '光是二零一四', '就从四百'); 
     if t < m3: r3d(cv, t, 'arch') if t >= _r3info('arch_' + _o)['base'] else r3d(cv, t, 'arch', at=0.0); say(cv, t, HIT['round_'] - 0.05, ['第二种', '绕开了'], te=m1 - 0.05); say(cv, t, m1, ['门还在', '路，也有人走'], WHITE, te=m2 - 0.05); say(cv, t, m2, ['只是不从', '这道门过了']); return
-    if t < m6: x = WT('m4', '发拜年短信') - 0.1; cut(cv, t, [(m3, 'bj_night', {}), (x, 'nk_dis', {}), (m5, 'ty_b', {})], m6); low(cv, t, m3 + 0.05, '十几年前，过年', te=x - 0.02); low(cv, t, x + 0.02, '发拜年短信', te=m4 - 0.02); low(cv, t, m4 + 0.02, '一条，一毛钱', '拜年短信', col=GOLD, te=m5 - 0.02); low(cv, t, m5 + 0.05, '大家，改用微信'); return
+    if t < m6: x = WT('m4', '发拜年短信') - 0.1; cut(cv, t, [(m3, 'bj_night', {}), (x, 'nk_phone', {}), (m5, 'ty_b', {})], m6); low(cv, t, m3 + 0.05, '十几年前，过年', te=x - 0.02); low(cv, t, x + 0.02, '发拜年短信', te=m4 - 0.02); low(cv, t, m4 + 0.02, '一条，一毛钱', '拜年短信', col=GOLD, te=m5 - 0.02); low(cv, t, m5 + 0.05, '大家，改用微信'); return
     docs(cv, t, 'cmcc', m6, t1, m7 + 0.3, None, cap='中国移动 2014 年业绩材料', dur=2.6, w=P(0.56, 0.62), cx=0.72, bar=False); a = on(t, m6 + 0.2); label(cv, '中国移动，短信和彩信收入', CX, P(1070, 700), P(56, 60), WHITE, a, 'sans_black'); q1, q2 = on(t, m7), on(t, HIT['n348'] - 0.2); xx = P(290, 420); big(cv, '413 亿', CX - xx, P(1190, 806), P(100, 104), q1, WHITE); garrow(cv, (CX - P(70, 90), P(1190, 806)), (CX + P(80, 90), P(1190, 806)), q2, q2, PINK, 10, 34); big(cv, '348 亿', CX + xx, P(1190, 806), P(100, 104), q2, PINK, REDG)
 
 
@@ -171,7 +171,9 @@ def s_a6(cv, t, t0, t1):
             path(cv, pts, TEAL, a, 1.0, 6, 0.6); q = on(t, tb + 0.25); stamp(cv, '急刹车 +1', x1 - P(180, 170), y0 + P(64, 60), a * q, (0.78, 0.26, 0.20), P(44, 42)); label(cv, '开得稳', x1 - P(120, 110), y0 + P(56, 52), P(44, 44), TEAL, a * (1 - on(t, tb - 0.1, 0.2)), 'sans_black')
         return
     if t < m7: shot(cv, t, 'gk_76', m6, m7); low(cv, t, m6 + 0.05, 'GEICO，动手晚了', '这件事'); return
-    bgshot(cv, t, 'gk_hq', m7, t1, 0.14); a = on(t, m7, 0.3); title(cv, '2022 年，伯克希尔股东大会', a, WHITE, P(370, 200), P(58, 62)); u0, u1 = on(t, m8), on(t, m9)
+    x = WT('a6', '主管保险') - 0.08
+    if t < m8 - 0.1: shot(cv, t, 'brk_25', m7, m8 - 0.1, z=P((1.0, 1.06), (1.32, 1.38)), c0=P((0.28, 0.5), (0.38, 0.62)), c1=P((0.47, 0.5), (0.40, 0.58))); low(cv, t, m7 + 0.1, '伯克希尔股东大会', '2022 年', te=x - 0.02); low(cv, t, x + 0.03, '贾因', '伯克希尔主管保险的副董事长'); return
+    bgshot(cv, t, 'brk_25', m8 - 0.1, t1, 0.14); a = on(t, m8 - 0.1, 0.3); title(cv, '2022 年，伯克希尔股东大会', a, WHITE, P(370, 200), P(58, 62)); u0, u1 = on(t, m8), on(t, m9)
     quote(cv, P(50, 330), P(500, 300), P(1030, 1590), ['前进保险最近干得更好；', '对GEICO来说，最大的原因，', '就是这个小盒子。'], ['“…the biggest culprit as far as GEICO is concerned', '…is telematics.”'], '贾因，伯克希尔副董事长，主管保险（大意）', u0, t, m8, size=P(62, 62), esize=P(38, 40), hl=(2,)); source(cv, 'Repairer Driven News，2022 年 5 月 4 日；telematics：车载数据，也就是那个小盒子', a)
 
 
