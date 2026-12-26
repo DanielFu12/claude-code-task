@@ -23,13 +23,42 @@
   "shot": "close",
   "note": "If you have a wonderful business, you are going to be subject to attacks. So it’s not a question of whether it was wonderful yesterday. The question is how long is it going to be wonderful?"
  },
+ "allen": {
+  "id": "allen_carpet",
+  "title": "Allen Carpet Commercial",
+  "creator": null,
+  "year": 1970,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/allen_carpet",
+  "at": [
+   24.0,
+   25.0
+  ]
+ },
  "aml": {
   "id": "American1958",
   "title": "American Look (Part I)",
   "creator": "Handy (Jam) Organization",
   "year": 1958,
   "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/American1958"
+  "url": "https://archive.org/details/American1958",
+  "at": [
+   89.0,
+   90.0,
+   184.0,
+   185.0,
+   187.0,
+   290.0,
+   298.0,
+   300.0,
+   302.0,
+   308.0,
+   314.0,
+   325.0,
+   327.0,
+   340.0,
+   446.0
+  ]
  },
  "aml2": {
   "id": "American1958_2",
@@ -37,103 +66,11 @@
   "creator": "Handy (Jam) Organization",
   "year": 1958,
   "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/American1958_2"
- },
- "carp": {
-  "id": "carpet_thats_miles_above",
-  "title": "Story of Carpet, The",
-  "creator": null,
-  "year": 1960,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/carpet_thats_miles_above"
- },
- "allen": {
-  "id": "allen_carpet",
-  "title": "Allen Carpet Commercial",
-  "creator": null,
-  "year": 1970,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/allen_carpet"
- },
- "dollar": {
-  "id": "dollar_store",
-  "title": "Dollar Store",
-  "creator": null,
-  "year": 1965,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/dollar_store"
- },
- "fork": {
-  "id": "gov.dol.osha.vt01760a",
-  "title": "Forklift pedestrian safety",
-  "creator": "State of Washington",
-  "year": 2003,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/gov.dol.osha.vt01760a"
- },
- "shopf": {
-  "id": "Shopping1957",
-  "title": "Shopping Can Be Fun: A New Concept in Merchandising",
-  "creator": "Kelley (George H.)",
-  "year": 1957,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/Shopping1957"
- },
- "subu": {
-  "id": "IntheSub1957",
-  "title": "In the Suburbs",
-  "creator": "On Film, Inc.",
-  "year": 1957,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/IntheSub1957"
- },
- "immi": {
-  "id": "Immigrat1946",
-  "title": "Immigration",
-  "creator": "Encyclopaedia Britannica Films, Inc.",
-  "year": 1946,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/Immigrat1946"
- },
- "midw1": {
-  "id": "MidwestH1952",
-  "title": "Midwest Holiday (Part I)",
-  "creator": "Wilding Picture Productions, Inc.",
-  "year": 1952,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/MidwestH1952"
- },
- "midw2": {
-  "id": "MidwestH1952_2",
-  "title": "Midwest Holiday (Part II)",
-  "creator": "Wilding Picture Productions, Inc.",
-  "year": 1952,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/MidwestH1952_2"
- },
- "colr": {
-  "id": "ColorHar1956",
-  "title": "Color Harmony for Your Home",
-  "creator": "Rippey, Henderson and Bucknum, Inc.",
-  "year": 1956,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/ColorHar1956"
- },
- "once": {
-  "id": "OnceUpon1956",
-  "title": "Once Upon a Honeymoon",
-  "creator": "Fairbanks (Jerry) Productions",
-  "year": 1956,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/OnceUpon1956"
- },
- "cons": {
-  "id": "Consumer1960",
-  "title": "Consumers Want to Know (Part I)",
-  "creator": "Vavin, Inc.",
-  "year": 1960,
-  "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/Consumer1960"
+  "url": "https://archive.org/details/American1958_2",
+  "at": [
+   354.0,
+   510.0
+  ]
  },
  "beef": {
   "id": "BeefRing1960",
@@ -141,7 +78,54 @@
   "creator": "Unknown",
   "year": 1960,
   "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/BeefRing1960"
+  "url": "https://archive.org/details/BeefRing1960",
+  "at": [
+   562.0
+  ]
+ },
+ "colr": {
+  "id": "ColorHar1956",
+  "title": "Color Harmony for Your Home",
+  "creator": "Rippey, Henderson and Bucknum, Inc.",
+  "year": 1956,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/ColorHar1956",
+  "at": [
+   200.0,
+   210.0,
+   660.0,
+   670.0,
+   755.0,
+   760.0,
+   862.0,
+   985.0,
+   1002.0,
+   1015.0,
+   1030.0,
+   1050.0,
+   1052.0,
+   1101.0,
+   1104.0,
+   1112.0,
+   1125.4,
+   1127.9
+  ]
+ },
+ "cons": {
+  "id": "Consumer1960",
+  "title": "Consumers Want to Know (Part I)",
+  "creator": "Vavin, Inc.",
+  "year": 1960,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/Consumer1960",
+  "at": [
+   44.0,
+   154.0,
+   273.0,
+   408.0,
+   760.0,
+   768.0
+  ]
  },
  "dday": {
   "id": "NPC-15746",
@@ -149,7 +133,13 @@
   "creator": "United States. Navy",
   "year": 1944,
   "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/NPC-15746"
+  "url": "https://archive.org/details/NPC-15746",
+  "at": [
+   14.0,
+   88.0,
+   150.0,
+   324.0
+  ]
  },
  "bulg": {
   "id": "ARC-39153",
@@ -157,6 +147,187 @@
   "creator": "United News",
   "year": 1944,
   "license": "公有领域（archive.org 页面标明 Public Domain）",
-  "url": "https://archive.org/details/ARC-39153"
+  "url": "https://archive.org/details/ARC-39153",
+  "at": [
+   352.0,
+   425.0,
+   466.0
+  ]
+ },
+ "dollar": {
+  "id": "dollar_store",
+  "title": "Dollar Store",
+  "creator": null,
+  "year": 1965,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/dollar_store",
+  "at": [
+   32.0,
+   60.0,
+   72.0,
+   84.0,
+   86.0,
+   112.0,
+   130.0,
+   135.0,
+   150.0,
+   154.0,
+   164.0
+  ]
+ },
+ "fork": {
+  "id": "gov.dol.osha.vt01760a",
+  "title": "Forklift pedestrian safety",
+  "creator": "State of Washington",
+  "year": 2003,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/gov.dol.osha.vt01760a",
+  "at": [
+   92.0,
+   188.0,
+   189.0,
+   274.0,
+   278.0,
+   280.0,
+   282.0,
+   284.0,
+   290.0,
+   294.0,
+   350.0,
+   390.0,
+   440.0,
+   448.0,
+   452.0,
+   460.0,
+   474.0,
+   476.0,
+   508.0
+  ]
+ },
+ "immi": {
+  "id": "Immigrat1946",
+  "title": "Immigration",
+  "creator": "Encyclopaedia Britannica Films, Inc.",
+  "year": 1946,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/Immigrat1946",
+  "at": [
+   30.0,
+   248.0,
+   440.0,
+   604.0
+  ]
+ },
+ "subu": {
+  "id": "IntheSub1957",
+  "title": "In the Suburbs",
+  "creator": "On Film, Inc.",
+  "year": 1957,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/IntheSub1957",
+  "at": [
+   594.0,
+   738.0,
+   792.0,
+   811.0
+  ]
+ },
+ "midw1": {
+  "id": "MidwestH1952",
+  "title": "Midwest Holiday (Part I)",
+  "creator": "Wilding Picture Productions, Inc.",
+  "year": 1952,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/MidwestH1952",
+  "at": [
+   119.0,
+   259.0,
+   329.0,
+   406.0,
+   567.0,
+   696.0,
+   708.0,
+   712.0
+  ]
+ },
+ "midw2": {
+  "id": "MidwestH1952_2",
+  "title": "Midwest Holiday (Part II)",
+  "creator": "Wilding Picture Productions, Inc.",
+  "year": 1952,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/MidwestH1952_2",
+  "at": [
+   455.0,
+   457.0
+  ]
+ },
+ "once": {
+  "id": "OnceUpon1956",
+  "title": "Once Upon a Honeymoon",
+  "creator": "Fairbanks (Jerry) Productions",
+  "year": 1956,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/OnceUpon1956",
+  "at": [
+   191.0,
+   427.0,
+   826.0
+  ]
+ },
+ "shopf": {
+  "id": "Shopping1957",
+  "title": "Shopping Can Be Fun: A New Concept in Merchandising",
+  "creator": "Kelley (George H.)",
+  "year": 1957,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/Shopping1957",
+  "at": [
+   46.0,
+   55.0,
+   58.0,
+   66.0,
+   75.0,
+   78.0,
+   124.0,
+   130.0,
+   134.0,
+   136.0,
+   190.0,
+   214.0,
+   226.0,
+   240.0,
+   304.0,
+   320.0,
+   322.0,
+   408.0,
+   792.0,
+   838.0,
+   950.0
+  ]
+ },
+ "carp": {
+  "id": "carpet_thats_miles_above",
+  "title": "Story of Carpet, The",
+  "creator": null,
+  "year": 1960,
+  "license": "公有领域（archive.org 页面标明 Public Domain）",
+  "url": "https://archive.org/details/carpet_thats_miles_above",
+  "at": [
+   126.0,
+   133.0,
+   134.0,
+   136.0,
+   255.0,
+   258.0,
+   260.0,
+   262.0,
+   264.0,
+   306.0,
+   342.0,
+   342.5,
+   343.0,
+   350.0
+  ]
  }
 }
