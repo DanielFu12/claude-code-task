@@ -4,19 +4,20 @@
 # LOWDISK=1：K=24 分 6 组，每组 4 小段渲完就两遍编码成一段成片码流、删掉中间件，最后无损拼接（磁盘不足 2 GB 时用，可断点续跑）
 set -euo pipefail
 cd "$(dirname "$0")"; W=work; mkdir -p deliver $W/seg      # 磁盘不够时把 deliver、work/seg 做成指向 /dev/shm 的软链接
+KP=$W/keep; mkdir -p $KP      # 每渲完一组就在持久磁盘留一份：/dev/shm 会随容器重启清空（2026-12-27 丢过一次整片）
 N=$(python3 -c "import json;print(int(round(json.load(open('$W/timeline.json'))['total']*30)))"); K=${K:-12}; STEP=$(( (N + K - 1) / K )); NAME="一块五的热狗_芒格为什么最爱Costco"
 for O in ${ONLY:-v h}; do
-  [ -n "${FRESH:-}" ] && rm -f work/seg/${O}_*.ok
+  [ -n "${FRESH:-}" ] && rm -f work/seg/${O}_*.ok work/keep/${O}_g*.mp4
   if [ -n "${LOWDISK:-}" ]; then
     L=$([ "$O" = h ] && echo 横版 || echo 竖版); OUT="deliver/${NAME}_$L.mp4"; VB=$(python3 -c "print(int(388000000*8/($N/30)/1000-192))"); : > $W/seg/gl_$O.txt
     for g in $(seq 0 $((K/4-1))); do
-      G=$W/seg/${O}_g$g; echo "file '$PWD/$G.mp4'" >> $W/seg/gl_$O.txt; [ -f $G.ok ] && continue; : > $G.txt
+      G=$W/seg/${O}_g$g; echo "file '$PWD/$G.mp4'" >> $W/seg/gl_$O.txt; [ -f $KP/${O}_g$g.mp4 ] && [ ! -f $G.ok ] && cp $KP/${O}_g$g.mp4 $G.mp4 && touch $G.ok; [ -f $G.ok ] && continue; : > $G.txt
       seq $((g*4)) $((g*4+3)) | xargs -P 4 -I{} bash -c 'O='$O'; k={}; f=work/seg/${O}_$(printf %02d $k); [ -f $f.ok ] || { ORIENT=$O python3 src/film.py work chunk $((k*'$STEP')) $(((k+1)*'$STEP')) $f.mp4 > $f.log 2>&1 && touch $f.ok; }'
       for k in $(seq $((g*4)) $((g*4+3))); do echo "file '$PWD/$W/seg/${O}_$(printf %02d $k).mp4'" >> $G.txt; done
       E="-c:v libx264 -b:v ${VB}k -preset medium -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -x264-params stitchable=1 -passlogfile $G"      # stitchable：各组参数头写成一样，拼接后任何播放器都能连续解码
       ffmpeg -loglevel error -y -f concat -safe 0 -i $G.txt $E -pass 1 -an -f mp4 /dev/null
       ffmpeg -loglevel error -y -f concat -safe 0 -i $G.txt $E -pass 2 -an $G.mp4
-      for k in $(seq $((g*4)) $((g*4+3))); do rm -f $W/seg/${O}_$(printf %02d $k).mp4; done; rm -f $G-0.log $G-0.log.mbtree; touch $G.ok; df -h . | tail -1
+      for k in $(seq $((g*4)) $((g*4+3))); do rm -f $W/seg/${O}_$(printf %02d $k).mp4; done; rm -f $G-0.log $G-0.log.mbtree; touch $G.ok; cp $G.mp4 $KP/tmp.mp4 && mv $KP/tmp.mp4 $KP/${O}_g$g.mp4; echo "$(date +%T) 组 $g"; df -h . | tail -1
     done
     ffmpeg -loglevel error -y -f concat -safe 0 -i $W/seg/gl_$O.txt -i $W/mix.wav -map 0:v -map 1:a -c:v copy -af aresample=192000,alimiter=limit=0.74:attack=2:release=60:level=disabled:latency=1,aresample=48000 -c:a aac -b:a 192k -shortest -movflags +faststart "$OUT"; ls -la "$OUT"; continue
   fi
