@@ -120,8 +120,8 @@ def s_p7(cv, t, t0, t1):
         for u, L_, c in ((u0, ('天气 = 技术', '和客人的习惯'), WHITE), (u1, ('天气一变暖', '冰就会变薄'), PINK)): [label(cv, s, X, P(440, 460) + i * P(92, 100), P(66, 68), c, a * u, 'sans_black') for i, s in enumerate(L_)]
         return
     if t < m5:
-        r3d(cv, t, 'pair'); a = on(t, te + 0.15); title(cv, '有的冰', a, WHITE, P(380, 90) if VERT else 130, P(60, 56))
-        for k_, s, c, ts in (('a', '化得快', PINK, te), ('b', '化得慢', SKY, WT('p7', '有的化得慢') - 0.1)): x, y = pt('pair', k_); label(cv, s, x, y - P(110, 70), P(64, 66), c, on(t, ts), 'sans_black')
+        r3d(cv, t, 'pair'); a = on(t, te + 0.15); title(cv, '有的冰', a if VERT else 0, WHITE, 380, 60)
+        for k_, s, c, ts in (('a', '化得快', PINK, te), ('b', '化得慢', SKY, WT('p7', '有的化得慢') - 0.1)): x, y = pt('pair', k_); label(cv, s, x + P(0, 10), y - 110 if VERT else 156, P(64, 68), c, on(t, ts), 'sans_black')
         return
     shot(cv, t, P('br19_v', 'br19_h'), m5, t1, z=(1.0, 1.07)); low(cv, t, m5 + 0.2, '快一百年了，人们还要过河', '第 19 期的老桥', te=m7 - 0.02, size=P(70, 84)); low(cv, t, m7 + 0.02, '它的冰，化得很慢', col=GOLD)
 

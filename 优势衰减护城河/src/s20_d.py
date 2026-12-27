@@ -183,7 +183,7 @@ def s_v4(cv, t, t0, t1):
     h = 1.7 - 1.1 * ease(lin(t, m6 - 0.3, t1 - 0.4)); 
     if t < m5: deep(cv, t); label(cv, '最后', CX, P(560, 330), P(66, 70), MUTE, on(t, m4), 'sans_black'); z = pop(t, WT('v4', '价钱') - 0.1); big(cv, '别忘了价钱', CX, P(760, 510), P(150, 170), z[1], GOLD, GOLDG, scale=z[0]); return
     ice(cv, t, h); q = pop(t, HIT['price'] - 0.1)
-    tag(cv, '最厚那年的价', P(CX, 1640), P(330, 330), q[1], GOLD, P(66, 60)); label(cv, '你买到的，可能只是', P(CX, 1640), P(470, 480), P(58, 50), WHITE, on(t, m6), 'sans_black'); big(cv, '它的昨天', P(CX, 1640), P(580, 590), P(100, 100), on(t, HIT['yest'] - 0.3), PINK, REDG)
+    tag(cv, '最厚那年的价', P(CX, 1640), P(300, 330), q[1], GOLD, P(66, 60)); label(cv, '你买到的，可能只是', P(CX, 1640), P(410, 480), P(58, 50), WHITE, on(t, m6), 'sans_black'); big(cv, '它的昨天', P(CX, 1640), P(510, 590), P(100, 100), on(t, HIT['yest'] - 0.3), PINK, REDG)
 
 
 def s_v5(cv, t, t0, t1):
