@@ -73,14 +73,15 @@ def s_b6(cv, t, t0, t1):
 
 
 def s_b7(cv, t, t0, t1):
+    # 1958 年 / 今天刚买的：横版标签放在积木右侧，不碰章节栏
     m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11 = M('b7', '二零二五年', '差不多一半', '连大人', '题材年年换', '可是拼法', '一九五八年', '还能拼在', '今天玩得', '长大以后', '今年花下去', '过了很多年')
     if t < m1: shot(cv, t, 'lb_f', t0, m1); low(cv, t, t0 + 0.2, '让下一盒，更好玩', col=GOLD); return
     if t < m3: docs(cv, t, 'lego868', m1, m3, m1 + 0.6, ['八百多种产品', '差不多一半，是新的'], m1 + 0.2, w=P(0.36, 0.40), cx=0.42, cap='乐高集团 2025 年报', bar=False); return
     if t < m5: cut(cv, t, [(m3, 'lg_st3', {}), (m4, 'lg_col', {})], m5); low(cv, t, m3 + 0.02, '连大人，也有专门的玩法', size=P(74, 84), te=m4 - 0.02); low(cv, t, m4 + 0.02, '题材，年年换'); return
     if t < m8:
-        deep(cv, t); a = on(t, m5, 0.3); u0, u1 = xfade(t, m6, 0.4); title(cv, '拼法，六十多年没换', a * u0, GOLD, P(340, 190), P(76, 80)); title(cv, '还能拼在一起', on(t, m7), GOLD, P(340, 190), P(84, 88)); w = P(460, 390); h = w * 0.36; X, Y = CX, P(860, 610); k = ease(lin(t, m7 - 0.35, m7 + 0.10)); ti = WT('b7', '和今天刚买') - 0.1; gap = P(230, 200) * (1 - k) + 0.5
-        q1, q2 = on(t, m5 + 0.15), on(t, ti); brick(cv, X, Y, w, (0.72, 0.60, 0.42), a * q1); label(cv, '1958 年', X, Y + h * 0.5 + P(58, 54), P(56, 58), WHITE, a * on(t, m6 - 0.1), 'sans_black'); brick(cv, X, Y - h - gap, w, (0.84, 0.15, 0.13), a * q2); label(cv, '今天刚买的', X, Y - h - gap - h * 0.5 - P(96, 92), P(56, 58), WHITE, a * q2, 'sans_black')
-        if t > m7: z = lin(t, m7 + 0.08, m7 + 0.7); L = layer(); rect(L, X - w / 2 - 20 - 60 * z, Y - h * 1.5 - 50 - 30 * z, X + w / 2 + 20 + 60 * z, Y + h * 0.5 + 10 + 12 * z, fill=False, w=5, r=26); stroke_layer(cv, L, GOLD, 0.9 * (1 - z), glow=1.0)
+        deep(cv, t); a = on(t, m5, 0.3); u0, u1 = xfade(t, m6, 0.4); title(cv, '拼法，六十多年没换', a * u0, GOLD, P(340, 190), P(76, 80)); title(cv, '还能拼在一起', on(t, m7), GOLD, P(340, 190), P(84, 88)); w = P(460, 390); h = w * 0.36; X, Y = P(CX, CX - 190), P(860, 610); xl = X if VERT else X + w / 2 + 110; al = 'c' if VERT else 'l'; k = ease(lin(t, m7 - 0.35, m7 + 0.10)); ti = WT('b7', '和今天刚买') - 0.1; gap = P(230, 200) * (1 - k) + 0.5
+        q1, q2 = on(t, m5 + 0.15), on(t, ti); brick(cv, X, Y, w, (0.72, 0.60, 0.42), a * q1); label(cv, '1958 年', xl, P(Y + h * 0.5 + 62, Y), P(56, 62), WHITE, a * on(t, m6 - 0.1), 'sans_black', al); brick(cv, X, Y - h - gap, w, (0.84, 0.15, 0.13), a * q2); label(cv, '今天刚买的', xl, Y - h - gap - P(h * 0.5 + 126, 0), P(56, 62), WHITE, a * q2, 'sans_black', al)
+        if t > m7: z = lin(t, m7 + 0.08, m7 + 0.7); L = layer(); rect(L, X - w / 2 - 20 - 60 * z, Y - h * 1.5 - 50 - 14 * z, X + w / 2 + 20 + 60 * z, Y + h * 0.5 + 10 + 10 * z, fill=False, w=5, r=26); stroke_layer(cv, L, GOLD, 0.9 * (1 - z), glow=1.0)
         source(cv, '乐高集团，积木诞生 60 周年文章', a); return
     if t < m10: x = WT('b7', '买给自己的孩子') - 0.1; cut(cv, t, [(m8, 'lb_boy', dict(off=4.0)), (m9, 'fam_bed', {}), (x, 'lb_b', {})], m10); low(cv, t, m8 + 0.05, '今天，玩得高兴的孩子', te=m9 - 0.02); low(cv, t, m9 + 0.02, '长大后，再买给自己', te=x - 0.02); low(cv, t, x + 0.02, '再买给自己的孩子', col=GOLD); return
     grow(cv, t, 1.0 + 5.8 * ease(lin(t, m10, m11 + 1.3))); say(cv, t, m10, ['今年花下去的钱'], WHITE, te=m11 - 0.05); say(cv, t, m11, ['过了很多年', '还在替它干活'])
