@@ -61,7 +61,7 @@ def s_title(cv, t, t0, t1):
 
 def s_p1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('p1', '十九世纪初', '冬天，美国', '会结很厚', '有个商人', '雇人把冰', '裹上锯末', '装上船', '卖到热的')
-    cutlow(cv, t, [(t0, 'lc_field', '一桩老生意', '两百年前'), (m1, 'wagon38', '家里，还没有电冰箱', '十九世纪初'), (m2, 'ic_pond', '波士顿附近的湖', '美国'), (m3, 'ic_rule', '冬天，会结很厚的冰'), (m4, 'tudor_m', '有个商人，叫图德', '弗雷德里克·图德', dict(fit=not VERT, z=(1.02, 1.08))), (m5, 'ic_saw', '锯成大块'), (m5 + 1.15, 'lc_saw', '锯成大块', None, dict(d=-1)), (m6, 'inside71', '裹上锯末，少化一点'), (m7, 'norway', '装上船'), (m8, 'dk_full', '卖到热的地方去', None, dict(col=GOLD))], t1)
+    cutlow(cv, t, [(t0, 'lc_field', '一桩老生意', '两百年前'), (m1, 'wagon38', '家里，还没有电冰箱', '十九世纪初'), (m2, 'ic_pond', '波士顿附近的湖', '美国'), (m3, 'ic_rule', '冬天，会结很厚的冰'), (m4, 'tudor_m', '有个商人，叫图德', '弗雷德里克·图德', dict(fit=not VERT, z=(1.02, 1.08))), (m5, 'ic_saw', '锯成大块'), (m6, 'inside71', '裹上锯末，少化一点'), (m7, 'norway', '装上船'), (m8, 'dk_full', '卖到热的地方去', None, dict(col=GOLD))], t1)
 
 
 def s_p2(cv, t, t0, t1):
@@ -87,7 +87,7 @@ def s_p3(cv, t, t0, t1):
         for (x0, y0, x1, y1), k, s, ts in zip(X, ('ic_pond2', 'dk_side', 'lc_house', 'inside71'), ('要有湖', '要有船', '会让冰少化', '热的地方有冰库'), w): q = on(t, ts); card(cv, x0, y0, x1, y1, DARKC, a, LINE, r=20); panel(cv, k, t, x0, y0, x1, y1, a * q, ts, m5, edge=SKY, r=20); _shade(cv, x0 + 30, y1 - P(110, 96), x1 - 30, y1 - 24, 0.6 * a * q); label(cv, s, (x0 + x1) / 2, y1 - P(66, 58), P(56, 58), WHITE, a * q, 'sans_black')
         return
     if t < m6: shot(cv, t, 'ny_ice', m5, m6, fit=not VERT, z=(1.02, 1.10)); low(cv, t, m5 + 0.15, '人称「冰王」', '图德', col=GOLD); return
-    cut(cv, t, [(m6, 'cc_tram', {}), (m7, 'dk_bow', {})], t1); low(cv, t, m6 + 0.1, '往加尔各答卖冰', te=m7 - 0.02); low(cv, t, m7 + 0.02, '一做，就是几十年', col=GOLD)
+    cut(cv, t, [(m6, 'cc_tram', {}), (m7, 'dk_bow', dict(off=0.55))], t1); low(cv, t, m6 + 0.1, '往加尔各答卖冰', te=m7 - 0.02); low(cv, t, m7 + 0.02, '一做，就是几十年', col=GOLD)
 
 
 def s_p4(cv, t, t0, t1):
@@ -130,7 +130,7 @@ def s_p8(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('p8', '热的地方', '就越有人去', '新东西', '经济学家', '把这叫作', '他在一九四二', '这种竞争', '不是老公司', '而是它们')
     if t < m1: ice(cv, t, 1.7 - 0.5 * lin(t, t0 + 2, m1)); say(cv, t, t0 + 0.3, ['冰越厚，越有人', '想让它化掉']); return
     if t < m3: cutlow(cv, t, [(m1, 'cc_man', '冰，卖得越好'), (m2, 'icemach', '越有人琢磨造冰的机器')], m3); return
-    if t < m4: x = WT('p8', '把旧东西') - 0.1; cut(cv, t, [(m3, 'tv_old', {}), (m3 + 0.9, 'mb_type', {}), (x + 0.3, 'phone_boy', {})], m4); low(cv, t, m3 + 0.05, '新的，把旧的顶下去'); return
+    if t < m4: x = WT('p8', '把旧东西') - 0.1; cut(cv, t, [(m3, 'tv_old', {}), (x + 0.3, 'phone_boy', {})], m4); low(cv, t, m3 + 0.05, '新的，把旧的顶下去'); return
     if t < m6: shot(cv, t, 'schump', m4, m6, fit=not VERT, z=(1.02, 1.08), c0=(0.5, 0.42), gain=P(0.9, 1.0)); low(cv, t, m4 + 0.1, '熊彼特', '经济学家', te=m5 - 0.02); low(cv, t, m5 + 0.05, '创造性破坏', '熊彼特的说法', col=GOLD, size=P(120, 130)); return
     doc(cv, t, 'schum', m6, m7 + 8, m7 + 0.1, w=P(0.80, 0.62), cap='熊彼特《资本主义、社会主义与民主》第七章，1942 年', dur=1.8); q0 = fade(t, WT('p8', '真正要紧') - 0.05, m8 - 0.04, 0.25, 0.2); q1, q2 = on(t, m8), on(t, m9)
     label(cv, '真正要紧的竞争', CX, P(1090, 690), P(58, 66), (0.80, 0.83, 0.88), q0, 'sans_black'); label(cv, '来自新产品、新技术', CX, P(1190, 790), P(76, 88), WHITE, q0 * on(t, WT('p8', '来自新产品') - 0.1), 'sans_black')

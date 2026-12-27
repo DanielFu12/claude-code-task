@@ -30,7 +30,7 @@ def s_m2(cv, t, t0, t1):
 
 def s_m3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('m3', '比不上大英', '它够用了', '打败你的', '再便宜', '方便一大截', '客人的第二', '就追上来了')
-    if t < m1 - 0.9: cut(cv, t, [(t0, 'hs_lib', {}), (WT('m3', '都觉得') - 0.1, 'hs_book', {})], m1 - 0.9); low(cv, t, t0 + 0.3, '论内容'); return
+    if t < m1 - 0.9: shot(cv, t, 'hs_lib', t0, m1 - 0.9); low(cv, t, t0 + 0.3, '论内容'); return
     s0 = m1 - 0.9; deep(cv, t); a = on(t, s0, 0.3); x0, x1, yb, hm = P(110, 470), P(970, 1450), P(1170, 770), P(620, 480); w = (x1 - x0) * 0.36; xa, xb = x0 + (x1 - x0) * 0.22, x0 + (x1 - x0) * 0.70; f = P(1, 1)
     def blk(x, ya, h, c, s, k, fs=P(50, 50)):
         if k <= 0.01: return
