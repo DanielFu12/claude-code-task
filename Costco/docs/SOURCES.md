@@ -230,7 +230,7 @@ Costco 财务数字取自 2026 财年 10-K（截至 2026-08-30，2026-10-07 提�
 - [American Thrift (Part I)](https://archive.org/details/American1962)，Handy (Jam) Organization，1962，公有领域（2 个片段，取自《伯克希尔》一期）
 - [American Thrift (Part II)](https://archive.org/details/American1962_2)，Handy (Jam) Organization，1962，公有领域（3 个片段，取自《伯克希尔》一期）
 - [BYD YUAN PLUS EV ⚡ Un sofisticado SUV compacto eléctrico 🔋 Prueba - Reseña (4K)](https://archive.org/details/youtube-XtSfwrss1e8)，Autosdeprimera，2022，CC BY 3.0（1 个片段，取自《比亚迪》一期）
-- [CR-10 Factory Tour!](https://archive.org/details/youtube-gPKpHBZ5yqY)，Naomi 'SexyCyborg' Wu，2017，CC BY-SA 4.0（2 个片段，取自《比亚迪》一期）
+- [CR-10 Factory Tour!](https://archive.org/details/youtube-gPKpHBZ5yqY)，Naomi 'SexyCyborg' Wu，2017，CC BY-SA 4.0（1 个片段，取自《比亚迪》一期）
 - [City Night - timelapse](https://archive.org/details/pexels-amit-1654216-1920x1080-30fps)，Amit，CC0（1 个片段，取自《比亚迪》一期）
 - [Color Harmony for Your Home](https://archive.org/details/ColorHar1956)，Rippey, Henderson and Bucknum, Inc.，1956，公有领域（archive.org 页面标明 Public Domain）（1 个片段，取自《内布拉斯加家具城》一期）
 - [Corporate Cloud Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/CorporateCloudTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，取自《伯克希尔》一期）
@@ -239,7 +239,7 @@ Costco 财务数字取自 2026 财年 10-K（截至 2026-08-30，2026-10-07 提�
 - [Dollar Store](https://archive.org/details/dollar_store)，作者未注明，1965，公有领域（archive.org 页面标明 Public Domain）（1 个片段，取自《内布拉斯加家具城》一期）
 - [Forklift pedestrian safety](https://archive.org/details/gov.dol.osha.vt01760a)，State of Washington，2003，公有领域（archive.org 页面标明 Public Domain）（5 个片段，取自《内布拉斯加家具城》一期）
 - [Great American Chocolate Factory, The](https://archive.org/details/great_american_chocolate_factory)，作者未注明，公有领域（3 个片段，取自《伯克希尔》一期）
-- [Himo H1 Micro E-Bike- Test Drive at the World's Largest Electronics Market!](https://archive.org/details/youtube-tfUA9wFV86o)，Naomi 'SexyCyborg' Wu，2021，CC BY-SA 4.0（4 个片段，取自《比亚迪》一期）
+- [Himo H1 Micro E-Bike- Test Drive at the World's Largest Electronics Market!](https://archive.org/details/youtube-tfUA9wFV86o)，Naomi 'SexyCyborg' Wu，2021，CC BY-SA 4.0（5 个片段，取自《比亚迪》一期）
 - [How Textile Mills Are Modernizing](https://archive.org/details/HowTexti1948)，Wolff (Raphael G.) Studios，1948，公有领域（5 个片段，取自《伯克希尔》一期）
 - [Midwest Holiday (Part I)](https://archive.org/details/MidwestH1952)，Wilding Picture Productions, Inc.，1952，公有领域（archive.org 页面标明 Public Domain）（1 个片段，取自《内布拉斯加家具城》一期）
 - [Morning Mountain Storm Clouds](https://archive.org/details/MorningMountainStormClouds_Free_Footage)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，取自《伯克希尔》一期）
