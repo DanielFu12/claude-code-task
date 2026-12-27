@@ -86,11 +86,17 @@ def s_b7(cv, t, t0, t1):
     grow(cv, t, 1.0 + 5.8 * ease(lin(t, m10, m11 + 1.3))); say(cv, t, m10, ['今年花下去的钱'], WHITE, te=m11 - 0.05); say(cv, t, m11, ['过了很多年', '还在替它干活'])
 
 
+def cut2(cv, t, s, s2, x, c, ts, tu):
+    if VERT: label(cv, s, x, 420, 72, c, on(t, ts), 'sans_black'); label(cv, s2, x, 512, 50, WHITE, on(t, tu), 'sans_black'); return
+    w1, w2 = text_w(s, 'sans_black', 62), text_w(s2, 'sans_black', 46); x0 = x - (w1 + 24 + w2) / 2      # 横版排成一行，放在冰块上方
+    label(cv, s, x0, 152, 62, c, on(t, ts), 'sans_black', 'l'); label(cv, s2, x0 + w1 + 24, 156, 46, WHITE, on(t, tu), 'sans_black', 'l')
+
+
 def s_b8(cv, t, t0, t1):
     m1, m2, m3, m4 = M('b8', '要是停一年', '补冰的', '加厚的', '大半还在'); b = _r3info('cut_' + _o)['base']
     if t < b: deep(cv, t); label(cv, '第二问，可以这么问', CX, P(470, 250), P(58, 60), SKY, on(t, t0 + 0.05), 'sans_black'); label(cv, '这笔钱', CX, P(640, 390), P(84, 90), WHITE, on(t, WT('b8', '这笔钱') - 0.1), 'sans_black'); big(cv, '要是停一年' if VERT else '要是停一年，会怎么样？', CX, P(770, 520), P(130, 130), on(t, m1), GOLD, GOLDG); None if not VERT else big(cv, '会怎么样？', CX, 940, 130, on(t, WT('b8', '会怎么样') - 0.1), GOLD, GOLDG); return
     r3d(cv, t, 'cut')
-    for k_, s, s2, c, ts, tu in (('a', '补冰的', '一停，马上就化', PINK, m2, WT('b8', '一停，') - 0.1), ('b', '加厚的', '大半还在', GOLD, m3, m4)): x, y = pt('cut', k_); y = P(420, 150); label(cv, s, x, y, P(72, 70), c, on(t, ts), 'sans_black'); label(cv, s2, x, y + P(92, 84), P(50, 50), WHITE, on(t, tu), 'sans_black')
+    for k_, s, s2, c, ts, tu in (('a', '补冰的', '一停，马上就化', PINK, m2, WT('b8', '一停，') - 0.1), ('b', '加厚的', '大半还在', GOLD, m3, m4)): x, y = pt('cut', k_); cut2(cv, t, s, s2, x, c, ts, tu)
 
 
 # ── 第三问 ──

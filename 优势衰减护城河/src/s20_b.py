@@ -82,7 +82,7 @@ def s_m5(cv, t, t0, t1):
 
 def s_m6(cv, t, t0, t1):
     b = _r3info('glow_' + _o)['base']; m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('m6', '最值钱的那', '回到诺基亚', '把手机做得', '省电', '品种又多', '卖到世界', '可是iPhone', '屏幕里面', '能装多少')
-    if t < m2: r3d(cv, t, 'glow') if t >= b else r3d(cv, t, 'glow', at=0.0); say(cv, t, HIT['moved'] - 0.05, ['第三种', '搬走了'], te=m1 - 0.05, y=P(330, 130) if VERT else 120) if VERT else title(cv, '第三种：搬走了', fade(t, HIT['moved'] - 0.05, m1 - 0.05), GOLD, 170, 80); say(cv, t, m1, ['最值钱的那一块', '换了地方']) if VERT else title(cv, '最值钱的那一块，换了地方', on(t, m1), GOLD, 170, 76); return
+    if t < m2: r3d(cv, t, 'glow') if t >= b else r3d(cv, t, 'glow', at=0.0); say(cv, t, HIT['moved'] - 0.05, ['第三种', '搬走了'], te=m1 - 0.05, y=P(330, 130) if VERT else 120) if VERT else title(cv, '第三种：搬走了', fade(t, HIT['moved'] - 0.05, m1 - 0.05), GOLD, 170, 80); say(cv, t, m1, ['最值钱的那一块', '换了地方']) if VERT else title(cv, '最值钱的那一块，换了地方', on(t, m1), GOLD, 884, 68); return
     if t < m7:
         cut(cv, t, [(m2, 'nk_4', {}), (m3, 'nk_hand', {}), (m4, 'nk_dis', {}), (m5, 'nk_evo', {}), (m6, 'port_m', {})], m7)
         for s, ts, te in (('做得结实', m3, m4), ('省电', m4, m5), ('品种又多', m5, m6), ('卖到世界各地', m6, m7)): low(cv, t, ts + 0.02, s, '诺基亚拿手的', te=te - 0.02)
