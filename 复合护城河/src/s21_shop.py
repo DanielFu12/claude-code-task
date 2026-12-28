@@ -20,7 +20,12 @@ def _shopbg(dusk=1):
     PAL = [(0.76, 0.30, 0.24), (0.26, 0.46, 0.66), (0.86, 0.62, 0.22), (0.34, 0.56, 0.38), (0.88, 0.86, 0.80), (0.50, 0.34, 0.54), (0.24, 0.26, 0.32)]
     for j, y in enumerate((292, 384, 476)):
         k.rect(-142, y, 142, y + 9, (0.46, 0.32, 0.20)); x = -136
-        while x < 118: w, h = r.uniform(14, 24), r.uniform(40, 66); k.rect(x, y - h, x + w, y, tuple(np.array(PAL[r.integers(7)]) * .92), 3); x += w + r.uniform(2, 6)
+        while x < 116:                                    # 瓶子、罐头、盒子，三样混着摆
+            kd = r.integers(3); col = tuple(np.array(PAL[r.integers(7)]) * .92); lab = (0.94, 0.92, 0.85)
+            if kd == 0: w, h = 17, r.uniform(44, 54); k.rect(x, y - h, x + w, y, col, 5); k.rect(x + 5, y - h - 14, x + w - 5, y - h + 4, col, 2); k.rect(x + 4, y - h - 18, x + w - 4, y - h - 12, (0.86, 0.80, 0.62), 1); k.rect(x, y - h * .62, x + w, y - h * .28, lab)
+            elif kd == 1: w, h = 22, r.uniform(28, 34); [(k.rect(x, y - h * (j_ + 1) + 1, x + w, y - h * j_, col, 3), k.rect(x, y - h * (j_ + .72), x + w, y - h * (j_ + .34), lab)) for j_ in range(2)]
+            else: w, h = r.uniform(26, 32), r.uniform(46, 62); k.rect(x, y - h, x + w, y, col, 2); k.rect(x + 5, y - h + 8, x + w - 5, y - h + 20, lab)
+            x += w + r.uniform(4, 8)
     for x in (-160, 160): k.rect(x - 6, 160, x + 6, 652, (0.24, 0.20, 0.18))
     for y in (330, 450, 570): k.rect(-455, y, -178, y + 10, (0.42, 0.44, 0.48))
     for x in (-455, -186): k.rect(x, 200, x + 9, 652, (0.42, 0.44, 0.48))
@@ -36,7 +41,7 @@ def _man(k, x, y, c, ph=0.0, carry='', dr=1, walk=1.0, s=1.0):
     """一位客人：头、外套、两条腿；carry = b 包裹 / v 菜 / bv 都拿 / e 鸡蛋"""
     c = COATS[c % len(COATS)] if isinstance(c, int) else c; b = abs(math.sin(ph)) * 5 * walk; Y = y - b; sw = math.sin(ph) * 34 * walk * s
     for q, cc in ((sw, (0.17, 0.19, 0.25)), (-sw, (0.22, 0.24, 0.31))): k.line((x, Y - 128 * s), (x + q, y - 8 * s), 26 * s, cc); k.rect(x + q - 15 * s + 5 * dr, y - 14 * s, x + q + 19 * s + 5 * dr, y, (0.12, 0.12, 0.15), 6 * s)
-    k.rect(x - 41 * s, Y - 268 * s, x + 41 * s, Y - 112 * s, c, 30 * s); k.rect(x - 11 * s, Y - 284 * s, x + 11 * s, Y - 258 * s, (0.90, 0.72, 0.58)); k.circ(x, Y - 306 * s, 32 * s, (0.92, 0.75, 0.61)); k.poly([(x + 34 * s * math.cos(math.radians(g)), Y - 308 * s + 34 * s * math.sin(math.radians(g))) for g in range(180, 361, 15)] + [(x + (14 if dr > 0 else 34) * s, Y - 300 * s), (x - (34 if dr > 0 else 14) * s, Y - 294 * s)], (0.16, 0.13, 0.13))
+    k.rect(x - 41 * s, Y - 268 * s, x + 41 * s, Y - 112 * s, c, 30 * s); k.rect(x - 11 * s, Y - 284 * s, x + 11 * s, Y - 258 * s, (0.90, 0.72, 0.58)); k.circ(x, Y - 306 * s, 32 * s, (0.92, 0.75, 0.61)); k.poly([(x + 34 * s * math.cos(math.radians(g)), Y - 308 * s + 34 * s * math.sin(math.radians(g))) for g in (range(360, 179, -15) if dr < 0 else range(180, 361, 15))] + [(x + 31 * dr * s, Y - 319 * s), (x - 8 * dr * s, Y - 316 * s), (x - 18 * dr * s, Y - 292 * s), (x - 33 * dr * s, Y - 292 * s)], (0.16, 0.13, 0.13)); k.circ(x + 14 * dr * s, Y - 303 * s, 3.4 * s, (0.16, 0.13, 0.13))
     hx, hy = x + 40 * dr * s, Y - 172 * s
     if 'b' in carry: _box(k, x + 34 * dr * s, Y - 146 * s, 84 * s, 66 * s)
     if 'v' in carry: vx = x - 40 * dr * s if 'b' in carry else hx + 8 * dr; r = np.random.default_rng(3); _veg(k, vx, Y - 124 * s, 44 * s, r); k.poly([(vx - 28 * s, Y - 130 * s), (vx + 28 * s, Y - 130 * s), (vx + 23 * s, Y - 70 * s), (vx - 23 * s, Y - 70 * s)], (0.93, 0.93, 0.95)); k.line((vx - 14 * s, Y - 130 * s), (vx, Y - 160 * s), 4 * s, (0.93, 0.93, 0.95)); k.line((vx + 14 * s, Y - 130 * s), (vx, Y - 160 * s), 4 * s, (0.93, 0.93, 0.95))
@@ -70,7 +75,7 @@ def shop(cv, t, a=1.0, boxes=0.0, veg=0.0, stuff=0.0, men=(), sign='老周超市
                 else: k.rect(x0 + 8, Y - 78, x0 + 78, Y - 30, (0.97, 0.95, 0.88), 4); [k.line((x0 + 8, Y - 78 + 16 * q), (x0 + 78, Y - 78 + 16 * q), 1.6, (0.84, 0.81, 0.72)) for q in (1, 2)]
                 k.poly([(x0, Y - 42), (x0 + 87, Y - 42), (x0 + 83, Y + 8), (x0 + 4, Y + 8)], (0.56, 0.38, 0.22)); k.rect(x0 + 4, Y - 26, x0 + 83, Y - 21, (0.44, 0.29, 0.16))
         k.rect(182, y - 82, 456, y, (0.40, 0.28, 0.18), 4)
-    if boss: _man(k, 0, 690, (0.20, 0.46, 0.44), 0, '', 1, 0, .92); k.rect(-104, 520, 104, 652, (0.50, 0.33, 0.20), 6); k.rect(-114, 508, 114, 526, (0.64, 0.45, 0.28), 5)
+    if boss: _man(k, 0, 646, (0.20, 0.46, 0.44), 0, '', 1, 0, .92); k.rect(-104, 520, 104, 652, (0.50, 0.33, 0.20), 6); k.rect(-114, 508, 114, 526, (0.64, 0.45, 0.28), 5)
     for q in men: _man(k, q[0], 742 + (q[7] if len(q) > 7 else 0), q[1], q[2], q[3], q[4], q[5], q[6] if len(q) > 6 else .98)
     s = SHS; w, h = int(2 * _SX * s), int(_SY * s); I = cv2.resize(k.im, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; A = cv2.resize(k.m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255 * a
     x0, y0 = int(SHX - w / 2), int(SHY); xa, xb, yb = max(0, x0), min(W, x0 + w), min(H, y0 + h); I = I[:yb - y0, xa - x0:xb - x0]; A = A[:yb - y0, xa - x0:xb - x0]; reg = cv[y0:yb, xa:xb]

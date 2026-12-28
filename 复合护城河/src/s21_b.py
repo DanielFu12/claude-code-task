@@ -38,7 +38,7 @@ def s_a3(cv, t, t0, t1):
 def s_a4(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('a4', '所以它不用', '货一直便宜', '会员越多', '你看', '又顶了回来')
     if t < m1:
-        shot(cv, t, 'co_self', t0, m1, gain=.30, cap=False); a = on(t, t0, .25); cx, cy, R = P(CX, 560), P(700, 500), P(270, 250); k = ease(lin(t, t0 + .3, t0 + 1.5)); title(cv, 'Costco 的营业利润', a, WHITE, P(330, 170), P(70, 72))
+        shot(cv, t, 'co_cart', t0, m1, gain=.26, cap=False); a = on(t, t0, .25); cx, cy, R = P(CX, 560), P(700, 530), P(270, 245); k = ease(lin(t, t0 + .3, t0 + 1.5)); title(cv, 'Costco 的营业利润', a, WHITE, P(330, 170), P(70, 72))
         for f0, f1, c in ((0, .5 * k, GOLD), (.5 * k, 1, (0.28, 0.32, 0.40))):
             pts = [(cx + R * math.sin(2 * math.pi * (f0 + (f1 - f0) * j / 60)), cy - R * math.cos(2 * math.pi * (f0 + (f1 - f0) * j / 60))) for j in range(61)]; path(cv, pts, c, a, 1.0, P(64, 60), 0.12)
         q = pop(t, WT('a4', '一半') - .1); big(cv, '约一半', *P((cx, cy), (cx, cy)), P(96, 92), q[1], GOLD, GOLDG); label(cv, '来自会费', *P((CX, 1090), (1260, 440)), P(76, 100), WHITE, q[1], 'sans_black'); label(cv, '不用在货上多赚', *P((CX, 1200), (1260, 590)), P(54, 60), MUTE, on(t, m1 - .8), 'sans_black'); source(cv, 'Costco 2026 财年业绩：会费收入与营业利润之比', a); return
@@ -74,7 +74,7 @@ def s_a7(cv, t, t0, t1):
     deep(cv, t, (0.03, 0.06, 0.115)); a = on(t, m6, .25); k = lin(t, m6 + .2, m7 + 1.2); P0 = USPTS; n = int(len(P0) * k); r = P(4.6, 6.0); L = layer()
     usoutline(cv, a)
     for x, y in P0[:n]: X, Y = usxy(x, y); circle(L, (X, Y), r, fill=True)
-    fill(cv, L, GOLD, a); q = pop(t, WT('a7', '三百多家') - .1); num(cv, CX, P(330, 190), '300', '多家店', q[1], P(130, 130)); label(cv, '开起了金融柜台', CX, P(1200, 850), P(66, 60), WHITE, on(t, m7), 'sans_black'); source(cv, '门店位置为示意；数量见西尔斯年报与当年报道', a, y=P(1338, 896))
+    fill(cv, L, GOLD, a); q = pop(t, WT('a7', '三百多家') - .1); num(cv, CX, P(330, 190), '300', '多家店', q[1], P(130, 130)); label(cv, '开起了金融柜台', CX, P(1200, 850), P(66, 60), WHITE, on(t, m7), 'sans_black'); source(cv, '门店位置为示意；数量见《财富》杂志', a, y=P(1338, 896))
 
 
 def s_a8(cv, t, t0, t1):
@@ -166,7 +166,7 @@ def hongbao(cv, x, y, s, a, rot=0.0):
 
 def s_b5(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('b5', '二零一四年', '发红包', '有八百多万人', '那这些红包', '主要是用户', '你发给我')
-    if t < m3: cut(cv, t, [(t0, 'fam_din', {}), (m1, 'fam_din', dict(off=4.5, z=(1.10, 1.18))), (m2, 'phone_boy', {})], m3); low(cv, t, t0 + .1, '再看微信红包', None, te=m1 - .02); low(cv, t, m1 + .05, '微信多了个小功能', '2014 年春节', te=m2 - .02); low(cv, t, m2 + .03, '发红包', '2014 年春节', col=GOLD); return
+    if t < m3: cut(cv, t, [(t0, 'fam_din', {}), (m1, 'fam_din', dict(off=4.0, z=(1.10, 1.18))), (m2, 'phone_boy', {})], m3); low(cv, t, t0 + .1, '再看微信红包', None, te=m1 - .02); low(cv, t, m1 + .05, '微信多了个小功能', '2014 年春节', te=m2 - .02); low(cv, t, m2 + .03, '发红包', '2014 年春节', col=GOLD); return
     if t < m4: deep(cv, t, (0.10, 0.03, 0.035)); a = on(t, m3, .2); rain(cv, t - m3, a); q = pop(t, WT('b5', '八百多万') - .05); _shade(cv, P(120, 480), P(560, 350), P(960, 1440), P(980, 720), .6 * q[1]); label(cv, '除夕到初八，玩红包的人', CX, P(630, 420), P(58, 60), WHITE, q[1], 'sans_black'); num(cv, CX, P(830, 590), '800', '多万', q[1], P(190, 210)); return
     deep(cv, t); a = on(t, m4, .25); label(cv, '红包里的钱，谁出的？', CX, P(320, 180), P(74, 78), WHITE, a * (1 - on(t, m5 - .25, .22)), 'sans_black'); label(cv, '主要是，用户自己', CX, P(320, 180), P(74, 78), GOLD, on(t, m5 + .02), 'sans_black'); C, R = P((540, 830), (960, 560)), P(385, 235); N = 8; Q = [(C[0] + R * P(1, 1.7) * math.cos(-math.pi / 2 + 2 * math.pi * i / N), C[1] + R * math.sin(-math.pi / 2 + 2 * math.pi * i / N)) for i in range(N)]
     for i, (x, y) in enumerate(Q): icon(cv, 'person', x, y, P(120, 120), SKY, a)
@@ -180,7 +180,7 @@ def s_b6(cv, t, t0, t1):
     if t < m1: deep(cv, t); a = on(t, t0, .25); label(cv, '放进去，试试', CX, P(300, 190), P(70, 76), WHITE, a, 'sans_black'); gapwords(cv, t, a, t0 + .2, WT('b6', '“所以”') - .1, '亲友都在微信', '红包发得出去'); return
     if t < m3: cutlow(cv, t, [(m1, 'fam_sil', '亲戚朋友，都在微信里', '因为', dict(col=WHITE)), (WT('b6', '所以红包') - .1, 'ph_silh', '红包，发得出去', '所以', dict(col=GOLD)), (m2, 'emoji', '抢到了钱，想取出来', '因为')], m3); return
     if t < m4: shot(cv, t, 'card_pay', m3, m4); low(cv, t, m3 + .1, '很多人，绑上了银行卡', '所以', col=GOLD, size=P(74, 84)); return
-    if t < m6: cut(cv, t, [(m4, 'wxpay_sz', {}), (m5, 'wx_palm', {})], m6); low(cv, t, m4 + .1, '买东西，也能用它付', '卡绑好了', te=m5 - .02); low(cv, t, m5 + .05, '小店贴出了收款码', '所以', col=GOLD); return
+    if t < m6: cut(cv, t, [(m4, 'ph_cafe', {}), (m5, 'wxpay_sz', {})], m6); low(cv, t, m4 + .1, '买东西，也能用它付', '卡绑好了', te=m5 - .02); low(cv, t, m5 + .05, '小店贴出了收款码', '所以', col=GOLD); return
     deep(cv, t); a = on(t, m6, .25); arch2(cv, t, list(WX4), [t0 - 1] * 3 + [m7 + .5], a, size=P(56, 58), loop=m8 + .3, lsp=.42); label(cv, '到处都能付', CX, P(330, 180), P(74, 78), WHITE, fade(t, m6, m7, .3, .2), 'sans_black'); label(cv, '更离不开微信了', CX, P(330, 180), P(74, 78), GOLD, on(t, m7 + .05), 'sans_black')
 
 
@@ -202,7 +202,7 @@ def s_b8(cv, t, t0, t1):
     if t < m1: r3d(cv, t, 'crowd', at=am(t, [(t0, 30), (m1, 60)])); say(cv, t, t0 + .1, ['人', '没有走']); return
     if t < m2: docs(cv, t, 'tx6', m1, m2, WT('b8', '一个月超过') - .1, ['一个月，用过的账户', '超过 6 亿个'], cap='腾讯 2016 年第四季度及全年业绩公告'); return
     if t < m3: shot(cv, t, 'pay', m2, m3); q = pop(t, WT('b8', '一天超过') - .05); nlab(cv, '2016 年 12 月，日均付钱', q[1]); num(cv, NX, NY, '6', '亿多笔', q[1], NS, anchor='l'); return
-    cutlow(cv, t, [(m3, 'wx_sz', '很多钱，不用取出来了', None, dict() if not VERT else dict()), (w1, 'mk_fruit', '买菜', '直接花掉'), (w2, 'taxi2', '打车', '直接花掉'), (w3, 'shop_phone', '交电费', '直接花掉'), (w4, 'wx_dl', '直接就花掉了', None, dict(col=GOLD))], t1)
+    cutlow(cv, t, [(m3, 'wx_sz', '很多钱，不用取出来了', None, dict() if not VERT else dict()), (w1, 'mk_fruit', '买菜', '直接花掉'), (w2, 'taxi2', '打车', '直接花掉'), (w3, 'shop_phone', '交电费', '直接花掉'), (w4, 'wx_palm', '直接就花掉了', None, dict(col=GOLD))], t1)
 
 
 def s_b9(cv, t, t0, t1):

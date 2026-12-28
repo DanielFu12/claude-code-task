@@ -250,7 +250,7 @@
  "leo_f2": {
   "file": "File:Leonardo da vinci, taccuino forster III, 1490 ca. 02.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_vinci%2C_taccuino_forster_III%2C_1490_ca._02.JPG",
-  "license": "GFDL",
+  "license": "CC BY-SA 4.0",
   "artist": "sailko",
   "desc": "Leonardo da vinci, taccuino forster III, 1490 ca.",
   "site": "Wikimedia Commons"
@@ -258,7 +258,7 @@
  "leo_f3": {
   "file": "File:Leonardo da vinci, taccuino forster III, 1490 ca. 03.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_vinci%2C_taccuino_forster_III%2C_1490_ca._03.JPG",
-  "license": "GFDL",
+  "license": "CC BY-SA 4.0",
   "artist": "sailko",
   "desc": "Leonardo da vinci, taccuino forster III, 1490 ca.",
   "site": "Wikimedia Commons"
@@ -267,7 +267,7 @@
   "file": "File:Leonardo da Vinci - presumed self-portrait - WGA12798.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_presumed_self-portrait_-_WGA12798.jpg",
   "license": "Public domain",
-  "artist": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+  "artist": "Leonardo da Vinci",
   "desc": "",
   "site": "Wikimedia Commons"
  },
@@ -970,6 +970,14 @@
   "license": "CC BY-SA 4.0",
   "artist": "維基小霸王",
   "desc": "English: Cashier counters in a Yonghui Supermarket in Tongzhou, Beijing.",
+  "site": "Wikimedia Commons"
+ },
+ "co84": {
+  "file": "File:Peachtree Street, 1882.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Peachtree_Street,_1882.JPG",
+  "license": "Public domain",
+  "artist": "Unknown author",
+  "desc": "Peachtree Street, Atlanta, 1882",
   "site": "Wikimedia Commons"
  }
 }

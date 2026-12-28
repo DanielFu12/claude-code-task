@@ -104,12 +104,12 @@ _VY = _smooth(np.clip((_fy - P(980, 560)) / P(420, 400), 0, 1))[:, None, None]; 
 _VB = 1 - 0.96 * np.clip((np.arange(H, dtype=np.float32) - P(1290, 885)) / P(130, 80), 0, 1)[:, None, None] ** 0.8      # 字幕那一条压到近黑：走下来、滑下来的人先隐进去，不从字幕后面穿过
 R3DX = {k: 0 for k in ('pva',)}          # 横版默认把石拱往左挪一点，右边留出写字的地方
 def rdx(nm): return 0 if VERT else R3DX.get(nm, -200)
-def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62, dx=None, dy=0):
+def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62, dx=None, dy=0, snap=False):
     """满幅三维镜头；at：固定取第几秒（定格）"""
     k = '%s_%s' % (nm, _o); f_ = _r3info(k)
     if not f_: MISS.add(k); return
     b = f_['base']; n = f_['n']; x = clamp(((t - b) if at is None else at) * FPS, 0, n - 1); i = int(round(x)); f = _r3frame(k, i)
-    if at is not None and f is not None and n > 1:          # 母带按厚度取帧：落在两帧之间就混一下，慢慢变也不跳
+    if at is not None and f is not None and n > 1 and not snap:          # 母带按厚度取帧：落在两帧之间就混一下，慢慢变也不跳
         i = min(int(x), n - 2); q_ = x - i; f = _r3frame(k, i)
         if q_ > 0.02:
             f2 = _r3frame(k, i + 1); f = f if f2 is None else f * (1 - q_) + f2 * q_
@@ -310,7 +310,7 @@ def am(t, pts):
     for (a, x), (b, y) in zip(pts, pts[1:]):
         if t <= b: return (x + (y - x) * (t - a) / max(1e-6, b - a)) / FPS
     return pts[-1][1] / FPS
-def loop3(cv, t, t0, nm='loop', sp=1.0, **kw): r3d(cv, t, nm, at=((t - t0) * sp) % ((_r3info('%s_%s' % (nm, _o)) or dict(n=120))['n'] / FPS), **kw)
+def loop3(cv, t, t0, nm='loop', sp=1.0, **kw): r3d(cv, t, nm, at=((t - t0) * sp) % ((_r3info('%s_%s' % (nm, _o)) or dict(n=120))['n'] / FPS), snap=True, **kw)
 
 
 # ── 二维石头：带花岗岩纹理、写着字的石块。可以散在地上，也可以砌成一座拱 ──
@@ -431,7 +431,7 @@ def _tileimg(k, w, h): return cover(load_img(k), w, h, 1.0)
 
 # ── 美国本土示意图（海岸线取自 land.json，边界线手绘近似） ──
 USB = [(-130, 48.4), (-123.2, 48.3), (-123, 49), (-95.2, 49), (-94.6, 48.7), (-92, 48.3), (-89.6, 48), (-88.4, 48.3), (-84.8, 46.8), (-84.5, 46.4), (-82.5, 45.3), (-82.4, 43), (-83.1, 42.1), (-82.7, 41.7), (-79, 42.7), (-79, 43.3), (-76.8, 43.6), (-75, 45), (-71.5, 45), (-70.3, 46.2), (-69.2, 47.4), (-68.3, 47.3), (-67.8, 45.7), (-67, 44.8), (-60, 44), (-60, 24.3), (-90, 24.3), (-97.1, 25.9), (-99.5, 27.5), (-101.4, 29.8), (-103, 29), (-104.5, 29.6), (-106.5, 31.8), (-108.2, 31.8), (-108.2, 31.3), (-111, 31.3), (-114.8, 32.5), (-117.1, 32.5), (-130, 32.5)]
-def usxy(lon, lat): k = P(16.6, 26.5); return CX + (lon + 96) * k, P(790, 540) - (lat - 38) * k * 1.27
+def usxy(lon, lat): k = P(16.6, 22.0); return CX + (lon + 96) * k, P(790, 562) - (lat - 38) * k * 1.27
 @functools.lru_cache(1)
 def _usmask():
     S = 2; L = np.zeros((H * S, W * S), np.uint8); B = L.copy()

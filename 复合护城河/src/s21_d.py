@@ -18,7 +18,7 @@ def s_d2(cv, t, t0, t1):
     if t < m1: cut(cv, t, [(t0, 'cleanroom', {}), ((t0 + m1) / 2 + .1, 'wafer', {})], m1); low(cv, t, t0 + .2, '自己设计，自己造', '英特尔 · 几十年里'); return
     if t < m2: deep(cv, t); a = on(t, m1, .25); arch2(cv, t, list(IN4), [m1 + .4, mb - .6, mc + .3], a, size=P(58, 62), loop=mc + 1.0, lsp=.5); label(cv, '一圈，越转越顺', CX, P(330, 180), P(74, 78), WHITE, a, 'sans_black'); return
     if t < m5: cut(cv, t, [(m2, 'iphone_mw2', {}), (m3, 'iphone1_b', {}), (m4, 'intel_d1x', dict(z=(1.1, 1.02)))], m5); low(cv, t, m2 + .1, '苹果，看上过它的芯片', '第一代 iPhone 发布前', te=m3 - .02, size=P(74, 84)); low(cv, t, m3 + .05, '出价，比它估的成本还低', '苹果', te=m4 - .02, size=P(74, 84)); low(cv, t, m4 + .05, '没有接', '当时的 CEO 欧德宁', col=PINK); return
-    shot(cv, t, 'wafer', m5, t1, gain=.24, cap=False); a = on(t, m5, .25); label(cv, '几年以后，欧德宁说', CX, P(470, 300), P(54, 56), GOLD, a, 'sans_black'); big(cv, '当初成本估错了，', CX, P(650, 450), P(100, 110), on(t, m6), WHITE); big(cv, '真正的销量，', CX, P(820, 600), P(100, 110), on(t, WT('d2', '而真正的') - .1), WHITE); big(cv, '是所有人预计的 100 倍', CX, P(990, 760), P(88, 116), on(t, m7), GOLD, GOLDG); label(cv, '2013 年《大西洋月刊》访谈（大意）', CX, P(1120, 860), P(34, 32), MUTE, a, 'sans_bold')
+    shot(cv, t, 'wafer', m5, t1, gain=.24, cap=False); a = on(t, m5, .25); label(cv, '几年以后，欧德宁说', CX, P(470, 300), P(54, 56), GOLD, a, 'sans_black'); big(cv, '当初成本估错了，', CX, P(650, 450), P(100, 110), on(t, m6), WHITE); big(cv, '真正的销量，', CX, P(820, 600), P(100, 110), on(t, WT('d2', '而真正的') - .1), WHITE); big(cv, '是所有人预计的 100 倍', CX, P(990, 760), P(88, 116), on(t, m7), GOLD, GOLDG); label(cv, '2013 年《大西洋月刊》访谈（大意）', CX, P(1120, 878), P(34, 32), MUTE, a, 'sans_bold')
 
 
 def s_d3(cv, t, t0, t1):
@@ -35,7 +35,7 @@ def s_d4(cv, t, t0, t1):
     if t < m3: shot(cv, t, 'intel_d1x', m2, m3, gain=.6); q = pop(t, WT('d4', '一百八十八亿') - .3); nlab(cv, '2024 年，英特尔亏损', q[1]); num(cv, NX, NY, '188', '亿美元', q[1], NS, anchor='l', grad=REDG, col=PINK); return
     if t < m5: cut(cv, t, [(m3, 'servers2', {}), (m4, 'cleanroom', dict(gain=.7))], m5); low(cv, t, m3 + .1, '服务器芯片，又好卖了', '2026 年', te=m4 - .02); q = pop(t, WT('d4', '就亏了') - .1); nlab(cv, '造芯片业务，三季度亏损', q[1]); num(cv, NX, NY, '18', '亿多美元', q[1], NS, anchor='l', grad=REDG, col=PINK); return
     if t < m7: deep(cv, t); a = on(t, m5, .25); r_ = t >= m6b - .1; k = on(t, m6b); arch2(cv, t, list(IN4), [t0] * 3, a, size=P(58, 62), loop=m5 - 2, lsp=.45, rev=r_, lcol=RED if r_ else GOLD); label(cv, '原因不止一个', CX, P(330, 180), P(72, 76), WHITE, fade(t, m5, m6 - .3, .3, .2), 'sans_black'); label(cv, '正着转，有多省力', CX, P(330, 180), P(76, 80), GOLD, fade(t, m6 - .05, m6b - .05, .3, .2), 'sans_black'); label(cv, '倒着转，就有多费力', CX, P(330, 180), P(76, 80), PINK, k, 'sans_black'); return
-    docs(cv, t, 'mg_neg', m7, t1, m7 + .6, ['Lollapalooza 效应，', '有好的，也有坏的'], m7 + 1.0, cap='芒格 1995 年演讲《人类误判心理学》（本人修订稿）')
+    docs(cv, t, 'mg_neg', m7, t1, m7 + .6, ['Lollapalooza 效应，', '有好的，也有坏的'], m7 + 1.0, cap='芒格 1996 年演讲《关于现实思维的现实思考》')
 
 
 HO3 = ('自己/拍片', '自己/发行', '自己/开影院')
@@ -54,7 +54,7 @@ def s_d6(cv, t, t0, t1):
     if t < m1: deep(cv, t); way(cv, t, 2, on(t, t0, .25), t0 + .3); return
     if t < m3: r3d(cv, t, 'shift', at=am(t, [(m1, 0), (m3, 14)])); say(cv, t, m1 + .1, ['再结实', '也站在地上'], te=m2 - .02, col=WHITE); say(cv, t, m2 + .05, ['这块地，就是', '客人想要什么']); return
     if t < m5: cut(cv, t, [(m3, 'nk_hand', {}), ((m3 + m4) / 2 + .4, 'nk_mid', {}), (m4, 'iphone_mw3', {})], m5); low(cv, t, m3 + .1, '牌子、工厂、渠道，都在', '诺基亚', te=m4 - .02, size=P(74, 84)); low(cv, t, m4 + .05, '客人想要的，搬到了别处', '诺基亚', col=PINK, size=P(74, 84)); return
-    r3d(cv, t, 'shift', at=am(t, [(m5, 14), (m5 + 1.0, 50), (t1, 149)])); say(cv, t, m5 + .05, ['地一动', '拱再巧也没用'], PINK)
+    r3d(cv, t, 'shift', at=am(t, [(m5, 14), (m5 + 1.0, 50), (t1, 149)]), dx=0, dy=P(0, 60)); say(cv, t, m5 + .05, ['地一动', '拱再巧也没用'], PINK, top=True)
 
 
 # ── 一张图：纸上画方块和线 ──
@@ -151,7 +151,7 @@ def s_q6(cv, t, t0, t1):
 def s_z1(cv, t, t0, t1):
     m1, m2, m3, m4 = M('z1', '西尔斯的石头', 'Costco的石头', '却一块顶着', '顶了四十多年')
     if t < m1: deep(cv, t); a = on(t, t0, .25); B = [(50, 300, 1030, 770), (50, 850, 1030, 1320)] if VERT else [(90, 190, 920, 800), (1000, 190, 1830, 800)]; [panel(cv, k, t, *b, a, t0, m1, edge=c, r=24) for k, b, c in zip(('st_h', 'co_hq'), B, (SKY, GOLD))]; [(_shade(cv, (b[0] + b[2]) / 2 - 220, (b[1] + b[3]) / 2 - 60, (b[0] + b[2]) / 2 + 220, (b[1] + b[3]) / 2 + 60, .6 * a), big(cv, s, (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 110, a, WHITE)) for s, b in zip(('西尔斯', 'Costco'), B)]; return
-    r3d(cv, t, 'pva', at=((t - m1) % 3.0), dy=P(-172, 0)); q1, q2 = on(t, m1 + .1), on(t, m2 + .1)
+    r3d(cv, t, 'pva', at=((t - m1) % 3.0), snap=True, dy=P(-172, 0)); q1, q2 = on(t, m1 + .1), on(t, m2 + .1)
     if VERT: label(cv, '西尔斯：堆在一起', CX, 1350, 70, WHITE, q1, 'sans_black'); label(cv, 'Costco：顶着，四十多年' if t >= m4 else 'Costco：一块顶着一块', CX, 285, 72, GOLD, q2, 'sans_black')
     else: label(cv, '西尔斯：堆在一起', pt('pva', 'pile')[0], 200, 68, WHITE, q1, 'sans_black'); label(cv, 'Costco：顶着，四十多年' if t >= m4 else 'Costco：一块顶着一块', pt('pva', 'arch')[0], 200, 68, GOLD, q2, 'sans_black')
 
@@ -169,7 +169,7 @@ def s_z2(cv, t, t0, t1):
 def s_z3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('z3', '要紧的，不是', '是堆在一起', '一块石头，搬得走', '石头和石头之间', '搬不走', '还是顶在一起')
     if t < m1: loop3(cv, t, t0, 'loop5'); say(cv, t, t0 + .1, ['不止一条', '还不够'], WHITE); return
-    if t < m3: r3d(cv, t, 'pva', at=((t - m1) % 3.0), dy=P(-172, 0)); q1, q2 = pop(t, m2), pop(t, m6); (big(cv, '堆在一起？', CX, 1350, 80, q1[1], WHITE), big(cv, '顶在一起？', CX, 285, 96, q2[1], GOLD, GOLDG)) if VERT else (big(cv, '堆在一起？', pt('pva', 'pile')[0], 200, 96, q1[1], WHITE), big(cv, '顶在一起？', pt('pva', 'arch')[0], 200, 96, q2[1], GOLD, GOLDG)); return
+    if t < m3: r3d(cv, t, 'pva', at=((t - m1) % 3.0), snap=True, dy=P(-172, 0)); q1, q2 = pop(t, m2), pop(t, m6); (big(cv, '堆在一起？', CX, 1350, 80, q1[1], WHITE), big(cv, '顶在一起？', CX, 285, 96, q2[1], GOLD, GOLDG)) if VERT else (big(cv, '堆在一起？', pt('pva', 'pile')[0], 200, 96, q1[1], WHITE), big(cv, '顶在一起？', pt('pva', 'arch')[0], 200, 96, q2[1], GOLD, GOLDG)); return
     if t < m4: r3d(cv, t, 'steal', at=am(t, [(m3, 16), (m3 + 1.9, 70), (m4, 74)])); say(cv, t, m3 + .1, ['一块石头', '搬得走'], WHITE); return
     shot(cv, t, 'sg_jt', m4, t1, z=(1.05, 1.22), c0=(.45, .35)); low(cv, t, m4 + .1, '那股互相顶着的劲', '石头和石头之间', te=m5 - .02); low(cv, t, m5 + .02, '搬不走', '那股互相顶着的劲', col=GOLD)
 

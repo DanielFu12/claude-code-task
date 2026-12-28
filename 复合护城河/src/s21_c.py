@@ -13,7 +13,7 @@ def s_c2(cv, t, t0, t1):
     if m4b <= t < m6: cut(cv, t, [(m4b, 'air_land', {}), (m5, 'cfm2', {})], m6); low(cv, t, m4b + .05, '买飞机，租给航空公司', '借来便宜的钱', te=m5 - .02); low(cv, t, m5 + .1, '飞机上，常装着它的发动机', '通用电气', col=GOLD, size=P(70, 84)); return
     deep(cv, t); a = on(t, m3 if t < m4b else m6, .25)
     if t < m4b: arch2(cv, t, list(GE4), [m3 - 1, m3 + .1, m3 + 1.4, m4 + 1.2], a, size=P(56, 58)); label(cv, '一块，顶着一块', CX, P(330, 180), P(74, 78), WHITE, a, 'sans_black'); return
-    cx, cy, R = P(CX, 960), P(760, 500), P(290, 260); k = ease(lin(t, m7 - .3, m7 + .7)); title(cv, '2007 年，各部门利润', a, WHITE, P(330, 170), P(72, 74))
+    cx, cy, R = P(CX, 960), P(760, 555), P(290, 228); k = ease(lin(t, m7 - .3, m7 + .7)); title(cv, '2007 年，各部门利润', a, WHITE, P(330, 170), P(72, 74))
     for f0, f1, c in ((0, .43 * k, GOLD), (.43 * k, 1, (0.28, 0.32, 0.40))): pts = [(cx + R * math.sin(2 * math.pi * (f0 + (f1 - f0) * j / 60)), cy - R * math.cos(2 * math.pi * (f0 + (f1 - f0) * j / 60))) for j in range(61)]; path(cv, pts, c, a, 1.0, P(66, 60), .12)
     q = pop(t, m7); big(cv, '四成多', cx, cy - 34, P(110, 100), q[1], GOLD, GOLDG); label(cv, '来自金融', cx, cy + P(66, 62), P(56, 54), WHITE, q[1], 'sans_black'); source(cv, '通用电气 2007 年年报：各业务部门利润', a)
 
@@ -24,7 +24,7 @@ def s_c3(cv, t, t0, t1):
     if t < m3: r3d(cv, t, 'key', at=am(t, [(m1, 0), (m2, 40), (m3, 42)]), dx=0, dy=P(0, 100)); say(cv, t, m1 + .1, ['每一块石头', '都靠着同一样东西'], WHITE, te=m2 - .02, top=True); say(cv, t, m2 + .05, ['别人', '一直肯借钱给它'], top=True); return
     if t < WT('c3', '大约一千亿') - .1: docs(cv, t, 'gecp', m3, WT('c3', '大约一千亿') - .1, m3 + .5, None, None, w=P(.70, .80), cx=P(None, .40), cap='通用电气 2008 年报，致股东信'); return
     if t < m4: q = pop(t, WT('c3', '大约一千亿')); shot(cv, t, 'usd_cnt', WT('c3', '大约一千亿') - .1, m4, gain=.7); nlab(cv, '几个月就要还的短期借款', q[1]); num(cv, NX, NY, '1000', '亿美元', q[1], NS, anchor='l', pre='约 '); return
-    deep(cv, t); a = on(t, m4, .25); label(cv, '借新的，还旧的', CX, P(330, 180), P(78, 84), WHITE, a, 'sans_black'); C, R = P((540, 780), (960, 540)), P(300, 270); u = (t - m4) * .35
+    deep(cv, t); a = on(t, m4, .25); label(cv, '借新的，还旧的', CX, P(330, 180), P(78, 84), WHITE, a, 'sans_black'); C, R = P((540, 780), (960, 572)), P(300, 245); u = (t - m4) * .35
     path(cv, [(C[0] + R * math.cos(2 * math.pi * j / 80), C[1] + R * math.sin(2 * math.pi * j / 80)) for j in range(81)], LINE, a, 1.0, 5, .2)
     for i in range(6): th = 2 * math.pi * (i / 6 + u); x, y = C[0] + R * math.cos(th), C[1] + R * math.sin(th); new = math.cos(th) > 0; stamp(cv, '新债' if new else '旧债', x, y, a, (0.20, 0.46, 0.62) if new else (0.42, 0.36, 0.34), P(48, 48))
 

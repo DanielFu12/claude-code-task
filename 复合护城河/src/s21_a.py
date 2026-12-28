@@ -83,15 +83,15 @@ def s_p3(cv, t, t0, t1):
     if t < m2: cut(cv, t, [(t0, 'leo_self', {}), (m1, 'leo_f2', dict(z=(1.02, 1.12)))], m2); low(cv, t, t0 + 0.2, '达·芬奇的笔记'); return
     shot(cv, t, 'leo_f3', m2, t1, gain=0.24, cap=False); a = on(t, m2, 0.25); big(cv, '拱，就是两处软弱，', CX, P(560, 380), P(100, 118), a, WHITE); big(cv, '合成的一股力量。', CX, P(740, 560), P(108, 126), on(t, WT('p3', '合成的') - 0.1), GOLD, GOLDG)
     q = on(t, m2 + 0.5)
-    for i, s in enumerate(('An arch is nothing else than a strength', 'caused by two weaknesses.') if VERT else ('An arch is nothing else than a strength caused by two weaknesses.',)): label(cv, s, CX, P(920, 710) + i * 54, P(42, 46), (0.80, 0.83, 0.88), q, 'corm_med')
-    label(cv, '达·芬奇 · 笔记（英译本）', CX, P(1070, 790), P(34, 34), GOLD, q, 'sans_bold')
+    for i, s in enumerate(('The arch is nothing else than a force', 'originated by two weaknesses.') if VERT else ('The arch is nothing else than a force originated by two weaknesses.',)): label(cv, s, CX, P(920, 710) + i * 54, P(42, 46), (0.80, 0.83, 0.88), q, 'corm_med')
+    label(cv, '达·芬奇笔记，里希特英译本第 779 条', CX, P(1070, 790), P(34, 34), GOLD, q, 'sans_bold')
 
 
 def s_p4(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('p4', '别人就能', '砌成了拱', '上面越重', '石头，还是', '堆在一起')
     if t < m2: r3d(cv, t, 'pile', at=am(t, [(t0, 0), (m1, 14), (m2, 14 + 30 * (m2 - m1) * 0.95)]), dx=P(0, -120)); say(cv, t, t0 + 0.3, ['堆在地上'], te=m1 - 0.02); say(cv, t, m1 + 0.05, ['别人', '一块一块搬走'], PINK); return
-    if t < m4: r3d(cv, t, 'load', at=am(t, [(m2, 0), (m3 - .5, 14), (m3 + .5, 41), (m3 + 1.3, 54), (m3 + 2.2, 82), (m4, 108)])); say(cv, t, m2 + 0.1, ['砌成了拱'], te=m3 - 0.02); say(cv, t, m3 + 0.05, ['上面越重', '挤得越紧']); return
-    r3d(cv, t, 'pva', at=((t - m4) % 3.0)); q1, q2 = pop(t, m5), pop(t, WT('p4', '顶在一起') - .1); m6 = WT('p4', '差别只在于')
+    if t < m4: r3d(cv, t, 'load', at=am(t, [(m2, 0), (m3 - .5, 14), (m3 + .5, 41), (m3 + 1.3, 54), (m3 + 2.2, 82), (m4, 108)])); say(cv, t, m2 + 0.1, ['砌成了拱'], te=m3 - P(.75, .02)); say(cv, t, m3 + P(.55, .05), ['上面越重', '挤得越紧']); return
+    r3d(cv, t, 'pva', at=((t - m4) % 3.0), snap=True); q1, q2 = pop(t, m5), pop(t, WT('p4', '顶在一起') - .1); m6 = WT('p4', '差别只在于')
     if VERT: label(cv, '石头，还是那些石头', CX, 300, 72, WHITE, fade(t, m4, m6, .3, .2), 'sans_black'); xa, ya = pt('pva', 'arch'); _, yp = pt('pva', 'pf'); big(cv, '顶在一起', CX, 440, 100, q2[1], GOLD, GOLDG); big(cv, '堆在一起', CX, 1330, 92, q1[1], WHITE)
     else: label(cv, '石头，还是那些石头', CX, 190, 78, WHITE, fade(t, m4, m6, .3, .2), 'sans_black'); xp, _ = pt('pva', 'pile'); xa, _ = pt('pva', 'arch'); big(cv, '堆在一起', xp, 200, 100, q1[1], WHITE); big(cv, '顶在一起', xa, 200, 100, q2[1], GOLD, GOLDG)
 
@@ -111,7 +111,7 @@ def s_p6(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'munger', t0, m1); low(cv, t, t0 + .25, '查理·芒格', '巴菲特的老搭档'); return
     if t < m3:
         deep(cv, t); a = on(t, m1, .25); label(cv, '芒格说的', CX, P(470, 300), P(54, 54), MUTE, a, 'sans_black'); big(cv, 'Lollapalooza', CX, P(640, 460), P(150, 220), pop(t, WT('p6', 'Lolla') - .1)[1], GOLD, GOLDG); big(cv, '效应', CX, P(810, 650), P(110, 110), pop(t, WT('p6', 'Lolla') - .1)[1], WHITE); label(cv, '大得出奇，好得出奇', CX, P(990, 790), P(62, 62), SKY, on(t, m2 + .5), 'sans_black'); return
-    docs(cv, t, 'mg_big', m3, t1, m4, ['真正巨大的效果，', '要很多因素合在一起'], m4 + .1, cap='芒格 1995 年演讲《人类误判心理学》（本人修订稿）')
+    docs(cv, t, 'mg_big', m3, t1, m4, ['真正巨大的效果，', '要很多因素合在一起'], m4 + .1, cap='芒格 1996 年演讲《关于现实思维的现实思考》')
 
 
 def s_p7(cv, t, t0, t1):
@@ -160,5 +160,5 @@ def s_p11(cv, t, t0, t1):
 
 def s_p12(cv, t, t0, t1):
     m1, m2, m3 = M('p12', '还要看', '怎么看', '问三个问题')
-    if t < m2: r3d(cv, t, 'pva', at=((t - t0) % 3.0)); y = P(300, 190); label(cv, '光数有几块，不够', CX, y, P(78, 82), WHITE, fade(t, t0, m1, .3, .2), 'sans_black'); label(cv, '要看有没有顶在一起', CX, y, P(78, 82), GOLD, on(t, m1 + .05), 'sans_black'); return
+    if t < m2: r3d(cv, t, 'pva', at=((t - t0) % 3.0), snap=True); y = P(300, 190); label(cv, '光数有几块，不够', CX, y, P(78, 82), WHITE, fade(t, t0, m1, .3, .2), 'sans_black'); label(cv, '要看有没有顶在一起', CX, y, P(78, 82), GOLD, on(t, m1 + .05), 'sans_black'); return
     deep(cv, t); three(cv, t, on(t, m2, .3), [on(t, m3 + .1 + .35 * i) for i in range(3)], title_='三个问题', size=P(56, 62))
