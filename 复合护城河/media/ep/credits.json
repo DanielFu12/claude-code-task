@@ -1,0 +1,107 @@
+{
+ "ep01": {
+  "file": "File:Maotai - Kweichow Moutai Distillery China, Flasche (1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Maotai_-_Kweichow_Moutai_Distillery_China%2C_Flasche_%281%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Jula2812",
+  "date": "",
+  "key": "moutai_bottle"
+ },
+ "ep02": {
+  "file": "File:Building a Great Solar Wall in China (153759 - 2 20241208 lrg).jpg",
+  "page": "https://earthobservatory.nasa.gov/images/153759",
+  "license": "Public domain",
+  "artist": "NASA Earth Observatory",
+  "key": "solar_wall"
+ },
+ "ep03": {
+  "file": "File:Wikimedia racks ULSFO 2013 06 20 06 servers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_racks_ULSFO_2013_06_20_06_servers.jpg",
+  "license": "CC BY-SA 3.0",
+  "artist": "Mutante",
+  "date": "",
+  "key": "servers"
+ },
+ "ep04": {
+  "file": "File:SZ Shenzhen Futian Hongling Middle Road shop Chinese Lanzhou Beef Noodle Restaurant March 2025 R12S 13.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SZ_Shenzhen_Futian_Hongling_Middle_Road_shop_Chinese_Lanzhou_Beef_Noodle_Restaurant_March_2025_R12S_13.jpg",
+  "license": "CC0",
+  "artist": "AIOLIAN 2025",
+  "date": "",
+  "key": "noodle"
+ },
+ "ep05": {
+  "file": "File:COCA-COLA CAN & PEPSI-COLA CAN CHINESE VERSION.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:COCA-COLA_CAN_%26_PEPSI-COLA_CAN_CHINESE_VERSION.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Dinkun Chen",
+  "date": "",
+  "key": "coke_pepsi"
+ },
+ "ep06": {
+  "file": "File:Ofo, Youon, and Bluegogo rental bicycles in Beijing (1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ofo%2C_Youon%2C_and_Bluegogo_rental_bicycles_in_Beijing_%281%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Hippietrail",
+  "date": "",
+  "key": "bikes3"
+ },
+ "ep07": {
+  "file": "File:Silicon wafer close view.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Silicon_wafer_close_view.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Le hollandais volant",
+  "date": "",
+  "key": "wafer"
+ },
+ "ep08": {
+  "title": "(11-6-2026 Henrietta) BNSF 8160 & CP 7037 Leading a Intermodal West to Kansas City.jpg",
+  "author": "Iw054",
+  "date": "2026-11-06 13:16:52",
+  "artist": "Iw054",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:(11-6-2026_Henrietta)_BNSF_8160_&_CP_7037_Leading_a_Intermodal_West_to_Kansas_City.jpg",
+  "key": "bn_b"
+ },
+ "ep09": {
+  "file": "File:20240427 Changge Toll Gate of G4 Expressway.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20240427_Changge_Toll_Gate_of_G4_Expressway.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Windmemories",
+  "date": "",
+  "key": "toll2"
+ },
+ "ep10": {
+  "file": "File:Mærsk Mc-Kinney Møller passing Port Said in the Suez Canal on its maiden voyage.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%A6rsk_Mc-Kinney_M%C3%B8ller_passing_Port_Said_in_the_Suez_Canal_on_its_maiden_voyage.jpg",
+  "license": "CC BY-SA 2.0",
+  "artist": "Maersk Line",
+  "date": "",
+  "key": "ship2"
+ },
+ "ep11": {
+  "file": "File:Oil pumpjack in the Permian Basin.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oil_pumpjack_in_the_Permian_Basin.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Quintin Soloviev",
+  "date": "",
+  "key": "pump1"
+ },
+ "ep12": {
+  "file": "File:Kodacolor VR closeup.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kodacolor_VR_closeup.jpg",
+  "license": "CC0",
+  "artist": "SpectrumPioneer",
+  "date": "",
+  "key": "kodak_film"
+ },
+ "ep14": {
+  "file": "File:Go -- 2021 -- 6746.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Go_--_2021_--_6746.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "XRay",
+  "desc": "Deutsch: Spiel „ Go “ mit Spielsteinen English: Go (game) with game pieces",
+  "site": "Wikimedia Commons",
+  "key": "go_b1"
+ }
+}
