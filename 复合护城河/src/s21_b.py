@@ -146,9 +146,9 @@ def wood(cv, a, cx, yb, r, sag=0.0, broke=0.0):
 def s_b4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('b4', '不到一年', '可是会员每多', '到二零一八', '七月底', '借来五百万', '又撑了', '二零一九')
     if t < m2: cut(cv, t, [(t0, 'hw_nite', {}), (m1, 'cin_aud', dict(off=5.0))], m2); low(cv, t, t0 + .1, '人，真的来了', 'MoviePass', te=m1 - .02); q = pop(t, WT('b4', '三百万') - .1); nlab(cv, '不到一年，会员', q[1]); num(cv, NX, NY, '300', '万人', q[1], NS, anchor='l', pre='约 '); return
-    if t < m3: r3d(cv, t, 'bend', at=am(t, [(m2, 0), (m3, 84)])); say(cv, t, m2 + .1, ['会员每多一个', '担子就重一分'], PINK); return
+    if t < m3: r3d(cv, t, 'bend', at=am(t, [(m2, 0), (m3, 84)]), clr=P((450, 580), (100, 170)), snap=True); say(cv, t, m2 + .1, ['会员每多一个', '担子就重一分'], PINK); return
     if t < m4: shot(cv, t, 'usd_mac', m3, m4); q = pop(t, WT('b4', '大约四千万') - .1); nlab(cv, '2018 年 5 月，一个月烧掉', q[1]); num(cv, NX, NY, '4000', '万美元', q[1], NS, anchor='l', grad=REDG, col=PINK, pre='约 '); return
-    if t < m6: r3d(cv, t, 'bend', at=am(t, [(m4, 84), (m4 + .8, 100), (m4 + 2.4, 173)])); say(cv, t, m4 + .1, ['7 月底', '钱用光了'], PINK, te=m5 - .02); say(cv, t, m5 + .05, ['借来 500 万美元', '才重新开门'], WHITE); return
+    if t < m6: r3d(cv, t, 'bend', at=am(t, [(m4, 84), (m4 + .8, 100), (m4 + 2.4, 173)]), clr=P((450, 580), (100, 170)), snap=True); say(cv, t, m4 + .1, ['7 月底', '钱用光了'], PINK, te=m5 - .02); say(cv, t, m5 + .05, ['借来 500 万美元', '才重新开门'], WHITE); return
     cut(cv, t, [(m6, 'cin_b', dict(gain=.8)), (m7, 'cin_a', dict(gain=.8))], t1); low(cv, t, m6 + .1, '又撑了一年多', 'MoviePass', te=m7 - .02); low(cv, t, m7 + .05, '这门生意，停了', '2019 年 9 月', col=PINK)
 
 
@@ -208,7 +208,7 @@ def s_b8(cv, t, t0, t1):
 def s_b9(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('b9', '另一个，每多', '所以第二问', '补贴停了', '客人越来越多', '还是越来越省力')
     if t < m2:
-        if t < m1: r3d(cv, t, 'bend', at=am(t, [(t0, 10), (m1, 92)])); say(cv, t, t0 + .1, ['每多一位客人', '多一份负担'], PINK)
+        if t < m1: r3d(cv, t, 'bend', at=am(t, [(t0, 10), (m1, 92)]), clr=P((450, 580), (100, 170)), snap=True); say(cv, t, t0 + .1, ['每多一位客人', '多一份负担'], PINK)
         else: r3d(cv, t, 'crowd2', at=am(t, [(m1, 40), (m2, 260)])); say(cv, t, m1 + .1, ['每多一位客人', '多一份力气'])
         return
     deep(cv, t); a = on(t, m2, .25); two(cv, t, a, [('redeem', '补贴停了，客人还来不来？', m3), ('fitness_center', '人越多，更吃力还是更省力？', m4)], hd='第二问，看两件事', size=P(56, 62))

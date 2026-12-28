@@ -3,7 +3,7 @@ python3 src/video.py WORK still t1 t2 ...    → WORK/still_<t>.png（横版：O
 python3 src/video.py WORK chunk f0 f1 out.mp4 → 渲染 [f0,f1) 帧
 python3 src/video.py WORK audit t0 t1 step out.json → 记录版面，供 layout_audit.py 找重叠
 本期画面做法：实拍与动画约各一半；实拍满幅（竖版在中段用接近原始清晰度的画幅，上下接同一画面的虚化）；
-字幕白字黑描边、无底条；大字和数字统一思源黑体特粗；母题是“一块冰”：冰的厚度 = 你和客人第二选择之间的差距，刻度尺看它变厚变薄，电表 = 养着它的花费（三维镜头 src3d/shots20.py → WORK/r3/）。
+字幕白字黑描边、无底条；大字和数字统一思源黑体特粗；母题是“一座石拱”：一条优势 = 一块石头，堆着是乱石，互相顶住才成拱（三维镜头 src3d/shots21.py → WORK/r3/）。
 画面顶部全程有章节栏（chapter_bar）：九段短名，当前段金色，段下细条随时间填满。
 """
 import os, sys, json, math, subprocess, functools

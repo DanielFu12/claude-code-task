@@ -104,19 +104,32 @@ _VY = _smooth(np.clip((_fy - P(980, 560)) / P(420, 400), 0, 1))[:, None, None]; 
 _VB = 1 - 0.96 * np.clip((np.arange(H, dtype=np.float32) - P(1290, 885)) / P(130, 80), 0, 1)[:, None, None] ** 0.8      # 字幕那一条压到近黑：走下来、滑下来的人先隐进去，不从字幕后面穿过
 R3DX = {k: 0 for k in ('pva',)}          # 横版默认把石拱往左挪一点，右边留出写字的地方
 def rdx(nm): return 0 if VERT else R3DX.get(nm, -200)
-def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62, dx=None, dy=0, snap=False):
+_DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+@functools.lru_cache(2)
+def _flow(k, i):
+    a, b = [cv2.cvtColor((np.clip(cv2.resize(_r3frame(k, j), (W // 2, H // 2), interpolation=cv2.INTER_AREA), 0, 1) ** 0.6 * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY) for j in (i, i + 1)]
+    return [cv2.resize(_DIS.calc(x, y, None), (W, H)) * 2 for x, y in ((a, b), (b, a))]
+def _between(k, i, a, b, q):
+    f, g = _flow(k, i); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); R = lambda im, fl, m: cv2.remap(im, xx - m * fl[..., 0], yy - m * fl[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return R(a, f, q) * (1 - q) + R(b, g, 1 - q) * q
+AML = {}
+if os.environ.get('AMLOG'): import atexit; atexit.register(lambda: print('\n'.join('%s %.2f @%.1f' % (k[0], k[1], v) for k, v in sorted(AML.items()))))
+def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62, dx=None, dy=0, snap=False, clr=None):
     """满幅三维镜头；at：固定取第几秒（定格）"""
     k = '%s_%s' % (nm, _o); f_ = _r3info(k)
     if not f_: MISS.add(k); return
     b = f_['base']; n = f_['n']; x = clamp(((t - b) if at is None else at) * FPS, 0, n - 1); i = int(round(x)); f = _r3frame(k, i)
-    if at is not None and f is not None and n > 1 and not snap:          # 母带按厚度取帧：落在两帧之间就混一下，慢慢变也不跳
+    if os.environ.get('AMLOG') and at is not None: AML.setdefault((nm, round(getattr(at, 'r', 1), 2)), round(t, 1))
+    if at is not None and f is not None and n > 1 and not snap and getattr(at, 'r', 1) < 0.95:   # 放慢时，两帧之间按运动方向补位（直接叠加会成双影）；接近原速就取整帧
         i = min(int(x), n - 2); q_ = x - i; f = _r3frame(k, i)
         if q_ > 0.02:
-            f2 = _r3frame(k, i + 1); f = f if f2 is None else f * (1 - q_) + f2 * q_
+            f2 = _r3frame(k, i + 1); f = f if f2 is None else _between(k, i, f, f2, q_)
     if f is None: return
     u = clamp((t - (b if n > 1 else 0)) / max(1, n / FPS)) if n > 1 else 0; zz = z[0] + (z[1] - z[0]) * u
     d_ = rdx(nm) if dx is None else dx
     if zz > 1.001 or d_ or dy: f = cv2.warpAffine(f, np.float32([[zz, 0, CX * (1 - zz) + d_], [0, zz, H * 0.42 * (1 - zz) + dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    if clr:                                                      # 标题区清空：上面那一条换成同一行的底色，掉下来的小球从标题下方才出现
+        m_ = np.clip((clr[1] - np.arange(H, dtype=np.float32)) / (clr[1] - clr[0]), 0, 1)[:, None, None]; f = f * (1 - m_) + np.median(f, axis=1, keepdims=True) * m_
     cv[:] = f * gain * (1 - shade * _VY) * (1 - P(0.40, 0.93) * _VT)
     cv *= _VB
 
@@ -304,12 +317,13 @@ def nlab(cv, s, a):
     x, y = P(56, 96), P(1186, 744) - P(130, 136); _shade(cv, x - 40, y - 50, x + max(P(620, 700), text_w(s, 'sans_black', P(46, 48)) + 40), y + P(220, 230), 0.52 * a); label(cv, s, x - 12, y, P(46, 48), WHITE, a, 'sans_black', 'l')
 
 
+class At(float): r = 1.0          # 带着放慢的倍数：1 = 原速
 def am(t, pts):
     """旁白时刻 → 母带秒：pts=[(片中时刻, 母带第几帧)]，分段线性"""
-    if t <= pts[0][0]: return pts[0][1] / FPS
+    if t <= pts[0][0]: return At(pts[0][1] / FPS)
     for (a, x), (b, y) in zip(pts, pts[1:]):
-        if t <= b: return (x + (y - x) * (t - a) / max(1e-6, b - a)) / FPS
-    return pts[-1][1] / FPS
+        if t <= b: q = At((x + (y - x) * (t - a) / max(1e-6, b - a)) / FPS); q.r = (y - x) / max(1e-6, b - a) / FPS; return q
+    return At(pts[-1][1] / FPS)
 def loop3(cv, t, t0, nm='loop', sp=1.0, **kw): r3d(cv, t, nm, at=((t - t0) * sp) % ((_r3info('%s_%s' % (nm, _o)) or dict(n=120))['n'] / FPS), snap=True, **kw)
 
 
