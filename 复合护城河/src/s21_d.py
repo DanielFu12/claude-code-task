@@ -161,7 +161,7 @@ def s_z2(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'sg_1', t0, m1); low(cv, t, t0 + .15, '为什么不止一条？', '最坚固的护城河', col=GOLD); return
     if t < m2: r3d(cv, t, 'steal', at=am(t, [(m1, 60), (m2, 118)])); say(cv, t, m1 + .1, ['只有一条', '学会这一样就够了'], WHITE); return
     if t < m4: loop3(cv, t, m2); say(cv, t, m2 + .1, ['几条互相顶着', '每一样都得做对']); return
-    if t < m6: r3d(cv, t, 'crowd', at=am(t, [(m4, 0), (m6, 149)])); say(cv, t, m4 + .1, ['每多来一位客人', '多压一份重量'], WHITE, te=m5 - .02); say(cv, t, m5 + .05, ['石头反而', '挤得更紧']); return
+    if t < m6: r3d(cv, t, 'crowd2', at=am(t, [(m4, 0), (m6, 298)])); say(cv, t, m4 + .1, ['每多来一位客人', '多压一份重量'], WHITE, te=m5 - .02); say(cv, t, m5 + .05, ['石头反而', '挤得更紧']); return
     if t < m9: cut(cv, t, [(m6, 'sg_12', {}), (m7, 'co_tus', {}), (m8, 'sg_fr', dict(z=(1.02, 1.1)))], m9); low(cv, t, m6 + .1, '不是守着，等别人来攻', None, te=m7 - .02); low(cv, t, m7 + .05, '一边做生意', None, te=m8 - .02); low(cv, t, m8 + .03, '一边变得更结实', col=GOLD); return
     shot(cv, t, 'mun_3', m9, t1, gain=.8); low(cv, t, m9 + .1, '大得出奇，就是这么来的', '查理·芒格', col=GOLD, size=P(74, 84))
 

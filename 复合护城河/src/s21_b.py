@@ -199,7 +199,7 @@ def s_b7(cv, t, t0, t1):
 
 def s_b8(cv, t, t0, t1):
     m1, m2, m3, m4, w1, w2, w3, w4 = M('b8', '那一年十二月', '付钱的次数', '因为到了', '很多钱', '买菜', '打车', '交电费', '直接就花')
-    if t < m1: r3d(cv, t, 'crowd', at=am(t, [(t0, 30), (m1, 60)])); say(cv, t, t0 + .1, ['人', '没有走']); return
+    if t < m1: r3d(cv, t, 'crowd2', at=am(t, [(t0, 60), (m1, 120)])); say(cv, t, t0 + .1, ['人', '没有走']); return
     if t < m2: docs(cv, t, 'tx6', m1, m2, WT('b8', '一个月超过') - .1, ['一个月，用过的账户', '超过 6 亿个'], cap='腾讯 2016 年第四季度及全年业绩公告'); return
     if t < m3: shot(cv, t, 'pay', m2, m3); q = pop(t, WT('b8', '一天超过') - .05); nlab(cv, '2016 年 12 月，日均付钱', q[1]); num(cv, NX, NY, '6', '亿多笔', q[1], NS, anchor='l'); return
     cutlow(cv, t, [(m3, 'wx_sz', '很多钱，不用取出来了', None, dict() if not VERT else dict()), (w1, 'mk_fruit', '买菜', '直接花掉'), (w2, 'taxi2', '打车', '直接花掉'), (w3, 'shop_phone', '交电费', '直接花掉'), (w4, 'wx_palm', '直接就花掉了', None, dict(col=GOLD))], t1)
@@ -209,6 +209,6 @@ def s_b9(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('b9', '另一个，每多', '所以第二问', '补贴停了', '客人越来越多', '还是越来越省力')
     if t < m2:
         if t < m1: r3d(cv, t, 'bend', at=am(t, [(t0, 10), (m1, 92)])); say(cv, t, t0 + .1, ['每多一位客人', '多一份负担'], PINK)
-        else: r3d(cv, t, 'crowd', at=am(t, [(m1, 20), (m2, 130)])); say(cv, t, m1 + .1, ['每多一位客人', '多一份力气'])
+        else: r3d(cv, t, 'crowd2', at=am(t, [(m1, 40), (m2, 260)])); say(cv, t, m1 + .1, ['每多一位客人', '多一份力气'])
         return
     deep(cv, t); a = on(t, m2, .25); two(cv, t, a, [('redeem', '补贴停了，客人还来不来？', m3), ('fitness_center', '人越多，更吃力还是更省力？', m4)], hd='第二问，看两件事', size=P(56, 62))
