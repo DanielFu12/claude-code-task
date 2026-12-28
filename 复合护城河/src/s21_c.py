@@ -169,10 +169,12 @@ def s_g6(cv, t, t0, t1):
     if t < m2: deep(cv, t); a = on(t, m1, .25); q = WT('g6', '是快递') - .1; arch2(cv, t, list(SH4), [m1 - 1] * 4, a, size=P(54, 56), hot=0, hotk=1.6 * on(t, q), lcol=RED if t > q else GOLD); label(cv, '最怕丢的，是快递', CX, P(330, 180), P(74, 78), PINK, on(t, q), 'sans_black'); return
     if t < m3: deep(cv, t); a = on(t, m2, .25); lockers(cv, t, a, m2); hd(cv, t, [(m2 + .15, '哪天，装了一排快递柜？', PINK)], m3); return
     if t < m5:
-        deep(cv, t); a = on(t, m3, .25); x0, y0, x1, y1, s = phone(cv, P(CX, 700), P(790, 520), P(900, 780), a); w = x1 - x0; ink(cv, '老周买菜群', (x0 + x1) / 2, y0 + 92 * s, int(40 * s * 1.0 + 4), a, anchor='c'); msgs = [('老周', '今天到了：上海青、', '老豆腐、土鸡蛋', m4 - .4), ('3 栋李姐', '给我留两把青菜', '', m4 + .7), ('5 栋小陈', '下班来拿，谢谢！', '', m4 + 1.5)]; y = y0 + 170 * s
+        deep(cv, t); a = on(t, m3, .25); x0, y0, x1, y1, s = phone(cv, P(CX, 700), P(880, 530), P(930, 820), a, (0.90, 0.91, 0.93)); w = x1 - x0; ink(cv, '老周买菜群', (x0 + x1) / 2, y0 + 92 * s, int(40 * s * 1.0 + 4), a, anchor='c'); msgs = [('老周', '今天到了：上海青、', '老豆腐、土鸡蛋', m4 - 1.0), ('3 栋李姐', '给我留两把青菜', '', m4 - .1), ('5 栋小陈', '下班来拿，谢谢！', '', m4 + .55)]; y = y0 + 158 * s
+        for j, nm in enumerate(('3 栋李姐', '5 栋小陈', '2 栋王叔')): ink(cv, nm + ' 加入群聊', (x0 + x1) / 2, y + j * 46 * s, max(24, int(28 * s)), a * on(t, m3 + .5 + .55 * j, .25), (0.55, 0.58, 0.64), anchor='c')
+        y += 150 * s
         for nm, l1, l2, ts in msgs:
-            k = on(t, ts, .25); h = (150 if l2 else 104) * s; fs = max(24, int(33 * s)); ink(cv, nm, x0 + 30 * s, y, max(24, int(25 * s)), a * k, (0.45, 0.48, 0.54)); box(cv, x0 + 24 * s, y + 24 * s, x1 - 30 * s, y + 24 * s + h, (1, 1, 1), a * k, 16 * s); ink(cv, l1, x0 + 46 * s, y + 24 * s + 50 * s, fs, a * k); l2 and ink(cv, l2, x0 + 46 * s, y + 24 * s + 102 * s, fs, a * k); y += h + 84 * s
-        if VERT: label(cv, '早早，拉了个群', CX, 270, 76, WHITE, a, 'sans_black')
+            k = on(t, ts, .25); h = (150 if l2 else 104) * s; fs = max(24, int(41 * s)); ink(cv, nm, x0 + 30 * s, y, max(24, int(28 * s)), a * k, (0.45, 0.48, 0.54)); box(cv, x0 + 24 * s, y + 24 * s, x1 - 30 * s, y + 24 * s + h, (1, 1, 1), a * k, 16 * s); ink(cv, l1, x0 + 46 * s, y + 24 * s + 50 * s, fs, a * k); l2 and ink(cv, l2, x0 + 46 * s, y + 24 * s + 102 * s, fs, a * k); y += h + 84 * s
+        if VERT: label(cv, '早早，拉了个群', CX, 330, 76, WHITE, a, 'sans_black')
         else: label(cv, '早早，拉了个群', 1340, 430, 86, WHITE, a, 'sans_black'); label(cv, '每天说一声，到了什么菜', 1340, 570, 56, GOLD, on(t, m4), 'sans_black')
         return
     deep(cv, t); shop(cv, t, on(t, m5, .25), boxes=0, veg=1, men=walkers(t, [(m6 - 1.7, 760, 300, 3, '', .5, 1, 'v'), (m6 - 1.1, -760, 200, 0, '', .5, -1, 'v'), (m6 - .3, 760, 380, 6, '', .4, 1, 'v'), (m6 + .5, -760, 260, 7, '', .6, 1, 'v')])); hd(cv, t, [(m5 + .1, '就算没有快递', WHITE), (m6 + .05, '也有人，专门为了菜来', GOLD)], t1)

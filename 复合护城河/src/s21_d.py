@@ -118,14 +118,14 @@ def s_q3(cv, t, t0, t1):
 def s_q4(cv, t, t0, t1):
     m1, m2, m3, m4 = M('q4', '哪一个方块没了', '整张图', '它是一个', '备好后手'); paper(cv, t, 1.0); qstep(cv, 3, '找要害', on(t, t0, .25)); k = ease(lin(t, m1 + .4, m1 + 1.0)); br = lin(t, m2, m2 + .6); q = on(t, m3 - .1)
     for i, (x, y) in enumerate(QB): pbox(cv, x, y, QN[i], 1.0, 1 - k if i == 1 else 1.0, dim=0 if i == 1 else .6 * br)
-    if k > .01: x, y = QB[1]; L = layer(); w, h = P(270, 300) / 2, P(130, 120) / 2; d = 22; [line(L, (x - w + j * d * 2, y - h), (x - w + j * d * 2 + d, y - h), 5) or line(L, (x - w + j * d * 2, y + h), (x - w + j * d * 2 + d, y + h), 5) for j in range(int(w / d))]; fill(cv, L, (0.74, 0.18, 0.12), k); label(cv, '？', x, y, 80, (0.74, 0.18, 0.12), k, 'sans_black', shadow=0)
+    if k > .01: x, y = QB[1]; L = layer(); w, h = P(270, 300) / 2, P(130, 120) / 2; d = 2 * w / 13; [line(L, (x - w + j * d * 2, y - h), (x - w + j * d * 2 + d, y - h), 5) or line(L, (x - w + j * d * 2, y + h), (x - w + j * d * 2 + d, y + h), 5) for j in range(7)]; [line(L, (x + sx * w, y - h + j * h / 1.5), (x + sx * w, y - h + j * h / 1.5 + h / 3), 5) or 0 for j in range(3) for sx in (-1, 1)]; fill(cv, L, (0.74, 0.18, 0.12), k); label(cv, '？', x + 18, y, 80, (0.74, 0.18, 0.12), k, 'sans_black', shadow=0)
     qlines(cv, [1 - k, 1 - k, 1 - .0 * br, 1 - .0 * br], 1.0, mix(PEN, (0.66, 0.66, 0.66), .6 * br)); w = M('q4', '一个大客户', '一张牌照', '一笔借来'); Y = P(1150, 540)
     if VERT:
         for i, s in enumerate(('大客户？', '牌照？', '借来的钱？')): label(cv, s, 225 + i * 315, Y, 54, (0.72, 0.42, 0.10), on(t, w[i]) * (1 - on(t, m4 - .4, .2)), 'sans_black', shadow=0)
         label(cv, '有没有备好后手？', CX, Y, 66, (0.08, 0.46, 0.36), on(t, m4 - .15), 'sans_black', shadow=0)
     else:
         for i, s in enumerate(('大客户？', '牌照？', '借来的钱？')): label(cv, s, 1470, 380 + i * 110, 54, (0.72, 0.42, 0.10), on(t, w[i]), 'sans_black', shadow=0)
-        label(cv, '备好后手了吗？', 1450, 730, 54, (0.08, 0.46, 0.36), on(t, m4 - .15), 'sans_black', shadow=0)
+        label(cv, '备好后手了吗？', 960, 830, 58, (0.08, 0.46, 0.36), on(t, m4 - .15), 'sans_black', shadow=0)
 
 
 def s_q5(cv, t, t0, t1):
