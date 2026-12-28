@@ -105,7 +105,7 @@ def s_a10(cv, t, t0, t1):
     if t < m3: cut(cv, t, [(m2, 'dp_park', {}), (WT('a10', '零售上') - .1, 'sb_carts', {})], m3); low(cv, t, m2 + .1, '摊子太大，零售分了心', '西尔斯', size=P(74, 84)); return
     if t < m4: r3d(cv, t, 'scatter', at=am(t, [(m3, 0), (m4, 99)])); say(cv, t, m3 + .1, ['一块一块', '分了出去']); return
     if t < m5: shot(cv, t, 'wmt_dc2', m4, m5); low(cv, t, m4 + .1, '零售老大，让给了沃尔玛', '九十年代初', size=P(70, 84)); return
-    cut(cv, t, [(m5, 'se_shut2', dict(gain=.8)), (m6, 'se_shut3', dict(gain=.8))], t1); low(cv, t, m5 + .1, '倒下，原因不止一个', '西尔斯', te=m6 - .02); low(cv, t, m6 + .05, '那堆好石头，没有托住它', '西尔斯', col=GOLD, size=P(74, 84))
+    cut(cv, t, [(m5, 'se_shut2', dict(gain=.8)), (m6, 'se_shut', dict(gain=.8))], t1); low(cv, t, m5 + .1, '倒下，原因不止一个', '西尔斯', te=m6 - .02); low(cv, t, m6 + .05, '那堆好石头，没有托住它', '西尔斯', col=GOLD, size=P(74, 84))
 
 
 def s_b1(cv, t, t0, t1):

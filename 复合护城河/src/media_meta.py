@@ -19,6 +19,6 @@ _cap('sams_sz sams_bj', '山姆会员店' + WC); _cap('wmt_dc wmt_dc2', '沃尔�
 _cap('ge_3 ge_snow', '通用电气的厂区，斯克内克塔迪' + WC); _cap('cfm3 cfm4', 'CFM56 发动机（通用电气与赛峰合资） · 公有领域'); _cap('cfm2', 'CFM56 发动机检修（示意）' + WC); _cap('leh', '雷曼兄弟总部，纽约' + WC); _cap('brk_hq', '伯克希尔总部所在的大楼，奥马哈' + WC); _cap('gk_hq', 'GEICO 的办公楼' + WC); _cap('sees_in', '喜诗糖果店' + WC); _cap('rl_freight', '美国铁路老短片（示意） · 公有领域')
 _cap('wx_sz wx_dl wx_keb wx_palm wxpay_sz', '店里的收款码（示意）' + WC); CAPS['wx_palm'] = '便利店的收款机（示意）' + WC; _cap('taxi2', '出租车（示意）' + WC); _cap('shelf yh_cash', '超市（示意）' + WC); _cap('pdd_boxes', '快递（示意）' + WC)
 _cap('crowd_wh crowd_gz', '街景（示意） · Walking China，CC BY 3.0')
-FOC = {'munger': dict(fith=1, x=0.76, soft=150), 'buf1': dict(fith=1, x=0.74, soft=130), 'door_key': dict(v=(0.86, 0.5), h=(0.6, 0.5))}
+FOC = {'se_shut': dict(v=(0.38, 0.5), h=(0.5, 0.5)), 'munger': dict(fith=1, x=0.76, soft=150), 'buf1': dict(fith=1, x=0.74, soft=130), 'door_key': dict(v=(0.86, 0.5), h=(0.6, 0.5))}
 OFF = {'ck_two': 4.4, 'ck_kid': 2.5, 'ck_up': 2.6, 'ck_stand': 2.45}
 SEG = {}

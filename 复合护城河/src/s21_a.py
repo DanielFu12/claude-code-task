@@ -31,7 +31,7 @@ def s_o3(cv, t, t0, t1):
 
 def s_o4(cv, t, t0, t1):
     m1, m2, m3 = M('o4', '而Costco', '到二零二六', '卖出了')
-    if t < m1: cut(cv, t, [(t0, 'se_shut2', {}), (WT('o4', '申请了') - .1, 'se_shut3', {})], m1); low(cv, t, t0 + 0.2, '西尔斯，申请破产保护', '2018 年 10 月'); return
+    if t < m1: cut(cv, t, [(t0, 'se_shut2', {}), (WT('o4', '申请了') - .1, 'se_shut', {})], m1); low(cv, t, t0 + 0.2, '西尔斯，申请破产保护', '2018 年 10 月'); return
     if t < m3: cut(cv, t, [(m1, 'co_tus', {}), (m2 + .8, 'co_kca', {})], m3); low(cv, t, m1 + 0.1, '而 Costco', '到 2026 年 8 月底为止的一年'); return
     shot(cv, t, 'co_cart', m3, t1); q = pop(t, WT('o4', '将近三千亿') - 0.05); nlab(cv, '一年，卖出', q[1]); num(cv, NX, NY, '3000', '亿美元', q[1], NS, anchor='l', pre='近 ')
 
