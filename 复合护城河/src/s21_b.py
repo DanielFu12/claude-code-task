@@ -11,7 +11,7 @@ def gapwords(cv, t, a, k1, k2, s1='一条优势', s2='另一条优势', ok=None,
     """两块石头，中间一条缝，“因为”“所以”落进去"""
     if VERT: w, h, y1, y2 = 700, 230, 580, 1090; stone(cv, rblock(w, h, 5), CX, y1, s1, 78, a, 0, seed=5); stone(cv, rblock(w, h, 6), CX, y2, s2, 78, a, 0, seed=6); pos = ((CX - 130, 835), (CX + 130, 835))
     else: w, h = 560, 300; stone(cv, rblock(w, h, 5), 450, 500, s1, 80, a, 0, seed=5); stone(cv, rblock(w, h, 6), 1470, 500, s2, 80, a, 0, seed=6); pos = ((960, 440), (960, 570))
-    for (x, y), s, k, c in zip(pos, ('因为', '所以'), (k1, k2), (SKY, GOLD)): z = ease(lin(t, k - .1, k + .35)); big(cv, s, x, y - 90 * (1 - z), P(92, 96), a * z, c)
+    for (x, y), s, k, c in zip(pos, ('因为', '所以'), (k1, k2), (SKY, GOLD)): z = ease(lin(t, k - .1, k + .35)); big(cv, s, x, y - (90 if VERT or s == '因为' else -90) * (1 - z), P(92, 96), a * z, c)
 
 
 def s_a1(cv, t, t0, t1):
@@ -83,7 +83,7 @@ def s_a8(cv, t, t0, t1):
         deep(cv, t); a = on(t, t0, .25); q = ease(lin(t, m2 + 1.5, m2 + 2.3)); label(cv, '放进去，就连不上了', CX, P(300, 190), P(70, 76), WHITE, a * (1 if VERT else 1), 'sans_black')
         if VERT: Y1, Y2 = 580, 1090; stone(cv, rblock(760, 230, 5), CX, Y1, '你家洗衣机好', 80, a, seed=5); stone(cv, rblock(760, 230, 6), CX, Y2, '我在你这买股票', 80, a, seed=6); pos = ((CX - 130, 835), (CX + 130, 835)); fy = 1310
         else: stone(cv, rblock(600, 300, 5), 440, 500, '你家/洗衣机好', 80, a, seed=5); stone(cv, rblock(600, 300, 6), 1480, 500, '我在你这/买股票', 80, a, seed=6); pos = ((960, 440), (960, 570)); fy = 900
-        for i, ((x, y), s, k, c) in enumerate(zip(pos, ('因为', '所以'), (m1, m2), (SKY, GOLD))): z = ease(lin(t, k, k + .4)); big(cv, s, x + (-1 if i == 0 else 1) * 60 * q, y - 90 * (1 - z) + (fy - y) * q * q, P(92, 96), a * z * (1 - q), c)
+        for i, ((x, y), s, k, c) in enumerate(zip(pos, ('因为', '所以'), (m1, m2), (SKY, GOLD))): z = ease(lin(t, k, k + .4)); big(cv, s, x + (-1 if i == 0 else 1) * 60 * q, y - (90 if VERT or i == 0 else -90) * (1 - z) + (fy - y) * q * q, P(92, 96), a * z * (1 - q), c)
         z = pop(t, m2 + 2.2); big(cv, '？', CX, P(835, 500), P(180, 200), z[1], RED, REDG); return
     if t < m5: cut(cv, t, [(m3, 'ny_board', {}), (m4, 'ny_cert', {})], m5); low(cv, t, m3 + .1, '店里的证券柜台', '结果', te=m4 - .02); low(cv, t, m4 + .05, '还不如开在外面的', '店里的证券柜台', col=GOLD); return
     shot(cv, t, 'st_v', m5, t1, gain=.26, cap=False); a = on(t, m5, .25); y1 = quote(cv, P(60, 330), P(430, 300), P(1020, 1590), ['“这些生意之间，', '几乎没有互相帮上忙。”'] if VERT else ['“这些生意之间，几乎没有互相帮上忙。”'], None, '当年给西尔斯做过顾问的人（转述大意）', a, t, m6 - .1, size=P(72, 66))

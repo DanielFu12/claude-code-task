@@ -90,7 +90,7 @@ def s_p3(cv, t, t0, t1):
 def s_p4(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('p4', '别人就能', '砌成了拱', '上面越重', '石头，还是', '堆在一起')
     if t < m2: r3d(cv, t, 'pile', at=am(t, [(t0, 0), (m1, 14), (m2, 14 + 30 * (m2 - m1) * 0.95)]), dx=P(0, -120)); say(cv, t, t0 + 0.3, ['堆在地上'], te=m1 - 0.02); say(cv, t, m1 + 0.05, ['别人', '一块一块搬走'], PINK); return
-    if t < m4: r3d(cv, t, 'load', at=am(t, [(m2, 0), (m3 - .5, 14), (m3 + .5, 41), (m3 + 1.3, 54), (m3 + 2.2, 82), (m4, 108)])); say(cv, t, m2 + 0.1, ['砌成了拱'], te=m3 - P(.75, .02)); say(cv, t, m3 + P(.55, .05), ['上面越重', '挤得越紧']); return
+    if t < m4: r3d(cv, t, 'load', at=am(t, [(m2, 0), (m3 - .5, 14), (m3 + .5, 41), (m3 + 1.3, 54), (m3 + 2.2, 82), (m4, 108)]), clr=P((420, 560), (100, 170))); say(cv, t, m2 + 0.1, ['砌成了拱'], te=m3 - P(.75, .02)); say(cv, t, m3 + P(.55, .05), ['上面越重', '挤得越紧']); return
     r3d(cv, t, 'pva', at=((t - m4) % 3.0), snap=True); q1, q2 = pop(t, m5), pop(t, WT('p4', '顶在一起') - .1); m6 = WT('p4', '差别只在于')
     if VERT: label(cv, '石头，还是那些石头', CX, 300, 72, WHITE, fade(t, m4, m6, .3, .2), 'sans_black'); xa, ya = pt('pva', 'arch'); _, yp = pt('pva', 'pf'); big(cv, '顶在一起', CX, 440, 100, q2[1], GOLD, GOLDG); big(cv, '堆在一起', CX, 1330, 92, q1[1], WHITE)
     else: label(cv, '石头，还是那些石头', CX, 190, 78, WHITE, fade(t, m4, m6, .3, .2), 'sans_black'); xp, _ = pt('pva', 'pile'); xa, _ = pt('pva', 'arch'); big(cv, '堆在一起', xp, 200, 100, q1[1], WHITE); big(cv, '顶在一起', xa, 200, 100, q2[1], GOLD, GOLDG)
