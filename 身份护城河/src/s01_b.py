@@ -49,7 +49,7 @@ def s_a3(cv, t, t0, t1):
 
 def s_a4(cv, t, t0, t1):
     m1, m2, m3 = M('a4', '首先是因为', '并不是为了', '不过，也确实')
-    if t < m2: cut(cv, t, [(t0, 'ph_woman' if not VERT and False else 'shibuya', {}), (m1, 'ph_cafe', {})], m2); low(cv, t, m1 + .05, '首先，是因为好用', '很多人买 iPhone'); return
+    if t < m2: cut(cv, t, [(t0, 'ph_woman' if not VERT and False else 'shibuya', {}), (m1, 'iphone1_b', {})], m2); low(cv, t, m1 + .05, '首先，是因为好用', '很多人买 iPhone'); return
     deep(cv, t); a = on(t, m2, .25); title(cv, '买一部手机的钱，买了什么？', a, WHITE, P(420, 250), P(66, 72)); X0, X1, Y, h = P(80, 260), P(1000, 1660), P(780, 520), P(170, 150); g = ease(lin(t, m2 + .1, m2 + 1.0)); q = on(t, m3 + .2); x = X0
     for s, u, c in (('好用', .56, SKY), ('习惯', .28, TEAL), ('面子', .16, GOLD)):
         w = (X1 - X0) * u * g; hot = s == '面子'; dy = -P(24, 22) * q if hot else 0
