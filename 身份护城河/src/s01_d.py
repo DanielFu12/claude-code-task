@@ -108,16 +108,16 @@ def s_d2(cv, t, t0, t1):
 
 def s_d3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('d3', '皮草曾经', '后来，越来越多', '不应该为了', '古驰等', '美国农业部', '从二零一一年', '原因当然', '但是穿皮草'); mv = WT('d3', '到二零二四年') - .05; mn = HIT['nine'] - .5
-    if t < m2: cut(cv, t, [(t0, 'fh_fur2', {}), (m1, 'fh_fur', {})], m2); low(cv, t, t0 + .2, '第三种：看法变了', te=m1 - .02); low(cv, t, m1 + .02, '皮草，曾经象征富贵'); return
+    if t < m2: cut(cv, t, [(t0, 'fh_fur2', dict(c0=P((.42, .4), (.5, .10)))), (m1, 'fh_fur', dict(c0=P((.86, .4), (.5, .14))))], m2); low(cv, t, t0 + .2, '第三种：看法变了', te=m1 - .02); low(cv, t, m1 + .02, '皮草，曾经象征富贵'); return
     if t < m4: cut(cv, t, [(m2, 'crowd_gz', dict(off=6.0)), (m3, 'glasses', {})], m4); low(cv, t, m2 + .05, '越来越多的人觉得', te=m3 - .02); low(cv, t, m3 + .05, '不该为衣服伤害动物'); return
     if t < m5: shot(cv, t, 'dp_in2', m4, m5); low(cv, t, m4 + .05, '古驰等品牌，不再用皮草', size=P(74, 84)); return
-    if t < mv: docs(cv, t, 'mink11', m5, mv, m5 + .5, ['美国水貂皮，2011 年', '产值约 2.9 亿美元'], m5 + 1.0, w=P(.98, .74), cap='美国农业部，《水貂》年报'); return
-    if t < mn: docs(cv, t, 'mink24', mv, mn, mv + .1, ['到 2024 年', '只剩约 2800 万美元'], mv + .35, w=P(.98, .74), cap='美国农业部，《水貂》年报'); return
+    if t < mv: docs(cv, t, 'mink11', m5, mv, m5 + .5, ['美国水貂皮，2011 年', '产值约 2.9 亿美元'], m5 + 1.0, w=P(.98, .96), cap='美国农业部，《水貂》年报'); return
+    if t < mn: docs(cv, t, 'mink24', mv, mn, mv + .1, ['到 2024 年', '只剩约 2800 万美元'], mv + .35, w=P(.98, .96), cap='美国农业部，《水貂》年报'); return
     if t < m7 + .0:
         deep(cv, t); a = on(t, mn, .15); yb = P(1040, 740); x1, x2 = P((320, 760), (700, 1220)); w = P(230, 260); h1, h2 = P(560, 430), P(54, 42); title(cv, '美国水貂皮产值', a, WHITE, P(300, 178), P(66, 66)); k = pop(t, HIT['nine'] - .05)
         for x, h, n, s, c in ((x1, h1, '2.9 亿', '2011 年', GOLD), (x2, h2, '0.28 亿', '2024 年', PINK)): box(cv, x - w / 2, yb - h, x + w / 2, yb, mix(c, INK, .15), a, 12); label(cv, s, x, yb + P(60, 56), P(52, 52), WHITE, a, 'sans_black'); label(cv, n, x, yb - h - P(48, 46), P(56, 56), c, a, 'sans_black')
         big(cv, '−90%', x2 + P(0, 20), P(720, 470), P(150, 150), k[1], RED, scale=k[0]); source(cv, '单位：美元；美国农业部《水貂》年报', a); return
-    if t < m8: shot(cv, t, 'fh_fur', m7, m8, off=6.0); low(cv, t, m7 + .02, '原因，不止这一个'); return
+    if t < m8: shot(cv, t, 'fh_fur', m7, m8, off=6.0, c0=P(None, (.5, .14))); low(cv, t, m7 + .02, '原因，不止这一个'); return
     r3d(cv, t, 'mood', at=am(t, [(m8, 30), (m8 + 1.4, 92), (t1, 128)])); say3(cv, t, m8 + .5, ['不像从前', '那样让人羡慕了'], PINK)
 
 
@@ -194,5 +194,5 @@ def s_z2(cv, t, t0, t1):
 
 def s_z3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('z3', '下次想为', '如果没有人知道', '我还愿意', '如果愿意', '如果不愿意', '两种都没有错', '自己买的是哪一种'); of_ = HIT['off_z3']
-    r3d(cv, t, 'final', at=am(t, [(t0, 0), (of_ - 1.7, 98), (of_, 149), (of_ + .3, 158), (HIT['logo'] + .5, 296)])); S = lambda ts, l, c=GOLD, te=None: say3(cv, t, ts, l, c, te)
+    r3d(cv, t, 'final', at=am(t, [(t0, 0), (of_ - 1.7, 98), (of_, 149), (of_ + .3, 158), (HIT['logo'] + .5, 296)]), dx=P(None, -440)); S = lambda ts, l, c=GOLD, te=None: say3(cv, t, ts, l, c, te)
     S(t0 + .3, ['最后，请你也做', '一次关灯测试'], GOLD, m1 - .02); S(m1 + .1, ['先问问自己'], WHITE, m2 - .02); S(m3, ['没有人知道', '我还愿意多付吗？'], WHITE, m4 - .02); S(m4 + .05, ['愿意：', '你买的是东西本身'], TEAL, m5 - .02); S(m5 + .05, ['不愿意：', '你买的是别人的目光'], GOLD, m6 - .02); S(m6 + .1, ['两种都没有错'], WHITE, WT('z3', '心里最好清楚') - .2); S(WT('z3', '心里最好清楚') - .1, ['心里清楚', '自己买的是哪一种'], GOLD)
