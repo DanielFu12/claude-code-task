@@ -10,3 +10,5 @@ m = np.zeros((H, W), np.uint8); m[int(.20 * H):int(.49 * H), int(.03 * W):int(.9
 bg = (m == 0) & (y < .54 * H); A = np.stack([np.ones_like(u), u, v, u * v, u * u, v * v, v ** 3, u * u * v], -1); q = bg & (x % 5 == 0) & (y % 5 == 0)
 fit = np.stack([A @ np.linalg.lstsq(A[q], a[..., c][q], rcond=None)[0] for c in range(3)], -1); g = a - cv2.GaussianBlur(a, (0, 0), 12); g = np.clip(g[:int(.09 * H)], -9, 9); g = np.tile(np.concatenate([g, g[::-1]]), (H // (2 * len(g)) + 1, 1, 1))[:H]
 k = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 14)[..., None]; k = np.clip(k * 1.6, 0, 1); Image.fromarray(np.clip(a * (1 - k) + (fit + g) * k, 0, 255).astype(np.uint8)).save(D + 'lathe_tool_r.jpg', quality=95)
+# 竖版的斯特夫侧影：天空向上补一截（上沿镜像），头顶让开章节栏，也不必放得太大
+a = np.asarray(Image.open(D + 'c_i_tef_view.jpg').convert('RGB')); a = np.concatenate([a[1:67][::-1], a]); Image.fromarray(a[:572, 536:956]).resize((1260, 1716), Image.LANCZOS).save(D + 'tefview_v.jpg', quality=95)

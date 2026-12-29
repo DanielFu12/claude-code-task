@@ -246,11 +246,11 @@
 - [《American Engineer》第一部分](https://archive.org/details/American1956)，Jam Handy Organization，1956，公有领域（取 1 个镜头，约 7:10）
 - [《American Engineer》第三部分](https://archive.org/details/American1956_3)，Jam Handy Organization，1956，公有领域（取 2 个镜头，约 2:25、2:40）
 - [《CNC-Fräsen Aluminium》](https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm)，EGU-Metall，CC BY-SA 3.0（取 4 个镜头，约 0:33、0:36、0:53、1:02）
-- [《Drilling a gear wheel on a turning machine》](https://commons.wikimedia.org/wiki/File:Drilling_a_gear_wheel_on_a_turning_machine.WebM)，作者未注明，（取 11 个镜头，约 0:04、0:10、0:16、0:22、0:24、0:27、0:34、0:38、0:42、0:48、0:49）
+- [《Drilling a gear wheel on a turning machine》](https://commons.wikimedia.org/wiki/File:Drilling_a_gear_wheel_on_a_turning_machine.WebM)，维基共享资源用户上传（授权为 CC0，不要求署名），2014，CC0 1.0（取 11 个镜头，约 0:04、0:10、0:16、0:22、0:24、0:27、0:34、0:38、0:42、0:48、0:49）
 - [《First CNC Chips! Milling On The Syil X5 Combo》](https://archive.org/details/youtube-av2ycDRXDzk)，Naomi Wu，2021，CC BY-SA 4.0（取 4 个镜头，约 3:28、8:30、11:20、12:36）
 - [《IMTEX 2025》](https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm)，Gpkp，2025，CC BY-SA 4.0（取 1 个镜头，约 0:00）
 - [《Industries of the United States: Steel – The Hardest Metal in the World》](https://archive.org/details/steel_the_hardest_metal)，Prelinger 档案，1931，公有领域（取 4 个镜头，约 1:12、2:04、5:58、8:40）
-- [《Labor of Thy Hands》](https://archive.org/details/LaborOfThyHa)，Prelinger 档案，1955，公有领域（取 11 个镜头，约 0:06、2:48、3:06、3:12、3:46、3:56、4:02、4:30、4:36、6:06、12:14）
+- [《Labor of Thy Hands》](https://archive.org/details/LaborOfThyHa)，Prelinger 档案，1955，公有领域（取 12 个镜头，约 0:06、2:48、3:06、3:12、3:46、3:56、4:02、4:36、6:06、6:32、8:32、12:14）
 - [《Learning my New Lathe》](https://archive.org/details/youtube-BlKBlnGhIOY)，Naomi Wu，2023，CC BY-SA 4.0（取 1 个镜头，约 0:20）
 - [《Leveling and Tramming the Vise on my Syil X5 Milling Machine!》](https://archive.org/details/youtube-L2GZFtc4QXI)，Naomi Wu，2020，CC BY-SA 4.0（取 3 个镜头，约 8:10、9:50、10:04）
 - [《Levy Collection: Middle East》](https://archive.org/details/Levycoll1933)，Levy Family，1933，公有领域（取 2 个镜头，约 0:52、0:58）
@@ -259,7 +259,7 @@
 - [《Naval Gun Factory》（NPC-2641，1943-03-26）](https://archive.org/details/NPC-2641)，美国海军，1943，公有领域（取 1 个镜头，约 0:27）
 - [《Naval Gun Factory》（NPC-2664，1943-10-12）](https://archive.org/details/NPC-2664)，美国海军，1943，公有领域（取 1 个镜头，约 6:41）
 - [《Palestine, 1941》](https://archive.org/details/palestine-1941)，作者未注明，1941，公有领域（取 4 个镜头，约 1:57、2:40、3:18、3:24）
-- [《The Machinist and Tool Maker》](https://archive.org/details/Machinis1942)，Burton Holmes Films，1942，公有领域（取 7 个镜头，约 0:16、1:27、1:39、3:33、3:36、3:55、4:14）
+- [《The Machinist and Tool Maker》](https://archive.org/details/Machinis1942)，Burton Holmes Films，1942，公有领域（取 6 个镜头，约 1:27、1:39、3:33、3:36、3:55、4:14）
 
 ### Mixkit 实拍（Mixkit Free License，可商用；34 条，“Restricted”许可的一律不用）
 
@@ -283,7 +283,6 @@
 - [Our Post Office](https://archive.org/details/OurPostOffice)，Encyclopedia Britannica，1956，公有领域（2 个片段，最初用于《GEICO》一期）
 - [Shopping Can Be Fun: A New Concept in Merchandising](https://archive.org/details/Shopping1957)，Kelley (George H.)，1957，公有领域（archive.org 页面标明 Public Domain）（1 个片段，最初用于《内布拉斯加家具城》一期）
 - [Starry Sky Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/Starry_Sky_Time_Lapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，最初用于《伯克希尔》一期）
-- [Story of Carpet, The](https://archive.org/details/carpet_thats_miles_above)，作者未注明，1960，公有领域（archive.org 页面标明 Public Domain）（1 个片段，最初用于《内布拉斯加家具城》一期）
 - [The Lady and the Stock Exchange](https://archive.org/details/The_Lady_and_the_Stock_Exchange)，纽约证券交易所（Paramount Pictures 摄制），1962，页面注明：© 1962 纽约证券交易所，版权局未查到续展登记（3 个片段，最初用于《怡安》一期）
 - [Twenty-Four Hours of Progress (Part I)](https://archive.org/details/TwentyFo1950)，Film Counselors, Inc.，1950，公有领域（1 个片段，最初用于《比亚迪》一期）
 - [Using the Bank](https://archive.org/details/Usingthe1947)，Encyclopaedia Britannica Films，1947，公有领域（1 个片段，最初用于《伯克希尔》一期）

@@ -75,7 +75,7 @@ def cred(k):
     k = k.replace('内布拉斯加家具城/', '')
     if k.startswith('nfm_'): return k[:-2], dict(use='1983 年家具城收购提议书正文', artist='', license='文件影像，注明出处', page='')
     if k.startswith('doc_'): return 'doc', dict(use='伯克希尔致股东信原页（1983、2006–2011、2015 年）', artist='Berkshire Hathaway Inc.', license='文件影像，注明出处', page='https://www.berkshirehathaway.com/letters/letters.html')
-    q = {'eitan': 'c_p_eitan', 'stefk': 'c_p_stef_k', 'stefl': 'c_i_tef_lathe2', 'steflob': 'c_i_tef_lobby', 'stef': 'c_p_stef77', 'sign': 'c_i_iscar_mach'}.get(re.sub(r'_[hv]$', '', k)); q = 'c_t_lathe_tool' if k == 'lathe_tool_r' else q
+    q = {'eitan': 'c_p_eitan', 'tefview': 'c_i_tef_view', 'stefk': 'c_p_stef_k', 'stefl': 'c_i_tef_lathe2', 'steflob': 'c_i_tef_lobby', 'stef': 'c_p_stef77', 'sign': 'c_i_iscar_mach'}.get(re.sub(r'_[hv]$', '', k)); q = 'c_t_lathe_tool' if k == 'lathe_tool_r' else q
     if q: return q, CR[q]
     m = re.match(r'(?:怡安/|伯克希尔/|GEICO/)?(munger|buffett10|buffett15|buffettku)n?_[hv]$', k)
     if m: k = dict(munger='munger', buffett10='buffett10', buffett15='buffett15', buffettku='buffett_ku')[m[1]]; return k, GC[k]

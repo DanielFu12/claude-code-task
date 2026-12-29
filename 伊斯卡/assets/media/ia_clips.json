@@ -49,11 +49,11 @@
  },
  "gear": {
   "title": "《Drilling a gear wheel on a turning machine》",
-  "creator": "",
-  "year": "",
-  "license": "",
+  "creator": "维基共享资源用户上传（授权为 CC0，不要求署名）",
+  "year": "2014",
+  "license": "CC0 1.0",
   "url": "https://commons.wikimedia.org/wiki/File:Drilling_a_gear_wheel_on_a_turning_machine.WebM",
-  "note": "",
+  "note": "授权按 2026-12-29 检索维基共享资源接口的返回结果登记",
   "at": [
    4.0,
    10.0,
@@ -122,9 +122,10 @@
    226.0,
    236.0,
    242.0,
-   270.0,
    276.0,
    366.0,
+   392.0,
+   512.0,
    734.0
   ]
  },
@@ -241,7 +242,6 @@
   "url": "https://archive.org/details/Machinis1942",
   "note": "机械师职业介绍片",
   "at": [
-   16.0,
    87.0,
    99.0,
    213.0,
