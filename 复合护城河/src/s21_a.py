@@ -127,7 +127,7 @@ def s_p7(cv, t, t0, t1):
 CK5 = ('喝着/舒服', '想起/开心', '看见/别人', '到处/买到', '神秘/配方')
 def s_p8(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('p8', '第二样', '第三样', '再加上', '配方要保密', '好让它显得'); a1, a2, a3, a4 = M('p8', '冰凉', '喝着舒服', '让它总跟', '别的饮料'); b1 = WT('p8', '还要大张') - .1
-    S = [(t0, 'ck_dr2', '有糖，有咖啡因', '第一样'), (a1, 'ck_kid', '冰凉，好喝', '第一样'), (a2, 'ck_up', '喝着舒服，还想喝', '第一样', dict(col=GOLD)), (m1, 'ck_take0', '做广告', '第二样'), (a3, 'ck_two', '跟开心的事连在一起', '第二样', dict(col=GOLD)), (m2, 'ck_stand', '看见别人在喝，自己也想喝' if not VERT else '看见别人喝，也想喝', '第三样', dict(col=GOLD)), (m2 + 1.6, 'ck_up', '看见别人喝，也想喝', '第三样', dict(col=GOLD, off=5.75)), (m3, 'ck_home', '走到哪里都买得到', '第四样', dict(col=GOLD)), (a4, 'ck_take', '别的饮料，插不进来', '第四样'), (m4, 'coke_vault2', '配方要保密', '第五样'), (b1, 'coke_hq', '还要让人知道是秘密', '第五样', dict(col=GOLD))]
+    S = [(t0, 'ck_dr2', '有糖，有咖啡因', '第一样'), (a1, 'ck_kid', '冰凉，好喝', '第一样'), (a2, 'ck_up', '喝着舒服，还想喝', '第一样', dict(col=GOLD)), (m1, 'ck_take0', '做广告', '第二样'), (a3, 'ck_two', '跟开心的事连在一起', '第二样', dict(col=GOLD)), (m2, 'ck_stand', '看见别人在喝，自己也想喝' if not VERT else '看见别人喝，也想喝', '第三样', dict(col=GOLD)), (m2 + 1.6, 'ck_up', '看见别人喝，也想喝', '第三样', dict(col=GOLD, off=6.05)), (m3, 'ck_home', '走到哪里都买得到', '第四样', dict(col=GOLD)), (a4, 'ck_take', '别的饮料，插不进来', '第四样'), (m4, 'coke_vault2', '配方要保密', '第五样'), (b1, 'coke_hq', '还要让人知道是秘密', '第五样', dict(col=GOLD))]
     cutlow(cv, t, S, t1); n = sum(t >= x for x in (t0, m1, m2, m3, m4))
     for i in range(5): k = pop(t, (t0 + .3, m1, m2, m3, m4)[i]); L = layer(); x = CX + (i - 2) * P(84, 84); rect(L, x - 32, P(262, 122) - 7, x + 32, P(262, 122) + 7, r=7); fill(cv, L, mix((0.30, 0.32, 0.36), GOLD, k[1]), 0.95)
 
