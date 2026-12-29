@@ -63,9 +63,9 @@ def s_c6(cv, t, t0, t1):
 def s_c7(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('c7', '他在信里写过', '它在，谁也', '它没了', '所以他有个习惯', '正因为平时', '二零零八年', '送去')
     if t < m1: shot(cv, t, 'buffett_2015', t0, m1); low(cv, t, t0 + .3, '他知道哪一块最要命', '沃伦·巴菲特'); return
-    if t < m2: docs(cv, t, 'oxy', m1, m2, m1 + .8, ['现金对于公司，', '就像氧气对于人'], m1 + 1.2, w=P(.72, .80), cap='巴菲特致股东信'); return
-    if t < m4: shot(cv, t, 'buf1', m2, m4, gain=.26, cap=False); a = on(t, m2, .25); label(cv, '它在，谁也不会想起它；', CX, P(620, 420), P(76, 90), WHITE, a, 'sans_black'); label(cv, '它没了，', CX, P(780, 580), P(76, 90), GOLD, on(t, m3), 'sans_black'); label(cv, '脑子里就只剩下它。', CX, P(900, 710), P(84, 90), GOLD, on(t, m3 + .5), 'sans_black'); label(cv, '巴菲特致股东信（大意）', CX, P(1060, 830), P(34, 34), MUTE, a, 'sans_bold'); return
-    if t < m5: docs(cv, t, 'b20', m4, m5, WT('c7', '至少留着') - .1, ['手边，至少留着', '200 亿美元'], w=P(.72, .80), cap='巴菲特致股东信'); return
+    if t < m2: docs(cv, t, 'oxy', m1, m2, m1 + .8, ['现金对于公司，', '就像氧气对于人'], m1 + 1.2, w=P(.72, .80), cap='巴菲特 2014 年致股东信'); return
+    if t < m4: shot(cv, t, 'buf1', m2, m4, gain=.26, cap=False); a = on(t, m2, .25); label(cv, '它在，谁也不会想起它；', CX, P(620, 420), P(76, 90), WHITE, a, 'sans_black'); label(cv, '它没了，', CX, P(780, 580), P(76, 90), GOLD, on(t, m3), 'sans_black'); label(cv, '脑子里就只剩下它。', CX, P(900, 710), P(84, 90), GOLD, on(t, m3 + .5), 'sans_black'); label(cv, '巴菲特 2014 年致股东信（大意）', CX, P(1060, 830), P(34, 34), MUTE, a, 'sans_bold'); return
+    if t < m5: docs(cv, t, 'b20', m4, m5, WT('c7', '至少留着') - .1, ['手边，至少留着', '200 亿美元'], w=P(.72, .80), cap='巴菲特 2014 年致股东信'); return
     if t < m7: cut(cv, t, [(m5, 'brk_hq', dict(z=(1.09, 1.02))), (m6, 'nyc', dict(off=6.0))], m7); low(cv, t, m5 + .1, '正因为平时留着', '伯克希尔', te=m6 - .02); low(cv, t, m6 + .05, '前后大约三个星期', '2008 年的那个秋天'); return
     shot(cv, t, 'usd_100', m7, t1); q = pop(t, WT('c7', '一百五十六亿') - .1); nlab(cv, '送去美国的公司', q[1]); num(cv, NX, NY, '156', '亿美元', q[1], NS, anchor='l')
 
