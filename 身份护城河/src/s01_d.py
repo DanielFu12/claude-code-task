@@ -132,7 +132,7 @@ def s_d3(cv, t, t0, t1):
         for x, h, n, s, c in ((x1, h1, '2.9 亿', '2011 年', GOLD), (x2, h2, '0.28 亿', '2024 年', PINK)): box(cv, x - w / 2, yb - h, x + w / 2, yb, mix(c, INK, .15), a, 12); label(cv, s, x, yb + P(60, 56), P(52, 52), WHITE, a, 'sans_black'); label(cv, n, x, yb - h - P(48, 46), P(56, 56), c, a, 'sans_black')
         big(cv, '−90%', x2 + P(0, 20), P(720, 470), P(150, 150), k[1], RED, scale=k[0]); source(cv, '单位：美元；美国农业部《水貂》年报', a); return
     if t < m8: shot(cv, t, 'fh_fur', m7, m8, off=6.0, c0=P(None, (.5, .14))); low(cv, t, m7 + .02, '原因，不止这一个'); return
-    r3d(cv, t, 'mood', at=am(t, [(m8, 30), (m8 + 1.4, 92), (t1, 128)])); say3(cv, t, m8 + .5, ['不像从前', '那样让人羡慕了'], PINK)
+    shot(cv, t, 'fh_fur2', m8, t1, off=8.0, gain=1 - .55 * ease(lin(t, m8 + .6, m8 + 2.0)), c0=P((.42, .4), (.5, .10))); low(cv, t, m8 + .5, '不那么让人羡慕了', col=PINK)
 
 
 def s_d4(cv, t, t0, t1):
