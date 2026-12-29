@@ -15,8 +15,8 @@ def s_c1(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'hm_ny', t0, m1, z=(1.0, 1.06)); low(cv, t, t0 + .3, '过了两关，就放心了？', te=WT('c1', '还不行') - .12); low(cv, t, WT('c1', '还不行') - .05, '还不行', col=PINK); return
     if t < m2: ask(cv, t, 2, on(t, m1, .25), HIT['gate_c1'] - .1); return
     if t < m4: r3d(cv, t, 'bags', at=am(t, [(m2, 0), (m2 + 1.0, 42), (m4 - .5, 166), (m4, 176)])); S3D(cv, t, m2 + .4, ['用的人多了', '认识它的人也多了'], WHITE, m3 - .05); S3D(cv, t, m3 + .05, ['可是', '也越来越不稀奇'], PINK); return
-    deep(cv, t); a = on(t, m4, .25); title(cv, '用的人多了，其他人是……', a, WHITE, P(420, 250), P(68, 76))
-    for (x, y), s, ic, c, ts in zip(P([(CX, 660), (CX, 960)], [(520, 540), (1400, 540)]), ('更想买了？', '更不想买了？'), ('trending_up', 'trending_down'), (TEAL, PINK), (b1, b2)): k = pop(t, ts); w, h = P(840, 760), P(230, 300); card(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, mix(c, INK, .82), .94 * k[1], c, r=28, w=4, glow=.4 * k[1]); icon(cv, ic, x - w / 2 + 130, y, P(130, 150), c, k[1]); label(cv, s, x + P(70, 85), y, P(82, 74), WHITE, k[1], 'sans_black')
+    deep(cv, t); a = on(t, m4, .25); title(cv, '用的人多了，其他人是……', a, WHITE, P(420, 250), P(68, 76)); g = .30 * on(t, m4 + .4)
+    for (x, y), s, ic, c, ts in zip(P([(CX, 660), (CX, 960)], [(520, 540), (1400, 540)]), ('更想买了？', '更不想买了？'), ('trending_up', 'trending_down'), (TEAL, PINK), (b1, b2)): k = pop(t, ts); w, h = P(840, 760), P(230, 300); card(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, mix(c, INK, .82), .94 * max(k[1], g), c, r=28, w=4, glow=.4 * k[1]); icon(cv, ic, x - w / 2 + 130, y, P(130, 150), c, max(k[1], g)); label(cv, s, x + P(70, 85), y, P(82, 74), WHITE, k[1], 'sans_black')
 
 
 def s_c2(cv, t, t0, t1):
@@ -27,12 +27,12 @@ def s_c2(cv, t, t0, t1):
         return
     if t < m3: cut(cv, t, [(m1, 'hm_ams', {}), (m2, 'birkin2', dict(z=(1.04, 1.12)))], m3); low(cv, t, m1 + .1, '先看，爱马仕', te=m2 - .02); low(cv, t, m2 + .05, '靠地位，最怕人人都有', col=GOLD); return
     if t < m6:
-        deep(cv, t); a = on(t, m3, .25); title(cv, '分成几层来卖', a, WHITE, P(290, 170), P(74, 72)); k1, k2 = pop(t, m4), pop(t, m5); a = min(1, a)
+        deep(cv, t); a = on(t, m3, .25); title(cv, '分成几层来卖', a, WHITE, P(290, 170), P(74, 72)); k1, k2 = pop(t, m4), pop(t, m5); g = .30 * on(t, m3 + .4)
         A, B = P([(60, 850, 1020, 1270), (260, 400, 820, 800)], [(150, 520, 1130, 880), (1200, 260, 1770, 880)]); c1, c2 = TEAL, GOLD
         for (x0, y0, x1, y1), k, im, s, s2, c, pw in ((A, k1, 'hm_scarf', '香水、丝巾', '比较容易买到', c1, .46), (B, k2, 'birkin_croc', '最抢手的皮包', '要等很久', c2, 0)):
-            card(cv, x0, y0, x1, y1, mix(c, INK, .86), .95 * k[1], mix(LINE, c, k[1]), r=24, w=4, glow=.35 * k[1]); hh = y1 - y0
-            if pw: panel(cv, im, t, x0 + 18, y0 + 18, x0 + (x1 - x0) * pw, y1 - 18, k[1], m4, m6, edge=None, r=16); xx = x0 + (x1 - x0) * (pw + (1 - pw) / 2); label(cv, s, xx, y0 + hh * .38, P(68, 66), WHITE, k[1], 'sans_black'); label(cv, s2, xx, y0 + hh * .64, P(52, 52), c, k[1], 'sans_black')
-            else: panel(cv, im, t, x0 + 16, y0 + 16, x1 - 16, y1 - P(150, 190), k[1], m5, m6, edge=None, r=16, c=(.5, .5)); label(cv, s, (x0 + x1) / 2, y1 - P(102, 132), P(56, 60), WHITE, k[1], 'sans_black'); label(cv, s2, (x0 + x1) / 2, y1 - P(42, 56), P(46, 50), c, k[1], 'sans_black')
+            ka = max(k[1], g); card(cv, x0, y0, x1, y1, mix(c, INK, .86), .95 * ka, c, r=24, w=4, glow=.35 * k[1]); hh = y1 - y0
+            if pw: panel(cv, im, t, x0 + 18, y0 + 18, x0 + (x1 - x0) * pw, y1 - 18, ka, m4, m6, edge=None, r=16); xx = x0 + (x1 - x0) * (pw + (1 - pw) / 2); label(cv, s, xx, y0 + hh * .38, P(68, 66), WHITE, k[1], 'sans_black'); label(cv, s2, xx, y0 + hh * .64, P(52, 52), c, k[1], 'sans_black')
+            else: panel(cv, im, t, x0 + 16, y0 + 16, x1 - 16, y1 - P(150, 190), ka, m5, m6, edge=None, r=16, c=(.5, .5)); label(cv, s, (x0 + x1) / 2, y1 - P(102, 132), P(56, 60), WHITE, k[1], 'sans_black'); label(cv, s2, (x0 + x1) / 2, y1 - P(42, 56), P(46, 50), c, k[1], 'sans_black')
         return
     deep(cv, t); a = on(t, m6, .25); q = on(t, m7, .5); r = np.random.default_rng(7); hot = {P(34, 47), P(67, 72)}; hund(cv, a, lambda i: ((GOLD, 1.0) if i in hot and q > .02 else (mix((0.62, 0.70, 0.82), GDIM, .75 * q), 1.0 if i / 100 < on(t, m6, 1.2) * 1.01 else 0.15)), y0=P(420, 290)); (label(cv, '知道的人：很多', CX, P(300, 178), P(72, 70), WHITE, xfade(t, m7)[0], 'sans_black'), label(cv, '买得到的人：很少', CX, P(300, 178), P(72, 70), GOLD, xfade(t, m7)[1], 'sans_black')); source(cv, '人数比例为示意', a)
 
@@ -92,9 +92,9 @@ def mulrow(cv, y, w1, w2, hh, s1, s2, c, a, k1=1.0, k2=1.0, x0=None, x1=None, sz
 def s_c6(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('c6', '一个品牌靠身份', '一个是有多少人', '另一个是每个人', '这两个数乘起来', '三道关守住的', '第二个数')
     if t < m1: deep(cv, t); check3(cv, t, on(t, t0, .25), [1, 1, 1], '三道关，合成一笔账', [t0 + .4, t0 + .7, t0 + 1.0]) if False else three(cv, t, on(t, t0, .25), [1, 1, 1], title_='三道关，合成一笔账', size=P(84, 80)); return
-    deep(cv, t); a = on(t, m1, .25); title(cv, '靠身份，多赚多少钱？', a, WHITE, P(300, 178), P(74, 74)); k1, k2, k3 = pop(t, m2), pop(t, m3), pop(t, m4 + .1); h = on(t, m5, .5); lift = P(26, 24) * h
+    deep(cv, t); a = on(t, m1, .25); title(cv, '靠身份，多赚多少钱？', a, WHITE, P(300, 178), P(74, 74)); k1, k2, k3 = pop(t, m2), pop(t, m3), pop(t, m4 + .1); h = on(t, m5, .5); lift = P(26, 24) * h; g = .30 * on(t, m1 + .4)
     A, B = P([(80, 440, 1000, 640), (80, 770, 1000, 970)], [(110, 330, 830, 560), (1000, 330, 1810, 560)])
-    for (x0, y0, x1, y1), k, s, ic, c, up, d in ((A, k1, '有多少人买', 'groups', SKY, 0, .5 * h), (B, k2, '每人多付多少钱', 'payments', GOLD, 0, 0)): card(cv, x0, y0, x1, y1, mix(c, INK, .82), .95 * k[1] * (1 - d), c, r=26, w=4 + 3 * h * (c is GOLD), glow=(.3 + .5 * h * (c is GOLD)) * k[1]); icon(cv, ic, x0 + 110, (y0 + y1) / 2, P(110, 120), c, k[1] * (1 - d)); label(cv, s, (x0 + x1) / 2 + 85, (y0 + y1) / 2, P(72, 72), WHITE, k[1] * (1 - d), 'sans_black')
+    for (x0, y0, x1, y1), k, s, ic, c, up, d in ((A, k1, '有多少人买', 'groups', SKY, 0, .5 * h), (B, k2, '每人多付多少钱', 'payments', GOLD, 0, 0)): card(cv, x0, y0, x1, y1, mix(c, INK, .82), .95 * max(k[1], g) * (1 - d), c, r=26, w=4 + 3 * h * (c is GOLD), glow=(.3 + .5 * h * (c is GOLD)) * k[1]); icon(cv, ic, x0 + 110, (y0 + y1) / 2, P(110, 120), c, max(k[1], g) * (1 - d)); label(cv, s, (x0 + x1) / 2 + 85, (y0 + y1) / 2, P(72, 72), WHITE, k[1] * (1 - d), 'sans_black')
     big(cv, '×', *P((CX, 705), (915, 445)), P(110, 120), k2[1], WHITE); aa, bb = xfade(t, m5) if t > m5 - 1 else (1, 0)
     big(cv, '= 多赚的钱', CX, P(1110, 730), P(110, 110), k3[1] * aa, GOLD, GOLDG, scale=k3[0])
     if bb > 0:
