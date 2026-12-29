@@ -139,7 +139,7 @@ def chain(t0, t1, N, title=None, src=None, note=None, noteat=None, red=False):
         if title: cv.text(title, LX, y - HV(118, 108), HV(42, 38), 'sans_med', CREAM, a * on(t, t0), 'l')
         for j, nd in enumerate(N):
             at, s = nd[0], nd[1]; k = on(t, at, .4); x = LX + j * (w + gap)
-            if j and k > 0: cv.arrow(x - gap + 6, y, x - 6, y, C, a, 4, k, 13)
+            if j and k > 0 and not red: cv.arrow(x - gap + 6, y, x - 6, y, C, a, 4, k, 13)
             cv.box(x, y - h / 2, x + w, y + h / 2, (18, 22, 30), a * .72 * max(k, .0), 12)
             if k: cv.frame(x, y - h / 2, x + w, y + h / 2, C, a * k, 12, 3); cv.text(s, x + w / 2, y, fit(s, 'serif_black', HV(48, 46), w - 24), 'serif_black', CREAM, a * k)
             if len(nd) > 2 and t > nd[2]: cv.line((x + 10, y + h / 2 - 12), (x + 10 + (w - 20) * on(t, nd[2], .4), y + h / 2 - 12 - (h - 24) * on(t, nd[2], .4)), RED, a, 7, rec=False)

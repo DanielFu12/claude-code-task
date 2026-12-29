@@ -12,5 +12,5 @@ def step(t):
         rot = 45
     else:                                                           # 在通用槽上比一比，嵌不进；到自家刀杆，一下就位
         x = lerp(X[0], X[1], ramp(t, 1.75, 2.5)); z = 1.05 + 1.8 * (1 - eo(t / .6)) - .10 * abs(math.sin((t - .7) * 9)) * (.7 < t < 1.6); z = z if t < 2.5 else 1.05 * (1 - eo((t - 2.55) / .35)) if t > 2.55 else 1.05; rot = lerp(45, 15, ramp(t, 1.75, 2.5)) + 10 * math.sin((t - .7) * 9) * (.7 < t < 1.6)
-    G.location = (x + IC.x, IC.y, IC.z + z); G.rotation_euler = (0, 0, math.radians(rot)); s.location = (x + 1.5, -1, 9); s.data.energy = 260; u = t / 4.4; C.location = (HV(.9, 1.2) - .5 * u, HV(-13, -10.5) + .6 * u, HV(24, 15.5) - .6 * u); look(C, (HV(1.3, 1.2), HV(-2.4, -1.2), 0))
+    G.location = (x + IC.x, IC.y, IC.z + z); G.rotation_euler = (0, 0, math.radians(rot)); s.location = (x + 1.5, -1, 9); s.data.energy = 260; u = t / 4.4; C.location = (HV(.9, 1.2) - .5 * u, HV(-12.2, -9.0) + .6 * u, HV(24, 15.5) - .6 * u); look(C, (HV(1.3, 1.2), HV(-1.6, .3), 0))
 run('fit_' + MODE, 4.6, step)
