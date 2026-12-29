@@ -1,19 +1,14 @@
 {
- "labor": {
-  "title": "《Labor of Thy Hands》",
-  "creator": "Prelinger 档案",
-  "year": "1955",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/LaborOfThyHa",
-  "note": "以色列的职业学校与工厂，约 1950 年代中期"
- },
- "pal41": {
-  "title": "《Palestine, 1941》",
-  "creator": "作者未注明",
-  "year": "1941",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/palestine-1941",
-  "note": "英国托管时期的巴勒斯坦"
+ "kunsan": {
+  "title": "《Aircraft Metal Technology》",
+  "creator": "美国空军",
+  "year": "",
+  "license": "公有领域",
+  "url": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
+  "note": "",
+  "at": [
+   15.0
+  ]
  },
  "ame1": {
   "title": "《American Engineer》第一部分",
@@ -21,15 +16,10 @@
   "year": "1956",
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/American1956",
-  "note": ""
- },
- "ame2": {
-  "title": "《American Engineer》第二部分",
-  "creator": "Jam Handy Organization",
-  "year": "1956",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/American1956_2",
-  "note": ""
+  "note": "",
+  "at": [
+   430.0
+  ]
  },
  "ame3": {
   "title": "《American Engineer》第三部分",
@@ -37,79 +27,11 @@
   "year": "1956",
   "license": "http://creativecommons.org/licenses/publicdomain/",
   "url": "https://archive.org/details/American1956_3",
-  "note": ""
- },
- "machin": {
-  "title": "《The Machinist and Tool Maker》",
-  "creator": "Burton Holmes Films",
-  "year": "1942",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Machinis1942",
-  "note": "机械师职业介绍片"
- },
- "steelh": {
-  "title": "《Industries of the United States: Steel – The Hardest Metal in the World》",
-  "creator": "Prelinger 档案",
-  "year": "1931",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/steel_the_hardest_metal",
-  "note": "早期硬质合金刀具影片"
- },
- "ngf1": {
-  "title": "《Naval Gun Factory》（NPC-2641，1943-03-26）",
-  "creator": "美国海军",
-  "year": "1943",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/NPC-2641",
-  "note": "炮管车削与锻造"
- },
- "ngf2": {
-  "title": "《Naval Gun Factory》（NPC-2664，1943-10-12）",
-  "creator": "美国海军",
-  "year": "1943",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/NPC-2664",
-  "note": "炮管锻造与加工"
- },
- "mhands": {
-  "title": "《Master Hands》",
-  "creator": "Jam Handy Organization / 雪佛兰",
-  "year": "1936",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/MasterHands27Min1936_201310",
-  "note": "雪佛兰汽车厂"
- },
- "levy": {
-  "title": "《Levy Collection: Middle East》",
-  "creator": "Levy Family",
-  "year": "1933",
-  "license": "http://creativecommons.org/licenses/publicdomain/",
-  "url": "https://archive.org/details/Levycoll1933",
-  "note": "1930 年代的巴勒斯坦"
- },
- "syil1": {
-  "title": "《First CNC Chips! Milling On The Syil X5 Combo》",
-  "creator": "Naomi Wu",
-  "year": "2021",
-  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
-  "url": "https://archive.org/details/youtube-av2ycDRXDzk",
-  "note": ""
- },
- "nlathe": {
-  "title": "《Learning my New Lathe》",
-  "creator": "Naomi Wu",
-  "year": "2023",
-  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
-  "url": "https://archive.org/details/youtube-BlKBlnGhIOY",
-  "note": ""
- },
- "vise": {
-  "title": "《Leveling and Tramming the Vise on my Syil X5 Milling Machine!》",
-  "creator": "Naomi Wu",
-  "year": "2020",
-  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
-  "url": "https://archive.org/details/youtube-L2GZFtc4QXI",
-  "note": ""
+  "note": "",
+  "at": [
+   145.0,
+   160.0
+  ]
  },
  "cnc": {
   "title": "《CNC-Fräsen Aluminium》",
@@ -117,31 +39,13 @@
   "year": "",
   "license": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
-  "note": ""
- },
- "nicer": {
-  "title": "《Machining NICER’s Patches》",
-  "creator": "NASA",
-  "year": "",
-  "license": "公有领域",
-  "url": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm",
-  "note": ""
- },
- "kunsan": {
-  "title": "《Aircraft Metal Technology》",
-  "creator": "美国空军",
-  "year": "",
-  "license": "公有领域",
-  "url": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
-  "note": ""
- },
- "imtex1": {
-  "title": "《IMTEX 2025》",
-  "creator": "Gpkp",
-  "year": "2025",
-  "license": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm",
-  "note": ""
+  "note": "",
+  "at": [
+   33.0,
+   36.0,
+   53.0,
+   62.0
+  ]
  },
  "gear": {
   "title": "《Drilling a gear wheel on a turning machine》",
@@ -149,6 +53,201 @@
   "year": "",
   "license": "",
   "url": "https://commons.wikimedia.org/wiki/File:Drilling_a_gear_wheel_on_a_turning_machine.WebM",
-  "note": ""
+  "note": "",
+  "at": [
+   4.0,
+   10.0,
+   16.0,
+   22.0,
+   24.0,
+   27.0,
+   34.0,
+   38.0,
+   42.0,
+   48.0,
+   49.0
+  ]
+ },
+ "syil1": {
+  "title": "《First CNC Chips! Milling On The Syil X5 Combo》",
+  "creator": "Naomi Wu",
+  "year": "2021",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-av2ycDRXDzk",
+  "note": "",
+  "at": [
+   208.0,
+   510.0,
+   680.0,
+   756.0
+  ]
+ },
+ "imtex1": {
+  "title": "《IMTEX 2025》",
+  "creator": "Gpkp",
+  "year": "2025",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm",
+  "note": "",
+  "at": [
+   0.5
+  ]
+ },
+ "steelh": {
+  "title": "《Industries of the United States: Steel – The Hardest Metal in the World》",
+  "creator": "Prelinger 档案",
+  "year": "1931",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/steel_the_hardest_metal",
+  "note": "早期硬质合金刀具影片",
+  "at": [
+   72.0,
+   124.0,
+   358.0,
+   520.0
+  ]
+ },
+ "labor": {
+  "title": "《Labor of Thy Hands》",
+  "creator": "Prelinger 档案",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/LaborOfThyHa",
+  "note": "以色列的职业学校与工厂，约 1950 年代中期",
+  "at": [
+   6.0,
+   168.0,
+   186.0,
+   192.0,
+   226.0,
+   236.0,
+   242.0,
+   270.0,
+   276.0,
+   366.0,
+   734.0
+  ]
+ },
+ "nlathe": {
+  "title": "《Learning my New Lathe》",
+  "creator": "Naomi Wu",
+  "year": "2023",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-BlKBlnGhIOY",
+  "note": "",
+  "at": [
+   20.0
+  ]
+ },
+ "vise": {
+  "title": "《Leveling and Tramming the Vise on my Syil X5 Milling Machine!》",
+  "creator": "Naomi Wu",
+  "year": "2020",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-L2GZFtc4QXI",
+  "note": "",
+  "at": [
+   490.0,
+   590.0,
+   604.0
+  ]
+ },
+ "levy": {
+  "title": "《Levy Collection: Middle East》",
+  "creator": "Levy Family",
+  "year": "1933",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Levycoll1933",
+  "note": "1930 年代的巴勒斯坦",
+  "at": [
+   52.0,
+   58.0
+  ]
+ },
+ "nicer": {
+  "title": "《Machining NICER’s Patches》",
+  "creator": "NASA",
+  "year": "",
+  "license": "公有领域",
+  "url": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm",
+  "note": "",
+  "at": [
+   36.0,
+   47.0,
+   52.0,
+   74.0,
+   84.0,
+   86.0,
+   99.5,
+   108.0
+  ]
+ },
+ "mhands": {
+  "title": "《Master Hands》",
+  "creator": "Jam Handy Organization / 雪佛兰",
+  "year": "1936",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/MasterHands27Min1936_201310",
+  "note": "雪佛兰汽车厂",
+  "at": [
+   109.0,
+   128.0,
+   640.0,
+   820.0,
+   868.0
+  ]
+ },
+ "ngf1": {
+  "title": "《Naval Gun Factory》（NPC-2641，1943-03-26）",
+  "creator": "美国海军",
+  "year": "1943",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/NPC-2641",
+  "note": "炮管车削与锻造",
+  "at": [
+   27.0
+  ]
+ },
+ "ngf2": {
+  "title": "《Naval Gun Factory》（NPC-2664，1943-10-12）",
+  "creator": "美国海军",
+  "year": "1943",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/NPC-2664",
+  "note": "炮管锻造与加工",
+  "at": [
+   401.0
+  ]
+ },
+ "pal41": {
+  "title": "《Palestine, 1941》",
+  "creator": "作者未注明",
+  "year": "1941",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/palestine-1941",
+  "note": "英国托管时期的巴勒斯坦",
+  "at": [
+   117.0,
+   160.0,
+   198.0,
+   204.0
+  ]
+ },
+ "machin": {
+  "title": "《The Machinist and Tool Maker》",
+  "creator": "Burton Holmes Films",
+  "year": "1942",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Machinis1942",
+  "note": "机械师职业介绍片",
+  "at": [
+   16.0,
+   87.0,
+   99.0,
+   213.0,
+   216.0,
+   235.0,
+   254.0
+  ]
  }
 }

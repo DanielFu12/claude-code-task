@@ -1,358 +1,453 @@
-# 《一封来信——巴菲特与伊斯卡》出处与口径
+# 《切钢的小刀片——巴菲特与伊斯卡》出处与口径
 
-片长 11:52.3。一手来源：伯克希尔 1983、2006–2015、2025 年致股东信，伯克希尔 2013、2016–2025 年 10-K 与 2024、2025 年年报，伯克希尔与伊斯卡联合公告（2006-05-05）、伯克希尔声明（2013-05-01，路透报道）、山特维克 2024 年年报；报道：Globes（2006-05-07、2006-07-17、2013-05-01、2025-03-26）、ISRAEL21c（2006-09-25）、路透 / Ynet（2006-09-18）、《以色列时报》（2022-04-04）、CNBC（2007-10-29）；核实过程见 `research/核实笔记.md`。
+片长 17:27.7。一手来源：伯克希尔历年致股东信（1983、2006–2015）、伯克希尔与伊斯卡联合公告（2006-05-05、2006-07-05）、伯克希尔 10-K（2013、2020、2021、2025）与 2026 年三季报；斯特夫、埃坦、哈帕兹接受行业媒体的专访。巴菲特去世见伯克希尔公告（Business Wire，2026-12-01）。核实过程与流行说法的勘误见 `research/核实笔记.md`。
 
-**口径原则**：买价写“40 亿美元买下八成”（2006 年致股东信），宣布时的估值 50 亿美元（2006-05-05 联合公告）；“八个多月”= 2005-10-25 → 2006-07-05（本片推算）；2013 年整体约 102.5 亿美元 = 20.5 亿 ÷ 20%（本片推算，Globes 同日报道“两倍”）；2005 年“超过 10 亿美元”是媒体报道的销售额，2025 年“约 41 亿美元”是伯克希尔 10-K 的收入，两者都不是利润，中间含泰珂洛等收购。伯克希尔不单独公布伊斯卡的利润金额，片中不写利润数字。战争期间主厂停没停工，报道说法相反，旁白不说。2026-12-01 之后的事，主语一律是“伯克希尔”。
+**口径原则**：“第一次”指伯克希尔第一笔**控股收购**总部在美国以外的企业，此前只买过外国公司的股票；伯克希尔不单独公布 IMC 的利润金额，片中只说增减幅度；公司自己的算法（3%、15%—20%、七秒半）都说明是谁说的；战时主厂停工几天的报道与埃坦的回忆并列；巴菲特一律用回顾口吻。
 
 ## 逐句旁白
 
 
 ### 开场
 
-- `0:00.9` 2005 年 10 月 25 日，巴菲特收到一封一页多的信。写信的人，他此前一无所知。
-  - 出处：伯克希尔 2006 年致股东信（“On October 25, 2005, I received a 1¼-page letter from someone of whom I knew nothing”）
-- `0:09.1` 信的开头是：我写信，是想向您介绍伊斯卡。
-  - 出处：伯克希尔 2006 年致股东信（“I am writing to introduce you to ISCAR”）
-- `0:15.2` 伊斯卡是以色列的一家刀具公司。八个多月后，伯克希尔花 40 亿美元，买下了它八成的股份。巴菲特说，这是他第一次买下总部在美国以外的公司。
-  - 出处：伯克希尔 2006 年致股东信（80%、40 亿美元；“having never bought a business based outside of the U.S.”）
-- `0:28.3` 交易完成刚好一周，以色列和黎巴嫩真主党之间爆发战争。一个多月里，四千多枚火箭弹落在以色列北部；伊斯卡的总部特芬，就在北部，离黎巴嫩边境不远。
-  - 出处：ISRAEL21c（2006-09-25）（四千多枚火箭弹落在以色列北部；特芬离边境不远）；战争 2006-07-12 开始；交割 07-05（2006 年致股东信）
-- `0:41.7` 一封陌生人的来信，一家离战火不远的工厂。一向谨慎的巴菲特，第一次收购总部在美国以外的公司，为什么选了它？这 40 亿美元，又买得值不值？
-  - 出处：本片设问
+- `0:00.9` 汽车的发动机，飞机的起落架，都有许多零件要经过切削才能做成。钢和钛那么结实，拿什么去切？
+  - 出处：常识；10-K：主要客户在汽车、航空航天、工程和机械行业
+- `0:09.5` 靠的是一种小刀片，很多只有指甲盖那么大。它装在刀杆上，随着机床工作，把多余的金属一层一层削掉。用钝了，就换一片新的。
+  - 出处：2006 年信：small, consumable cutting tools；10-K：inserts … are consumed during their use
+- `0:20.3` 2006 年 7 月，巴菲特执掌的伯克希尔·哈撒韦，花 40 亿美元现金，买下了一家以色列公司八成的股权。这家公司做的，就是这种刀片。它叫伊斯卡。
+  - 出处：2006 年信；2006-07-05 完成公告
+- `0:32.1` 在这之前，巴菲特买过一些外国公司的股票。可是，直接控股收购一家总部在美国以外的企业，这在伯克希尔的历史上是第一次。
+  - 出处：2006 年信：never bought a business based outside of the U.S. (though I had bought a number of foreign stocks)；美联社 2006-07-05
+- `0:42.1` 七年以后，创始家族把剩下的两成也卖给了伯克希尔，作价 20.5 亿美元。从此，伊斯卡成了伯克希尔的全资子公司。
+  - 出处：2013 年 10-K；2013 年信
+- `0:51.8` 刀片这么小，全世界做刀具的公司又有几百家。伊斯卡凭什么值这么多钱？巴菲特第一次到美国以外去买一家企业，又为什么选中了它？
+  - 出处：10-K：IMC competes with hundreds of companies
 
-### 一封来信
+### 第一章 切钢的刀片
 
-- `0:58.6` 写信的人叫埃坦·韦特海默，是伊斯卡的董事长。信里说，伊斯卡的刀具生意，做到了 61 个国家。
-  - 出处：伯克希尔 2006 年致股东信（Eitan Wertheimer, chairman；61 个国家）
-- `1:06.8` 接着，他谈到家族的打算：像很多大家族企业一样，他们一直在考虑传承和所有权的问题，也为伊斯卡的将来想了很多。
-  - 出处：伯克希尔 2006 年致股东信（“like many large family businesses … generational and ownership issues”）
-- `1:16.3` 他们的结论是：伯克希尔，会是伊斯卡理想的归宿。
-  - 出处：伯克希尔 2006 年致股东信（“Berkshire Hathaway would be the ideal home for ISCAR”）
-- `1:21.8` 为什么是伯克希尔？巴菲特早在 1983 年就写明：不管出价多高，伯克希尔都无意卖掉旗下任何一家好企业。对一个正在考虑传承的家族来说，这意味着公司卖出去以后，不会再被转手。
-  - 出处：伯克希尔 1983 年致股东信（“regardless of price, we have no interest at all in selling any good businesses”）
-- `1:36.8` 巴菲特后来写道：这封信，让公司的质量和管理层的品格，跃然纸上。
-  - 出处：伯克希尔 2006 年致股东信（“made the quality of the company and the character of its management leap off the page”）
-- `1:44.5` 2005 年 11 月，埃坦带着 CEO 雅各布·哈帕兹和财务总监丹尼·戈德曼来到奥马哈。谈了几个小时，巴菲特就认定：这是一群能干又可以托付的经理人，公司卖掉以后，他们会像从前一样全力经营。
-  - 出处：伯克希尔 2006 年致股东信（2005 年 11 月奥马哈；Jacob Harpaz、Danny Goldman；能干、可托付，卖后同样努力）
-- `2:00.4` 剩下的难处在巴菲特自己。他买过不少外国股票，却从没买过总部在美国以外的公司。所以他先补课，把税务和司法管辖上的问题弄清楚。
-  - 出处：伯克希尔 2006 年致股东信（外国股票 vs 外国公司；“tax and jurisdictional issues”）
-- `2:12.2` 2006 年 5 月，双方宣布交易，给伊斯卡的估值是 50 亿美元。7 月 5 日交割：伯克希尔付 40 亿美元，拿下八成；剩下两成留在韦特海默家族手里，巴菲特称他们是宝贵的合伙人。
-  - 出处：伯克希尔新闻稿（2006-05-05）（估值 50 亿美元）；伯克希尔 2006 年致股东信（7 月 5 日，40 亿美元，80%；“valued partners”）
+- `1:07.4` 先说清楚，伊斯卡卖的不是厨房里的菜刀，也不是刮胡子的刀片。它的客户是工厂：造汽车的，造飞机的，造机器的。
+  - 出处：10-K 客户构成
+- `1:17.5` 工厂里有一类设备，叫机床。金属毛坯装进去，经过一道道切削，就成了一根轴、一个齿轮，或者一个发动机缸体。
+  - 出处：常识；10-K 产品线
+- `1:27.1` 机床又大又贵。真正碰到金属的，却是刀杆头上那片小小的刀片。
+  - 出处：2006 年信：used in conjunction with large and expensive machine tools
+- `1:34.2` 刀杆是钢做的，能用很久。刀片是耗材，一条刃磨钝了，就松开来换个角度，用另一条刃接着切。几条刃都磨钝了，再换上一片新的。
+  - 出处：10-K：consumable cemented tungsten carbide inserts and steel tool holders
+- `1:46.1` 切削的时候，刀尖要顶住高温和巨大的压力。所以这种刀片大多用硬质合金来做：用金属钴，把极细的碳化钨颗粒粘结在一起。
+  - 出处：《Shop Metalworking Technology》：约 80% 碳化钨，钴为粘结剂，要承受 extreme heat and force
+- `1:57.5` 做刀片，有点像烧瓷器。先把粉末压成形，再送进一千五百度左右的炉子里烧结，体积会缩掉差不多一半。出炉以后的刀片，要用镶着金刚石的砂轮才磨得动。大多数刀片还要再镀上一层极薄的涂层。
+  - 出处：同业山特维克公开的工艺（Birth of an Insert 图解；上述杂志）
+- `2:14.5` 被切的金属不同，刀片的配方、刃形和涂层也要跟着变。伊斯卡所在的集团，光是专门设计的刀片，就有几百种。
+  - 出处：CTE《ISO 与专用刀片》：every material requires a specific insert grade and geometry；10-K：hundreds of types
+- `2:24.1` 这样一门讲究的生意，最早是从一间厨房里开始的。
+  - 出处：过渡
 
-### 一家什么样的公司
+### 第二章 从厨房到工业园
 
-- `2:29.3` 伊斯卡的故事，要从埃坦的父亲斯特夫说起。斯特夫 1926 年生在德国，1937 年，为了躲避纳粹，随家人移居当时由英国托管的巴勒斯坦。
-  - 出处：Wikipedia：Stef Wertheimer（1926 年生于德国基彭海姆；1937 年移居英国托管的巴勒斯坦）
-- `2:41.2` 1952 年，他在以色列北部的纳哈里亚，自家旁边的一间小棚子里，开了一家做金属加工和刀具的小作坊，取名伊斯卡。
-  - 出处：Wikipedia：Stef Wertheimer（1952 年纳哈里亚自家旁的小棚子）
-- `2:50.5` 1982 年，伊斯卡搬进斯特夫在加利利山区建起的特芬工业园。
-  - 出处：Wikipedia：Stef Wertheimer（1982 年特芬工业园）
-- `2:56.0` 在儿子埃坦的带领下，伊斯卡从以色列走向欧洲、亚洲和美洲，成了一家精密切削刀具公司；1995 年，埃坦出任 CEO。
-  - 出处：Times of Israel（2022-04-04）（埃坦 1995 年起任 CEO；扩张至欧洲、亚洲、美洲）
-- `3:06.5` 伊斯卡卖的是什么？是装在机床上的小刀片。刀片用碳化钨硬质合金做成，夹在钢制的刀杆上，用来车削、铣削、钻孔、切槽，加工各种金属零件。
-  - 出处：伯克希尔 10-K（2016–2025 年，制造业板块 IMC 描述）（IMC：硬质合金刀片、钢制刀杆；车削、铣削、钻孔、切槽）
-- `3:19.3` 刀片在加工中会磨损，用完就得换新的。巴菲特说，这是和昂贵的大型机床配套使用的小型消耗性刀具。
-  - 出处：伯克希尔 2006 年致股东信（“small, consumable cutting tools that are used in conjunction with large and expensive machine tools”）
-- `3:28.3` 这些刀片，占了伊斯卡销售额和利润的大部分。它的客户主要是跨国大企业，分布在汽车、航空航天、工程和机械等行业。
-  - 出处：伯克希尔 10-K（2016–2025 年，制造业板块 IMC 描述）（刀片占销售额和利润的大部分；跨国客户：汽车、航空航天、工程、机械）
-- `3:38.1` 严格说，伯克希尔买下的是伊斯卡所属的集团 IMC，旗下还有韩国的特固克、英格索尔等品牌。巴菲特早年一直把整个集团叫作伊斯卡，本片也沿用这个叫法。
-  - 出处：伯克希尔 10-K（2016–2025 年，制造业板块 IMC 描述）（IMC 旗下 ISCAR、TaeguTec、Ingersoll 等）；伯克希尔 2014 年致股东信（“IMC (I’ve called it Iscar)”）
-- `3:51.3` 按伯克希尔的年报，IMC 是全球三大跨国硬质合金刀具制造商之一。
-  - 出处：伯克希尔 10-K（2016–2025 年，制造业板块 IMC 描述）（“one of the three largest multinational manufacturers of consumable carbide cutting tools”）
+- `2:30.1` 创始人斯特夫·韦特海默，1926 年出生在德国。1937 年，为了躲避纳粹，他随家人逃到了英国统治下的巴勒斯坦。
+  - 出处：维基百科（引自传）；《环球报》2025-03-26
+- `2:39.3` 他十三岁就离开了学校，先后在眼镜店和照相机修理铺当学徒，靠手艺吃饭。以色列建国以后，他进了军工机构拉斐尔，却因为没有工程师文凭，被辞退了。那时他二十五岁，已经结婚，有两个孩子。
+  - 出处：维基百科；TheMarker 2018-04-18；CTE《Tool Story》
+- `2:55.2` 找不到工作，他就自己干。1952 年 1 月，伊斯卡成立。据他回忆，他没有车库，连汽车都没有，公司就开在自家的厨房里。
+  - 出处：CTE：started the company in his kitchen；“I did not have a garage … I didn’t even have a car!”
+- `3:05.1` 给公司起名的时候，他本来想用刚出生不久的儿子的名字。妻子劝他说，万一办不成呢，还是别用了。最后定下的名字，就是伊斯卡，取自“以色列”和“硬质合金”两个英文词的开头。
+  - 出处：《今日加工世界》2007 年 9 月埃坦专访
+- `3:18.1` 记住这个孩子，他叫埃坦。后来给巴菲特写信的，就是他。
+  - 出处：2006 年信
+- `3:23.3` 头一年，公司只有斯特夫一个人。他带着刀具上门，装到客户的车床上，当场教人家怎么把活干得更快。这个做法，伊斯卡后来一直没有丢：卖刀具，也教客户怎么用好刀具。
+  - 出处：CTE：“put them on a lathe and tell them how to do a job quicker”
+- `3:36.8` 可是以色列太小，机械厂没有几家。凡是硬质合金刀具的活，他都接，连木工和采矿用的刀具也做。1956 年，他从一家美国公司买来许可证，学会了自己烧制硬质合金。1958 年，他又到希腊、南斯拉夫和瑞士去找客户。
+  - 出处：CTE（美国公司为 Adamas）
+- `3:55.7` 就这样过了二十多年，公司长得很慢，做的大多是客户定制的零活。斯特夫去德国参加展会，发现自己没有什么特别的东西可讲。
+  - 出处：CTE：“I found that I had nothing special to talk about”
+- `4:05.3` 他决定换个思路，把一样刀具做到比别人好。他选中的是切断刀。零件加工好以后，要从长长的金属棒上切下来，用的就是这种刀。刀身要窄，才省材料；又要伸得深，才切得断。
+  - 出处：切断加工的常识；CTE
+- `4:17.6` 那时候，多数刀片靠螺丝固定。伊斯卡去掉螺丝，让刀杆的夹口靠自身的弹力，把刀片紧紧咬住。1976 年，这种刀上市。斯特夫说，这样一来，换刀片就像给吉列剃须刀换刀片一样容易。
+  - 出处：CTE；《Metalworking News》Self-Grip 一文：靠刀板弹性力夹紧
+- `4:31.3` 他把这看成伊斯卡第一件真正拿得出手的新产品。后来，公司也不再做木工和采矿的刀具，只专注一件事：切金属。
+  - 出处：CTE：first good new product；stopped making tools for mining and woodworking
+- `4:39.7` 八十年代初，斯特夫在加利利山区的特芬办起一座工业园，伊斯卡也搬了进去。以色列缺熟练工人，他早早就办了技术学校自己教，又比多数同行更早用上了自动化。
+  - 出处：CTE；维基百科 ISCAR（1982 年迁入）
+- `4:51.1` 到了埃坦这一代，伊斯卡把生意铺向全世界。1998 年，亚洲金融危机之中，它买下韩国一家老牌的钨制品公司，改名特固克；后来，又买下美国英格索尔的刀具业务。伊斯卡和这些公司组成了一个集团，叫 IMC，生意做到 61 个国家。伯克希尔后来买下的，就是这个集团。
+  - 出处：TaeguTec 公司沿革（原大韩重石）；2006-05-05 公告；2006 年信
 
-### 护城河：让客户多赚钱
+### 第三章 客户买的是什么
 
-- `3:59.4` 刀片是个小东西，伊斯卡凭什么把它做成一门大生意？先看客户怎么算账。
-  - 出处：本章设问
-- `4:05.7` 伊斯卡的主要对手之一、瑞典的山特维克，在年报里写过：对客户来说，刀具只占总制造成本的一小部分，却对生产效率和质量影响很大。
-  - 出处：山特维克 2024 年年报（刀具占总制造成本一小部分，却对生产效率和质量影响很大）
-- `4:16.8` 山特维克把伊斯卡列为高端市场的主要对手。它还写道：在高端市场，拉开差距的是服务和解决方案；中端市场对价格更敏感，要的服务也少。
-  - 出处：山特维克 2024 年年报（高端市场主要对手含 IMC（ISCAR）；高端靠服务和解决方案，中端更看价格）
-- `4:28.8` 巴菲特把伊斯卡的生意说得更透：他们不断开发新刀具，让客户的机床更有效率。结果是，伊斯卡赚钱，是因为它让客户赚到了更多的钱。
-  - 出处：伯克希尔 2006 年致股东信（“makes money because it enables its customers to make more money”）
-- `4:39.5` 他说，要持续成功，没有比这更好的配方了。
-  - 出处：伯克希尔 2006 年致股东信（“There is no better recipe for continued success.”）
-- `4:44.9` 让客户多赚钱，靠的是两样东西。一是刀片本身：伊斯卡每条产品线都有几百种刀片，都是针对客户的技术要求、为提高效率而设计的。二是工程师：它的销售网络遍布几乎每一个主要的制造业中心，配的是技术娴熟的工程师。
-  - 出处：伯克希尔 10-K（2016–2025 年，制造业板块 IMC 描述）（每条产品线数百种刀片，针对客户技术要求、为提高效率设计；销售网络与工程师遍布主要制造业中心）
-- `5:03.5` 一门生意的优势算不算护城河，要过两道关：优势是不是真的？对手能不能学得来？
-  - 出处：护城河两关（宪章一·9）
-- `5:10.6` 第一关，看最难的年份。2009 年，制造业一片低迷。巴菲特写道：全球另外两家领先的小型刀具商都很艰难，大半年都在亏损；伊斯卡的业绩虽然比 2008 年大幅下滑，却始终保持盈利。
-  - 出处：伯克希尔 2009 年致股东信（另外两家领先的小型刀具商大半年亏损；伊斯卡始终盈利）
-- `5:26.2` 2010 年，伊斯卡的利润增长 159%，巴菲特说，表现远远好过它的主要对手。2011 年他又写道：伊斯卡的销售增长和整体表现，在行业里独一无二。
-  - 出处：伯克希尔 2010 年致股东信（+159%）；2011 年致股东信（“unique in its industry”）
-- `5:39.4` 第二关，对手学得来吗？这一行有几百家厂商，不缺实力雄厚的跨国公司，机床和原料在市场上都买得到。可在同一场低谷里，有的领先同行在亏损，伊斯卡照样赚钱；复苏的时候，它也跑在前面。
-  - 出处：伯克希尔 10-K（2016–2025 年，制造业板块 IMC 描述）（数百家竞争者，含多家大型跨国公司）；伯克希尔 2009–2011 年致股东信
-- `5:55.2` 差别在哪？巴菲特的回答很直白：这门生意本身没有什么魔法，魔法来自经营它的人。
-  - 出处：伯克希尔 2006 年致股东信（“It’s a business without magic except for that imparted by the people who run it.”）
-- `6:03.5` 几百种刀片背后的研发，遍布各地的工程师队伍，都是几十年一点点攒起来的，不是对手砸钱就能马上复制的。
-  - 出处：伯克希尔 10-K（2016–2025 年，制造业板块 IMC 描述）（研发与工程师网络）；本片归纳
-- `6:12.0` 所以，伊斯卡的护城河不是天生的垄断，而是一种要不断加固的优势：靠一代代经理人持续开发新刀具，一年年守住。
-  - 出处：本片结论
-
-### 战火与危机
-
-- `6:23.5` 再回到 2006 年夏天，战争刚打响的那几天。
-  - 出处：时间回拨
-- `6:27.6` 7 月 17 日，伊斯卡的 CEO 哈帕兹对以色列《环球报》说：原则上，我们在全世界的布局，就是为了即使以色列或别处的生产不得不停下来，客户也感觉不到变化。
-  - 出处：Globes 2006-07-17（哈帕兹：全球布局使客户感受不到变化）
-- `6:40.3` 8 月 14 日停火。9 月，巴菲特、芒格和五位伯克希尔的同事飞到以色列，参观伊斯卡。这是巴菲特第一次去以色列。
-  - 出处：ISRAEL21c（2006-09-25）（8 月 14 日停火；巴菲特、芒格和五位同事访问）；Ynet / Reuters 2006-09-18（首次访问以色列）
-- `6:49.9` 访问特芬时，巴菲特说：这是我这辈子见过的最令人印象深刻的企业之一。芒格说：这是世界上伟大的公司之一。
-  - 出处：Ynet / Reuters 2006-09-18（“one of the most impressive businesses”）；ISRAEL21c（2006-09-25）（芒格原话）
-- `6:58.9` 回去后，他在股东信里写道：我们每一个人，都从没对哪一家企业这么佩服过。在伊斯卡，就像在整个以色列，头脑和干劲随处可见。
-  - 出处：伯克希尔 2006 年致股东信（“never been more impressed with any operation … brains and energy are ubiquitous”）
-- `7:10.3` 接下来，伊斯卡一路扩张。2007 年秋天，巴菲特去看了它在韩国大邱的工厂；那年年底，伊斯卡在中国大连开了一座大厂。
-  - 出处：伯克希尔 2007 年致股东信（韩国工厂；大连）
-- `7:20.1` 巴菲特这样解释：做刀片的原料是钨，伊斯卡用的钨产自中国。几十年来，伊斯卡把钨运到以色列，用头脑把它变成值钱得多的东西；现在，等于把头脑搬到了钨的身边。
-  - 出处：伯克希尔 2007 年致股东信（“moved the brains to the tungsten”）
-- `7:34.0` 2008 年 11 月，全球经济正在崩塌。伊斯卡却在这时出手，买下了日本的刀具大厂泰珂洛。
-  - 出处：伯克希尔 2008 年致股东信（2008 年 11 月收购泰珂洛）
-- `7:41.7` 在 2009 年的股东信里，巴菲特写道：什么都挡不住伊斯卡，不管是战争、衰退，还是竞争对手。
-  - 出处：伯克希尔 2009 年致股东信（“Nothing stops Israel-based Iscar – not wars, recessions or competitors.”）
-- `7:51.2` 2011 年 3 月，海啸袭击日本东北部沿海，泰珂洛损失惨重；可这一年，泰珂洛的销售额仍然创了新高。那年 11 月，巴菲特去了泰珂洛在福岛县磐城的工厂。
-  - 出处：伯克希尔 2011 年致股东信（海啸；泰珂洛销售创新高；11 月访问磐城）
-
-### 这笔账
-
-- `8:06.1` 那么，40 亿美元买对了吗？伯克希尔不单独公布伊斯卡的利润金额，但有三笔账看得清楚。
-  - 出处：伯克希尔 10-K（2016–2025 年，制造业板块 IMC 描述）（IMC 利润不单独披露）
-- `8:13.4` 第一笔：2011 年，伊斯卡和 BNSF 铁路、中美能源、路博润、马蒙一起，被巴菲特列为伯克希尔除保险以外最赚钱的五家公司，五家的利润都创了新高。此后几年，他一直称它们为“五大引擎”。
-  - 出处：伯克希尔 2011 年致股东信（除保险外最赚钱的五家，均创新高）；2012–2014 年致股东信（“Powerhouse Five”）
-- `8:30.3` 第二笔：韦特海默家族手里有一份卖出期权，可以要求伯克希尔买下他们剩下的两成。2013 年，家族行使了这份期权，作价 20.5 亿美元。
-  - 出处：伯克希尔 2013 年致股东信（put option）；伯克希尔 2013 年 10-K（2013-04-29，20.5 亿美元）
-- `8:42.2` 按这个价钱推算，伊斯卡整体值约 102.5 亿美元，大约是 2006 年 50 亿估值的两倍。七年，翻了一番。
-  - 出处：本片推算：20.5 亿 ÷ 20% = 102.5 亿；Globes 2013-05-01（约两倍）
-- `8:52.6` 巴菲特说：从我们为剩下股份付的价钱，你们就能猜到，这七年 IMC 增长得非常可观。
-  - 出处：伯克希尔 2013-05-01 声明，路透报道（“As you can surmise from the price we’re paying for the remaining interest, IMC has enjoyed very significant growth over the last seven years”）
-- `9:01.4` 第三笔：据报道，2005 年伊斯卡的销售额超过 10 亿美元；到 2025 年，IMC 的收入约 41 亿美元，员工一万四千多人，主要工厂分布在 11 个国家。这里面有自己长出来的，也有泰珂洛这样买进来的。
-  - 出处：Globes 2006-05-07（2005 年销售额超过 10 亿美元）；伯克希尔 2025 年 10-K（收入约 41 亿美元；14,206 名员工；11 个国家）
-- `9:18.3` 2025 年的年报还写着：IMC 很大一部分产品在以色列制造，地区冲突没有对它在以色列的运营造成重大影响。
-  - 出处：伯克希尔 2025 年 10-K（以色列运营未受重大影响）
-
-### 为什么是它
-
-- `9:29.2` 回到开头的问题：巴菲特第一次收购总部在美国以外的公司，为什么选了伊斯卡？
-  - 出处：回扣开场设问
-- `9:35.3` 第一，生意看得懂。小小的刀片，用完就换；它让客户的机床多干活，让客户多赚钱。
-  - 出处：伯克希尔 2006 年致股东信
-- `9:42.9` 第二，人靠得住。巴菲特说，收购一家公司时，能得到一位像埃坦、雅各布或丹尼这样的经理人，已经是福气；一下得到三位，就像赢了赛马的“三冠王”。
-  - 出处：伯克希尔 2008 年致股东信（“Getting three is like winning the Triple Crown.”）
-- `9:56.6` 第三，是卖家自己挑中了伯克希尔。家族要为公司找一个长久的归宿；伯克希尔不卖好企业，原来的经理人也接着经营。
-  - 出处：伯克希尔 2006 年致股东信；伯克希尔 1983 年致股东信
-- `10:06.2` 2013 年，埃坦说：巴菲特承诺，只要他在世，伊斯卡就不会离开以色列。这正是父亲斯特夫一直的梦想：一家在以色列制造、在以色列成长、为以色列创造就业的公司。
-  - 出处：Globes 2013-05-01（埃坦：巴菲特承诺在世时伊斯卡不离开以色列；斯特夫的梦想）
-- `10:19.9` 写信的埃坦，2022 年因病去世，终年 70 岁；创始人斯特夫，2025 年去世，终年 98 岁；读信的巴菲特，2026 年 12 月 1 日去世。
-  - 出处：Times of Israel（2022-04-04）（埃坦 70 岁）；Wikipedia：Stef Wertheimer（2025-03-26，98 岁）；伯克希尔公告 2026-12-01
-- `10:32.1` 如今，伊斯卡的总部，仍在斯特夫当年在加利利山区建起的特芬工业园里。
-  - 出处：伯克希尔 2025 年 10-K（IMC 总部：以色列特芬）
-
-### 带走什么
-
-- `10:39.9` 从伊斯卡这笔买卖里，至少能带走三件事。
+- `5:12.2` 伊斯卡靠什么赚钱？它主要卖两样东西：一样是刀杆，一样是刀片。刀杆买一次能用很久，刀片会磨损，得不停地买。销售和利润，大头都来自刀片。
+  - 出处：10-K 2025：Inserts comprise a major portion of IMC’s sales and earnings
+- `5:25.9` 这和卖剃须刀很像：刀架用很久，刀片要常换。只要机床还在转，刀片就得接着买。
   - 出处：本片归纳
-- `10:43.8` 第一，好生意的道理可以很朴素：帮客户多赚钱，客户才会一直回来买。
+- `5:33.9` 可是，刀片别家也能做，客户为什么要买伊斯卡的？看一笔账。
+  - 出处：过渡
+- `5:40.2` 2013 年，执掌伊斯卡的雅各布·哈帕兹给客户算过：刀具只占生产总成本的百分之三。
+  - 出处：《Shop Metalworking Technology》2013 年 6 月
+- `5:47.7` 假如做一个零件的成本是一百块，刀具只占三块。刀具降价三成，省下九毛钱。刀具寿命延长一倍，也不过省一块五。
+  - 出处：由 3% 推算；寿命一项同上文 1.5%
+- `5:59.2` 真正的大头，是机床、人工和厂房这些开销。它们多半按时间算，机器每转一个小时，就花掉一个小时的钱。同样一个小时，要是能多做几个零件，摊到每个零件上的钱就少了。
+  - 出处：成本分摊的常识
+- `6:14.1` 所以哈帕兹劝客户，别光盯着刀具的价钱，要让机床切得更快。照他的算法，这样做，头一年就能把生产成本降低百分之十五到二十。还是那个一百块的零件，能省下十五到二十块。
+  - 出处：同上：“cut the cost of production in the first year by 15 to 20 per cent”
+- `6:30.3` 看一个例子。切断一根直径十厘米的金属棒，据哈帕兹说，伊斯卡刚做切断刀的时候，最快要四分半钟；到 2023 年，只要七秒半。
+  - 出处：SEISANZAI 2023 哈帕兹专访：100 mm … 7.5 seconds；the record at that time was 4.5 minutes
+- `6:42.1` 这样的效率，才是伊斯卡真正在卖的东西。刀片贵一点，客户不太心疼；机床干得慢，客户才心疼。
   - 出处：本片归纳
-- `10:50.0` 第二，买公司就是选人。这笔交易里，巴菲特最看重的，是经理人值不值得托付。
+- `6:50.6` 那怎么让客户的机床快起来？除了好刀具，还要有人走进车间。全世界几乎每一个主要的制造业中心，都有集团的工程师和技术人员。他们和客户一起选刀具、改工艺，有时连该买什么机床，都帮着出主意。
+  - 出处：10-K：nearly every major manufacturing center；SEISANZAI 2023 哈帕兹专访
+- `7:07.4` 巴菲特在 2006 年的股东信里，把这门生意说透了：伊斯卡赚钱，是因为它让客户赚到更多的钱。要想长久成功，没有比这更好的办法了。
+  - 出处：2006 年致股东信
+
+### 第四章 护城河
+
+- `7:23.4` 帮客户提高效率，同行里的大公司也在做。伊斯卡的优势是真的吗？又能守多久？
+  - 出处：10-K：有数百家对手。**片中不把山特维克、肯纳金属和下一句的“亏损”放在一起**，巴菲特没有点名
+- `7:29.1` 先看第一关。优势真不真，坏年景里看得最清楚。2009 年，金融危机还没过去，工厂订单大减。巴菲特写道，世界上另外两家领先的刀具公司，那一年的大半时间都在亏损。
+  - 出处：2009 年信：each operating at a loss throughout much of the year
+- `7:42.2` 伊斯卡的利润也明显下滑，但它一直在赚钱，同时还在整合一家刚买来的日本同行。
+  - 出处：同上：regularly reported profits, even while it was integrating and rationalizing Tungaloy
+- `7:48.6` 第二年，伊斯卡的利润增长了百分之一百五十九。前一年基数低，反弹自然大一些；可巴菲特说，这个成绩，远远好过它的主要对手。
+  - 出处：2010 年信：far superior to that of Iscar’s main competitors
+- `7:58.5` 第一关过了，再看第二关：对手学不学得去？先说实话，单看一片刀片，是学得去的。那把不用螺丝的切断刀推出以后，同行很快就做出了类似的设计。
+  - 出处：《Metalworking News》：similar designs soon followed
+- `8:10.7` 既然产品会被模仿，伊斯卡靠什么守住生意？主要靠三样。
   - 出处：本片归纳
-- `10:57.2` 第三，跨出熟悉的领域，先补课。第一次买总部在美国以外的公司，他先把税务和司法管辖上的问题弄清楚，再出手。
-  - 出处：伯克希尔 2006 年致股东信
-- `11:07.2` 一封陌生人的来信，换来一笔 40 亿美元的交易。靠的是写信人的公司够好，也靠收信人几十年攒下的信誉。
+- `8:16.0` 第一样，换起来麻烦。有一大类刀片按国际标准做，各家大体通用，换牌子很容易。可是还有一类专用刀片，要配同一个牌子的刀杆，伊斯卡就有不少这样的产品。
+  - 出处：CTE《ISO 与专用刀片》：typically interchangeable / brand-specific；伊斯卡 DOVE-IQ-TURN 产品说明
+- `8:28.4` 生产线用惯了专用刀片，再换牌子，就要连刀杆一起换，切削参数也得重新试。为了在刀片上省几毛钱，去折腾一条运转正常的生产线，并不划算。
+  - 出处：由上条推论（本片判断，不作引用）
+- `8:40.2` 第二样，跑得快。2007 年，有人问埃坦，担不担心技术被人拿走。他说：要在知识产权上做到最好，唯一的机会，就是不停地发明。我们当然会被抄。
+  - 出处：《今日加工世界》2007 年 9 月
+- `8:53.9` 据 2013 年的报道，伊斯卡把收入的百分之五到六投进研发，四成的收入，来自问世不到五年的新产品。公司内部的研发团队还互相竞赛，专门改进自家刚做出来的新产品。它要做到的是：等对手学会了这一代，自己的下一代已经上市。
+  - 出处：《Shop Metalworking Technology》2013 年 6 月；末句为本片归纳
+- `9:12.0` 第三样，是人和网络。合金怎么配，刀刃怎么磨，哪种金属该怎么切，这些经验，是几十年里在一个个车间攒出来的。设备可以买，经验和信任只能慢慢积累。哈帕兹说过，他们大约一半的销售，靠的是和客户的长期关系。
+  - 出处：ETMM 哈帕兹专访：“50% of our sales are based on those relationships”
+- `9:29.6` 所以，伊斯卡的护城河，靠的不是哪一项专利，而是一直能帮客户多赚钱的本事。这条河得天天挖，一停下来，就会变浅。
   - 出处：本片归纳
-- `11:16.2` 伊斯卡，是主人自己找上门来。还有一家公司，是巴菲特自己走进店里去谈的。
-  - 出处：伯克希尔 1983 年致股东信（内布拉斯加家具城）
-- `11:22.4` 1983 年 8 月 30 日，他生日那天，带着一份一页多的收购提议书，走进了奥马哈的内布拉斯加家具城。没有审计，也没有盘点存货。
-  - 出处：伯克希尔 1983 年致股东信（1983-08-30 生日，一页多提议书，无审计、无存货盘点）
-- `11:32.4` 下一期：内布拉斯加家具城。一位初到美国时一句英语都不会的移民，凭什么让巴菲特说：宁可和灰熊摔跤，也不愿和她的家族竞争？
-  - 出处：伯克希尔 1983 年致股东信（“I’d rather wrestle grizzlies than compete with Mrs. B and her progeny”）
+- `9:39.3` 巴菲特也看到了这一点。他说，这门生意没有什么魔法；要说有，也是经营它的人带来的。
+  - 出处：2006 年致股东信
+- `9:47.4` 这么好的生意，主人为什么要卖？
+  - 出处：过渡
 
-### 片尾
+### 第五章 一封来信
 
-- `11:44.2` 无旁白：下期预告的落版字“下期 · 内布拉斯加家具城”化作粒子，汇聚成「巴芒价值」logo
+- `9:52.0` 不是因为缺钱，也不是因为经营不好，埃坦后来说得很清楚。他想的是以后的事：要让客户和员工，再安心五十年，甚至更久。
+  - 出处：《今日加工世界》2007：“We didn’t do it because we needed the money, or because we were unsuccessful”；“another 50 years or more”
+- `10:02.0` 家族企业做大了，常常要面对两个问题：谁来接班，股权归谁。埃坦的办法，是给伊斯卡找一个长久的归宿。
+  - 出处：2006 年信所引埃坦来信：generational transfer and ownership
+- `10:11.1` 2005 年 10 月 25 日，巴菲特收到一封一页多的信。写信的就是埃坦，而巴菲特当时对他一无所知。
+  - 出处：2006 年信：a 1¼-page letter from Eitan, of whom I then knew nothing
+- `10:19.5` 信的开头是：我写这封信，是想向您介绍伊斯卡。信里还说，家族为伊斯卡的将来想了很多，结论是，伯克希尔会是它最理想的归宿。
+  - 出处：2006 年信
+- `10:31.1` 为什么是伯克希尔？它有一条公开了二十多年的原则：手里的好企业，别人出多高的价，也不卖。对一个想让公司长久安稳的家族来说，这一条很要紧。
+  - 出处：1983 年信股东原则；后半句为本片判断
+- `10:43.5` 巴菲特读完信，觉得公司的质量和管理层的品格，都跃然纸上。11 月，埃坦、哈帕兹和财务负责人丹尼·戈德曼来到奥马哈。谈了几个小时，巴菲特就相信，这几个人才干出众，公司卖掉以后，也会照样用心经营。
+  - 出处：2006 年信：A few hours with them convinced me …
+- `11:00.3` 生意好，人也信得过，还剩一道坎。伯克希尔从来没有买下过总部在美国以外的企业，巴菲特得先把税务和司法管辖上的问题弄明白。
+  - 出处：2006 年信：I needed to get educated on some tax and jurisdictional matters
+- `11:11.3` 2006 年 5 月 5 日，伯克希尔宣布，按 50 亿美元的整体估值，买下伊斯卡所在的 IMC 集团八成的股权。7 月 5 日交易完成，伯克希尔付了 40 亿美元。韦特海默家族留下两成，原来的管理层接着经营，总部仍在特芬。
+  - 出处：2006-05-05、2006-07-05 联合公告；2006 年信
+- `11:28.8` 这里有一点要分清。巴菲特以前也在国外投过资，比如中国石油，但那是买股票，做小股东。伊斯卡不一样，伯克希尔拿到了控股权，它从此成了伯克希尔自己的子公司。
+  - 出处：2006 年信持股表（中国石油）；2013 年信：when we bought control in 2006
 
-## 原声
+### 第六章 战火与危机
 
-本期没有原声。巴菲特、埃坦、芒格的话都出自股东信、公告和署名报道的文字，只用屏幕引语卡或屏幕文字呈现。
+- `11:43.9` 交易完成才一个星期，战争就来了。2006 年 7 月 12 日，以色列和黎巴嫩真主党开战。到 8 月 14 日停火，有四千多枚火箭弹落在以色列北部。特芬，离黎巴嫩边境不远。
+  - 出处：维基百科；ISRAEL21c 2006-09-25
+- `11:58.0` 据报道，伊斯卡的主厂一度停工几天。可是埃坦后来回忆，他们把一半的人送到特拉维夫，接着干活，没有漏掉一批货，也没有耽误一个客户。
+  - 出处：《今日加工世界》2007（“kept on working”）；ISRAEL21c 2006-09-25：主厂停工几天。两种说法都交代
+- `12:09.1` 他说，能撑下来，一是自动化程度高，二是大家干得更卖力，三是集团的员工只有三分之一在以色列，其余的多在韩国、美国、巴西、中国、日本和欧洲。
+  - 出处：同上：Israel is only one-third of our workforce
+- `12:21.9` 停火一个月后，巴菲特和芒格来到特芬。据当时负责接待的人回忆，巴菲特请全体员工都到场，连保洁员也不例外。他让大家放心，还在工厂的食堂里，和他们一起吃了午饭。
+  - 出处：Ynet 2026-12 对传播顾问 Yael Shavit 的采访
+- `12:35.5` 后来，巴菲特在股东信里写到这次访问：我们每一个人，都从来没有对哪家企业这么佩服过。
+  - 出处：2006 年致股东信
+- `12:44.5` 埃坦还带巴菲特去逛芝加哥的机床展。埃坦说，是时候让大家尊重造东西的人了。
+  - 出处：《今日加工世界》2007：“it’s time that people respect the people who manufacture things”
+- `12:51.5` 第二年，伊斯卡又往中国走了一步。做刀片离不开钨，伊斯卡用的钨产自中国，几十年来，都是运到以色列去加工。2007 年底，它在大连开了一座大厂。巴菲特打了个比方：这等于把头脑搬到了钨的身边。
+  - 出处：2007 年信：we’ve now moved the brains to the tungsten
+- `13:07.9` 2008 年 11 月，金融危机正深，伊斯卡却出手买下了日本的刀具大厂泰珂洛。它就是前面提到的那家日本同行。
+  - 出处：2008 年信：late-November purchase；2011 年信
+- `13:17.5` 2011 年 3 月，日本发生大地震和海啸，泰珂洛损失不小。可就在这一年，它的销售额反而创下了新高。
+  - 出处：2011 年信：went on to set a sales record in 2011
+- `13:26.3` 巴菲特在 2009 年的信里写过：什么都挡不住伊斯卡，战争、衰退、竞争对手，都不行。到了 2011 年，还可以再添上一样：海啸。
+  - 出处：2009 年致股东信
+
+### 第七章 这笔账
+
+- `13:41.1` 这笔买卖值吗？伯克希尔不单独公布伊斯卡的利润金额，但有几个数字看得见。
+  - 出处：10-K 只给收入与增减幅度
+- `13:47.4` 2011 年，伊斯卡和 BNSF 铁路等四家公司一起，被巴菲特列为伯克希尔在保险以外最大的五家公司，那一年，五家的营业利润都创了新高。
+  - 出处：2011 年信：each of our five largest non-insurance companies … record operating earnings
+- `13:59.1` 2013 年，韦特海默家族行使当初约定的权利，把剩下的两成卖给伯克希尔，作价 20.5 亿美元。两成值 20.5 亿，整家公司就值一百亿出头，大约是七年前的两倍。
+  - 出处：2013 年 10-K；2013 年信 put option；估值为本片推算
+- `14:13.0` 前后两笔加起来，伯克希尔一共花了 60.5 亿美元。
+  - 出处：算术
+- `14:17.3` 收入也在长。据报道，2005 年，整个集团的销售额超过 10 亿美元；到 2025 年，大约是 41 亿美元。这里面有自己长出来的，也有泰珂洛这样买进来的。从这些数字看，巴菲特这笔钱没有白花。
+  - 出处：《环球报》2006-05-07；2025 年 10-K
+- `14:33.3` 不过，好生意也有软肋。工厂开工少，刀片就用得少。2020 年疫情，集团收入下降了百分之十三，税前利润下降了将近百分之二十七。第二年需求回来，利润又涨了百分之四十八，超过了疫情前一年的水平。
+  - 出处：2020、2021 年 10-K：−13.2%、−26.6%、+47.7%；0.734 × 1.477 ≈ 1.08，“超过疫情以前”为本片推算
+- `14:49.6` 它还怕原料涨价。刀片的主要原料是碳化钨。从 2025 年起，集团的原料成本大幅上涨，只好跟着提价。2026 年前九个月，收入增长了百分之二十二，税前利润增长了百分之四十七，看上去很漂亮。
+  - 出处：2026 年三季报：22.4%、47.1%
+- `15:05.0` 可伯克希尔自己也提醒，销量增长，主要是因为客户赶着提前下单；原料涨价，还会拖累接下来的利润。
+  - 出处：同上：customers accelerating purchases；expected to have a negative effect on IMC’s earnings over the remainder of 2026 and into 2027
+- `15:13.1` 再往远看，纯电动车没有发动机，这种车越多，要切的发动机零件就越少。同行山特维克判断，造电动车，用到的零件和刀具会更少，但也更复杂。考验还是老问题：能不能不停地拿出更好的刀。
+  - 出处：山特维克 2024-07：Fewer, but more complex, components and tools will be required
+
+### 第八章 带走什么
+
+- `15:30.4` 回到开头的问题：小小的刀片，凭什么值这么多钱？
+  - 出处：呼应 h6
+- `15:35.3` 因为客户买的不只是刀片，还有机床的效率。在刀具上花小钱，在机床和人工上省大钱，客户自然愿意一直买下去。
+  - 出处：第三章
+- `15:44.7` 好生意，常常藏在不起眼的地方。遇到这样的公司，可以问三个问题。它卖的东西，是不是花钱不多，客户却离不开？它能不能让客户多赚钱？今天的产品被人学去了，明天它还有没有更好的？
+  - 出处：本片归纳
+- `15:59.5` 伊斯卡三条都答得上来。巴菲特第一次走出美国买下一家企业，敢下这个决心，还因为他信得过经营它的人。2015 年，他在信里称赞哈帕兹，说他能把很普通的原料，变成了不起的产品，是自己这一行里的达芬奇。
+  - 出处：2015 年信（同时称赞哈帕兹与精密铸件的多尼根：Each is the da Vinci of his craft）
+- `16:16.5` 写信的埃坦，2022 年去世，终年 70 岁；创始人斯特夫，2025 年去世，终年 98 岁；读信的巴菲特，2026 年 12 月 1 日去世，终年 96 岁。
+  - 出处：《以色列时报》2022-04-04；《环球报》2025-03-26；伯克希尔公告
+- `16:30.3` 伊斯卡的总部，还在特芬的山上。
+  - 出处：维基百科 ISCAR 词条（2026）
+- `16:34.5` 七十多年前，一个丢了工作的年轻人，带着自己做的刀具，走进别人的车间，教人家怎么把活干得更快。这门生意的道理，从那天起就没有变过：先让客户多赚钱，自己才能赚得长久。
+  - 出处：CTE；2006 年信。配乐全奏
+- `16:51.2` 伊斯卡，是主人写信找上门来的。还有一家公司，是巴菲特自己走进店里去谈的。
+  - 出处：2013 年信
+- `16:57.6` 1983 年，他五十三岁生日那天，带着一份一页多的收购提议书，去见一位快九十岁的老太太。没有要求审计，也没有盘点存货，这笔生意就谈成了。
+  - 出处：2013 年信；1984 年信；B 太太生于 1893-12-03，时年 89 岁
+- `17:09.3` 这位老太太是谁？巴菲特为什么说，宁可和灰熊摔跤，也不愿意和她一家竞争？下一期，内布拉斯加家具城。
+  - 出处：1983 年信：I’d rather wrestle grizzlies …
 
 ## 屏幕原话（英文原句 + 中文翻译）
 
-- **Eitan Wertheimer · quoted in Buffett’s 2006 Letter**：“I am writing to introduce you to ISCAR.” —— 我写信，是想向您介绍伊斯卡。
-- **Eitan Wertheimer · quoted in Buffett’s 2006 Letter**：“Berkshire Hathaway would be the ideal home for ISCAR.” —— 伯克希尔，会是伊斯卡理想的归宿。
-- **Warren Buffett · 2006 Letter to Shareholders**：“[The letter] made the quality of the company and the character of its management leap off the page.” —— 这封信，让公司的质量和管理层的品格，跃然纸上。
-- **Warren Buffett · 2006 Letter to Shareholders**：“ISCAR makes money because it enables its customers to make more money. There is no better recipe for continued success.” —— 伊斯卡赚钱，是因为它让客户赚到了更多的钱。要持续成功，没有比这更好的配方了。
-- **Warren Buffett · 2006 Letter to Shareholders**：“It’s a business without magic except for that imparted by the people who run it.” —— 这门生意本身没有什么魔法，魔法来自经营它的人。
-- **Warren Buffett · 2006 Letter to Shareholders**：“We – and I mean every one of us – have never been more impressed with any operation.” —— 我们每一个人，都从没对哪一家企业这么佩服过。
-- **Warren Buffett · 2009 Letter to Shareholders**：“Nothing stops Israel-based Iscar – not wars, recessions or competitors.” —— 什么都挡不住伊斯卡，不管是战争、衰退，还是竞争对手。
-- **Warren Buffett · Berkshire statement, May 1, 2013**：“As you can surmise from the price we’re paying for the remaining interest, IMC has enjoyed very significant growth over the last seven years.” —— 从我们为剩下股份付的价钱，你们就能猜到，这七年 IMC 增长得非常可观。
-- **Warren Buffett · 2008 Letter to Shareholders**：“Getting three is like winning the Triple Crown.” —— 一下得到三位，就像赢了赛马的“三冠王”。
-- 另：屏幕文字引用哈帕兹对 Globes 的话（2006-07-17）、巴菲特与芒格访问特芬时的话（路透 / Ynet 2006-09-18、ISRAEL21c 2006-09-25）、埃坦的话（Globes 2013-05-01），以及伯克希尔 2025 年年报关于以色列运营的原句（中文译文）。
+- `8:45.7` **埃坦·韦特海默，《今日加工世界》，2007 年**：“The only way we have a chance to be the best in intellectual property is to keep on inventing. We’ll be copied, of course.” —— 要在知识产权上做到最好，唯一的机会，就是不停地发明。我们当然会被抄。
+- `12:05.5` **埃坦·韦特海默，《今日加工世界》，2007 年**：“We didn’t miss a single shipment or customer.” —— 没有漏掉一批货，也没有耽误一个客户。
+
+致股东信原文：https://www.berkshirehathaway.com/letters/letters.html 。文件原页（来信、收购、三冠王等各年股东信）的截图与标亮位置见 `src/make_doc.py`。
 
 ## 数据口径
 
-- 来信与收购：2005-10-25 收到一页多的信（2006 年致股东信）；2006-05-05 宣布按 50 亿美元估值买 80%（联合公告）；2006-07-05 交割，40 亿美元买 80%，韦特海默家族留 20%（2006 年致股东信）。
-- 战争：2006-07-12 爆发，08-14 停火；四千多枚火箭弹落在以色列北部，特芬离黎巴嫩边境不远（ISRAEL21c 2006-09-25）。地图为 Natural Earth 1:10m 海岸线与边界（公有领域），火箭弹闪光为示意，不对应真实落点。
-- 公司：硬质合金刀片 + 钢制刀杆；刀片占销售和利润的大部分（2013 年 10-K）；客户主要是汽车、航空航天、工程和机械行业的跨国大企业；全球三大跨国硬质合金刀具制造商之一（10-K）。
-- 护城河：刀具只占客户总制造成本的一小部分（山特维克 2024 年年报，示意条按“一小部分”绘制，不代表具体比例）；2009 年另外两家领先同行大半年亏损、伊斯卡一直盈利；2010 年利润 +159%；2011 年“在行业里独一无二”（各年致股东信）。
-- 扩张：2007 年秋巴菲特到访大邱；2007 年底大连新厂；2008 年 11 月买下泰珂洛；2011 年海啸后泰珂洛销售创纪录，11 月巴菲特到访磐城工厂（各年致股东信）。
-- 这笔账：2011 年“五大”除保险外最赚钱的公司（2011 年致股东信）；2013-04-29 以 20.5 亿美元买下剩余 20%（2013 年 10-K）；2025 年 IMC 收入约 41 亿美元、员工 14,206 人、主要工厂在 11 个国家（2025 年 10-K 与年报）。
-- 人物：埃坦 2022 年因病去世，70 岁（《以色列时报》）；斯特夫 2025-03-26 去世，98 岁（Globes 讣告）；巴菲特 2026-12-01 去世（伯克希尔公告）。
-- 示意画面（信封、时间轴、世界点阵地图、刀片与刀杆线稿、三大台阶、流程图、柱状图）均为示意；自绘图形不使用任何公司的商标。
+- **“第一次”指什么**：伯克希尔第一笔**控股收购**总部在美国以外的企业。此前巴菲特买过外国公司的股票（如中国石油），都是小股东。依据是 2006 年致股东信原文。
+- **买价**：2006 年 40 亿美元买下 80%（宣布时整体估值 50 亿美元）；2013 年 20.5 亿美元买下剩余 20%。合计 60.5 亿美元。
+- **约 102.5 亿美元**：20.5 亿 ÷ 20%，本文推算。
+- **3%、1.5%、15%—20%**：都是哈帕兹 2013 年演讲里的说法，即公司自己的算法，不是第三方统计。降价三成省 0.9 元，由 3% × 30% 推算。研发占比、新产品占比同出这篇报道。
+- **四分半钟到七秒半**：哈帕兹 2023 年接受《SEISANZAI Japan》专访时的说法，切的是直径 100 毫米的棒料。
+- **规模**：2005 年“超过 10 亿美元”是媒体报道的销售额；2025 年“约 41 亿美元”是伯克希尔 10-K 给出的收入，含泰珂洛等收购。伯克希尔不单独公布 IMC 的利润金额，本文不写利润数字。
+- **2020、2021 年**：收入 −13.2%，税前利润 −26.6%、+47.7%；（1 − 26.6%）×（1 + 47.7%）≈ 1.08，所以说超过疫情前一年。
+- **2026 年前九个月**：收入 +22.4%，税前利润 +47.1%，据伯克希尔 2026 年三季报。
+- **战时停没停工**：ISRAEL21c 2006-09-25 报道主厂停工几天；哈帕兹 7 月 17 日对《环球报》说“一天都没关过”；埃坦的说法是一半人转去特拉维夫接着干。文中并列前者与埃坦的回忆。
+- **一页多**：巴菲特 2006 年信写的是 1¼ 页；有媒体写成一页半，不取。
+- **三维示意动画**（换刃、车削、切断、夹持、压制、烧结、磨削、涂层、合金结构、刀片阵列、护城河）是用 Blender 自己建模渲染的（`src/b3/`），只说明原理，不是伊斯卡的产品图或真实加工数据；地图、环形图、柱图为自绘示意。
+- 老影片与库存实拍里的车间、机床、街道只作时代与行业背景，**不是伊斯卡的实景**，画面里的人都不是韦特海默家族或伊斯卡的员工；伊斯卡与特芬的实景只有署名“U.S. Embassy Tel Aviv”“Yair Talmor / Talmoryair”“Hanay”的照片。纳哈里亚的厨房没有找到照片，用同年代的厨房影片代替。
 
 ## 影像素材
 
-- `v_cnc`：EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons（片源起点 20.0s，9.0s）—— 数控铣床加工铝件，https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm
-- `v_cnc2`：EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons（片源起点 33.0s，9.0s）—— 数控铣床加工铝件，https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm
-- `v_kunsan_mill`：美国空军 · 公有领域 · Wikimedia Commons（片源起点 5.0s，5.6s）—— 铣床加工，https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm
-- `v_kunsan_lathe`：美国空军 · 公有领域 · Wikimedia Commons（片源起点 21.0s，8.0s）—— 车床加工，https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm
-- `v_omaha`：MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons（片源起点 154.0s，9.0s）—— 奥马哈市中心航拍，https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm
-- `v_omaha2`：MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons（片源起点 126.0s，9.0s）—— 奥马哈市中心航拍，https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm
-- `v_lathe`：Vandurit inserti · CC BY 3.0 · Wikimedia Commons（片源起点 0.0s，8.3s）—— 数控车床上，刀片车削工件，https://commons.wikimedia.org/wiki/File:CNC_lathe.webm
-- `v_noaa_ts`：美国国家海洋和大气管理局（NOAA） · 公有领域 · Wikimedia Commons（片源起点 0.0s，11.4s）—— 2011 年东日本大地震海啸的波高模拟（NOAA），https://commons.wikimedia.org/wiki/File:Remembering_2011%E2%80%99s_Tohoku_Earthquake_and_Tsunami_%28NESDIS_2021-03-11_684_Tsunami-Spin%29.webm
-- `v_imtex`：Gpkp · CC BY-SA 4.0 · Wikimedia Commons（片源起点 0.0s，10.4s）—— 印度班加罗尔国际机床展上的数控车床（2025），https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm
-- `v_nicer`：美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons（片源起点 99.4s，5.5s）—— 机械师在数控机床前操作，https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm
-- `v_nicer_mill`：美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons（片源起点 105.3s，10.0s）—— 数控铣床切削，冷却液喷向刀具，https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm
+全片 375 个镜头；影片只用画面，不用原声。页面没有写明授权的影片一律不用。另有自制三维动画 17 组，剪成 58 个镜头。
 
-影像只取画面、不用原声，画面上逐镜署名。伊斯卡与特芬的照片来自美国驻以色列使馆 2011 年参观特芬的公开照片（CC BY-SA 2.0）；别家车间、生产线和工厂（德国 EGU-Metall、美国空军车间、NASA 机加工车间、汽车与飞机总装线、GE 发动机等）的画面，都在画面署名里写明，不当作伊斯卡的工厂。照片：
-- `c_buffett_2010`：Warren Buffett in 2010.jpg，USA White House，Public domain，https://commons.wikimedia.org/wiki/File:Warren_Buffett_in_2010.jpg
-- `c_buffett_ku`：Warren Buffett KU Visit.jpg，Mark Hirschey，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg
-- `c_bh2025`：Berkshire Hathaway Annual Meeting 2025.jpg，Good-investing，CC0，https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
-- `c_bh2025_stage`：Berkshire Hathaway Annual Meeting 2025.jpg，Good-investing，CC0，https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
-- `c_munger`：Charlie Munger.jpg，Nick，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Charlie_Munger.jpg
-- `c_brk2015`：Kathy Ireland, Warren Buffett and Bill Gates at the 2015 Berkshire Hathaway Shareholders Meeting.jpg，Jon Carrasco，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Kathy_Ireland%2C_Warren_Buffett_and_Bill_Gates_at_the_2015_Berkshire_Hathaway_Shareholders_Meeting.jpg
-- `c_west_omaha`：Above West Omaha.jpg，Collinulness，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Above_West_Omaha.jpg
-- `c_kiewit`：Omaha to Sioux Falls 151.jpg，Ambirchfield1，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Omaha_to_Sioux_Falls_151.jpg
-- `c_omaha_harrah`：Omaha Skyline viewed from Harrah's, August 2026.jpg，Hurstbergn，CC0，https://commons.wikimedia.org/wiki/File:Omaha_Skyline_viewed_from_Harrah%27s%2C_August_2026.jpg
-- `c_a321_fal`：A321 final assembly (9351765668).jpg，DearEdward from New York, NY, USA，CC BY 2.0，https://commons.wikimedia.org/wiki/File:A321_final_assembly_%289351765668%29.jpg
-- `c_bsc_line`：Boeing South Carolina assembly line (26135377557).jpg，airbus777 from Washington, DC, USA，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Boeing_South_Carolina_assembly_line_%2826135377557%29.jpg
-- `c_ge90`：GE90-115B Turbofan 9397.jpg，Chris Light，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:GE90-115B_Turbofan_9397.jpg
-- `c_bnsf_coal`：BNSF train at Sheep Mountain - Montana - 2013-07-07.jpg，Tim Evanson，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:BNSF_train_at_Sheep_Mountain_-_Montana_-_2013-07-07.jpg
-- `c_abel`：Greg Abel.jpg，Tankforwin，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Greg_Abel.jpg
-- `c_nfm_kc`：Nebraska Furniture Mart (KC).jpg，Lectrician2，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Nebraska_Furniture_Mart_%28KC%29.jpg
-- `doc_proposal1`：Berkshire Hathaway 2013 Annual Report, p.114，Berkshire Hathaway Inc.，文件影像（引用），https://www.berkshirehathaway.com/2013ar/2013ar.pdf
-- `buffett_2015`：File:Warren Buffett at the 2015 SelectUSA Investment Summit.jpg，USA International Trade Administration，Public domain，https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg
-- `c_i_tef_view`：Visit to Tefen No.007 (6519765661).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.007_%286519765661%29.jpg
-- `c_i_tef_lobby`：Visit to Tefen No.001.jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.001.jpg
-- `c_i_iscar_mach`：Visit to Tefen No.029 (6519766963).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.029_%286519766963%29.jpg
-- `c_i_iscar_mach2`：Visit to Tefen No.034 (6519768395).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.034_%286519768395%29.jpg
-- `c_i_iscar_show`：Visit to Tefen No.042 (6519768739).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.042_%286519768739%29.jpg
-- `c_i_iscar_insp`：Visit to Tefen No.061 (6519767247).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.061_%286519767247%29.jpg
-- `c_i_tef_lathe`：Visit to Tefen No.149 (6519769735).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.149_%286519769735%29.jpg
-- `c_i_tef_lathe2`：Visit to Tefen No.150.jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.150.jpg
-- `c_i_tef_shop`：Visit to Tefen No.212 (6519771601).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.212_%286519771601%29.jpg
-- `c_i_tef_cnc`：Visit to Tefen No.218 (6519772797).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.218_%286519772797%29.jpg
-- `c_i_tef_cnc2`：Visit to Tefen No.228 (6519773191).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.228_%286519773191%29.jpg
-- `c_i_tef_park`：Tefen0034.JPG，Yair Talmor，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Tefen0034.JPG
-- `c_i_tef_park2`：Tefen0049.JPG，Talmoryair，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Tefen0049.JPG
-- `c_i_tef_museum`：Open Museum Tefen (cropped).JPG，Talmoryair，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Open_Museum_Tefen_%28cropped%29.JPG
-- `c_p_eitan`：Eitan Wertheimer (cropped).jpg，Shlomo Shoham，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Eitan_Wertheimer_%28cropped%29.jpg
-- `c_p_stef77`：Stef Wertheimer, 1977 cropped.jpg，Danny Gotfried，CC BY 4.0，https://commons.wikimedia.org/wiki/File:Stef_Wertheimer%2C_1977_cropped.jpg
-- `c_i_iscar_hand`：Visit to Tefen No.023 (6519766607).jpg，U.S. Embassy Tel Aviv，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.023_%286519766607%29.jpg
-- `c_f_lehman`：Lehman Brothers-NYC-20080915.jpg，Robert Scoble，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Lehman_Brothers-NYC-20080915.jpg
-- `c_inserts`：Tungsten carbide inserts.jpg，Mauro Cateb，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Tungsten_carbide_inserts.jpg
-- `c_facemill`：Carbide tipped face mill (3).jpg，Sevela.p，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Carbide_tipped_face_mill_%283%29.jpg
-- `c_cnc_sparks`：Sparks fly at metal tech 150623-F-CB366-093.jpg，Senior Airman David Owsianka，Public domain，https://commons.wikimedia.org/wiki/File:Sparks_fly_at_metal_tech_150623-F-CB366-093.jpg
-- `c_p_stef_k`：Stef Wertheimer (00360251).jpg，Knesset photographer，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Stef_Wertheimer_%2800360251%29.jpg
-- `c_p_stef11`：Stef Wertheimer at Kfar Zeitim 2013.jpg，Haivri，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Stef_Wertheimer_at_Kfar_Zeitim_2013.jpg
-- `c_g_nahariya42`：1516-26-Nahariya-1942.jpg，Survey of Palestine，Public domain，https://commons.wikimedia.org/wiki/File:1516-26-Nahariya-1942.jpg
-- `c_g_nahariya`：Areal view of Nahariya.jpg，Asaf.Z，Public domain，https://commons.wikimedia.org/wiki/File:Areal_view_of_Nahariya.jpg
-- `c_g_galilee`：Ancient hills, Upper Galilee.jpg，Rosewoman，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Ancient_hills%2C_Upper_Galilee.jpg
-- `c_g_daegu`：Daegu from Migliore.jpg，Thorfinn Stainforth，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Daegu_from_Migliore.jpg
-- `c_g_taegutec`：Ambassador Mark Lippert visits TaeguTec Ltd, the world’s oldest manufacturer of tungsten in Daegu, South Korea. (20074866301).jpg，US Embassy Seoul，Public domain，https://commons.wikimedia.org/wiki/File:Ambassador_Mark_Lippert_visits_TaeguTec_Ltd%2C_the_world%E2%80%99s_oldest_manufacturer_of_tungsten_in_Daegu%2C_South_Korea._%2820074866301%29.jpg
-- `c_g_dalian`：Dalian Skyline Enhanced.jpg，Michael Saechang，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:Dalian_Skyline_Enhanced.jpg
-- `c_g_dalian2`：Aerial view of Dalian, China.JPG，Paul Louis，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Aerial_view_of_Dalian%2C_China.JPG
-- `c_g_tungaloy`：Tungaloy hq.JPG，Altomarina，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Tungaloy_hq.JPG
-- `c_w_ks_bldg`：Damaged building in Kiryat Shmona (218528569).jpg，David Lisbona from Haifa, Israel，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Damaged_building_in_Kiryat_Shmona_%28218528569%29.jpg
-- `c_g_iwaki_ts`：2011 Tōhoku earthquake and tsunami damage Iwaki, Fukushima 1.JPG，Cp9asngf，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:2011_T%C5%8Dhoku_earthquake_and_tsunami_damage_Iwaki%2C_Fukushima_1.JPG
-- `c_w_ks_mall`：Roof of mall damaged by Katyusha (218530594).jpg，David Lisbona from Haifa, Israel，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Roof_of_mall_damaged_by_Katyusha_%28218530594%29.jpg
-- `c_w_kv_house`：113151 katyusha hit a house in kfar-veradim PikiWiki Israel.jpg，PikiWiki Israel，CC BY 2.5，https://commons.wikimedia.org/wiki/File:113151_katyusha_hit_a_house_in_kfar-veradim_PikiWiki_Israel.jpg
-- `c_t_wolf_cn`：Wolframite, quartz, arsénopyrite, calcite, pyrite (Chine).JPG，Parent Géry，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Wolframite%2C_quartz%2C_ars%C3%A9nopyrite%2C_calcite%2C_pyrite_%28Chine%29.JPG
-- `c_t_ins4`：Cutting inserts (4).jpg，Pavel Sevela，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Cutting_inserts_%284%29.jpg
-- `c_t_tooling`：Tooling system.jpg，Canelatools，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Tooling_system.jpg
-- `c_t_makino`：Makino Titanium-Cutting.jpg，Andreas Walbert，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Makino_Titanium-Cutting.jpg
-- `c_w_haifa_car`：Haifa car damaged by shrapnel July 17 2006.jpg，Jokeofanarticle，Public domain，https://commons.wikimedia.org/wiki/File:Haifa_car_damaged_by_shrapnel_July_17_2006.jpg
-- `c_w_ks_after`：Qiryat Shmona after the 2006 Lebanon War.jpg，Lior Golgher，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Qiryat_Shmona_after_the_2006_Lebanon_War.jpg
-- `c_f_lehman_ts`：Lehman Brothers Times Square by David Shankbone.jpg，David Shankbone，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:Lehman_Brothers_Times_Square_by_David_Shankbone.jpg
-- `c_t_tungsten`：Wolfram evaporated crystals and 1cm3 cube.jpg，Alchemist-hp，FAL，https://commons.wikimedia.org/wiki/File:Wolfram_evaporated_crystals_and_1cm3_cube.jpg
-- `c_t_lathe_tool`：LatheCarbideTippedTool.jpg，Glenn McKechnie，CC BY-SA 2.0，https://commons.wikimedia.org/wiki/File:LatheCarbideTippedTool.jpg
-- `c_t_tools001`：Cutting tools001.jpg，Solaris2006，CC BY 3.0，https://commons.wikimedia.org/wiki/File:Cutting_tools001.jpg
-- `c_t_vhm`：VHM-WSP-F-R.jpg，Raizy，CC BY-SA 3.0，https://commons.wikimedia.org/wiki/File:VHM-WSP-F-R.jpg
-- `c_g_kippenheim`：Kippenheim Synagoge 927.jpg，GFreihalter，CC BY-SA 4.0，https://commons.wikimedia.org/wiki/File:Kippenheim_Synagoge_927.jpg
-- `c_g_haifa1930`：Air films (1937). Haifa Harbour, gen(eral) view LOC matpc.17059.jpg，Matson Collection，Public domain，https://commons.wikimedia.org/wiki/File:Air_films_%281937%29._Haifa_Harbour%2C_gen%28eral%29_view_LOC_matpc.17059.jpg
-- `c_w_ks_hole`：Katyusha hole in Kiryat Shmona street (218529585).jpg，David Lisbona from Haifa, Israel，CC BY 2.0，https://commons.wikimedia.org/wiki/File:Katyusha_hole_in_Kiryat_Shmona_street_%28218529585%29.jpg
+### archive.org 与维基共享资源影片
 
-照片与视频来自维基共享资源与美国政府公有领域资料（逐张核对授权，作者与协议见上表；`src/fetch_commons2.py` 下载，原图限流时取标准缩略图与转码视频）。
+- [《Aircraft Metal Technology》](https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm)，美国空军，公有领域（取 1 个镜头，约 0:15）
+- [《American Engineer》第一部分](https://archive.org/details/American1956)，Jam Handy Organization，1956，公有领域（取 1 个镜头，约 7:10）
+- [《American Engineer》第三部分](https://archive.org/details/American1956_3)，Jam Handy Organization，1956，公有领域（取 2 个镜头，约 2:25、2:40）
+- [《CNC-Fräsen Aluminium》](https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm)，EGU-Metall，CC BY-SA 3.0（取 4 个镜头，约 0:33、0:36、0:53、1:02）
+- [《Drilling a gear wheel on a turning machine》](https://commons.wikimedia.org/wiki/File:Drilling_a_gear_wheel_on_a_turning_machine.WebM)，作者未注明，（取 11 个镜头，约 0:04、0:10、0:16、0:22、0:24、0:27、0:34、0:38、0:42、0:48、0:49）
+- [《First CNC Chips! Milling On The Syil X5 Combo》](https://archive.org/details/youtube-av2ycDRXDzk)，Naomi Wu，2021，CC BY-SA 4.0（取 4 个镜头，约 3:28、8:30、11:20、12:36）
+- [《IMTEX 2025》](https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm)，Gpkp，2025，CC BY-SA 4.0（取 1 个镜头，约 0:00）
+- [《Industries of the United States: Steel – The Hardest Metal in the World》](https://archive.org/details/steel_the_hardest_metal)，Prelinger 档案，1931，公有领域（取 4 个镜头，约 1:12、2:04、5:58、8:40）
+- [《Labor of Thy Hands》](https://archive.org/details/LaborOfThyHa)，Prelinger 档案，1955，公有领域（取 11 个镜头，约 0:06、2:48、3:06、3:12、3:46、3:56、4:02、4:30、4:36、6:06、12:14）
+- [《Learning my New Lathe》](https://archive.org/details/youtube-BlKBlnGhIOY)，Naomi Wu，2023，CC BY-SA 4.0（取 1 个镜头，约 0:20）
+- [《Leveling and Tramming the Vise on my Syil X5 Milling Machine!》](https://archive.org/details/youtube-L2GZFtc4QXI)，Naomi Wu，2020，CC BY-SA 4.0（取 3 个镜头，约 8:10、9:50、10:04）
+- [《Levy Collection: Middle East》](https://archive.org/details/Levycoll1933)，Levy Family，1933，公有领域（取 2 个镜头，约 0:52、0:58）
+- [《Machining NICER’s Patches》](https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm)，NASA，公有领域（取 8 个镜头，约 0:36、0:47、0:52、1:14、1:24、1:26、1:39、1:48）
+- [《Master Hands》](https://archive.org/details/MasterHands27Min1936_201310)，Jam Handy Organization / 雪佛兰，1936，公有领域（取 5 个镜头，约 1:49、2:08、10:40、13:40、14:28）
+- [《Naval Gun Factory》（NPC-2641，1943-03-26）](https://archive.org/details/NPC-2641)，美国海军，1943，公有领域（取 1 个镜头，约 0:27）
+- [《Naval Gun Factory》（NPC-2664，1943-10-12）](https://archive.org/details/NPC-2664)，美国海军，1943，公有领域（取 1 个镜头，约 6:41）
+- [《Palestine, 1941》](https://archive.org/details/palestine-1941)，作者未注明，1941，公有领域（取 4 个镜头，约 1:57、2:40、3:18、3:24）
+- [《The Machinist and Tool Maker》](https://archive.org/details/Machinis1942)，Burton Holmes Films，1942，公有领域（取 7 个镜头，约 0:16、1:27、1:39、3:33、3:36、3:55、4:14）
+
+### Mixkit 实拍（Mixkit Free License，可商用；34 条，“Restricted”许可的一律不用）
+
+[closeup of sports car engine](https://mixkit.co/free-stock-video/closeup-of-sports-car-engine-65/)、[pointing to blueprints](https://mixkit.co/free-stock-video/pointing-to-blueprints-1439/)、[top aerial view of a factory during night time](https://mixkit.co/free-stock-video/top-aerial-view-of-a-factory-during-night-time-1675/)、[industrial machine working](https://mixkit.co/free-stock-video/industrial-machine-working-2230/)、[engineer measuring a lathe](https://mixkit.co/free-stock-video/engineer-measuring-a-lathe-2235/)、[worker operating an industrial lathe](https://mixkit.co/free-stock-video/worker-operating-an-industrial-lathe-2244/)、[industrial machine cutting](https://mixkit.co/free-stock-video/industrial-machine-cutting-2250/)、[industrial razor cutter](https://mixkit.co/free-stock-video/industrial-razor-cutter-2252/)、[gears of a clock working](https://mixkit.co/free-stock-video/gears-of-a-clock-working-2561/)、[hands on an automatic watch](https://mixkit.co/free-stock-video/hands-on-an-automatic-watch-3672/)、[staff preparing passenger plane for take off](https://mixkit.co/free-stock-video/staff-preparing-passenger-plane-for-take-off-4003/)、[cranes working on unloading dock](https://mixkit.co/free-stock-video/cranes-working-on-unloading-dock-4012/)、[excavation crane lifts a rock into a truck](https://mixkit.co/free-stock-video/excavation-crane-lifts-a-rock-into-a-truck-4069/)、[turbines in motion in the plane](https://mixkit.co/free-stock-video/turbines-in-motion-in-the-plane-7030/)、[airplane take off during the day](https://mixkit.co/free-stock-video/airplane-take-off-during-the-day-7031/)、[liquid metal and steam](https://mixkit.co/free-stock-video/liquid-metal-and-steam-17024/)、[mechanical machinery working close up](https://mixkit.co/free-stock-video/mechanical-machinery-working-close-up-17675/)、[parcels on a conveyor belt](https://mixkit.co/free-stock-video/parcels-on-a-conveyor-belt-20770/)、[molten metal in a foundry](https://mixkit.co/free-stock-video/molten-metal-in-a-foundry-20906/)、[robotic arm in a factory](https://mixkit.co/free-stock-video/robotic-arm-in-a-factory-20970/)、[turning a lathe](https://mixkit.co/free-stock-video/turning-a-lathe-21481/)、[operating a lathe](https://mixkit.co/free-stock-video/operating-a-lathe-21484/)、[drilling machine in a factory](https://mixkit.co/free-stock-video/drilling-machine-in-a-factory-21485/)、[using a lathe to cut metal](https://mixkit.co/free-stock-video/using-a-lathe-to-cut-metal-21487/)、[hand turning a luminous earth globe in the dark](https://mixkit.co/free-stock-video/hand-turning-a-luminous-earth-globe-in-the-dark-21607/)、[wood processing plant](https://mixkit.co/free-stock-video/wood-processing-plant-21950/)、[flying through an industrial landscape](https://mixkit.co/free-stock-video/flying-through-an-industrial-landscape-25119/)、[plane taking off at dusk](https://mixkit.co/free-stock-video/plane-taking-off-at-dusk-28000/)、[shanghai containerport and cranes working](https://mixkit.co/free-stock-video/shanghai-containerport-and-cranes-working-31011/)、[industrial drill drilling metal](https://mixkit.co/free-stock-video/industrial-drill-drilling-metal-34741/)、[wooden board being cut with a saw](https://mixkit.co/free-stock-video/wooden-board-being-cut-with-a-saw-39695/)、[robot working in a production line](https://mixkit.co/free-stock-video/robot-working-in-a-production-line-47257/)、[robot working in an electronics manufacturing facility](https://mixkit.co/free-stock-video/robot-working-in-an-electronics-manufacturing-facility-47258/)、[worker using a metal grinder at a metal shop](https://mixkit.co/free-stock-video/worker-using-a-metal-grinder-at-a-metal-shop-47298/)
+
+### 沿用本系列前几期截好的片段
+
+- [4K Free Stock Footage: Man and Woman Taking Notes (3 videos)](https://archive.org/details/man-taking-notes-woman-4k-free-stock-footage)，Mário J.R. Matos，CC BY 4.0（1 个片段，最初用于《伯克希尔》一期）
+- [American Look (Part I)](https://archive.org/details/American1958)，Handy (Jam) Organization，1958，公有领域（archive.org 页面标明 Public Domain）（1 个片段，最初用于《内布拉斯加家具城》一期）
+- [Chicago’s Argonne Lab Developing Battery of the Future](https://archive.org/details/33749)，Voice of America News，2014，公有领域（2 个片段，最初用于《比亚迪》一期）
+- [Chinese Investor Faces Union Organizers in Ohio](https://archive.org/details/39105)，VOA News，2017，公有领域（1 个片段，最初用于《比亚迪》一期）
+- [Coffee Cup (Royalty Free Stock Video)](https://archive.org/details/CoffeeCup)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，最初用于《比亚迪》一期）
+- [Corporate Cloud Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/CorporateCloudTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，最初用于《伯克希尔》一期）
+- [Detroit’s Financial Slide Linked to Exodus of Auto Industry](https://archive.org/details/33635)，Voice of America News，2013，公有领域（1 个片段，最初用于《比亚迪》一期）
+- [Dollar Store](https://archive.org/details/dollar_store)，作者未注明，1965，公有领域（archive.org 页面标明 Public Domain）（1 个片段，最初用于《内布拉斯加家具城》一期）
+- [Electric Vehicles Poised for Mainstream, Experts Say](https://archive.org/details/39047)，Voice of America News，2017，公有领域（3 个片段，最初用于《比亚迪》一期）
+- [Flying over Omaha HD Photography Drone](https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm)，MB Baltijos Rinkodara，CC BY 3.0（2 个片段，最初用于《怡安》一期）
+- [Global Lives Project: Ruixian Fan, Xi’an, China, 2013](https://archive.org/details/globallivesproject_Ruixian_Fan_2013_cmn_Xian_CN-61200000-202959)，Global Lives Project，2013，CC BY 3.0（1 个片段，最初用于《比亚迪》一期）
+- [NY Auto Show Features Electric, Self-Driving Cars](https://archive.org/details/newyorkinternationalautoshow02)，VOA News，2018，公有领域（1 个片段，最初用于《比亚迪》一期）
+- [Once Upon a Honeymoon](https://archive.org/details/OnceUpon1956)，Fairbanks (Jerry) Productions，1956，公有领域（archive.org 页面标明 Public Domain）（1 个片段，最初用于《内布拉斯加家具城》一期）
+- [Our Post Office](https://archive.org/details/OurPostOffice)，Encyclopedia Britannica，1956，公有领域（2 个片段，最初用于《GEICO》一期）
+- [Shopping Can Be Fun: A New Concept in Merchandising](https://archive.org/details/Shopping1957)，Kelley (George H.)，1957，公有领域（archive.org 页面标明 Public Domain）（1 个片段，最初用于《内布拉斯加家具城》一期）
+- [Starry Sky Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/Starry_Sky_Time_Lapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，最初用于《伯克希尔》一期）
+- [Story of Carpet, The](https://archive.org/details/carpet_thats_miles_above)，作者未注明，1960，公有领域（archive.org 页面标明 Public Domain）（1 个片段，最初用于《内布拉斯加家具城》一期）
+- [The Lady and the Stock Exchange](https://archive.org/details/The_Lady_and_the_Stock_Exchange)，纽约证券交易所（Paramount Pictures 摄制），1962，页面注明：© 1962 纽约证券交易所，版权局未查到续展登记（3 个片段，最初用于《怡安》一期）
+- [Twenty-Four Hours of Progress (Part I)](https://archive.org/details/TwentyFo1950)，Film Counselors, Inc.，1950，公有领域（1 个片段，最初用于《比亚迪》一期）
+- [Using the Bank](https://archive.org/details/Usingthe1947)，Encyclopaedia Britannica Films，1947，公有领域（1 个片段，最初用于《伯克希尔》一期）
+
+### 照片
+
+- `buffett10`：沃伦·巴菲特（2010 年）；Anthony Quintano；CC BY 4.0；https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_Wall_Street_Money_Never_Sleeps_Premiere%2C_New_York_City%2C_2010_%2855363166973%29-corp.jpg
+- `buffett15`：沃伦·巴菲特（2015 年）；USA International Trade Administration；Public domain；https://commons.wikimedia.org/wiki/File%3AWarren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg
+- `buffett_ku`：沃伦·巴菲特（2005 年）；Mark Hirschey；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Warren_Buffett_KU_Visit.jpg
+- `c_a321_fal`：空客 A321 总装线；DearEdward from New York, NY, USA；CC BY 2.0；https://commons.wikimedia.org/wiki/File:A321_final_assembly_%289351765668%29.jpg
+- `c_bh2025`：伯克希尔股东会现场（2025 年）；Good-investing；CC0；https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
+- `c_bh2025_stage`：伯克希尔股东会现场（2025 年）；Good-investing；CC0；https://commons.wikimedia.org/wiki/File:Berkshire_Hathaway_Annual_Meeting_2025.jpg
+- `c_bnsf_bridge`：BNSF 列车通过亚利桑那州暗黑峡谷铁路桥（2016）；Bill Morrow；CC BY 2.0；https://commons.wikimedia.org/wiki/File:BNSF_Railway_train_passing_over_the_Canyon_Diablo_Railroad_Bridge_-_August_2016.jpg
+- `c_f_lehman`：雷曼兄弟总部（2008-09-15）；Robert Scoble；CC BY 2.0；https://commons.wikimedia.org/wiki/File:Lehman_Brothers-NYC-20080915.jpg
+- `c_f_lehman_ts`：时报广场的雷曼兄弟大楼（2008-09）；David Shankbone；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Lehman_Brothers_Times_Square_by_David_Shankbone.jpg
+- `c_facemill`：装硬质合金刀片的面铣刀；Sevela.p；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Carbide_tipped_face_mill_%283%29.jpg
+- `c_g_daegu`：韩国大邱；Thorfinn Stainforth；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Daegu_from_Migliore.jpg
+- `c_g_dalian`：中国大连；Michael Saechang；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Dalian_Skyline_Enhanced.jpg
+- `c_g_dalian2`：中国大连；Paul Louis；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Aerial_view_of_Dalian%2C_China.JPG
+- `c_g_dalian_port`：大连港；Paul Louis；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Dalian_harbour.JPG
+- `c_g_galilee`：上加利利的山丘；Rosewoman；CC BY 2.0；https://commons.wikimedia.org/wiki/File:Ancient_hills%2C_Upper_Galilee.jpg
+- `c_g_haifa1930`：英国托管时期的海法港（1937）；Matson Collection；Public domain；https://commons.wikimedia.org/wiki/File:Air_films_%281937%29._Haifa_Harbour%2C_gen%28eral%29_view_LOC_matpc.17059.jpg
+- `c_g_iwaki_ts`：海啸过后的磐城（2011）；Cp9asngf；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:2011_T%C5%8Dhoku_earthquake_and_tsunami_damage_Iwaki%2C_Fukushima_1.JPG
+- `c_g_iwaki_ts2`：海啸过后的磐城（2011）；ryuki_a_g；CC BY 2.1 jp；https://commons.wikimedia.org/wiki/File:Devastation_after_tsunami_in_Iwaki.jpg
+- `c_g_iwaki_ts3`：海啸过后的磐城（2011）；Løken；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Tsunamiruins_near_Iwaki.jpg
+- `c_g_kfarvradim`：特芬旁的克法尔弗拉迪姆；PikiWiki Israel；CC BY 2.5；https://commons.wikimedia.org/wiki/File:144020_kfar_vradim_landscapes_PikiWiki_Israel.jpg
+- `c_g_kippenheim`：基彭海姆的犹太会堂旧址（斯特夫出生的德国小镇）；GFreihalter；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Kippenheim_Synagoge_927.jpg
+- `c_g_nahariya62`：纳哈里亚（1962）；Survey of Palestine；Public domain；https://commons.wikimedia.org/wiki/File:15-26-Nahariya-1962.jpg
+- `c_g_omaha_snow`：冬天的奥马哈；Larry Koester；CC BY 2.0；https://commons.wikimedia.org/wiki/File:Snow_in_Omaha_1-26-2021_%282%29_%2850899264938%29.jpg
+- `c_g_taegutec`：特固克大邱工厂（2015，美国驻韩使馆）；US Embassy Seoul；Public domain；https://commons.wikimedia.org/wiki/File:Ambassador_Mark_Lippert_visits_TaeguTec_Ltd%2C_the_world%E2%80%99s_oldest_manufacturer_of_tungsten_in_Daegu%2C_South_Korea._%2820074866301%29.jpg
+- `c_g_tungaloy`：泰珂洛总部（福岛县磐城市，2011-12）；Altomarina；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Tungaloy_hq.JPG
+- `c_i_iscar_hand`：在伊斯卡看刀具（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.023_%286519766607%29.jpg
+- `c_i_iscar_insp`：在伊斯卡看刀具（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.061_%286519767247%29.jpg
+- `c_i_iscar_mach`：伊斯卡特芬厂区里的设备（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.029_%286519766963%29.jpg
+- `c_i_iscar_show`：伊斯卡特芬厂区（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.042_%286519768739%29.jpg
+- `c_i_tef_cnc2`：特芬的机加工车间（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.228_%286519773191%29.jpg
+- `c_i_tef_lathe2`：斯特夫·韦特海默在特芬的老车床前（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.150.jpg
+- `c_i_tef_lobby`：斯特夫·韦特海默在特芬（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.001.jpg
+- `c_i_tef_museum`：特芬工业园里的露天博物馆；Talmoryair；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Open_Museum_Tefen_%28cropped%29.JPG
+- `c_i_tef_park`：以色列特芬工业园；Yair Talmor；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Tefen0034.JPG
+- `c_i_tef_park2`：特芬工业园里的露天博物馆；Talmoryair；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Tefen0049.JPG
+- `c_i_tef_shop`：特芬的机加工车间（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.212_%286519771601%29.jpg
+- `c_i_tef_snow`：特芬工业区入口（2013 年冬）；Hanay；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Snow_in_upper_Galilee_near_Tefen_1.JPG
+- `c_i_tef_view`：从特芬工业园远眺加利利山区（2011）；U.S. Embassy Tel Aviv；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Visit_to_Tefen_No.007_%286519765661%29.jpg
+- `c_inserts`：硬质合金刀片；Mauro Cateb；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Tungsten_carbide_inserts.jpg
+- `c_kiewit`：奥马哈基威特大楼，伯克希尔总部所在；Ambirchfield1；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Omaha_to_Sioux_Falls_151.jpg
+- `c_mills`：可换刀片的铣刀；Julius Schroeder；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:MillingCuttersWithCuttingInserts.jpg
+- `c_nfm_kc`：NFM 堪萨斯城店；Lectrician2；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Nebraska_Furniture_Mart_%28KC%29.jpg
+- `c_omaha_harrah`：奥马哈（2026-08）；Hurstbergn；CC0；https://commons.wikimedia.org/wiki/File:Omaha_Skyline_viewed_from_Harrah%27s%2C_August_2026.jpg
+- `c_p_eitan`：埃坦·韦特海默；Shlomo Shoham；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Eitan_Wertheimer_%28cropped%29.jpg
+- `c_p_stef77`：斯特夫·韦特海默（1977）；Danny Gotfried；CC BY 4.0；https://commons.wikimedia.org/wiki/File:Stef_Wertheimer%2C_1977_cropped.jpg
+- `c_p_stef_k`：斯特夫·韦特海默（以色列议会照片，1977）；Knesset photographer；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:Stef_Wertheimer_%2800360251%29.jpg
+- `c_t_ins3`：可换刀片；Pavel Sevela；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Cutting_inserts_%283%29.jpg
+- `c_t_ins4`：可换刀片；Pavel Sevela；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Cutting_inserts_%284%29.jpg
+- `c_t_lathe_tool`：车刀上的硬质合金刀片；Glenn McKechnie；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:LatheCarbideTippedTool.jpg
+- `c_t_makino`：加工中心切削钛合金；Andreas Walbert；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Makino_Titanium-Cutting.jpg
+- `c_t_tooling`：刀杆与刀片；Canelatools；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Tooling_system.jpg
+- `c_t_tools001`：各种切削刀具；Solaris2006；CC BY 3.0；https://commons.wikimedia.org/wiki/File:Cutting_tools001.jpg
+- `c_t_tungsten`：金属钨；Alchemist-hp；FAL；https://commons.wikimedia.org/wiki/File:Wolfram_evaporated_crystals_and_1cm3_cube.jpg
+- `c_t_vhm`：硬质合金刀片；Raizy；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:VHM-WSP-F-R.jpg
+- `c_t_wolf_cn`：黑钨矿（中国）；Parent Géry；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Wolframite%2C_quartz%2C_ars%C3%A9nopyrite%2C_calcite%2C_pyrite_%28Chine%29.JPG
+- `c_t_wolf_hunan`：黑钨矿（中国湖南）；M123；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Wolframite_Hunan.jpg
+- `c_t_wsp`：硬质合金刀片；Bautsch；CC0；https://commons.wikimedia.org/wiki/File:Wendeschneidplatte.Wolframcarbid.P1149516.jpg
+- `c_w_haifa_car`：海法被弹片击中的汽车（2006-07-17）；Jokeofanarticle；Public domain；https://commons.wikimedia.org/wiki/File:Haifa_car_damaged_by_shrapnel_July_17_2006.jpg
+- `c_w_haifa_last`：战争最后一天，海法遭火箭弹袭击（2006）；tomer.gabel；CC BY-SA 2.0；https://commons.wikimedia.org/wiki/File:Final_day_of_the_war_sees_Katyusha_rockets_in_Haifa.jpg
+- `c_w_ks_after`：战后的基里亚特·谢莫纳（2006）；Lior Golgher；CC BY-SA 3.0；https://commons.wikimedia.org/wiki/File:Qiryat_Shmona_after_the_2006_Lebanon_War.jpg
+- `c_w_ks_bldg`：基里亚特·谢莫纳被火箭弹击中的建筑（2006）；David Lisbona from Haifa, Israel；CC BY 2.0；https://commons.wikimedia.org/wiki/File:Damaged_building_in_Kiryat_Shmona_%28218528569%29.jpg
+- `c_w_ks_hole`：火箭弹落在以色列北部基里亚特·谢莫纳的街上（2006）；David Lisbona from Haifa, Israel；CC BY 2.0；https://commons.wikimedia.org/wiki/File:Katyusha_hole_in_Kiryat_Shmona_street_%28218529585%29.jpg
+- `c_w_kv_house`：火箭弹击中特芬旁克法尔弗拉迪姆的民宅（2006）；PikiWiki Israel；CC BY 2.5；https://commons.wikimedia.org/wiki/File:113151_katyusha_hit_a_house_in_kfar-veradim_PikiWiki_Israel.jpg
+- `doc`：伯克希尔致股东信原页（1983、2006–2011、2015 年）；Berkshire Hathaway Inc.；文件影像，注明出处；https://www.berkshirehathaway.com/letters/letters.html
+- `munger`：查理·芒格（2010）；Nick；CC BY 2.0；https://commons.wikimedia.org/wiki/File:Charlie_Munger.jpg
+- `nfm_prop`：1983 年家具城收购提议书正文；伯克希尔年报原件；文件影像，注明出处；伯克希尔 2013 年年报第 114 页起
+- `怡安/aon_skyline`：芝加哥与怡安中心；SecretName101；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:20180517_190507_Chicago.jpg
+- `精密铸件/c_gatwick`：疫情期间空荡的盖特威克机场；Mark Hodson Photos；CC BY 2.0；https://commons.wikimedia.org/wiki/File:Gatwick_airport_empty_%2850147815847%29.jpg
+- `精密铸件/c_klm_parked`：疫情期间停在史基浦机场跑道上的荷航飞机；Ikreis；CC BY-SA 4.0；https://commons.wikimedia.org/wiki/File:KLM_aircraft_parked_on_Schiphol_runway_during_corona_crisis.jpg
 
 ## 声音
 
-- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），每章一条录完（段内不拼接），逐句 DTW 切句，对齐校验全部通过；拉平长文本音高漂移后，每分钟音高中位数首尾差 0.95 个半音；多音字按读音替换后送合成：“同行”读 tóng háng（送“同航”），“这一行”“行业”同理；“车削”“铣削”“切削”按 xuē 送合成。
-- 成片：竖版 1080×1920 与横版 1920×1080 两条，同一条旁白、配乐与时间线；横版按 1920×1080 原生渲染、逐镜头摆位（`ORIENT=h`）。成片不入库。
-- 配乐（`src/score_cues.py`）：用高质量授权音乐按旁白剪辑、卡点。先做了开场到第一章约 100 秒的小样发给用户。曲目全部出自 **Kevin MacLeod（incompetech.com），授权 CC BY 4.0**（可商用，需署名；片尾已署名）：《Atlantean Twilight》、《Blue Feather》、《Clean Soul》、《Deliberate Thought》、《Despair and Triumph》、《Dreams Become Real》、《Dreamy Flashback》、《Eternal Hope》、《Firesong》、《Floating Cities》、《Heartwarming》、《Interloper》、《Investigations》、《Lightless Dawn》、《Majestic Hills》、《Mesmerize》、《Pamgaea》。
-  - 做法：每段把曲子的某一段放到时间线上（本期全部原速，没有变速）；曲子里的齐奏或段落进入正好落在关键词、章节卡和片尾 logo 上；重拍前留 0.42 秒真正的静默；《Dreamy Flashback》作“来信主题”，在设问、引语卡“跃然纸上”、三人去世和全片收束句四处出现；《Despair and Triumph》的“绝望”段与“胜利”段分别放在 2008 年崩塌和“什么都挡不住伊斯卡”；引语卡下面只留铺底；各段按 LUFS 匹配响度；同一首曲子的同一段不重复使用。
-  - 自检：全片配乐按 2 秒窗口统计能量（`docs/配乐能量曲线.png`）；混音实测见下。
+- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章整录，逐句子序列 DTW 切句，对齐与逐字核对通过；各章音高、频谱、响度统一到全片（`src/voice_match.py`，只过一遍处理）；填充音“嗯”等全文排查（`src/scan_filler.py`）。旁白保持干声，不加混响、不垫噪底，不模仿任何真实人物。
+- 配乐：Scott Buckley（www.scottbuckley.com.au），CC BY 4.0，可商用、可改编、需署名。共 9 首，全片 10 段：一章一首完整的曲子，用乐曲自己的开头和收尾；曲内只在小节线上转接，转接点两侧的和声、音色、力度相近；《Rise Above》是主题动机：片名处全奏扬起一次，第八章整章用它，三个人的离去落在它最静的一段，“七十多年前”全奏回来，一直推到片尾 logo。
+- 配乐署名（发布到视频平台时，**必须写进视频简介**；不要把成片音轨登记到 Content ID 一类的音频指纹库）：
 
-### 配乐分段表
+  - ‘Catalyst’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+  - ‘Rise Above’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+  - ‘Eidolon’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+  - ‘Reawakening’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+  - ‘Stars In Her Skies’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+  - ‘Path Through The Mountains’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+  - ‘Amberlight’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+  - ‘Monomyth – The Call’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+  - ‘Phase Shift’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
 
-| 时间线 | 曲目 | 曲中段落 | 变速 |
-|---|---|---|---|
-| 0:00.0–0:19.4 | Deliberate Thought | 0.6–20.0 s | +0.0% |
-| 0:19.8–0:29.8 | Despair and Triumph | 163.8–173.8 s | +0.0% |
-| 0:29.8–0:41.4 | Lightless Dawn | 173.6–185.3 s | +0.0% |
-| 0:41.1–0:53.1 | Dreamy Flashback | 0.1–12.1 s | +0.0% |
-| 0:53.5–1:06.6 | Majestic Hills | 5.4–18.4 s | +0.0% |
-| 1:06.3–1:21.3 | Heartwarming | 0.4–15.4 s | +0.0% |
-| 1:21.7–1:36.5 | Clean Soul | 37.0–51.7 s | +0.0% |
-| 1:36.3–1:44.3 | Dreamy Flashback | 17.5–25.6 s | +0.0% |
-| 1:44.2–2:26.7 | Dreams Become Real | 11.4–53.9 s | +0.0% |
-| 2:27.1–2:55.6 | Atlantean Twilight | 10.8–39.3 s | +0.0% |
-| 2:56.0–3:53.2 | Floating Cities | 8.0–65.2 s | +0.0% |
-| 3:53.6–4:05.5 | Majestic Hills | 93.6–105.5 s | +0.0% |
-| 4:05.4–4:44.5 | Deliberate Thought | 112.7–151.7 s | +0.0% |
-| 4:44.9–5:10.2 | Eternal Hope | 159.3–184.6 s | +0.0% |
-| 5:10.6–5:27.9 | Lightless Dawn | 13.6–30.9 s | +0.0% |
-| 5:28.3–5:39.2 | Eternal Hope | 242.2–253.0 s | +0.0% |
-| 5:39.1–6:03.0 | Interloper | 18.5–42.5 s | +0.0% |
-| 6:03.4–6:20.8 | Heartwarming | 33.7–51.1 s | +0.0% |
-| 6:21.2–6:39.9 | Lightless Dawn | 240.2–258.9 s | +0.0% |
-| 6:40.3–7:09.9 | Dreams Become Real | 164.9–194.5 s | +0.0% |
-| 7:10.3–7:33.6 | Floating Cities | 108.1–131.3 s | +0.0% |
-| 7:33.9–7:44.4 | Despair and Triumph | 87.0–97.4 s | +0.0% |
-| 7:44.8–7:51.0 | Despair and Triumph | 182.9–189.1 s | +0.0% |
-| 7:50.8–8:03.4 | Mesmerize | 8.5–21.2 s | +0.0% |
-| 8:03.8–8:30.0 | Pamgaea | 20.5–46.6 s | +0.0% |
-| 8:30.1–8:44.5 | Majestic Hills | 124.1–138.5 s | +0.0% |
-| 8:44.9–9:01.1 | Majestic Hills | 155.0–171.1 s | +0.0% |
-| 9:01.1–9:26.5 | Pamgaea | 101.9–127.4 s | +0.0% |
-| 9:26.9–10:05.9 | Clean Soul | 91.4–130.4 s | +0.0% |
-| 10:05.8–10:19.5 | Eternal Hope | 141.5–155.1 s | +0.0% |
-| 10:19.6–10:37.3 | Dreamy Flashback | 43.7–61.4 s | +0.0% |
-| 10:37.7–11:06.8 | Blue Feather | 138.7–167.8 s | +0.0% |
-| 11:06.7–11:15.9 | Dreamy Flashback | 104.8–114.1 s | +0.0% |
-| 11:15.8–11:46.1 | Investigations | 42.0–72.3 s | +0.0% |
-| 11:46.5–11:53.1 | Firesong | 5.5–12.1 s | +0.0% |
+- 混音：旁白优先，说话时旁白平均比配乐高约 13.6 LU，逐句不低于 10.5 LU；句间、章节卡、重拍处配乐放开；尾声一条乐句推到片尾，logo 落在最后一次扬起上。整片 −14 LUFS，编码前过一遍限幅，防止 AAC 编码后削波。能量曲线见 `docs/配乐能量曲线.png`。
 
-### 卡点表（重拍与画面同帧）
+### 配乐分段
+
+| 时间 | 曲目 | 对位（片中 → 曲中） |
+|---|---|---|
+| 0:00.0–1:00.5 | Catalyst | 0:00.0 刀片切钢：从静处起（曲中 0:01.7）；0:20.3 四十亿美元：节奏进来（曲中 0:21.9）；0:51.8 凭什么值这么多钱：退下来（曲中 2:18.8） |
+| 1:00.4–1:06.3 | Rise Above | 1:00.4 动机：吸一口气；1:02.0 片名：全奏（曲中 3:08.6） |
+| 1:05.2–2:28.4 | Eidolon | 1:05.2 切钢的刀片（曲中 0:00.8）；2:24.0 一间厨房：落空（曲中 2:24.1） |
+| 2:27.9–5:10.1 | Reawakening | 2:27.9 从厨房到工业园（曲中 0:00.7）；4:05.2 换个思路：加厚（曲中 2:10.7）；4:51.0 铺向全世界：全奏（曲中 3:30.3） |
+| 5:10.0–7:21.3 | Stars In Her Skies | 5:10.0 客户买的是什么（曲中 0:07.2）；6:14.1 让机床切得更快：加厚（曲中 1:52.8）；6:42.0 真正在卖的东西：全奏（曲中 2:45.5）；7:07.4 股东信那句：退下来（曲中 4:16.7） |
+| 7:21.2–9:48.6 | Path Through The Mountains | 7:21.2 护城河（曲中 0:38.2）；7:48.6 增长百分之一百五十九：全奏（曲中 2:22.1）；8:00.6 学不学得去：乐曲自己落空（曲中 2:34.1）；9:29.6 护城河：全奏回来（曲中 4:10.1） |
+| 9:49.8–11:42.0 | Amberlight | 9:49.8 一封来信（曲中 0:39.0）；11:11.3 五月五日宣布：全奏（曲中 2:00.7） |
+| 11:41.7–13:39.2 | Monomyth – The Call | 11:41.7 战火与危机（曲中 0:18.9）；12:21.9 停火以后：落空（曲中 2:38.4）；13:07.9 出手买下泰珂洛：节奏回来（曲中 1:53.4）；13:26.3 什么都挡不住：全奏（曲中 2:11.4） |
+| 13:38.9–15:28.5 | Phase Shift | 13:38.9 这笔账（曲中 0:31.2）；14:17.3 收入也在长：加厚（曲中 1:13.2）；14:34.6 软肋：落空（曲中 2:43.3）；15:13.0 再往远看：回来（曲中 3:01.3） |
+| 15:28.2–17:27.6 | Rise Above | 15:28.2 动机回来：带走什么（曲中 0:12.4）；16:16.5 三个人的离去：最静的一段（曲中 3:54.1）；16:34.5 七十多年前：全奏（曲中 2:54.4）；17:21.6 片尾：最后一次全奏（曲中 3:42.7） |
+
+### 卡点表（乐曲的段落点与小节重拍，对到章节卡、关键词和画面）
 
 | 时间 | 落点 |
 |---|---|
-| 0:19.8 | “40 亿美元” |
-| 0:29.8 | “以色列和黎巴嫩……爆发战争” |
-| 0:53.6 | 片名 |
-| 1:21.8 | “为什么是伯克希尔？” |
-| 2:17.4 | “7 月 5 日交割” |
-| 2:27.1 | 第二章章节卡 |
-| 2:56.0 | “走向欧洲、亚洲和美洲” |
-| 3:53.6 | “全球三大” |
-| 4:44.9 | “两样东西” |
-| 5:10.6 | “第一关，看最难的年份” |
-| 5:28.3 | “159%” |
-| 6:03.5 | “几十年一点点攒起来” |
-| 6:21.3 | 第四章章节卡 |
-| 6:40.3 | “8 月 14 日停火” |
-| 7:10.3 | “一路扩张” |
-| 7:44.8 | “什么都挡不住伊斯卡” |
-| 8:03.9 | 第五章章节卡 |
-| 8:45.0 | “约 102.5 亿” |
-| 9:27.0 | 第六章章节卡 |
-| 10:37.7 | 第七章章节卡 |
-| 11:46.5 | 片尾 logo |
+| 0:00.0 | 刀片切钢：从静处起 |
+| 0:07.7 | “拿什么去切” |
+| 0:20.3 | 四十亿美元：节奏进来 |
+| 0:51.8 | 凭什么值这么多钱：退下来 |
+| 1:02.0 | 片名：全奏 |
+| 1:05.2 | 切钢的刀片 |
+| 1:28.9 | “真正碰到金属的” |
+| 1:36.5 | “刀片是耗材” |
+| 2:01.8 | “一千五百度左右的炉子里烧结” |
+| 2:24.0 | 一间厨房：落空 |
+| 2:27.9 | 从厨房到工业园 |
+| 2:50.1 | “被辞退了” |
+| 2:56.9 | “一九五二年一月” |
+| 3:13.1 | “就是伊斯卡” |
+| 3:25.7 | “他带着刀具上门” |
+| 3:44.6 | “一九五六年” |
+| 4:05.2 | 换个思路：加厚 |
+| 4:24.6 | “一九七六年” |
+| 4:51.0 | 铺向全世界：全奏 |
+| 5:10.0 | 客户买的是什么 |
+| 5:53.8 | “九毛钱” |
+| 5:59.2 | “真正的大头” |
+| 6:14.1 | 让机床切得更快：加厚 |
+| 6:42.1 | 真正在卖的东西：全奏 |
+| 7:07.4 | 股东信那句：退下来 |
+| 7:21.2 | 护城河 |
+| 7:48.6 | 增长百分之一百五十九：全奏 |
+| 8:00.6 | 学不学得去：乐曲自己落空 |
+| 8:14.6 | “三样” |
+| 8:40.2 | “第二样” |
+| 9:12.0 | “三样” |
+| 9:29.6 | 护城河：全奏回来 |
+| 9:49.8 | 一封来信 |
+| 11:11.3 | 五月五日宣布：全奏 |
+| 11:41.7 | 战火与危机 |
+| 12:21.9 | 停火以后：落空 |
+| 13:07.9 | 出手买下泰珂洛：节奏回来 |
+| 13:26.3 | 什么都挡不住：全奏 |
+| 13:38.9 | 这笔账 |
+| 13:54.3 | “五家公司” |
+| 14:04.9 | “二十点五亿美元” |
+| 14:17.3 | 收入也在长：加厚 |
+| 14:34.5 | 软肋：落空 |
+| 15:13.0 | 再往远看：回来 |
+| 15:28.2 | 动机回来：带走什么 |
+| 15:48.5 | “三个问题” |
+| 16:16.5 | 三个人的离去：最静的一段 |
+| 16:34.5 | 七十多年前：全奏 |
+| 16:44.5 | “先让客户多赚钱” |
+| 17:21.6 | 片尾：最后一次全奏 |
 
-- 混音（`src/audio_mix.py`）：旁白高通、轻压缩，保持干声（不加房间混响、不垫噪底，2026-12-12 起）；配乐保留自身起伏；闪避放在最后一步（说话时全频 −11 dB、人声频段再 −5 dB，逐句保底旁白高出配乐 ≥ 16 LU），配乐整体 −25.5 LUFS；重拍只在片名、章节转场、片尾 logo 的停顿处放开；线性增益到 −14 LUFS 并限峰（实测 −14.0 LUFS，峰值 −1.0 dBFS）。旁白不模仿、不合成任何真实人物的声音。
+## 版式审查
+
+`src/audit.py` 对竖版、横版各按每秒 8 次检查文字互压、停留时间、出界、压角标、闯字幕带、字号、线穿字，并每秒一次实测文字与底图的对比度；报告存在 `work/audit_v|h/report.txt`，两版均已清零。

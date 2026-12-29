@@ -20,7 +20,7 @@ def fit(s, fnt, sz, w, tr=0):
     return sz
 def on(t, at, d=.35): return eo((t - at) / d) if t > at else 0.0
 NOB = '，。、：；！？”’）》…—·%'; NOE = '“‘（《$'
-BR = ('伯克希尔会是|伊斯卡最理想的归宿。', '这个成绩，|远远好过它的主要对手。', '公司的质量和管理层的品格，|都跃然纸上。', '就在这一年，|泰珂洛的销售额创下新高。')          # 引语与大字的指定断点：'前半|后半'
+BR = ('伯克希尔会是|伊斯卡最理想的归宿。', '这个成绩，|远远好过它的主要对手。', '公司的质量和管理层的品格，|都跃然纸上。', '就在这一年，|泰珂洛的销售额创下新高。', '伯克希尔付了 40 亿美元，|买下 80%。')          # 引语与大字的指定断点：'前半|后半'
 def wrap_zh(s, fnt, sz, w):
     if '\n' in s: return [q for l in s.split('\n') for q in wrap_zh(l, fnt, sz, w)]
     if tw(s, fnt, sz) <= w: return [s]
@@ -80,7 +80,7 @@ def low(t0, t1, small, big, note=None, col=GOLD2, sz=None, fnt='serif_black', bi
     def f(cv, t, a):
         ba, na = late(ba0, o, fin, t0), late(na0, o, note or '', t0) if note else 1e9; k = on(t, t0, .5); bh = 52 + (yb + z * .48 - ys - 26) * on(t, ba, .45) + (yn - yb - z * .48 + 24 if note else 0) * on(t, na, .4); bar_v(cv, LX, ys - 26, ys - 26 + bh * k, a, col)
         dx = -26 * (1 - k); x = LX + 30
-        cv.text(small, x + dx, ys, HV(44, 40), 'sans_med', scol, a * k, 'l')
+        cv.text(small, x + dx, ys - (16 if fnt == 'oswald' else 0), HV(44, 40), 'sans_med', scol, a * k, 'l')
         if t > ba:
             q = on(t, ba, .4); cv.text(big(t) if callable(big) else big, x + dx, yb, z, fnt, col, a * q, 'l')
         if note and t > na: cv.text(note, x, yn, fit(note, 'sans_med', HV(40, 36), LW - 20), 'sans_med', CREAM, a * on(t, na), 'l')
@@ -180,7 +180,7 @@ MK = json.load(open('work/doc_marks.json')) if os.path.exists('work/doc_marks.js
 def doc(t0, t1, n, at, en, zh, src, zhat=None, who=None, ez=None, zz=None, sel=None):
     """文件原页：标亮扫过，原句大字与译文放在留空的那一侧（竖版下方、横版左侧）"""
     R = MK[n]['h' if HZ else 'v']; R = R if sel is None else [R[k] for k in sel]; x, w = HV(60, 72), HV(960, 690); ez, zz = ez or HV(54, 50), zz or HV(48, 44)
-    L = wrap_en(en, 'corm_med', ez, w) if en else []; Z = wrap_zh(zh, 'serif_semi', zz, w); hh = len(L) * ez * 1.16 + (34 if L else 0) + len(Z) * zz * 1.44 + (58 if who else 0); y0 = HV(1160, 500) - hh / 2; za = zhat or at + .5
+    L = wrap_en(en, 'corm_med', ez, w) if en else []; Z = wrap_zh(zh, 'serif_semi', zz, w); hh = len(L) * ez * 1.16 + (34 if L else 0) + len(Z) * zz * 1.44 + (58 if who else 0); y0 = max(HV(1160, 500) - hh / 2, HV(960, 0)); za = zhat or at + .5
     def f(cv, t, a):
         for j, r in enumerate(R):
             k = cl((t - at - .42 * j) / .42)
@@ -232,8 +232,8 @@ def stake(t0, t1, a80, a100, l80, l100, src=None):
         cv.arc(cx, cy, R, 0, 360, CREAM, a * k * .20, 48); cv.arc(cx, cy, R, 0, 360 * min(fr, .8), GOLD, a, 48)
         if fr > .8: cv.arc(cx, cy, R, 288, 360 * fr, GOLD2, a, 48)
         s = f'{round(fr * 100)}%'; cv.text(s, cx, cy - 14, HV(150, 138), 'oswald', GOLD2, a * on(t, a80)); cv.text('伯克希尔持股', cx, cy + HV(88, 82), HV(38, 34), 'sans_med', CREAM, a * k)
-        y = HV(1100, 756); u = cl((t - a100) / .3) if a100 else 0
-        for (b, n), q, at in ((l80, 1 - u, a80), (l100 or ('', ''), u, a100 or 1e9)):
+        y = HV(1100, 756); u = cl((t - a100) / .2) if a100 else 0
+        for (b, n), q, at in ((l80, 1 - u, a80), (l100 or ('', ''), 1, a100 + .2 if a100 else 1e9)):
             if t > at and q > 0: q *= on(t, at, .4); cv.text(b, cx, y, fit(b, 'serif_black', HV(80, 74), HV(940, 1500)), 'serif_black', CREAM, a * q); cv.text(n, cx, y + HV(92, 80), HV(42, 38), 'sans_med', GOLD2, a * q)
     add(t0, t1, f, 'full', src, name='股权环')
 _LAND = {}
