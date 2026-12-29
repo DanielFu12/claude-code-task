@@ -51,7 +51,7 @@ def s_c3(cv, t, t0, t1):
         for i in range(4): x, y = P((330 + 420 * (i % 2), 620 + 360 * (i // 2)), (480 + 320 * i, 510)); h = i == P(3, 3); backphone(cv, x, y, P(300, 400), mix((0.36, 0.40, 0.48), ORANGE, q if h else 0), on(t, m1 + .1 + .12 * i) * (1 if h else 1 - .45 * q), glow=q if h else 0)
         label(cv, '大约有一部，是 iPhone', CX, P(1235, 800), P(70, 72), ORANGE, q, 'sans_black'); source(cv, '2025 年第四季度，Counterpoint 数据', a); return
     if t < m3: shot(cv, t, 'shibuya', m2, m3, off=4.0); low(cv, t, m2 + .05, '这么多人用，没被稀释？'); return
-    if t < m4: shot(cv, t, 'tube_read', m3, m4); word(cv, t, HIT['herd'] - .1, '从众', SKY); return
+    if t < m4: shot(cv, t, 'crowd_wh', m3, m4, off=1.5); word(cv, t, HIT['herd'] - .1, '从众', SKY); return
     if t < m6: s_ = '我和你们不一样'; hot = GOLD; b0, b1_, b2_ = m4, m5, m6; f = lin(t, m5, m5 + 1.6); colf = lambda i, r: ((GOLD, 1.0) if i == 0 or r < f * 1.05 else ((0.34, 0.38, 0.46), 1.0)); main, sub, c = s_, '背的人一多，就不灵了', PINK; top = '背名牌包的人想说'
     else: b0, b1_ = m6, m7; f = lin(t, m7, m7 + 2.4) * .9 + .10; colf = lambda i, r: ((TEAL, 1.0) if r < f + .1 else (mix((0.34, 0.38, 0.46), TEAL, .28 * clamp(1 - (r - f) * 3)), 1.0)); main, sub, c, top = '我和你们一样', '用的人越多，越想用', TEAL, '用 iPhone 的人想说'
     deep(cv, t); a = on(t, b0, .2) * (1 - on(t, m6 - .2, .18) if t < m6 else 1); X, Y, R = P((CX, 800, 270), (560, 500, 265)); crowd_dots(cv, X, Y, R, 90, a, colf); xt, al = P((CX, 'c'), (960, 'l')); label(cv, top, xt, P(300, 330), P(52, 56), WHITE, a, 'sans_black', al); label(cv, '“%s”' % main, xt - P(0, 40), P(400, 445), P(80, 92), GOLD if t < m6 else TEAL, a * on(t, b0 + .8), 'sans_black', al); label(cv, sub, xt, P(1190, 610), P(70, 72), c, a * on(t, b1_ + .3), 'sans_black', al)
@@ -79,7 +79,10 @@ def s_c5(cv, t, t0, t1):
         for i, (s, ts) in enumerate((('外面都有，还办卡干嘛？', m5 + .2), ('选品没以前用心了', m5 + .65), ('我要退卡！', tz))): q = pop(t, ts); bubble(cv, P(70, 480) + P(0, 0), P(560, 370) + i * P(180, 150), P(930, 960), s, q[1], (1.0, 0.86, 0.83) if i == 2 else (0.95, 0.955, 0.965), P(54, 52))
         source(cv, '评论内容为概括示意', a); return
     if t < m7: r3d(cv, t, 'card', at=am(t, [(m6, 104), (m7 - .3, 168), (m7, 172)])); say3(cv, t, m6 + .1, ['山姆', '下架了好丽友派']); return
-    deep(cv, t); a, b = xfade(t, m8); label(cv, '稀释，不只是因为', CX, P(640, 420), P(80, 84), WHITE, a * on(t, m7 + .1), 'sans_black'); label(cv, '用的人多了', CX, P(780, 560), P(100, 108), GOLD, a * on(t, WT('c5', '用的人多了') - .1), 'sans_black'); label(cv, '东西跟外面一样了', CX, P(640, 420), P(88, 96), WHITE, b, 'sans_black'); label(cv, '就不值得多付钱', CX, P(780, 560), P(96, 108), PINK, b * on(t, WT('c5', '客人也就不愿意') - .1), 'sans_black')
+    deep(cv, t); a, b = xfade(t, m8); Y1_, Y2_, Y3_ = P(470, 280), P(610, 410), P(930, 660); n = P(7, 9); sx = P(136, 160); tm, tg = WT('c5', '用的人多了') - .1, m8 + .7
+    for i in range(n):                                             # 先是人越来越多；再是特别的那一件，变得和旁边的一模一样
+        x = CX + (i - (n - 1) / 2) * sx; k = pop(t, m7 + .3 + abs(i - n // 2) * .42); hot = i == n // 2; g_ = ease(lin(t, tg, tg + 1.0)); icon(cv, 'person', x, Y3_, P(108, 130) * max(k[0], .01), mix((0.45, 0.50, 0.60), GOLD, .75) if hot else (0.45, 0.50, 0.60), k[1] * a); icon(cv, 'package_2', x, Y3_, P(108, 130), mix(GOLD, (0.45, 0.50, 0.60), g_) if hot else (0.45, 0.50, 0.60), b)
+    label(cv, '稀释，不只是因为', CX, Y1_, P(80, 84), WHITE, a * on(t, m7 + .1), 'sans_black'); label(cv, '用的人多了', CX, Y2_, P(100, 108), GOLD, a * on(t, WT('c5', '用的人多了') - .1), 'sans_black'); label(cv, '东西跟外面一样了', CX, Y1_, P(88, 96), WHITE, b, 'sans_black'); label(cv, '就不值得多付钱', CX, Y2_, P(96, 108), PINK, b * on(t, WT('c5', '客人也就不愿意') - .1), 'sans_black')
 
 
 def mulrow(cv, y, w1, w2, hh, s1, s2, c, a, k1=1.0, k2=1.0, x0=None, x1=None, sz=None):
