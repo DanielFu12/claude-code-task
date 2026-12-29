@@ -173,7 +173,7 @@ def s_m4(cv, t, t0, t1):
 
 def s_m5(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('m5', '可以看批发价', '也就是酒商', '因为按官方', '二零二六年十二月', '比一千六百三十九', '这说明', '这一关，茅台')
-    if t < m1: shot(cv, t, 'market1', t0, m1, off=6.0); low(cv, t, t0 + .2, '涨价以后，市场认不认？'); return
+    if t < m1: shot(cv, t, 'calc1', t0, m1); low(cv, t, t0 + .2, '涨价以后，市场认不认？'); return
     if t < m4:
         deep(cv, t); a = on(t, m1, .2); B = P([(80, 400, 1000, 690), (80, 780, 1000, 1070)], [(110, 270, 910, 600), (1010, 270, 1810, 600)]); q1, q2 = on(t, m3 - .2) if False else on(t, m1 + .1), on(t, m1 + .25); hi = on(t, WT('m5', '批发价反而') - .1); title(cv, '两个价格', a, WHITE, P(290, 176), P(72, 72))
         for (x0, y0, x1, y1), q, s1, s2, c, sub in ((B[0], q1, '官方零售价', '公司定的，不一定抢得到', SKY, on(t, m3)), (B[1], q2, '批发价', '酒商之间，随行就市', GOLD, on(t, m2))): card(cv, x0, y0, x1, y1, mix(c, INK, .84), .95 * q, c, r=26, w=4, glow=.25 + .4 * hi * (c is GOLD)); label(cv, s1, (x0 + x1) / 2, y0 + (y1 - y0) * .36, P(84, 84), WHITE, q, 'sans_black'); label(cv, s2, (x0 + x1) / 2, y0 + (y1 - y0) * .72, P(52, 50), c, sub * q, 'sans_black')
