@@ -59,4 +59,4 @@
 | `src/copy_old.py` | 把往期用过的照片连同署名复制进本期 |
 | `src/video.py` / `src/video_h.py` | 绘图件与调度（含 `chapter_bar()`）；`ORIENT=h` 为横版 |
 | `src/scenes01.py` + `src/s01_base.py`、`s01_shop.py`、`s01_a.py` … `s01_d.py` | 本期分镜 |
-| `src/audit.sh` / `src/layout_audit.py` / `src/flash_check.py` / `src/stale_check.py` | 版面、闪帧、旧块体检 |
+| `src/audit.sh` / `src/layout_audit.py` / `src/flash_check.py` / `src/hold_check.py` / `src/stale_check.py` | 版面、闪帧、大字停留、旧块体检 |
