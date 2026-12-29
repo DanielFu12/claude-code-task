@@ -14,7 +14,7 @@ def s_c1(cv, t, t0, t1):
     m1, m2, m3, m4 = M('c1', '后面还有第三关', '用的人越多，认识', '可是它也可能', '所以要看的是'); b1, b2 = WT('c1', '是更想买了') - .1, WT('c1', '还是更不想') - .1
     if t < m1: shot(cv, t, 'hm_ny', t0, m1, z=(1.0, 1.06)); low(cv, t, t0 + .3, '过了两关，就放心了？', te=WT('c1', '还不行') - .12); low(cv, t, WT('c1', '还不行') - .05, '还不行', col=PINK); return
     if t < m2: ask(cv, t, 2, on(t, m1, .25), HIT['gate_c1'] - .1); return
-    if t < m4: r3d(cv, t, 'bags', at=am(t, [(m2, 0), (m2 + 1.0, 42), (m4 - .5, 166), (m4, 176)])); S3D(cv, t, m2 + .4, ['用的人多了', '认识它的人也多了'], WHITE, m3 - .05); S3D(cv, t, m3 + .05, ['可是', '也越来越不稀奇'], PINK); return
+    if t < m4: r3d(cv, t, 'bags', at=am(t, [(m2, 0), (m2 + 1.0, 42), (m4 - .5, 166), (m4, 176)]), clr=P(None, (252, 350, on(t, m2 + .3)))); S3D(cv, t, m2 + .4, ['用的人多了', '认识它的人也多了'], WHITE, m3 - .05); S3D(cv, t, m3 + .05, ['可是', '也越来越不稀奇'], PINK); return
     deep(cv, t); a = on(t, m4, .25); title(cv, '用的人多了，其他人是……', a, WHITE, P(420, 250), P(68, 76)); g = .30 * on(t, m4 + .4)
     for (x, y), s, ic, c, ts in zip(P([(CX, 660), (CX, 960)], [(520, 540), (1400, 540)]), ('更想买了？', '更不想买了？'), ('trending_up', 'trending_down'), (TEAL, PINK), (b1, b2)): k = pop(t, ts); w, h = P(840, 760), P(230, 300); card(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, mix(c, INK, .82), .94 * max(k[1], g), c, r=28, w=4, glow=.4 * k[1]); icon(cv, ic, x - w / 2 + 130, y, P(130, 150), c, max(k[1], g)); label(cv, s, x + P(70, 85), y, P(82, 74), WHITE, k[1], 'sans_black')
 
@@ -25,7 +25,7 @@ def s_c2(cv, t, t0, t1):
         deep(cv, t); a = on(t, t0, .25); K = (('birkin', '爱马仕', GOLD), ('iphone_back', '苹果', SKY), ('sams_bj', '山姆', TEAL)); title(cv, '三个例子', a, WHITE, P(300, 178), P(72, 70))
         for i, (k, s, c) in enumerate(K): q = on(t, t0 + .25 + .2 * i); x0, y0, x1, y1 = P((60, 400 + 300 * i, 640, 670 + 300 * i), (110 + 580 * i, 280, 650 + 580 * i, 660)); panel(cv, k, t, x0, y0, x1, y1, q, t0, m1, edge=c, r=20); label(cv, s, *P((830, 535 + 300 * i), (380 + 580 * i, 750)), P(76, 74), c, q, 'sans_black')
         return
-    if t < m3: cut(cv, t, [(m1, 'hm_ams', {}), (m2, 'birkin2', dict(z=(1.04, 1.12)))], m3); low(cv, t, m1 + .1, '先看，爱马仕', te=m2 - .02); low(cv, t, m2 + .05, '靠地位，最怕人人都有', col=GOLD); return
+    if t < m3: cut(cv, t, [(m1, 'hm_ams', {}), (m2, 'birkin2', dict(z=(1.04, 1.12)))], m3); low(cv, t, m1 + .1, '先看，爱马仕', te=m2 - .02); low(cv, t, m2 + .05, '靠地位，最怕人人都有'); return
     if t < m6:
         deep(cv, t); a = on(t, m3, .25); title(cv, '分成几层来卖', a, WHITE, P(290, 170), P(74, 72)); k1, k2 = pop(t, m4), pop(t, m5); g = .30 * on(t, m3 + .4)
         A, B = P([(60, 850, 1020, 1270), (260, 400, 820, 800)], [(150, 520, 1130, 880), (1200, 260, 1770, 880)]); c1, c2 = TEAL, GOLD
