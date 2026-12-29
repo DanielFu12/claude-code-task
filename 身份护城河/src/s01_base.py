@@ -129,7 +129,7 @@ def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62, dx=None, dy=P(-8
     d_ = rdx(nm) if dx is None else dx
     if zz > 1.001 or d_ or dy: f = cv2.warpAffine(f, np.float32([[zz, 0, CX * (1 - zz) + d_], [0, zz, H * 0.42 * (1 - zz) + dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
     if clr:                                                      # 标题区清空：上面那一条换成同一行的底色，掉下来的小球从标题下方才出现
-        m_ = np.clip((clr[1] - np.arange(H, dtype=np.float32)) / (clr[1] - clr[0]), 0, 1)[:, None, None]; f = f * (1 - m_) + np.median(f, axis=1, keepdims=True) * m_
+        m_ = np.clip((clr[1] - np.arange(H, dtype=np.float32)) / (clr[1] - clr[0]), 0, 1)[:, None, None] * (clr[2] if len(clr) > 2 else 1); f = f * (1 - m_) + np.median(f, axis=1, keepdims=True) * m_
     cv[:] = f * gain * (1 - shade * _VY) * (1 - P(0.40, 0.93) * _VT)
     cv *= _VB
 

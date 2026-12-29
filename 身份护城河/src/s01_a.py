@@ -191,7 +191,7 @@ def s_p7(cv, t, t0, t1):
     if t < m6: docs(cv, t, 'may_tab', mt, m6, mt + .3, ['伦敦，一年大约', '20 万个菠萝'], HIT['b20'] - .1, w=P(.98, .80), cap='《伦敦劳工与伦敦贫民》，1851 年'); return
     if t < m7: shot(cv, t, 'ld_mkt', m6, m7); low(cv, t, m6 + .05, '街边的小贩，切成片卖'); return
     if t < m8: docs(cv, t, 'may_slice', m7, m8, m7 + .1, ['便宜的', '半个便士一片'], HIT['half'] - .1, w=P(.98, .98), cap='《伦敦劳工与伦敦贫民》，1851 年'); return
-    r3d(cv, t, 'flood', at=am(t, [(m8, 18), (t1, 178)])); say3(cv, t, WT('p7', '菠萝也就显不出') - .1, ['普通人都吃得起', '显不出主人有钱'], WHITE) if VERT else say(cv, t, WT('p7', '菠萝也就显不出') - .1, ['普通人都吃得起', '显不出主人有钱'], WHITE, top=True)
+    r3d(cv, t, 'flood', at=am(t, [(m8, 18), (t1, 178)]), snap=True, clr=P((200, 300), (252, 350, on(t, WT('p7', '菠萝也就显不出') - .3)))); say3(cv, t, WT('p7', '菠萝也就显不出') - .1, ['普通人都吃得起', '显不出主人有钱'], WHITE) if VERT else say(cv, t, WT('p7', '菠萝也就显不出') - .1, ['普通人都吃得起', '显不出主人有钱'], WHITE, top=True)
 
 
 def s_p8(cv, t, t0, t1):

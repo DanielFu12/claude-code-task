@@ -67,7 +67,7 @@ def s_b1(cv, t, t0, t1):
     if t < m4: r3d(cv, t, 'pine', at=am(t, [(m3, 0), (m4, 60)])); q = pop(t, HIT['lost'] - .1); say3(cv, t, m3 + .1, ['菠萝', '输在这一关'], PINK); return
     if t < m5: shot(cv, t, 'dunm', m4, m5, z=(1.10, 1.02)); low(cv, t, m4 + .1, '因为，在英国很难种', '当年卖得贵'); return
     if t < m6: shot(cv, t, 'af_load', m5, m6, off=5.0); low(cv, t, m5 + .1, '等到成批地运进来'); return
-    r3d(cv, t, 'flood', at=am(t, [(m6, 40), (t1, 150)])); (say3 if VERT else lambda *z: say(*z, top=True))(cv, t, m6 + .1, ['价格', '就掉下去了'], PINK)
+    r3d(cv, t, 'flood', at=am(t, [(m6, 40), (t1, 150)]), snap=True, clr=P((200, 300), (252, 350, on(t, m6 - .1)))); (say3 if VERT else lambda *z: say(*z, top=True))(cv, t, m6 + .1, ['价格', '就掉下去了'], PINK)
 
 
 def pcol(k): return mix(GRN, RED, k)

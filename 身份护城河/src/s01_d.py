@@ -180,7 +180,7 @@ def s_z1(cv, t, t0, t1):
         if VERT: label(cv, '菠萝：普通了', 275, 1190, 56, WHITE, a1, 'sans_black'); label(cv, '爱马仕：还贵', 805, 1190, 56, GOLD, a2, 'sans_black')
         else: label(cv, '菠萝：普通了', 560, 205, 64, WHITE, a1, 'sans_black'); label(cv, '爱马仕：还是贵', 1360, 205, 64, GOLD, a2, 'sans_black')
         return
-    if t < m3: r3d(cv, t, 'flood', at=am(t, [(m2, 10), (m3, 165)])); S3D(cv, t, m2 + .2, ['谁都能运来卖', '就不稀奇了'], PINK); return
+    if t < m3: r3d(cv, t, 'flood', at=am(t, [(m2, 10), (m3, 165)]), snap=True, clr=P((200, 300), (252, 350, on(t, m2)))); S3D(cv, t, m2 + .2, ['谁都能运来卖', '就不稀奇了'], PINK); return
     if t < m4: cut(cv, t, [(m3, 'sew', dict(off=4.0)), (WT('z1', '别人很难学走') - .1, 'hm_ny', {})], m4); low(cv, t, m3 + .05, '手艺、名声，很难学走'); return
     r3d(cv, t, 'offbag', at=am(t, [(m4, 0), (t1, 60)])); say3(cv, t, HIT['keep'] - .1, ['它自己', '也没有滥用'])
 
