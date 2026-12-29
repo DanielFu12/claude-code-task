@@ -6,4 +6,5 @@ for o in h v; do
   r 2 index index X=1; r 2 turn turn X=1; r 2 part part X=1; r 2 clip clip X=1; r 2 fit_std fit MODE=std; r 2 fit_own fit MODE=own
   r 2 razor things KIND=razor; r 2 knife things KIND=knife; r 3 press press X=1; r 3 sinter sinter X=1; r 2 grind grind X=1; r 3 coat coat X=1
   r 3 spin spin X=1; r 3 micro micro X=1; r 3 array array X=1; r 3 moat_full moat MODE=full; r 3 moat_dry moat MODE=dry
+  r 1 parts parts X=1
 done; echo ALLDONE
