@@ -1,90 +1,154 @@
 {
- "v_cnc": {
-  "source": "EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons",
+ "labor": {
+  "title": "《Labor of Thy Hands》",
+  "creator": "Prelinger 档案",
+  "year": "1955",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/LaborOfThyHa",
+  "note": "以色列的职业学校与工厂，约 1950 年代中期"
+ },
+ "pal41": {
+  "title": "《Palestine, 1941》",
+  "creator": "作者未注明",
+  "year": "1941",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/palestine-1941",
+  "note": "英国托管时期的巴勒斯坦"
+ },
+ "ame1": {
+  "title": "《American Engineer》第一部分",
+  "creator": "Jam Handy Organization",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/American1956",
+  "note": ""
+ },
+ "ame2": {
+  "title": "《American Engineer》第二部分",
+  "creator": "Jam Handy Organization",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/American1956_2",
+  "note": ""
+ },
+ "ame3": {
+  "title": "《American Engineer》第三部分",
+  "creator": "Jam Handy Organization",
+  "year": "1956",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/American1956_3",
+  "note": ""
+ },
+ "machin": {
+  "title": "《The Machinist and Tool Maker》",
+  "creator": "Burton Holmes Films",
+  "year": "1942",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Machinis1942",
+  "note": "机械师职业介绍片"
+ },
+ "steelh": {
+  "title": "《Industries of the United States: Steel – The Hardest Metal in the World》",
+  "creator": "Prelinger 档案",
+  "year": "1931",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/steel_the_hardest_metal",
+  "note": "早期硬质合金刀具影片"
+ },
+ "ngf1": {
+  "title": "《Naval Gun Factory》（NPC-2641，1943-03-26）",
+  "creator": "美国海军",
+  "year": "1943",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/NPC-2641",
+  "note": "炮管车削与锻造"
+ },
+ "ngf2": {
+  "title": "《Naval Gun Factory》（NPC-2664，1943-10-12）",
+  "creator": "美国海军",
+  "year": "1943",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/NPC-2664",
+  "note": "炮管锻造与加工"
+ },
+ "mhands": {
+  "title": "《Master Hands》",
+  "creator": "Jam Handy Organization / 雪佛兰",
+  "year": "1936",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/MasterHands27Min1936_201310",
+  "note": "雪佛兰汽车厂"
+ },
+ "levy": {
+  "title": "《Levy Collection: Middle East》",
+  "creator": "Levy Family",
+  "year": "1933",
+  "license": "http://creativecommons.org/licenses/publicdomain/",
+  "url": "https://archive.org/details/Levycoll1933",
+  "note": "1930 年代的巴勒斯坦"
+ },
+ "syil1": {
+  "title": "《First CNC Chips! Milling On The Syil X5 Combo》",
+  "creator": "Naomi Wu",
+  "year": "2021",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-av2ycDRXDzk",
+  "note": ""
+ },
+ "nlathe": {
+  "title": "《Learning my New Lathe》",
+  "creator": "Naomi Wu",
+  "year": "2023",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-BlKBlnGhIOY",
+  "note": ""
+ },
+ "vise": {
+  "title": "《Leveling and Tramming the Vise on my Syil X5 Milling Machine!》",
+  "creator": "Naomi Wu",
+  "year": "2020",
+  "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://archive.org/details/youtube-L2GZFtc4QXI",
+  "note": ""
+ },
+ "cnc": {
   "title": "《CNC-Fräsen Aluminium》",
-  "ia": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
-  "start": 20.0,
-  "dur": 9.0,
-  "note": "数控铣床加工铝件"
+  "creator": "EGU-Metall",
+  "year": "",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
+  "note": ""
  },
- "v_cnc2": {
-  "source": "EGU-Metall · CC BY-SA 3.0 · Wikimedia Commons",
-  "title": "《CNC-Fräsen Aluminium》",
-  "ia": "https://commons.wikimedia.org/wiki/File:EGU-Metall_CNC-Fr%C3%A4sen_Aluminium.webm",
-  "start": 33.0,
-  "dur": 9.0,
-  "note": "数控铣床加工铝件"
+ "nicer": {
+  "title": "《Machining NICER’s Patches》",
+  "creator": "NASA",
+  "year": "",
+  "license": "公有领域",
+  "url": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm",
+  "note": ""
  },
- "v_kunsan_mill": {
-  "source": "美国空军 · 公有领域 · Wikimedia Commons",
+ "kunsan": {
   "title": "《Aircraft Metal Technology》",
-  "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
-  "start": 5.0,
-  "dur": 5.6,
-  "note": "铣床加工"
+  "creator": "美国空军",
+  "year": "",
+  "license": "公有领域",
+  "url": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
+  "note": ""
  },
- "v_kunsan_lathe": {
-  "source": "美国空军 · 公有领域 · Wikimedia Commons",
-  "title": "《Aircraft Metal Technology》",
-  "ia": "https://commons.wikimedia.org/wiki/File:Aircraft_Metal_Technology_Kunsan_%28971264%29.webm",
-  "start": 21.0,
-  "dur": 8.0,
-  "note": "车床加工"
- },
- "v_omaha": {
-  "source": "MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons",
-  "title": "《Flying over Omaha》",
-  "ia": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
-  "start": 154.0,
-  "dur": 9.0,
-  "note": "奥马哈市中心航拍"
- },
- "v_omaha2": {
-  "source": "MB Baltijos Rinkodara · CC BY 3.0 · Wikimedia Commons",
-  "title": "《Flying over Omaha》",
-  "ia": "https://commons.wikimedia.org/wiki/File:Flying_over_Omaha_HD_Photography_Drone.webm",
-  "start": 126.0,
-  "dur": 9.0,
-  "note": "奥马哈市中心航拍"
- },
- "v_lathe": {
-  "source": "Vandurit inserti · CC BY 3.0 · Wikimedia Commons",
-  "title": "《CNC lathe》",
-  "ia": "https://commons.wikimedia.org/wiki/File:CNC_lathe.webm",
-  "start": 0.0,
-  "dur": 8.3,
-  "note": "数控车床上，刀片车削工件"
- },
- "v_noaa_ts": {
-  "source": "美国国家海洋和大气管理局（NOAA） · 公有领域 · Wikimedia Commons",
-  "title": "《Remembering 2011’s Tohoku Earthquake and Tsunami》",
-  "ia": "https://commons.wikimedia.org/wiki/File:Remembering_2011%E2%80%99s_Tohoku_Earthquake_and_Tsunami_%28NESDIS_2021-03-11_684_Tsunami-Spin%29.webm",
-  "start": 0.0,
-  "dur": 11.4,
-  "note": "2011 年东日本大地震海啸的波高模拟（NOAA）"
- },
- "v_imtex": {
-  "source": "Gpkp · CC BY-SA 4.0 · Wikimedia Commons",
+ "imtex1": {
   "title": "《IMTEX 2025》",
-  "ia": "https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm",
-  "start": 0.0,
-  "dur": 10.4,
-  "note": "印度班加罗尔国际机床展上的数控车床（2025）"
+  "creator": "Gpkp",
+  "year": "2025",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IMTEX_2025_%28Bangalore_International_Exhibition_Centre%29_03.webm",
+  "note": ""
  },
- "v_nicer": {
-  "source": "美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons",
-  "title": "《Machining NICER’s Patches》",
-  "ia": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm",
-  "start": 99.4,
-  "dur": 5.5,
-  "note": "机械师在数控机床前操作"
- },
- "v_nicer_mill": {
-  "source": "美国国家航空航天局（NASA） · 公有领域 · Wikimedia Commons",
-  "title": "《Machining NICER’s Patches》",
-  "ia": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_%28SVS14610_-_Machine_Shop_B-roll_-_Part_1%29.webm",
-  "start": 105.3,
-  "dur": 10.0,
-  "note": "数控铣床切削，冷却液喷向刀具"
+ "gear": {
+  "title": "《Drilling a gear wheel on a turning machine》",
+  "creator": "",
+  "year": "",
+  "license": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Drilling_a_gear_wheel_on_a_turning_machine.WebM",
+  "note": ""
  }
 }
