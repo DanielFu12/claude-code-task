@@ -176,7 +176,7 @@ def s_q2(cv, t, t0, t1):
         if t < m3: steps(cv, t, [-9, -9, m2 + .05, 1e9]); return
         shot(cv, t, 'queue1', m3, m4, off=3.0); low(cv, t, m3 + .05, '货源足了，价格守得住？', '第三步'); return
     if t < m5: steps(cv, t, [-9, -9, -9, m4 + .05]); return
-    if t < m6 + .1: shot(cv, t, 'sams_sz', m5, m6 + .1); low(cv, t, m5 + .05, '老客人，还在不在？', '第四步'); return
+    if t < m6 + 1.0: shot(cv, t, 'sams_sz', m5, m6 + 1.0); low(cv, t, m5 + .05, '老客人，还在不在？', '第四步'); return
     steps(cv, t, [-9] * 4)          # 四步放全，留给观众截图
 
 
