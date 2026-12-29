@@ -204,7 +204,7 @@ def s_m6(cv, t, t0, t1):
 
 def s_m7(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('m7', '三道关它都过', '那么，这条护城河', '比二零二五年年底', '但是还没有恢复', '以后想知道')
-    if t < m2: deep(cv, t); check3(cv, t, on(t, t0, .2), [1, 1, 1], '有没有？有', [m1 + .1, m1 + .35, m1 + .6]); return
+    if t < m2: deep(cv, t); check3(cv, t, on(t, t0, .2), [1, 1, 1], '有没有身份护城河？', [m1 + .1, m1 + .35, m1 + .6]); return
     if t < m5:
         deep(cv, t); a = on(t, m2, .2); title(cv, '现在，是宽还是窄？', a, WHITE, P(320, 190), P(76, 76)); D = (('2025 年初', 1.0, m2 + .4, MUTE), ('2025 年底', .30, m2 + .7, PINK), ('现在', .52, m3 + .1, GOLD)); x0, x1 = P(80, 640), P(1000, 1560)
         for i, (s, v, ts, c) in enumerate(D): k = ease(lin(t, ts, ts + .7)); y = P(560 + 215 * i, 360 + 165 * i); label(cv, s, x0 - (0 if VERT else 60), y, P(56, 60), WHITE, on(t, ts), 'sans_black', 'l' if VERT else 'r'); yy = y + P(74, 0); hh = P(66, 90); box(cv, x0 + P(20, 0), yy - hh / 2, x0 + P(20, 0) + (x1 - x0 - 20) * v * k, yy + hh / 2, mix(c, INK, .15), k, 14)
