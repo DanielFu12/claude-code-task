@@ -183,13 +183,13 @@ def s_p6(cv, t, t0, t1):
 
 
 def s_p7(cv, t, t0, t1):
-    m1, m2, m3, m4, m5, m6, m7, m8 = M('p7', '不过，今天', '菠萝就是这样', '一八四二年', '成批地运', '不到十年', '街边的小贩', '半个便士', '连普通人'); mt = WT('p7', '一年就要') - .1
+    m1, m2, m3, m4, m5, m6, m7, m8 = M('p7', '不过，今天', '菠萝就是这样', '一八四二年', '成批地运', '不到十年', '街边的小贩', '半个便士', '连普通人'); mt = WT('p7', '一年就要') - .1; m6 += .35          # 「20 万个」多停一会儿
     if t < m1: shot(cv, t, 'sl_shop', t0, m1); low(cv, t, t0 + .3, '抓住心理，就能卖得更贵', size=P(74, 84)); return
     if t < m3: r3d(cv, t, 'pine', at=am(t, [(m1, 20), (m3, 112)])); say3(cv, t, m1 + .1, ['今天卖得贵', '不等于一直贵'], WHITE); return
     if t < m4: shot(cv, t, 'nas_palm', m3, m4); q = pop(t, HIT['y1842']); nlab(cv, '从巴哈马群岛运来', q[1]); num(cv, NX, NY, '1842', '年', q[1], NS, anchor='l'); return
     if t < m5: shot(cv, t, 'af_load', m4, m5); low(cv, t, m4 + .05, '成批地，运回来'); return
     if t < mt: shot(cv, t, 'ld_tb', m5, mt); low(cv, t, m5 + .05, '不到十年', '伦敦'); return
-    if t < m6: docs(cv, t, 'may_tab', mt, m6, mt + .3, ['伦敦，一年大约', '20 万个菠萝'], HIT['b20'] - .1, w=P(.98, .80), cap='《伦敦劳工与伦敦贫民》，1851 年'); return
+    if t < m6: docs(cv, t, 'may_tab', mt, m6, mt + .3, ['伦敦，一年大约', '20 万个菠萝'], HIT['b20'] - .5, w=P(.98, .80), cx=P(None, .45), cap='《伦敦劳工与伦敦贫民》，1851 年'); return
     if t < m7: shot(cv, t, 'ld_mkt', m6, m7); low(cv, t, m6 + .05, '街边的小贩，切成片卖'); return
     if t < m8: docs(cv, t, 'may_slice', m7, m8, m7 + .1, ['便宜的', '半个便士一片'], HIT['half'] - .1, w=P(.98, .98), cap='《伦敦劳工与伦敦贫民》，1851 年'); return
     r3d(cv, t, 'flood', at=am(t, [(m8, 18), (t1, 178)]), snap=True, clr=P((200, 300), (252, 350, on(t, WT('p7', '菠萝也就显不出') - .3)))); say3(cv, t, WT('p7', '菠萝也就显不出') - .1, ['普通人都吃得起', '显不出主人有钱'], WHITE) if VERT else say(cv, t, WT('p7', '菠萝也就显不出') - .1, ['普通人都吃得起', '显不出主人有钱'], WHITE, top=True)

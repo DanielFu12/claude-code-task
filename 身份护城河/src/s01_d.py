@@ -59,7 +59,7 @@ def s_g3(cv, t, t0, t1):
 
 
 def s_g4(cv, t, t0, t1):
-    m1, m2, m3, m4, m5 = M('g4', '有人想花钱', '贴到别家', '老陈没有答应', '因为别家', '这张标签'); warm(cv, t)
+    m1, m2, m3, m4, m5 = M('g4', '有人想花钱', '贴到别家', '老陈没有答应', '因为别家', '这张标签'); m4 += .6; warm(cv, t)
     if t < m1: three(cv, t, on(t, t0, .2), [1, 1, on(t, t0 + .2)], title_='老陈水果', size=P(84, 80)); return
     if t < m4:
         a = on(t, m1, .25); q = ease(lin(t, m2, m2 + .9)); b = ease(lin(t, HIT['no'] - .05, HIT['no'] + .45)); x2, yb, w = P(CX, 1330), P(1150, 730), P(480, 500); xa, ya = P((CX, 480), (520, 420)); gbox(cv, x2, yb, w, on(t, m2 - .2), col=(0.30, 0.36, 0.48), kind='o'); lx, ly = xa + (x2 - xa) * .62 * q * (1 - b), ya + (yb - w * .5 - ya) * .62 * q * (1 - b)
