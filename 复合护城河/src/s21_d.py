@@ -199,6 +199,6 @@ def s_z6(cv, t, t0, t1):
 def s_z7(cv, t, t0, t1):
     m1, m2, m3, m4 = M('z7', '就拿这句话', '也别忘了', '明天，别人', '还选你')
     if t < m2: cut(cv, t, [(t0, 'crowd_wh', dict(off=2.0)), (m1, 'nyc', dict(off=3.0))], m2); low(cv, t, t0 + .1, '再看到一家公司', None, te=m1 - .02); low(cv, t, m1 + .05, '就拿这句话，问它一遍'); return
-    n = (_r3info('dawn_' + _o) or dict(n=300))['n']; r3d(cv, t, 'dawn', at=am(t, [(m2, 0), (t1, n - 1)]), dx=0, dy=P(0, 72), shade=.35); y = P(330, 180); label(cv, '也留一句，给自己', CX, y, P(70, 72), WHITE, fade(t, m2 + .1, m3 - .05, .3, .25), 'sans_black'); lx = CX
+    n = (_r3info('dawn_' + _o) or dict(n=300))['n']; r3d(cv, t, 'dawn', at=am(t, [(m2, 0), (t1, n - 1)]), dx=0, dy=P(0, 72), shade=.35); y = P(330, 172); label(cv, '也留一句，给自己', CX, y, P(70, 72), WHITE, fade(t, m2 + .1, m3 - .05, .3, .25), 'sans_black'); lx = CX
     if VERT: big(cv, '明天，别人凭什么，', CX, 330, 104, on(t, m3), WHITE); big(cv, '还选你？', CX, 490, 140, on(t, m4), GOLD, GOLDG)
-    else: big(cv, '明天，别人凭什么，', 700, 200, 104, on(t, m3), WHITE); big(cv, '还选你？', 1390, 200, 124, on(t, m4), GOLD, GOLDG)
+    else: big(cv, '明天，别人凭什么，', 722, 180, 96, on(t, m3), WHITE); big(cv, '还选你？', 1362, 178, 114, on(t, m4), GOLD, GOLDG)
