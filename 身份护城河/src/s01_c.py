@@ -139,7 +139,8 @@ def okq(cv, t, i, ts, t1):
 def s_m2(cv, t, t0, t1):
     m1, m2, m3, m4 = M('m2', '宴席上摆出', '不用问价钱', '也知道主人', '这一关')
     if t < m1: shot(cv, t, 'moutai_bottle', t0, m1, z=(1.08, 1.0)); low(cv, t, t0 + .3, '第一关：认得出'); return
-    if t < m4: cut(cv, t, [(m1, 'banquet', {}), (m2, 'mt_bot2', dict(z=(1.0, 1.08))), (m3, 'fam_din', {})], m4); low(cv, t, m1 + .05, '宴席上，摆出一瓶飞天', te=m2 - .02); low(cv, t, m2 + .05, '不用问，就知道不便宜', te=m3 - .02); low(cv, t, m3 + .05, '主人，很看重这顿饭'); return
+    if t < m3: cut(cv, t, [(m1, 'banquet', {}), (m2, 'mt_bot2', dict(z=(1.0, 1.08)))], m3); low(cv, t, m1 + .05, '宴席上，摆出一瓶飞天', te=m2 - .02); low(cv, t, m2 + .05, '不用问，就知道不便宜'); return
+    if t < m4: r3d(cv, t, 'bottle', at=am(t, [(m3, 8), (m4, 62)])); say3(cv, t, m3 + .05, ['主人', '很看重这顿饭']); return
     okq(cv, t, 0, m4 + .3, t1)
 
 
@@ -159,13 +160,14 @@ def s_m3(cv, t, t0, t1):
 
 def s_m4(cv, t, t0, t1):
     m1, m2, m3, m4 = M('m4', '也就是买得到', '从二零二六年一月', '买茅台的机会', '官方零售价却还'); 
-    if t < m2: cut(cv, t, [(t0, 'mt_town', dict(z=(1.0, 1.08))), (m1, 'nj_street', {})], m2); low(cv, t, t0 + .2, '第三关：稀释不了', te=m1 - .02); low(cv, t, m1 + .05, '买到的人多了，价格呢？'); return
+    if t < m1: deep(cv, t); three(cv, t, on(t, t0, .2), [1, 1, on(t, t0 + .7, .4)], title_='第三关：稀释不了', size=P(52, 60)); return
+    if t < m2: shot(cv, t, 'nj_street', m1, m2); low(cv, t, m1 + .05, '买到的人多了，价格呢？'); return
     if t < m4:
         deep(cv, t); a = on(t, m2, .25); X, Y, h_ = P(CX, 560), P(745, 510), P(800, 760); x0, y0, x1, y1, s = phone(cv, X, Y, h_, a, (0.985, 0.975, 0.955)); cx = (x0 + x1) / 2; ink(cv, 'i 茅台', cx, y0 + 90 * s, int(56 * s), a, (0.66, 0.13, 0.10), 'c', 'sans_black'); box(cv, x0 + 40 * s, y0 + 150 * s, x1 - 40 * s, y0 + 560 * s, (0.93, 0.90, 0.84), a, 22 * s); im = load_img('moutai_bottle.jpg', 900); ih, iw = im.shape[:2]; cw = int(iw * .62); panel(cv, 'moutai_bottle', t, x0 + 60 * s, y0 + 168 * s, x1 - 60 * s, y0 + 542 * s, a, m2, m4, edge=None, r=14); ink(cv, '飞天茅台 500ml', x0 + 44 * s, y0 + 610 * s, int(38 * s), a); ink(cv, '官方零售价', x0 + 44 * s, y0 + 672 * s, int(32 * s), a, (0.45, 0.47, 0.52)); ink(cv, '1499 元', x0 + 44 * s, y0 + 736 * s, int(58 * s), a, (0.80, 0.18, 0.12), 'l', 'sans_black'); box(cv, x0 + 40 * s, y0 + 806 * s, x1 - 40 * s, y0 + 902 * s, (0.76, 0.16, 0.12), a, 46 * s); ink(cv, '立即抢购', cx, y0 + 853 * s, int(42 * s), a, (1, 1, 1), 'c', 'sans_black'); tapdot(cv, cx + 60 * s, y0 + 856 * s, t, WT('m4', '抢购') + .2, GOLD)
         lb = lambda s1, s2, ts, te=None: (label(cv, s1, P(CX, 1330), P(278, 440), P(60, 76), WHITE, fade(t, ts, te or 1e9, .3, .2), 'sans_black'), label(cv, s2, P(CX, 1330), P(1240, 570), P(62, 84), GOLD, fade(t, ts, te or 1e9, .3, .2), 'sans_black'))
         lb('2026 年 1 月起', '普通人也能抢', m2 + .1, m3 - .02); lb('买到的机会', '比以前多了', m3 + .05); source(cv, '手机画面为示意', a); return
     deep(cv, t); a = on(t, m4, .2); title(cv, '官方零售价，涨了两次', a, WHITE, P(320, 180), P(74, 74)); k1, km, k2 = pop(t, HIT['p1499'] - .05), pop(t, (HIT['p1499'] + HIT['p1639']) / 2), pop(t, HIT['p1639'] - .05); xs, yb = P((230, 540, 850), (480, 960, 1440)), P(1130, 800); w = P(270, 400)
-    for x, k, n, h, c in zip(xs, (k1, km, k2), ('1499', '1539', '1639'), P((330, 410, 610), (220, 275, 400)), ((0.52, 0.57, 0.66), (0.72, 0.62, 0.44), GOLD)): hh = h * ease(k[1]); hh > 8 and box(cv, x - w / 2, yb - hh, x + w / 2, yb, mix(c, INK, .15), a, 14); big(cv, n, x, yb - hh - P(58, 62), P(92, 104), k[1], c)
+    for x, k, n, h, c in zip(xs, (k1, km, k2), ('1499', '1539', '1639'), P((330, 410, 610), (220, 275, 400)), ((0.52, 0.57, 0.66), (0.72, 0.62, 0.44), GOLD)): hh = h * ease(k[1]); box(cv, x - w / 2, yb - h, x + w / 2, yb, mix(c, INK, .55), .28 * on(t, m4 + .3) * (1 - k[1]), 14); hh > 8 and box(cv, x - w / 2, yb - hh, x + w / 2, yb, mix(c, INK, .15), a, 14); big(cv, n, x, yb - hh - P(58, 62), P(92, 104), k[1], c)
     label(cv, '元 / 瓶', CX, yb + P(70, 60), P(46, 46), MUTE, k1[1], 'sans_black'); source(cv, '柱子高低为示意，不按比例', a)
 
 
@@ -177,9 +179,9 @@ def s_m5(cv, t, t0, t1):
         for (x0, y0, x1, y1), q, s1, s2, c, sub in ((B[0], q1, '官方零售价', '公司定的，不一定抢得到', SKY, on(t, m3)), (B[1], q2, '批发价', '酒商之间，随行就市', GOLD, on(t, m2))): card(cv, x0, y0, x1, y1, mix(c, INK, .84), .95 * q, c, r=26, w=4, glow=.25 + .4 * hi * (c is GOLD)); label(cv, s1, (x0 + x1) / 2, y0 + (y1 - y0) * .36, P(84, 84), WHITE, q, 'sans_black'); label(cv, s2, (x0 + x1) / 2, y0 + (y1 - y0) * .72, P(52, 50), c, sub * q, 'sans_black')
         label(cv, '批发价，反而可能更高', CX, P(1190, 740), P(68, 76), GOLD, hi, 'sans_black'); return
     if t < m6:
-        deep(cv, t); a = on(t, m4, .2); k1, k2 = pop(t, HIT['p1700'] - .05), pop(t, m5 + .1); x0, x1 = P(90, 260), P(990, 1660); Y = lambda v: P(1050, 740) - (v - 1450) / 250 * P(480, 330); title(cv, '2026 年 12 月中旬', a, WHITE, P(300, 178), P(66, 66))
+        deep(cv, t); a = on(t, m4, .2); k1, k2 = pop(t, HIT['p1700'] - .05), pop(t, m5 + .1); x0, x1 = P(90, 260), P(990, 1660); Y = lambda v: P(900, 640) - (v - 1639) / 61 * P(330, 230); title(cv, '2026 年 12 月中旬', a, WHITE, P(300, 178), P(66, 66))
         for v, n, s, c, k in ((1700, '1700', '批发价，左右', GOLD, k1), (1639, '1639', '官方零售价', SKY, k2)): y = Y(v); L = layer(); line(L, (x0, y), (x0 + (x1 - x0) * k[1], y), 8); stroke_layer(cv, L, c, a, glow=.4); up = v == 1700; yy = y - P(68, 70) if up else y + P(70, 72); big(cv, n, x0, yy, P(104, 112), k[1], c, anchor='l'); label(cv, s, x1, yy + 8, P(56, 60), WHITE, k[1], 'sans_black', 'r')
-        q = on(t, m5 + .6); L = layer(); rect(L, x0, Y(1700) + 6, x1, Y(1639) - 6); fill(cv, L, GOLD, .20 * q); label(cv, '市场愿意多付', CX, (Y(1700) + Y(1639)) / 2, P(54, 56), GOLD, q, 'sans_black'); return
+        q = on(t, m5 + .6); L = layer(); rect(L, x0, Y(1700) + 6, x1, Y(1639) - 6); fill(cv, L, GOLD, .20 * q); label(cv, '市场愿意多付', CX, (Y(1700) + Y(1639)) / 2, P(76, 80), GOLD, q, 'sans_black'); return
     if t < m7: shot(cv, t, 'mt_auct', m6, m7, z=(1.1, 1.0)); low(cv, t, m6 + .05, '仍然愿意，多付钱'); return
     okq(cv, t, 2, m7 + .4, t1)
 
@@ -189,7 +191,7 @@ def pf(u): return float(np.interp(u, [p[0] for p in PH], [p[1] for p in PH]))
 def s_m6(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('m6', '为什么说它', '一个重要的原因', '而这一年', '二零二五年五月', '再加上经济', '飞天茅台的批发价', '比当时的官方', '这一年，茅台的', '这在它上市')
     if t < m2: r3d(cv, t, 'bottle', at=am(t, [(t0, 60), (m1, 84), (m1 + 1.6, 142), (m2, 170)])); say3(cv, t, m1 + .3, ['2025 年', '为什么变窄了？'], PINK); return
-    if t < m4: cut(cv, t, [(m2, 'banquet', dict(z=(1.1, 1.0))), (WT('m6', '请客和送礼') - .1, 'fam_din', dict(off=4.0)), (m3, 'mt_bot2', dict(z=(1.15, 1.05)))], m4); low(cv, t, m2 + .1, '请客、送礼', '茅台，最常用的场合', te=m3 - .02); low(cv, t, m3 + .05, '这样的场合，变少了', col=PINK); return
+    if t < m4: cut(cv, t, [(m2, 'banquet', dict(z=(1.1, 1.0))), (WT('m6', '请客和送礼') - .1, 'mt_auct', dict(z=(1.35, 1.25), c0=(.5, .22))), (m3, 'mt_bot2', dict(z=(1.15, 1.05)))], m4); low(cv, t, m2 + .1, '请客、送礼', '茅台，最常用的场合', te=m3 - .02); low(cv, t, m3 + .05, '这样的场合，变少了', col=PINK); return
     if t < m5: docs(cv, t, 'gov', m4, m5, HIT['rule'] - .9, ['公务接待的工作餐', '不上酒'], HIT['rule'] - .1, w=P(.62, .82), cx=P(.60, .5), cap='《党政机关厉行节约反对浪费条例》，2025 年 5 月修订 · 中国政府网'); return
     if t < m6: shot(cv, t, 'mt_vendor', m5, m6, z=(1.0, 1.1)); low(cv, t, m5 + .05, '还有经济环境、市场供货', size=P(76, 84)); return
     if t < m8:
