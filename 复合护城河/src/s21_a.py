@@ -80,7 +80,7 @@ def s_p2(cv, t, t0, t1):
 
 def s_p3(cv, t, t0, t1):
     m1, m2 = M('p3', '写过一句话', '拱，就是')
-    if t < m2: cut(cv, t, [(t0, 'leo_self', {}), (m1, 'leo_f2', dict(z=(1.02, 1.12)))], m2); low(cv, t, t0 + 0.2, '达·芬奇的笔记'); return
+    if t < m2: cut(cv, t, [(t0, 'leo_self', {} if VERT else dict(c0=(.5, .36))), (m1, 'leo_f2', dict(z=(1.02, 1.12)))], m2); low(cv, t, t0 + 0.2, '达·芬奇的笔记'); return
     shot(cv, t, 'leo_f3', m2, t1, gain=0.24, cap=False); a = on(t, m2, 0.25); big(cv, '拱，就是两处软弱，', CX, P(560, 380), P(100, 118), a, WHITE); big(cv, '合成的一股力量。', CX, P(740, 560), P(108, 126), on(t, WT('p3', '合成的') - 0.1), GOLD, GOLDG)
     q = on(t, m2 + 0.5)
     for i, s in enumerate(('The arch is nothing else than a force', 'originated by two weaknesses.') if VERT else ('The arch is nothing else than a force originated by two weaknesses.',)): label(cv, s, CX, P(920, 710) + i * 54, P(42, 46), (0.80, 0.83, 0.88), q, 'corm_med')
