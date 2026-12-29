@@ -63,8 +63,8 @@ def s_o2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('o2', '因为在当时', '英国天气冷', '日夜烧火', '等上三四年', '一位研究', '差不多够买')
     if t < m1: shot(cv, t, 'charles2', t0, m1, z=(1.05, 1.10), c0=P((.52, .60), (.5, .62))); low(cv, t, t0 + .2, '一个水果，凭什么要租？', size=P(74, 84)); return
     if t < m2: shot(cv, t, 'charles2b', m1, m2, z=(1.08, 1.0), c0=P((.5, .40), (.5, .52))); low(cv, t, m1 + .05, '太贵了', '园丁向国王献上菠萝', col=GOLD, size=P(110, 110)); return
-    if t < m3: cut(cv, t, [(m2, 'snow', {}), (WT('o2', '得专门盖') - .1, 'dunm', dict(z=(1.0, 1.08), c0=P((.5, .42), (.5, .34))))], m3); low(cv, t, m2 + .05, '英国天气冷', te=WT('o2', '得专门盖') - .12); low(cv, t, WT('o2', '得专门盖') - .05, '得专门盖一间温室', '邓莫尔菠萝屋 · 苏格兰'); return
-    if t < m4: shot(cv, t, 'bk_oven', m3, m4); low(cv, t, m3 + .05, '日夜烧火保温'); return
+    if t < m3: cut(cv, t, [(m2, 'snowrd', {}), (WT('o2', '得专门盖') - .1, 'dunm', dict(z=(1.0, 1.08), c0=P((.5, .42), (.5, .34))))], m3); low(cv, t, m2 + .05, '英国天气冷', te=WT('o2', '得专门盖') - .12); low(cv, t, WT('o2', '得专门盖') - .05, '得专门盖一间温室', '邓莫尔菠萝屋 · 苏格兰'); return
+    if t < m4: shot(cv, t, 'stoke', m3, m4, c0=P((.62, .5), (.5, .5))); low(cv, t, m3 + .05, '日夜烧火保温'); return
     if t < m5: shot(cv, t, 'dunm2', m4, m5, z=(1.04, 1.14)); q = pop(t, m4 + .1); nlab(cv, '等到结出果子', q[1]); num(cv, NX, NY, '3–4', '年', q[1], NS, anchor='l'); return
     mb = WT('o2', '当时种出') - .1
     if t < mb: shot(cv, t, 'fruitst', m5, mb, z=P((1.0, 1.06), (1.0, 1.08)), c0=P((.5, .36), (.5, .22)), gain=.72); low(cv, t, m5 + .05, '有位作家估算过', '专门研究菠萝的历史'); return

@@ -3,7 +3,7 @@ CAPS = {}
 def _cap(ks, s):
     for k in ks.split(): CAPS[k] = s
 WC = ' · 维基共享资源'; PL = ' · Prelinger'
-_cap('af_sea af_load af_load2 af_palm', '老影片里的香蕉装船，1935 年（示意）' + PL)
+_cap('stoke', '老影片里的锅炉工，1926 年（示意，已调色）' + PL); _cap('af_sea af_load af_load2 af_palm', '老影片里的香蕉装船，1935 年（示意）' + PL)
 _cap('ld_fleet ld_bank ld_tb ld_mkt ld_mkt2', '伦敦，1920 年代老影片（示意）' + PL)
 _cap('gt_a gt_b gt_w', '正式晚宴，1951 年老短片（示意）' + PL)
 _cap('pr_field pr_boy pr_sea', '波多黎各的菠萝田，1955 年老短片（示意）' + PL)
