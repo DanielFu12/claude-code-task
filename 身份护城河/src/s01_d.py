@@ -148,7 +148,7 @@ def steps(cv, t, tss, a=1.0, hot=-1):
 
 def s_q1(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('q1', '怎么判断', '可以分四步', '第一步，关灯', '客人还愿意', '如果不愿意'); of_, on_ = HIT['off_q1'], HIT['on_q1']
-    if t < m2: cut(cv, t, [(t0, 'esc', dict(off=3.0)), (m1, 'letter', {})], m2); low(cv, t, t0 + .3, '它，比同行卖得贵', '以后，看到一家公司', te=m1 - .02); low(cv, t, m1 + .02, '有没有身份护城河？'); return
+    if t < m2: cut(cv, t, [(t0, 'esc', dict(off=2.3)), (m1, 'think', {})], m2); low(cv, t, t0 + .3, '它，比同行卖得贵', '以后，看到一家公司', te=m1 - .02); low(cv, t, m1 + .02, '有没有身份护城河？'); return
     if t < m3: steps(cv, t, [m2 + .1 + .22 * i for i in range(4)], on(t, m2, .2)); return
     r3d(cv, t, 'offbag', at=am(t, [(m3, 30), (of_, 73), (of_ + .24, 82), (on_, 161), (on_ + .35, 172), (t1, 205)])); X, Y = P((CX, 1210), (1470, 420)); k = pop(t, HIT['gate_q1'] - .1); label(cv, '第一步：关灯', X, Y, P(88, 76), GOLD, k[1] * (1 - on(t, of_, .15)), 'sans_black'); say3(cv, t, m4 + .05, ['还愿意', '付这么多钱吗？'], WHITE, m5 - .02); say3(cv, t, on_ + .1, ['少付的那部分', '就是身份值的钱'])
 

@@ -21,6 +21,7 @@ python3 src/timeline.py $WORK
 python3 ../视频脚本/export_script.py . 01 "多付的钱，买的是什么？｜身份成为护城河的三道关"   # 定稿脚本单独存档：视频脚本/01_*.md
 # “所以”后面有停顿，切点落在了停顿里：把这两个字还给下一句（修过会自动跳过；其他时间点不变）
 python3 src/head_back.py $WORK p7 p8 24.20 2 || true
+python3 src/respace.py $WORK q1 0-1:.30:.56 3-19:.84:3.34 21-33:3.58:5.52; python3 src/respace.py $WORK d2 0-2:.46:.84 3-9:.96:2.04   # 两句的逐字时间戳错位，按停顿重排
 python3 src/music.py $WORK
 python3 src/mix.py $WORK
 # 三维镜头（灯下的菠萝、餐桌、皮包、礼盒、关灯）（Blender Cycles，隔两到三帧真渲一帧 + 光流补帧，补坏的帧自动真渲，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）

@@ -54,6 +54,9 @@ def check(work):
     for i in ids:          # 逐字时间戳倒退 / 为负 = 开头的字被切到了上一句（第 01 期重做：“所以”后面有停顿，切点落在停顿里，波形上看不出来）
         c = vo[i].get('chars') or []
         if any(x[1] < -0.05 for x in c[:8]): bad.append((i, '开头的字可能留在了上一句', ''.join(x[0] for x in c[:6])))
+        d = [x for x in c if '\u4e00' <= x[0] <= '\u9fff']          # 时间戳挤成一团 = 错位，字幕会晚（用 src/respace.py 按停顿重排）
+        for j in range(len(d) - 6):
+            if d[j + 6][1] - d[j][1] < 0.45 and c.index(d[j + 6]) - c.index(d[j]) < 10: bad.append((i, '逐字时间戳挤在一起', ''.join(x[0] for x in d[j:j + 7]))); break
     return bad
 
 def clips(work, out=None):
