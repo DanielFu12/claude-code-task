@@ -58,10 +58,9 @@ def s_c3(cv, t, t0, t1):
 
 
 def s_c4(cv, t, t0, t1):
-    m1, m2, m3, m4 = M('c4', '在中国', '会员愿意交', '是觉得', '跟外面卖'); m2 += .85          # 「260 元」是上一句最后一个词，多停一秒再切
+    m1, m2, m3, m4 = M('c4', '在中国', '会员愿意交', '是觉得', '跟外面卖'); m2 = m3          # 「260 元」是上一句最后一个词，一直停到下一层意思
     if t < m1: shot(cv, t, 'sams_sz', t0, m1); low(cv, t, t0 + .3, '最后看，山姆会员店', te=WT('c4', '它靠的是门槛') - .12); word(cv, t, WT('c4', '它靠的是门槛'), '门槛', TEAL); return
     if t < m2: r3d(cv, t, 'card', at=am(t, [(m1, 0), (m2, 28)])); k = pop(t, HIT['b260'] - .05); x, y = P(CX, 1470), P(1318, 480); num(cv, x, y, '260', '元 / 年', k[1], P(116, 130), scale=k[0]); label(cv, '山姆普通会员', x, P(1204, 350), P(56, 58), WHITE, on(t, m1 + .3), 'sans_black'); return
-    if t < m3: shot(cv, t, 'pos', m2, m3); low(cv, t, m2 + .05, '为什么愿意交？'); return
     cut(cv, t, [(m3, 'sams_bj', {}), (m4, 'market2', dict(off=6.0))], t1); low(cv, t, m3 + .05, '东西，都是挑选过的', te=m4 - .02); low(cv, t, m4 + .02, '跟外面卖的不一样', col=GOLD)
 
 
@@ -126,7 +125,7 @@ def s_c7(cv, t, t0, t1):
 
 # ── 06 茅台 ──
 def s_m1(cv, t, t0, t1):
-    m1, m2, m3, m4, m5 = M('m1', '贵州茅台', '先说结论', '而且很深', '只是在二零二五', '我们一关一关')
+    m1, m2, m3, m4, m5 = M('m1', '贵州茅台', '先说结论', '而且很深', '只是在二零二五', '我们一关一关'); m2 += .7
     if t < m1: shot(cv, t, 'mt_town', t0, m1); low(cv, t, t0 + .3, '拿一家公司，检验一下'); return
     if t < m2: shot(cv, t, 'moutai_bottle', m1, m2, z=(1.0, 1.06)); low(cv, t, m1 + .05, '贵州茅台', col=GOLD, size=P(110, 120)); return
     if t < m5: r3d(cv, t, 'bottle', at=am(t, [(m2, 0), (m4, 82), (m4 + 1.2, 142), (m5, 160)])); say3(cv, t, HIT['yes'] - .1, ['有身份护城河', '而且很深'], te=m4 - .02); say3(cv, t, m4 + .05, ['2025 年', '变窄了不少'], PINK); return
