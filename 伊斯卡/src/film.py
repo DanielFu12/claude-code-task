@@ -134,7 +134,7 @@ def chapter(cv, t):
 def title(cv, t):
     a, b = CH['title']
     if not a - .1 < t < b + .1: return
-    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.42 * q); cx, y = W / 2, HV(720, 460); k = on(t, a, .5); z = HV(196, 170)
+    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.10 * q); cx, y = W / 2, HV(1190, 762); k = on(t, a, .5); z = HV(196, 170)
     [cv.text(s, cx, y + HV((j - 1) * 236, 0), z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03) for j, s in enumerate(HV(('切钢的', '小刀片'), ('切钢的小刀片',)))]; w = HV(330, 460) * on(t, a + .25, .6); cv.box(cx - w, y + z * .72, cx + w, y + z * .72 + 4, GOLD, q); cv.text('巴菲特与伊斯卡', cx, y + z * .72 + HV(90, 84), HV(66, 70), 'serif_semi', CREAM, q * on(t, a + .35, .5))
 NX0, NX1, NY = HV((50, 1030, 196), (60, 1500, 44)); NG = HV(9, 12); NZ = HV(30, 26); NT0, NT1 = CH['ch1'][0] + .3, S('p1') - .1
 _cw = [max(tw(CHN[j], 'sans_bold', NZ) + 14, 150) for j in range(NC)]
