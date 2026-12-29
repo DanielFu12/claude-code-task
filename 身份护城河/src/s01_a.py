@@ -61,7 +61,7 @@ def s_o1(cv, t, t0, t1):
 
 def s_o2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('o2', '因为在当时', '英国天气冷', '日夜烧火', '等上三四年', '一位研究', '差不多够买')
-    if t < m1: shot(cv, t, 'charles2', t0, m1, z=(1.0, 1.05), c0=P((.52, .60), (.5, .62))); low(cv, t, t0 + .2, '一个水果，凭什么要租？', size=P(74, 84)); return
+    if t < m1: shot(cv, t, 'charles2', t0, m1, z=(1.05, 1.10), c0=P((.52, .60), (.5, .62))); low(cv, t, t0 + .2, '一个水果，凭什么要租？', size=P(74, 84)); return
     if t < m2: shot(cv, t, 'charles2b', m1, m2, z=(1.08, 1.0), c0=P((.5, .40), (.5, .52))); low(cv, t, m1 + .05, '太贵了', '园丁向国王献上菠萝', col=GOLD, size=P(110, 110)); return
     if t < m3: cut(cv, t, [(m2, 'snow', {}), (WT('o2', '得专门盖') - .1, 'dunm', dict(z=(1.0, 1.08), c0=P((.5, .42), (.5, .34))))], m3); low(cv, t, m2 + .05, '英国天气冷', te=WT('o2', '得专门盖') - .12); low(cv, t, WT('o2', '得专门盖') - .05, '得专门盖一间温室', '邓莫尔菠萝屋 · 苏格兰'); return
     if t < m4: shot(cv, t, 'bk_oven', m3, m4); low(cv, t, m3 + .05, '日夜烧火保温'); return
@@ -75,9 +75,8 @@ def s_o2(cv, t, t0, t1):
 
 def s_o3(cv, t, t0, t1):
     m1, m2 = M('o3', '今天花十几块', '再也不会')
-    if t < m1: cut(cv, t, [(t0, 'market2', {}), (t0 + (m1 - t0) * .52, 'mk_fruit', {})], m1); low(cv, t, t0 + .3, '后来，成了普通水果'); return
-    if t < m2: pi = pick('pine_cn', 'market2'); shot(cv, t, pi, m1, m2, off=4.0 if pi == 'market2' else None); q = pop(t, m1 + .12); nlab(cv, '今天，买一个菠萝', q[1]); num(cv, NX, NY, '十几', '元', q[1], NS, anchor='l'); return
-    r3d(cv, t, 'pine', at=am(t, [(m2, 0), (t1, 100)])); q = pop(t, m2 + .1); tag(cv, '十几元一个', P(CX, 1470), P(1160, 430), q[1], GOLD, P(74, 74), q[0]); label(cv, '没人再租了', P(CX, 1470), P(1272, 580), P(62, 66), WHITE, on(t, m2 + .7), 'sans_black')
+    if t < m1: cut(cv, t, [(t0, 'pr_boy', {}), (t0 + (m1 - t0) * .55, 'mk_fruit', {})], m1); low(cv, t, t0 + .3, '后来，成了普通水果'); return
+    r3d(cv, t, 'pine', at=am(t, [(m1, 0), (t1, 112)])); q = pop(t, m1 + .35); X = P(CX, 1470); label(cv, '今天，买一个菠萝', X, P(1172, 340), P(56, 58), WHITE, on(t, m1 + .1) * (1 - on(t, m2 - .1, .2)), 'sans_black'); tag(cv, '十几元一个', X, P(1295, 470), q[1], GOLD, P(80, 80), q[0]); label(cv, '没人再租了', X, P(1200, 340), P(64, 68), WHITE, on(t, m2 + .5), 'sans_black')
 
 
 def s_o4(cv, t, t0, t1):
@@ -189,7 +188,7 @@ def s_p7(cv, t, t0, t1):
     if t < mt: shot(cv, t, 'ld_tb', m5, mt); low(cv, t, m5 + .05, '不到十年', '伦敦'); return
     if t < m6: docs(cv, t, 'may_tab', mt, m6, mt + .3, ['伦敦，一年大约', '20 万个菠萝'], HIT['b20'] - .1, w=P(.98, .80), cap='《伦敦劳工与伦敦贫民》，1851 年'); return
     if t < m7: shot(cv, t, 'ld_mkt', m6, m7); low(cv, t, m6 + .05, '街边的小贩，切成片卖'); return
-    if t < m8: docs(cv, t, 'may_slice', m7, m8, m7 + .1, ['便宜的', '半个便士一片'], HIT['half'] - .1, w=P(.98, .80), cap='《伦敦劳工与伦敦贫民》，1851 年'); return
+    if t < m8: docs(cv, t, 'may_slice', m7, m8, m7 + .1, ['便宜的', '半个便士一片'], HIT['half'] - .1, w=P(.98, .98), cap='《伦敦劳工与伦敦贫民》，1851 年'); return
     r3d(cv, t, 'flood', at=am(t, [(m8, 18), (t1, 178)])); say3(cv, t, WT('p7', '菠萝也就显不出') - .1, ['普通人都吃得起', '显不出主人有钱'], WHITE) if VERT else say(cv, t, WT('p7', '菠萝也就显不出') - .1, ['普通人都吃得起', '显不出主人有钱'], WHITE, top=True)
 
 

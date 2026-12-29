@@ -38,13 +38,13 @@ def s_a3(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'iphone_line', t0, m1); low(cv, t, t0 + .3, '比如，手机的颜色'); return
     if t < m2: shot(cv, t, 'iphone_orange', m1, m2, z=(1.0, 1.08), c0=P((.5, .35), (.5, .22))); low(cv, t, m1 + .1, '橙色的 iPhone Pro', '2025 年秋天'); return
     if t < m3:
-        deep(cv, t); a = on(t, m2, .2); B = P([(60, 300, 1020, 760), (60, 800, 1020, 1240)], [(90, 180, 930, 780), (990, 180, 1830, 780)]); panel(cv, 'iphone_back', t, *B[0], a, m2, m3, edge=ORANGE, r=24, c=(.5, .30)); panel(cv, 'birkin', t, *B[1], on(t, m2 + .4), m2, m3, edge=ORANGE, r=24, c=(.80, .45)); q = pop(t, WT('a3', '爱马仕橙') - .1); x, y = P((CX, 1290), (CX, 480)); (big(cv, '网友叫它“爱马仕橙”', CX, 1295, 72, q[1], ORANGE) if VERT else (_shade(cv, 460, 400, 1460, 560, .75 * q[1]), big(cv, '网友叫它“爱马仕橙”', CX, 480, 96, q[1], ORANGE))); return
+        deep(cv, t); a = on(t, m2, .2); B = P([(60, 300, 1020, 760), (60, 800, 1020, 1240)], [(110, 170, 930, 710), (990, 170, 1810, 710)]); panel(cv, 'iphone_back', t, *B[0], a, m2, m3, edge=ORANGE, r=24, c=(.5, .30)); panel(cv, 'hm_ostrich', t, *B[1], on(t, m2 + .4), m2, m3, edge=ORANGE, r=24, c=(.5, .45)); q = pop(t, WT('a3', '爱马仕橙') - .1); x, y = P((CX, 1290), (CX, 480)); (big(cv, '网友叫它“爱马仕橙”', CX, 1295, 72, q[1], ORANGE) if VERT else big(cv, '网友叫它“爱马仕橙”', CX, 795, 92, q[1], ORANGE)); return
     if t < m4: shot(cv, t, 'ip17a' if has('ip17a') else 'ap_2', m3, m4); low(cv, t, m3 + .05, '为什么这么火？'); return
-    deep(cv, t); a = on(t, m4, .2); n, sx, sy, h_ = P(4, 7), P(230, 230), P(300, 330), P(262, 290); rows = P(3, 2); x0 = CX - (n - 1) * sx / 2; y0 = P(500, 330); G = [(0.24, 0.26, 0.31), (0.55, 0.57, 0.61), (0.18, 0.20, 0.25), (0.42, 0.46, 0.55), (0.70, 0.70, 0.68)]; hot = P(6, 10); q = on(t, HIT['easy'] - .1)
+    deep(cv, t); a = on(t, m4, .2); n, sx, sy, h_ = P(4, 7), P(230, 230), P(300, 310), P(262, 270); rows = P(3, 2); x0 = CX - (n - 1) * sx / 2; y0 = P(500, 300); G = [(0.24, 0.26, 0.31), (0.55, 0.57, 0.61), (0.18, 0.20, 0.25), (0.42, 0.46, 0.55), (0.70, 0.70, 0.68)]; hot = P(6, 10); q = on(t, HIT['easy'] - .1)
     title(cv, '太好认了', a, WHITE, P(275, 122) + P(0, 20), P(72, 56)) if VERT else None
     for i in range(n * rows): r_, c = divmod(i, n); x, y = x0 + c * sx, y0 + r_ * sy; o = i == hot; backphone(cv, x, y, h_ * (1 + .05 * q * o), (0.95, 0.47, 0.17) if o else mix(G[(i * 3 + r_) % 5], INK, .35 * q), a * (1 if o else 1 - .35 * q), glow=q * o)
     if VERT: low(cv, t, m5, '一看就知道：是新款', None, col=ORANGE, y=1296) if False else label(cv, '一看就知道：是新款', CX, 1310, 74, ORANGE, on(t, m5), 'sans_black')
-    else: label(cv, '一看就知道：是新款', CX, 842, 62, ORANGE, on(t, m5), 'sans_black')
+    else: label(cv, '一看就知道：是新款', CX, 818, 66, ORANGE, on(t, m5), 'sans_black')
 
 
 def s_a4(cv, t, t0, t1):
@@ -99,7 +99,7 @@ def s_b4(cv, t, t0, t1):
     if t < m3: cut(cv, t, [(m2, 'cut_cloth', {}), (m2 + (m3 - m2) * .5, 'sew', {})], m3); low(cv, t, m2 + .05, '一个一个，靠工匠做', '（示意）') ; return
     deep(cv, t); a = on(t, m3, .2); u = lin(t, HIT['m18'] - .9, HIT['m18'] + .1); x0, y0, dx, dy, s = P(150, 420), P(560, 350), P(156, 216), P(170, 150), P(112, 104); cols = P(6, 6); title(cv, '培训一个新工匠', a, WHITE, P(300, 180), P(72, 70))
     for i in range(18): r_, c = divmod(i, cols); k = clamp(u * 18 - i); x, y = x0 + c * dx, y0 + r_ * dy; box(cv, x - s / 2, y - s / 2, x + s / 2, y + s / 2, mix((0.12, 0.135, 0.17), GOLD, k), a, 16); label(cv, str(i + 1), x, y, P(46, 46), mix(MUTE, INK, k), a, 'sans_black', shadow=0)
-    q = pop(t, HIT['m18']); a2 = xfade(t, m5)[0]; big(cv, '要十八个月', CX, P(1130, 770), P(96, 92), q[1] * a2, GOLD, GOLDG); label(cv, '不是说增加，就能增加的', CX, P(1130, 770), P(74, 76), WHITE, xfade(t, m5)[1], 'sans_black')
+    q = pop(t, HIT['m18']); a2 = xfade(t, m5)[0]; big(cv, '要十八个月', CX, P(1130, 795), P(96, 88), q[1] * a2, GOLD, GOLDG); label(cv, '不是说增加，就能增加的', CX, P(1130, 795), P(74, 76), WHITE, xfade(t, m5)[1], 'sans_black')
 
 
 def s_b5(cv, t, t0, t1):

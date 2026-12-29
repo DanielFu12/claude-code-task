@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键重建《最坚固的护城河，为什么不止一条？｜护城河叠加与正反馈闭环》竖屏短视频（《企业的护城河》第 21 期 · 终章 · 1080×1920 · 30fps）
+# 一键重建《多付的钱，买的是什么？｜身份成为护城河的三道关》竖屏短视频（《企业的护城河》第 01 期 · 2026-12 重做版 · 1080×1920 · 30fps）
 # 依赖：ffmpeg、fluidsynth + FluidR3_GM、python3（numpy opencv-python-headless pillow soundfile scipy pretty_midi pyloudnorm fonttools parselmouth）
 # 旁白：豆包 Seed-TTS 3.0（voice.cn-beijing.volces.com，X-Api-Key 由环境代理注入）；品牌角标取自仓库根目录 brand/
 set -euo pipefail
@@ -7,20 +7,22 @@ cd "$(dirname "$0")"; WORK=work; mkdir -p $WORK
 python3 src/get_fonts.py
 # Wikimedia Commons 图片：从文件页取作者 / 许可，按页面列出的标准缩略图尺寸下载（原图常被限流；有缓存）
 for f in src/media_list.txt src/media_list2.txt; do python3 src/fetch_commons.py $f; done
-# 文件原页（芒格演讲稿、波特论文、年报、股东信、判决书）：PDF 放进 $DOCS_DIR，截页并算出高亮框
+# 文件原页（1851 年的书、年报、条例、农业部统计表）：PDF 放进 $DOCS_DIR，截页并算出高亮框
 [ -n "${DOCS_DIR:-}" ] && python3 src/doc_pages.py "$DOCS_DIR" || true
 # 实拍视频（Mixkit 免费许可）：先按 src/clips_list.txt 的编号下载到 $CLIPS_DIR，再统一转码到 media/clips
 [ -n "${CLIPS_DIR:-}" ] && python3 -I src/prep_clips.py "$CLIPS_DIR" || true
 ACCEPT=1 LCAP=4 WIN=25 CAP=2.5 python3 src/tts_single.py $WORK 2   # 整篇一次合成（无接缝），一条一条合成、达标即停（最多 6 条）；时间戳不完整用 DTW 补，不重合成；残余漂移逐句 ≤2 半音修正；出干声试听 work/旁白试听.mp3（有缓存）
+# 开头三分钟的音色偏移：先念 c1–m3 热身、再念 o1–p4，热身丢掉，只取 o1–p3 装回去（装过会自动跳过）
+[ -d $WORK/vo_open/orig ] || { python3 src/tts_open.py $WORK c1 m3 p4 0 0; python3 src/open_fit.py $WORK $WORK/vo_open/0_p0_s1 p3 1.0; python3 src/open_put.py $WORK; }
 python3 src/voice_qc_single.py $WORK   # 旁白一致性验收：60 秒窗音高、斜率、响度、谐噪比
 python3 src/cut_check.py $WORK   # 切句体检（只看波形，不靠时间戳）：每个交界不能切在字里、下一句开头不能有上一句的尾巴
 python3 src/tts.py usage || true   # 本期 TTS 实际消耗（work/tts_usage.tsv）
 python3 src/timeline.py $WORK
-python3 ../视频脚本/export_script.py . 21 "最坚固的护城河，为什么不止一条？｜护城河叠加与正反馈闭环"   # 定稿脚本单独存档：视频脚本/21_*.md
+python3 ../视频脚本/export_script.py . 01 "多付的钱，买的是什么？｜身份成为护城河的三道关"   # 定稿脚本单独存档：视频脚本/01_*.md
 python3 src/music.py $WORK
 python3 src/mix.py $WORK
-# 三维石拱（顶住、压重、撤木架、抽石头、塌、赵州桥的窄拱）（Blender Cycles，隔两到三帧真渲一帧 + 光流补帧，补坏的帧自动真渲，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）
-[ -n "${BPYLIB:-}" ] && SPP=4 THR=2 RUN=2 PYTHONPATH="$BPYLIB" bash src3d/render_all.sh | tee $WORK/r3.log || true
+# 三维镜头（灯下的菠萝、餐桌、皮包、礼盒、关灯）（Blender Cycles，隔两到三帧真渲一帧 + 光流补帧，补坏的帧自动真渲，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）
+[ -n "${BPYLIB:-}" ] && SPP=5 PCT=80 THR=2 RUN=2 PYTHONPATH="$BPYLIB" bash src3d/render_all.sh | tee $WORK/r3.log || true
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 NF=$(python3 src/video.py $WORK nf); P=32; STEP=$(( (NF + P - 1) / P ))
 # 分 32 块、3 进程并行渲染（全尺寸 4 进程会把 16GB 内存占满）
@@ -32,5 +34,5 @@ ffmpeg -v error -y -f concat -safe 0 -i $WORK/list.txt -i $WORK/mix.wav -map 0:v
 # 并在同一步两遍编码出成片（仓库 LFS 额度已满，按普通文件入库，控制在 95MB 内）；只出成片，不出预览版
 T0=$(python3 -c "import json;print(json.load(open('$WORK/hits.json'))['logo'] - 0.55)")
 KBPS=$(python3 -c "print(int(93 * 8192 / ($T0 + 12)) - 200)")
-python3 ../brand/outro.py apply $WORK/master_crf20.mp4 $T0 "最坚固的护城河为什么不止一条.mp4" --audio $WORK/mix.wav --kbps $KBPS
-echo "done -> 最坚固的护城河为什么不止一条.mp4"
+python3 ../brand/outro.py apply $WORK/master_crf20.mp4 $T0 "多付的钱买的是什么.mp4" --audio $WORK/mix.wav --kbps $KBPS
+echo "done -> 多付的钱买的是什么.mp4"

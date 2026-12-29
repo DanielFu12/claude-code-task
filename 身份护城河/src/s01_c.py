@@ -16,7 +16,7 @@ def s_c1(cv, t, t0, t1):
     if t < m2: ask(cv, t, 2, on(t, m1, .25), HIT['gate_c1'] - .1); return
     if t < m4: r3d(cv, t, 'bags', at=am(t, [(m2, 0), (m2 + 1.0, 42), (m4 - .5, 166), (m4, 176)])); S3D(cv, t, m2 + .4, ['用的人多了', '认识它的人也多了'], WHITE, m3 - .05); S3D(cv, t, m3 + .05, ['可是', '也越来越不稀奇'], PINK); return
     deep(cv, t); a = on(t, m4, .25); title(cv, '用的人多了，其他人是……', a, WHITE, P(420, 250), P(68, 76))
-    for (x, y), s, ic, c, ts in zip(P([(CX, 660), (CX, 960)], [(520, 540), (1400, 540)]), ('更想买了？', '更不想买了？'), ('trending_up', 'trending_down'), (TEAL, PINK), (b1, b2)): k = pop(t, ts); w, h = P(840, 760), P(230, 300); card(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, mix(c, INK, .82), .94 * k[1], c, r=28, w=4, glow=.4 * k[1]); icon(cv, ic, x - w / 2 + 130, y, P(130, 150), c, k[1]); label(cv, s, x + 70, y, P(82, 84), WHITE, k[1], 'sans_black')
+    for (x, y), s, ic, c, ts in zip(P([(CX, 660), (CX, 960)], [(520, 540), (1400, 540)]), ('更想买了？', '更不想买了？'), ('trending_up', 'trending_down'), (TEAL, PINK), (b1, b2)): k = pop(t, ts); w, h = P(840, 760), P(230, 300); card(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, mix(c, INK, .82), .94 * k[1], c, r=28, w=4, glow=.4 * k[1]); icon(cv, ic, x - w / 2 + 130, y, P(130, 150), c, k[1]); label(cv, s, x + P(70, 85), y, P(82, 74), WHITE, k[1], 'sans_black')
 
 
 def s_c2(cv, t, t0, t1):
@@ -29,7 +29,7 @@ def s_c2(cv, t, t0, t1):
     if t < m6:
         deep(cv, t); a = on(t, m3, .25); title(cv, '分成几层来卖', a, WHITE, P(290, 170), P(74, 72)); k1, k2 = pop(t, m4), pop(t, m5); a = min(1, a)
         A, B = P([(60, 850, 1020, 1270), (260, 400, 820, 800)], [(150, 520, 1130, 880), (1200, 260, 1770, 880)]); c1, c2 = TEAL, GOLD
-        for (x0, y0, x1, y1), k, im, s, s2, c, pw in ((A, k1, 'hermes_scarf' if has('hermes_scarf') else 'hm_scarf', '香水、丝巾', '比较容易买到', c1, .46), (B, k2, 'birkin_croc', '最抢手的皮包', '要等很久', c2, 0)):
+        for (x0, y0, x1, y1), k, im, s, s2, c, pw in ((A, k1, 'hm_scarf', '香水、丝巾', '比较容易买到', c1, .46), (B, k2, 'birkin_croc', '最抢手的皮包', '要等很久', c2, 0)):
             card(cv, x0, y0, x1, y1, mix(c, INK, .86), .95 * k[1], mix(LINE, c, k[1]), r=24, w=4, glow=.35 * k[1]); hh = y1 - y0
             if pw: panel(cv, im, t, x0 + 18, y0 + 18, x0 + (x1 - x0) * pw, y1 - 18, k[1], m4, m6, edge=None, r=16); xx = x0 + (x1 - x0) * (pw + (1 - pw) / 2); label(cv, s, xx, y0 + hh * .38, P(68, 66), WHITE, k[1], 'sans_black'); label(cv, s2, xx, y0 + hh * .64, P(52, 52), c, k[1], 'sans_black')
             else: panel(cv, im, t, x0 + 16, y0 + 16, x1 - 16, y1 - P(150, 190), k[1], m5, m6, edge=None, r=16, c=(.5, .5)); label(cv, s, (x0 + x1) / 2, y1 - P(102, 132), P(56, 60), WHITE, k[1], 'sans_black'); label(cv, s2, (x0 + x1) / 2, y1 - P(42, 56), P(46, 50), c, k[1], 'sans_black')
@@ -54,7 +54,7 @@ def s_c3(cv, t, t0, t1):
     if t < m4: shot(cv, t, 'tube_read', m3, m4); word(cv, t, HIT['herd'] - .1, '从众', SKY); return
     if t < m6: s_ = '我和你们不一样'; hot = GOLD; b0, b1_, b2_ = m4, m5, m6; f = lin(t, m5, m5 + 1.6); colf = lambda i, r: ((GOLD, 1.0) if i == 0 or r < f * 1.05 else ((0.34, 0.38, 0.46), 1.0)); main, sub, c = s_, '背的人一多，就不灵了', PINK; top = '背名牌包的人想说'
     else: b0, b1_ = m6, m7; f = lin(t, m7, m7 + 2.4) * .9 + .10; colf = lambda i, r: ((TEAL, 1.0) if r < f + .1 else (mix((0.34, 0.38, 0.46), TEAL, .28 * clamp(1 - (r - f) * 3)), 1.0)); main, sub, c, top = '我和你们一样', '用的人越多，越想用', TEAL, '用 iPhone 的人想说'
-    deep(cv, t); a = on(t, b0, .2) * (1 - on(t, m6 - .2, .18) if t < m6 else 1); X, Y, R = P((CX, 800, 270), (560, 500, 265)); crowd_dots(cv, X, Y, R, 90, a, colf); xt, al = P((CX, 'c'), (960, 'l')); label(cv, top, xt, P(300, 330), P(52, 56), MUTE if False else WHITE, a, 'sans_black', al); label(cv, '“%s”' % main, xt - P(0, 40), P(400, 445), P(80, 92), GOLD if t < m6 else TEAL, a * on(t, b0 + .8), 'sans_black', al); label(cv, sub, xt, P(1190, 610), P(70, 72), c, a * on(t, b1_ + .3), 'sans_black', al)
+    deep(cv, t); a = on(t, b0, .2) * (1 - on(t, m6 - .2, .18) if t < m6 else 1); X, Y, R = P((CX, 800, 270), (560, 500, 265)); crowd_dots(cv, X, Y, R, 90, a, colf); xt, al = P((CX, 'c'), (960, 'l')); label(cv, top, xt, P(300, 330), P(52, 56), WHITE, a, 'sans_black', al); label(cv, '“%s”' % main, xt - P(0, 40), P(400, 445), P(80, 92), GOLD if t < m6 else TEAL, a * on(t, b0 + .8), 'sans_black', al); label(cv, sub, xt, P(1190, 610), P(70, 72), c, a * on(t, b1_ + .3), 'sans_black', al)
 
 
 def s_c4(cv, t, t0, t1):
@@ -102,7 +102,7 @@ def s_c6(cv, t, t0, t1):
 def s_c7(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('c7', '苹果是买的人多', '这两种办法', '二零二五年，爱马仕', '同一年的第四', '全球智能手机', '当然，这些钱')
     if t < m3:
-        deep(cv, t); a = on(t, t0, .25); title(cv, '两种办法，都很赚钱' if False else '两种赚法', a, WHITE, P(300, 178), P(76, 74)); base = P([700, 1180], [790, 790]); XS = P([CX, CX], [500, 1420]); q = on(t, m2 + .1)
+        deep(cv, t); a = on(t, t0, .25); title(cv, '两种办法，都很赚钱' if False else '两种赚法', a, WHITE, P(300, 178), P(76, 74)); base = P([700, 1180], [755, 755]); XS = P([CX, CX], [500, 1420]); q = on(t, m2 + .1)
         for i, (nm, w, h, ts, c, s1, s2) in enumerate((('爱马仕', P(200, 180), P(260, 400), t0 + .3, GOLD, '人少', '每人多付很多'), ('苹果', P(620, 600), P(110, 150), m1, SKY, '人多', '每人多付一些'))):
             k = ease(lin(t, ts, ts + .7)); x, yb = XS[i], base[i]; ww = w * k; hh = h * k
             if k <= .003: continue
@@ -114,7 +114,7 @@ def s_c7(cv, t, t0, t1):
         docs(cv, t, 'hm41', HIT['b41'] - 1.4, m4, HIT['b41'] - .7, ['每 100 欧元收入', '41 欧元是营业利润'], HIT['b41'] - .1, w=P(.80, .62), cx=.32, cap='爱马仕 2025 年注册文件，第 9 页'); return
     if t < m5: shot(cv, t, 'ip17b' if has('ip17b') else 'iphone_back', m4, m5); low(cv, t, m4 + .05, '苹果，2025 年第四季度'); return
     if t < m6:
-        deep(cv, t); a = on(t, m5, .2); X, Y, R = P((CX, 760, 260), (560, 520, 240)); k = ease(lin(t, m5 + .2, HIT['six'] + .2)); title(cv, '全球智能手机的销售收入', a, WHITE, P(330, 190), P(68, 68)); L = layer(); circle(L, (X, Y), R, 74); stroke_layer(cv, L, (0.20, 0.23, 0.30), a, glow=0); pts = [(X + R * math.sin(2 * math.pi * .59 * k * j / 80), Y - R * math.cos(2 * math.pi * .59 * k * j / 80)) for j in range(81)]; path(cv, pts, SKY, a, 1.0, 74, 0.15) if k > .01 else None; q = pop(t, HIT['six'] - .05)
+        deep(cv, t); a = on(t, m5, .2); X, Y, R = P((CX, 760, 260), (560, 555, 225)); k = ease(lin(t, m5 + .2, HIT['six'] + .2)); title(cv, '全球智能手机的销售收入', a, WHITE, P(330, 190), P(68, 68)); L = layer(); circle(L, (X, Y), R, 74); stroke_layer(cv, L, (0.20, 0.23, 0.30), a, glow=0); pts = [(X + R * math.sin(2 * math.pi * .59 * k * j / 80), Y - R * math.cos(2 * math.pi * .59 * k * j / 80)) for j in range(81)]; path(cv, pts, SKY, a, 1.0, 74, 0.15) if k > .01 else None; q = pop(t, HIT['six'] - .05)
         if VERT: big(cv, '近六成', X, Y - 10, 110, q[1], WHITE, scale=q[0]); label(cv, '归了苹果', X, 1160, 84, SKY, q[1], 'sans_black')
         else: big(cv, '近六成', X, Y - 4, 104, q[1], WHITE, scale=q[0]); label(cv, '归了苹果', 1330, 520, 110, SKY, q[1], 'sans_black')
         source(cv, '2025 年第四季度，Counterpoint 数据', a); return
@@ -162,7 +162,7 @@ def s_m4(cv, t, t0, t1):
         lb = lambda s1, s2, ts, te=None: (label(cv, s1, P(CX, 1330), P(278, 440), P(60, 76), WHITE, fade(t, ts, te or 1e9, .3, .2), 'sans_black'), label(cv, s2, P(CX, 1330), P(1240, 570), P(62, 84), GOLD, fade(t, ts, te or 1e9, .3, .2), 'sans_black'))
         lb('2026 年 1 月起', '普通人也能抢', m2 + .1, m3 - .02); lb('买到的机会', '比以前多了', m3 + .05); source(cv, '手机画面为示意', a); return
     deep(cv, t); a = on(t, m4, .2); title(cv, '官方零售价，涨了两次', a, WHITE, P(320, 180), P(74, 74)); k1, km, k2 = pop(t, HIT['p1499'] - .05), pop(t, (HIT['p1499'] + HIT['p1639']) / 2), pop(t, HIT['p1639'] - .05); xs, yb = P((230, 540, 850), (480, 960, 1440)), P(1130, 800); w = P(270, 400)
-    for x, k, n, h, c in zip(xs, (k1, km, k2), ('1499', '1539', '1639'), P((330, 410, 610), (240, 300, 460)), ((0.52, 0.57, 0.66), (0.72, 0.62, 0.44), GOLD)): hh = h * ease(k[1]); hh > 8 and box(cv, x - w / 2, yb - hh, x + w / 2, yb, mix(c, INK, .15), a, 14); big(cv, n, x, yb - hh - P(58, 62), P(92, 104), k[1], c)
+    for x, k, n, h, c in zip(xs, (k1, km, k2), ('1499', '1539', '1639'), P((330, 410, 610), (220, 275, 400)), ((0.52, 0.57, 0.66), (0.72, 0.62, 0.44), GOLD)): hh = h * ease(k[1]); hh > 8 and box(cv, x - w / 2, yb - hh, x + w / 2, yb, mix(c, INK, .15), a, 14); big(cv, n, x, yb - hh - P(58, 62), P(92, 104), k[1], c)
     label(cv, '元 / 瓶', CX, yb + P(70, 60), P(46, 46), MUTE, k1[1], 'sans_black'); source(cv, '柱子高低为示意，不按比例', a)
 
 
@@ -174,7 +174,7 @@ def s_m5(cv, t, t0, t1):
         for (x0, y0, x1, y1), q, s1, s2, c, sub in ((B[0], q1, '官方零售价', '公司定的，不一定抢得到', SKY, on(t, m3)), (B[1], q2, '批发价', '酒商之间，随行就市', GOLD, on(t, m2))): card(cv, x0, y0, x1, y1, mix(c, INK, .84), .95 * q, c, r=26, w=4, glow=.25 + .4 * hi * (c is GOLD)); label(cv, s1, (x0 + x1) / 2, y0 + (y1 - y0) * .36, P(84, 84), WHITE, q, 'sans_black'); label(cv, s2, (x0 + x1) / 2, y0 + (y1 - y0) * .72, P(52, 50), c, sub * q, 'sans_black')
         label(cv, '批发价，反而可能更高', CX, P(1190, 740), P(68, 76), GOLD, hi, 'sans_black'); return
     if t < m6:
-        deep(cv, t); a = on(t, m4, .2); k1, k2 = pop(t, HIT['p1700'] - .05), pop(t, m5 + .1); x0, x1 = P(90, 260), P(990, 1660); Y = lambda v: P(1050, 740) - (v - 1450) / 250 * P(480, 400); title(cv, '2026 年 12 月中旬', a, WHITE, P(300, 178), P(66, 66))
+        deep(cv, t); a = on(t, m4, .2); k1, k2 = pop(t, HIT['p1700'] - .05), pop(t, m5 + .1); x0, x1 = P(90, 260), P(990, 1660); Y = lambda v: P(1050, 740) - (v - 1450) / 250 * P(480, 330); title(cv, '2026 年 12 月中旬', a, WHITE, P(300, 178), P(66, 66))
         for v, n, s, c, k in ((1700, '1700', '批发价，左右', GOLD, k1), (1639, '1639', '官方零售价', SKY, k2)): y = Y(v); L = layer(); line(L, (x0, y), (x0 + (x1 - x0) * k[1], y), 8); stroke_layer(cv, L, c, a, glow=.4); up = v == 1700; yy = y - P(68, 70) if up else y + P(70, 72); big(cv, n, x0, yy, P(104, 112), k[1], c, anchor='l'); label(cv, s, x1, yy + 8, P(56, 60), WHITE, k[1], 'sans_black', 'r')
         q = on(t, m5 + .6); L = layer(); rect(L, x0, Y(1700) + 6, x1, Y(1639) - 6); fill(cv, L, GOLD, .20 * q); label(cv, '市场愿意多付', CX, (Y(1700) + Y(1639)) / 2, P(54, 56), GOLD, q, 'sans_black'); return
     if t < m7: shot(cv, t, 'mt_auct', m6, m7, z=(1.1, 1.0)); low(cv, t, m6 + .05, '仍然愿意，多付钱'); return
@@ -186,11 +186,11 @@ def pf(u): return float(np.interp(u, [p[0] for p in PH], [p[1] for p in PH]))
 def s_m6(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('m6', '为什么说它', '一个重要的原因', '而这一年', '二零二五年五月', '再加上经济', '飞天茅台的批发价', '比当时的官方', '这一年，茅台的', '这在它上市')
     if t < m2: r3d(cv, t, 'bottle', at=am(t, [(t0, 60), (m1, 84), (m1 + 1.6, 142), (m2, 170)])); say3(cv, t, m1 + .3, ['2025 年', '为什么变窄了？'], PINK); return
-    if t < m4: cut(cv, t, [(m2, 'banquet', dict(z=(1.1, 1.0))), (WT('m6', '请客和送礼') - .1, 'fam_din', dict(off=4.0)), (m3, 'counter_w' if False else 'gt_w' if False else 'mt_bot2', dict(z=(1.15, 1.05)))], m4); low(cv, t, m2 + .1, '请客、送礼', '茅台，最常用的场合', te=m3 - .02); low(cv, t, m3 + .05, '这样的场合，变少了', col=PINK); return
-    if t < m5: docs(cv, t, 'gov', m4, m5, HIT['rule'] - .9, ['公务接待的工作餐', '不上酒'], HIT['rule'] - .1, w=P(.62, .62), cx=P(.60, .5), cap='《党政机关厉行节约反对浪费条例》，2025 年 5 月修订 · 中国政府网'); return
+    if t < m4: cut(cv, t, [(m2, 'banquet', dict(z=(1.1, 1.0))), (WT('m6', '请客和送礼') - .1, 'fam_din', dict(off=4.0)), (m3, 'mt_bot2', dict(z=(1.15, 1.05)))], m4); low(cv, t, m2 + .1, '请客、送礼', '茅台，最常用的场合', te=m3 - .02); low(cv, t, m3 + .05, '这样的场合，变少了', col=PINK); return
+    if t < m5: docs(cv, t, 'gov', m4, m5, HIT['rule'] - .9, ['公务接待的工作餐', '不上酒'], HIT['rule'] - .1, w=P(.62, .82), cx=P(.60, .5), cap='《党政机关厉行节约反对浪费条例》，2025 年 5 月修订 · 中国政府网'); return
     if t < m6: shot(cv, t, 'mt_vendor', m5, m6, z=(1.0, 1.1)); low(cv, t, m5 + .05, '还有经济环境、市场供货', size=P(76, 84)); return
     if t < m8:
-        deep(cv, t); a = on(t, m6, .2); x0, x1 = P(130, 320), P(960, 1500); y = lambda v: P(1090, 770) - (v - 1350) / 950 * P(640, 520); title(cv, '飞天茅台批发价，2025 年', a, WHITE, P(290, 176), P(66, 66)); u = lin(t, HIT['p2200'] - .1, HIT['p1500'] + .2); L = layer(); line(L, (x0, y(1350)), (x1, y(1350)), 4); stroke_layer(cv, L, LINE, a); N = 80; path(cv, [(x0 + (x1 - x0) * u * j / N, y(pf(u * j / N))) for j in range(N + 1)], GOLD if u < .95 else mix(GOLD, RED, lin(u, .95, 1)), a, 1.0, 10) if u > .01 else None
+        deep(cv, t); a = on(t, m6, .2); x0, x1 = P(130, 320), P(960, 1500); y = lambda v: P(1090, 770) - (v - 1350) / 950 * P(640, 440); title(cv, '飞天茅台批发价，2025 年', a, WHITE, P(290, 176), P(66, 66)); u = lin(t, HIT['p2200'] - .1, HIT['p1500'] + .2); L = layer(); line(L, (x0, y(1350)), (x1, y(1350)), 4); stroke_layer(cv, L, LINE, a); N = 80; path(cv, [(x0 + (x1 - x0) * u * j / N, y(pf(u * j / N))) for j in range(N + 1)], GOLD if u < .95 else mix(GOLD, RED, lin(u, .95, 1)), a, 1.0, 10) if u > .01 else None
         k1, k2, k3 = pop(t, HIT['p2200'] - .05), pop(t, HIT['p1500'] - .05), on(t, m7); big(cv, '2200', x0 + P(120, 140), y(2230) - P(70, 72), P(92, 96), k1[1], GOLD); label(cv, '年初', x0 + 40, y(1350) + P(48, 46), P(44, 44), MUTE, a, 'sans_black'); label(cv, '12 月', x1 - 20, y(1350) + P(48, 46), P(44, 44), MUTE, a, 'sans_black'); vline = y(1499); path(cv, [(x0, vline), (x1, vline)], SKY, a * max(k3, .0), 1.0, 5, 0.1, dash=14); label(cv, '官方指导价 1499', x0 + P(10, 10), vline - P(44, 44), P(48, 50), SKY, k3, 'sans_black', 'l'); label(cv, '跌破 1500', P(760, 1500), P(y(1500) - 210, y(1500) - 200), P(70, 80), RED, k2[1], 'sans_black'); source(cv, '批发价据公开报价整理，曲线为走势示意', a); return
     deep(cv, t); a = on(t, m8, .2); title(cv, '这一年，茅台的', a, WHITE, P(380, 220), P(72, 72))
     for i, s in enumerate(('收入', '净利润')): x = P(300 + 480 * i, 620 + 680 * i); k = pop(t, m8 + .3 + .35 * i); y = P(660, 440); label(cv, s, x, y, P(92, 100), WHITE, k[1], 'sans_black'); icon(cv, 'trending_down', x, y + P(160, 160), P(170, 170) * k[0], RED, k[1], glow=.4)

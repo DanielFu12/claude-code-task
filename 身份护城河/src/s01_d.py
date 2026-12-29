@@ -9,9 +9,9 @@ def s_g1(cv, t, t0, t1):
     if t < m2: cut(cv, t, [(t0, 'city_n', {}), (m1, 'counter_w', {})], m2); low(cv, t, t0 + .25, '不光是大公司', te=m1 - .02); low(cv, t, m1 + .02, '小区门口的小店，也一样', size=P(76, 84)); return
     if t < m3: warm(cv, t); shop(cv, t, on(t, m2, .3), walkers(t, [(m2 - .8, -760, -60, 1, '', 1.1, 1, 'o'), (m2 + .3, 760, 150, 3, '', 1.6, -1, 'g')])); label(cv, '假设，有一家水果店', CX, P(330, 150), P(70, 0) or 60, WHITE, on(t, m2 + .1), 'sans_black') if VERT else None; return
     if t < me:
-        warm(cv, t); a = on(t, m3, .25); XS, yb = P([285, 795], [600, 1320]), P(830, 600); k1, k2 = pop(t, HIT['b80o'] - .05), pop(t, HIT['b168'] - .05); title(cv, '同样是十斤橙子', a * (1 - on(t, m5, .2) if t > m5 - .1 else 1), WHITE, P(330, 190), P(74, 74)); q = on(t, md, .4)
+        warm(cv, t); a = on(t, m3, .25); XS, yb = P([285, 795], [540, 1380]), P(830, 610); k1, k2 = pop(t, HIT['b80o'] - .05), pop(t, HIT['b168'] - .05); title(cv, '同样是十斤橙子', a * (1 - on(t, m5, .2) if t > m5 - .1 else 1), WHITE, P(330, 190), P(74, 74)); q = on(t, md, .4)
         pile(cv, XS[0], yb, P(330, 400), a); gbox(cv, XS[1], yb, P(400, 440), on(t, m4 - .15)); [(label(cv, s, x, yb + P(80, 78), P(56, 58), WHITE, on(t, ts), 'sans_black'), num(cv, x, yb + P(190, 185), n, '元', k[1], P(110, 116), scale=k[0])) for s, x, n, k, ts in (('散装', XS[0], '80', k1, m3 + .2), ('礼盒', XS[1], '168', k2, m4))]
-        b1, b2 = fade(t, m5, m6 - .02, .3, .2), on(t, m6); label(cv, '自己家吃，买散装', CX, P(330, 190), P(74, 74), TEAL, b1, 'sans_black'); label(cv, '走亲戚，买礼盒', CX, P(330, 190), P(74, 74), GOLD, b2, 'sans_black'); label(cv, '多花 88 元', CX, P(1190, 420), P(76, 80), GOLD, q, 'sans_black') if VERT else (label(cv, '多花 88 元', 960, 440, 72, GOLD, q, 'sans_black'), garrow(cv, (850, 520), (1070, 520), q, 1.0)); return
+        b1, b2 = fade(t, m5, m6 - .02, .3, .2), on(t, m6); label(cv, '自己家吃，买散装', CX, P(330, 190), P(74, 74), TEAL, b1, 'sans_black'); label(cv, '走亲戚，买礼盒', CX, P(330, 190), P(74, 74), GOLD, b2, 'sans_black'); label(cv, '多花 88 元', CX, P(1190, 420), P(76, 80), GOLD, q, 'sans_black') if VERT else (label(cv, '多花 88 元', 960, 440, 66, GOLD, q, 'sans_black'), garrow(cv, (850, 520), (1070, 520), q, 1.0)); return
     r3d(cv, t, 'gift', at=am(t, [(me, 40), (t1, 130)])); say3(cv, t, me + .05, ['因为', '拿出去体面'])
 
 
@@ -23,17 +23,17 @@ def s_g2(cv, t, t0, t1):
         a = on(t, m1, .25); gbox(cv, P(CX, 620), yb, w, a, kind='x', dim=.45 * on(t, m4)); X = P(CX, 1420)
         label(cv, '一种进口水果', X, P(330, 330), P(76, 72), WHITE, fade(t, m1 + .1, m3 - .02 if VERT else 1e9, .3, .2), 'sans_black'); 
         if VERT: label(cv, '又贵，又好吃', X, 1110, 72, GOLD, fade(t, m2, m3 - .02, .3, .2), 'sans_black'); big(cv, '没见过？', X, 340, 110, on(t, m3 + .1), WHITE); label(cv, '不知道它有多贵', X, 1110, 72, WHITE, fade(t, WT('g2', '不知道它') - .1, m4 - .02, .3, .2), 'sans_black'); label(cv, '这钱，白花了', X, 1110, 84, PINK, on(t, WT('g2', '白花了') - .4), 'sans_black')
-        else: label(cv, '又贵，又好吃', X, 430, 66, GOLD, on(t, m2), 'sans_black'); label(cv, '收礼的人，没见过', X, 550, 66, WHITE, on(t, m3 + .1), 'sans_black'); label(cv, '这钱，白花了', X, 680, 84, PINK, on(t, WT('g2', '白花了') - .4), 'sans_black')
+        else: label(cv, '又贵，又好吃', X, 440, 66, GOLD, on(t, m2), 'sans_black'); label(cv, '收礼的人，没见过', X, 550, 66, WHITE, on(t, m3 + .1), 'sans_black'); label(cv, '这钱，白花了', X, 680, 84, PINK, on(t, WT('g2', '白花了') - .4), 'sans_black')
         return
     a = on(t, m5, .25); gbox(cv, P(CX, 620), yb, w, a, kind='m'); X = P(CX, 1420); label(cv, '只放大家都认识的', X, P(330, 420), P(80, 74), WHITE, on(t, m5 + .1), 'sans_black'); label(cv, '好水果', X, P(1120, 550), P(110, 120), GOLD, on(t, WT('g2', '好水果') - .1), 'sans_black')
 
 
 def s_g3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9, m10 = M('g3', '老陈的礼盒是', '隔壁超市', '每盒还便宜', '可是有两件事', '一件是', '另一件是', '收礼的人发现', '他就送新的', '几年下来', '因为送出去')
-    warm(cv, t); yb = P(850, 610)
+    warm(cv, t); yb = P(850, 650)
     if t < m1: three(cv, t, on(t, t0, .2), [1, on(t, t0 + .1), 0], title_='老陈水果', size=P(84, 80)); return
     if t < m4:
-        a = on(t, m1, .25); x1, x2 = P((290, 790), (600, 1320)); w = P(410, 470); gbox(cv, x1, yb, w, a); k = pop(t, m2 + .2); gbox(cv, x2, yb, w, k[1]); label(cv, '老陈', x1, yb + P(84, 80), P(64, 66), WHITE, a, 'sans_black'); label(cv, '隔壁超市', x2, yb + P(84, 80), P(64, 66), WHITE, k[1], 'sans_black'); q, r_ = on(t, m1 + .2) * (1 - on(t, m2, .2)), on(t, m2 + .25); label(cv, '盒子，是批发市场买的', CX, P(330, 190), P(74, 74), WHITE, q, 'sans_black'); label(cv, '很快，用上同样的盒子', CX, P(330, 190), P(74, 74), PINK, r_, 'sans_black'); k3 = pop(t, WT('g3', '二十元') - .1); stamp(cv, '便宜 20 元', x2, yb + P(200, 180), k3[1], RED, P(56, 58)); return
+        a = on(t, m1, .25); x1, x2 = P((290, 790), (600, 1320)); w = P(410, 440); gbox(cv, x1, yb, w, a); k = pop(t, m2 + .2); gbox(cv, x2, yb, w, k[1]); label(cv, '老陈', x1, yb + P(84, 80), P(64, 66), WHITE, a, 'sans_black'); label(cv, '隔壁超市', x2, yb + P(84, 80), P(64, 66), WHITE, k[1], 'sans_black'); q, r_ = on(t, m1 + .2) * (1 - on(t, m2, .2)), on(t, m2 + .25); label(cv, '盒子，是批发市场买的', CX, P(330, 190), P(74, 74), WHITE, q, 'sans_black'); label(cv, '很快，用上同样的盒子', CX, P(330, 190), P(74, 74), PINK, r_, 'sans_black'); k3 = pop(t, WT('g3', '二十元') - .1); stamp(cv, '便宜 20 元', x2, yb + P(200, 180), k3[1], RED, P(56, 58)); return
     if t < m5: warm(cv, t); shop(cv, t, on(t, m4, .25), []); q = on(t, m4 + .1); label(cv, '两件事，隔壁没有学', CX, P(360, 150), P(76, 0) or 56, GOLD, q, 'sans_black') if VERT else None; return
     if t < m6: shot(cv, t, 'market2', m5, m6, off=3.0); low(cv, t, m5 + .1, '一个一个，自己挑', '第一件'); return
     if t < m7: a = on(t, m6, .25); X, Y = P((CX, 700), (720, 480)); ltag(cv, X, Y, P(820, 760), a, .25, tel=on(t, WT('g3', '写着店名') + .3)); label(cv, '贴一张标签', P(CX, 1500), P(330, 480), P(80, 76), GOLD, a, 'sans_black'); return
@@ -98,9 +98,9 @@ def s_d2(cv, t, t0, t1):
     deep(cv, t); a = on(t, m2, .25)
     if t < m3: k = pop(t, HIT['b800'] - .05); label(cv, '授权，最多的时候', CX, P(560, 360), P(66, 68), WHITE, a, 'sans_black'); num(cv, CX, P(760, 540), '800', '份左右', k[1], P(230, 230), scale=k[0]); return
     if t < m6:
-        N = P(6, 6); xs, dx, ys, dy, s = P((300, 480, 480, 290, 300), (420, 540, 340, 330, 300)); cl = P(2, 3); TS = [m3, m4, m5 + .1, m5 + .35, m5 + .6, m5 + .85]; title(cv, '他的名字，到处都有', on(t, m3), WHITE, P(300, 170), P(66, 62))
+        N = P(6, 6); xs, dx, ys, dy, s = P((300, 480, 480, 290, 300), (420, 540, 322, 262, 245)); cl = P(2, 3); TS = [m3, m4, m5 + .1, m5 + .35, m5 + .6, m5 + .85]; title(cv, '他的名字，到处都有', on(t, m3), WHITE, P(300, 170), P(66, 62))
         for i in range(N): r_, c = divmod(i, cl); x, y = xs + c * dx, ys + r_ * dy; q = pop(t, TS[i]); goods(cv, i, x, y, s, q[1]); nametag(cv, x, y + s * P(.40, .42), P(250, 230), on(t, TS[i] + .25))
-        k = on(t, m5 + .2); label(cv, '每多一份，多一笔收入', CX, P(1290, 822) + 0, P(56, 54), GOLD, k, 'sans_black'); return
+        k = on(t, m5 + .2); label(cv, '每多一份，多一笔收入', CX, P(1290, 806), P(56, 56), GOLD, k, 'sans_black'); return
     q = on(t, m6 + .1, 1.2); q2 = lin(t, m6, m6 + 2.2); cl, rw = P((4, 9), (7, 6)); W0, H0 = P((254, 100), (262, 118)); X0, Y0_ = CX - (cl - 1) * W0 / 2, P(320, 200)
     for i in range(cl * rw): r_, c = divmod(i, cl); a_ = on(t, m6 + .03 * i, .2); nametag(cv, X0 + c * W0, Y0_ + r_ * H0, P(236, 240), a_, dim=clamp(q2 * 1.1 - .15))
     q = on(t, m7 + .1); _shade(cv, P(60, 420), P(560, 370), P(1020, 1500), P(900, 640), .85 * q); label(cv, '到处都是', CX, P(660, 440), P(92, 96), WHITE, q, 'sans_black'); label(cv, '就不特别了', CX, P(800, 580), P(104, 108), PINK, q, 'sans_black')
@@ -174,7 +174,7 @@ def s_q3(cv, t, t0, t1):
 
 def s_z1(cv, t, t0, t1):
     m1, m2, m3, m4 = M('z1', '为什么菠萝成了', '因为菠萝谁都', '而爱马仕的', '它自己也没有')
-    if t < m1: shot(cv, t, 'charles2', t0, m1, z=(1.05, 1.0)); low(cv, t, t0 + .2, '回到开头的问题'); return
+    if t < m1: shot(cv, t, 'charles2', t0, m1, z=(1.10, 1.05)); low(cv, t, t0 + .2, '回到开头的问题'); return
     if t < m2:
         r3d(cv, t, 'pair', at=am(t, [(m1, 88), (m1 + .5, 100), (m2, 170)])); mb = WT('z1', '爱马仕却') - .1; a1, a2 = on(t, m1 + .3), on(t, mb + .1)
         if VERT: label(cv, '菠萝：普通了', 275, 1190, 56, WHITE, a1, 'sans_black'); label(cv, '爱马仕：还贵', 805, 1190, 56, GOLD, a2, 'sans_black')
@@ -188,7 +188,7 @@ def s_z1(cv, t, t0, t1):
 def s_z2(cv, t, t0, t1):
     m1, m2, m3 = M('z2', '它们靠的是', '那么，便宜', '下一期')
     if t < m2: cut(cv, t, [(t0, 'px_belt', {}), (m1, 'mk_two', dict(off=3.0))], m2); low(cv, t, t0 + .2, '也有一些，正好相反', te=m1 - .02); low(cv, t, m1 + .02, '让客人少花钱', col=TEAL); return
-    if t < m3: deep(cv, t); neq(cv, t, '便宜', '护城河？', m2 + .05, HIT['cheapq'] - .3, HIT['cheapq'] - .1, op='＝') if False else (big(cv, '便宜，', CX, P(650, 420), P(150, 140), on(t, m2, .25), WHITE), big(cv, '算不算护城河？', CX, P(850, 610), P(132, 140), on(t, WT('z2', '算不算') - .1), GOLD, GOLDG)); return
+    if t < m3: deep(cv, t); big(cv, '便宜，', CX, P(650, 420), P(150, 140), on(t, m2, .25), WHITE); big(cv, '算不算护城河？', CX, P(850, 610), P(132, 140), on(t, WT('z2', '算不算') - .1), GOLD, GOLDG); return
     shot(cv, t, 'sh_cart', m3, t1); low(cv, t, m3 + .05, '便宜 ≠ 护城河', '下一期 · 第 02 期', col=GOLD)
 
 
