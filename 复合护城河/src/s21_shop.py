@@ -78,6 +78,7 @@ def shop(cv, t, a=1.0, boxes=0.0, veg=0.0, stuff=0.0, men=(), sign='老周超市
     if boss: _man(k, 0, 646, (0.20, 0.46, 0.44), 0, '', 1, 0, .92); k.rect(-104, 520, 104, 652, (0.50, 0.33, 0.20), 6); k.rect(-114, 508, 114, 526, (0.64, 0.45, 0.28), 5)
     for q in men: _man(k, q[0], 742 + (q[7] if len(q) > 7 else 0), q[1], q[2], q[3], q[4], q[5], q[6] if len(q) > 6 else .98)
     s = SHS; w, h = int(2 * _SX * s), int(_SY * s); I = cv2.resize(k.im, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; A = cv2.resize(k.m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)[..., None] / 255 * a
+    if not VERT: A = A * np.clip((_SX - np.abs(np.arange(w) / s - _SX)) / 120, 0, 1).astype(np.float32)[None, :, None]      # 横版两侧羽化，客人走进来不被硬边切开
     x0, y0 = int(SHX - w / 2), int(SHY); xa, xb, yb = max(0, x0), min(W, x0 + w), min(H, y0 + h); I = I[:yb - y0, xa - x0:xb - x0]; A = A[:yb - y0, xa - x0:xb - x0]; reg = cv[y0:yb, xa:xb]
     gx, gy = np.meshgrid((np.arange(xa, xb) - SHX) / s, (np.arange(y0, yb) - y0) / s); cv[y0:yb, xa:xb] = reg * (1 - A) + I * .90 * A; cv[y0:yb, xa:xb] += (np.exp(-((gx / 420) ** 2 + ((gy - 720) / 90) ** 2)) * .16 * a)[..., None] * np.array((1.0, 0.78, 0.46), np.float32)
     if sign: label(cv, sign, SHX, SHY + 78 * s, int(94 * s), (1.0, 0.93, 0.80), a, 'sans_black', track=.08)

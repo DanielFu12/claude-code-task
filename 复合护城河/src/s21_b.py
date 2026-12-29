@@ -103,7 +103,7 @@ def s_a10(cv, t, t0, t1):
     if t < m2:
         deep(cv, t); a = on(t, t0, .25); bump = max(0, 1 - abs(t - WT('a10', '互相碍事') - .1) / .5); pile5(t, [t0 - 1] * 5, a, cv); label(cv, '是真的好石头', CX, P(330, 190), P(74, 78), WHITE, fade(t, t0, m1, .3, .2), 'sans_black'); label(cv, '可是，没有顶住', CX, P(330, 190), P(74, 78), PINK, on(t, m1 + .05), 'sans_black'); return
     if t < m3: cut(cv, t, [(m2, 'dp_park', {}), (WT('a10', '零售上') - .1, 'sb_carts', {})], m3); low(cv, t, m2 + .1, '摊子太大，零售分了心', '西尔斯', size=P(74, 84)); return
-    if t < m4: r3d(cv, t, 'scatter', at=am(t, [(m3, 0), (m4, 99)])); say(cv, t, m3 + .1, ['一块一块', '分了出去']); return
+    if t < m4: r3d(cv, t, 'scatter', at=am(t, [(m3, 0), (m4, 99)])); say(cv, t, m3 + .1, ['一块一块', '分了出去'], y=P(330, 275)); return
     if t < m5: shot(cv, t, 'wmt_dc2', m4, m5); low(cv, t, m4 + .1, '零售老大，让给了沃尔玛', '九十年代初', size=P(70, 84)); return
     cut(cv, t, [(m5, 'se_shut2', dict(gain=.8)), (m6, 'se_shut', dict(gain=.8))], t1); low(cv, t, m5 + .1, '倒下，原因不止一个', '西尔斯', te=m6 - .02); low(cv, t, m6 + .05, '那堆好石头，没有托住它', '西尔斯', col=GOLD, size=P(74, 84))
 
@@ -148,7 +148,7 @@ def s_b4(cv, t, t0, t1):
     if t < m2: cut(cv, t, [(t0, 'hw_nite', {}), (m1, 'cin_aud', dict(off=5.0))], m2); low(cv, t, t0 + .1, '人，真的来了', 'MoviePass', te=m1 - .02); q = pop(t, WT('b4', '三百万') - .1); nlab(cv, '不到一年，会员', q[1]); num(cv, NX, NY, '300', '万人', q[1], NS, anchor='l', pre='约 '); return
     if t < m3: r3d(cv, t, 'bend', at=am(t, [(m2, 0), (m3, 84)]), clr=P((450, 580), (100, 170)), snap=True); say(cv, t, m2 + .1, ['会员每多一个', '担子就重一分'], PINK); return
     if t < m4: shot(cv, t, 'usd_mac', m3, m4); q = pop(t, WT('b4', '大约四千万') - .1); nlab(cv, '2018 年 5 月，一个月烧掉', q[1]); num(cv, NX, NY, '4000', '万美元', q[1], NS, anchor='l', grad=REDG, col=PINK, pre='约 '); return
-    if t < m6: r3d(cv, t, 'bend', at=am(t, [(m4, 84), (m4 + .8, 100), (m4 + 2.4, 173)]), clr=P((450, 580), (100, 170)), snap=True); say(cv, t, m4 + .1, ['7 月底', '钱用光了'], PINK, te=m5 - .02); say(cv, t, m5 + .05, ['借来 500 万美元', '才重新开门'], WHITE); return
+    if t < m6: r3d(cv, t, 'bend', at=am(t, [(m4, 84), (m4 + .8, 100), (m4 + 2.4, 173)]), clr=P((450, 580), (100, 170)), snap=True); say(cv, t, m4 + .1, ['7 月底', '钱用光了'], PINK, te=m5 - .02, y=P(330, 275)); say(cv, t, m5 + .05, ['借来 500 万美元', '才重新开门'], WHITE, y=P(330, 275)); return
     cut(cv, t, [(m6, 'cin_b', dict(gain=.8)), (m7, 'cin_a', dict(gain=.8))], t1); low(cv, t, m6 + .1, '又撑了一年多', 'MoviePass', te=m7 - .02); low(cv, t, m7 + .05, '这门生意，停了', '2019 年 9 月', col=PINK)
 
 
