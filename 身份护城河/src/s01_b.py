@@ -76,7 +76,7 @@ def s_b2(cv, t, t0, t1):
     if t < m1: shot(cv, t, 'think', t0, m1); low(cv, t, t0 + .3, '很容易看走眼的地方', '第二关'); return
     if t < m2: deep(cv, t); neq(cv, t, '暂时买不到', '别人仿不了', m1 + .1, WT('b2', '当成') - .1, WT('b2', '别人仿不了') - .1, sz=P(128, 118)); return
     if t < m3: shot(cv, t, 'v_store', m2, m3); low(cv, t, m2 + .1, '拉布布 Labubu', '泡泡玛特'); return
-    if t < m5: cut(cv, t, [(m3, 'v_queue', {}), (m4, 'v_lab', {})], m5); low(cv, t, m3 + .05, '北京，一场拍卖会', '2025 年 6 月', te=m4 - .02); q = pop(t, HIT['b108'] - .05); nlab(cv, '1.3 米高的 Labubu，拍出', q[1]); num(cv, NX, NY, '108', '万元', q[1], NS, anchor='l'); return
+    if t < m5: cut(cv, t, [(m3, 'v_hkl', {}), (m4, 'v_lab', {})], m5); low(cv, t, m3 + .05, '北京，一场拍卖会', '2025 年 6 月', te=m4 - .02); q = pop(t, HIT['b108'] - .05); nlab(cv, '1.3 米高的 Labubu，拍出', q[1]); num(cv, NX, NY, '108', '万元', q[1], NS, anchor='l'); return
     if t < m7: cut(cv, t, [(m5, 'v_shop', {}), (m6, 'v_box', {})], m7); low(cv, t, m5 + .05, '工厂，来不及做', te=m6 - .02); low(cv, t, m6 + .05, '黄牛，大量囤货'); return
     deep(cv, t); a = on(t, m7, .2); x0, x1, yb, h = P(110, 300), P(980, 1400), P(1090, 760), P(560, 480); title(cv, '热门款的二手价', a, WHITE, P(300, 176), P(70, 68)); L = layer(); line(L, (x0, yb), (x1, yb), 4); stroke_layer(cv, L, LINE, a)
     up = lin(t, m7 + .1, m8 - .3); dn = ease(lin(t, HIT['half2'] - .55, HIT['half2'] + .15)); xs = lambda u: x0 + (x1 - x0) * u; f = lambda u: yb - h * (.18 + .74 * (u / .72) ** 2.1) if u <= .72 else yb - h * (.92 - .52 * ease((u - .72) / .10) - .03 * max(0, (u - .82) / .18))
