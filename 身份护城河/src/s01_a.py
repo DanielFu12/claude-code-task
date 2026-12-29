@@ -53,10 +53,10 @@ def glowlamp(cv, x, y, w, h, on_, a=1.0):
 # ── 01 菠萝 ──
 def s_o1(cv, t, t0, t1):
     m1, m2, m3, m4 = M('o1', '有些人家', '摆在餐桌', '客人只能看', '因为宴会')
-    if t < m1: r3d(cv, t, 'table', at=am(t, [(0, 0), (m1, 105)])); say3(cv, t, 0.45, ['十八世纪的英国', '菠萝可以租'], te=m1 - .02, size=P(92, 78)); return
+    if t < m1: r3d(cv, t, 'table', at=am(t, [(0, 0), (m1, 105)])); say3(cv, t, 0.45, ['十八世纪的英国', '菠萝可以租'], te=m1 - .02, y=P(None, 230), size=P(92, 78)); return
     if t < m2: shot(cv, t, 'gt_a', m1, m2, gain=.92); low(cv, t, m1 + .08, '请客前，先租一个菠萝'); return
-    if t < m4: r3d(cv, t, 'guests', at=am(t, [(m2, 6), (m3, 50), (m4, 150)])); say3(cv, t, m2 + .3, ['摆在餐桌正中间'], WHITE, te=m3 - .02); say3(cv, t, m3 + .05, ['只能看', '不能吃']); return
-    r3d(cv, t, 'table', at=am(t, [(m4, 232), (m4 + .35, 262), (t1, 352)])); say3(cv, t, m4 + .1, ['宴会结束', '还得还回去'])
+    if t < m4: r3d(cv, t, 'guests', at=am(t, [(m2, 6), (m3, 50), (m4, 150)])); say3(cv, t, m2 + .3, ['摆在餐桌正中间'], WHITE, te=m3 - .02, y=P(None, 230)); say3(cv, t, m3 + .05, ['只能看', '不能吃'], y=P(None, 230)); return
+    r3d(cv, t, 'table', at=am(t, [(m4, 232), (m4 + .35, 262), (t1, 352)])); say3(cv, t, m4 + .1, ['宴会结束', '还得还回去'], y=P(None, 230))
 
 
 def s_o2(cv, t, t0, t1):
@@ -168,7 +168,8 @@ def s_p5(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('p5', '也不能太容易', '如果谁都能', '当年的菠萝', '往餐桌上', '所以，有些人')
     if t < m2: shot(cv, t, 'peacock', t0, m2, z=(1.04, 1.16), c0=(.5, .6)); low(cv, t, t0 + .3, '不能太便宜', '信号，要让人相信', te=m1 - .02); low(cv, t, m1 + .05, '也不能太容易得到', '信号，要让人相信'); return
     if t < m3: shot(cv, t, 'coins', m2, m3); low(cv, t, m2 + .05, '谁都有，就不说明什么'); return
-    if t < m5: r3d(cv, t, 'guests', at=am(t, [(m3, 0), (m4, 14), (m4 + 1.2, 50), (m5, 190)])); say3(cv, t, m3 + .3, ['一个很好的信号'], WHITE, te=m4 - .02); say3(cv, t, m4 + .8, ['一看，就知道', '主人很有钱']); return
+    if t < m4: r3d(cv, t, 'pine', at=am(t, [(m3, 20), (m4, 80)])); say3(cv, t, m3 + .3, ['当年的菠萝', '是个好信号'], te=m4 - .02); return
+    if t < m5: r3d(cv, t, 'guests', at=am(t, [(m4, 10), (m4 + 1.2, 50), (m5, 190)])); say3(cv, t, m4 + .8, ['一看，就知道', '主人很有钱'], y=P(None, 230)); return
     if t < m5 + 2.2: shot(cv, t, 'gt_a', m5, m5 + 2.2, off=8.0); low(cv, t, m5 + .05, '买不起，也要租一个'); return
     r3d(cv, t, 'table', at=am(t, [(m5 + 2.2, 90), (t1, 160)])); q = pop(t, WT('p5', '撑场面') - .4); stamp(cv, '租来的', P(CX, 1470), P(1190, 480), q[1], RED, P(84, 84))
 

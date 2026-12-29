@@ -28,7 +28,7 @@ def s_a2(cv, t, t0, t1):
         w, h = P(400, 470), P(110, 120); y = yb - h
         if k1[1] > .003: box(cv, X[0] - w / 2, y, X[0] + w / 2, yb, (0.90, 0.88, 0.84), k1[1], 26); box(cv, X[0] - w / 2, y + h * .42, X[0] + w / 2, y + h * .54, (0.66, 0.70, 0.80), k1[1], 4); [box(cv, X[0] - w / 2 + 22 + j * (w - 60) / 6, y + 10, X[0] - w / 2 + 40 + j * (w - 60) / 6, y + 20, (0.74, 0.74, 0.76), k1[1], 5) for j in range(7)]
         backphone(cv, X[1], yb - P(125, 130), P(250, 260), (0.30, 0.33, 0.40), k2[1]); [label(cv, s, x, yb + P(76, 76), P(58, 60), WHITE, k[1], 'sans_black') for s, x, k in (('床垫', X[0], k1), ('手机', X[1], k2))]; big(cv, '>', (X[0] + X[1]) / 2 + P(28, 0), yb - 80, P(120, 130), k2[1], GOLD); return
-    if t < m4: cut(cv, t, [(m2, 'fam_bed', {}), (m3, 'dd_mir' if False else 'news_paper', dict(off=5.0))], m4); low(cv, t, m2 + .05, '放在卧室，客人看不见', te=m3 - .02); low(cv, t, m3 + .05, '没人为了面子买它'); return
+    if t < m4: cut(cv, t, [(m2, 'fam_bed', {}), (m3, 'dd_mir' if False else 'news_paper', dict(off=5.0))], m4); low(cv, t, m2 + .05, '放在卧室，客人看不见', te=m3 - .02); low(cv, t, m3 + .05, '很少有人为了面子买它'); return
     if t < m5: cut(cv, t, [(m4, 'typing_phone', {}), (WT('a2', '每天都拿') - .1, 'phone_boy', {})], m5); low(cv, t, m4 + .05, '手机，每天拿在手上', col=GOLD); return
     shot(cv, t, 'ph_cafe', m5, t1); low(cv, t, m5 + .1, '哪一款，旁边的人看得出')
 
