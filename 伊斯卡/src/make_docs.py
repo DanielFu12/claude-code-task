@@ -29,7 +29,7 @@ for t, en, zh, src in sorted(QT): w(f'- `{ts(t)}` **{src}**：“{en}” —— 
 w('\n致股东信原文：https://www.berkshirehathaway.com/letters/letters.html 。文件原页（来信、收购、三冠王等各年股东信）的截图与标亮位置见 `src/make_doc.py`。')
 art = open('公众号长文.md').read()
 w('\n## 数据口径\n\n' + re.search(r'## 数据口径\n\n(.*?)\n\n## ', art, re.S)[1])
-w('- **三维示意动画**（换刃、车削、切断、夹持、压制、烧结、磨削、涂层、合金结构、刀片阵列、护城河）是用 Blender 自己建模渲染的（`src/b3/`），只说明原理，不是伊斯卡的产品图或真实加工数据；地图、环形图、柱图为自绘示意。')
+w('- **三维示意动画**（换刃、车削、切断、夹持、压制、烧结、磨削、涂层、合金结构、齿轮与发动机缸体、刀片阵列、护城河）是用 Blender 自己建模渲染的（`src/b3/`），只说明原理，不是伊斯卡的产品图或真实加工数据；地图、环形图、柱图为自绘示意。')
 w('- 老影片与库存实拍里的车间、机床、街道只作时代与行业背景，**不是伊斯卡的实景**，画面里的人都不是韦特海默家族或伊斯卡的员工；伊斯卡与特芬的实景只有署名“U.S. Embassy Tel Aviv”“Yair Talmor / Talmoryair”“Hanay”的照片。纳哈里亚的厨房没有找到照片，用同年代的厨房影片代替。')
 films = {}; mix = set(); rep = set(); ims = set(); b3 = set()
 for r in REFS:
