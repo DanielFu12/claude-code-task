@@ -111,16 +111,16 @@ def s_a10(cv, t, t0, t1):
 def s_b1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('b1', '砌一座拱', '它自己是', '要先搭', '做生意也是', '发点补贴', '那就是木架', '木架拆掉')
     if t < m1: ask(cv, t, 1, 1.0, t0 + .3); return
-    if t < m4: r3d(cv, t, 'center', at=am(t, [(m1, 20), (m2, 94), (m4, 96)])); say(cv, t, m1 + .1, ['最后一块', '放上去以前'], te=m2 - .02, col=WHITE); say(cv, t, m2 + .05, ['它自己', '站不住'], PINK, te=m3 - .02); say(cv, t, m3 + .05, ['先搭木架', '在底下托着']); return
+    if t < m4: r3d(cv, t, 'center', at=am(t, [(m1, 20), (m2, 94), (m4, 96)]), clr=P((500, 620), (100, 170))); say(cv, t, m1 + .1, ['最后一块', '放上去以前'], te=m2 - .02, col=WHITE); say(cv, t, m2 + .05, ['它自己', '站不住'], PINK, te=m3 - .02); say(cv, t, m3 + .05, ['先搭木架', '在底下托着']); return
     if t < m6: cut(cv, t, [(m4, 'bk_shop', {}), (m5, 'coins', {})], m6); low(cv, t, m4 + .1, '开头，花点钱', '做生意也一样', te=m5 - .02); low(cv, t, m5 + .05, '发点补贴，把人请来', '做生意也一样'); return
-    r3d(cv, t, 'center', at=am(t, [(m6, 95), (m6 + 1.15, 96), (m7 - .15, 134), (m7 + .5, 148), (t1, 212)])); say(cv, t, m6 + .05, ['这就是', '木架'], te=m6 + 1.1); say(cv, t, m7 + .05, ['拆掉以后', '会怎么样？'])
+    r3d(cv, t, 'center', at=am(t, [(m6, 95), (m6 + 1.15, 96), (m7 - .15, 134), (m7 + .5, 148), (t1, 212)]), clr=P((500, 620), (100, 170))); say(cv, t, m6 + .05, ['这就是', '木架'], te=m6 + 1.1); say(cv, t, m7 + .05, ['拆掉以后', '会怎么样？'])
 
 
 def seats(cv, x, y, n, k, a, s=70, dx=84, col=GOLD): [icon(cv, 'confirmation_number', x + i * dx, y, s, mix(GDIM, col, 1 if i < k else 0), a) for i in range(n)]
 def s_b2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('b2', '二零一七年', '一个月九', '每天都能', '可是你每看', '当时一张', '也就是说', '它就亏了')
     if t < m2: cut(cv, t, [(t0, 'vm_d', {}), (m1, 'vm_f', {})], m2); low(cv, t, t0 + .3, 'MoviePass', '美国', te=m1 - .02); low(cv, t, m1 + .1, '推出一种电影月票', '2017 年 8 月'); return
-    if t < m4: cut(cv, t, [(m2, 'cin_aud', {}), (m3, 'cin_scr', {})], m4); q = pop(t, m2 + .1); nlab(cv, '一个月', q[1] * (1 - on(t, m3 - .2, .18))); nlab(cv, '一个月，每天都能去看一场', on(t, m3 + .02)); num(cv, NX, NY, '9.95', '美元', q[1], NS, anchor='l'); return
+    if t < m4: cut(cv, t, [(m2, 'cin_aud', {}), (m3, 'cin_scr', dict(gain=.62))], m4); q = pop(t, m2 + .1); nlab(cv, '一个月', q[1] * (1 - on(t, m3 - .2, .18))); nlab(cv, '一个月，每天都能去看一场', on(t, m3 + .02)); num(cv, NX, NY, '9.95', '美元', q[1], NS, anchor='l'); return
     if t < m6: cut(cv, t, [(m4, 'vm_e', {}), (m5, 'vm_b', {})], m6); low(cv, t, m4 + .1, '票钱，它按原价付给影院', 'MoviePass', te=m5 - .02, size=P(74, 84)); q = pop(t, WT('b2', '将近九美元') - .1); nlab(cv, '当时一张票，平均', q[1]); num(cv, NX, NY, '9', '美元', q[1], NS, anchor='l', pre='近 '); return
     deep(cv, t); a = on(t, m6, .25); title(cv, '一位会员，一个月', a, WHITE, P(320, 180), P(72, 76)); w2 = WT('b2', '第二场') - .1; k = 1 if t < w2 else 1 + ease(lin(t, w2, w2 + .5)); x0, x1 = P(100, 420), P(980, 1500); Y = P(560, 380); hb = P(110, 110); full = 20.0; X = lambda v: x0 + (x1 - x0) * v / full
     for y, s, v, c, sv in ((Y, '收你', 9.95, TEAL, '9.95'), (Y + P(320, 230), '付出去', 8.97 * k, RED if k > 1.12 else ORANGE, '%.1f' % (8.97 * k) if k > 1.5 else '约 9')): label(cv, s, x0 - 14, y - P(92, 86), P(52, 52), WHITE, a, 'sans_black', 'l'); L = layer(); rect(L, x0, y - hb / 2, X(v), y + hb / 2, r=12); fill(cv, L, c, a); big(cv, {'约 9': '约 9', '9.95': '9.95'}.get(sv, '约 18'), X(v) - 20, y, P(66, 66), a, INK, anchor='r')
