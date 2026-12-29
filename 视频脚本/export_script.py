@@ -14,7 +14,7 @@ chapters = tl['chapters']
 
 
 def mmss(t):
-    m, s = divmod(t, 60); return '%d:%04.1f' % (m, s)
+    m, s = divmod(round(t, 1), 60); return '%d:%04.1f' % (m, s)
 
 
 total = tl['total']
