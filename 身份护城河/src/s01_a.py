@@ -147,7 +147,7 @@ def s_p3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7 = M('p3', '有一个简单', '把别人的目光', '现在把灯', '你还愿意', '如果愿意', '如果不愿意', '这一期要讲'); of_, on_ = HIT['off_p3'], HIT['on_p3']
     if t < m1:
         deep(cv, t); a = on(t, t0, .25); title(cv, '多付的这笔钱', a, WHITE, P(420, 280), P(80, 80)); k1, k2 = pop(t, WT('p3', '花给自己的') - .1), pop(t, WT('p3', '还是花给') - .1); Y = P(770, 540)
-        for (x, ic, s_, c), k in zip(((P(290, 640), 'person', '花给自己？', TEAL), (P(790, 1280), 'groups', '给别人看？', GOLD)), (k1, k2)): L = layer(); circle(L, (x, Y), P(150, 150) * k[0], fill=True); fill(cv, L, mix(c, INK, .74), k[1]); icon(cv, ic, x, Y, P(170, 170) * k[0], c, k[1]); label(cv, s_, x, Y + P(235, 230), P(64, 64), WHITE, k[1], 'sans_black')
+        for (x, ic, s_, c), k in zip(((P(290, 640), 'person', '花给自己？', TEAL), (P(790, 1280), 'groups', '给别人看？', GOLD)), (k1, k2)): g = .32 * on(t, t0 + .45); sc = max(k[0], .94) if k[1] > 0 else .94; L = layer(); circle(L, (x, Y), P(150, 150) * sc, fill=True); fill(cv, L, mix(c, INK, .74), max(k[1], g * 1.6)); icon(cv, ic, x, Y, P(170, 170) * sc, c, max(k[1], g)); label(cv, s_, x, Y + P(235, 230), P(64, 64), WHITE, k[1], 'sans_black')
         return
     r3d(cv, t, 'pine', at=am(t, [(m1, 20), (of_, 119), (of_ + .22, 126), (on_, 192), (on_ + .35, 208), (t1, 238)])); q = pop(t, HIT['test'] - .1)
     if t < m2: big(cv, '关灯测试', *P((CX, 1200), (1500, 520)), P(150, 124), q[1], GOLD, GOLDG, scale=q[0], glow=.5); return
