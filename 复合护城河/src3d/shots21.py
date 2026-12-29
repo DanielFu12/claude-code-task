@@ -11,12 +11,12 @@ def sims(tag, act, pas, n, **kw):
         for o in act: mw = o.matrix_world.copy(); o.parent = None; o.matrix_world = mw
         return {o: [(Vector(a), __import__('mathutils').Quaternion(b)) for a, b in q] for o, q in zip(act, d)}
     S = simulate(act, pas, n, **kw); json.dump([[(tuple(a), tuple(b)) for a, b in S[o]] for o in act], open(p, 'w')); return S
-def man(h=0.46, mat=None, rob=None):
+def man(h=0.46, mat=None, rob=None, fine=False):
     """小人：头、身子、两条腿两只胳膊。walk(相位) 迈步"""
     r = D.objects.new('Man', None); C.collection.objects.link(r); m = mat or M['pawn']; k = h / 1.72
-    hd = par(ball(0.115 * k, m), r); hd.location = (0, 0, 1.60 * k); hd.scale = (0.92, 1, 1.12); bd = par(lathe([(0, 0.80 * k), (0.135 * k, 0.82 * k), (0.150 * k, 0.95 * k), (0.165 * k, 1.20 * k), (0.185 * k, 1.36 * k), (0.12 * k, 1.44 * k), (0.05 * k, 1.47 * k), (0.05 * k, 1.52 * k), (0, 1.52 * k)], m, 20), r); bd.scale = (0.66, 1, 1); lg = []
+    hd = par(ball(0.115 * k, m), r); hd.location = (0, 0, 1.60 * k); hd.scale = (0.92, 1, 1.12); bd = par(lathe([(0, 0.80 * k), (0.135 * k, 0.82 * k), (0.150 * k, 0.95 * k), (0.165 * k, 1.20 * k), (0.185 * k, 1.36 * k), (0.12 * k, 1.44 * k), (0.05 * k, 1.47 * k), (0.05 * k, 1.52 * k), (0, 1.52 * k)], m, 20), r) if not fine else par(lathe([(0, 0.70 * k), (0.150 * k, 0.71 * k), (0.152 * k, 0.86 * k), (0.146 * k, 1.02 * k), (0.160 * k, 1.20 * k), (0.178 * k, 1.31 * k), (0.176 * k, 1.36 * k), (0.150 * k, 1.405 * k), (0.105 * k, 1.440 * k), (0.066 * k, 1.462 * k), (0.052 * k, 1.485 * k), (0.050 * k, 1.53 * k), (0, 1.53 * k)], m, 40), r); bd.scale = (0.66, 1, 1); lg = []
     for sg in (1, -1):
-        l = par(lathe([(0, -0.84 * k), (0.050 * k, -0.84 * k), (0.060 * k, -0.45 * k), (0.085 * k, 0), (0, 0.02)], m, 12), r); l.location = (0, sg * 0.075 * k, 0.86 * k); ft = par(box(0.20 * k, 0.085 * k, 0.06 * k, m, 0.008 * k), l); ft.location = (0.05 * k, 0, -0.83 * k); a = par(lathe([(0, -0.62 * k), (0.032 * k, -0.62 * k), (0.045 * k, -0.30 * k), (0.052 * k, 0), (0, 0.01)], m, 10), r); a.location = (0, sg * 0.180 * k, 1.36 * k); lg.append((l, a, sg))
+        l = par(lathe([(0, -0.84 * k), (0.050 * k, -0.84 * k), (0.060 * k, -0.45 * k), (0.085 * k, 0), (0, 0.02)], m, 12), r); l.location = (0, sg * 0.075 * k, 0.86 * k); ft = par(box(0.20 * k, 0.085 * k, 0.06 * k, m, 0.008 * k), l); ft.location = (0.05 * k, 0, -0.83 * k); a = par(lathe([(0, -0.62 * k), (0.032 * k, -0.62 * k), (0.045 * k, -0.30 * k), (0.052 * k, 0), (0, 0.01)] if not fine else [(0, -0.655 * k), (0.022 * k, -0.645 * k), (0.034 * k, -0.60 * k), (0.030 * k, -0.54 * k), (0.041 * k, -0.30 * k), (0.052 * k, -0.08 * k), (0.050 * k, -0.02 * k), (0.036 * k, 0.018 * k), (0.015 * k, 0.034 * k), (0, 0.036 * k)], m, 24), r); a.location = (0, sg * (0.168 if fine else 0.180) * k, 1.36 * k); lg.append((l, a, sg))
     def walk(ph, amp=0.46):
         q = math.sin(ph)
         for l, a, sg in lg: l.rotation_euler = (0, -sg * q * amp, 0); a.rotation_euler = (0, sg * q * amp * 0.8, 0)
@@ -361,7 +361,7 @@ def sh_dawn(v):
     for nd in b.nodes:
         if nd.type == 'EMISSION': nd.inputs[0].default_value = (0.95, 0.46, 0.16, 1)
         if nd.type == 'MAP_RANGE': nd.inputs['From Min'].default_value = 10; nd.inputs['From Max'].default_value = 30
-    L['key'].data.energy = 70; L['rim'].data.energy = 120; L['top'].data.energy = 60; L['fill'].data.energy = 60; sun = light((0.6, 9.0, 1.5), (0, 0, 0.4), 1500, 1.2, (1.0, 0.62, 0.30)); sun.visible_camera = False; disc = lathe([(0, 0), (0.95, 0)], flat('sun', (1.0, 0.62, 0.26), 0.5, 7.0), 64); disc.rotation_euler = (math.pi / 2, 0, 0); disc.location = (0.35, 26, 1.75); r, w = man(0.98, M['man']); r.rotation_euler = (0, 0, math.pi / 2); c = cam(v, ((0.25, -11.5, 1.15), (0.05, 0, 1.55), 62), ((0.4, -11.5, 1.05), (0, 0, 1.52), 50)); mark('man', (0, 0, 1.0)); mark('top', A.P(5, 1.0)); mark('foot', (0, -1, 0)); c0 = c.location.copy()
+    L['key'].data.energy = 70; L['rim'].data.energy = 120; L['top'].data.energy = 60; L['fill'].data.energy = 60; sun = light((0.6, 9.0, 1.5), (0, 0, 0.4), 1500, 1.2, (1.0, 0.62, 0.30)); sun.visible_camera = False; disc = lathe([(0, 0), (0.95, 0)], flat('sun', (1.0, 0.80, 0.50), 0.5, 3.0), 96); disc.rotation_euler = (math.pi / 2, 0, 0); disc.location = (0.35, 26, 1.75); r, w = man(0.98, M['man'], fine=True); r.rotation_euler = (0, 0, math.pi / 2); c = cam(v, ((0.25, -11.5, 1.15), (0.05, 0, 1.55), 62), ((0.4, -11.5, 1.05), (0, 0, 1.52), 50)); mark('man', (0, 0, 1.0)); mark('top', A.P(5, 1.0)); mark('foot', (0, -1, 0)); c0 = c.location.copy()
     def an(t): f = t * FPS; y = -4.4 + 8.2 * f / 300; r.location = (0.08 + 0.05 * math.sin(y), y, 0); w(f * 0.30, 0.44); c.location = c0 + Vector((-0.10 * f / 300, 0.9 * f / 300, 0.05 * f / 300))
     return 0, 10.0, an
 SH['dawn'] = sh_dawn
