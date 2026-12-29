@@ -50,6 +50,16 @@ def save(I):
     """先写临时文件再改名：别的线程不会读到半截"""
     with open(INFO + '.tmp', 'w') as f: json.dump({k: v for k, v in I.items() if 'err' not in v}, f, indent=0, ensure_ascii=False)
     os.replace(INFO + '.tmp', INFO)
+def real(w_, d, I_, x264):
+    """补帧只留真正缺的那几帧：渲染过的帧一律用原图（快动作那几段是逐帧渲的），免得光流在快动作上算出重影"""
+    from PIL import Image
+    w, h, _ = probe(w_); F = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', w_, '-vf', 'scale=96:96', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'], capture_output=True).stdout, np.uint8).reshape(-1, 96, 96).astype(np.float32); R = {i: np.asarray(Image.open(f'{d}/{i:04d}.jpg').convert('L').resize((96, 96), 2), np.float32) for i in I_[::7]}
+    off = min(range(-4, 5), key=lambda k: np.mean([np.abs(F[i + k] - r).mean() for i, r in R.items() if 0 <= i + k < len(F)])); S = set(I_); N = I_[-1] + 1
+    a = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', w_, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE); b = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', '30', '-i', '-'] + x264 + [w_ + '.r.mp4'], stdin=subprocess.PIPE); j = -1; f = None
+    for i in range(N):
+        while j < min(i + off, len(F) - 1): f = a.stdout.read(w * h * 3); j += 1
+        b.stdin.write(np.asarray(Image.open(f'{d}/{i:04d}.jpg').convert('RGB').resize((w, h), 1)).tobytes() if i in S or f is None else f)
+    b.stdin.close(); b.wait(); a.stdout.close(); a.wait(); os.replace(w_ + '.r.mp4', w_)
 def one(ref):
     k = key(ref); o = f'{OUT}/{k}.mp4'; nd = NEED.get(ref, 5) + 0.5; m = re.match(r'(r:.+|\w+)@([\d.]+)(!?)$', ref); src, t, hard = m[1], float(m[2]), bool(m[3])
     if os.path.exists(o) and not FORCE:
@@ -58,10 +68,11 @@ def one(ref):
     try:
         x264 = ['-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p']
         if src.startswith('b3_'):
-            d = f'{B3}/{src[3:]}'; I_ = sorted(int(x[:-4]) for x in os.listdir(d) if x.endswith('.jpg')); st = I_[1] - I_[0]; w_ = f'work_clips/_{src}.mp4'
+            d = f'{B3}/{src[3:]}'; I_ = sorted(int(x[:-4]) for x in os.listdir(d) if x.endswith('.jpg')); st = I_[-1] - I_[-2]; w_ = f'work_clips/_{src}.mp4'
             if not os.path.exists(w_):
-                lst = f'work_clips/_{src}.txt'; open(lst, 'w').write(''.join(f"file '{d}/{x:04d}.jpg'\nduration {st / 30:.5f}\n" for x in I_))
+                lst = f'work_clips/_{src}.txt'; open(lst, 'w').write(''.join(f"file '{d}/{x:04d}.jpg'\nduration {st / 30:.5f}\n" for x in I_ if x % st == 0))
                 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-vf', f"settb=1/{30 // st if 30 % st == 0 else 30},fps={30 / st:g},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,scale=iw*1.5:-2:flags=lanczos,crop=trunc(iw/2)*2:trunc(ih/2)*2"] + x264 + [w_ + '.p.mp4'], check=True); os.replace(w_ + '.p.mp4', w_)
+                real(w_, d, I_, x264)
             D = probe(w_)[2]; t = max(0, min(t, D - 1.0)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.3f}', '-i', w_, '-t', str(nd)] + x264 + [o + '.p.mp4'], check=True); os.replace(o + '.p.mp4', o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=t + nd > D)
         if src.startswith('r:') and '/work_clips/' in src and t == 0:         # 往期截好的镜头：只做链接，不重复占盘
             if os.path.lexists(o): os.remove(o)

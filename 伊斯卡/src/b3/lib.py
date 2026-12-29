@@ -141,7 +141,7 @@ def lerp(a, b, u): return a + (b - a) * u
 def run(name, dur, step):
     """step(t) 摆好这一刻；F=帧号列表只出静帧，否则 A..B 帧写 png 序列"""
     s = bpy.context.scene; o = os.environ.get('OUT', '/dev/shm/isc/b3'); tag = f'{name}_{"h" if HZ else "v"}'; os.makedirs(f'{o}/{tag}', exist_ok=True); N = int(dur * FPS); s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 96
-    fr = [int(x) for x in os.environ['F'].split(',')] if os.environ.get('F') else range(int(os.environ.get('A', 0)), N, int(os.environ.get('ST', 1)))
+    fr = [int(x) for x in os.environ['F'].split(',')] if os.environ.get('F') else range(int(os.environ.get('A', 0)), min(N, int(os.environ.get('B', N))), int(os.environ.get('ST', 1)))
     for i in fr:
         p = f'{o}/{tag}/{i:04d}.jpg'
         if os.path.exists(p) and not os.environ.get('F'): continue
