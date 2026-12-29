@@ -144,8 +144,8 @@ def s_m3(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('m3', '一瓶茅台从投料', '更难仿的', '别的酒厂也能', '但是摆上酒桌', '很难有同样', '这一关，茅台')
     if t < m1: shot(cv, t, 'mt_town', t0, m1, z=(1.12, 1.18)); low(cv, t, t0 + .2, '第二关：仿不了'); return
     if t < m2:
-        ts = WT('m3', '至少要五年') - .1; k = pick('jiao3', 'jiao'); shot(cv, t, k, m1, ts); low(cv, t, m1 + .1, '从投料，到出厂')
-        if t < ts: return
+        ts = WT('m3', '至少要五年') - .1; k = pick('jiao3', 'jiao')
+        if t < ts: shot(cv, t, k, m1, ts); low(cv, t, m1 + .1, '从投料，到出厂', te=ts - .02); return
         deep(cv, t); a = on(t, ts, .2); X0, X1, Y = P(90, 240), P(990, 1680), P(760, 500); n = lin(t, ts, ts + 1.6) * 5; w = (X1 - X0) / 5; title(cv, '至少要五年', a, GOLD, P(520, 280), P(100, 100))
         for i in range(5): q = clamp(n - i); box(cv, X0 + i * w + 6, Y - 60, X0 + (i + 1) * w - 6, Y + 60, (0.14, 0.16, 0.20), a, 16); q > .05 and box(cv, X0 + i * w + 6, Y - 60, X0 + i * w + 6 + (w - 12) * q, Y + 60, mix(GOLD, INK, .10), a, 16); label(cv, '第 %d 年' % (i + 1), X0 + (i + .5) * w, Y, P(44, 56), INK if q > .6 else MUTE, a, 'sans_black', shadow=0)
         label(cv, '别人想仿，也快不了', CX, P(940, 660), P(70, 74), WHITE, on(t, WT('m3', '别人想仿') - .1), 'sans_black'); return
