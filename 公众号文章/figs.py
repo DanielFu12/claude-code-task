@@ -2,7 +2,7 @@
 用法（在仓库根目录）：
     python3 公众号文章/figs.py <工程目录> <输出目录> 名字=句子编号[@比例] ...
 例：python3 公众号文章/figs.py 低价护城河 公众号文章/img/02 01_价格成本=p11@0.9 02_三个条件=k8@0.8
-@比例：取该句开始后、句长的这个比例处的画面（默认 0.85，大多数动画此时已经出全）；也可以写 @+秒数 表示句末再往后几秒。
+@比例：取该句开始后、句长的这个比例处的画面（默认 0.85，大多数动画此时已经出全）；也可以写 @+秒数 表示句末再往后几秒；名字=t秒数 直接指定成片里的时刻。
 输出 1280 宽 JPG（质量 86），适合公众号正文。
 """
 import os, sys
@@ -18,7 +18,8 @@ VH.V.chapter_tag = VH.V.chapter_bar = lambda cv, t: None     # 也不要章节�
 for sp in specs:
     name, rest = sp.split('=', 1)
     lid, _, frac = rest.partition('@')
-    if frac.startswith('+'): t = VH.SE(lid) + float(frac[1:])
+    if lid[0] == 't' and lid[1:].replace('.', '').isdigit(): t = float(lid[1:])
+    elif frac.startswith('+'): t = VH.SE(lid) + float(frac[1:])
     else:
         f = float(frac) if frac else 0.85
         t = VH.T(lid) + f * (VH.SE(lid) - VH.T(lid))

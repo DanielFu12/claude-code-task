@@ -66,17 +66,19 @@ def s_o2(cv, t, t0, t1):
     if t < m3: cut(cv, t, [(m2, 'snow', {}), (WT('o2', '得专门盖') - .1, 'dunm', dict(z=(1.0, 1.08), c0=P((.5, .42), (.5, .34))))], m3); low(cv, t, m2 + .05, '英国天气冷', te=WT('o2', '得专门盖') - .12); low(cv, t, WT('o2', '得专门盖') - .05, '得专门盖一间温室', '邓莫尔菠萝屋 · 苏格兰'); return
     if t < m4: shot(cv, t, 'bk_oven', m3, m4); low(cv, t, m3 + .05, '日夜烧火保温'); return
     if t < m5: shot(cv, t, 'dunm2', m4, m5, z=(1.04, 1.14)); q = pop(t, m4 + .1); nlab(cv, '等到结出果子', q[1]); num(cv, NX, NY, '3–4', '年', q[1], NS, anchor='l'); return
-    deep(cv, t, (0.09, 0.066, 0.04)); a = on(t, m5, .3); k = pop(t, HIT['b80']); kc = pop(t, HIT['coach']); py, cy = P(560, 420), P(1050, 430); x1, x2 = P(CX, 520), P(CX, 1370); title(cv, '种出一个菠萝，平均要花', a * (1 - 0), WHITE, P(300, 176), P(62, 62))
+    mb = WT('o2', '当时种出') - .1
+    if t < mb: shot(cv, t, 'fruitst', m5, mb, z=P((1.0, 1.06), (1.0, 1.08)), c0=P((.5, .36), (.5, .22)), gain=.72); low(cv, t, m5 + .05, '有位作家估算过', '专门研究菠萝的历史'); return
+    deep(cv, t, (0.09, 0.066, 0.04)); a = on(t, mb, .3); k = pop(t, HIT['b80']); kc = pop(t, HIT['coach']); py, cy = P(560, 420), P(1050, 430); x1, x2 = P(CX, 520), P(CX, 1370); title(cv, '种出一个菠萝，平均要花', a * (1 - 0), WHITE, P(300, 176), P(62, 62))
     glowlamp(cv, x1, P(330, 215), P(300, 300), P(400, 420), a); pine2(cv, x1, py, P(370, 400) * (0.92 + .08 * a), a); num(cv, P(CX + 20, x1), P(825, 740), '80', '英镑左右', k[1], P(130, 130), scale=k[0], pre='')
     if VERT: label(cv, '差不多够买', 250, cy, 56, WHITE, kc[1], 'sans_black'); coach(cv, 680 + 120 * (1 - ease(kc[1])), cy, 440, kc[1]); label(cv, '一辆新马车', CX, 1250, 72, GOLD, kc[1], 'sans_black')
     else: label(cv, '≈', 940, cy, 130, WHITE, kc[1], 'sans_black'); coach(cv, x2 + 140 * (1 - ease(kc[1])), cy, 640, kc[1]); label(cv, '一辆新马车', x2, 740, 84, GOLD, kc[1], 'sans_black')
-    source(cv, '估算出自《菠萝》作者弗兰·博曼（Fran Beauman），Cabinet 杂志，2006', a * on(t, m5 + .6))
+    source(cv, '估算出自《菠萝》作者弗兰·博曼（Fran Beauman），Cabinet 杂志，2006', a * on(t, mb + .4))
 
 
 def s_o3(cv, t, t0, t1):
     m1, m2 = M('o3', '今天花十几块', '再也不会')
     if t < m1: cut(cv, t, [(t0, 'pr_boy', {}), (t0 + (m1 - t0) * .55, 'mk_fruit', {})], m1); low(cv, t, t0 + .3, '后来，成了普通水果'); return
-    r3d(cv, t, 'pine', at=am(t, [(m1, 0), (t1, 112)])); q = pop(t, m1 + .35); X = P(CX, 1470); label(cv, '今天，买一个菠萝', X, P(1172, 340), P(56, 58), WHITE, on(t, m1 + .1) * (1 - on(t, m2 - .1, .2)), 'sans_black'); tag(cv, '十几元一个', X, P(1295, 470), q[1], GOLD, P(80, 80), q[0]); label(cv, '没人再租了', X, P(1200, 340), P(64, 68), WHITE, on(t, m2 + .5), 'sans_black')
+    r3d(cv, t, 'pine', at=am(t, [(m1, 0), (t1, 112)])); q = pop(t, m1 + .35); X = P(CX, 1470); label(cv, '今天，买一个菠萝', X, P(1172, 340), P(56, 58), WHITE, on(t, m1 + .1) * (1 - on(t, m2 - .1, .2)), 'sans_black'); tag(cv, '十几元一个', X, P(1295, 470), q[1], GOLD, P(80, 80), q[0]); label(cv, '没人再租了', X, P(1165, 340), P(64, 68), WHITE, on(t, m2 + .5), 'sans_black')
 
 
 def s_o4(cv, t, t0, t1):

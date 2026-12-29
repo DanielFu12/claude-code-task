@@ -9,7 +9,7 @@ def s_g1(cv, t, t0, t1):
     if t < m2: cut(cv, t, [(t0, 'city_n', {}), (m1, 'counter_w', {})], m2); low(cv, t, t0 + .25, '不光是大公司', te=m1 - .02); low(cv, t, m1 + .02, '小区门口的小店，也一样', size=P(76, 84)); return
     if t < m3: warm(cv, t); shop(cv, t, on(t, m2, .3), walkers(t, [(m2 - .8, -760, -60, 1, '', 1.1, 1, 'o'), (m2 + .3, 760, 150, 3, '', 1.6, -1, 'g')])); label(cv, '假设，有一家水果店', CX, P(330, 150), P(70, 0) or 60, WHITE, on(t, m2 + .1), 'sans_black') if VERT else None; return
     if t < me:
-        warm(cv, t); a = on(t, m3, .25); XS, yb = P([285, 795], [540, 1380]), P(830, 610); k1, k2 = pop(t, HIT['b80o'] - .05), pop(t, HIT['b168'] - .05); title(cv, '同样是十斤橙子', a * (1 - on(t, m5, .2) if t > m5 - .1 else 1), WHITE, P(330, 190), P(74, 74)); q = on(t, md, .4)
+        warm(cv, t); a = on(t, m3, .25); XS, yb = P([285, 795], [540, 1380]), P(830, 610); k1, k2 = pop(t, HIT['b80o'] - .05), pop(t, HIT['b168'] - .05); title(cv, '同样是十斤橙子', a * (1 - on(t, m5 - .25, .2)), WHITE, P(330, 190), P(74, 74)); q = on(t, md, .4)
         pile(cv, XS[0], yb, P(330, 400), a); gbox(cv, XS[1], yb, P(400, 440), on(t, m4 - .15)); [(label(cv, s, x, yb + P(80, 78), P(56, 58), WHITE, on(t, ts), 'sans_black'), num(cv, x, yb + P(190, 185), n, '元', k[1], P(110, 116), scale=k[0])) for s, x, n, k, ts in (('散装', XS[0], '80', k1, m3 + .2), ('礼盒', XS[1], '168', k2, m4))]
         b1, b2 = fade(t, m5, m6 - .02, .3, .2), on(t, m6); label(cv, '自己家吃，买散装', CX, P(330, 190), P(74, 74), TEAL, b1, 'sans_black'); label(cv, '走亲戚，买礼盒', CX, P(330, 190), P(74, 74), GOLD, b2, 'sans_black'); label(cv, '多花 88 元', CX, P(1190, 420), P(76, 80), GOLD, q, 'sans_black') if VERT else (label(cv, '多花 88 元', 960, 440, 66, GOLD, q, 'sans_black'), garrow(cv, (850, 520), (1070, 520), q, 1.0)); return
     r3d(cv, t, 'gift', at=am(t, [(me, 40), (t1, 130)])); say3(cv, t, me + .05, ['因为', '拿出去体面'])
@@ -102,8 +102,8 @@ def s_d2(cv, t, t0, t1):
         for i in range(N): r_, c = divmod(i, cl); x, y = xs + c * dx, ys + r_ * dy; q = pop(t, TS[i]); goods(cv, i, x, y, s, q[1]); nametag(cv, x, y + s * P(.40, .42), P(250, 230), on(t, TS[i] + .25))
         k = on(t, m5 + .2); label(cv, '每多一份，多一笔收入', CX, P(1290, 806), P(56, 56), GOLD, k, 'sans_black'); return
     q = on(t, m6 + .1, 1.2); q2 = lin(t, m6, m6 + 2.2); cl, rw = P((4, 9), (7, 6)); W0, H0 = P((254, 100), (262, 118)); X0, Y0_ = CX - (cl - 1) * W0 / 2, P(320, 200)
-    for i in range(cl * rw): r_, c = divmod(i, cl); a_ = on(t, m6 + .03 * i, .2); nametag(cv, X0 + c * W0, Y0_ + r_ * H0, P(236, 240), a_, dim=clamp(q2 * 1.1 - .15))
-    q = on(t, m7 + .1); _shade(cv, P(60, 420), P(560, 370), P(1020, 1500), P(900, 640), .85 * q); label(cv, '到处都是', CX, P(660, 440), P(92, 96), WHITE, q, 'sans_black'); label(cv, '就不特别了', CX, P(800, 580), P(104, 108), PINK, q, 'sans_black')
+    for i in range(cl * rw): r_, c = divmod(i, cl); a_ = on(t, m6 + .03 * i, .2); tx, ty = X0 + c * W0, Y0_ + r_ * H0; a_ *= 1 - on(t, m7 - .2, .28) * (P(500, 380) < ty < P(960, 690) and abs(tx - CX) < P(900, 470)); nametag(cv, tx, ty, P(236, 240), a_, dim=clamp(q2 * 1.1 - .15))
+    q = on(t, m7 + .1); label(cv, '到处都是', CX, P(650, 470), P(92, 92), WHITE, q, 'sans_black'); label(cv, '就不特别了', CX, P(800, 600), P(104, 104), PINK, q, 'sans_black')
 
 
 def s_d3(cv, t, t0, t1):
@@ -136,7 +136,7 @@ def _paper():
     n = cv2.GaussianBlur(np.random.default_rng(4).standard_normal((H, W)).astype(np.float32), (0, 0), 1.2); n /= n.std(); b = cv2.resize(cv2.GaussianBlur(np.random.default_rng(5).standard_normal((H // 16, W // 16)).astype(np.float32), (0, 0), 8), (W, H)); b /= b.std(); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); v = 1 - .22 * (((xx - W / 2) / W) ** 2 + ((yy - H * .42) / H) ** 2) * 2; return (PAPERC * (v + .010 * n + .012 * b)[..., None]).astype(np.float32)
 PX0, PY0, PX1, PY1 = P((40, 250, 1040, 1300), (250, 130, 1670, 905))
 def paper(cv, t, a=1.0): deep(cv, t); m = _rmask(PX1 - PX0, PY1 - PY0, 14)[..., None] * a; reg = cv[PY0:PY1, PX0:PX1]; reg *= 1 - m; reg += _paper()[PY0:PY1, PX0:PX1] * m
-STEPS = (('关灯', '没人知道，还愿意付吗？'), ('认得出吗？', '在意的人，一眼认得出'), ('仿得了吗？', '货源足了，价格守得住吗'), ('会稀释吗？', '人多了，老客人还在吗'))
+STEPS = (('关灯', '没人知道，还愿意付吗？'), ('认得出吗？', '在意的人，一眼认得出吗？'), ('仿得了吗？', '货源足了，价格守得住吗？'), ('会稀释吗？', '人多了，老客人还在吗？'))
 def steps(cv, t, tss, a=1.0, hot=-1):
     """纸上四步：标题一笔一笔写出来，说明小一号"""
     paper(cv, t, a); y0, g = P(400, 238), P(228, 172)
@@ -155,7 +155,6 @@ def s_q1(cv, t, t0, t1):
 
 def s_q2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6 = M('q2', '客人在意', '第三步', '等到货源', '第四步', '用的人多了', '老客人')
-    D = ((t0, m2, '认得出吗？', (('sweep3', None),)), )
     if t < m2:
         if t < m1 + .2: steps(cv, t, [-9, t0 + .1, 1e9, 1e9]); return
         shot(cv, t, 'ip17a' if has('ip17a') else 'iphone_orange', m1 + .2, m2); low(cv, t, m1 + .3, '在意的人，一眼认得出？', '第二步'); return
@@ -163,7 +162,8 @@ def s_q2(cv, t, t0, t1):
         if t < m3: steps(cv, t, [-9, -9, m2 + .05, 1e9]); return
         shot(cv, t, 'queue1', m3, m4, off=3.0); low(cv, t, m3 + .05, '货源足了，价格守得住？', '第三步'); return
     if t < m5: steps(cv, t, [-9, -9, -9, m4 + .05]); return
-    shot(cv, t, 'sams_sz', m5, t1); low(cv, t, m5 + .05, '老客人，还在不在？', '第四步')
+    if t < m6 + .1: shot(cv, t, 'sams_sz', m5, m6 + .1); low(cv, t, m5 + .05, '老客人，还在不在？', '第四步'); return
+    steps(cv, t, [-9] * 4)          # 四步放全，留给观众截图
 
 
 def s_q3(cv, t, t0, t1):

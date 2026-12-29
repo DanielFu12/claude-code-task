@@ -19,6 +19,8 @@ python3 src/cut_check.py $WORK   # 切句体检（只看波形，不靠时间戳
 python3 src/tts.py usage || true   # 本期 TTS 实际消耗（work/tts_usage.tsv）
 python3 src/timeline.py $WORK
 python3 ../视频脚本/export_script.py . 01 "多付的钱，买的是什么？｜身份成为护城河的三道关"   # 定稿脚本单独存档：视频脚本/01_*.md
+# “所以”后面有停顿，切点落在了停顿里：把这两个字还给下一句（修过会自动跳过；其他时间点不变）
+python3 src/head_back.py $WORK p7 p8 24.20 2 || true
 python3 src/music.py $WORK
 python3 src/mix.py $WORK
 # 三维镜头（灯下的菠萝、餐桌、皮包、礼盒、关灯）（Blender Cycles，隔两到三帧真渲一帧 + 光流补帧，补坏的帧自动真渲，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）

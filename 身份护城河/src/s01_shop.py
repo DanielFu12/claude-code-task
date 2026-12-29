@@ -102,6 +102,6 @@ def ltag(cv, x, y, w, a=1.0, glow=0.0, dim=0.0, tel=1.0, txt=1.0):
     if a <= .003: return
     h = w * .56
     if glow > .01: L = layer(); rect(L, x - w / 2, y - h / 2, x + w / 2, y + h / 2, r=12); cv += cv2.GaussianBlur(L, (0, 0), w * .12)[..., None] * np.asarray(GOLD, np.float32) * .75 * glow * a
-    g = 1 - .55 * dim; box(cv, x - w / 2 + 6, y - h / 2 + 8, x + w / 2 + 6, y + h / 2 + 8, (0.05, 0.05, 0.06), .5 * a, 12); box(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, (0.985 * g, 0.965 * g, 0.90 * g), a, 12); _e.rec_box('card', x - w / 2, y - h / 2, x + w / 2, y + h / 2, '', a); L = layer(); rect(L, x - w / 2 + w * .03, y - h / 2 + w * .03, x + w / 2 - w * .03, y + h / 2 - w * .03, fill=False, w=max(2, w * .006), r=8); fill(cv, L, (0.70 * g, 0.16 * g, 0.12 * g), a)
+    g = 1 - .55 * dim; box(cv, x - w / 2 + 6, y - h / 2 + 8, x + w / 2 + 6, y + h / 2 + 8, (0.05, 0.05, 0.06), .5 * a, 12); box(cv, x - w / 2, y - h / 2, x + w / 2, y + h / 2, (0.985 * g, 0.965 * g, 0.90 * g), a, 12); txt > 0 and _e.rec_box('card', x - w / 2, y - h / 2, x + w / 2, y + h / 2, '', a); L = layer(); rect(L, x - w / 2 + w * .03, y - h / 2 + w * .03, x + w / 2 - w * .03, y + h / 2 - w * .03, fill=False, w=max(2, w * .006), r=8); fill(cv, L, (0.70 * g, 0.16 * g, 0.12 * g), a)
     if txt <= 0: return
-    ink(cv, '老陈水果', x, y - h * .16, int(w * .17), a, (0.66 * g, 0.13 * g, 0.10 * g), 'c', 'serif_black' if False else 'sans_black'); ink(cv, '电话：1× ×××× ××××', x, y + h * .24, int(w * .068), a * tel, (0.20, 0.22, 0.28), 'c')
+    ink(cv, '老陈水果', x, y - h * .16, int(w * .17), a, (0.66 * g, 0.13 * g, 0.10 * g), 'c', 'sans_black'); ink(cv, '电话：1× ×××× ××××', x, y + h * .24, int(w * .068), a * tel, (0.20, 0.22, 0.28), 'c')

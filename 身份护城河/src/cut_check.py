@@ -51,6 +51,9 @@ def check(work):
             bad.append((a + '|' + b, '交界切在声音里', '尾 %.0f dB / 头 %.0f dB，中间留白 %.2fs' % (end, beg, gap)))
         elif tp:
             bad.append((a + '|' + b, '下一句开头有上一句的尾巴', '开头 %.2fs 声音 + %.2fs 低谷，留白 %.2fs' % (tp[0], tp[1], gap)))
+    for i in ids:          # 逐字时间戳倒退 / 为负 = 开头的字被切到了上一句（第 01 期重做：“所以”后面有停顿，切点落在停顿里，波形上看不出来）
+        c = vo[i].get('chars') or []
+        if any(x[1] < -0.05 for x in c[:8]): bad.append((i, '开头的字可能留在了上一句', ''.join(x[0] for x in c[:6])))
     return bad
 
 def clips(work, out=None):
