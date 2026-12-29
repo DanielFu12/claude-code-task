@@ -16,7 +16,7 @@
     frame = o.render(u)              # u = 距片尾起点的秒数
 
     # 命令行：把任意成片的片尾替换掉（视频取 t0 之前的部分，音频在 t0 处交叉淡入片尾配乐）
-    python3 brand/outro.py apply IN.mp4 T0 OUT.mp4 [--audio MIX.wav] [--kbps 990 | --crf 18] [--frame LAST.png]
+    python3 brand/outro.py apply IN.mp4 T0 OUT.mp4 [--audio MIX.wav] [--kbps 990 | --crf 18] [--abitrate 144k] [--x264 aq-mode=3:zones=0,3150,b=1.6] [--frame LAST.png]
     python3 brand/outro.py preview IN.mp4 T0 OUTDIR u1 u2 ...     # 抽几帧看效果
 """
 import math, os, sys, json, subprocess, tempfile
@@ -453,7 +453,7 @@ def build_audio(head_wav, t0, out_wav, sr=48000):
     print('audio LUFS %.1f  peak %.2f dBFS' % (meter.integrated_loudness(outp), 20 * np.log10(np.abs(outp).max())))
 
 
-def apply(video, t0, out, audio=None, kbps=None, crf=None, frame=None, abitrate='160k'):
+def apply(video, t0, out, audio=None, kbps=None, crf=None, frame=None, abitrate='160k', x264=None):
     t0 = float(t0)
     wd = tempfile.mkdtemp(prefix='outro_', dir=os.path.dirname(os.path.abspath(out)))
     last = cv2.imread(frame)[..., ::-1].astype(np.float32) / 255 if frame else last_frame(video, t0)
@@ -468,11 +468,11 @@ def apply(video, t0, out, audio=None, kbps=None, crf=None, frame=None, abitrate=
           '[a][b]concat=n=2:v=1:a=0[v]' % nf)
     base = ['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', clip, '-i', aw, '-filter_complex', fc, '-map', '[v]', '-map', '2:a']
     if kbps:
-        pl = os.path.join(wd, 'p2')
-        subprocess.run(base[:-4] + ['-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % kbps, '-tune', 'animation',
+        pl = os.path.join(wd, 'p2'); xp = ['-x264-params', x264] if x264 else []      # 例：aq-mode=3:zones=0,3150,b=1.6（纹理密的一段多分码率）
+        subprocess.run(base[:-4] + ['-map', '[v]', '-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % kbps, '-tune', 'animation', *xp,
                                     '-pass', '1', '-passlogfile', pl, '-an', '-f', 'null', '/dev/null'], check=True)
-        subprocess.run(base + ['-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % kbps, '-tune', 'animation', '-maxrate', '4500k',
-                               '-bufsize', '6000k', '-pass', '2', '-passlogfile', pl, '-c:a', 'aac', '-b:a', abitrate, '-ar', '48000',
+        subprocess.run(base + ['-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % kbps, '-tune', 'animation', *xp, '-maxrate', '6000k',
+                               '-bufsize', '9000k', '-pass', '2', '-passlogfile', pl, '-c:a', 'aac', '-b:a', abitrate, '-ar', '48000',
                                '-movflags', '+faststart', out], check=True)
     else:
         subprocess.run(base + ['-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf or 18), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', abitrate,
@@ -496,6 +496,7 @@ if __name__ == '__main__':
             k = rest.pop(0)
             if k == '--audio': kw['audio'] = rest.pop(0)
             elif k == '--kbps': kw['kbps'] = int(rest.pop(0))
+            elif k == '--x264': kw['x264'] = rest.pop(0)
             elif k == '--crf': kw['crf'] = int(rest.pop(0))
             elif k == '--frame': kw['frame'] = rest.pop(0)
             elif k == '--abitrate': kw['abitrate'] = rest.pop(0)
