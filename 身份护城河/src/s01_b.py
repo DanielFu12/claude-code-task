@@ -30,7 +30,7 @@ def s_a2(cv, t, t0, t1):
         backphone(cv, X[1], yb - P(125, 130), P(250, 260), (0.30, 0.33, 0.40), k2[1]); [label(cv, s, x, yb + P(76, 76), P(58, 60), WHITE, k[1], 'sans_black') for s, x, k in (('床垫', X[0], k1), ('手机', X[1], k2))]; big(cv, '>', (X[0] + X[1]) / 2 + P(28, 0), yb - 80, P(120, 130), k2[1], GOLD); return
     if t < m4: cut(cv, t, [(m2, 'fam_bed', {}), (m3, 'dd_mir' if False else 'news_paper', dict(off=5.0))], m4); low(cv, t, m2 + .05, '放在卧室，客人看不见', te=m3 - .02); low(cv, t, m3 + .05, '很少有人为了面子买它'); return
     if t < m5: cut(cv, t, [(m4, 'typing_phone', {}), (WT('a2', '每天都拿') - .1, 'phone_boy', {})], m5); low(cv, t, m4 + .05, '手机，每天拿在手上', col=GOLD); return
-    shot(cv, t, 'ph_cafe', m5, t1); low(cv, t, m5 + .1, '哪一款，旁边的人看得出')
+    shot(cv, t, 'ph_woman', m5, t1); low(cv, t, m5 + .1, '哪一款，旁边的人看得出')
 
 
 def s_a3(cv, t, t0, t1):
@@ -49,7 +49,7 @@ def s_a3(cv, t, t0, t1):
 
 def s_a4(cv, t, t0, t1):
     m1, m2, m3 = M('a4', '首先是因为', '并不是为了', '不过，也确实')
-    if t < m2: cut(cv, t, [(t0, 'ph_woman' if not VERT and False else 'shibuya', {}), (m1, 'ph_bed', {})], m2); low(cv, t, m1 + .05, '首先，是因为好用', '很多人买 iPhone'); return
+    if t < m2: cut(cv, t, [(t0, 'ph_woman' if not VERT and False else 'shibuya', {}), (m1, 'ph_cafe', {})], m2); low(cv, t, m1 + .05, '首先，是因为好用', '很多人买 iPhone'); return
     deep(cv, t); a = on(t, m2, .25); title(cv, '买一部手机的钱，买了什么？', a, WHITE, P(420, 250), P(66, 72)); X0, X1, Y, h = P(80, 260), P(1000, 1660), P(780, 520), P(170, 150); g = ease(lin(t, m2 + .1, m2 + 1.0)); q = on(t, m3 + .2); x = X0
     for s, u, c in (('好用', .56, SKY), ('习惯', .28, TEAL), ('面子', .16, GOLD)):
         w = (X1 - X0) * u * g; hot = s == '面子'; dy = -P(24, 22) * q if hot else 0
@@ -82,13 +82,16 @@ def s_b2(cv, t, t0, t1):
     up = lin(t, m7 + .1, m8 - .3); dn = ease(lin(t, HIT['half2'] - .55, HIT['half2'] + .15)); xs = lambda u: x0 + (x1 - x0) * u; f = lambda u: yb - h * (.18 + .74 * (u / .72) ** 2.1) if u <= .72 else yb - h * (.92 - .52 * ease((u - .72) / .10) - .03 * max(0, (u - .82) / .18))
     N = 60; e = .72 * up if dn <= 0 else .72 + .28 * dn; pts = [(xs(e * i / N), f(e * i / N)) for i in range(N + 1)]; path(cv, [p for p in pts if p[0] <= xs(.72) + 1] or pts[:2], GOLD, a, 1.0, 9)
     if dn > 0: path(cv, [(xs(.72), f(.72))] + [p for p in pts if p[0] > xs(.72)], RED, a, 1.0, 10)
-    q = on(t, m8 + .1); x = xs(.72); vline_dash(cv, x, yb - h * 1.02, yb, a * q); label(cv, '6 月 18 日，各渠道补货', x - P(0, 0), yb + P(62, 58), P(48, 50), WHITE, q, 'sans_black'); k = pop(t, HIT['half2'] - .05); big(cv, '一天跌掉', P(330, 1625), P(500, 380), P(60, 62), k[1], WHITE); big(cv, '一半以上', P(330, 1625), P(600, 480), P(92, 96), k[1], RED); source(cv, '走势为示意；跌幅据媒体统计', a)
+    q = on(t, m8 + .1); x = xs(.72); vline_dash(cv, x, yb - h * 1.02, yb, a * q); label(cv, '6 月 18 日，各渠道补货', x - P(0, 0), yb + P(62, 58), P(48, 50), WHITE, q, 'sans_black'); k = pop(t, HIT['half2'] - .05)
+    for i in range(8):                                             # 一箱一箱的货补进来
+        b_ = pop(t, m8 + .55 + i * .42); r_, c_ = divmod(i, P(8, 4)); b_[1] > .003 and icon(cv, 'package_2', P(155 + c_ * 110, 1500 + c_ * 84), P(1255, 640 + r_ * 88) - 26 * (1 - b_[1]), P(92, 80) * b_[0], (0.86, 0.66, 0.42), b_[1])
+    big(cv, '一天跌掉', P(330, 1625), P(500, 380), P(60, 62), k[1], WHITE); big(cv, '一半以上', P(330, 1625), P(600, 480), P(92, 96), k[1], RED); source(cv, '走势为示意；跌幅据媒体统计', a)
 
 
 def s_b3(cv, t, t0, t1):
     m1, m2, m3, m4 = M('b3', '因为之前的高价', '而缺货的问题', '所以，靠缺货', '算不上')
     if t < m1: shot(cv, t, 'nyc_store', t0, m1); low(cv, t, t0 + .2, '为什么，跌得这么快？'); return
-    if t < m2: shot(cv, t, 'no_labubu', m1, m2, z=(1.02, 1.10)); low(cv, t, m1 + .05, '高价，是缺货造成的'); return
+    if t < m2: shot(cv, t, 'no_labubu', m1, m2, z=P((1.0, 1.05), (1.02, 1.10)), c0=P((.76, .55), (.5, .5))); low(cv, t, m1 + .05, '高价，是缺货造成的'); return
     if t < m3: cut(cv, t, [(m2, 'fc_many', {}), (WT('b3', '工厂多生产') - .1, 'fc_top', {})], m3); low(cv, t, m2 + .05, '工厂多做一些，就不缺了'); return
     deep(cv, t); neq(cv, t, '缺货', '护城河', m3 + .1, HIT['nomoat'] - .1, HIT['nomoat'] + .15)
 

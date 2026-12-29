@@ -431,7 +431,8 @@ def chapter_bar(cv, t):
 
 
 # ── 字幕：白字黑描边、无底条，单行；按逐字时间戳 ──
-NOSUB = set(); HANG = set(); PUN = '，。：；？！、'; MAXCH = P(17, 26)
+NOSUB = set(); HANG = set(); PUN = '，。：；？！、'; MAXCH = P(17, 26); NUMC = '一二三四五六七八九十百千万亿半两'      # 数字中间不断行
+KEEPW = ('巴哈马群岛', '皮尔·卡丹', '批发价', '零售价', '护城河', '爱马仕', '公务接待', '自己的名字')      # 这些词中间不断行
 def _ln(x): return sum(0.56 if ord(ch) < 128 else 1 for ch in x.strip(PUN + ' '))
 
 
@@ -460,7 +461,7 @@ def build_subs():
             best = None
             for j in range(4, len(u) - 4):
                 if ord(u[j - 1]) < 128 and ord(u[j]) < 128: continue
-                r = _ln(u[:j]) / n; sc = abs(r - 0.5) - (0.22 if u[j - 1] in '的了在和是把让给' else 0) + (0.12 if u[j] in '的了' else 0) - (0.1 if (ord(u[j - 1]) < 128) != (ord(u[j]) < 128) else 0) + (0 if (u[:j].count('“') == u[:j].count('”')) else 9)
+                r = _ln(u[:j]) / n; sc = abs(r - 0.5) + (1.0 if u[j - 1] in NUMC and u[j] in NUMC + '年个块元岁' else 0) - (0.22 if u[j - 1] in '的了在和是让给' or u[j] == '把' else 0) + (1.0 if any(u[max(0, j - len(w_) + i_):j + i_] == w_ for w_ in KEEPW for i_ in range(1, len(w_))) else 0) + (0.12 if u[j] in '的了' else 0) - (0.1 if (ord(u[j - 1]) < 128) != (ord(u[j]) < 128) else 0) + (0 if (u[:j].count('“') == u[:j].count('”')) else 9)
                 if best is None or sc < best[0]: best = (sc, j, r)
             _, j, r = best; m = a + (b - a) * r; it2 += [[u[:j], a, m], [u[j:], m, b, 'tail']]
         # 太短的（<1 秒）与同一句里相邻分句合并，合并后不超过一行
