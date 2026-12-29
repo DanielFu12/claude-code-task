@@ -11,3 +11,6 @@ research/raw/*.htm
 deliver/
 !assets/recap/*.mp4
 assets/media/_dl_*
+deliver
+fonts
+work_clips

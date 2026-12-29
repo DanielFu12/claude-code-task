@@ -119,13 +119,23 @@ def map_one(text, js):
         w = PUN.sub('', w.strip())
         if not w: continue
         j = pos
-        while j < len(text) and PUN.match(text[j]): j += 1
+        while j < len(text) and (PUN.match(text[j]) or text[j] == ' '): j += 1
         if text[j:j + len(w)].lower() != w.lower():
             k = text.lower().find(w.lower(), pos)
             if k < 0 or k - pos > 6: continue
             j = k
         out.append((j, t0)); pos = j + len(w)
     return out
+
+
+def _match(s, j, w):
+    """w 能否从 s[j] 起逐字对上（s 里的标点、空格、撇号跳过）→ 结束下标，否则 −1"""
+    i = j
+    for ch in w.lower():
+        while i < len(s) and s[i].lower() != ch and (PUN.match(s[i]) or s[i] in " '’"): i += 1
+        if i >= len(s) or s[i].lower() != ch: return -1
+        i += 1
+    return i
 
 
 def map_words(take_json):
@@ -138,9 +148,10 @@ def map_words(take_json):
             w = PUN.sub('', words[k][0].strip())
             if not w: k += 1; continue
             j = pos
-            while j < len(s) and PUN.match(s[j]): j += 1
-            if s[j:j + len(w)].lower() != w.lower(): break
-            out[l[0]].append((j, words[k][1], words[k][2])); pos = j + len(w); k += 1
+            while j < len(s) and (PUN.match(s[j]) or s[j] == ' '): j += 1
+            e = _match(s, j, w)
+            if e < 0: break
+            out[l[0]].append((j, words[k][1], words[k][2])); pos = e; k += 1
         if PUN.sub('', s[pos:]):
             out[l[0]].append(('miss', PUN.sub('', s[pos:])[:20]))
     return out
@@ -151,15 +162,38 @@ def build(work):
     take = T.take_path(work)
     y, sr = sf.read(take, dtype='float32'); assert sr == SR
     ids = [l[0] for l in LINES]
-    print('detrend pitch …', flush=True)
     hnr0 = hnr(y, 60, 120)
-    y = detrend_pitch(y, rep)
+    if os.path.exists(take[:-4] + '.chunk0.wav'):            # 分章录音：各章一视同仁地统一音高、亮度、响度，只过一遍处理（src/voice_match.py）
+        import voice_match
+        print('match chunks …', flush=True)
+        y = voice_match.match(y, voice_match.regions(work, take, T), rep)
+        for ch, dst, dsp, dlv in voice_match.check(y, voice_match.regions(work, take, T)):
+            rep.append(f'  复测 {ch:5s} 音高 {dst:+.2f} 半音  频谱最大偏差 {dsp:.1f} dB  响度 {dlv:+.1f} dB')
+    else:                                                    # 整篇一条录完：拉平长文本的音高漂移
+        print('detrend pitch …', flush=True)
+        y = detrend_pitch(y, rep)
     rep.append('谐噪比（60–120 s）：修正前 %.2f dB，修正后 %.2f dB' % (hnr0, hnr(y, 60, 120)))
     # ④ 整条一个增益：有声部分 RMS → −20 dBFS
     db, hop = energy_db(y)
     vmask = np.repeat(db > np.percentile(db, 95) - 35, int(hop * SR))[:len(y)]
     rms = np.sqrt(np.mean(y[:len(vmask)][vmask] ** 2)); y = y * (10 ** (-20 / 20) / rms)
+    pk = np.abs(y).max(); kn_ = 0.89                         # 个别爆破音峰值超过满刻度：0.89 以上软膝限幅（写 PCM_16 不削波）
+    if pk > kn_:
+        big = np.abs(y) > kn_
+        y[big] = np.sign(y[big]) * (kn_ + (0.99 - kn_) * np.tanh((np.abs(y[big]) - kn_) / (0.99 - kn_)))
+        rep.append('软膝限幅：原峰值 %.2f，%d 个采样点超过 %.2f' % (pk, int(big.sum()), kn_))
     db, hop = energy_db(y)
+    vj = os.path.join(work, 'vo', 'vo.json')
+    if os.environ.get('VO_KEEP_CUTS') and os.path.exists(vj):  # 只改声音、不动切点：沿用 vo.json 的切点重写逐句音频，时间线与画面不变
+        meta = json.load(open(vj))
+        for i in ids:
+            c0, c1 = meta[i]['take']; assert meta[i]['stretch'] == 1.0
+            seg = y[int(round(c0 * SR)):int(round(c1 * SR))].copy()
+            fl = int(0.008 * SR); seg[:fl] *= np.linspace(0, 1, fl); seg[-fl:] *= np.linspace(1, 0, fl)
+            sf.write(os.path.join(work, 'vo', f'{i}.wav'), seg, SR)
+        rep.append('VO_KEEP_CUTS：沿用原切点（vo.json 不变）')
+        open(os.path.join(work, 'vo', 'report.txt'), 'w').write('\n'.join(rep) + '\n'); print('\n'.join(rep))
+        return meta
     floor = np.percentile(db[db > -120], 95) - 24          # 合成录音的停顿里有极轻的气声，约比峰值低 25–40 dB
     from scipy.ndimage import median_filter
     db = median_filter(db, 11)                             # 55 ms 中值平滑：停顿中间的一下换气不把停顿切断
@@ -263,6 +297,7 @@ def build(work):
         _, wp = librosa.sequence.dtw(X=RF[i], Y=SF_, metric='cosine'); wp = wp[::-1]
         rx, sx = wp[:, 0] * fr, wp[:, 1] * fr
         ct = []
+        if not refts[i]: ct = [[w[0], round((w[1] - a_) * f, 3)] for w in mw[i] if w[0] != 'miss']; print(i, '参考录音没有逐字时间戳，改用整篇录音自己的时间戳')
         for j, tr_ in refts[i]:
             ts_ = float(np.interp(max(tr_, 0.0), rx, sx))
             if not ct or ts_ >= ct[-1][1]: ct.append([j, round(ts_ * f, 3)])

@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from script import LINES
 work = sys.argv[1]
 
-# 核听确认的多余发声：句 id → [(起, 止) 秒，句内时间]；衰减 −22 dB，两端 20 ms 斜坡
+# 核听确认的多余发声：句 id → [(起, 止) 秒，句内时间]；衰减 −50 dB，两端 20 ms 斜坡
 FIXES = {}
 
 if len(sys.argv) > 2 and sys.argv[2] == 'fix':
@@ -20,7 +20,7 @@ if len(sys.argv) > 2 and sys.argv[2] == 'fix':
         f, o = os.path.join(work, 'vo', sid + '.wav'), os.path.join(work, 'vo', 'orig', sid + '.wav')
         if not os.path.exists(o): shutil.copy(f, o)
         y, sr = sf.read(o, dtype='float32'); sub = sf.info(o).subtype
-        t = np.arange(len(y)) / sr; g = np.ones_like(t); lo, r = 10 ** (-22 / 20), 0.02
+        t = np.arange(len(y)) / sr; g = np.ones_like(t); lo, r = 10 ** (-50 / 20), 0.02
         for a, b in spans:
             g = np.minimum(g, np.interp(t, [a - r, a, b, b + r], [1, lo, lo, 1], left=1, right=1))
         sf.write(f, y * (g if y.ndim == 1 else g[:, None]), sr, subtype=sub)
@@ -38,7 +38,8 @@ for l in LINES:
     rms = librosa.feature.rms(y=y16, frame_length=640, hop_length=160)[0]
     db = 20 * np.log10(rms + 1e-6)
     n = min(len(vf), len(db)); act = vf[:n] & (db[:n] > -30)
-    m = vo[sid]; lead = m['lead']; ct = [(i, lead + t) for i, t in m['ct']]
+    m = vo[sid]; lead = m['lead']; ct = [(i, lead + t) for i, t in m['ct'] or []]
+    if not ct: print(sid, '没有逐字时间戳，句首句尾请另查'); ct = [(0, lead), (0, len(y) / sr - .4)]
     def voiced(a, b):
         ia, ib = max(int(a / HOP), 0), min(int(b / HOP), n)
         if ib <= ia: return []

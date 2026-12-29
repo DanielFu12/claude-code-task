@@ -1,137 +1,121 @@
-"""生成 docs/SOURCES.md：逐句旁白的出处（含片中时间戳）、原声、屏幕原话、数据口径、影像素材与配乐说明。时间戳取自 work/timeline.json。"""
-import sys, os, json
+"""生成 docs/SOURCES.md（逐句出处含片中时间戳、原声、屏幕原话、数据口径、影像素材、配乐分段与卡点表）、docs/配乐能量曲线.png，
+并把用到的影像写进 assets/media/ia_clips.json、把配图署名写进 公众号长文.md。用法：python3 src/make_docs.py work"""
+import sys, os, json, re, glob, shutil
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from script import LINES, QUOTES, CHAPTERS, SOTS, SOT_SRC
-WHO = {'buffett': '巴菲特'}
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-work = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'work')
-TL = json.load(open(os.path.join(work, 'timeline.json')))
-IA = json.load(open(os.path.join(ROOT, 'assets', 'media', 'ia_clips.json')))
-CR = json.load(open(os.path.join(ROOT, 'assets', 'media', 'credits.json')))
-SEG = {s['id']: s for s in TL['segs']}
-CHN = {c[0]: c[1] for c in CHAPTERS}
-
-
-def ts(sec): return f'{int(sec // 60)}:{sec % 60:04.1f}'
-
-
-def sot_line(sid, so):
-    sg = SEG['sot_' + sid]
-    return (f'- `{ts(sg["start"])}` 🔊 **{WHO[so["who"]]}原声**：“{so["en"]}” —— ' + ''.join(c for _, c in so['ph']) +
-            f'\n  - 出处：{so.get("srcname", SOT_SRC)}' + (f'，片中 {so["ts"]}' if so.get('ts') else '') + '（切点见 `src/cut_sot.py`、`work/sot/sot.json`）')
-
-
+work = sys.argv[1] if len(sys.argv) > 1 else 'work'
+from script import LINES, SOTS
+import ov
+QT = []; _q = ov.quote
+def quote(t0, t1, en, zh, src, *a, **k): QT.append((t0, en, zh.replace('\n', ''), src)); return _q(t0, t1, en, zh, src, *a, **k)
+ov.quote = quote
+import scenes, edit, prep
+from film import CHN
+TL = json.load(open(f'{work}/timeline.json')); SEG = {s['id']: s for s in TL['segs']}; CH = TL['chapters']
+CR = json.load(open('assets/media/credits.json')); IAF = 'assets/media/ia_clips.json'; IA0 = json.load(open(IAF)); IA = {}; CU = json.load(open(f'{work}/music/cues2.json'))
+def ts(s): return f'{int(s // 60)}:{s % 60:04.1f}'
+REFS = [s[0] for _, L in edit.V for s in L]
+LIC = lambda u: 'CC0' if '/zero/' in u else '公有领域' if 'publicdomain' in u else (lambda m: f'CC {m[1].upper()} {m[2]}' if m else '')(re.search(r'licenses/([a-z-]+)/([\d.]+)', u))
+NAMES = {'ch%d' % (i + 1): f'第{"一二三四五六七"[i]}章 {n}' for i, n in enumerate(CHN)}
 out = []; w = out.append
-TITLE_ = '《一封来信——巴菲特与伊斯卡》'
-w(f'# {TITLE_}出处与口径\n')
-w(f'片长 {ts(TL["total"])}。一手来源：伯克希尔 1983、2006–2015、2025 年致股东信，伯克希尔 2013、2016–2025 年 10-K 与 2024、2025 年年报，'
-  '伯克希尔与伊斯卡联合公告（2006-05-05）、伯克希尔声明（2013-05-01，路透报道）、山特维克 2024 年年报；报道：Globes（2006-05-07、2006-07-17、2013-05-01、2025-03-26）、'
-  'ISRAEL21c（2006-09-25）、路透 / Ynet（2006-09-18）、《以色列时报》（2022-04-04）、CNBC（2007-10-29）；核实过程见 `research/核实笔记.md`。\n')
-w('**口径原则**：买价写“40 亿美元买下八成”（2006 年致股东信），宣布时的估值 50 亿美元（2006-05-05 联合公告）；“八个多月”= 2005-10-25 → 2006-07-05（本片推算）；'
-  '2013 年整体约 102.5 亿美元 = 20.5 亿 ÷ 20%（本片推算，Globes 同日报道“两倍”）；2005 年“超过 10 亿美元”是媒体报道的销售额，2025 年“约 41 亿美元”是伯克希尔 10-K 的收入，两者都不是利润，中间含泰珂洛等收购。'
-  '伯克希尔不单独公布伊斯卡的利润金额，片中不写利润数字。战争期间主厂停没停工，报道说法相反，旁白不说。2026-12-01 之后的事，主语一律是“伯克希尔”。\n')
-w('## 逐句旁白\n')
-cur = None
-for lid, ch, text, say, mood, src in LINES:
-    if ch != cur:
-        w(f'\n### {CHN.get(ch) or "开场"}\n'); cur = ch
-    w(f'- `{ts(SEG[lid]["start"])}` {text}' + (f'\n  - 出处：{src}' if src else ''))
-w(f'\n### 片尾\n\n- `{ts(TL["chapters"]["end"][0])}` 无旁白：下期预告的落版字“下期 · 内布拉斯加家具城”化作粒子，汇聚成「巴芒价值」logo')
-w('\n## 原声\n')
-w('本期没有原声。巴菲特、埃坦、芒格的话都出自股东信、公告和署名报道的文字，只用屏幕引语卡或屏幕文字呈现。\n')
-w('## 屏幕原话（英文原句 + 中文翻译）\n')
-for k, (en, cn, who) in QUOTES.items():
-    w(f'- **{who}**：“{en}” —— {cn}')
-w('- 另：屏幕文字引用哈帕兹对 Globes 的话（2006-07-17）、巴菲特与芒格访问特芬时的话（路透 / Ynet 2006-09-18、ISRAEL21c 2006-09-25）、埃坦的话（Globes 2013-05-01），以及伯克希尔 2025 年年报关于以色列运营的原句（中文译文）。')
-w('\n## 数据口径\n')
-w('- 来信与收购：2005-10-25 收到一页多的信（2006 年致股东信）；2006-05-05 宣布按 50 亿美元估值买 80%（联合公告）；2006-07-05 交割，40 亿美元买 80%，韦特海默家族留 20%（2006 年致股东信）。')
-w('- 战争：2006-07-12 爆发，08-14 停火；四千多枚火箭弹落在以色列北部，特芬离黎巴嫩边境不远（ISRAEL21c 2006-09-25）。地图为 Natural Earth 1:10m 海岸线与边界（公有领域），火箭弹闪光为示意，不对应真实落点。')
-w('- 公司：硬质合金刀片 + 钢制刀杆；刀片占销售和利润的大部分（2013 年 10-K）；客户主要是汽车、航空航天、工程和机械行业的跨国大企业；全球三大跨国硬质合金刀具制造商之一（10-K）。')
-w('- 护城河：刀具只占客户总制造成本的一小部分（山特维克 2024 年年报，示意条按“一小部分”绘制，不代表具体比例）；2009 年另外两家领先同行大半年亏损、伊斯卡一直盈利；2010 年利润 +159%；2011 年“在行业里独一无二”（各年致股东信）。')
-w('- 扩张：2007 年秋巴菲特到访大邱；2007 年底大连新厂；2008 年 11 月买下泰珂洛；2011 年海啸后泰珂洛销售创纪录，11 月巴菲特到访磐城工厂（各年致股东信）。')
-w('- 这笔账：2011 年“五大”除保险外最赚钱的公司（2011 年致股东信）；2013-04-29 以 20.5 亿美元买下剩余 20%（2013 年 10-K）；2025 年 IMC 收入约 41 亿美元、员工 14,206 人、主要工厂在 11 个国家（2025 年 10-K 与年报）。')
-w('- 人物：埃坦 2022 年因病去世，70 岁（《以色列时报》）；斯特夫 2025-03-26 去世，98 岁（Globes 讣告）；巴菲特 2026-12-01 去世（伯克希尔公告）。')
-w('- 示意画面（信封、时间轴、世界点阵地图、刀片与刀杆线稿、三大台阶、流程图、柱状图）均为示意；自绘图形不使用任何公司的商标。')
-w('\n## 影像素材\n')
-_SRC = ''.join(open(os.path.join(ROOT, 'src', f_)).read() for f_ in ('gg.py', 'gg_base.py', 'common.py', 'media.py'))
-USED = lambda k: f"'{k}'" in _SRC                      # 只列成片里实际用到的素材
-for k, v in [(k, v) for k, v in IA.items() if USED(k)]:
-    w(f'- `{k}`：{v["source"]}（片源起点 {v["start"]}s，{v["dur"]}s）{("—— " + v["note"]) if v.get("note") else ""}，{v["ia"]}')
-w('\n影像只取画面、不用原声，画面上逐镜署名。伊斯卡与特芬的照片来自美国驻以色列使馆 2011 年参观特芬的公开照片（CC BY-SA 2.0）；'
-  '别家车间、生产线和工厂（德国 EGU-Metall、美国空军车间、NASA 机加工车间、汽车与飞机总装线、GE 发动机等）的画面，都在画面署名里写明，不当作伊斯卡的工厂。照片：')
-for k, v in [(k, v) for k, v in CR.items() if USED(k)]:
-    w(f'- `{k}`：{v.get("title") or v.get("file")}，{v.get("artist", "")}，{v.get("license", "")}，{v["page"]}')
-w('\n照片与视频来自维基共享资源与美国政府公有领域资料（逐张核对授权，作者与协议见上表；`src/fetch_commons2.py` 下载，原图限流时取标准缩略图与转码视频）。')
+w('# 《一张支票，换一句话——巴菲特与内布拉斯加家具城》出处与口径\n')
+w(f'片长 {ts(TL["total"])}。一手来源：伯克希尔历年致股东信（1983–2020）、伯克希尔 2013 年年报所附 1983-08-30 收购提议书与 NFM 1946 年报表原件、伯克希尔 2024 与 2025 年年报（Form 10-K）、Costco 2026 财年 10-K、Adam Smith《Supermoney》（1972）、Nomad 合伙人信（Nick Sleep）。'
+  '原声：CNBC Squawk Box 2026-07-15 专访、1994 年伯克希尔股东会录像。巴菲特去世见伯克希尔公告（Business Wire，2026-12-01）。核实过程与流行说法的勘误见 `research/核实笔记.md`。\n')
+w('**口径原则**：凡巴菲特信里有原话的一律以原信为准；“握手成交、一页纸合同”这类流行说法改为原件所示的“一页多一点的提议书、五位股东签字”；NFM 近年的营收与利润伯克希尔不单独披露，片中不报；四家家具零售商合计营收为业界媒体估算，不说成 NFM 一家；巴菲特一律用回顾口吻。\n')
+w('## 逐句旁白\n'); cur = None
+for l in LINES:
+    if l[1] != cur: cur = l[1]; w(f'\n### {NAMES.get(cur, "开场")}\n')
+    w(f'- `{ts(SEG[l[0]]["start"])}` {l[2]}' + (f'\n  - 出处：{l[5]}' if l[5] and l[5] != '—' else ''))
+w('\n## 原声\n\n三段都是巴菲特的真实原声：原速、不改词、不拼接；入出点切在自然停顿，经离线语音识别逐句核对；出点前 1.5 秒单独查过（含清辅音开头的短词残片），没有混入主持人或别人的声音。\n')
+for i, s in SOTS.items():
+    g = SEG['sot_' + i]; c = IA0['sot_' + i]; w(f'- `{ts(g["start"])}` 🔊 “{s["en"]}” —— {"".join(z for _, z in s["ph"])}\n  - 出处：{c["source"].replace(" · 原声", "")}，{c["ia"]}（片源 {ts(c["start"])} 起，{g["dur"]:.1f} 秒）')
+w('- 1994 年股东会录像是第三方转载件，画面裁掉了转载水印与烧录字幕；片中一处听不清的插话原样保留，屏幕记作“……”。三段都没有开放授权，按短引用处理并署名。')
+w('\n## 屏幕原话（英文原句 + 中文翻译）\n')
+for t, en, zh, src in sorted(QT): w(f'- `{ts(t)}` **{src}**：“{en}” —— {zh}')
+w('\n致股东信原文：https://www.berkshirehathaway.com/letters/letters.html ；收购提议书与 1946 年报表：https://www.berkshirehathaway.com/2013ar/2013ar.pdf 第 114–117 页。')
+art = open('公众号长文.md').read()
+w('\n## 数据口径\n\n' + re.search(r'## 数据口径\n\n(.*?)\n\n## ', art, re.S)[1])
+w('- **逐项出处**：四个学不来的费用数字（Levitz 44.4%、35.6%，NFM 约 16.5%）见 1984 年信；得梅因调查、“大连锁店绕开奥马哈”见 1990 年信；风波与地毯份额 67.7% → 75.3% 见 1989 年信；补签竞业禁止见 1992 年信；满 100 岁见 1993 年信；三家外地同行见 1995、1997、1999 年信；堪萨斯城店见 2003 年信；2011 年利润见 2011 年信；股东会一周 $4550 万见 2016 年信。')
+w('- 飞轮、柱图、清单均为自绘示意。老影片与库存实拍里的商店、仓库、街道只作时代与行业背景，**不是家具城的实景**；画面里的人都不是 B 太太或布鲁姆金家的人；NFM 门店外景只有堪萨斯城店与奥马哈股东会大帐篷的实拍照片。全片找不到授权清楚的 B 太太照片，点到她时放她亲笔签过名的提议书原件。')
+films = {}; mix = set(); rep = set(); ims = set()
+for r in REFS:
+    if r.startswith('sot_'): continue
+    if r.startswith('i:'): ims.add(r[2:])
+    elif r.startswith('r:'):
+        n = os.path.basename(r); q = re.match(r'm(\d{4,})_', n)
+        if q: mix.add(q[1])
+        elif not n.startswith('sot_'): rep.add(r[2:].split('@')[0])
+    elif re.match(r'm\d+@', r): mix.add(r.split('@')[0][1:])
+    elif r.split('@')[0] in IA0: films.setdefault(r.split('@')[0], set()).add(float(r.split('@')[1].rstrip('!')))
+    elif not r.startswith('sot'): rep.add(r)
+IA.update({k: v for k, v in IA0.items() if k.startswith('sot_')})
+w(f'\n## 影像素材\n\n全片 {len(REFS)} 个镜头；影片只用画面，不用原声。页面没有写明授权的影片一律不用（旧版用过的得州店宣传片与开业典礼、NFM 与 Levitz 电视广告、Costco 宣传片等，页面没有写明授权，已全部换掉）。\n\n### archive.org 与维基共享资源影片\n')
+def row(f, at): c = IA0[f]; IA[f] = dict(c, at=at); return f'- [{c["title"].strip()}]({c["url"]})，{c.get("creator") or "作者未注明"}{"，" + str(c["year"]) if c.get("year") else ""}，{LIC(c.get("license", "")) or c.get("license", "")}'
+for f in sorted(films, key=lambda f: IA0[f]['title']): w(row(f, sorted(films[f])) + f'（取 {len(films[f])} 个镜头，约 {"、".join(ts(x)[:-2] for x in sorted(films[f]))}）')
+json.dump(IA, open(IAF, 'w'), ensure_ascii=False, indent=1)
+slug = {}
+for h in glob.glob(f'{work}/mx/lic/*.html'):
+    k = os.path.basename(h)[:-5]; m = re.search(r'https://mixkit\.co/free-stock-video/([a-z0-9-]+-' + k + r')/?', open(h, errors='ignore').read())
+    if m: slug[k] = m[1]
+for f in sorted(glob.glob('../*/assets/media/mixkit.json')): slug = {**json.load(open(f)), **slug}
+slug = {k: v for k, v in slug.items() if k in mix}; print('Mixkit 缺链接', sorted(mix - set(slug)))
+w(f'\n### Mixkit 实拍（Mixkit Free License，可商用；{len(mix)} 条，“Restricted”许可的一律不用）\n')
+w('、'.join(f'[{slug[k][:-len(k) - 1].replace("-", " ")}](https://mixkit.co/free-stock-video/{slug[k]}/)' if k in slug else k for k in sorted(mix, key=int)))
+w('\n### 沿用本系列前几期截好的片段\n'); GRP = {}
+FLW = dict(id='IMB_SF_C9', title='Stock Footage - Time Lapse Blooming Flowers - Camera Two', creator='Ivan Bridgewater', year='2006', license='http://creativecommons.org/licenses/by/2.5/', url='https://archive.org/details/IMB_SF_C9')
+def src_of(r):
+    if 'flw9' in r: return '伯克希尔', 'flw9', FLW
+    d, n = r.split('/')[0], os.path.basename(r); I = json.load(open(f'../{d}/assets/media/ia_clips.json')); k = next((k for k in sorted(I, key=len, reverse=True) if re.match(re.escape(k) + r'[_.]', n)), None)
+    if not k and d != '伯克希尔': return src_of(r.replace(d, '伯克希尔', 1))
+    return d, k, I.get(k)
+for r in sorted(rep):
+    d, k, c = src_of(r)
+    if not c: print('沿用片段缺来源', r); continue
+    GRP.setdefault(c.get('url') or c.get('ia') or k, [c, d, 0]); GRP[c.get('url') or c.get('ia') or k][2] += 1
+for u, (c, d, n) in sorted(GRP.items(), key=lambda x: str(x[1][0].get('title'))):
+    lic = LIC(c.get('license', '')) or c.get('license', '')
+    if not lic or 'http' not in u: print('沿用片段缺授权或链接', d, c)
+    w(f'- [{str(c.get("title") or c.get("source")).strip()}]({u})，{c.get("creator") or "作者未注明"}{"，" + str(c["year"]) if c.get("year") else ""}，{lic}（{n} 个片段，最初用于《{d}》一期）')
+w('\n### 照片\n'); tab = []
+GC = json.load(open('../GEICO/assets/media/credits.json'))
+def cred(k):
+    if k.startswith('nfm_'): return k[:-2], dict(use={'nfm_prop': '1983 年收购提议书正文', 'nfm_sign': '1983 年收购提议书签字页（B 太太亲笔签名）', 'nfm_bs': 'NFM 1946 年末资产负债表', 'nfm_cash': 'NFM 1946 年末资产负债表的现金一行'}[k[:-2]], artist='', license='文件影像，注明出处', page='')
+    m = re.match(r'(?:怡安/|伯克希尔/|GEICO/)?(munger|buffett10|buffett15|buffettku)n?_[hv]$', k)
+    if m: k = dict(munger='munger', buffett10='buffett10', buffett15='buffett15', buffettku='buffett_ku')[m[1]]; return k, GC[k]
+    if k in CR: return k, CR[k]
+    if '/' in k: d, n = k.split('/'); return k, json.load(open(f'../{d}/assets/media/credits.json')).get(n) or {}
+    return k, {}
+CC = dict(cred(k) for k in sorted(ims))
+for k in sorted(CC):
+    c = CC[k]
+    if not c: print('缺署名', k); continue
+    use = (c.get('use') or c.get('desc') or c.get('title')).replace('下期预告：', ''); use = '喜诗糖果' + use if k == 'c_sees_hq' else use; who = c.get('artist') or ''; lib = '美国国会图书馆 · ' if 'loc.gov' in (c.get('page') or '') else ''; w(f'- `{k}`：{use}；{who or "伯克希尔年报原件"}；{lib}{c.get("license", "")}；{c.get("page") or "伯克希尔 2013 年年报第 114–117 页"}')
+    if k.startswith('nfm_'): tab.insert(0, (use, '伯克希尔 2013 年年报第 114–117 页 · 文件影像，注明出处'))
+    elif c.get('page'): tab.append((use, f'{who} · {lib}{c.get("license", "")}'))
 w('\n## 声音\n')
-w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），每章一条录完（段内不拼接），逐句 DTW 切句，对齐校验全部通过；拉平长文本音高漂移后，每分钟音高中位数首尾差 0.95 个半音；'
-  '多音字按读音替换后送合成：“同行”读 tóng háng（送“同航”），“这一行”“行业”同理；“车削”“铣削”“切削”按 xuē 送合成。')
-w('- 成片：竖版 1080×1920 与横版 1920×1080 两条，同一条旁白、配乐与时间线；横版按 1920×1080 原生渲染、逐镜头摆位（`ORIENT=h`）。成片不入库。')
-import score_cues as SC
-SC.CUES.clear(); SC.HITS.clear(); SC.plan()
-_hn = [('h3', '四十亿美元', '“40 亿美元”'), ('h4', '以色列和黎巴嫩', '“以色列和黎巴嫩……爆发战争”'), ('c1h', '七月五日', '“7 月 5 日交割”'),
-       ('c2i', '全球三大', '“全球三大”'), ('c3i', '百分之一百五十九', '“159%”'), ('c4i', '什么都挡不住', '“什么都挡不住伊斯卡”'),
-       ('c5d', '一百零二点五亿', '“约 102.5 亿”')]
-HITNAME = {round(SC.WT(i, w_), 3): lab for i, w_, lab in _hn}
-HITNAME.update({round(TL['chapters']['title'][0], 3): '片名', round(TL['logo'], 3): '片尾 logo'})
-HITNAME.update({round(TL['chapters'][c][0], 3): '第' + '一二三四五六七'[int(c[2]) - 1] + '章章节卡' for c in ('ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7')})
-HITNAME.update({round(SC.S('c1d'), 3): '“为什么是伯克希尔？”', round(SC.S('c2d'), 3): '“走向欧洲、亚洲和美洲”', round(SC.S('c3f'), 3): '“两样东西”',
-                round(SC.S('c3h'), 3): '“第一关，看最难的年份”', round(SC.S('c3l'), 3): '“几十年一点点攒起来”', round(SC.S('c4c'), 3): '“8 月 14 日停火”',
-                round(SC.S('c4f'), 3): '“一路扩张”'})
-used = sorted({c['name'] for c in SC.CUES})
-w('- 配乐（`src/score_cues.py`）：用高质量授权音乐按旁白剪辑、卡点。先做了开场到第一章约 100 秒的小样发给用户。曲目全部出自 **Kevin MacLeod（incompetech.com），授权 CC BY 4.0**（可商用，需署名；片尾已署名）：'
-  + '、'.join('《' + SC.TRACKS[n][0][:-4].replace(' v2', '') + '》' for n in used) + '。')
-w('  - 做法：每段把曲子的某一段放到时间线上（本期全部原速，没有变速）；曲子里的齐奏或段落进入正好落在关键词、章节卡和片尾 logo 上；重拍前留 0.42 秒真正的静默；'
-  '《Dreamy Flashback》作“来信主题”，在设问、引语卡“跃然纸上”、三人去世和全片收束句四处出现；《Despair and Triumph》的“绝望”段与“胜利”段分别放在 2008 年崩塌和“什么都挡不住伊斯卡”；'
-  '引语卡下面只留铺底；各段按 LUFS 匹配响度；同一首曲子的同一段不重复使用。')
-w('  - 自检：全片配乐按 2 秒窗口统计能量（`docs/配乐能量曲线.png`）；混音实测见下。')
-w('\n### 配乐分段表\n')
-w('| 时间线 | 曲目 | 曲中段落 | 变速 |'); w('|---|---|---|---|')
-for c in SC.CUES:
-    w(f"| {ts(c['Ta'])}–{ts(c['Tb'])} | {SC.TRACKS[c['name']][0][:-4]} | {c['ta']:.1f}–{c['tb']:.1f} s | {(c['rate'] - 1) * 100:+.1f}% |")
-w('\n### 卡点表（重拍与画面同帧）\n')
-w('| 时间 | 落点 |'); w('|---|---|')
-for h in sorted(set(SC.HITS)):
-    w(f'| {ts(h)} | {HITNAME.get(round(h, 3), "")} |')
-w('')
-w('- 混音（`src/audio_mix.py`）：旁白高通、轻压缩，保持干声（不加房间混响、不垫噪底，2026-12-12 起）；配乐保留自身起伏；闪避放在最后一步（说话时全频 −11 dB、人声频段再 −5 dB，逐句保底旁白高出配乐 ≥ 16 LU），配乐整体 −25.5 LUFS；重拍只在片名、章节转场、片尾 logo 的停顿处放开；线性增益到 −14 LUFS 并限峰（实测 −14.0 LUFS，峰值 −1.0 dBFS）。'
-  '旁白不模仿、不合成任何真实人物的声音。')
-open(os.path.join(ROOT, 'docs', 'SOURCES.md'), 'w').write('\n'.join(out) + '\n')
-print('docs/SOURCES.md', len(out), 'lines')
-
-
-# ------------------------------------------------------------------ docs/脚本.md：旁白全文（含时间戳与原声）
-o = []; w = o.append
-w(f'# {TITLE_}旁白脚本\n')
-w(f'片长 {ts(TL["total"])}。出处见 `docs/SOURCES.md`，核实过程与勘误见 `research/核实笔记.md`。旁白按章整录（docs/旁白一致性与自然衔接.md）。\n')
-CHE = {c[0]: c for c in CHAPTERS}
-cur = None
-w(f'\n## 开场（0:00.0）\n')
-for lid, ch, text, say, mood, src in LINES:
-    if ch != cur and ch in CHE and CHE[ch][1]:
-        c = CHE[ch]; en = c[2] if len(c) > 2 and isinstance(c[2], str) else ''
-        st = TL['chapters'].get(ch, [SEG[lid]['start']])[0]
-        w(f'\n## {c[1]}' + (f'  ·  {en}' if en else '') + f'（{ts(st)}）\n')
-    cur = ch
-    w(f'- `{ts(SEG[lid]["start"])}` {text}')
-    for sid, so in SOTS.items():
-        if so['after'] == lid: w(f'  - 🔊 原声（{so["srcname"]}）：“{so["en"]}”')
-w(f'\n## 片尾（{ts(TL["chapters"]["end"][0])}）\n')
-w('- 无旁白：下期预告的落版字化作粒子，汇聚成「巴芒价值」logo。')
-open(os.path.join(ROOT, 'docs', '脚本.md'), 'w').write('\n'.join(o) + '\n')
-print('docs/脚本.md', len(o), 'lines')
-
-
-# ------------------------------------------------------------------ 配乐能量曲线（制作宪章 三.3：自检要量化）
-import numpy as np, soundfile as sf
-import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-m, sr = sf.read(os.path.join(work, 'music', 'score_raw.wav')); m = m.mean(1) if m.ndim > 1 else m
-tt = np.arange(0, len(m) / sr - 2, 1.0)
-db = [20 * np.log10(np.sqrt(np.mean(m[int(t * sr):int((t + 2) * sr)] ** 2)) + 1e-6) for t in tt]
-fig, ax = plt.subplots(figsize=(14, 3.2), dpi=120)
-ax.plot(tt, db, color='#d9a441', lw=1.4)
-for h in sorted(set(SC.HITS)): ax.axvline(h, color='#c0392b', lw=0.8, alpha=0.6)
-for k, (a_, b_) in TL['chapters'].items():
-    ax.axvspan(a_, a_ + 0.01, color='#555'); ax.text(a_ + 1, max(db) + 1, k, fontsize=7, color='#333')
-ax.set_xlim(0, tt[-1]); ax.set_ylim(-45, max(db) + 4); ax.set_xlabel('s'); ax.set_ylabel('dB (2 s RMS)')
-ax.set_title('Music energy curve (red lines = hit points)')
-fig.tight_layout(); fig.savefig(os.path.join(ROOT, 'docs', '配乐能量曲线.png')); print('docs/配乐能量曲线.png')
+w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章整录，逐句子序列 DTW 切句，对齐与逐字核对通过；各章音高、频谱、响度统一到全片（`src/voice_match.py`，只过一遍处理）；填充音“嗯”等全文排查（`src/scan_filler.py`）。旁白保持干声，不加混响、不垫噪底，不模仿任何真实人物。')
+ti = list(dict.fromkeys(c['title'] for c in CU))
+w(f'- 配乐：Scott Buckley（www.scottbuckley.com.au），CC BY 4.0，可商用、可改编、需署名。共 {len(ti)} 首，全片 {len(CU)} 段：一章一首完整的曲子，用乐曲自己的开头和收尾；曲内只在小节线上转接，转接点两侧的和声、音色、力度相近；《Passage of Time》是主题动机：片名处轻轻出现一次，第七章回来，一条乐句不剪断地推到片尾，最后落在 logo 上。')
+w('- 配乐署名（发布到视频平台时，**必须写进视频简介**；不要把成片音轨登记到 Content ID 一类的音频指纹库）：\n')
+for x in ti: w(f'  - ‘{x}’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au')
+w('\n- 混音：旁白优先，说话时旁白平均比配乐高约 13.6 LU，逐句不低于 10.5 LU；句间、章节卡、重拍处配乐放开；尾声一条乐句推到片尾，logo 落在最后一次扬起上。整片 −14 LUFS，编码前过一遍限幅，防止 AAC 编码后削波。能量曲线见 `docs/配乐能量曲线.png`。')
+w('\n### 配乐分段\n\n| 时间 | 曲目 | 对位（片中 → 曲中） |\n|---|---|---|')
+for c in CU: w(f'| {ts(c["T0"])}–{ts(c["T1"])} | {c["title"]} | ' + '；'.join(f'{ts(a[0])} {a[2].lstrip("*")}' + (f'（曲中 {ts(a[1])}）' if a[1] else '') for a in c['anchors'] if a[2]) + ' |')
+def label(t):
+    for k, (a, b) in CH.items():
+        if abs(t - a) < .3: return {'title': '片名', 'end': '片尾'}.get(k) or (NAMES[k] + '（章节卡）' if k in NAMES else k)
+    if abs(t - TL['logo']) < .4: return '片尾 logo'
+    for l in LINES:
+        g = SEG[l[0]]
+        if g['start'] - .25 <= t <= g['start'] + g['dur'] + .1:
+            x = l[3] or l[2]; k = next((i for i, tt in g['ct'] if g['start'] + tt >= t - .06), 0); s = re.split('[，。？：；！]', x[k:])[0][:22]; return f'“{s}”'
+    return '句间停顿'
+w('\n### 卡点表（乐曲的段落点与小节重拍，对到章节卡、关键词和画面）\n\n| 时间 | 落点 |\n|---|---|')
+hits = {round(a[0], 2): a[2].lstrip('*') for c in CU for a in c['anchors'] if a[1] and a[2]}; hits.update({round(a[0], 2): label(a[0] + .06) for c in CU for a in c['snaps']})
+for t, x in sorted(hits.items()): w(f'| {ts(t)} | {x} |')
+w('\n## 版式审查\n\n`src/audit.py` 对竖版、横版各按每秒 8 次检查文字互压、停留时间、出界、压角标、闯字幕带、字号、线穿字，并每秒一次实测文字与底图的对比度；报告存在 `work/audit_v|h/report.txt`，两版均已清零。')
+shutil.copy(f'{work}/music/curve.png', 'docs/配乐能量曲线.png')
+open('docs/SOURCES.md', 'w').write('\n'.join(out) + '\n')
+tab = list(dict.fromkeys(tab))
+T = '| 图片内容 | 作者与授权 |\n|---|---|\n' + '\n'.join(f'| {a} | {b} |' for a, b in tab)
+art = re.sub(r'(## 配图与署名（发布时按此标注）\n\n).*?(\n\n---\n\n\*本文只讨论)', lambda m: m[1] + T + m[2], art, flags=re.S); open('公众号长文.md', 'w').write(art)
+print('SOURCES', len(out), '影片', len(films), 'Mixkit', len(mix), '有链接', len([k for k in mix if k in slug]), '沿用', len(rep), '照片', len(ims))
