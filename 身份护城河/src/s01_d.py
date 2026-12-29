@@ -2,9 +2,9 @@
 RED2 = (0.74, 0.14, 0.12)
 def notag(cv):
     """还没讲到贴标签：把礼盒标签上的「老陈」抹成空白"""
-    x0, y0, x1, y1 = P((470, 1095, 665, 1180), (0, 0, 0, 0)); r_ = cv[y0:y1, x0:x1]
+    x0, y0, x1, y1 = P((470, 1095, 665, 1180), (695, 792, 880, 888)); r_ = cv[y0:y1, x0:x1]
     if r_.size:
-        k = cv2.dilate((r_.mean(2) < np.median(r_.mean(2)) * .74).astype(np.float32), np.ones((17, 17)))[..., None]; w = 1 - k; g = lambda x: cv2.GaussianBlur(x.astype(np.float32), (0, 0), 22, borderType=cv2.BORDER_REPLICATE)
+        k = cv2.dilate((r_.mean(2) < np.median(r_.mean(2)) * P(.74, .52)).astype(np.float32), np.ones((17, 17)))[..., None]; w = 1 - k; g = lambda x: cv2.GaussianBlur(x.astype(np.float32), (0, 0), 22, borderType=cv2.BORDER_REPLICATE)
         f_ = g(r_ * w) / (g(np.repeat(w, 3, 2)) + 1e-4); k = cv2.GaussianBlur(k, (0, 0), 3.0)[..., None]; r_ *= 1 - k; r_ += f_ * k
 
 
@@ -26,7 +26,7 @@ def s_g1(cv, t, t0, t1):
         warm(cv, t); a = on(t, m3, .25); XS, yb = P([285, 795], [540, 1380]), P(830, 610); k1, k2 = pop(t, HIT['b80o'] - .05), pop(t, HIT['b168'] - .05); title(cv, '同样是十斤橙子', a * (1 - on(t, m5 - .25, .2)), WHITE, P(330, 190), P(74, 74)); q = on(t, md, .4)
         pile(cv, XS[0], yb, P(330, 400), a); gbox(cv, XS[1], yb, P(400, 440), on(t, m4 - .15)); [(label(cv, s, x, yb + P(80, 78), P(56, 58), WHITE, on(t, ts), 'sans_black'), num(cv, x, yb + P(190, 185), n, '元', k[1], P(110, 116), scale=k[0])) for s, x, n, k, ts in (('散装', XS[0], '80', k1, m3 + .2), ('礼盒', XS[1], '168', k2, m4))]
         b1, b2 = fade(t, m5, m6 - .02, .3, .2), on(t, m6); label(cv, '自己家吃，买散装', CX, P(330, 190), P(74, 74), TEAL, b1, 'sans_black'); label(cv, '走亲戚，买礼盒', CX, P(330, 190), P(74, 74), GOLD, b2, 'sans_black'); label(cv, '多花 88 元', CX, P(1190, 420), P(76, 80), GOLD, q, 'sans_black') if VERT else (label(cv, '多花 88 元', 960, 440, 66, GOLD, q, 'sans_black'), garrow(cv, (850, 520), (1070, 520), q, 1.0)); return
-    r3d(cv, t, 'gift', at=am(t, [(me, 0), (t1, 44)])); notag(cv); gsay(cv, t, me + .05, ['送礼，', '拿得出手'])
+    r3d(cv, t, 'gift', dy=P(-84, -30), at=am(t, [(me, 0), (t1, 44)])); notag(cv); gsay(cv, t, me + .05, ['送礼，', '拿得出手'])
 
 
 def s_g2(cv, t, t0, t1):
@@ -55,7 +55,7 @@ def s_g3(cv, t, t0, t1):
         a = on(t, m7, .2)
         if t < m8: shot(cv, t, 'phone_boy' if False else 'ph_woman', m7, m8); low(cv, t, m7 + .05, '发现有坏的，打个电话'); return
         shot(cv, t, 'parcel_woman', m8, m9); low(cv, t, m8 + .05, '他就送新的上门', col=GOLD); return
-    r3d(cv, t, 'gift', at=am(t, [(m9, 0), (HIT['lab_on'] - .1, 46), (HIT['lab_on'] + .8, 90), (t1, 178)])); gsay(cv, t, HIT['more20'] - .1, ['宁愿', '多花 20 元'], te=m10 - .02); gsay(cv, t, m10 + .05, ['送老陈的，', '错不了'])
+    r3d(cv, t, 'gift', dy=P(-84, -30), at=am(t, [(m9, 0), (HIT['lab_on'] - .1, 46), (HIT['lab_on'] + .8, 90), (t1, 178)])); gsay(cv, t, HIT['more20'] - .1, ['宁愿', '多花 20 元'], te=m10 - .02); gsay(cv, t, m10 + .05, ['送老陈的，', '错不了'])
 
 
 def s_g4(cv, t, t0, t1):
@@ -73,7 +73,7 @@ def s_g5(cv, t, t0, t1):
     m1, m2, m3 = M('g5', '盒子谁都', '客人愿意多付', '知道他的水果')
     if t < m1: warm(cv, t); shop(cv, t, on(t, t0, .25), walkers(t, [(t0 - 1.2, 760, 120, 5, '', 1.6, 1, 'g'), (t0 - .2, -760, -120, 2, '', 3.0, 0, 'g')])); label(cv, '店虽然小，道理一样', CX, P(360, 0) or 100, P(74, 40), WHITE, on(t, t0 + .2), 'sans_black') if VERT else None; return
     if t < m2: warm(cv, t); a = on(t, m1, .2); w = P(300, 380); [gbox(cv, x, y, w, on(t, m1 + .12 * i), dim=.25) for i, (x, y) in enumerate(P([(290, 640), (790, 640), (290, 1010), (790, 1010)], [(420, 620), (960, 620), (1500, 620)]))]; label(cv, '盒子，谁都买得到', CX, P(1180, 780), P(76, 80), WHITE, a, 'sans_black'); return
-    r3d(cv, t, 'gift', at=am(t, [(m2, 40), (m2 + 1.2, 92), (t1, 170)])); gsay(cv, t, HIT['trust'] - .1, ['多付的钱，', '买的是信得过'])
+    r3d(cv, t, 'gift', dy=P(-84, -30), at=am(t, [(m2, 40), (m2 + 1.2, 92), (t1, 170)])); gsay(cv, t, HIT['trust'] - .1, ['多付的钱，', '买的是信得过'])
 
 
 # ── 08 怎么丢 ──
