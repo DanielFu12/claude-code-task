@@ -15,7 +15,7 @@ ACCEPT=1 LCAP=4 WIN=25 CAP=2.5 python3 src/tts_single.py $WORK 2   # 整篇一�
 # 开头三分钟的音色偏移：先念 c1–m3 热身、再念 o1–p4，热身丢掉，只取 o1–p3 装回去（装过会自动跳过）
 [ -d $WORK/vo_open/orig ] || { python3 src/tts_open.py $WORK c1 m3 p4 0 0; python3 src/open_fit.py $WORK $WORK/vo_open/0_p0_s1 p3 1.0; python3 src/open_put.py $WORK; }
 # 后加的芒格一句：先念第三关全章热身，再念 p4–p7，只取 p6 装进去；后面整体顺延正好 12.5 秒（20 拍）。全新整篇合成时稿子里已有这句，不需要这一步
-# python3 src/tts_mid.py $WORK c1 c7 p6 0; python3 src/mid_put.py $WORK p6 0 1.05 .1 12.5 芒格说过 别人有的
+# python3 src/tts_mid.py $WORK c1 c7 p6 0; python3 src/mid_put.py $WORK p6 0 1.05 .1 12.5 芒格说过 别人有的; python3 src/mid_eq.py $WORK p6 0 p4 p5 p7
 python3 src/voice_qc_single.py $WORK   # 旁白一致性验收：60 秒窗音高、斜率、响度、谐噪比
 python3 src/cut_check.py $WORK   # 切句体检（只看波形，不靠时间戳）：每个交界不能切在字里、下一句开头不能有上一句的尾巴
 python3 src/tts.py usage || true   # 本期 TTS 实际消耗（work/tts_usage.tsv）
