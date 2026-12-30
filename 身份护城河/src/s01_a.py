@@ -177,7 +177,7 @@ def s_p5(cv, t, t0, t1):
 def s_p6(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('p6', '但是这种心理', '第一种是', '这是地位', '第二种是', '这是从众', '第三种是', '办一张', '花的钱不算')
     mg, mv, mw, ml = M('p6', '芒格说过', '别人有的', '人一跟', '这样的心理'); mb = WT('p6', '为别人的目光') - .15
-    if t < mg: cut(cv, t, [(t0, 'ld_fleet', {}), (m1, 'shibuya', {})], mg); low(cv, t, t0 + .3, '菠萝的时代，过去了', te=m1 - .02); low(cv, t, m1 + .05, '这种心理，一直都在'); return
+    if t < mg: cut(cv, t, [(t0, 'ld_fleet', {}), (m1, 'shibuya', dict(off=7.9))], mg); low(cv, t, t0 + .3, '菠萝的时代，过去了', te=m1 - .02); low(cv, t, m1 + .05, '这种心理，一直都在'); return
     if t < mv:                                  # 芒格：驱动这个世界的，不是贪婪，而是嫉妒
         shot(cv, t, 'munger', mg, mv, z=(1.0, 1.03)); X, Y = P(CX, 510), P(990, 380); VERT and _shade(cv, 60, Y - 90, 1020, Y + 290, .72 * on(t, mg + .2)); a = on(t, mg + .15); q1, q2 = on(t, WT('p6', '不是贪婪') - .1, .25), pop(t, HIT['envy6'] - .05)
         label(cv, '查理·芒格', X, P(284, 236), P(50, 52), GOLD, 0 if VERT else a, 'sans_black'); label(cv, '“The world is not driven by greed,', X, Y + P(150, 190), P(48, 52), (.84, .86, .90), a, 'corm_med'); label(cv, 'it’s driven by envy.”', X, Y + P(208, 252), P(48, 52), (.84, .86, .90), a, 'corm_med'); label(cv, '查理·芒格，2022 年 Daily Journal 股东会' if VERT else '2022 年，Daily Journal 股东会', X, Y + P(266, 322), 30, GOLD, a, 'sans_bold')
