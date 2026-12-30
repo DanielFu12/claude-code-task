@@ -14,6 +14,8 @@ for f in src/media_list.txt src/media_list2.txt; do python3 src/fetch_commons.py
 ACCEPT=1 LCAP=4 WIN=25 CAP=2.5 python3 src/tts_single.py $WORK 2   # 整篇一次合成（无接缝），一条一条合成、达标即停（最多 6 条）；时间戳不完整用 DTW 补，不重合成；残余漂移逐句 ≤2 半音修正；出干声试听 work/旁白试听.mp3（有缓存）
 # 开头三分钟的音色偏移：先念 c1–m3 热身、再念 o1–p4，热身丢掉，只取 o1–p3 装回去（装过会自动跳过）
 [ -d $WORK/vo_open/orig ] || { python3 src/tts_open.py $WORK c1 m3 p4 0 0; python3 src/open_fit.py $WORK $WORK/vo_open/0_p0_s1 p3 1.0; python3 src/open_put.py $WORK; }
+# 后加的芒格一句：先念第三关全章热身，再念 p4–p7，只取 p6 装进去；后面整体顺延正好 12.5 秒（20 拍）。全新整篇合成时稿子里已有这句，不需要这一步
+# python3 src/tts_mid.py $WORK c1 c7 p6 0; python3 src/mid_put.py $WORK p6 0 1.05 .1 12.5 芒格说过 别人有的
 python3 src/voice_qc_single.py $WORK   # 旁白一致性验收：60 秒窗音高、斜率、响度、谐噪比
 python3 src/cut_check.py $WORK   # 切句体检（只看波形，不靠时间戳）：每个交界不能切在字里、下一句开头不能有上一句的尾巴
 python3 src/tts.py usage || true   # 本期 TTS 实际消耗（work/tts_usage.tsv）
@@ -24,7 +26,7 @@ python3 src/head_back.py $WORK p7 p8 24.20 2 || true
 python3 src/respace.py $WORK q1 0-1:.30:.56 3-19:.84:3.34 21-33:3.58:5.52; python3 src/respace.py $WORK d2 0-2:.46:.84 3-9:.96:2.04   # 两句的逐字时间戳错位，按停顿重排
 python3 src/music.py $WORK
 python3 src/mix.py $WORK
-# 三维镜头（灯下的菠萝、餐桌、皮包、礼盒、关灯）（Blender Cycles，隔两到三帧真渲一帧 + 光流补帧，补坏的帧自动真渲，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）
+# 三维镜头（灯下的菠萝、餐桌、皮包、礼盒、两个人、关灯）（Blender Cycles，隔两到三帧真渲一帧 + 光流补帧，补坏的帧自动真渲，CPU 约 3 小时，有缓存）：先 pip install --target "$BPYLIB" bpy==5.3.1，再把 BPYLIB 指过去；必须在时间线和 hits.json 之后跑（动作时刻绑旁白）
 [ -n "${BPYLIB:-}" ] && SPP=5 PCT=80 THR=2 RUN=2 PYTHONPATH="$BPYLIB" bash src3d/render_all.sh | tee $WORK/r3.log || true
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 NF=$(python3 src/video.py $WORK nf); P=32; STEP=$(( (NF + P - 1) / P ))

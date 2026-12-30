@@ -177,6 +177,16 @@ def s_mood(v):
 
 
 @shot
+def s_envy(v):
+    """别人有的，自己没有：两个人并排坐，灯只照着左边那位和他面前的皮包；右边那位面前是空的，1.0–2.0 秒转身探过去看，3.2–4.0 秒又缩回来"""
+    room(v, moon=1.5, fill=0.8); X = 1.02 if v else 1.45; tabletop(9.0, 8.0, -3.2); b = bag(0.60 if v else 0.66); b.location = (-X - 0.26, -0.15, 0); b.rotation_euler = (0, 0, 0.14); L = Lamp(-X, spot=60, e=1000, key=110); G = [guest(x, 1.25, -0.52, 1.46, m) for x, m in ((-X + 0.30, 'pawn2'), (X, 'pawn2'))]
+    c = cam(v, ((0, -9.4, 2.15), (0, 0.4, 0.98), 77), ((0, -8.2, 1.95), (0, 0.4, 1.12), 50)); y0 = c.location.y; PTS['b'] = uv((-X, 0, 0.6)); PTS['e'] = uv((X, 0, 0.3))
+    def an(t):
+        q = ss(t, 1.0, 2.0) - 0.75 * ss(t, 3.2, 4.0); d = ss(t, 3.2, 4.1); G[1].rotation_euler = (0.05 * q + 0.16 * d, -0.30 * q, 0); G[1].location = (X - 0.10 * q, 1.25, -0.52 - 0.26 * d); G[0].rotation_euler = (-0.05 * ss(t, 0.3, 1.0), 0, 0); L.set(0.35 + 0.65 * ss(t, 0.1, 0.7)); b.rotation_euler = (0, 0, 0.14 + 0.05 * math.sin(t * .8)); c.location.y = y0 + 0.07 * t
+    return 0, 4.8, an
+
+
+@shot
 def s_final(v):
     """夜里的房间：窗外是城市灯火；一个人站在桌边，5.0 秒拉下灯绳，灯灭，月光还在"""
     s, R = room(v, moon=1.0); tabletop(5.0, 3.4, 0.5); dish(0.60); p = pineapple(0.88); p.location = (0, 0, 0.30); L = Lamp(cord=6); wall = flat('wall', (0.055, 0.06, 0.085), 0.9); r = np.random.default_rng(8)

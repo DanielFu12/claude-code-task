@@ -176,7 +176,15 @@ def s_p5(cv, t, t0, t1):
 
 def s_p6(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('p6', '但是这种心理', '第一种是', '这是地位', '第二种是', '这是从众', '第三种是', '办一张', '花的钱不算')
-    if t < m2: cut(cv, t, [(t0, 'ld_fleet', {}), (m1, 'shibuya', {})], m2); low(cv, t, t0 + .3, '菠萝的时代，过去了', te=m1 - .02); low(cv, t, m1 + .05, '这种心理，一直都在'); return
+    mg, mv, mw, ml = M('p6', '芒格说过', '别人有的', '人一跟', '这样的心理'); mb = WT('p6', '为别人的目光') - .15
+    if t < mg: cut(cv, t, [(t0, 'ld_fleet', {}), (m1, 'shibuya', {})], mg); low(cv, t, t0 + .3, '菠萝的时代，过去了', te=m1 - .02); low(cv, t, m1 + .05, '这种心理，一直都在'); return
+    if t < mv:                                  # 芒格：驱动这个世界的，不是贪婪，而是嫉妒
+        shot(cv, t, 'munger', mg, mv, z=(1.0, 1.03)); X, Y = P(CX, 510), P(990, 380); VERT and _shade(cv, 60, Y - 90, 1020, Y + 290, .72 * on(t, mg + .2)); a = on(t, mg + .15); q1, q2 = on(t, WT('p6', '不是贪婪') - .1, .25), pop(t, HIT['envy6'] - .05)
+        label(cv, '查理·芒格', X, P(284, 236), P(50, 52), GOLD, 0 if VERT else a, 'sans_black'); label(cv, '“The world is not driven by greed,', X, Y + P(150, 190), P(48, 52), (.84, .86, .90), a, 'corm_med'); label(cv, 'it’s driven by envy.”', X, Y + P(208, 252), P(48, 52), (.84, .86, .90), a, 'corm_med'); label(cv, '查理·芒格，2022 年 Daily Journal 股东会' if VERT else '2022 年，Daily Journal 股东会', X, Y + P(266, 322), 30, GOLD, a, 'sans_bold')
+        d = P(215, 215); g = q2[1]; big(cv, '贪婪', X - d, Y, P(140, 150), q1 * (1 - .55 * g), WHITE, glow=0); u = ease(lin(t, HIT['envy6'] - .35, HIT['envy6'] - .05)); u > .01 and _bar(cv, X - d - 160, Y - 4, X - d - 160 + 320 * u, 9, PINK, 1.0); big(cv, '嫉妒', X + d, Y, P(140, 150), g, GOLD, GOLDG, scale=q2[0]); return
+    if t < mw: r3d(cv, t, 'envy', at=am(t, [(mv - .1, 9), (mv + .55, 30), (mv + 1.25, 60), (mv + 1.6, 94), (mv + 2.4, 123), (mw, 138)]), dx=P(None, 0), dy=P(-84, 20)); (say3(cv, t, mv + .1, ['别人有', '自己没有']) if VERT else (big(cv, '别人有', 870, 640, 78, on(t, mv + .1), GOLD), big(cv, '自己没有', 1650, 640, 78, on(t, WT('p6', '自己没有') - .1), PINK))); return
+    if t < ml: shot(cv, t, 'dd_clap', mw, ml); low(cv, t, mw + .1, '一比较', te=mb - .02); low(cv, t, mb + .05, '就想花钱给别人看', col=GOLD); return
+    if t < m2: shot(cv, t, 'bj_walk', ml, m2); low(cv, t, ml + .1, '常见的，有三种'); return
     D = ((m2, m4, m3, 'dd_car', '显得更有钱、更有品位', '第一种', '地位', GOLD), (m4, m6, m5, 'queue1', '羡慕的人都在用', '第二种', '从众', SKY), (m6, t1, None, 'card_pay', '迈过一道门槛', '第三种', '门槛', TEAL)); i = 0 if t < m4 else 1 if t < m6 else 2; a0, e0, b0, k_, s1, s0, w_, c_ = D[i]
     if i == 2: cut(cv, t, [(m6, 'sams_sz', {}), (m7, 'card_pay', {}), (m8, 'sams_bj', {})], t1); low(cv, t, m6 + .1, '迈过一道门槛', '第三种', te=m7 - .02); low(cv, t, m7 + .02, '一张要交年费的会员卡', '第三种', te=m8 - .02); q = pop(t, m8); q[1] > .003 and (_shade(cv, NX - 40, NY - 90, NX + 360, NY + 90, .5 * q[1]), big(cv, '门槛', NX - 30, NY, P(150, 156), q[1], c_, anchor='l')); return
     shot(cv, t, k_, a0, e0, off=2.6 if k_ == 'dd_car' else None); low(cv, t, a0 + .1, s1, s0, te=b0 - .05); q = pop(t, b0 + .05); q[1] > .003 and (_shade(cv, NX - 40, NY - 90, NX + 360, NY + 90, .5 * q[1]), big(cv, w_, NX - 30, NY, P(150, 156), q[1], c_, anchor='l'))

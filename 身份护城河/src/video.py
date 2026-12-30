@@ -212,7 +212,7 @@ def frame_of(k, t, t0, off=None, loop=False):
 
 
 OVERRUN = []
-SPD = {}     # 个别老影片镜头太短，放慢一点
+SPD = {'dd_clap': 0.85}     # 个别老影片镜头太短，放慢一点
 Y0, Y1 = P(228, 0), P(1392, H)          # 竖版实拍画幅（接近 1:1 像素），上下羽化接虚化底
 _fy = np.arange(H, dtype=np.float32)
 FEATH = (np.clip((_fy - Y0) / 110, 0, 1) * np.clip((Y1 - _fy) / 110, 0, 1))[:, None, None] if VERT else None
