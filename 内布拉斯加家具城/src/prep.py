@@ -10,20 +10,31 @@ python3 src/prep.py ref …       # 不带参数则处理 edit.py 里的全部�
 import sys, os, json, re, glob, subprocess, concurrent.futures as cf
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-OUT = 'work_clips'; INFO = 'work/clips.json'; FORCE = os.environ.get('FORCE'); os.makedirs(OUT, exist_ok=True)
+OUT = 'work_clips'; INFO = 'work/clips.json'; FORCE = os.environ.get('FORCE'); os.makedirs(OUT, exist_ok=True); os.makedirs('/dev/shm/nfm/wc', exist_ok=True)
 META = json.load(open('assets/media/ia_clips.json'))
 SRC2 = 'work/src_dl/scout'
 END = {'colr@1127.9!': 1130.1, }      # 素材里叠化进下一镜头的地方，切点检测认不出，手工给出点
 PRE = {'aml2': 'crop=iw*.85:ih*.525:iw*.075:ih*.238,', 'aml': 'crop=iw*.94:ih*.555:iw*.03:ih*.205,', 'dday': 'crop=ih*4/3*.94:ih*.94:(iw-ih*4/3*.94)/2:ih*.03,', 'bulg': 'crop=ih*4/3*.94:ih*.94:(iw-ih*4/3*.94)/2:ih*.03,', 'fork': 'crop=iw*.96:ih*.96,'}
 # 直接从 archive.org 按时间点取一小段（页面都标明公有领域），不整部下载
+REM = '/dev/shm/nfm/rem'
 IA = 'https://archive.org/download/'
 REMOTE = dict(aml='American1958/American1958.mpeg', aml2='American1958_2/American1958_2.mpeg', carp='carpet_thats_miles_above/carpet_thats_miles_above.mpeg', allen='allen_carpet/allen_carpet.mpeg', dollar='dollar_store/dollar_store.mpeg',
     fork='gov.dol.osha.vt01760a/gov.dol.osha.vt01760a.mpeg', shopf='Shopping1957/Shopping1957.mpeg', subu='IntheSub1957/IntheSub1957.mpeg', immi='Immigrat1946/Immigrat1946.mpeg', midw1='MidwestH1952/MidwestH1952.mpeg', midw2='MidwestH1952_2/MidwestH1952_2.mpeg',
     colr='ColorHar1956/ColorHar1956.mpeg', once='OnceUpon1956/OnceUpon1956.mpeg', cons='Consumer1960/Consumer1960.mpeg', beef='BeefRing1960/BeefRing1960.mpeg', dday='NPC-15746/NPC-15746.mov', bulg='ARC-39153/ARC-39153.mov')
 MOD = {'fork'}; OLDN = set(REMOTE) - MOD
 AR43 = OLDN - {'dday', 'bulg'}     # 存成窄像素的 4:3 影片
+# 本期新找的影片：整部下载到 work/src_dl（公有领域 / CC0，出处见 ia_clips.json）
+NEW = {'aef', 'dawn1', 'dawn3', 'havei', 'merch2', 'qc2', 'torn', 'park', 'wood', 'court', 'aml3', 'blackm'}
+OLDN |= NEW; AR43 |= NEW - {'aef', 'park'}; NEWCOL = {'qc2', 'aml3'}
+PRE['aml3'] = PRE['aml']
+WC = '/dev/shm/nfm/wc'      # 新截的片段放内存盘，work_clips 里只留链接（磁盘不够）
+def put(tmp, o):
+    d = f'{WC}/{os.path.basename(o)}'; os.makedirs(WC, exist_ok=True)
+    import shutil; shutil.move(tmp, d)
+    if os.path.lexists(o): os.remove(o)
+    os.symlink(d, o)
 def old(n): return n in OLDN
-COL = {'aml', 'aml2', 'carp', 'allen', 'dollar', 'shopf', 'subu', 'midw1', 'midw2', 'colr', 'once', 'beef'}   # 老彩色片：去偏色；其余老影片转黑白
+COL = NEWCOL | {'aml', 'aml2', 'carp', 'allen', 'dollar', 'shopf', 'subu', 'midw1', 'midw2', 'colr', 'once', 'beef'}   # 老彩色片：去偏色；其余老影片转黑白
 def src_of(n):
     f = [x for d in ('work/src_dl', SRC2) for x in glob.glob(f'{d}/{n}.*') if not x.endswith('.part')]; return f[0]
 _sz = {}
@@ -43,7 +54,7 @@ def size_len(n):
     return _sz[n]
 def remote(n, t, nd):
     """取 [t-前段, t+后段] 存成本地小段；返回 文件、小段起点在原片里的秒数"""
-    os.makedirs('work/rem', exist_ok=True); a = max(t - nd - 2, 0); f = f'work/rem/{n}_{t:g}_{nd:.0f}.mkv'; b = t + nd + 3; g = f + '.part.mkv'
+    os.makedirs(REM, exist_ok=True); a = max(t - nd - 2, 0); f = f'{REM}/{n}_{t:g}_{nd:.0f}.mkv'; b = t + nd + 3; g = f + '.part.mkv'
     if os.path.exists(f) and os.path.getsize(f) > 9000: return f, a
     enc = ['-an', '-vf', 'bwdif=deint=interlaced', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '9', g]
     if REMOTE[n].endswith('.mpeg'):                                                       # MPEG-PS 没有索引：按码率换算字节位置，只下这一段，再用自带的时间戳对准
@@ -96,15 +107,15 @@ def one(ref):
         x264 = ['-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p']
         if src == 'sot_blumkins':                                            # 1994 年股东会录像里这句点名的原画面，与原声同一入出点
             q = json.load(open('work/sot/sot.json'))['blumkins']
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{q['src_in'] - 480:.3f}", '-i', 'work/src_dl/agm1994_480.mp4', '-t', f"{q['len'] + .6:.3f}", '-vf', 'fps=30,crop=1530:610:195:170'] + x264 + [o], check=True); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f"{q['src_in'] - 480:.3f}", '-i', 'work/src_dl/agm1994_480.mp4', '-t', f"{q['len'] + .6:.3f}", '-vf', 'fps=30,crop=1530:610:195:170'] + x264 + [WC + '/' + k + '.p.mp4'], check=True); put(WC + '/' + k + '.p.mp4', o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=True)
         if src.startswith('r:') and '/work_clips/' in src and t == 0:         # 往期截好的镜头：只做链接，不重复占盘
             if os.path.lexists(o): os.remove(o)
-            os.symlink('../../' + src[2:], o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=True)
+            os.symlink(os.path.realpath('../' + src[2:]), o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=True)
         if src.startswith('r:'):
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-ss', str(t), '-i', '../' + src[2:], '-t', str(nd), '-vf', "fps=30,scale='min(1920,iw)':-2"] + x264 + [o + '.p.mp4'], check=True); os.replace(o + '.p.mp4', o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=False)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-ss', str(t), '-i', '../' + src[2:], '-t', str(nd), '-vf', "fps=30,scale='min(1920,iw)':-2"] + x264 + [WC + '/' + k + '.p.mp4'], check=True); put(WC + '/' + k + '.p.mp4', o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=False)
         if re.match(r'm\d+$', src):
             f = f'work/mx/c{src[1:]}.mp4'; D = probe(f)[2]; t = max(0, min(t, D - nd - .05))
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-ss', f'{t:.3f}', '-i', f, '-t', str(nd), '-vf', "fps=30,scale='min(1920,iw)':-2"] + x264 + [o + '.p.mp4'], check=True); os.replace(o + '.p.mp4', o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=nd > D)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-ss', f'{t:.3f}', '-i', f, '-t', str(nd), '-vf', "fps=30,scale='min(1920,iw)':-2"] + x264 + [WC + '/' + k + '.p.mp4'], check=True); put(WC + '/' + k + '.p.mp4', o); w, h, d = probe(o); return ref, dict(key=k, w=w, h=h, dur=round(d, 2), src=src, full=nd > D)
         off = 0; t0 = t
         if src in REMOTE: f, off = remote(src, t, nd); t = t - off
         else: f = src_of(src)
@@ -127,7 +138,7 @@ def one(ref):
             y0, y1 = (ys[0] / 120, (ys[-1] + 1) / 120) if len(ys) > 80 else (0, 1); x0, x1 = (xs[0] / 160, (xs[-1] + 1) / 160) if len(xs) > 110 else (0, 1); y0, x0, y1, x1 = min(y0, .12), min(x0, .10), max(y1, .88), max(x1, .90); e = .014
             cr = f'crop=iw*{x1 - x0 - 2 * e:.4f}:ih*{y1 - y0 - 2 * e:.4f}:iw*{x0 + e:.4f}:ih*{y0 + e:.4f},'
         vf = f"{dei}{asp}{pre}{cr}fps=30,scale='min(1920,iw)':-2:flags=lanczos,crop=trunc(iw/2)*2:trunc(ih/2)*2{gr}"
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-ss', f'{s0 + a0 / 30:.3f}', '-i', f, '-t', f'{(b0 - a0) / 30:.3f}', '-vf', vf] + x264 + [o + '.p.mp4'], check=True); os.replace(o + '.p.mp4', o)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-threads', '2', '-ss', f'{s0 + a0 / 30:.3f}', '-i', f, '-t', f'{(b0 - a0) / 30:.3f}', '-vf', vf] + x264 + [WC + '/' + k + '.p.mp4'], check=True); put(WC + '/' + k + '.p.mp4', o)
         w, h, d = probe(o)
         if src in REMOTE and not os.environ.get('KEEP'): os.remove(f)          # 截好就删中间件，省磁盘
         if d < .8: raise ValueError(f'只切出 {d:.2f} 秒：! 入点落在镜头切换之前')

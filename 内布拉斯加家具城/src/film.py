@@ -5,7 +5,7 @@ from ov import *
 from kit import _SAY, _sprite
 import scenes
 from edit import cut_list
-from prep import META
+from prep import META, OLDN
 from script import LINES
 from brand import Hud, GOLD_STOPS
 NFRAMES = NF
@@ -15,11 +15,9 @@ TXT = {l[0]: l[2] for l in LINES}
 # ---------------------------------------------------------------- 镜头排程
 SH = []
 for a, b, r, o in cut_list():
-    if o['id'].startswith('@sot'): q = SEG[o['id'][1:]]; o['sync'] = q['start'] - q.get('lead', 0)
-    if r.startswith('i:article'): r = 'i:article1951' if r == 'i:article' else r; o.setdefault('zz', (1.0, 1.05) if r == 'i:article1951' else (1.0, 1.0)); o['paper'] = 1
     SH.append((a, b, r, o))
 for _a, _b in zip(SH, SH[1:]):                                                           # 人像不和别的画面叠在一起：先暗后亮
-    if any(re.search(r'^i:.*(munger|buffett|abel|agm15)', x[2]) for x in (_a, _b)): _b[3].setdefault('dip', 1)
+    if any(re.search(r'^i:.*(munger|buffett|abel|eitan|stef|sign_|doc_|nfm_prop)', x[2]) for x in (_a, _b)): _b[3].setdefault('dip', 1)
 def soft(k):
     """第 k 个切点：任一侧是压暗 / 静照 / 换章 → 叠化，否则硬切"""
     if k <= 0: return 0
@@ -33,7 +31,6 @@ def shot(k, i):
         a, b, r, o = SH[k]; LIVE[k] = Shot(a, b, r, o)
         for j in [j for j in LIVE if j < k - 1 or j > k + 1]: LIVE.pop(j).close()
     f = LIVE[k].frame(i); o = SH[k][3]; d = o.get('d', 0)
-    if o.get('paper'): f = (f * np.array([.93, .88, .78], np.float32)).astype(np.uint8)
     return cv2.addWeighted(f, 1 - d, np.full_like(f, BG), d, 0) if d else f
 STARTS = [s[0] for s in SH]
 def mix(a, b, u, dip):
@@ -47,21 +44,20 @@ def backdrop(im, i):
     im[:PIC_H] = f
 
 # ---------------------------------------------------------------- 影像署名（年代 / 照片说明），相同的相邻镜头合并
-CAP = {'GEICO/agm15': '巴菲特与盖茨，伯克希尔股东会，2015 年', 'GEICO/costco': 'Costco 卖场，2008 年', 'GEICO/geico_hq2': 'GEICO 总部，2014 年摄', 'c_bh2025': '伯克希尔股东会，2025 年', 'c_costco_ext': 'Costco 门店，2021 年', 'c_costco_int': 'Costco 卖场，2008 年', 'c_costco_int2': 'Costco 卖场，2016 年', 'c_kiewit': '伯克希尔总部所在的大楼，奥马哈',
-       'c_nfm_kc': '内布拉斯加家具城堪萨斯城店，2021 年', 'c_nfm_tent': '股东会期间，奥马哈家具城的大帐篷，2008 年', 'c_nfm_tent2': '股东会期间，奥马哈家具城的大帐篷，2008 年', 'c_omaha_harrah': '奥马哈，2026 年', 'c_sees_hq': '喜诗糖果，2008 年', 'c_west_omaha': '奥马哈西区，2012 年', 'loc_boston_sky': '波士顿，2019 年', 'loc_brandeis': '奥马哈的布兰代斯百货，1938 年',
-       'loc_dallas': '达拉斯，2012 年', 'loc_desmoines': '得梅因，1980 年代', 'loc_houston': '休斯敦，2014 年', 'loc_ks_speedway': '堪萨斯城西郊，2021 年', 'loc_loans': '奥马哈道格拉斯街，1938 年', 'loc_omaha_a': '奥马哈，1938 年', 'loc_omaha_d': '奥马哈，1938 年', 'loc_omaha_e': '奥马哈，1938 年', 'loc_omaha_signs': '奥马哈老城，2021 年', 'loc_ru1': '俄罗斯帝国的村庄，1909 年', 'loc_ru2': '俄罗斯帝国的村庄，1909 年', 'loc_ru3': '俄罗斯帝国的村庄，1905—1915 年间',
-       'loc_sa_furn': '得州圣安东尼奥的一家二手家具店，1939 年', 'loc_slc': '盐湖城，2022 年', '怡安/buffett10_h': '巴菲特，2010 年', '伯克希尔/buffett10n_v': '巴菲特，2010 年', 'GEICO/buffett15_h': '巴菲特，2015 年', '伯克希尔/buffett15n_v': '巴菲特，2015 年', 'GEICO/buffettku_h': '巴菲特，2005 年', '怡安/buffettkun_v': '巴菲特，2005 年', 'GEICO/munger_h': '芒格，2010 年', '伯克希尔/mungern_v': '芒格，2010 年'}
-VC = {'carp': '资料影像，地毯宣传片', 'allen': '资料影像，地毯店电视广告', 'dollar': '资料影像，美国杂货店', 'fork': '资料影像，2003 年', 'dday': '诺曼底，1944 年 6 月', 'bulg': '突出部战役，1944 年 12 月', 'immi': '资料影像，1946 年教育片'}
-VR = {'omaha_fly': '奥马哈，航拍 · MB Baltijos Rinkodara（CC BY 3.0）', 'office50': '资料影像，1950 年代', 'lifeins': '资料影像，1940 年代', 'bf_nyc': '纽约', 'bank47': '资料影像，1940 年代', 'tele46': '资料影像，1940 年代', 'money47': '资料影像，1940 年代', 'thrift': '资料影像，二十世纪中叶的美国', 'choc': '资料影像：美国一家巧克力工厂', 'kid21': '', 'selling': '资料影像，1950 年代', 'bigtrain': '资料影像，1950 年代', 'dc40': '资料影像，1940 年代的华盛顿'}
+CR = json.load(open('assets/media/credits.json')); Y = lambda k: (re.search(r'(?:19|20)\d\d', str(CR[k].get('date') or '')) or [''])[0]
+CAP = {'nfm_prop_h': '收购提议书，1983 年', 'nfm_prop_v': '收购提议书，1983 年', 'c_kiewit': '伯克希尔总部所在的大楼，奥马哈', 'c_i_iscar_mach': '伊斯卡特芬厂区，2011 年', 'c_i_tef_snow': '特芬工业区入口，2013 年冬', 'sign_h': '伊斯卡特芬厂区，2011 年', 'sign_v': '伊斯卡特芬厂区，2011 年', 'steflob_h': '斯特夫·韦特海默在特芬，2011 年', 'steflob_v': '斯特夫·韦特海默在特芬，2011 年', 'stefl_h': '斯特夫在特芬的老车床前，2011 年', 'stefl_v': '斯特夫在特芬的老车床前，2011 年', 'c_i_iscar_show': '伊斯卡特芬厂区，2011 年', 'c_i_iscar_insp': '在伊斯卡看刀具，2011 年', 'c_i_iscar_hand': '在伊斯卡看刀具，2011 年', 'c_i_tef_shop': '特芬的机加工车间，2011 年', 'c_i_tef_cnc': '特芬的机加工车间，2011 年', 'c_i_tef_cnc2': '特芬的机加工车间，2011 年', 'c_i_tef_lathe': '斯特夫在特芬的老车床前，2011 年', 'c_i_tef_lathe2': '斯特夫在特芬的老车床前，2011 年', 'c_i_tef_view': '斯特夫·韦特海默在特芬，2011 年', 'tefview_v': '斯特夫·韦特海默在特芬，2011 年', 'c_i_tef_lobby': '斯特夫·韦特海默在特芬，2011 年', 'c_i_tef_park': '特芬工业园', 'c_i_tef_park2': '特芬工业园里的露天博物馆', 'c_i_tef_museum': '特芬工业园里的露天博物馆',
+       'c_g_kippenheim': '基彭海姆的犹太会堂旧址，2021 年', 'c_g_haifa1930': '英国统治时期的海法港，1937 年', 'c_g_nahariya62': '纳哈里亚地图，1962 年', 'c_g_galilee': '上加利利的山丘，2016 年', 'c_g_kfarvradim': '特芬旁的克法尔弗拉迪姆，2026 年', 'c_g_daegu': '韩国大邱', 'c_g_taegutec': '特固克的大邱工厂，2015 年', 'c_g_dalian': '大连，2009 年', 'c_g_dalian2': '大连，2003 年', 'c_g_dalian_port': '大连港', 'c_g_tungaloy': '泰珂洛总部，福岛县磐城市，2011 年 12 月', 'c_g_iwaki_ts': '海啸过后的磐城，2011 年', 'c_g_iwaki_ts2': '海啸过后的磐城，2011 年', 'c_g_iwaki_ts3': '海啸过后的磐城，2011 年', 'c_g_omaha_snow': '冬天的奥马哈，2021 年',
+       'c_w_haifa_last': '遭火箭弹袭击的海法，2006 年 8 月', 'c_w_haifa_car': '海法，2006 年 7 月', 'c_w_ks_bldg': '基里亚特·谢莫纳，2006 年 8 月', 'c_w_ks_hole': '基里亚特·谢莫纳，2006 年 8 月', 'c_w_ks_after': '基里亚特·谢莫纳，2006 年 8 月', 'c_w_kv_house': '特芬旁的克法尔弗拉迪姆，2006 年 7 月', 'c_t_wolf_cn': '中国产的黑钨矿', 'c_t_wolf_hunan': '黑钨矿，中国湖南', 'c_t_tungsten': '金属钨', 'c_t_makino': '机床切削钛合金', 'c_f_lehman': '雷曼兄弟总部，纽约，2008 年 9 月 15 日', 'c_f_lehman_ts': '雷曼兄弟大楼，纽约', 'c_a321_fal': '空客 A321 总装线，2013 年', 'c_omaha_harrah': '奥马哈，2026 年', 'c_bh2025': '伯克希尔股东会，2025 年', 'c_bh2025_stage': '伯克希尔股东会，2025 年', 'c_bnsf_bridge': 'BNSF 列车，亚利桑那州，2016 年', 'c_nfm_kc': '内布拉斯加家具城堪萨斯城店，2021 年',
+       '精密铸件/c_gatwick': '疫情中的盖特威克机场，2020 年', '精密铸件/c_klm_parked': '停飞的客机，2020 年', '怡安/aon_skyline': '芝加哥', '怡安/buffett10_h': '巴菲特，2010 年', '伯克希尔/buffett10n_v': '巴菲特，2010 年', 'GEICO/buffett15_h': '巴菲特，2015 年', '伯克希尔/buffett15n_v': '巴菲特，2015 年', 'GEICO/buffettku_h': '巴菲特，2005 年', '怡安/buffettkun_v': '巴菲特，2005 年', 'GEICO/munger_h': '芒格，2010 年', '伯克希尔/mungern_v': '芒格，2010 年', 'eitan_h': '埃坦·韦特海默，2001 年', 'eitan_v': '埃坦·韦特海默，2001 年', 'stef_h': '斯特夫·韦特海默，1977 年', 'stef_v': '斯特夫·韦特海默，1977 年', 'stefk_h': '斯特夫·韦特海默，约 1977 年', 'stefk_v': '斯特夫·韦特海默，约 1977 年'}
+VC = {'labor': '资料影像，1950 年代的以色列', 'pal41': '资料影像，巴勒斯坦，1941 年', 'levy': '资料影像，巴勒斯坦，1933 年', 'ngf1': '资料影像，美国海军炮厂，1943 年', 'ngf2': '资料影像，美国海军炮厂，1943 年', 'steelh': '资料影像，早期的硬质合金刀具影片', 'imtex1': '印度的一场机床展，2025 年', 'nicer': 'NASA 的机加工车间', 'kunsan': '美国空军的机加工车间', 'cnc': 'EGU-Metall（CC BY-SA 3.0）', 'syil1': 'Naomi Wu（CC BY-SA 4.0）', 'vise': 'Naomi Wu（CC BY-SA 4.0）', 'nlathe': 'Naomi Wu（CC BY-SA 4.0）'}
+VR = {'omaha_fly': '奥马哈，航拍 · MB Baltijos Rinkodara（CC BY 3.0）', 'office50': '资料影像，1950 年代', 'bank47': '资料影像，1940 年代', 'post56': '资料影像，1950 年代', 'nyse62': '资料影像，纽约证券交易所，1960 年代', 'fair33': '资料影像，1930 年代', 'once': '资料影像，1950 年代', 'voa_detroit': '底特律的废弃厂房', 'voa_argonne': '美国阿贡国家实验室', 'carp': '资料影像，1950 年代', 'dollar': '资料影像', 'shopf': '资料影像，1950 年代', 'aml': '资料影像，1950 年代', 'dl_24': '资料影像，美国油田'}
 def cap(r):
-    if r.startswith('i:'): return '' if r.startswith('i:doc_') else CAP[r[2:]] if r[2:] in CAP else ''
-    if r.startswith('sot_'): return ''
+    if r.startswith('i:'): return CAP.get(r[2:], '')
+    if r.startswith('b3_'): return '三维示意动画'
     n = r.split('@')[0]; y = str(META.get(n, {}).get('year') or '')
-    if r in VC or n in VC: return VC.get(r, VC.get(n))
-    if r.startswith('r:'):
-        k = r.split('/')[-1]; return next((v for q, v in VR.items() if k.startswith(q)), '')
+    if n in VC: return VC[n]
+    if r.startswith('r:'): k = r.split('/')[-1]; return next((v for q, v in VR.items() if k.startswith(q)), '')
     return f'资料影像，{y[:3]}0 年代' if y[:2] == '19' else ''
-    return ''
 CAPS = []
 for a, b, r, o in SH:
     s = '' if (o.get('bl') or o.get('d', 0) > .4) and not r.startswith('i:') else cap(r)
@@ -96,8 +92,7 @@ for g in TL['segs']:
     en = st[1:] + [E(i)]
     for j, (x, u, v) in enumerate(zip(tc, st, en)):
         last = j == len(tc) - 1; SUBS.append((u - (.05 if j == 0 else 0), v + (.22 if last else 0), x))
-BR = ['法官还从她那儿|买走了 1400 美元的地毯', '投资人尼克·斯利普|后来给这种打法起了个名字', '95 岁的 B 太太|为了地毯部怎么装修、怎么经营', '过去三年 店里其他部门的|销售涨了 24%',
-      'NFM 在奥马哈、得梅因、堪萨斯城|和达拉斯四个地区都有零售园区', '伯克希尔旗下家居零售的|收入降了 6.4%', 'B 太太把隔壁的|大楼和土地卖给了家具城']     # 竖版要分两行的字幕，不把词拆开
+BR = ['在这之前 巴菲特|买过一些外国公司的股票', '可是 直接控股收购|一家总部在美国以外的企业', '七年以后 创始家族|把剩下的两成也卖给了伯克希尔', '用金属钴 把极细的|碳化钨颗粒粘结在一起', '取自“以色列”和“硬质合金”|两个英文词的开头', '换刀片就像|给吉列剃须刀换刀片一样容易', '他把这看成伊斯卡|第一件真正拿得出手的新产品', '斯特夫在加利利山区的特芬|办起一座工业园', '执掌伊斯卡的|雅各布·哈帕兹给客户算过', '这样做 头一年就能|把生产成本降低百分之十五到二十', '第二年 伊斯卡的利润|增长了百分之一百五十九', '11 月 埃坦、哈帕兹和|财务负责人丹尼·戈德曼来到奥马哈', '伯克希尔从来没有买下过|总部在美国以外的企业', '巴菲特得先把税务和|司法管辖上的问题弄明白', '被巴菲特列为|伯克希尔在保险以外最大的五家公司']     # 竖版要分两行的字幕，不把词拆开
 BR = {x.replace('|', ''): x.split('|') for x in BR}
 def subtitles(cv, t):
     cv.tag = 'sub'
@@ -108,9 +103,7 @@ def subtitles(cv, t):
             break
 
 # ---------------------------------------------------------------- 原声
-SOT = {'sot_good': ('巴菲特原声，CNBC 专访，2026 年 7 月 15 日', [('“The important thing is to buy a good business', '重要的是，买一门好生意，'), ('and to buy it on the right terms and they get the right person to run it.”', '价钱要合适，还要找对经营它的人。')]),
-       'sot_blumkins': ('巴菲特原声，伯克希尔 1994 年股东会', [('“First of all, from the Nebraska Furniture Mart …', '首先，是内布拉斯加家具城的……'), ('Louie, Ron and Irv Blumkin.', '路易、罗恩和欧文·布鲁姆金。'), ('I’m not sure who’s here, but would you stand, please, any of the Blumkins that are present?”', '不知道谁来了。布鲁姆金家到场的，请站起来一下好吗？')]),
-       'sot_attacks': ('巴菲特原声，CNBC 专访，2026 年 7 月 15 日', [('“If you have a wonderful business,', '如果你有一门了不起的生意，'), ('you are going to be subject to attacks.', '就一定会遭到攻击。'), ('So it’s not a question of whether it was wonderful yesterday.', '所以问题不在于它昨天好不好，'), ('The question is how long is it going to be wonderful?”', '而在于它还能好多久。')])}
+SOT = {}
 def sot(cv, t):
     for i, (lab, L) in SOT.items():
         g = SEG[i]; a0, a1 = g['start'] - .3, E(i) + .15
@@ -128,8 +121,8 @@ def sot(cv, t):
             for s in wrap_zh(zh, 'sans_bold', zz, w): cv.text(s, x, y, zz, 'sans_bold', WHITE, a, 'l', stroke=2); y += zz * 1.36
 
 # ---------------------------------------------------------------- 章名、片名、片尾
-CHN = ['五百美元', '学不来的低成本', '好价钱', '开到隔壁', '越开越大', '还能好多久', '带走什么']
-CHS = ['五百美元', '低成本', '好价钱', '开到隔壁', '越开越大', '好多久', '带走什么']; NUM = '一二三四五六七'; NC = len(CHN)
+CHN = ['切钢的刀片', '从厨房到工业园', '客户买的是什么', '护城河', '一封来信', '战火与危机', '这笔账', '带走什么']
+CHS = ['切钢的刀片', '工业园', '买的是什么', '护城河', '一封来信', '战火与危机', '这笔账', '带走什么']; NUM = '一二三四五六七八'; NC = len(CHN)
 
 def chapter(cv, t):
     cv.tag = 'chap'
@@ -137,12 +130,12 @@ def chapter(cv, t):
         a = CH[f'ch{j + 1}'][0]; b = a + 2.05
         if a - .1 < t < b + .15:
             k = on(t, a, .6); q = env(t, a - .1, b + .15, .3, .3); cx, y = W / 2, HV(800, 500); z = fit(s, 'serif_black', HV(100, 118), HV(940, 1500)); w = tw(s, 'serif_black', z)
-            cv.text(s, cx, y + 14 * (1 - k), z, 'serif_black', CREAM, q * k); cv.box(cx - w / 2 * k, y + z * .95, cx + w / 2 * k, y + z * .95 + 4, GOLD, q); cv.text('第' + '一二三四五六七'[j] + '章', cx, y - z * 1.15, HV(42, 42), 'sans_med', GOLD2, q * k, tr=.3)
+            cv.text(s, cx, y + 14 * (1 - k), z, 'serif_black', CREAM, q * k); cv.box(cx - w / 2 * k, y + z * .95, cx + w / 2 * k, y + z * .95 + 4, GOLD, q); cv.text('第' + NUM[j] + '章', cx, y - z * 1.15, HV(42, 42), 'sans_med', GOLD2, q * k, tr=.3)
 def title(cv, t):
     a, b = CH['title']
     if not a - .1 < t < b + .1: return
-    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.42 * q); cx, y = W / 2, HV(720, 460); k = on(t, a, .5); z = HV(196, 170)
-    [cv.text(s, cx, y + HV((j - 1) * 236, 0), z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03) for j, s in enumerate(HV(('一张支票', '换一句话'), ('一张支票，换一句话',)))]; w = HV(330, 460) * on(t, a + .25, .6); cv.box(cx - w, y + z * .72, cx + w, y + z * .72 + 4, GOLD, q); cv.text('巴菲特与内布拉斯加家具城', cx, y + z * .72 + HV(90, 84), HV(66, 70), 'serif_semi', CREAM, q * on(t, a + .35, .5))
+    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.10 * q); cx, y = W / 2, HV(1190, 762); k = on(t, a, .5); z = HV(196, 170)
+    [cv.text(s, cx, y + HV((j - 1) * 236, 0), z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03) for j, s in enumerate(HV(('切钢的', '小刀片'), ('切钢的小刀片',)))]; w = HV(330, 460) * on(t, a + .25, .6); cv.box(cx - w, y + z * .72, cx + w, y + z * .72 + 4, GOLD, q); cv.text('巴菲特与伊斯卡', cx, y + z * .72 + HV(90, 84), HV(66, 70), 'serif_semi', CREAM, q * on(t, a + .35, .5))
 NX0, NX1, NY = HV((50, 1030, 196), (60, 1500, 44)); NG = HV(9, 12); NZ = HV(30, 26); NT0, NT1 = CH['ch1'][0] + .3, S('p1') - .1
 _cw = [max(tw(CHN[j], 'sans_bold', NZ) + 14, 150) for j in range(NC)]
 def nav(cv, t):
@@ -187,7 +180,7 @@ def gold_line(cv, s, x, y, sz, a, ts):
         xs = np.arange(m.shape[1])[None] + np.arange(m.shape[0])[:, None] * .6; col = np.clip(col + np.exp(-((xs - (-60 + eio(u) * (m.shape[1] + 120))) / 30) ** 2)[..., None] * 150, 0, 255)
     cv.paint(x - tw(s, 'serif_semi', sz, .04) / 2 - p, y + sz * .36 - base, m, col, a)
 # 正片中途的关注条：一句话说完时浮出，避开引语卡、图表、章节卡；最后一次多带一行品牌语
-FOLLOWS = [E(k) for k in ('c1h', 'c2v', 'c4c', 'c6e')]; _lg = None
+FOLLOWS = [E(k) for k in ('a4', 'c8', 'f7', 'i2')]; _lg = None
 def follow_pill(cv, t):
     global _lg
     for j, t0 in enumerate(FOLLOWS):
@@ -206,7 +199,7 @@ if not HZ: HUD.y0 += 58
 # ---------------------------------------------------------------- 合成
 OVS = sorted(scenes.OV, key=lambda o: o['t0'])
 for o in OVS:                                        # 文件原页的标亮和引语只属于那一页：切镜头前退完，不浮到下一个画面上
-    if o['name'] in ('文件', '引语'): o['t1'] = min([o['t1']] + [b for a, b, r, _ in SH if (o['name'] == '引语' or r.startswith('i:doc_')) and a - .2 < o['t0'] < b]); o['fo'] = .2
+    if o['name'] in ('文件', '引语'): o['t1'] = min([o['t1']] + [b for a, b, r, _ in SH if (o['name'] == '引语' or r.startswith('i:doc_') or r.startswith('i:nfm_')) and a - .2 < o['t0'] < b]); o['fo'] = .2
 SCR = {'low': (.86, .0), 'mid': (.92, .22), 'full': (.80, .44), 'left': (.97, .22), 'doc': (0, 0)}
 def compose(cv, t):
     end = t >= CH['end'][0] + 1.7

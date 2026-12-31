@@ -189,6 +189,7 @@ class Shot:
         self.img = ref[2:] if ref.startswith('i:') else None
         if not self.img:
             c = key_of(ref); self.c = c
+            if c is None and ref.startswith('b3_') and os.environ.get('DRAFT'): self.img = 'c_t_ins4'; return      # 三维动画还没渲完时的占位
             b = BORDER.get(c['key'], [0, 0, 0, 0]); self.bx = b
             need = t1 - t0 + .5; self.o0 = o.get('o0', 0.0); av = c['dur'] - self.o0 - .05
             self.sp = 1.0 if 'sync' in o else o.get('sp', 1.0) if need * o.get('sp', 1.0) <= av else max(av / need, .3)
