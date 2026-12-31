@@ -4,7 +4,7 @@
 “必改”一类不清零就返回 1。"""
 import re, sys
 
-BAN = ['过两关', '第一关', '第二关', '是不是真的', '本片', '综上', '赋能', '底层逻辑', '鼓声', '给了我们一句话', '有她这句话', '有她一句话']
+BAN = ['过两关', '第一关', '第二关', '是不是真的', '本片', '综上', '赋能', '底层逻辑', '鼓声', '给了我们一句话', '有她这句话', '有她一句话', '家里还有像', '像在天堂', '遭到攻击', '的崇拜者', '请相信我']
 VAGUE = r'(一句话|那句话|这句话|这件事|那件事|这一点|那一点|这一条|那一层|这一层)'
 TIME = r'(如今|现在|目前|最近|近年|不久前|今年|去年)'
 TA = r'(?<![其犹吉])[他她它]'   # “其他、犹他州、吉他”不算人称
@@ -51,6 +51,8 @@ def main(path):
         for w, m in ((w, p.count(w)) for w in set(re.findall(r'巴菲特|芒格|[A-Z] 太太|老太太', p))):
             if m >= 5: add('名字：一段里念了五次以上，会不会啰嗦', c, f'{w} {m} 次：{p[:30]}…')
         for m in re.finditer(CAPITAL, p): add('空话、口水话', c, p[max(0, m.start() - 15):m.end() + 15])
+    if '致股东信' in open(path, encoding='utf-8').read() and '语境与意思' not in open(path, encoding='utf-8').read():
+        add('必改：引语表缺“语境与意思”一栏（先看上下文，再翻译）', '引语', '见 docs/旁白脚本终审清单.md 第五节')
     for k in sorted(hit, key=lambda k: not k.startswith('必改')):
         print(f'\n## {k}（{len(hit[k])}）')
         for c, s in hit[k]: print(f'  [{c[:4]}] {s}')
