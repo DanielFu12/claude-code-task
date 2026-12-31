@@ -291,7 +291,7 @@
 ### archive.org 与维基共享资源影片
 
 - [AEF IN SIBERIA](https://archive.org/details/gov.dod.dimoc.30165)，Department of Defense，1919，CC0（archive.org 页面标明）（取 11 个镜头，约 0:14、1:27、5:54、6:14、6:22、12:38、16:28、23:22、23:32、23:38、24:00）
-- [Allen Carpet Commercial](https://archive.org/details/allen_carpet)，作者未注明，1970，公有领域（archive.org 页面标明 Public Domain）（取 2 个镜头，约 0:20、0:24）
+- [Allen Carpet Commercial](https://archive.org/details/allen_carpet)，作者未注明，1970，公有领域（archive.org 页面标明 Public Domain）（取 3 个镜头，约 0:20、0:24、0:25）
 - [American Look (Part I)](https://archive.org/details/American1958)，Handy (Jam) Organization，1958，公有领域（archive.org 页面标明 Public Domain）（取 15 个镜头，约 1:29、3:04、3:05、3:07、4:30、4:50、4:58、5:00、5:02、5:08、5:14、5:25、5:27、5:40、7:26）
 - [American Look (Part II)](https://archive.org/details/American1958_2)，Handy (Jam) Organization，1958，公有领域（archive.org 页面标明 Public Domain）（取 2 个镜头，约 5:54、8:30）
 - [Black Marketing](https://archive.org/details/BlackMarketi)，U.S. Office of War Information, Bureau of Motion Pictures，1943，公有领域（archive.org 页面标明 Public Domain）（取 2 个镜头，约 0:38、1:42）
@@ -342,8 +342,8 @@
 - [Great American Chocolate Factory, The](https://archive.org/details/great_american_chocolate_factory)，作者未注明，公有领域（4 个片段，最初用于《伯克希尔》一期）
 - [Great Railroad at Work, A (Part I)](https://archive.org/details/GreatRai1942)，Handy (Jam) Organization，1942，公有领域（2 个片段，最初用于《伯克希尔》一期）
 - [Life Insurance Occupations](https://archive.org/details/LifeInsu1948)，Holmes (Burton) Films, Inc.，1948，公有领域（2 个片段，最初用于《GEICO》一期）
+- [Light Bulb (Royalty Free Stock Video)](https://archive.org/details/LightBulbroyaltyFreeStockVideo)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，最初用于《伯克希尔》一期）
 - [Morning Mountain Storm Clouds](https://archive.org/details/MorningMountainStormClouds_Free_Footage)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（2 个片段，最初用于《伯克希尔》一期）
-- [NYC Traffic Time Lapse 2](https://archive.org/details/NycTrafficTimeLapse2)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，最初用于《伯克希尔》一期）
 - [Newspaper Story](https://archive.org/details/NewspaperSto)，Encyclopedia Britannica Films, Inc.，1950，公有领域（1 个片段，最初用于《伯克希尔》一期）
 - [Night Traffic Time Lapse (Free to Use HD Stock Video Footage)](https://archive.org/details/NightTrafficTimeLapse)，Jeffrey Beach (Beachfront Productions)，CC BY 3.0（1 个片段，最初用于《伯克希尔》一期）
 - [Office Etiquette](https://archive.org/details/OfficeEt1950)，Encyclopaedia Britannica Films，1950，公有领域（2 个片段，最初用于《GEICO》一期）
