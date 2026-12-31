@@ -223,7 +223,7 @@ def price(t0, t1, R, title, note=None, src=None, noteat=None, mark=None):
                     if s: cv.text(s, x + 8, y + bh / 2 + HV(28, 26), HV(34, 31), 'sans_med', CREAM, a * on(t, pa + .2), 'l')
                 x += n * u
         if mark and t > mark[0]:
-            q = on(t, mark[0], .4); x = LX + mark[1] * u; [cv.line((x, y0 + j * st - bh / 2 - 12), (x, y0 + j * st + bh / 2 + 12), GOLD2, a * q, 5, rec=False) for j in range(len(R)) if t > R[j][0] or j == 0]
+            q = on(t, mark[0], .4); x = LX + mark[1] * u; [cv.line((x, y0 + j * st - bh / 2 - 4), (x, y0 + j * st + bh / 2 + 8), GOLD2, a * q, 5, rec=False) for j in range(len(R)) if t > R[j][0] or j == 0]
         if note: cv.text(note, LX, LB - 22, fit(note, 'sans_med', HV(42, 38), LW), 'sans_med', GOLD2, a * on(t, late(noteat or R[-1][0] + .6, o, note, t0)), 'l')
     o = add(t0, t1, f, 'mid', src, name=title); return o
 def gap(t0, t1, L, title, src=None, note=None, noteat=None):

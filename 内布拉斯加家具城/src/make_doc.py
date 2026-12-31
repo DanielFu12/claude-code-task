@@ -12,6 +12,7 @@ def SRCF(y):
 D = dict(
     pay=('1984', ['We gave Mrs. B a check for $55 million and she gave us her word. That made for an even exchange.'], None),
     obst=('1983', ['She met every obstacle you would expect (and a few you wouldn’t) when a business endowed with only $500 and no locational or product advantage goes up against rich, long- entrenched competition.'], None),
+    cases=('1983', ['She not only won all the cases, but received invaluable publicity.'], None),
     zeros=('2013', ['$50 – no zeros omitted – of cash the company then possessed'], None),
     louie=('2020', ['One invaluable asset, however, went unrecorded in the 1946 figures'], None),
     miracle=('2020', ['Once Mrs. B and Louie were reunited, there was no stopping NFM.', 'mother and son worked days, nights and weekends. The result was a retailing miracle.'], None),

@@ -45,7 +45,7 @@ def backdrop(im, i):
 
 # ---------------------------------------------------------------- 影像署名（年代 / 照片说明），相同的相邻镜头合并
 CR = json.load(open('assets/media/credits.json')); Y = lambda k: (re.search(r'(?:19|20)\d\d', str(CR[k].get('date') or '')) or [''])[0]
-CAP = {'c_bh2025': '伯克希尔股东会，2025 年', 'c_brk2015': '伯克希尔股东会，2015 年', 'c_costco_ext': 'Costco 门店，2021 年', 'c_costco_int': 'Costco 卖场，2008 年', 'c_costco_int2': 'Costco 卖场，2016 年', 'c_kiewit': '伯克希尔总部所在的大楼，奥马哈',
+CAP = {'loc_chanute': '堪萨斯州一家卖旧炉子、旧家具的小店，1940 年', 'loc_jaws': '奥马哈海滩，1944 年 6 月 6 日', 'loc_boston': '奥马哈，1938 年', 'c_nfm_tent': '股东会周末，家具城门外的大帐篷，2008 年 · TEDizen（CC BY-SA 2.0）', 'c_bh2025': '伯克希尔股东会，2025 年', 'c_brk2015': '伯克希尔股东会，2015 年', 'c_costco_ext': 'Costco 门店，2021 年', 'c_costco_int': 'Costco 卖场，2008 年', 'c_costco_int2': 'Costco 卖场，2016 年', 'c_kiewit': '伯克希尔总部所在的大楼，奥马哈',
        'c_nfm_kc': '内布拉斯加家具城堪萨斯城店，2021 年', 'c_omaha_harrah': '奥马哈，2026 年', 'c_sees_hq': '喜诗糖果，2008 年', 'c_west_omaha': '奥马哈西区，2012 年', 'loc_boston_sky': '波士顿，2019 年', 'loc_brandeis': '奥马哈的布兰代斯百货，1938 年',
        'loc_dallas': '达拉斯，2012 年', 'loc_desmoines': '得梅因，1980 年代', 'loc_houston': '休斯敦，2014 年', 'loc_ks_speedway': '堪萨斯城西郊，2021 年', 'loc_loans': '奥马哈道格拉斯街，1938 年', 'loc_omaha_a': '奥马哈，1938 年', 'loc_omaha_d': '奥马哈，1938 年', 'loc_omaha_e': '奥马哈，1938 年', 'loc_omaha_signs': '奥马哈老城，2021 年', 'loc_ru1': '俄罗斯帝国的村庄，1909 年', 'loc_ru2': '俄罗斯帝国的村庄，1909 年', 'loc_ru3': '俄罗斯帝国的村庄，1905—1915 年间',
        'loc_sa_furn': '得州圣安东尼奥的一家二手家具店，1939 年', 'loc_slc': '盐湖城，2022 年', '伊斯卡/c_g_omaha_snow': '奥马哈的冬天，2021 年', '伯克希尔/pair_h': '', '伯克希尔/pair_v': '', '怡安/buffett10_h': '巴菲特，2010 年', '伯克希尔/buffett10n_v': '巴菲特，2010 年', 'GEICO/buffett15_h': '巴菲特，2015 年', '伯克希尔/buffett15n_v': '巴菲特，2015 年', 'GEICO/buffettku_h': '巴菲特，2005 年', '怡安/buffettkun_v': '巴菲特，2005 年', 'GEICO/munger_h': '芒格，2010 年', '伯克希尔/mungern_v': '芒格，2010 年', 'GEICO/geico_hq2': 'GEICO 总部，2014 年摄'}
@@ -135,7 +135,7 @@ def chapter(cv, t):
 def title(cv, t):
     a, b = CH['title']
     if not a - .1 < t < b + .1: return
-    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.10 * q); cx, y = W / 2, HV(1190, 762); k = on(t, a, .5); z = HV(196, 170)
+    cv.tag = 'title'; q = env(t, a - .05, b + .1, .15, .3); cv.dim(.10 * q); cx, y = W / 2, HV(1190, 762); k = on(t, a, .5); z = HV(192, 170)
     [cv.text(s, cx, y + HV((j - 1) * 236, 0), z, 'serif_black', GOLD2, q * k, k=1.10 - .10 * k, tr=.03) for j, s in enumerate(HV(('一张支票，', '换一个承诺'), ('一张支票，换一个承诺',)))]; w = HV(330, 460) * on(t, a + .25, .6); cv.box(cx - w, y + z * .72, cx + w, y + z * .72 + 4, GOLD, q); cv.text('巴菲特与内布拉斯加家具城', cx, y + z * .72 + HV(90, 84), HV(66, 70), 'serif_semi', CREAM, q * on(t, a + .35, .5))
 NX0, NX1, NY = HV((50, 1030, 196), (60, 1500, 44)); NG = HV(9, 12); NZ = HV(30, 26); NT0, NT1 = CH['ch1'][0] + .3, S('p1') - .1
 _cw = [max(tw(CHN[j], 'sans_bold', NZ) + 14, 150) for j in range(NC)]
