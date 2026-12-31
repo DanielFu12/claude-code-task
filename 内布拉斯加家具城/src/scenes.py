@@ -206,6 +206,7 @@ rows(T('g5', '这门生意'), N('g5'), [(WT('g5', '这门生意'), '别人学得
 rows(S('g6') + .1, WT('g6', '当年说笑') - .1, [(S('g6') + .1, 'B 太太', '1893—1998', CREAM, None), (WT('g6', '二零二六年'), '巴菲特', '1930—2026', CREAM, None)], col2=HV(230, 220))
 final(E('g7') + .55, S('p1') - .3, '一张支票，\n换一个承诺')
 L('p2', None, '大楼关着门', '1951 年 1 月，一个星期六', '华盛顿', '20 岁的巴菲特', bigw='去了华盛顿')
+L('p2', '陪这个年轻人', None, '陪 20 岁的巴菲特', '聊了约四个小时', bigw='聊了')
 L('p3', '下一期', None, '下一期', 'GEICO', fnt='oswald', sz=HV(150, 150))
 from edit import cut_list
 _CL = cut_list(); hold([CH[c][0] for c in CH] + [CH['end'][0]], cuts=[(x[0], i == 0 or x[3]['id'] != _CL[i - 1][3]['id']) for i, x in enumerate(_CL)])

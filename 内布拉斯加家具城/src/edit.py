@@ -170,7 +170,7 @@ V = [
  ('g6', [BK('bf_sunw_20'), PB('05', '二零二六年'), AO('m21612_1', '当年说笑', z=2.6, x=0, y=0)]),
  ('g7', [BK('bank47_408'), DOC('rose', '换来了'), PB('10', '此后三十多年'), P('c_nfm_kc', '把这位老太太', zz=(1.05, 1.13)), AO('omaha_fly_126', E7)]),
  ('p1', [C('fork@440'), GE('dynam1_630', '还有一家'), GE('tips58_338', '汽车保险')]),
- ('p2', [GE('bigtrain_95', None, bw=1), GE('dc40_156', '去了华盛顿', bw=1), BK('selling_35', '大楼关着门', bw=1), GE('office50_355', '楼里还有', bw=1), P('GEICO/article_head_' + ('h' if HZ else 'v'), '陪这个年轻人')]),
+ ('p2', [GE('bigtrain_95', None, bw=1), GE('dc40_156', '去了华盛顿', bw=1), BK('selling_35', '大楼关着门', bw=1), GE('office50_355', '楼里还有', bw=1), P('GEICO/article_head' + ('' if HZ else '_v'), '陪这个年轻人', zz=(1.0, 1.015))]),
  ('p3', [GE('dc40_536', None, bw=1), P('GEICO/geico_hq2', '下一期', zz=(1.12, 1.2))]),
  ('@end', [BK('bf_star_14', None, d=.5)]),
 ]
