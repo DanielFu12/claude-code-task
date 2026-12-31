@@ -4,7 +4,7 @@
 # LOWDISK=1：K=24 分 6 组，每组 4 小段渲完就两遍编码成一段成片码流、删掉中间件，最后无损拼接（磁盘不足 2 GB 时用，可断点续跑）
 set -euo pipefail
 cd "$(dirname "$0")"; W=work; mkdir -p deliver $W/seg
-N=$(python3 -c "import json;print(int(round(json.load(open('$W/timeline.json'))['total']*30)))"); K=${K:-12}; STEP=$(( (N + K - 1) / K )); NAME="一张支票换一句话_巴菲特与内布拉斯加家具城"
+N=$(python3 -c "import json;print(int(round(json.load(open('$W/timeline.json'))['total']*30)))"); K=${K:-12}; STEP=$(( (N + K - 1) / K )); NAME="一张支票换一个承诺_巴菲特与内布拉斯加家具城"
 for O in ${ONLY:-v h}; do
   [ -n "${FRESH:-}" ] && rm -f work/seg/${O}_*.ok
   if [ -n "${LOWDISK:-}" ]; then

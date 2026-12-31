@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键重建《一张支票，换一句话——巴菲特与内布拉斯加家具城》（竖版 1080×1920 + 横版 1920×1080，各自原生渲染）
+# 一键重建《一张支票，换一个承诺——巴菲特与内布拉斯加家具城》（竖版 1080×1920 + 横版 1920×1080，各自原生渲染）
 # 依赖：ffmpeg；python3：numpy opencv-python-headless pillow soundfile librosa pyloudnorm praat-parselmouth scipy
 #       （逐句核对另需 sherpa-onnx 与 Paraformer 中文模型，见 src/check_vo.py）
 # 旁白：豆包语音合成 刘飞音色，按章整录（需代理注入 API Key，代码里只有占位符）；录音只在 work/ 里，不入库。

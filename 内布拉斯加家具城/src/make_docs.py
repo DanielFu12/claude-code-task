@@ -17,8 +17,8 @@ REFS = [s[0] for _, L in edit.V for s in L]
 LIC = lambda u: 'CC0' if '/zero/' in u else '公有领域' if 'publicdomain' in u else (lambda m: f'CC {m[1].upper()} {m[2]}' if m else '')(re.search(r'licenses/([a-z-]+)/([\d.]+)', u))
 NAMES = {'ch%d' % (i + 1): f'第{"一二三四五六七"[i]}章 {n}' for i, n in enumerate(CHN)}
 out = []; w = out.append
-w('# 《一张支票，换一句话——巴菲特与内布拉斯加家具城》出处与口径\n')
-w(f'片长 {ts(TL["total"])}。一手来源：伯克希尔历年致股东信（1983–2020）、伯克希尔 2013 年年报所附 1983-08-30 收购提议书与 NFM 1946 年报表原件、伯克希尔 2024 与 2025 年年报（Form 10-K）、Costco 2026 财年 10-K、Adam Smith《Supermoney》（1972）、Nomad 合伙人信（Nick Sleep）。'
+w('# 《一张支票，换一个承诺——巴菲特与内布拉斯加家具城》出处与口径\n')
+w(f'片长 {ts(TL["total"])}。一手来源：伯克希尔历年致股东信（1983–2020）、1997 年美国家居名人堂口述史（B 太太与女儿）、伯克希尔 2013 年年报所附 1983-08-30 收购提议书与 NFM 1946 年报表原件、伯克希尔 2024 与 2025 年年报（Form 10-K）、Adam Smith《Supermoney》（1972）、Nomad 合伙人信（Nick Sleep）。'
   '原声：CNBC Squawk Box 2026-07-15 专访、1994 年伯克希尔股东会录像。巴菲特去世见伯克希尔公告（Business Wire，2026-12-01）。核实过程与流行说法的勘误见 `research/核实笔记.md`。\n')
 w('**口径原则**：凡巴菲特信里有原话的一律以原信为准；“握手成交、一页纸合同”这类流行说法改为原件所示的“一页多一点的提议书、五位股东签字”；NFM 近年的营收与利润伯克希尔不单独披露，片中不报；四家家具零售商合计营收为业界媒体估算，不说成 NFM 一家；巴菲特一律用回顾口吻。\n')
 w('## 逐句旁白\n'); cur = None
@@ -34,7 +34,7 @@ for t, en, zh, src in sorted(QT): w(f'- `{ts(t)}` **{src}**：“{en}” —— 
 w('\n致股东信原文：https://www.berkshirehathaway.com/letters/letters.html ；收购提议书与 1946 年报表：https://www.berkshirehathaway.com/2013ar/2013ar.pdf 第 114–117 页。')
 art = open('公众号长文.md').read()
 w('\n## 数据口径\n\n' + re.search(r'## 数据口径\n\n(.*?)\n\n## ', art, re.S)[1])
-w('- **逐项出处**：四个学不来的费用数字（Levitz 44.4%、35.6%，NFM 约 16.5%）见 1984 年信；得梅因调查、“大连锁店绕开奥马哈”见 1990 年信；风波与地毯份额 67.7% → 75.3% 见 1989 年信；补签竞业禁止见 1992 年信；满 100 岁见 1993 年信；三家外地同行见 1995、1997、1999 年信；堪萨斯城店见 2003 年信；2011 年利润见 2011 年信；股东会一周 $4550 万见 2016 年信。')
+w('- **逐项出处**：费用对比（莱维茨 44.4%、35.6%，家具城约 16.5%）见 1984 年信；得梅因调查、1990 年费用率（15% 对约 40%）见 1990 年信；风波与地毯份额 67.7% → 75.3% 见 1989 年信；补签竞业禁止见 1992 年信；满 100 岁见 1993 年信；三家外地同行见 1995、1997、1999 年信；堪萨斯城店见 2003 年信；2011 年利润见 2011 年信；移民经历、借货、法庭原话、橙木箱、大会堂三天、1961 年失火见 1997 年口述史；1970 年城西新店与 1975 年龙卷风见 Oh My! Omaha 与口述史；1980 年老店并入城西店见 NFM 官网沿革页；莱维茨三次破产见 1997、2005、2007 年报道（链接在 `research/核实笔记.md`）。')
 w('- 飞轮、柱图、清单均为自绘示意。老影片与库存实拍里的商店、仓库、街道只作时代与行业背景，**不是家具城的实景**；画面里的人都不是 B 太太或布鲁姆金家的人；NFM 门店外景只有堪萨斯城店与奥马哈股东会大帐篷的实拍照片。全片找不到授权清楚的 B 太太照片，点到她时放她亲笔签过名的提议书原件。')
 films = {}; mix = set(); rep = set(); ims = set()
 for r in REFS:
@@ -68,6 +68,7 @@ def src_of(r):
     if not k and d != '伯克希尔': return src_of(r.replace(d, '伯克希尔', 1))
     return d, k, I.get(k)
 for r in sorted(rep):
+    if 'cnbc_two' in r: continue       # CNBC 专访的双人景，来源同上文“原声”
     d, k, c = src_of(r)
     if not c: print('沿用片段缺来源', r); continue
     GRP.setdefault(c.get('url') or c.get('ia') or k, [c, d, 0]); GRP[c.get('url') or c.get('ia') or k][2] += 1
@@ -85,19 +86,24 @@ def cred(k):
     if '/' in k: d, n = k.split('/'); return k, json.load(open(f'../{d}/assets/media/credits.json')).get(n) or {}
     return k, {}
 CC = dict(cred(k) for k in sorted(ims))
+docs = []
 for k in sorted(CC):
     c = CC[k]
+    if k.startswith('doc_'): docs.append(k[4:].removesuffix('_v')); continue
+    if k == '伯克希尔/pair_v': w('- `伯克希尔/pair_v`：巴菲特（2010 年，Anthony Quintano，CC BY 4.0）与芒格（2010 年，Nick，CC BY 2.0）两张照片左右并排，来源见各自条目'); continue
     if not c: print('缺署名', k); continue
     use = (c.get('use') or c.get('desc') or c.get('title')).replace('下期预告：', ''); use = '喜诗糖果' + use if k == 'c_sees_hq' else use; who = c.get('artist') or ''; lib = '美国国会图书馆 · ' if 'loc.gov' in (c.get('page') or '') else ''; w(f'- `{k}`：{use}；{who or "伯克希尔年报原件"}；{lib}{c.get("license", "")}；{c.get("page") or "伯克希尔 2013 年年报第 114–117 页"}')
     if k.startswith('nfm_'): tab.insert(0, (use, '伯克希尔 2013 年年报第 114–117 页 · 文件影像，注明出处'))
     elif c.get('page'): tab.append((use, f'{who} · {lib}{c.get("license", "")}'))
+import make_doc_list as MD
+w('\n### 文件原页\n\n股东信与年报的官方原页（berkshirehathaway.com），放大并标亮旁白引用的那几行：' + '、'.join(MD.name(x) for x in MD.uniq(docs)) + '；1983 年收购提议书与 NFM 1946 年报表原件见 2013 年年报第 114–117 页。')
 w('\n## 声音\n')
 w('- 旁白：豆包语音合成 3.0（刘飞 3.0 音色），按章整录，逐句子序列 DTW 切句，对齐与逐字核对通过；各章音高、频谱、响度统一到全片（`src/voice_match.py`，只过一遍处理）；填充音“嗯”等全文排查（`src/scan_filler.py`）。旁白保持干声，不加混响、不垫噪底，不模仿任何真实人物。')
 ti = list(dict.fromkeys(c['title'] for c in CU))
 w(f'- 配乐：Scott Buckley（www.scottbuckley.com.au），CC BY 4.0，可商用、可改编、需署名。共 {len(ti)} 首，全片 {len(CU)} 段：一章一首完整的曲子，用乐曲自己的开头和收尾；曲内只在小节线上转接，转接点两侧的和声、音色、力度相近；《Passage of Time》是主题动机：片名处轻轻出现一次，第七章回来，一条乐句不剪断地推到片尾，最后落在 logo 上。')
 w('- 配乐署名（发布到视频平台时，**必须写进视频简介**；不要把成片音轨登记到 Content ID 一类的音频指纹库）：\n')
 for x in ti: w(f'  - ‘{x}’ by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au')
-w('\n- 混音：旁白优先，说话时旁白平均比配乐高约 13.6 LU，逐句不低于 10.5 LU；句间、章节卡、重拍处配乐放开；尾声一条乐句推到片尾，logo 落在最后一次扬起上。整片 −14 LUFS，编码前过一遍限幅，防止 AAC 编码后削波。能量曲线见 `docs/配乐能量曲线.png`。')
+w('\n- 混音：旁白优先，说话时逐句不低于 10.5 LU；句间、章节卡、重拍处配乐放开；尾声一条乐句推到片尾，logo 落在最后一次扬起上。整片 −14 LUFS，编码前过一遍限幅，防止 AAC 编码后削波。能量曲线见 `docs/配乐能量曲线.png`。')
 w('\n### 配乐分段\n\n| 时间 | 曲目 | 对位（片中 → 曲中） |\n|---|---|---|')
 for c in CU: w(f'| {ts(c["T0"])}–{ts(c["T1"])} | {c["title"]} | ' + '；'.join(f'{ts(a[0])} {a[2].lstrip("*")}' + (f'（曲中 {ts(a[1])}）' if a[1] else '') for a in c['anchors'] if a[2]) + ' |')
 def label(t):
