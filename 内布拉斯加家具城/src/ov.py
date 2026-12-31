@@ -20,14 +20,14 @@ def fit(s, fnt, sz, w, tr=0):
     return sz
 def on(t, at, d=.35): return eo((t - at) / d) if t > at else 0.0
 NOB = '，。、：；！？”’）》…—·%'; NOE = '“‘（《$'
-BR = ('伯克希尔会是|伊斯卡最理想的归宿。', '这个成绩，|远远好过它的主要对手。', '公司的质量和管理层的品格，|都跃然纸上。', '就在这一年，|泰珂洛的销售额创下新高。', '伯克希尔付了 40 亿美元，|买下 80%。')          # 引语与大字的指定断点：'前半|后半'
+BR = ('用合理的价格买一家优秀的公司，|远远胜过用便宜的价格买一家普通的公司。', '只要你的价钱最低，就算把店开在河底，|顾客也会找上门来。')          # 引语与大字的指定断点：'前半|后半'
 def wrap_zh(s, fnt, sz, w):
     if '\n' in s: return [q for l in s.split('\n') for q in wrap_zh(l, fnt, sz, w)]
     if tw(s, fnt, sz) <= w: return [s]
     n = math.ceil(tw(s, fnt, sz) / w); best = None
     for q in BR:
         i = s.find(q.replace('|', ''))
-        if i >= 0: i += q.index('|'); return [s[:i].strip(), s[i:].strip()]
+        if i >= 0 and max(tw(z, fnt, sz) for z in q.split('|')) <= w: i += q.index('|'); return [s[:i].strip(), s[i:].strip()]
     # 尽量等长，优先在标点后断
     def cost(a, b): return abs(tw(a, fnt, sz) - tw(b, fnt, sz))
     if n == 2:
@@ -73,12 +73,12 @@ def cross(cv, x, y, s, col, a, k=1.0):
 # ---------------------------------------------------------------- 基本块
 def low(t0, t1, small, big, note=None, col=GOLD2, sz=None, fnt='serif_black', bigat=None, noteat=None, src=None, cnt=None, scol=CREAM):
     """小字 + 大字 + 注：big 可为 t→文字（数字滚动）"""
-    sz0 = sz or HV(112, 112); ba0, na0 = bigat or t0 + .12, noteat or t0 + .4
+    sz0 = sz or HV(112, 112); ba0 = bigat or t0 + .12; na0 = max(noteat or t0 + .4, ba0 + .35)      # 注一定在大字之后出，不先冒出来空着一行
     fin = big(1e9) if callable(big) else big; z = fit(fin, fnt, sz0, LW)
     dy = 0 if note else HV(56, 50)
     ys, yb, yn = LB - HV(316, 300) + dy, LB - HV(196, 188) + dy, LB - HV(80, 82)
     def f(cv, t, a):
-        ba, na = late(ba0, o, fin, t0), late(na0, o, note or '', t0) if note else 1e9; k = on(t, t0, .5); bh = 52 + (yb + z * .48 - ys - 26) * on(t, ba, .45) + (yn - yb - z * .48 + 24 if note else 0) * on(t, na, .4); bar_v(cv, LX, ys - 26, ys - 26 + bh * k, a, col)
+        ba = late(ba0, o, fin, t0); na = max(late(na0, o, note, t0), ba + .25) if note else 1e9; k = on(t, t0, .5); bh = 52 + (yb + z * .48 - ys - 26) * on(t, ba, .45) + (yn - yb - z * .48 + 24 if note else 0) * on(t, na, .4); bar_v(cv, LX, ys - 26, ys - 26 + bh * k, a, col)
         dx = -26 * (1 - k); x = LX + 30
         cv.text(small, x + dx, ys - (16 if fnt == 'oswald' else 0), HV(44, 40), 'sans_med', scol, a * k, 'l')
         if t > ba:
@@ -93,8 +93,8 @@ def tag(t0, t1, small, big):
         cv.box(x, y - HV(34, 30), x + w + 40, y + HV(34, 30), GOLD, a * k, 8); cv.text(small, x + 20, y, HV(36, 32), 'sans_bold', (22, 18, 12), a * k, 'l', shadow=0)
         cv.text(big, x + w + 66, y, fit(big, 'serif_black', HV(64, 58), LW - w - 66), 'serif_black', CREAM, a * k, 'l')
     add(t0, t1, f, 'low', name=big)
-def quote(t0, t1, en, zh, src, zhat=None, enz=None, zhz=None, cy=None):
-    x = HV(84, 260); w = HV(912, 1400); ez, zz = enz or HV(64, 62), zhz or HV(50, 46)
+def quote(t0, t1, en, zh, src, zhat=None, enz=None, zhz=None, cy=None, ww=None):
+    x = HV(84, 260); w = HV(912, ww or 1400); ez, zz = enz or HV(64, 62), zhz or HV(50, 46)
     L = wrap_en(en, 'corm_med', ez, w); Z = wrap_zh(zh, 'serif_semi', zz, w); el, zl = ez * 1.18, zz * 1.5; za = zhat or t0 + .55
     hh = len(L) * el + 44 + len(Z) * zl + 66; y0 = HV(cy or 800, 490) - hh / 2      # cy：竖版压在人像上时下移，不压脸
     def f(cv, t, a):
@@ -161,7 +161,7 @@ def cyc(t0, t1, N, ctr, col, title=None, src=None):
         for j, (at, s) in enumerate(N):
             k = on(t, at, .4); x, y = P[j]
             if k: cv.box(x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2, (18, 22, 30), a * .8 * k, 14); cv.frame(x - bw / 2, y - bh / 2, x + bw / 2, y + bh / 2, col, a * k, 14, 3); cv.text(s, x, y, fit(s, 'serif_black', HV(48, 46), bw - 26), 'serif_black', CREAM, a * k)
-        if t > ctr[0]: k = on(t, ctr[0], .5); cv.text(ctr[1], cx, cy - (28 if ctr[2] else 0), fit(ctr[1], 'serif_black', HV(76, 80), HV(420, 600)), 'serif_black', GOLD2 if col == GOLD else col, a * k); ctr[2] and cv.text(ctr[2], cx, cy + 48, HV(38, 36), 'sans_med', CREAM, a * k)
+        if t > ctr[0]: k = on(t, ctr[0], .5); cv.text(ctr[1], cx, cy - (28 if ctr[2] else 0), fit(ctr[1], 'serif_black', HV(76, 80), HV(290, 600)), 'serif_black', GOLD2 if col == GOLD else col, a * k); ctr[2] and cv.text(ctr[2], cx, cy + 48, fit(ctr[2], 'sans_med', HV(38, 36), HV(290, 600)), 'sans_med', CREAM, a * k)
     add(t0, t1, f, 'full', src, name=N[0][1])
 def cols(t0, t1, C, title, unit, src=None, note=None, zero=True):
     """竖柱（可有负值）：C = [(at, 年, 数值文字, 数值, 颜色)]"""
@@ -207,35 +207,70 @@ def words(t0, t1, L, title=None, src=None, sz=None, strike=None):
     o = add(t0, t1, f, 'low', src, name=L[0][1])
 
 # ---------------------------------------------------------------- 本期专用
-def cost(t0, t1, at3, R, title='做一个零件的成本：100 元', src=None, wide=None, part=3, plab='刀具 3 元', note=None, noteat=None):
-    """一百块的成本条，比例按实画。R = [(at, 名称, 文字, 省下几元, 颜色)]；wide = (at, 低, 高) 在大条右端切掉的一截"""
-    st = HV(136, 122); y0 = LB - (100 if note else 40) - (len(R) - 1) * st; yb = y0 - HV(250, 226); bh = HV(76, 66); u = LW / 100
+def price(t0, t1, R, title, note=None, src=None, noteat=None, mark=None):
+    """一件货的价钱拆成几段，全部按同一把尺子画（满格 = 100 美元）。
+    R = [(at, 名称, 右侧大字, 颜色, [(at, 段长, 段色, 段名)…])]；mark = (at, 位置, 文字)：竖线"""
+    st = HV(196, 178); y0 = LB - (HV(158, 146) if note else 60) - (len(R) - 1) * st; u = LW / 100; bh = HV(58, 52)
     def f(cv, t, a):
-        k = on(t, t0, .7); cv.text(title, LX, yb - HV(98, 88), HV(44, 40), 'sans_med', CREAM, a * on(t, t0), 'l')
-        cv.box(LX, yb - bh / 2, LX + LW * k, yb + bh / 2, (122, 134, 150), a * .85, 4)
-        for j in range(1, 100): cv.box(LX + j * u - .5, yb - bh / 2, LX + j * u + 1, yb + bh / 2, (18, 22, 30), a * .45 * cl(k * 100 - j))
-        q = on(t, at3, .4); cv.box(LX, yb - bh / 2 - 8 * q, LX + part * u, yb + bh / 2 + 8 * q, GOLD2, a * max(q, .0)); cv.text(plab, LX, yb + bh / 2 + HV(40, 36), HV(42, 38), 'sans_bold', GOLD2, a * q, 'l')
-        cv.text('机床、人工、厂房等 97 元', LX + LW, yb + bh / 2 + HV(40, 36), HV(38, 34), 'sans_med', CREAM, a * q * .9, 'r')
-        if wide and t > wide[0]:
-            w = on(t, wide[0], .7); x = LX + LW - wide[2] * u; cv.box(LX + LW - wide[2] * u * w, yb - bh / 2 - 2, LX + LW + 2, yb + bh / 2 + 2, GREEN, a * .55); cv.box(LX + LW - wide[1] * u * w, yb - bh / 2 - 2, LX + LW + 2, yb + bh / 2 + 2, GREEN, a * .95)
-        for j, (at, l, vs, v, col) in enumerate(R):
+        cv.text(title, LX, y0 - HV(156, 142), fit(title, 'sans_med', HV(42, 38), LW), 'sans_med', CREAM, a * on(t, t0), 'l')
+        for j, (at, l, vs, col, P) in enumerate(R):
             if t < at: continue
-            y = y0 + j * st; q = on(t, at); g = eo((t - at) / .8); cv.text(l, LX, y - HV(46, 42), HV(44, 40), 'sans_bold', CREAM, a * q, 'l'); cv.text(vs, LX + LW, y - HV(48, 44), HV(70, 66), 'serif_black', col, a * q, 'r')
-            cv.box(LX, y + 8, LX + LW, y + 24, CREAM, a * .12); cv.box(LX, y + 8, LX + max(v * u * g, 3), y + 24, col, a)
-        if note: cv.text(note, LX, LB - 22, fit(note, 'sans_med', HV(40, 36), LW), 'sans_med', GOLD2, a * on(t, noteat or R[-1][0] + .6), 'l')
-    add(t0, t1, f, 'mid', src, name='成本条')
-def stake(t0, t1, a80, a100, l80, l100, src=None):
-    """股权环：先 80%，再补到 100%。l80 / l100 = (大字, 小字)"""
-    cx, cy, R = HV(540, 960), HV(690, 420), HV(250, 226)
+            y = y0 + j * st; q = on(t, at); cv.text(l, LX, y - HV(72, 66), HV(46, 42), 'sans_bold', CREAM, a * q, 'l'); va, vt = vs if isinstance(vs, tuple) else (at, vs); vt and cv.text(vt, LX + LW, y - HV(76, 70), HV(66, 62), 'serif_black', col, a * on(t, va), 'r'); cv.box(LX, y - bh / 2, LX + LW, y + bh / 2, CREAM, a * .10 * q, 4); x = LX
+            for (pa, n, c, s) in P:
+                k = eo((t - pa) / .8)
+                if k > 0:
+                    cv.box(x, y - bh / 2, x + max(n * u * k - 2, 1), y + bh / 2, c, a, 3)
+                    if s: cv.text(s, x + 8, y + bh / 2 + HV(28, 26), HV(34, 31), 'sans_med', CREAM, a * on(t, pa + .2), 'l')
+                x += n * u
+        if mark and t > mark[0]:
+            q = on(t, mark[0], .4); x = LX + mark[1] * u; [cv.line((x, y0 + j * st - bh / 2 - 12), (x, y0 + j * st + bh / 2 + 12), GOLD2, a * q, 5, rec=False) for j in range(len(R)) if t > R[j][0] or j == 0]
+        if note: cv.text(note, LX, LB - 22, fit(note, 'sans_med', HV(42, 38), LW), 'sans_med', GOLD2, a * on(t, late(noteat or R[-1][0] + .6, o, note, t0)), 'l')
+    o = add(t0, t1, f, 'mid', src, name=title); return o
+def gap(t0, t1, L, title, src=None, note=None, noteat=None):
+    """两家两年的开销：L = [(年份, 出现时刻, NFM, NFM 字, 莱维茨, 莱维茨字)]，两组竖柱"""
+    x0, w = HV(120, 420), HV(840, 1080); yb = HV(1170, 770); sc = HV(15.5, 11.5); bw = HV(150, 150)
     def f(cv, t, a):
-        k = on(t, t0, .6); fr = .8 * eio((t - a80) / 1.0) + (.2 * eio((t - a100) / 1.0) if a100 else 0)
-        cv.arc(cx, cy, R, 0, 360, CREAM, a * k * .20, 48); cv.arc(cx, cy, R, 0, 360 * min(fr, .8), GOLD, a, 48)
-        if fr > .8: cv.arc(cx, cy, R, 288, 360 * fr, GOLD2, a, 48)
-        s = f'{round(fr * 100)}%'; cv.text(s, cx, cy - 14, HV(150, 138), 'oswald', GOLD2, a * on(t, a80)); cv.text('伯克希尔持股', cx, cy + HV(88, 82), HV(38, 34), 'sans_med', CREAM, a * k)
-        y = HV(1100, 756); u = cl((t - a100) / .2) if a100 else 0
-        for (b, n), q, at in ((l80, 1 - u, a80), (l100 or ('', ''), 1, a100 + .2 if a100 else 1e9)):
-            if t > at and q > 0: q *= on(t, at, .4); cv.text(b, cx, y, fit(b, 'serif_black', HV(80, 74), HV(940, 1500)), 'serif_black', CREAM, a * q); cv.text(n, cx, y + HV(92, 80), HV(42, 38), 'sans_med', GOLD2, a * q)
-    add(t0, t1, f, 'full', src, name='股权环')
+        cv.text(title, W / 2, HV(330, 156), HV(50, 46), 'sans_bold', CREAM, a * on(t, t0)); cv.box(x0, yb - 1, x0 + w, yb + 2, CREAM, a * .5)
+        for j, (yr, at, n, ns, m, ms) in enumerate(L):
+            cx = x0 + w * (.25 + .5 * j); q = on(t, at[0]); cv.text(yr, cx, yb + HV(52, 44), HV(46, 42), 'sans_bold', CREAM, a * q)
+            for dx, v, s, nm, col, ta in ((-bw * .58, n, ns, '家具城', GOLD2, at[1]), (bw * .58, m, ms, '莱维茨', GREY, at[2])):
+                if t < ta: continue
+                k = eo((t - ta) / .9); y = yb - v * sc * k; cv.box(cx + dx - bw / 2, y, cx + dx + bw / 2, yb, col, a, 5); cv.text(s, cx + dx, y - HV(94, 84), HV(76, 72), 'oswald', (222, 220, 212) if col == GREY else col, a * on(t, ta)); cv.text(nm, cx + dx, y - HV(32, 30), HV(36, 34), 'sans_med', CREAM, a * on(t, ta))
+        if note: cv.text(note, W / 2, HV(1290, 878), HV(44, 40), 'sans_med', GOLD2, a * on(t, noteat))
+    add(t0, t1, f, 'full', src, name=title)
+_ST = json.load(open('assets/geo/us_states.json'))
+def usmap(t0, t1, win, P, A=(), lit=(), title=None, src=None, big=None, box=None, names=()):
+    """美国州界图（Natural Earth 1:110m，公有领域）。win = (西, 东, 南, 北)；P = [(at, 经, 纬, 名, 方位, 颜色)]；A = [(at, 起, 终, 文字)]；lit = 点亮的州；names = [(经, 纬, 州名)]"""
+    x0, y0, w, h = box or HV((40, 400, 1000, 660), (300, 190, 1320, 570)); lo0, lo1, la0, la1 = win; R = 1 / math.cos(math.radians((la0 + la1) / 2)); sc = min(w / (lo1 - lo0), h / (la1 - la0) / R); ox, oy = x0 + (w - sc * (lo1 - lo0)) / 2, y0 + (h - sc * R * (la1 - la0)) / 2
+    XY = lambda lo, la: (ox + (lo - lo0) * sc, oy + (la1 - la) * sc * R); X0, Y0, X1, Y1 = map(int, (ox, oy, ox + sc * (lo1 - lo0), oy + sc * R * (la1 - la0))); C = {}
+    def base():
+        if 'm' not in C:
+            f_, l_ = np.zeros((Y1 - Y0, X1 - X0), np.uint8), np.zeros((Y1 - Y0, X1 - X0), np.uint8); g_ = f_.copy()
+            for s, L in _ST.items():
+                for p in L:
+                    Q = [np.round((np.array([XY(*q) for q in p]) - (X0, Y0)) * 8).astype(np.int32)]; cv2.fillPoly(f_, Q, 255, cv2.LINE_AA, 3); cv2.polylines(l_, Q, True, 255, 2, cv2.LINE_AA, 3)
+                    if s in lit: cv2.fillPoly(g_, Q, 255, cv2.LINE_AA, 3)
+            e = np.ones_like(f_, np.float32); m = 60; r = np.linspace(0, 1, m); e[:m] *= r[:, None]; e[-m:] *= r[::-1, None]; e[:, :m] *= r; e[:, -m:] *= r[::-1]; C['m'] = [(z * e).astype(np.uint8) for z in (f_, g_, l_)]
+        return C['m']
+    def f(cv, t, a):
+        k = on(t, t0, .6); m = base(); cv.paint(X0, Y0, m[0], (40, 50, 66), a * k * .92); cv.paint(X0, Y0, m[1], (92, 78, 46), a * k * .9); cv.paint(X0, Y0, m[2], (150, 160, 176), a * k * .7)
+        if title: cv.text(title, W / 2, y0 - HV(52, 26), HV(46, 42), 'sans_bold', CREAM, a * k)
+        for lo, la, s in names: cv.text(s, *XY(lo, la), HV(34, 32), 'sans_med', (170, 176, 188), a * k, tr=.1)
+        for at, p, q, s in A:
+            v = eio((t - at) / 1.0)
+            if v <= 0: continue
+            (xa, ya), (xb, yb) = XY(*p), XY(*q); cv.line((xa, ya), (xa + (xb - xa) * v, ya + (yb - ya) * v), GOLD, a, 5, rec=False)
+            if s: cv.text(s, (xa + xb) / 2, max(ya, yb) + HV(62, 54), HV(44, 40), 'sans_bold', GOLD2, a * on(t, at + .7))
+        for at, lo, la, s, d, col in P:
+            k = on(t, at, .4)
+            if not k: continue
+            x, y = XY(lo, la); pu = (t - at) % 1.8 / 1.8; cv.dot(x, y, 10 + 26 * pu, col, a * .30 * (1 - pu)); cv.dot(x, y, 11, col, a * k)
+            z = HV(42, 38); dx, dy, an = {'r': (26, 0, 'l'), 'l': (-26, 0, 'r'), 't': (0, -46, 'm'), 'b': (0, 48, 'm')}[d]
+            for j, q in enumerate(s.split('\n')): cv.text(q, x + dx, y + dy + j * z * 1.15, z if j == 0 else z * .8, 'sans_bold' if j == 0 else 'sans_med', CREAM if j == 0 else GOLD2, a * k, an)
+        if big and t > big[0]:
+            q = on(t, big[0], .4); y = HV(1186, 800); cv.text(big[1], W / 2, y, fit(big[1], 'serif_black', HV(74, 64), HV(960, 1560)), 'serif_black', GOLD2, a * q)
+            if big[2]: cv.text(big[2], W / 2, y + HV(88, 70), fit(big[2], 'sans_med', HV(40, 34), HV(960, 1500)), 'sans_med', CREAM, a * q)
+    add(t0, t1, f, 'full', src, name='州界图')
 _LAND = {}
 def world(t0, t1, win, P, A=(), title=None, src=None, big=None, step=1.5, box=None):
     """点阵地图（Natural Earth 陆地，公有领域）。win = (西, 东, 南, 北)；P = [(at, 经, 纬, 名, 方位 r/l/t/b, 颜色)]；A = [(at, 起点(经,纬), 终点)]；big = (at, 大字, 小字)"""
@@ -267,40 +302,20 @@ def world(t0, t1, win, P, A=(), title=None, src=None, big=None, step=1.5, box=No
             q = on(t, big[0], .4); y = HV(1196, 790); cv.text(big[1], W / 2, y, fit(big[1], 'serif_black', HV(74, 66), HV(960, 1560)), 'serif_black', GOLD2, a * q)
             if big[2]: cv.text(big[2], W / 2, y + HV(88, 72), fit(big[2], 'sans_med', HV(40, 34), HV(960, 1500)), 'sans_med', CREAM, a * q)
     add(t0, t1, f, 'full', src, name='地图')
-def levant(t0, t1, asite, abord, acnt, src=None):
-    """以色列北部与黎巴嫩南部（Natural Earth 1:10m，公有领域）；acnt = 数字出现时刻"""
-    D = json.load(open('assets/geo/levant.json')); x0, y0, w, h = HV((60, 400, 960, 700), (860, 190, 960, 610)); la0, lo0 = 33.02, 35.28; sc = HV(900, 860); cc = math.cos(math.radians(la0)); cx, cy = x0 + w / 2, y0 + h / 2
-    P = lambda lo, la: (cx + (lo - lo0) * sc * cc, cy - (la - la0) * sc); c = lambda p: (min(max(p[0], x0), x0 + w), min(max(p[1], y0), y0 + h)); inn = lambda p: x0 < p[0] < x0 + w and y0 < p[1] < y0 + h
-    CO = [P(*q) for q in D['coast'][0]]; CO = [c(q) for q in CO]; LN = [P(*q) for ln in D['leb_isr'] for q in ln]; T = P(35.27, 33.05)
-    def f(cv, t, a):
-        k = on(t, t0, .5); cv.box(x0, y0, x0 + w, y0 + h, (20, 38, 56), a * k * .96, 10); cv.poly(CO + [(x0 + w, y0), (x0 + w, y0 + h)], (74, 68, 56), a * k, fill=True); cv.poly(CO, (196, 176, 132), a * k * .8, 3, rec=False)
-        z = HV(40, 36)
-        for s, p, q in (('黎巴嫩', (35.42, 33.24), CREAM), ('以色列', (35.38, 32.82), CREAM), ('地中海', (34.93, 33.10), (150, 176, 204))): cv.text(s, *P(*p), z, 'sans_bold', q, a * k)
-        b = on(t, abord, .8)
-        for ln in D['leb_isr']:
-            L = [P(*q) for q in ln]
-            for u, v in zip(L, L[1:]):
-                if inn(u) and inn(v): cv.line(u, v, RED, a * b, 5, rec=False)
-        if t > asite: q = on(t, asite, .4); pu = (t - asite) % 1.6 / 1.6; cv.dot(*T, 12 + 34 * pu, GOLD2, a * .35 * (1 - pu)); cv.dot(*T, 12, GOLD2, a * q); cv.text('特芬 · 伊斯卡', T[0] + 28, T[1] + HV(22, 20), HV(44, 40), 'sans_bold', GOLD2, a * q, 'l')
-        if acnt and t > acnt: pass
-    add(t0, t1, f, 'full', src, name='边境图')
-def naming(t0, t1, a1, a2, am):
-    """名字从哪里来：ISRAEL / CARBIDE 两词的开头亮起，合成 ISCAR"""
-    sz = HV(150, 160); y1, y2, ym = HV(700, 330), HV(890, 520), HV(800, 430); fn = 'oswald'
-    def f(cv, t, a):
-        m = eio((t - am) / .8); wi, wc = tw('IS', fn, sz), tw('CAR', fn, sz); L0 = HV(300, 700); X = W / 2 - (wi + wc) / 2
-        for s, h, y, at, cn, tx in (('IS', 'RAEL', y1, a1, '以色列', X), ('CAR', 'BIDE', y2, a2, '硬质合金', X + wi)):
-            k = on(t, at, .4)
-            if not k: continue
-            x = L0 + (tx - L0) * m; yy = y + (ym - y) * m; cv.text(s, x, yy, sz, fn, GOLD2, a * k, 'l'); cv.text(h, L0 + tw(s, fn, sz), y, sz, fn, CREAM, a * k * .55 * cl(1 - m * 2.5), 'l'); cv.text(cn, L0 + tw(s + h, fn, sz) + 40, y + 14, HV(44, 42), 'sans_med', CREAM, a * k * cl(1 - m * 2.5), 'l')
-        if t > am + .8: q = on(t, am + .8, .4); cv.text('伊斯卡', W / 2, ym + HV(170, 160), HV(72, 70), 'serif_black', CREAM, a * q)
-    add(t0, t1, f, 'full', name='名字')
-def three(t0, t1, L, src=None):
+def three(t0, t1, L, src=None, st=None):
     """三样依次亮起，左侧大号数字：L = [(at, 大字, 小字)]"""
-    st = HV(168, 150); y0 = LB - 60 - (len(L) - 1) * st
+    st = st or HV(168, 150); y0 = LB - 60 - (len(L) - 1) * st; z1 = HV(110, 104) if st > HV(150, 135) else HV(88, 84)
     def f(cv, t, a):
         for j, (at, s, n) in enumerate(L):
             k = on(t, at, .45)
             if not k: continue
-            y = y0 + j * st; x = LX - 24 * (1 - k); cv.text(str(j + 1), x + 30, y, HV(110, 104), 'oswald', GOLD, a * k); cv.text(s, x + 96, y - (24 if n else 0), fit(s, 'serif_black', HV(64, 60), LW - 100), 'serif_black', CREAM, a * k, 'l'); n and cv.text(n, x + 98, y + HV(40, 38), HV(36, 34), 'sans_med', GOLD2, a * k, 'l')
+            y = y0 + j * st; x = LX - 24 * (1 - k); cv.text(str(j + 1), x + 30, y, z1, 'oswald', GOLD, a * k); cv.text(s, x + 96, y - (24 if n else 0), fit(s, 'serif_black', HV(64, 60), LW - 100), 'serif_black', CREAM, a * k, 'l'); n and cv.text(n, x + 98, y + HV(40, 38), HV(36, 34), 'sans_med', GOLD2, a * k, 'l')
     add(t0, t1, f, 'mid', src, name=L[0][1])
+
+def final(t0, t1, big, small=None):
+    """收尾大字：居中，下面一条金线慢慢展开"""
+    L = big.split('\n') if not HZ else [big.replace('\n', '')]; z = HV(132, 128); st = z * 1.32; yc = HV(1120, 640)
+    def f(cv, t, a):
+        for j, s in enumerate(L): k = on(t, t0 + .16 * j, .7); cv.text(s, W / 2, yc + (j - (len(L) - 1) / 2) * st + 14 * (1 - k), fit(s, 'serif_black', z, HV(980, 1500)), 'serif_black', GOLD2, a * k)
+        yl = yc + (len(L) - 1) / 2 * st + z * .82; q = eio((t - t0 - .5) / 1.2); w = HV(300, 420) * q; q > 0 and cv.box(W / 2 - w, yl, W / 2 + w, yl + 4, GOLD, a)
+    add(t0, t1, f, 'mid', None, fi=.4, fo=.4, name='收尾')

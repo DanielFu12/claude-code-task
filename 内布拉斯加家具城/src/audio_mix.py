@@ -71,12 +71,14 @@ if __name__ == '__main__':
     if mus.ndim == 1: mus = np.stack([mus, mus], 1)
     mus = np.pad(mus, ((0, max(N - len(mus), 0)), (0, 0)))[:N]
     # 2026-12-24 新配乐：各曲自己的起伏就是故事的起伏，不再按章校平。放开时比旁白低 5 LU，说话时再压到低 13 LU 左右
-    t_all = np.arange(N) / SR; mus *= 10 ** ((lv_ - 5.0 - meter.integrated_loudness(mus)) / 20); from kit import WT, S, E; FIN = S('c7f') - .03; LOGO = TL['chapters']['end'][0] + 2.0
-    # 尾声：“说真话，是那笔交易的底气”说完，配乐屏一口气；“一张支票，换一句话”全奏；这句话说完的两秒多全部放出来；预告退后，片尾 logo 落在最后一个重拍上
-    g0, g1 = E('c7f'), S('p1')
-    lift = np.interp(t_all, [E('c7e') - .6, E('c7e') + .8, FIN - .15, FIN, g0, g0 + .35, g1 - .5, g1 + .4, E('p3') - .1, E('p3') + .7, LOGO, LOGO + 1.5, LOGO + 4.1, LOGO + 4.5], [0, -3.0, -3.0, 1.5, 1.5, 3.2, 3.2, 0, 0, 2.0, 2.4, 1.0, 1.0, 7.0]).astype(np.float32); mus *= (10 ** (lift / 20))[:, None]
-    # 专访原声前后把全奏让低；“答案是：看得太准”前先收再放
-    l2 = np.interp(t_all, [S('h7') - .3, S('h7') + .8, E('sot_good'), E('sot_good') + .6, S('c4f') - .5, S('c4f') + 1, S('c4g') - .2, S('c4g') - .03, S('c4g') + 3, S('c4g') + 6], [0, -4, -4, 0, 0, -5, -5, 2.5, 2.5, 0]).astype(np.float32); mus *= (10 ** (l2 / 20))[:, None]
+    t_all = np.arange(N) / SR; mus *= 10 ** ((lv_ - 5.0 - meter.integrated_loudness(mus)) / 20); from kit import WT, S, E; FIN = WT('g7', '巴菲特用') - .03; LOGO = TL['chapters']['end'][0] + 2.0
+    # 尾声：“两个人都没能等到”起，配乐屏一口气；“用一张支票，换来了一个承诺”全奏；说完后的三秒多全部放出来；预告退后，片尾 logo 落在最后一个重拍上
+    g0, g1 = E('g7'), S('p1')
+    lift = np.interp(t_all, [WT('g6', '当年') - .6, WT('g6', '两个人'), FIN - .15, FIN, g0, g0 + .35, g1 - .5, g1 + .4, E('p3') - .1, E('p3') + .7, LOGO, LOGO + 1.5, LOGO + 4.1, LOGO + 4.5], [0, -3.0, -3.0, 1.5, 1.5, 3.2, 3.2, 0, 0, 2.0, 2.4, 1.0, 1.0, 7.0]).astype(np.float32); mus *= (10 ** (lift / 20))[:, None]
+    # “一个字也没改”“卖一件，赔一件”处收一收；专访原声前后让低；“是不是看走了眼”悬住，“人没有看错”放开；《天佑美国》只留铺底
+    K = [(0, 0), (S('h4') - .6, 0), (S('h4') + .4, -4), (S('h5') + 1, -4), (S('h5') + 4, 0), (S('h8') + .3, 0), (S('h8') + 1.2, -3), (E('sot_good'), -3), (E('sot_good') + 1, 0), (WT('b7', '卖一件') - .3, 0), (WT('b7', '卖一件') + .3, -4), (E('b7'), -4), (E('b7') + 2, 0),
+         (WT('d7', '回到') - .5, 0), (WT('d7', '回到') + 1.5, -6), (WT('d8', '可是') - .2, -6), (WT('d8', '可是') - .03, 2.5), (WT('d8', '可是') + 3, 2.5), (WT('d8', '可是') + 6, 0), (S('d15') - .5, 0), (S('d15') + 1, -2.5), (E('d15'), -2.5), (E('d15') + .5, 0)]
+    l2 = np.interp(t_all, *zip(*K)).astype(np.float32); mus *= (10 ** (l2 / 20))[:, None]
     # ---- 闪避（最后一步）：人声活动 → 提前 0.15 s、保持 0.9 s、起 80 ms / 放 550 ms
     hop = 240; rate = SR / hop; n = N // hop
     act = (np.abs((voice + sot)[:n * hop]).reshape(-1, hop).max(1) > 10 ** (-42 / 20)).astype(np.float32)

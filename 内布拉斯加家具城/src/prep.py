@@ -20,10 +20,12 @@ REM = '/dev/shm/nfm/rem'
 IA = 'https://archive.org/download/'
 REMOTE = dict(aml='American1958/American1958.mpeg', aml2='American1958_2/American1958_2.mpeg', carp='carpet_thats_miles_above/carpet_thats_miles_above.mpeg', allen='allen_carpet/allen_carpet.mpeg', dollar='dollar_store/dollar_store.mpeg',
     fork='gov.dol.osha.vt01760a/gov.dol.osha.vt01760a.mpeg', shopf='Shopping1957/Shopping1957.mpeg', subu='IntheSub1957/IntheSub1957.mpeg', immi='Immigrat1946/Immigrat1946.mpeg', midw1='MidwestH1952/MidwestH1952.mpeg', midw2='MidwestH1952_2/MidwestH1952_2.mpeg',
-    colr='ColorHar1956/ColorHar1956.mpeg', once='OnceUpon1956/OnceUpon1956.mpeg', cons='Consumer1960/Consumer1960.mpeg', beef='BeefRing1960/BeefRing1960.mpeg', dday='NPC-15746/NPC-15746.mov', bulg='ARC-39153/ARC-39153.mov')
-MOD = {'fork'}; OLDN = set(REMOTE) - MOD
-AR43 = OLDN - {'dday', 'bulg'}     # 存成窄像素的 4:3 影片
-# 本期新找的影片：整部下载到 work/src_dl（公有领域 / CC0，出处见 ia_clips.json）
+    colr='ColorHar1956/ColorHar1956.mpeg', once='OnceUpon1956/OnceUpon1956.mpeg', cons='Consumer1960/Consumer1960.mpeg', beef='BeefRing1960/BeefRing1960.mpeg', dday='NPC-15746/NPC-15746.mov', bulg='ARC-39153/ARC-39153.mov',
+    dawn1='FromDawn1937/FromDawn1937.mpeg', havei='HaveITol1958/HaveITol1958.mpeg', merch2='Troubles1925_2/Troubles1925_2.mpeg', qc2='quality_control_2/quality_control_2.mpeg', torn='tornado/tornado.mpeg', wood='Woodwork1940/Woodwork1940.mpeg',
+    court='BoyinCou1940/BoyinCou1940.mpeg', aml3='American1958_3/American1958_3.mpeg', blackm='BlackMarketi/BlackMarketi.mpeg', aef='gov.dod.dimoc.30165/gov.dod.dimoc.30165.mpeg', bears='nps-video-yell-minute-out-in-it-spring-bears/bf7508a8-1619-4bff-9699-a101fb8e20b81080p.mp4')
+MOD = {'fork', 'bears'}; OLDN = set(REMOTE) - MOD
+AR43 = OLDN - {'dday', 'bulg', 'aef'}     # 存成窄像素的 4:3 影片
+# 本期新找的影片（公有领域 / CC0，出处见 ia_clips.json）
 NEW = {'aef', 'dawn1', 'dawn3', 'havei', 'merch2', 'qc2', 'torn', 'park', 'wood', 'court', 'aml3', 'blackm'}
 OLDN |= NEW; AR43 |= NEW - {'aef', 'park'}; NEWCOL = {'qc2', 'aml3'}
 PRE['aml3'] = PRE['aml']
