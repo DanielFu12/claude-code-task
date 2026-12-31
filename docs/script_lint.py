@@ -7,6 +7,7 @@ import re, sys
 BAN = ['过两关', '第一关', '第二关', '是不是真的', '本片', '综上', '赋能', '底层逻辑', '鼓声', '给了我们一句话', '有她这句话', '有她一句话']
 VAGUE = r'(一句话|那句话|这句话|这件事|那件事|这一点|那一点|这一条|那一层|这一层)'
 TIME = r'(如今|现在|目前|最近|近年|不久前|今年|去年)'
+TA = r'(?<![其犹吉])[他她它]'   # “其他、犹他州、吉他”不算人称
 CAPITAL = r'(前前后后|某种程度|可以说|众所周知|不仅.{0,20}而且)'
 
 def paras(path):
@@ -40,6 +41,15 @@ def main(path):
             if n > 60 and '：' not in s: add('长句：一口气读得完、听得懂吗（超过 60 字）', c, f'{n} 字：{s[:46]}…')
             if len(re.findall(r'\d[\d.,]*', s)) >= 4: add('数字：一句里四个以上，听得过来吗', c, s[:60])
             if s.endswith('？'): add('提问：后文有没有明确回答', c, s)
+        ss = re.split(r'(?<=[。？！])', p)
+        for i, s in enumerate(ss):
+            k = re.findall(TA, s); near = re.findall(TA, ss[i + 1]) if i + 1 < len(ss) else []
+            if len(k) >= 3 or len(set(k)) > 1: add('必改：一句里 ta 太多，或“他、她、它”混用，念出来是同一个音', c, f'{len(k)} 个：{s[:60]}')
+            elif len(set(k + near)) > 1 and k: add('必改：相邻两句的 ta 不是同一个人', c, (s + ss[i + 1])[:80])
+            elif len(k) == 2: add('ta：一句里两个，换成名字、称呼，或者干脆省掉', c, s[:60])
+            elif k and re.search('巴菲特|芒格', s) and '她' in k + near: add('ta：同一句里有两个人，听得出是谁吗', c, s[:70])
+        for w, m in ((w, p.count(w)) for w in set(re.findall(r'巴菲特|芒格|[A-Z] 太太|老太太', p))):
+            if m >= 5: add('名字：一段里念了五次以上，会不会啰嗦', c, f'{w} {m} 次：{p[:30]}…')
         for m in re.finditer(CAPITAL, p): add('空话、口水话', c, p[max(0, m.start() - 15):m.end() + 15])
     for k in sorted(hit, key=lambda k: not k.startswith('必改')):
         print(f'\n## {k}（{len(hit[k])}）')
