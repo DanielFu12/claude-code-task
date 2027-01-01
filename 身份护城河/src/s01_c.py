@@ -47,7 +47,7 @@ def s_h4(cv, t, t0, t1):
     if t < m6: cut(cv, t, [(m3, 'hm_1923', dict(z=(1.0, 1.05), gain=.80, c0=(.5, .45))), (m4, 'dd_mir', dict(off=1.55)), (m5, 'dd_show', {}), (WT('h4', '慢慢积累') - .1, 'dd_car', dict(off=2.6))], m6); low(cv, t, m3 + .05, '大家心里都有数', '这种名声', te=m4 - .02); low(cv, t, m4 + .05, '往往要很多年', te=m5 - .02); low(cv, t, m5 + .05, '一个又一个场合，攒出来', size=P(76, 84)); return
     if t < m7: shot(cv, t, 'hm_scarf', m6, m7, z=(1.14, 1.04)); low(cv, t, m6 + .05, '打一次广告，买不来', col=PINK); return
     if t < m8: deep(cv, t); big(cv, '地位信号', CX, P(600, 370), P(130, 124), on(t, m7, .25), WHITE); big(cv, '有可能成为护城河', CX, P(800, 560), P(112, 130), pop(t, HIT['moat'] - .1)[1], GOLD, GOLDG); return
-    if t < ma: cut(cv, t, [(m8, 'hm_ams', {}), (m9, 'hm_ostrich', {})], ma); low(cv, t, m8 + .1, '卖得贵，也不全因为地位', te=m9 - .02, size=P(74, 84)); low(cv, t, m9 + .02, '有人，就是喜欢它', col=TEAL); return
+    if t < ma: cut(cv, t, [(m8, 'hm_ams', {}), (m9, 'hm_ostrich', {})], ma); low(cv, t, m8 + .1, '卖得贵，也不全因为地位', te=m9 - .02, size=P(74, 84)); low(cv, t, m9 + .02, '有人，就是喜欢它'); return
     cut(cv, t, [(ma, 'kelly_red', dict(z=(1.5, 1.6), c0=P((.55, .55), (.5, .45)))), (mb, 'birkin_croc', dict(c0=(.5, .55), z=(1.04, 1.10)))], t1); low(cv, t, ma + .05, '法国手工制作，做工好', te=mb - .02); low(cv, t, mb + .02, '数量也有限')
 
 
