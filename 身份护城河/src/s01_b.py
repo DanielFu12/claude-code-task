@@ -20,7 +20,7 @@ def s_e2(cv, t, t0, t1):
     if t < m1: deep(cv, t); q5(cv, t, on(t, t0, .2), [on(t, t0 + .4), 0, 0], '三个问题', 3); return
     if t < m2: shot(cv, t, 'kelly_red', m1, m2, z=(1.0, 1.10), c0=P((.45, .5), (.5, .42))); low(cv, t, HIT['kelly'] - .1, '凯莉包', '爱马仕', col=GOLD, size=P(110, 110)); return
     if t < m9:
-        r3d(cv, t, 'kelly', at=am(t, [(m2, 0), (m4 + .2, 44), (m4 + 1.2, 72), (m7 + .3, 112), (m8 + 1.2, 158), (m9, 200)]), dy=P(-190, -50)); say3(cv, t, m2 + .05, ['包身是梯形'], WHITE, te=m3 - .02); say3(cv, t, m3 + .02, ['正面一把小锁'], WHITE, te=m4 - .02); say3(cv, t, m4 + .05, ['把牌子的名字遮住'] if VERT else ['把牌子的', '名字遮住'], GOLD, te=m5 - .02)
+        r3d(cv, t, 'kelly', at=am(t, [(m2, 0), (m4 + .2, 44), (m4 + 1.2, 72), (m7 + .3, 112), (m8 + 1.2, 158), (m9, 200)]), dy=P(-278, -50)); say3(cv, t, m2 + .05, ['包身是梯形'], WHITE, te=m3 - .02); say3(cv, t, m3 + .02, ['正面一把小锁'], WHITE, te=m4 - .02); say3(cv, t, m4 + .05, ['把牌子的名字遮住'] if VERT else ['把牌子的', '名字遮住'], GOLD, te=m5 - .02)
         say3(cv, t, m5 + .02, ['懂的人：', '还是认得出来'], GOLD, te=m6 - .02); say3(cv, t, m6 + .02, ['不懂的人：', '只觉得做工不错'], MUTE, te=m7 - .02); say3(cv, t, m7 + .02, ['这算认得出吗？'], WHITE, te=m8 - .02); say3(cv, t, m8 + .02, ['要看，买的人', '在意谁的看法']); return
     if t < ma: cut(cv, t, [(m9, 'glasses', {}), (WT('e2', '有些有钱人') - .1, 'dd_car', dict(off=2.6))], ma); low(cv, t, m9 + .1, '一项研究发现', te=WT('e2', '有些有钱人') - .12); low(cv, t, WT('e2', '有些有钱人') - .05, '有些有钱人，并不想张扬', size=P(74, 84)); return
     if t < mb: shot(cv, t, 'hm_scarf', ma, mb, z=(1.04, 1.14)); low(cv, t, ma + .1, '愿意多花钱，买低调标志', size=P(74, 84)); return
@@ -41,7 +41,7 @@ def s_e3(cv, t, t0, t1):
     if t < m4:
         deep(cv, t); a = on(t, m2, .2); k = on(t, m3); X, Y, s = P((290, 790), (560, 1360)), P(640, 450), P(390, 400); title(cv, '两件衣服，差一个标志', a, WHITE, P(300, 176), P(68, 68)); shirt(cv, X[0], Y, s, a * (1 - .45 * k)); shirt(cv, X[1], Y, s, a, on(t, m2 + .5)); [label(cv, z, x, Y + P(290, 270), P(54, 56), WHITE, a, 'sans_black') for z, x in zip(('没有标志', '有奢侈品牌标志'), X)]; label(cv, '更容易得到优待', *P((CX, 1110), (X[1], 805)), P(80, 66), GOLD, k, 'sans_black'); source(cv, 'Nelissen、Meijers，2011 年，《进化与人类行为》', a); return
     if t < m5: shot(cv, t, 'snow', m4, m5); low(cv, t, m4 + .1, '后来，瑞士又做了一次', '类似的实验', size=P(76, 84)); return
-    if t < m6: shot(cv, t, 'glasses', m5, m6, off=6.0); low(cv, t, m5 + .05, '看照片：觉得更有钱', col=SKY); return
+    if t < m6: shot(cv, t, 'ph_cafe', m5, m6, off=5.0); low(cv, t, m5 + .05, '看照片：觉得更有钱', col=SKY); return
     if t < m7:
         mk = mb - .35
         if t < mk: shot(cv, t, 'note', m6, mk); low(cv, t, m6 + .05, '到街上：填问卷、募捐', te=None); return
@@ -67,7 +67,7 @@ def paybar(cv, t, a, k1, k2, y=None, parts=None):
     y = y or P(640, 400); h = P(190, 170); X0, X1 = P(80, 300), P(1000, 1620); xm = X0 + (X1 - X0) / 3; hseg(cv, X0, xm, y, h, mix(SKY, INK, .08), a * k1, '10 元', P(72, 80)); w = (X1 - xm) * ease(k2)
     if parts is None: hseg(cv, xm, xm + w, y, h, mix(GOLD, INK, .05), a * min(1, k2 * 3), '20 元' if k2 > .9 else None, P(84, 92))
     else:
-        for i, (s, c) in enumerate(parts): d = (X1 - xm) / len(parts); hseg(cv, xm + d * i, xm + d * (i + 1), y, h, mix(c, INK, .08), a, s, P(48, 54))
+        for i, (s, c) in enumerate(parts): d = (X1 - xm) / len(parts); hseg(cv, xm + d * i, xm + d * (i + 1), y, h, mix(c, INK, .08), a, s, P(44, 54))
     return X0, xm, X1, y, h
 
 
@@ -87,7 +87,7 @@ def s_e5(cv, t, t0, t1):
 # ── 还有别的解释吗 ──
 def s_f1(cv, t, t0, t1):
     m1, m2, m3, m4, m5 = M('f1', '我们很少有机会', '能做的，', '再想一想', '最容易犯的错', '这是因为地位')
-    if t < m2: cut(cv, t, [(t0, 'news_paper', {}), (m1, 'city_n', {})], m2); low(cv, t, t0 + .2, '平时看一家公司', te=m1 - .02); low(cv, t, m1 + .05, '很少有机会去做实验'); return
+    if t < m2: cut(cv, t, [(t0, 'meeting', {}), (m1, 'city_n', {})], m2); low(cv, t, t0 + .2, '平时看一家公司', te=m1 - .02); low(cv, t, m1 + .05, '很少有机会去做实验'); return
     if t < m4: cut(cv, t, [(m2, 'typing_phone', {}), (m3, 'think', {})], m4); low(cv, t, m2 + .05, '能做的，是多找线索', te=m3 - .02); low(cv, t, m3 + .05, '有没有别的解释？', col=GOLD); return
     deep(cv, t); neq(cv, t, '卖得贵', '因为地位', m4 + .3, HIT['wrong'] + .35, HIT['wrong'] - .1)
 
