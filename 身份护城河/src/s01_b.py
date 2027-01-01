@@ -22,7 +22,7 @@ def s_e2(cv, t, t0, t1):
     if t < m9:
         r3d(cv, t, 'kelly', at=am(t, [(m2, 0), (m4 + .2, 44), (m4 + 1.2, 72), (m7 + .3, 112), (m8 + 1.2, 158), (m9, 200)]), dy=P(-325, -185)); say3(cv, t, m2 + .05, ['包身是梯形'], WHITE, te=m3 - .02); say3(cv, t, m3 + .02, ['正面一把小锁'], WHITE, te=m4 - .02); say3(cv, t, m4 + .05, ['把牌子的名字遮住'] if VERT else ['把牌子的', '名字遮住'], GOLD, te=m5 - .02)
         say3(cv, t, m5 + .02, ['懂的人：', '还是认得出来'], GOLD, te=m6 - .02); say3(cv, t, m6 + .02, ['不懂的人：', '只觉得做工不错'], MUTE, te=m7 - .02); say3(cv, t, m7 + .02, ['这算认得出吗？'], WHITE, te=m8 - .02); say3(cv, t, m8 + .02, ['要看，买的人', '在意谁的看法']); return
-    if t < ma: cut(cv, t, [(m9, 'glasses', {}), (WT('e2', '有些有钱人') - .1, 'dd_car', dict(off=2.6))], ma); low(cv, t, m9 + .1, '一项研究发现', te=WT('e2', '有些有钱人') - .12); low(cv, t, WT('e2', '有些有钱人') - .05, '有些有钱人，并不想张扬', size=P(74, 84)); return
+    if t < ma: cut(cv, t, [(m9, 'glasses', {}), (WT('e2', '有些有钱人') - .1, 'letter', dict(off=10.0, gain=1.25, c0=P((0.34, 0.5), (0.5, 0.5))))], ma); low(cv, t, m9 + .1, '一项研究发现', te=WT('e2', '有些有钱人') - .12); low(cv, t, WT('e2', '有些有钱人') - .05, '有些有钱人，并不想张扬', size=P(74, 84)); return
     if t < mb: shot(cv, t, 'hm_scarf', ma, mb, z=(1.04, 1.14)); low(cv, t, ma + .1, '愿意多花钱，买低调标志', size=P(74, 84)); return
     deep(cv, t); a = on(t, mb, .2); k = on(t, WT('e2', '懂的人认得出', ) - .1, .5); crowdhot(cv, t, a, {P(34, 27), P(36, 29), P(45, 48), P(63, 71)}, k); label(cv, '懂的人认得出，就够了', CX, P(300, 176), P(76, 72), GOLD, k, 'sans_black'); source(cv, '研究：Han、Nunes、Drèze，2010 年，《营销杂志》', a)
 
