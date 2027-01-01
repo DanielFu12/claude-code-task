@@ -32,7 +32,7 @@ def s_h3(cv, t, t0, t1):
     if t < m3: r3d(cv, t, 'kelly', at=am(t, [(m2, 0), (m3, 40)]), dy=P(-190, -185)); say3(cv, t, m2 + .05, ['就说这款包'], WHITE); return
     if t < m4: cut(cv, t, [(m3, 'gk_3', dict(c0=P((.5, .5), (.5, .22)))), (mg, 'gk_1', dict(c0=P((.5, .5), (.5, .25)))), (mk, 'gk_2', dict(c0=P((.5, .5), (.5, .35))))], m4); q = pop(t, m3 + .1); nlab(cv, '二十世纪', q[1] * (1 - on(t, mg - .17, .15))); num(cv, NX, NY, '50', '年代', q[1] * (1 - on(t, mg - .17, .15)), NS, anchor='l'); low(cv, t, mg + .05, '格蕾丝·凯莉', '摩纳哥王妃', te=mk - .02, col=GOLD, size=P(96, 104)); low(cv, t, mk + .05, '拎着它的照片，流传开来'); return
     if t < m5: shot(cv, t, 'kelly_red', m4, m5, z=(1.10, 1.0), c0=P((.45, .5), (.5, .42))); low(cv, t, m4 + .1, '从此，它叫“凯莉包”', col=GOLD); return
-    if t < m7: cut(cv, t, [(m5, 'cut_cloth', {}), (m6, 'sew', {})], m7); low(cv, t, m5 + .05, '别家，也能请来好工匠', te=m6 - .02); low(cv, t, m6 + .02, '也能做出同样好的包'); return
+    if t < m7: cut(cv, t, [(m5, 'cut_cloth', dict(gain=1.9, c0=P((0.10, 0.42), (0.40, 0.45)), c1=P((0.16, 0.42), (0.42, 0.45)), z=P((1.12, 1.18), (1.05, 1.12)))), (m6, 'sew', {})], m7); low(cv, t, m5 + .05, '别家，也能请来好工匠', te=m6 - .02); low(cv, t, m6 + .02, '也能做出同样好的包'); return
     r3d(cv, t, 'minds', at=am(t, [(m7, 96), (t1, 158)]), dy=P(-84, 36)); saytop(cv, t, m7 + .2, ['却很难，让那么多人', '一起改变想法'] if VERT else ['却很难让那么多人，一起改变想法'])
 
 
@@ -73,7 +73,7 @@ def s_m2(cv, t, t0, t1):
     if t < m6: shot(cv, t, 'typing_phone', m5, m6); low(cv, t, m5 + .05, '公司，也可以自己卖', '比如，用自家的手机应用'); return
     deep(cv, t); a = on(t, m6, .2); yb = P(1060, 740); xs = P((330, 750), (700, 1220)); w = P(250, 280); k1, k2 = ease(lin(t, m6 + .5, HIT['b845'])), ease(lin(t, m7, m7 + .7)); z = xfade(t, m8); title(cv, '2025 年，茅台酒卖给谁？', a, WHITE, P(300, 176), P(66, 66)); H_ = P(520, 365)
     for x, v, n, s, c, k in ((xs[0], 845.43, '845', '自己直接卖', GOLD, k1), (xs[1], 842.32, '842', '交给经销商卖', (0.50, 0.57, 0.70), k2)): vbar(cv, x, yb, w, H_ * v / 860 * k, mix(c, INK, .06), a, n if k > .95 else None, P(92, 92), s, P(50, 52)); k > .95 and label(cv, '亿元', x, yb - H_ * .5, P(52, 54), INK, a, 'sans_black', shadow=0)
-    label(cv, '第一次超过', *P((CX, 1225), (1610, 420)), P(68, 62), GOLD, on(t, m7 + .6) * z[0], 'sans_black'); label(cv, '更多差价，留给了公司' if VERT else '差价，归公司', *P((CX, 1225), (1610, 420)), P(68, 62), GOLD, z[1], 'sans_black'); source(cv, '贵州茅台 2025 年年报（媒体转引）', a)
+    label(cv, '第一次超过', *P((CX, 1225), (1610, 420)), P(68, 62), GOLD, on(t, m7 + .6) * z[0], 'sans_black'); label(cv, '更多差价，留给了公司' if VERT else '更多差价留给公司', *P((CX, 1225), (1610, 420)), P(68, 50), GOLD, z[1], 'sans_black'); source(cv, '贵州茅台 2025 年年报（媒体转引）', a)
 
 
 PH = [(0, 2220), (.05, 2230), (.11, 2180), (.17, 2120), (.22, 1980), (.26, 1860), (.31, 1830), (.36, 1760), (.41, 1660), (.45, 1580), (.475, 1485), (.54, 1540), (.62, 1560), (.72, 1620), (.80, 1650), (.90, 1690), (.96, 1700), (1.0, 1670)]

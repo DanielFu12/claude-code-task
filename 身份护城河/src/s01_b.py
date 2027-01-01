@@ -3,7 +3,7 @@ def s_e1(cv, t, t0, t1):
     m1, m2, m3, q1, q2, q3 = M('e1', '怎么知道客人', '既然地位', '再看客人自己', '第一，', '第二，', '第三，'); mb = WT('e1', '就得先看别人') - .1
     if t < m2: cut(cv, t, [(t0, 'hermes_scarf', dict(z=(1.06, 1.14))), (m1, 'shibuya', dict(off=7.9))], m2); low(cv, t, t0 + .3, '看到一样东西卖得贵', te=m1 - .02); low(cv, t, m1 + .05, '客人在为地位付钱吗？', col=GOLD, size=P(76, 84)); return
     if t < q1:
-        deep(cv, t); a = on(t, m2, .25); k1, k2 = on(t, mb), on(t, m3); C = P([(300, 660), (780, 660)], [(560, 470), (1360, 470)])
+        deep(cv, t); a = on(t, m2, .25); k1, k2 = on(t, mb), on(t, m3); C = P([(300, 660), (780, 660)], [(560, 470), (1360, 470)]); title(cv, '地位，在别人的心里', a, GOLD, P(330, 196), P(76, 68))
         for (x, y), ic, s, s2, c, k in zip(C, ('groups', 'person'), ('先看别人', '再看客人'), ('认得吗？高看吗？', '为什么多付钱？'), (SKY, GOLD), (k1, k2)): L = layer(); circle(L, (x, y), P(150, 150), fill=True); fill(cv, L, mix(c, INK, .88 - .14 * k), a); icon(cv, ic, x, y, P(165, 165), mix(GDIM, c, k), a); label(cv, s, x, y + P(230, 225), P(72, 70), WHITE, a * k, 'sans_black'); label(cv, s2, x, y + P(325, 312), P(48, 50), c, a * k, 'sans_black')
         garrow(cv, *P(((460, 660), (620, 660)), ((760, 470), (1160, 470))), k2, 1.0); return
     r3d(cv, t, 'five', at=am(t, [(q1, 20), (q1 + .35, 34), (q2, 48), (q2 + .35, 64), (q3, 78), (q3 + .35, 94), (t1, 112)])); k = [pop(t, q) for q in (q1, q2, q3)]; i = 0 if t < q2 else 1 if t < q3 else 2
