@@ -55,14 +55,14 @@ def s_p1(cv, t, t0, t1):
     if t < a2: cut(cv, t, [(a1, 'food_plate', {}), (WT('p1', '好用') - .1, 'ph_cafe', {})], a2); low(cv, t, a1 + .1, '东西本身好', '第一种', col=SKY); return
     if t < a3: cut(cv, t, [(a2, 'vio1', {}), (b2, 'mg_mir', dict(off=1.5))], a3); low(cv, t, a2 + .1, '自己心里舒服', '第二种', te=b2 - .02, col=TEAL); low(cv, t, b2 + .02, '觉得它符合自己的身份', '第二种', col=TEAL, size=P(74, 84)); return
     if t < a4: cut(cv, t, [(a3, 'dd_show', {}), (b3, 'diners', {})], a4); low(cv, t, a3 + .1, '想让别人看得起我', '第三种', te=b3 - .02, col=GOLD); low(cv, t, b3 + .02, '想让对方觉得受重视', '第三种', col=GOLD); return
-    shot(cv, t, 'mt_auct', a4, t1, z=(1.0, 1.10)); low(cv, t, a4 + .1, '为以后打算', '第四种', te=b4 - .02, col=LAV); low(cv, t, b4 + .02, '还能卖个好价钱', '第四种', col=LAV)
+    shot(cv, t, 'mt_auct', a4, t1, z=(1.0, 1.10), gain=P(0.9, 0.6)); low(cv, t, a4 + .1, '为以后打算', '第四种', te=b4 - .02, col=GOLD); low(cv, t, b4 + .02, '还能卖个好价钱', '第四种', col=GOLD)
 
 
 def s_p2(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('p2', '比如一个人', '他可能是喜欢', '可能是想犒劳', '也可能是觉得', '换成请客', '桌上摆一瓶', '主人有面子', '客人也觉得')
     if t < m1: deep(cv, t); quad(cv, t, on(t, t0, .2), [on(t, t0 + .1 * i) for i in range(4)], hd='常常混在一起'); return
-    r3d(cv, t, 'solo', at=am(t, [(m1, 0), (m5, 74), (m5 + 1.9, 140), (t1, 222)])); S = lambda ts, l, c=GOLD, te=None: say3(cv, t, ts, l, c, te)
-    S(m1 + .15, ['自己在家', '倒一杯茅台'], WHITE, m2 - .02); S(m2 + .02, ['也许，喜欢这个味道'] if VERT else ['也许，喜欢', '这个味道'], SKY, m3 - .02); S(m3 + .02, ['也许，犒劳自己'] if VERT else ['也许，', '犒劳自己'], TEAL, m4 - .02); S(m4 + .02, ['也许觉得', '它符合自己的身份'], TEAL, m5 - .02); S(m5 + .1, ['换成请客'], WHITE, m7 - .02); S(m7 + .02, ['主人有面子', ' '], WHITE); S(m8 + .02, [' ', '客人受重视'])
+    r3d(cv, t, 'solo', at=am(t, [(m1, 0), (m5, 74), (m5 + 1.9, 140), (t1, 222)])); S = lambda ts, l, c=GOLD, te=None, y=None: say3(cv, t, ts, l, c, te, y=y)
+    S(m1 + .15, ['自己在家', '倒一杯茅台'], WHITE, m2 - .02); S(m2 + .02, ['也许，喜欢这个味道'] if VERT else ['也许，喜欢', '这个味道'], SKY, m3 - .02); S(m3 + .02, ['也许，犒劳自己'] if VERT else ['也许，', '犒劳自己'], TEAL, m4 - .02); S(m4 + .02, ['也许觉得', '它符合自己的身份'], TEAL, m5 - .02); S(m5 + .1, ['换成请客'], WHITE, m7 - .02, y=P(None, 230)); S(m7 + .02, ['主人有面子', ' '], WHITE, y=P(None, 230)); (label(cv, '客人受重视', *P((CX, int(SAYY + 78 * 1.36)), (1300, int(230 + 72 * 1.46))), P(78, 72), GOLD, on(t, m8 + .02), 'sans_black', P('c', 'l')))
 
 
 def s_p3(cv, t, t0, t1):
