@@ -29,7 +29,7 @@ def s_h2(cv, t, t0, t1):
 def s_h3(cv, t, t0, t1):
     m1, m2, m3, mk, m4, m5, m6, m7 = M('h3', '大家心里记住', '拿凯莉包来说', '二十世纪五十年代', '拎着它的照片', '后来，', '别的公司可以', '做出同样好', '却很难让'); mg = WT('h3', '摩纳哥王妃') - .1
     if t < m2: cut(cv, t, [(t0, 'hermes_paris2', {}), (m1, 'hm_georgev', {})], m2); low(cv, t, t0 + .25, '爱马仕不一样', te=m1 - .02); low(cv, t, m1 + .05, '大家记住的，是它的名字', col=GOLD, size=P(76, 84)); return
-    if t < m3: r3d(cv, t, 'kelly', at=am(t, [(m2, 0), (m3, 40)]), dy=P(-190, -50)); say3(cv, t, m2 + .05, ['就说这款包'], WHITE); return
+    if t < m3: r3d(cv, t, 'kelly', at=am(t, [(m2, 0), (m3, 40)]), dy=P(-190, -185)); say3(cv, t, m2 + .05, ['就说这款包'], WHITE); return
     if t < m4: cut(cv, t, [(m3, 'gk_3', dict(c0=P((.5, .5), (.5, .22)))), (mg, 'gk_1', dict(c0=P((.5, .5), (.5, .25)))), (mk, 'gk_2', dict(c0=P((.5, .5), (.5, .35))))], m4); q = pop(t, m3 + .1); nlab(cv, '二十世纪', q[1] * (1 - on(t, mg - .17, .15))); num(cv, NX, NY, '50', '年代', q[1] * (1 - on(t, mg - .17, .15)), NS, anchor='l'); low(cv, t, mg + .05, '格蕾丝·凯莉', '摩纳哥王妃', te=mk - .02, col=GOLD, size=P(96, 104)); low(cv, t, mk + .05, '拎着它的照片，流传开来'); return
     if t < m5: shot(cv, t, 'kelly_red', m4, m5, z=(1.10, 1.0), c0=P((.45, .5), (.5, .42))); low(cv, t, m4 + .1, '从此，它叫“凯莉包”', col=GOLD); return
     if t < m7: cut(cv, t, [(m5, 'cut_cloth', {}), (m6, 'sew', {})], m7); low(cv, t, m5 + .05, '别家，也能请来好工匠', te=m6 - .02); low(cv, t, m6 + .02, '也能做出同样好的包'); return
