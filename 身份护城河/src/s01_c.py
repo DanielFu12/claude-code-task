@@ -33,7 +33,7 @@ def s_h3(cv, t, t0, t1):
     if t < m4: cut(cv, t, [(m3, 'gk_3', dict(c0=P((.5, .5), (.5, .22)))), (mg, 'gk_1', dict(c0=P((.5, .5), (.5, .25)))), (mk, 'gk_2', dict(c0=P((.5, .5), (.5, .35))))], m4); q = pop(t, m3 + .1); nlab(cv, '二十世纪', q[1] * (1 - on(t, mg - .17, .15))); num(cv, NX, NY, '50', '年代', q[1] * (1 - on(t, mg - .17, .15)), NS, anchor='l'); low(cv, t, mg + .05, '格蕾丝·凯莉', '摩纳哥王妃', te=mk - .02, col=GOLD, size=P(96, 104)); low(cv, t, mk + .05, '拎着它的照片，流传开来'); return
     if t < m5: shot(cv, t, 'kelly_red', m4, m5, z=(1.10, 1.0), c0=P((.45, .5), (.5, .42))); low(cv, t, m4 + .1, '从此，它叫“凯莉包”', col=GOLD); return
     if t < m7: cut(cv, t, [(m5, 'cut_cloth', {}), (m6, 'sew', {})], m7); low(cv, t, m5 + .05, '别家，也能请来好工匠', te=m6 - .02); low(cv, t, m6 + .02, '也能做出同样好的包'); return
-    r3d(cv, t, 'minds', at=am(t, [(m7, 96), (t1, 158)]), dy=P(-84, 36)); saytop(cv, t, m7 + .2, ['却很难，让这么多人', '一起改变想法'] if VERT else ['却很难让这么多人，一起改变想法'])
+    r3d(cv, t, 'minds', at=am(t, [(m7, 96), (t1, 158)]), dy=P(-84, 36)); saytop(cv, t, m7 + .2, ['却很难，让那么多人', '一起改变想法'] if VERT else ['却很难让那么多人，一起改变想法'])
 
 
 

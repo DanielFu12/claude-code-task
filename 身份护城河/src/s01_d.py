@@ -59,7 +59,7 @@ def lose4(cv, t, a, ks, hd='地位，怎么丢掉？', hot=None):
 
 def s_d1(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('d1', '别人的想法一变', '常见的原因', '第一个，', '法国设计师', '最多的时候', '床单上', '平底锅上', '名字到处都是', '也就很难')
-    if t < m2: r3d(cv, t, 'minds', at=am(t, [(t0, 110), (m1, 150), (m1 + 2.2, 236), (m2, 252)]), dy=P(-84, 36)); saytop(cv, t, t0 + .25, ['地位', '在别人的心里'], WHITE, te=m1 - .02); saytop(cv, t, m1 + .1, ['想法一变', '地位也就没了'], PINK); return
+    if t < m2: r3d(cv, t, 'minds', at=am(t, [(t0, 110), (m1, 150), (m1 + 2.2, 236), (m2, 252)]), dy=P(-84, 36)); saytop(cv, t, t0 + .25, ['地位', '在别人的心里'], WHITE, te=m1 - .02); saytop(cv, t, m1 + .1, ['想法一变', '地位也可能没了'], PINK); return
     if t < m4: deep(cv, t); a = on(t, m2, .2); lose4(cv, t, a, [on(t, m3) if i == 0 else 0 for i in range(4)]); return
     if t < m5: cut(cv, t, [(m4, pick('pc_man', 'pc_shop'), {}), (WT('d1', '授权给很多') - .1, 'pc_shop', {})], m5); low(cv, t, m4 + .1, '皮尔·卡丹', '法国设计师', te=WT('d1', '授权给很多') - .12, col=GOLD, size=P(96, 104)); low(cv, t, WT('d1', '授权给很多') - .05, '把名字，授权给厂家'); return
     if t < m6: cut(cv, t, [(m5, 'pc_pens', {}), (WT('d1', '八百份') - .3, 'pc_car', {})], m6); ntag(cv, t, HIT['b800'] - .1, '最多的时候，大约有', '800', '份授权'); return
