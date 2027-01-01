@@ -102,7 +102,7 @@ def _r3frame(nm, i):
 
 _VY = _smooth(np.clip((_fy - P(980, 560)) / P(420, 400), 0, 1))[:, None, None]; _VT = _smooth(np.clip((P(260, 165) - _fy) / P(260, 75), 0, 1))[:, None, None]
 _VB = 1 - 0.96 * np.clip((np.arange(H, dtype=np.float32) - P(1290, 885)) / P(130, 80), 0, 1)[:, None, None] ** 0.8      # 字幕那一条压到近黑：走下来、滑下来的人先隐进去，不从字幕后面穿过
-R3DX = {k: 0 for k in 'pair guests flood sweep bags leave table final'.split()}          # 横版默认把画面往左挪一点，右边留出写字的地方；满幅镜头不挪
+R3DX = {k: 0 for k in 'pair guests flood sweep bags leave table final minds twob'.split()}          # 横版默认把画面往左挪一点，右边留出写字的地方；满幅镜头不挪
 def rdx(nm): return 0 if VERT else R3DX.get(nm, -200)
 _DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
 @functools.lru_cache(2)
@@ -127,7 +127,7 @@ def r3d(cv, t, nm, z=(1.0, 1.0), gain=1.0, at=None, shade=0.62, dx=None, dy=P(-8
     if f is None: return
     u = clamp((t - (b if n > 1 else 0)) / max(1, n / FPS)) if n > 1 else 0; zz = z[0] + (z[1] - z[0]) * u
     d_ = rdx(nm) if dx is None else dx
-    if zz > 1.001 or d_ or dy: f = cv2.warpAffine(f, np.float32([[zz, 0, CX * (1 - zz) + d_], [0, zz, H * 0.42 * (1 - zz) + dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE if abs(d_) > 260 else cv2.BORDER_REFLECT_101)
+    if zz > 1.001 or d_ or dy: f = cv2.warpAffine(f, np.float32([[zz, 0, CX * (1 - zz) + d_], [0, zz, H * 0.42 * (1 - zz) + dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE if abs(d_) > 150 else cv2.BORDER_REFLECT_101)
     if clr:                                                      # 标题区清空：上面那一条换成同一行的底色，掉下来的小球从标题下方才出现
         m_ = np.clip((clr[1] - np.arange(H, dtype=np.float32)) / (clr[1] - clr[0]), 0, 1)[:, None, None] * (clr[2] if len(clr) > 2 else 1); f = f * (1 - m_) + np.median(f, axis=1, keepdims=True) * m_
     cv[:] = f * gain * (1 - shade * _VY) * (1 - P(0.40, 0.93) * _VT)

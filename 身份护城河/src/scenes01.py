@@ -1,5 +1,5 @@
 # 第 01 期分镜（由 video.py exec 载入，共用其全部函数）；按章节分在 s01_a / s01_b / s01_c / s01_d
-for _n in ('s01_base', 's01_shop', 's01_a', 's01_b', 's01_c', 's01_d'):
+for _n in ('s01_base', 's01_p', 's01_a', 's01_b', 's01_c', 's01_d'):
     _p = os.path.join(_D, _n + '.py')
     if os.path.exists(_p): exec(compile(open(_p, encoding='utf-8').read(), _n + '.py', 'exec'))
 

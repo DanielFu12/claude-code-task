@@ -1,0 +1,7 @@
+kelly_red=Red Crocodile Kelly Bag.jpg
+gk_1956=Grace_Kelly_1956.jpg
+pc_pens=Pierre_Cardin_ball_pens.jpg
+pc_car=AMC_Javelin_Cardin_interior_um-logo.jpg
+pc_1978=Pierre_Cardin_1978.JPG
+pc_shop=Boutique_Pierre_Cardin_à_l'angle_de_l'avenue_de_Marigny_et_de_la_rue_du_Faubourg-Saint-Honoré.jpg
+gk_1972=Gracia_van_Monaco_(1972).jpg

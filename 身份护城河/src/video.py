@@ -1,4 +1,4 @@
-"""《多付的钱，买的是什么？｜身份成为护城河的三道关》全部分镜（竖版 1080×1920 / 横版 1920×1080 · 30fps，同一套场景按画幅排版；场景函数在 src/scenes01.py）。
+"""《多付的钱，买的是什么？｜社会地位象征型护城河》全部分镜（竖版 1080×1920 / 横版 1920×1080 · 30fps，同一套场景按画幅排版；场景函数在 src/scenes01.py）。
 python3 src/video.py WORK still t1 t2 ...    → WORK/still_<t>.png（横版：ORIENT=h 或 src/video_h.py → hstill_<t>.png）
 python3 src/video.py WORK chunk f0 f1 out.mp4 → 渲染 [f0,f1) 帧
 python3 src/video.py WORK audit t0 t1 step out.json → 记录版面，供 layout_audit.py 找重叠
@@ -418,11 +418,11 @@ def chapter_bar(cv, t):
     """顶部章节栏：九段短名 + 进度细条，全程显示；竖版上面一行再写当前章节的全名"""
     if t > HIT['logo'] - 0.3: return
     chs = tl.d['chapters']; n = len(chs); X0, X1 = BARX; g = P(8, 10); A = fade(t, 0.25, HIT['logo'] - 0.3, 0.6, 0.5); st = [0.0] + [c['start'] - 0.2 for c in chs[1:]] + [HIT['logo'] - 0.3]
-    ws = [text_w(c['tab'], 'sans_black', P(31, 32)) for c in chs]; pad = (X1 - X0 - sum(ws)) / n; xs = [X0 + sum(ws[:i]) + pad * i for i in range(n + 1)]          # 每段宽度随短名字数走，字和字不挤在一起
-    cv *= 1 - (1 - _BS) * A; sz = P(31, 32)
+    T_ = 'tabv' if VERT else 'tab'; ws = [text_w(c[T_], 'sans_black', P(34, 32)) for c in chs]; pad = (X1 - X0 - sum(ws)) / n; xs = [X0 + sum(ws[:i]) + pad * i for i in range(n + 1)]          # 每段宽度随短名字数走，字和字不挤在一起
+    cv *= 1 - (1 - _BS) * A; sz = P(34, 32)
     for i, c in enumerate(chs):
         k = lin(t, st[i], st[i + 1]); on_ = ease(lin(t, st[i], st[i] + 0.4)) if i else 1.0; off = ease(lin(t, st[i + 1], st[i + 1] + 0.4)); x0, x1 = xs[i] + g / 2, xs[i + 1] - g / 2
-        col = mix(mix((0.56, 0.60, 0.67), GOLD_HI, on_), (0.80, 0.82, 0.86), off); label(cv, c['tab'], (x0 + x1) / 2, BARY, sz, col, A, 'sans_black', shadow=0.9); y = BARY + P(30, 30)
+        col = mix(mix((0.56, 0.60, 0.67), GOLD_HI, on_), (0.80, 0.82, 0.86), off); label(cv, c[T_], (x0 + x1) / 2, BARY, sz, col, A, 'sans_black', shadow=0.9); y = BARY + P(30, 30)
         _bar(cv, x0, y, x1, 6, (0.34, 0.37, 0.44), 0.85 * A)
         if k > 0.004: _bar(cv, x0, y, x0 + max(6, (x1 - x0) * k), 6, mix(GOLD, mix(GOLD, (0.5, 0.5, 0.5), 0.35), off), A)
     if VERT:
@@ -432,7 +432,7 @@ def chapter_bar(cv, t):
 
 # ── 字幕：白字黑描边、无底条，单行；按逐字时间戳 ──
 NOSUB = set(); HANG = set(); PUN = '，。：；？！、'; MAXCH = P(17, 26); NUMC = '一二三四五六七八九十百千万亿半两'      # 数字中间不断行
-KEEPW = ('巴哈马群岛', '皮尔·卡丹', '批发价', '零售价', '护城河', '爱马仕', '公务接待', '自己的名字')      # 这些词中间不断行
+KEEPW = ('巴哈马群岛', '皮尔·卡丹', '批发价', '零售价', '护城河', '爱马仕', '自己的名字', '官方零售价', '出厂价', '地位信号', '山姆会员店', '关灯测试', '格蕾丝·凯莉', '圈内认同', '社会比较', '铂金包', '开市客', '凯莉包', '会员费', '经销商', '别人的目光', '好丽友派', '平底锅', '代购', '茅台', '山姆', '二手价', '定价权')      # 这些词中间不断行
 def _ln(x): return sum(0.56 if ord(ch) < 128 else 1 for ch in x.strip(PUN + ' '))
 
 

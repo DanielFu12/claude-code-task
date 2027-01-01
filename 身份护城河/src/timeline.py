@@ -10,10 +10,11 @@ BPM = 96.0; BEAT = 60 / BPM; BAR = 4 * BEAT
 INTRO = 1.5            # 冷开场：第一句前的环境声 + 画面起
 OUTRO = 12.0           # 最后一句后：片尾品牌动画
 CHAPTERS = [  # (起始句, 章节全名, 英文, 章节栏短名)
-    ('o1', '', '', '菠萝'), ('p1', '01 · 多付的钱，买的是什么', 'WHAT THE EXTRA MONEY BUYS', '多付的钱'), ('a1', '02 · 第一关：认得出', 'CAN PEOPLE TELL', '认得出'),
-    ('b1', '03 · 第二关：仿不了', 'CAN ANYONE COPY IT', '仿不了'), ('c1', '04 · 第三关：稀释不了', 'DOES IT SURVIVE BEING COMMON', '稀释不了'),
-    ('m1', '05 · 贵州茅台，过了几关', 'TESTING MOUTAI', '茅台'), ('g1', '06 · 小区门口的水果店', 'THE FRUIT SHOP', '水果店'), ('d1', '07 · 身份护城河是怎么丢的', 'HOW IT IS LOST', '怎么丢'),
-    ('q1', '08 · 带走一张检查表', 'FOUR STEPS TO KEEP', '带走什么')]
+    ('o1', '', '', '菠萝'), ('p1', '01 · 为什么付钱', 'WHY PEOPLE PAY MORE', '为什么付钱'), ('e1', '02 · 三个问题', 'THREE QUESTIONS FIRST', '三个问题'),
+    ('f1', '03 · 还有别的解释吗', 'RULE OUT OTHER REASONS', '别的解释'), ('h1', '04 · 换得掉吗', 'CAN A RIVAL REPLACE IT', '换得掉吗'),
+    ('m1', '05 · 留得下吗', 'WHO KEEPS THE MONEY', '留得下吗'), ('k1', '06 · 看看山姆', 'TESTING SAM’S CLUB', '看看山姆'), ('d1', '07 · 地位是怎么丢掉的', 'HOW STATUS IS LOST', '怎么丢掉'),
+    ('q1', '08 · 带走五个问题', 'FIVE QUESTIONS TO KEEP', '五个问题')]
+TABV = ('菠萝', '理由', '三问', '排除', '替换', '留钱', '山姆', '丢掉', '五问')      # 竖版章节栏只放得下两个字；全名写在上面一行
 SNAP = {c[0] for c in CHAPTERS[1:]}
 
 
@@ -32,7 +33,7 @@ def build(work):
     ch = []
     for i, (lid, name, en, tab) in enumerate(CHAPTERS):
         s = next(x for x in segs if x['id'] == lid)['start']
-        ch.append(dict(id=lid, name=name, en=en, tab=tab, start=s))
+        ch.append(dict(id=lid, name=name, en=en, tab=tab, tabv=TABV[i], start=s))
     tl = dict(total=round(total, 3), bpm=BPM, segs=segs, chapters=ch)
     json.dump(tl, open(os.path.join(work, 'timeline.json'), 'w'), ensure_ascii=False, indent=0)
     return tl

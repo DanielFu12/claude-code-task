@@ -126,3 +126,7 @@ px_belt|old
 cloth_b|old
 vio1|old
 bk_oven|old
+# 1956-04-12 环球新闻片（公有领域）：格蕾丝·凯莉赴摩纳哥途中；已截好放在 media/clips/gk_1–3.mp4
+gk_1|old
+gk_2|old
+gk_3|old

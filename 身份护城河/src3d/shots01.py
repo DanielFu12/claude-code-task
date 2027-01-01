@@ -208,6 +208,9 @@ def s_final(v):
     return 0, 10, an
 
 
+exec(compile(open(os.path.join(HERE, 'shots01b.py'), encoding='utf-8').read(), 'shots01b.py', 'exec'))
+
+
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'pts':
     out = {}
     for nm in (sys.argv[2].split(',') if len(sys.argv) > 2 else SH):
