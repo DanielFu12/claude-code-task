@@ -53,7 +53,7 @@ def s_p1(cv, t, t0, t1):
     if t < m1: cut(cv, t, [(t0, 'esc', {}), (m0, 'cl_try', {})], m1); low(cv, t, m0 + .05, '到底在为什么付钱？'); return
     if t < a1: deep(cv, t); quad(cv, t, on(t, m1, .2), [0, 0, 0, 0], hd='付钱的四种理由'); [label(cv, '？', *P((300 + 480 * (i % 2), 600 + 370 * (i // 2)), (330 + 420 * i, 480)), P(110, 116), R4[i][2], pop(t, m1 + .2 + .14 * i)[1], 'sans_black') for i in range(4)]; return
     if t < a2: cut(cv, t, [(a1, 'food_plate', {}), (WT('p1', '好用') - .1, 'ph_cafe', {})], a2); low(cv, t, a1 + .1, '东西本身好', '第一种', col=SKY); return
-    if t < a3: cut(cv, t, [(a2, 'vio1', {}), (b2, 'dd_mir', {})], a3); low(cv, t, a2 + .1, '自己心里舒服', '第二种', te=b2 - .02, col=TEAL); low(cv, t, b2 + .02, '觉得它符合自己的身份', '第二种', col=TEAL, size=P(74, 84)); return
+    if t < a3: cut(cv, t, [(a2, 'vio1', {}), (b2, 'mg_mir', dict(off=1.5))], a3); low(cv, t, a2 + .1, '自己心里舒服', '第二种', te=b2 - .02, col=TEAL); low(cv, t, b2 + .02, '觉得它符合自己的身份', '第二种', col=TEAL, size=P(74, 84)); return
     if t < a4: cut(cv, t, [(a3, 'dd_show', {}), (b3, 'diners', {})], a4); low(cv, t, a3 + .1, '想让别人看得起我', '第三种', te=b3 - .02, col=GOLD); low(cv, t, b3 + .02, '想让对方觉得受重视', '第三种', col=GOLD); return
     shot(cv, t, 'mt_auct', a4, t1, z=(1.0, 1.10)); low(cv, t, a4 + .1, '为以后打算', '第四种', te=b4 - .02, col=LAV); low(cv, t, b4 + .02, '还能卖个好价钱', '第四种', col=LAV)
 
