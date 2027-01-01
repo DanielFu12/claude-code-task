@@ -104,7 +104,7 @@ def s_m4(cv, t, t0, t1):
     if t < m6: cut(cv, t, [(m2, 'banquet', {}), (m3, 'moutai_bottle', dict(z=(1.02, 1.08))), (m4, pick('mt_rest', 'wine1'), {}), (m5, 'jiao', {})], m6); low(cv, t, m2 + .05, '宴席上，摆出一瓶飞天', te=m3 - .02); low(cv, t, m3 + .05, '大多数客人，都认得', te=m4 - .02); low(cv, t, m4 + .05, '主人也觉得有面子', te=m5 - .02); low(cv, t, m5 + .05, '别的酒，很难有这个分量', size=P(76, 84)); return
     if t < m7:
         deep(cv, t); a = on(t, m6, .2); k = lin(t, HIT['b93'] - 1.6, HIT['b93'] + .3); hund(cv, a, lambda i: (mix(GOLD, (0.34, 0.37, 0.44), on(k, 0.0, 1.0) if i >= 93 else 0), 1.0), y0=P(400, 290), dy=P(78, 92), ic='payments'); label(cv, '每卖 100 元茅台酒', CX, P(290, 170), P(66, 66), WHITE, a, 'sans_black'); q = pop(t, HIT['b93'] - .05); num(cv, CX, P(1235, 800), '93', '元多，扣掉生产成本后剩下', q[1], P(104, 106), P(44, 54)); source(cv, '贵州茅台 2025 年年报：茅台酒毛利率 93.53%', a); return
-    if t < r0: cut(cv, t, [(m7, 'food_serve', {}), (m8, 'news_paper', dict(off=3.0))], r0); low(cv, t, m7 + .1, '多少人，是为了面子才买？', te=m8 - .02, size=P(72, 84)); low(cv, t, m8 + .02, '没有实验来证明，只是推断', size=P(72, 84)); return
+    if t < r0: cut(cv, t, [(m7, 'food_serve', {}), (m8, 'st_home', dict(off=1.0, gain=0.72))], r0); low(cv, t, m7 + .1, '多少人，是为了面子才买？', te=m8 - .02, size=P(72, 84)); low(cv, t, m8 + .02, '没有实验来证明，只是推断', size=P(72, 84)); return
     if t < mg:
         deep(cv, t); a = on(t, r0, .2); title(cv, '卖得贵，也不全是地位', a, WHITE, P(290, 176), P(70, 68)); R_ = (('restaurant', '图味道', SKY), ('handshake', '图礼数', ORANGE), ('verified', '图放心', TEAL), ('person', '符合自己的身份', LAV), ('inventory_2', '买来收藏', GOLD))
         for i, (ic, s, c) in enumerate(R_):

@@ -53,11 +53,17 @@ def s_e3(cv, t, t0, t1):
     cut(cv, t, [(m9, 'crowd_gz', dict(off=5.0)), (ma, 'dd_show', dict(off=2.2))], t1); low(cv, t, m9 + .05, '会不会高看，不能靠猜', te=ma - .02); low(cv, t, ma + .05, '要看别人真实的反应', col=GOLD)
 
 
+def dimlogo(cv, k):
+    """灯关了：包上的金色标志跟着暗下去，融进皮面（标志比周围亮的部分压掉八成多）"""
+    if k <= 0: return
+    x, y = P((793, 1056), (1443, 838)); r = P(44, 52); q = cv[y - r:y + r, x - r:x + r]; g = np.median(q.reshape(-1, 3), axis=0); q[:] = q + (np.minimum(q, g * 1.12) - q) * (0.84 * k)
+
+
 def s_e4(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8 = M('e4', '这里有一个', '把别人的目光', '假设有两只包', '只是其中一只', '灯亮着的时候', '愿意为这个', '灯关了以后', '你只愿意'); of_ = HIT['off_e4']
     if t < m1: deep(cv, t); q5(cv, t, on(t, t0, .2), [1, 1, on(t, t0 + .4)], '三个问题', 3); return
     if t < m3: r3d(cv, t, 'pine', at=am(t, [(m1, 0), (m3, 112)])); q = pop(t, HIT['test'] - .1); a = 1 - on(t, m2 - .25, .2); big(cv, '关灯测试', *P((CX, 1200), (1500, 480)), P(150, 124), q[1] * a, GOLD, GOLDG, scale=q[0], glow=.5); say3(cv, t, m2 + .05, ['灯光', '就是别人的目光']); return
-    r3d(cv, t, 'twob', at=am(t, [(m3, 0), (m5, 42), (of_, 89), (of_ + .2, 96), (t1, 140)])); S = lambda ts, l, c=GOLD, te=None: saymid(cv, t, ts, l, c, te)
+    r3d(cv, t, 'twob', at=am(t, [(m3, 0), (m5, 42), (of_, 89), (of_ + .2, 96), (t1, 140)])); dimlogo(cv, on(t, of_, .2)); S = lambda ts, l, c=GOLD, te=None: saymid(cv, t, ts, l, c, te)
     S(m3 + .1, ['两只包', '材质、做工都一样'], WHITE, m4 - .02); S(m4 + .02, ['其中一只，带着', '大家认得的标志'], GOLD, m5 - .02); S(m5 + .02, ['灯亮着：', '背着去聚会'], WHITE, m6 - .02); X = CX
     a = fade(t, m6, of_ - .05, .25, .2); label(cv, '为这个标志，多付', X, P(1180, 320), P(58, 54), WHITE, a, 'sans_black'); q = pop(t, HIT['p30'] - .05); num(cv, X, P(1305, 440), '30', '元', q[1] * (1 - on(t, of_ - .25, .2)), P(140, 150), scale=q[0]); S(of_ + .15, ['灯关了', '谁也看不见'], WHITE, m8 - .02); label(cv, '只愿意多付', X, P(1180, 320), P(58, 54), WHITE, on(t, m8), 'sans_black'); q = pop(t, HIT['p10'] + .05); num(cv, X, P(1305, 440), '10', '元', q[1], P(140, 150), scale=q[0], grad=BLUEG, col=SKY)
 
@@ -74,8 +80,8 @@ def paybar(cv, t, a, k1, k2, y=None, parts=None):
 def s_e5(cv, t, t0, t1):
     m1, m2, m3, m4, m5, m6, m7, m8, m9 = M('e5', '可能是你喜欢', '可能是觉得它符合', '也可能是觉得', '另外的二十元', '不过，这二十元', '前面说的礼数', '要是别人', '你就越愿意', '那就更有'); on_ = HIT['on_e5']
     if t < m4:
-        r3d(cv, t, 'twob', at=am(t, [(t0, 140), (m4, 176)]), gain=.9); S = lambda ts, l, c=SKY, te=None: saymid(cv, t, ts, l, c, te); S(t0 + .2, ['关了灯也愿意付', '10 元'], SKY, m1 - .02); S(m1 + .02, ['因为喜欢它', '信得过它'], SKY, m2 - .02); S(m2 + .02, ['或者觉得', '它符合自己的身份'], SKY, m3 - .02); S(m3 + .02, ['或者觉得', '以后好转手'], SKY); return
-    if t < m5: r3d(cv, t, 'twob', at=am(t, [(m4, 176), (on_ + .05, 180), (on_ + .4, 191), (m5, 224)])); saymid(cv, t, m4 + .2, ['另外的 20 元', '有人看见才会付'], GOLD, te=HIT['p20'] - .3); saymid(cv, t, HIT['p20'] - .25, ['这才是', '花给别人看的']); return
+        r3d(cv, t, 'twob', at=am(t, [(t0, 140), (m4, 176)]), gain=.9); dimlogo(cv, 1); S = lambda ts, l, c=SKY, te=None: saymid(cv, t, ts, l, c, te); S(t0 + .2, ['关了灯也愿意付', '10 元'], SKY, m1 - .02); S(m1 + .02, ['因为喜欢它', '信得过它'], SKY, m2 - .02); S(m2 + .02, ['或者觉得', '它符合自己的身份'], SKY, m3 - .02); S(m3 + .02, ['或者觉得', '以后好转手'], SKY); return
+    if t < m5: r3d(cv, t, 'twob', at=am(t, [(m4, 176), (on_ + .05, 180), (on_ + .4, 191), (m5, 224)])); dimlogo(cv, 1 - on(t, on_ + .05, .35)); saymid(cv, t, m4 + .2, ['另外的 20 元', '有人看见才会付'], GOLD, te=HIT['p20'] - .3); saymid(cv, t, HIT['p20'] - .25, ['这才是', '花给别人看的']); return
     if t < m7:
         deep(cv, t); a = on(t, m5, .2); k = on(t, m6, .5); title(cv, '多付的 30 元', a, WHITE, P(330, 190), P(74, 72)); X0, xm, X1, y, h = paybar(cv, t, a, 1, 1, parts=(('地位', GOLD), ('礼数', ORANGE), ('圈内认同', TEAL)) if k > .5 else None); label(cv, '花给自己', (X0 + xm) / 2, y + h / 2 + P(62, 60), P(50, 52), SKY, a, 'sans_black'); label(cv, '花给别人看', (xm + X1) / 2, y + h / 2 + P(62, 60), P(50, 52), GOLD, a, 'sans_black'); label(cv, '不一定全是为了地位', CX, P(1000, 690), P(76, 76), WHITE, on(t, m5 + .3), 'sans_black'); source(cv, '金额为假设的例子，后三段长短只是示意', a); return
     # 别人越高看，越愿意多付：人一圈圈多起来，柱子跟着长
